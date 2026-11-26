@@ -35,6 +35,25 @@ document or change a stored file, update the manifest in the same commit.
 
 ## Rules
 
-Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened. They say
-what the harness's three knobs are, how the smoke cases are run, and where the reports and the
-material sit.
+Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened.
+
+## The knowledge-base method
+
+Three environment variables decide every path, and nothing else does:
+
+| Knob | Default | Holds |
+|---|---|---|
+| `KB_STATE` | `~/.local/state/scry/kb-groups` | the lanes, `slices.tsv`, `status.tsv`, `logs/`, `unreadable.txt` |
+| `KB_SOURCES` | `~/.local/state/scry` | the working copy: `sources/mame-mame0289`, `sources/rbil61`, `documents/` |
+| `KB_TREES` | `~/Code` | the three knowledge worktrees and `dosbox-x-presence` |
+
+`harness/lib.sh` and `harness/kb_paths.py` resolve the same layout from them. The captures are
+immutable: a server's row quotes a capture's lines, so a capture is never regenerated or edited.
+
+- Smoke cases: `zsh harness/smoke/run.sh`; a case that cannot run is `BLOCKED`, never green.
+- Restamp cases: `harness/test_restamp.py`, run from the scry-core worktree as `README.md` shows.
+- Records: `reports/<block>/<lane>/<slice>/` for each slice, `reports/map/` for the lane map,
+  `harness/mandates/` for the mandates the lanes read, `harness/skills/kb-update/` for the
+  pin-move skill.
+- Material: `documents/` and `sources/` here are the archive; `fetch.py --verify` checks every
+  hash, and `fetch.py --materialise DIR` rebuilds the MAME tree the rows tool reads.
