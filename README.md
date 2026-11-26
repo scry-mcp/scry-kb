@@ -13,7 +13,7 @@ It is private. Nothing here is published and no release is made from it.
 |---|---|
 | `harness/` | the scripts, the writer, reader and corrector mandates, the smoke cases and the pin-move skill |
 | `reports/` | the report files of every slice, one folder per block, with `slices.tsv`, `status.tsv` and the block reports beside them |
-| `documents/` | the captures, the PDFs and the HTML pages they were captured from, byte for byte |
+| `documents/` | the captures byte for byte, and the PDFs and HTML pages they were captured from (two scans recompressed to fit the repository) |
 | `sources/rbil61/` | Ralf Brown's Interrupt List, the pinned release |
 | `sources/mame0289.tar.gz` | the pinned MAME release, the tree every MAME citation is read from |
 | `manifest.tsv` | the chain of each document: URL, the original's SHA-256, the stored file's SHA-256, the capture's SHA-256 and the tool that made it |
@@ -72,11 +72,11 @@ while it runs: the captures and Ralf Brown's list under `KB_SOURCES`, the lanes 
 the models' transcripts: the tree is rebuilt from the tarball with `fetch.py --materialise`, and
 a transcript is a run's own scratch and is pruned when the run ends.
 
-To run the rows tool against MAME, rebuild the tree the tool reads and point `KB_SOURCES` at it:
+To run the rows tool against MAME, rebuild the tree where `KB_SOURCES` expects it:
 
 ```sh
-python3 fetch.py --materialise /tmp/kb/sources
-KB_SOURCES=/tmp/kb harness/rows.sh check --partial <dictionary>
+python3 fetch.py --materialise ~/.local/state/scry/sources
+harness/rows.sh check --partial <dictionary>
 ```
 
 A run that points `KB_SOURCES` at a folder holding `documents/`, `sources/rbil61/` and
