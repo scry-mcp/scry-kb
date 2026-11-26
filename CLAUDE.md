@@ -54,7 +54,7 @@ immutable: a server's row quotes a capture's lines, so a capture is never regene
 - Smoke cases: `zsh harness/smoke/run.sh`; a case that cannot run is `BLOCKED`, never green.
 - Restamp cases: `harness/test_restamp.py`, run from the scry-core worktree as `README.md` shows.
 - Records: `reports/<block>/<lane>/<slice>/` for each slice, `reports/map/` for the lane map,
-  `harness/mandates/` for the mandates the lanes read, `harness/skills/kb-update/` for the
+  `harness/mandates/` for the mandates the lanes read, `.claude/skills/kb-update/` for the
   pin-move skill.
 - Material: `documents/` and `sources/` here are the archive; `fetch.py --verify` checks every
   hash, and `fetch.py --materialise DIR` rebuilds the MAME tree the rows tool reads.

@@ -22,7 +22,7 @@ layout, and a change to the layout changes both. The worktrees are
 
 The writer, reader, corrector and fix-up mandates are in `mandates/`; the lane reads them from
 there. `unreadable.txt` stays in `KB_STATE` because it is a record of what was tried. The
-pin-move skill is in `skills/kb-update/`; it reads `restamp.py`'s report and turns it into a
+pin-move skill is in `.claude/skills/kb-update/`; it reads `restamp.py`'s report and turns it into a
 plan for the owner.
 
 ## The scripts
