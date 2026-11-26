@@ -79,6 +79,13 @@ change, because the text did not. Then prove it:
 python3 harness/rows.sh check <dictionary>
 ```
 
+**Index.** The rows contract holds every quote to the tree's committed index
+(`knowledge_index/quotes.json`), so after a pin move write it again:
+
+```sh
+python3 harness/rows.sh index <package>/knowledge_rows --out <package>/knowledge_index/quotes.json
+```
+
 **Changes.** Reopen the rows at fault, then read each one again against the code at the new pin
 and rewrite its `lines`, `text` and digest, or its note, as the code now says:
 
