@@ -40,7 +40,8 @@ quote. Each row of `manifest.tsv` says, for one document:
 ```sh
 python3 fetch.py --verify
 python3 fetch.py --materialise /tmp/mame
-python3 fetch.py --download XR68C681 --download-tarball
+python3 fetch.py --download 8237A
+python3 fetch.py --download-tarball
 ```
 
 `--verify` hashes every file in both manifests and exits 0 only when all of them match.
@@ -71,10 +72,11 @@ while it runs: the captures and Ralf Brown's list under `KB_SOURCES`, the lanes 
 the models' transcripts: the tree is rebuilt from the tarball with `fetch.py --materialise`, and
 a transcript is a run's own scratch and is pruned when the run ends.
 
-To run the rows tool against MAME:
+To run the rows tool against MAME, rebuild the tree the tool reads and point `KB_SOURCES` at it:
 
 ```sh
-KB_SOURCES=/tmp/kb python3 fetch.py --materialise /tmp/kb/sources
+python3 fetch.py --materialise /tmp/kb/sources
+KB_SOURCES=/tmp/kb harness/rows.sh check --partial <dictionary>
 ```
 
 A run that points `KB_SOURCES` at a folder holding `documents/`, `sources/rbil61/` and
