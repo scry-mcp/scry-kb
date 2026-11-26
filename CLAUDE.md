@@ -1,6 +1,6 @@
 # scry-kb
 
-Context for a coding assistant working on this repository. The public documentation starts at
+Context for a coding assistant working on this repository. The documentation starts at
 `README.md`; this file says what the repository is, how to check a change, and where its rules
 live.
 
@@ -35,7 +35,8 @@ document or change a stored file, update the manifest in the same commit.
 
 ## Rules
 
-Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened.
+Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened. The
+repository does not keep that folder yet; the method's own rules are below.
 
 ## The knowledge-base method
 

@@ -68,9 +68,10 @@ describes each script.
 
 The archived material lives in this repository. The state folder holds only what a run needs
 while it runs: the captures and Ralf Brown's list under `KB_SOURCES`, the lanes under
-`KB_STATE`, and the three worktrees under `KB_TREES`. It does not keep the MAME source tree or
-the models' transcripts: the tree is rebuilt from the tarball with `fetch.py --materialise`, and
-a transcript is a run's own scratch and is pruned when the run ends.
+`KB_STATE`, and the three worktrees under `KB_TREES`. It does not keep the MAME source tree: the
+tree is rebuilt from the tarball with `fetch.py --materialise`. A run's model transcripts are
+written under `KB_STATE`, one folder per step; they are the run's scratch and are pruned once a
+phase's reports are archived.
 
 To run the rows tool against MAME, rebuild the tree where `KB_SOURCES` expects it:
 
@@ -90,8 +91,10 @@ zsh harness/smoke/run.sh
     "$OLDPWD/harness/test_restamp.py" -q -p no:reply_shapes -p no:cacheprovider)
 ```
 
-The smoke cases run one case per script against a throwaway state and fake trees, start no model
-and touch no real lane. `harness/restamp.py` carries its own cases, which build their fixtures
-with the shared package's `stamp`; that is why they run from the scry-core worktree, whose pytest
-guard is disabled for this run so it does not judge a tree other than its own. A case that cannot
-run is `BLOCKED`, never green.
+The smoke cases run one case per script and print `PASS` or `FAIL` for each; the run exits
+non-zero if any failed. Most use a throwaway state and fake trees, and the few that need the
+shared package read the three real worktrees, Ralf Brown's list and the captures read-only, so
+the whole run needs this fleet's layout and `uv`. It starts no model. `harness/restamp.py`
+carries its own cases, which build their fixtures with the shared package's `stamp`; that is why
+they run from the scry-core worktree, whose pytest guard is disabled for this run so it does not
+judge a tree other than its own.

@@ -31,7 +31,7 @@ plan for the owner.
 |---|---|
 | `lane.sh <lane> [max]` | runs a lane's slices in order: writer, check, reader, corrector, check |
 | `rows.sh <subcommand> ...` | the integrated rows tool with the pinned sources |
-| `restamp.py <emulator> --pin --new-ref --tree` | which cited lines a pin move leaves unchanged, moves or changes, grouped by dictionary and row, with both texts |
+| `restamp.py <emulator> --pin <pin> --new-ref <ref> --tree <checkout> [--report-dir <dir>]` | which cited lines a pin move leaves unchanged, moves or changes, grouped by dictionary and row, with both texts |
 | `slice_complete.py <slice> <folder>` | exit 1 unless every key of `entries.tsv` is written, ranged, or covered by `merged.tsv` |
 | `reader_list.py <slice> <folder>` | writes `reader-entries.tsv`: the listed ids plus each merged key's covering entry |
 | `carry.py <lane>` | an unfinished slice's keys move to the lane's next slice |
@@ -51,9 +51,11 @@ handed the covering entry.
 
 ## Checking the harness
 
-`smoke/run.sh` runs one case per script against a throwaway `KB_STATE` and fake trees, and
-prints a line per case. It starts no model and touches no real lane. A case that cannot run is
-`BLOCKED`, never green. `restamp.py` carries its own cases in `test_restamp.py`.
+`smoke/run.sh` runs one case per script and prints `PASS` or `FAIL` for each; the run exits
+non-zero if any failed. Most cases use a throwaway `KB_STATE` and fake trees; the few that need
+`scry_core` read the three real worktrees, Ralf Brown's list and the captures read-only, so the
+whole run needs this fleet's layout. It starts no model. `restamp.py` carries its own cases in
+`test_restamp.py`.
 
 ```sh
 zsh harness/smoke/run.sh
