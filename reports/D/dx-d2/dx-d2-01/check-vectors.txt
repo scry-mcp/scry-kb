@@ -1,0 +1,23 @@
+ibm-pc:vector:0x00: rows 3, quotes 4, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x01: rows 2, quotes 4, items 29, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x02: rows 3, quotes 4, items 16, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x03: rows 2, quotes 3, items 26, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x04: rows 2, quotes 3, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x05: rows 7, quotes 11, items 23, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x06: rows 2, quotes 3, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x07: rows 2, quotes 3, items 8, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x08: rows 5, quotes 7, items 28, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x09: rows 4, quotes 6, items 23, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0A: rows 4, quotes 7, items 12, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0B: rows 3, quotes 4, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0C: rows 3, quotes 4, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0D: rows 3, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0E: rows 3, quotes 5, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x0F: rows 3, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x10: rows 3, quotes 5, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x11: rows 4, quotes 7, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x12: rows 3, quotes 5, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x13: rows 2, quotes 2, items 7, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x14: rows 2, quotes 3, items 4, open 0, owed elsewhere 0, faults 0
+ibm-pc:vector:0x15: rows 2, quotes 3, items 4, open 0, owed elsewhere 0, faults 0
+TOTAL entries 22, items 328, open 0, faults 0

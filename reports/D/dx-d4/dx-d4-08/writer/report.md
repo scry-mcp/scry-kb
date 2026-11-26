@@ -1,0 +1,1 @@
+Las entradas están cerradas y el diccionario pasa el chequeo (código 0). Sigo esperando la auditoría de lectura para verificar sus hallazgos antes de dar el cierre definitivo.

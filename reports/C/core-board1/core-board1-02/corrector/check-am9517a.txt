@@ -1,0 +1,15 @@
+am9517a:register:0x00..0x07: rows 19, quotes 38, items 219, open 0, owed elsewhere 8, faults 0
+am9517a:register:0x08:read: rows 8, quotes 11, items 48, open 0, owed elsewhere 2, faults 0
+am9517a:register:0x08:write: rows 5, quotes 6, items 13, open 0, owed elsewhere 0, faults 0
+am9517a:register:0x09:write: rows 9, quotes 11, items 24, open 0, owed elsewhere 0, faults 0
+am9517a:register:0x0A:write: rows 7, quotes 8, items 33, open 0, owed elsewhere 2, faults 0
+am9517a:register:0x0B:write: rows 5, quotes 6, items 19, open 0, owed elsewhere 1, faults 0
+am9517a:register:0x0C:write: rows 7, quotes 7, items 32, open 0, owed elsewhere 0, faults 0
+am9517a:register:0x0D:write: rows 11, quotes 12, items 33, open 0, owed elsewhere 2, faults 0
+am9517a:register:0x0D:read: rows 5, quotes 9, items 19, open 0, owed elsewhere 0, faults 0
+am9517a:register:0x0E:write: rows 4, quotes 4, items 16, open 0, owed elsewhere 1, faults 0
+am9517a:register:0x0F:write: rows 3, quotes 4, items 16, open 0, owed elsewhere 1, faults 0
+am9517a:register:0x09..0x0C:read: rows 4, quotes 17, items 38, open 0, owed elsewhere 0, faults 0
+am9517a:register:0x0E..0x0F:read: rows 4, quotes 13, items 42, open 0, owed elsewhere 0, faults 0
+official: official lines 212, owned by an entry 192, closed in the dictionary 20, owned by an entry of another file 0, owned by none 0
+TOTAL entries 13, items 552, open 0, faults 0

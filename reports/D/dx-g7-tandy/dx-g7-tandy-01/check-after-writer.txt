@@ -1,0 +1,2 @@
+tandy rc=0 TOTAL entries 7, items 490, open 0, faults 0
+writer-check rc=0

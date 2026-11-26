@@ -1,0 +1,333 @@
+z80sio-commands	z80sio:command:0x08	1	ok	line 10634 says Command 1 (Send Abort)
+z80sio-commands	z80sio:command:0x08	2	over	"CMD2 CMD1 CMD0 = 0 0 1" rests on line 10651 "1 0 0 1 Send Abort" but the column header (UM0081.raw.txt:10649 "Command CMD2 CMD1 CMD0 Result") is not quoted (true around: UM0081.raw.txt:10649-10651)
+z80sio-commands	z80sio:command:0x08	3	ok	10634 "used only in SDLC mode"
+z80sio-commands	z80sio:command:0x08	unfollowed mame 2	ok	1654-1656 hold only locals and calls (tx_setup, set_tx_empty); the 0xff/8-bit arguments do not show what the engine sends
+z80sio-commands	z80sio:command:0x08	agrees mame 3	ok	1648-1650 is the not-SDLC branch (condition at 1647) holding only a log; whole body, stores nothing
+z80sio-commands	z80sio:command:0x10	1	ok	10636
+z80sio-commands	z80sio:command:0x10	2	over	"CMD2 CMD1 CMD0 = 0 1 0" is not in 10638-10639 nor 10652 without the header at 10649 (true around: UM0081.raw.txt:10649-10652)
+z80sio-commands	z80sio:command:0x10	3	ok	10636-10638 say it
+z80sio-commands	z80sio:command:0x10	4	ok	10639-10640 say it
+z80sio-commands	z80sio:command:0x10	5	ok	1383 read_ext() and body 1396-1414 (read_ext: CTS, DCD inverted into m_rr0; sync only when WR4 stop-bits field != SYNC); no official line speaks of copying pins
+z80sio-commands	z80sio:command:0x10	agrees mame 2	ok	1381-1382 store both latch flags false; matches "re-enables the latched status bits" as a stored bit
+z80sio-commands	z80sio:command:0x18	1	ok	10641
+z80sio-commands	z80sio:command:0x18	2	over	"CMD2 CMD1 CMD0 = 0 1 1" rests on 10653 "3 0 1 1 Channel Reset" without the table header (true around: UM0081.raw.txt:10649-10653)
+z80sio-commands	z80sio:command:0x18	3	ok	10642-10643
+z80sio-commands	z80sio:command:0x18	4	ok	10643-10644
+z80sio-commands	z80sio:command:0x18	5	ok	10645-10647
+z80sio-commands	z80sio:command:0x18	6	ok	670-673 zero every m_int_state element in reset_interrupts (called at 1154 for channel A); FIXME text is at 1152
+z80sio-commands	z80sio:command:0x18	7	ok	1161-1165 in mk68564_channel::device_reset
+z80sio-commands	z80sio:command:0x18	unfollowed mame 2	ok	1666 device_reset() is a bare call to a body owned by the device entry
+z80sio-commands	z80sio:command:0x20	1	ok	10661
+z80sio-commands	z80sio:command:0x20	2	over	"CMD2 CMD1 CMD0 = 1 0 0" rests on 10654 "4 1 0 0 ..." without the header (true around: UM0081.raw.txt:10649-10654)
+z80sio-commands	z80sio:command:0x20	3	ok	10664
+z80sio-commands	z80sio:command:0x20	agrees mame 2	ok	1671 m_rx_first = true, a store of the flag the command re-arms
+z80sio-commands	z80sio:command:0x28	1	ok	10665
+z80sio-commands	z80sio:command:0x28	2	ok	10665-10667
+z80sio-commands	z80sio:command:0x28	3	ok	10667-10670 say it; the sentence states no bit pattern
+z80sio-commands	z80sio:command:0x28	unfollowed mame 3	ok	1676 m_uart->clear_interrupt(m_index, INT_TRANSMIT) is a call the table leaves to the engine; the "until next character loaded" part is not shown
+z80sio-commands	z80sio:command:0x30	1	ok	10656 and 10671
+z80sio-commands	z80sio:command:0x30	2	over	"CMD2 CMD1 CMD0 = 1 1 0" is not in the only quoted line 10671; the table row is at 10656 and the header at 10649 (true around: UM0081.raw.txt:10649-10656)
+z80sio-commands	z80sio:command:0x30	3	ok	10671-10673
+z80sio-commands	z80sio:command:0x30	4	ok	10673-10674
+z80sio-commands	z80sio:command:0x30	5	ok	1681-1686: condition WR1 first-char mode and RR1 CRC/framing|overrun|end-of-frame, clears four bits, advance_rx_fifo(); TODO at 1684
+z80sio-commands	z80sio:command:0x30	agrees mame 2	ok	1685 and 1690 clear the four RR1 error bits on both branches
+z80sio-commands	z80sio:command:0x38	1	ok	10675
+z80sio-commands	z80sio:command:0x38	2	ok	10675-10676
+z80sio-commands	z80sio:command:0x38	3	ok	10676-10677
+z80sio-commands	z80sio:command:0x38	4	over	"CMD2 CMD1 CMD0 = 1 1 1" rests on 10657 "7 1 1 1 Return from Interrupt" without the header (true around: UM0081.raw.txt:10649-10657)
+z80sio-commands	z80sio:command:0x38	5	ok	10678-10680
+z80sio-commands	z80sio:command:0x38	6	ok	10680-10681
+z80sio-commands	z80sio:command:0x38	agrees mame 4	ok	1696-1697 channel A calls return_from_interrupt; 724-734 clears IEO (Z80_DAISY_IEO, "interrupt disable mask") of the first source in priority order that has it
+z80sio-commands	z80sio:command:0x40	1	ok	10682-10683 say the CRC reset codes D6 and D7 select one of three reset commands, Table 14
+z80sio-commands	z80sio:command:0x40	2	over	"WR0 D7 D6 = 01": the D6/D7 to Code 0/Code 1 mapping is at 10682 and "WR0" is not quoted; only the Table 14 rows are (true around: UM0081.raw.txt:10682-10703)
+z80sio-commands	z80sio:command:0x40	3	ok	1615 m_rx_crc_en = false; nothing official speaks of it
+z80sio-commands	z80sio:command:0x40	agrees mame 2	ok	1612-1614 case WR0_CRC_RESET_RX and store of m_rx_crc to its start value
+z80sio-commands	z80sio:command:0x80	1	over	"WR0 D7 D6 = 10" rests on 10704 "1 0 Reset Transmit CRC Generator" without Table 14 header or the D6/D7 mapping (true around: UM0081.raw.txt:10682-10704)
+z80sio-commands	z80sio:command:0x80	2	ok	10687-10689
+z80sio-commands	z80sio:command:0x80	3	ok	10689-10690
+z80sio-commands	z80sio:command:0x80	agrees mame 1	ok	1617-1619 case WR0_CRC_RESET_TX and store of m_tx_crc
+z80sio-commands	z80sio:command:0x80	agrees mame 2	ok	1619 stores ~0 when SDLC (WR4 sync mode) else 0 in m_tx_crc
+z80sio-commands	z80sio:command:0xC0	1	over	"CRC Reset Code 1, Code 0 pair 1 1" is not in 10705 alone (true around: UM0081.raw.txt:10697-10705)
+z80sio-commands	z80sio:command:0xC0	2	over	"WR0 D7 D6 = 11" rests on 10705 "1 1 Reset Tx Underrun..." without header or mapping (true around: UM0081.raw.txt:10682-10705)
+z80sio-commands	z80sio:command:0xC0	3	ok	1621-1628 clears RR0_TX_UNDERRUN only if m_tx_in_pkt, else logs not accepted
+z80scc-device	chip:device:z80scc	1	ok	443-446
+z80scc-device	chip:device:z80scc	2	ok	446-449
+z80scc-device	chip:device:z80scc	3	ok	449-452
+z80scc-device	chip:device:z80scc	4	ok	453-457
+z80scc-device	chip:device:z80scc	5	ok	458-463
+z80scc-device	chip:device:z80scc	6	ok	464-468
+z80scc-device	chip:device:z80scc	7	ok	469-473
+z80scc-device	chip:device:z80scc	8	ok	477-491 list under Z-Bus/Universal-Bus headings
+z80scc-device	chip:device:z80scc	9	ok	479-482, 492-504
+z80scc-device	chip:device:z80scc	10	ok	505-511
+z80scc-device	chip:device:z80scc	11	ok	1607-1608
+z80scc-device	chip:device:z80scc	12	ok	1608-1611
+z80scc-device	chip:device:z80scc	13	ok	1611-1613 (the full line 1612 holds "During this time ... any attempt to access is ignored")
+z80scc-device	chip:device:z80scc	14	ok	1615-1618
+z80scc-device	chip:device:z80scc	15	ok	full line 1612 holds "same result as the hardware reset, the Z85X3a stretches" and 1613-1614 the rest; 1618 "The command forces the"
+z80scc-device	chip:device:z80scc	16	ok	1614-1617
+z80scc-device	chip:device:z80scc	17	over	"the capture's table digits are scrambled and are not read here" is not shown by 1617-1618 (true around: SCC-UserManual-1992.raw.txt:1619-1627, Table 2-7 with letters in place of digits)
+z80scc-device	chip:device:z80scc	18	ok	442-455 constructors call z80scc_device with SCC8030/80C30/80230 and TYPE_ constants
+z80scc-device	chip:device:z80scc	19	ok	457-475
+z80scc-device	chip:device:z80scc	20	ok	477-480; the official region 443-511 does not name a Z8523L
+z80scc-device	chip:device:z80scc	21	vs	the sentence is right (507-516) but row 17 gives no values, only "shown in Table 2-7", so the note shows no difference from it; a place or extra note would fit
+z80scc	z80scc:register:0x00	1	ok	SCC-UserManual-1992.raw.txt:6243-6244 say it
+z80scc	z80scc:register:0x00	2	ok	SCC-UserManual-1992.raw.txt:6244-6245 say it
+z80scc	z80scc:register:0x00	3	ok	SCC-UserManual-1992.raw.txt:6246-6248 say it
+z80scc	z80scc:register:0x00	4	ok	SCC-UserManual-1992.raw.txt:6249-6251 say it
+z80scc	z80scc:register:0x00	5	ok	SCC-UserManual-1992.raw.txt:6252-6253 say it
+z80scc	z80scc:register:0x00	6	ok	SCC-UserManual-1992.raw.txt:6266 say it
+z80scc	z80scc:register:0x00	7	ok	SCC-UserManual-1992.raw.txt:6417 say it
+z80scc	z80scc:register:0x00	8	ok	SCC-UserManual-1992.raw.txt:6479-6482 say it
+z80scc	z80scc:register:0x00	9	ok	SCC-UserManual-1992.raw.txt:6483-6485 say it
+z80scc	z80scc:register:0x00	10	ok	SCC-UserManual-1992.raw.txt:6485-6488 say it
+z80scc	z80scc:register:0x00	agrees mame 8	ok	cited src/devices/machine/z80scc.cpp:1860-1861; src/devices/machine/z80scc.cpp:1744; src/devices/machine/z80scc.cpp:1758
+z80scc	z80scc:register:0x00	agrees mame 10	ok	cited src/devices/machine/z80scc.cpp:1741
+z80scc	z80scc:register:0x01	1	ok	SCC-UserManual-1992.raw.txt:6491-6493 say it
+z80scc	z80scc:register:0x01	2	ok	SCC-UserManual-1992.raw.txt:6494-6496; SCC-UserManual-1992.raw.txt:6523-6524 ... say it
+z80scc	z80scc:register:0x01	3	over	"D7" is not in 6518-6522, which say only "When programmed to 0" and name bit 6; the bit is named at 6494 (true around: SCC-UserManual-1992.raw.txt:6494-6522)
+z80scc	z80scc:register:0x01	4	ok	SCC-UserManual-1992.raw.txt:6524-6527 say it
+z80scc	z80scc:register:0x01	5	ok	SCC-UserManual-1992.raw.txt:6528-6533; SCC-UserManual-1992.raw.txt:6577-6581 say it
+z80scc	z80scc:register:0x01	6	ok	SCC-UserManual-1992.raw.txt:6534-6535 say it
+z80scc	z80scc:register:0x01	7	ok	SCC-UserManual-1992.raw.txt:6582-6591 say it
+z80scc	z80scc:register:0x01	8	ok	SCC-UserManual-1992.raw.txt:6592-6597 say it
+z80scc	z80scc:register:0x01	9	ok	SCC-UserManual-1992.raw.txt:6598-6599; SCC-UserManual-1992.raw.txt:6606-6607 ... say it
+z80scc	z80scc:register:0x01	10	ok	SCC-UserManual-1992.raw.txt:6599-6605 say it
+z80scc	z80scc:register:0x01	11	ok	SCC-UserManual-1992.raw.txt:6606-6611 say it
+z80scc	z80scc:register:0x01	12	ok	SCC-UserManual-1992.raw.txt:6612-6616 say it
+z80scc	z80scc:register:0x01	13	ok	SCC-UserManual-1992.raw.txt:6617-6621 say it
+z80scc	z80scc:register:0x01	14	ok	SCC-UserManual-1992.raw.txt:6622-6624 say it
+z80scc	z80scc:register:0x01	15	ok	SCC-UserManual-1992.raw.txt:6625-6628 say it
+z80scc	z80scc:register:0x01	16	ok	SCC-UserManual-1992.raw.txt:6629-6637 say it
+z80scc	z80scc:register:0x01	17	ok	SCC-UserManual-1992.raw.txt:6638-6641 say it
+z80scc	z80scc:register:0x01	18	ok	SCC-UserManual-1992.raw.txt:6642-6646 say it
+z80scc	z80scc:register:0x01	19	ok	SCC-UserManual-1992.raw.txt:6646-6653 say it
+z80scc	z80scc:register:0x01	20	ok	SCC-UserManual-1992.raw.txt:6653-6656 say it
+z80scc	z80scc:register:0x01	21	ok	SCC-UserManual-1992.raw.txt:6657-6661 say it
+z80scc	z80scc:register:0x01	22	ok	SCC-UserManual-1992.raw.txt:6661-6664 say it
+z80scc	z80scc:register:0x01	23	ok	SCC-UserManual-1992.raw.txt:6665-6667 say it
+z80scc	z80scc:register:0x01	24	ok	SCC-UserManual-1992.raw.txt:6668-6673 say it
+z80scc	z80scc:register:0x01	25	ok	SCC-UserManual-1992.raw.txt:6673-6675 say it
+z80scc	z80scc:register:0x01	26	ok	src/devices/machine/z80scc.cpp:3018-3027
+z80scc	z80scc:register:0x01	agrees mame 2	ok	cited src/devices/machine/z80scc.cpp:1872
+z80scc	z80scc:register:0x01	agrees mame 9	ok	cited src/devices/machine/z80scc.cpp:1872
+z80scc	z80scc:register:0x01	agrees mame 21	ok	cited src/devices/machine/z80scc.cpp:1872
+z80scc	z80scc:register:0x01	agrees mame 23	ok	cited src/devices/machine/z80scc.cpp:1872
+z80scc	z80scc:register:0x01	agrees mame 24	ok	cited src/devices/machine/z80scc.cpp:1872
+z80scc	z80scc:register:0x01	agrees mame 25	agrees-no	1139 m_wr1 &= 0x24 clears D0 but also D1, D3, D4, D6 and D7 (keeps D5, D2); no row or note says so
+z80scc	z80scc:register:0x02	1	ok	SCC-UserManual-1992.raw.txt:6677 say it
+z80scc	z80scc:register:0x02	2	ok	SCC-UserManual-1992.raw.txt:6677-6679 say it
+z80scc	z80scc:register:0x02	3	ok	SCC-UserManual-1992.raw.txt:6679-6681 say it
+z80scc	z80scc:register:0x02	4	ok	SCC-UserManual-1992.raw.txt:6682 say it
+z80scc	z80scc:register:0x02	5	ok	src/devices/machine/z80scc.cpp:1912-1913
+z80scc	z80scc:register:0x02	agrees mame 2	ok	cited src/devices/machine/z80scc.cpp:1911
+z80scc	z80scc:register:0x03	1	ok	SCC-UserManual-1992.raw.txt:6693-6694 say it
+z80scc	z80scc:register:0x03	2	ok	SCC-UserManual-1992.raw.txt:6694-6696 say it
+z80scc	z80scc:register:0x03	3	ok	SCC-UserManual-1992.raw.txt:6709-6711; SCC-UserManual-1992.raw.txt:6719-6726 ... say it
+z80scc	z80scc:register:0x03	4	ok	SCC-UserManual-1992.raw.txt:6712-6714 say it
+z80scc	z80scc:register:0x03	5	ok	SCC-UserManual-1992.raw.txt:6714-6716 say it
+z80scc	z80scc:register:0x03	6	ok	SCC-UserManual-1992.raw.txt:6716-6718 say it
+z80scc	z80scc:register:0x03	7	ok	SCC-UserManual-1992.raw.txt:6727; SCC-UserManual-1992.raw.txt:6733-6738 say it
+z80scc	z80scc:register:0x03	8	ok	SCC-UserManual-1992.raw.txt:6738-6740 say it
+z80scc	z80scc:register:0x03	9	ok	SCC-UserManual-1992.raw.txt:6740-6742 say it
+z80scc	z80scc:register:0x03	10	ok	SCC-UserManual-1992.raw.txt:6743-6746 say it
+z80scc	z80scc:register:0x03	11	ok	SCC-UserManual-1992.raw.txt:6746-6747; SCC-UserManual-1992.raw.txt:6751-6752 say it
+z80scc	z80scc:register:0x03	12	ok	SCC-UserManual-1992.raw.txt:6747-6750 say it
+z80scc	z80scc:register:0x03	13	ok	SCC-UserManual-1992.raw.txt:6753-6757 say it
+z80scc	z80scc:register:0x03	14	ok	SCC-UserManual-1992.raw.txt:6757-6763 say it
+z80scc	z80scc:register:0x03	15	ok	SCC-UserManual-1992.raw.txt:6764-6767 say it
+z80scc	z80scc:register:0x03	16	ok	SCC-UserManual-1992.raw.txt:6768-6772 say it
+z80scc	z80scc:register:0x03	17	ok	SCC-UserManual-1992.raw.txt:6772-6777 say it
+z80scc	z80scc:register:0x03	18	ok	SCC-UserManual-1992.raw.txt:6778-6781 say it
+z80scc	z80scc:register:0x03	19	ok	SCC-UserManual-1992.raw.txt:6782-6785 say it
+z80scc	z80scc:register:0x03	20	ok	SCC-UserManual-1992.raw.txt:6785-6788 say it
+z80scc	z80scc:register:0x03	21	ok	SCC-UserManual-1992.raw.txt:6794-6799; SCC-UserManual-1992.raw.txt:6800-6801 say it
+z80scc	z80scc:register:0x03	22	ok	SCC-UserManual-1992.raw.txt:6789-6793 say it
+z80scc	z80scc:register:0x03	23	ok	SCC-UserManual-1992.raw.txt:6801-6803 say it
+z80scc	z80scc:register:0x03	24	ok	SCC-UserManual-1992.raw.txt:6804-6805 say it
+z80scc	z80scc:register:0x03	25	ok	SCC-UserManual-1992.raw.txt:6806-6807 say it
+z80scc	z80scc:register:0x03	26	ok	SCC-UserManual-1992.raw.txt:6807-6809 say it
+z80scc	z80scc:register:0x03	27	ok	SCC-UserManual-1992.raw.txt:6809-6811 say it
+z80scc	z80scc:register:0x03	28	ok	src/devices/machine/z80scc.cpp:1937-1940
+z80scc	z80scc:register:0x03	29	over	"MAME's channel reset, z80scc_channel::device_reset" is not in line 1140 alone (true around: z80scc.cpp:1128-1140)
+z80scc	z80scc:register:0x03	agrees mame 3	ok	cited src/devices/machine/z80scc.cpp:1935; src/devices/machine/z80scc.cpp:1399-1407; src/devices/machine/z80scc.cpp:236-239
+z80scc	z80scc:register:0x03	agrees mame 7	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x03	agrees mame 10	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x03	agrees mame 13	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x03	agrees mame 16	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x03	agrees mame 18	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x03	agrees mame 25	ok	cited src/devices/machine/z80scc.cpp:1928
+z80scc	z80scc:register:0x04	1	ok	SCC-UserManual-1992.raw.txt:6814-6815 say it
+z80scc	z80scc:register:0x04	2	ok	SCC-UserManual-1992.raw.txt:6815-6817 say it
+z80scc	z80scc:register:0x04	3	ok	SCC-UserManual-1992.raw.txt:6818-6819 say it
+z80scc	z80scc:register:0x04	4	ok	SCC-UserManual-1992.raw.txt:6835-6836; SCC-UserManual-1992.raw.txt:6840-6841 ... say it
+z80scc	z80scc:register:0x04	5	ok	SCC-UserManual-1992.raw.txt:6836-6839 say it
+z80scc	z80scc:register:0x04	6	ok	SCC-UserManual-1992.raw.txt:6841-6843; SCC-UserManual-1992.raw.txt:6845-6847 say it
+z80scc	z80scc:register:0x04	7	ok	SCC-UserManual-1992.raw.txt:6849-6853 say it
+z80scc	z80scc:register:0x04	8	ok	SCC-UserManual-1992.raw.txt:6855-6860 say it
+z80scc	z80scc:register:0x04	9	ok	SCC-UserManual-1992.raw.txt:6861-6864; SCC-UserManual-1992.raw.txt:6865 ... say it
+z80scc	z80scc:register:0x04	10	ok	SCC-UserManual-1992.raw.txt:6865-6870 say it
+z80scc	z80scc:register:0x04	11	ok	SCC-UserManual-1992.raw.txt:6871-6873 say it
+z80scc	z80scc:register:0x04	12	ok	SCC-UserManual-1992.raw.txt:6874-6878 say it
+z80scc	z80scc:register:0x04	13	ok	SCC-UserManual-1992.raw.txt:6879-6882 say it
+z80scc	z80scc:register:0x04	14	ok	SCC-UserManual-1992.raw.txt:6883-6886 say it
+z80scc	z80scc:register:0x04	15	ok	SCC-UserManual-1992.raw.txt:6887-6889 say it
+z80scc	z80scc:register:0x04	16	ok	SCC-UserManual-1992.raw.txt:6890-6892; SCC-UserManual-1992.raw.txt:6898-6900 ... say it
+z80scc	z80scc:register:0x04	17	ok	SCC-UserManual-1992.raw.txt:6892-6894 say it
+z80scc	z80scc:register:0x04	18	ok	SCC-UserManual-1992.raw.txt:6894; SCC-UserManual-1992.raw.txt:6898-6901 say it
+z80scc	z80scc:register:0x04	19	ok	SCC-UserManual-1992.raw.txt:6904-6906 say it
+z80scc	z80scc:register:0x04	20	ok	SCC-UserManual-1992.raw.txt:6895-6897 say it
+z80scc	z80scc:register:0x04	21	ok	SCC-UserManual-1992.raw.txt:6910-6914 say it
+z80scc	z80scc:register:0x04	22	ok	SCC-UserManual-1992.raw.txt:6915-6918 say it
+z80scc	z80scc:register:0x04	23	ok	SCC-UserManual-1992.raw.txt:6919-6921 say it
+z80scc	z80scc:register:0x04	24	over	"get_clock_mode" is not in 1321-1331, the function header is at 1319 (true around: z80scc.cpp:1317-1331)
+z80scc	z80scc:register:0x04	25	over	"MAME's channel reset, z80scc_channel::device_reset" is not in line 1141 alone (true around: z80scc.cpp:1128-1141)
+z80scc	z80scc:register:0x04	agrees mame 9	ok	cited src/devices/machine/z80scc.cpp:1954
+z80scc	z80scc:register:0x04	agrees mame 21	ok	cited src/devices/machine/z80scc.cpp:1954
+z80scc	z80scc:register:0x04	agrees mame 22	ok	cited src/devices/machine/z80scc.cpp:1954
+z80scc	z80scc:register:0x04	agrees mame 16	ok	cited src/devices/machine/z80scc.cpp:1954
+z80scc	z80scc:register:0x04	agrees mame 4	ok	cited src/devices/machine/z80scc.cpp:1954; src/devices/machine/z80scc.cpp:1962; src/devices/machine/z80scc.cpp:258-261
+z80scc	z80scc:register:0x04	agrees mame 20	ok	cited src/devices/machine/z80scc.cpp:1141
+z80scc	z80scc:register:0x05	1	ok	SCC-UserManual-1992.raw.txt:6924-6926 say it
+z80scc	z80scc:register:0x05	2	ok	SCC-UserManual-1992.raw.txt:6926-6928 say it
+z80scc	z80scc:register:0x05	3	ok	SCC-UserManual-1992.raw.txt:6941-6945 say it
+z80scc	z80scc:register:0x05	4	ok	SCC-UserManual-1992.raw.txt:6945-6946 say it
+z80scc	z80scc:register:0x05	5	ok	SCC-UserManual-1992.raw.txt:6947-6948; SCC-UserManual-1992.raw.txt:6969-6978 ... say it
+z80scc	z80scc:register:0x05	6	ok	SCC-UserManual-1992.raw.txt:6948-6950 say it
+z80scc	z80scc:register:0x05	7	ok	SCC-UserManual-1992.raw.txt:6951-6955 say it
+z80scc	z80scc:register:0x05	8	ok	SCC-UserManual-1992.raw.txt:6983-6991; SCC-UserManual-1992.raw.txt:6993-6997 say it
+z80scc	z80scc:register:0x05	9	ok	SCC-UserManual-1992.raw.txt:6956-6960 say it
+z80scc	z80scc:register:0x05	10	ok	SCC-UserManual-1992.raw.txt:6960-6962 say it
+z80scc	z80scc:register:0x05	11	unreadable	line 6964 prints "X21 mode" amid page-number debris (6963 "5-10"); the sentence says X1
+z80scc	z80scc:register:0x05	12	ok	SCC-UserManual-1992.raw.txt:6967-6968 say it
+z80scc	z80scc:register:0x05	13	ok	SCC-UserManual-1992.raw.txt:6992; SCC-UserManual-1992.raw.txt:6998-7000 say it
+z80scc	z80scc:register:0x05	14	ok	SCC-UserManual-1992.raw.txt:7000-7004 say it
+z80scc	z80scc:register:0x05	15	ok	SCC-UserManual-1992.raw.txt:7004-7005 say it
+z80scc	z80scc:register:0x05	16	ok	SCC-UserManual-1992.raw.txt:7006-7009 say it
+z80scc	z80scc:register:0x05	17	ok	SCC-UserManual-1992.raw.txt:7009-7013 say it
+z80scc	z80scc:register:0x05	18	ok	SCC-UserManual-1992.raw.txt:7014-7016 say it
+z80scc	z80scc:register:0x05	19	ok	SCC-UserManual-1992.raw.txt:7017-7020 say it
+z80scc	z80scc:register:0x05	20	ok	SCC-UserManual-1992.raw.txt:7020-7026 say it
+z80scc	z80scc:register:0x05	21	ok	SCC-UserManual-1992.raw.txt:7026-7027 say it
+z80scc	z80scc:register:0x05	22	ok	SCC-UserManual-1992.raw.txt:7028-7031; SCC-UserManual-1992.raw.txt:7039-7040 say it
+z80scc	z80scc:register:0x05	23	ok	SCC-UserManual-1992.raw.txt:7040-7041 say it
+z80scc	z80scc:register:0x05	24	over	"the check runs when WR5 is written" is not in 1360-1366; the call is at 1982 inside the WR5 handler (true around: z80scc.cpp:1982)
+z80scc	z80scc:register:0x05	agrees mame 5	ok	cited src/devices/machine/z80scc.cpp:1974; src/devices/machine/z80scc.cpp:1976; src/devices/machine/z80scc.cpp:272-275
+z80scc	z80scc:register:0x05	agrees mame 9	ok	cited src/devices/machine/z80scc.cpp:1974
+z80scc	z80scc:register:0x05	agrees mame 13	ok	cited src/devices/machine/z80scc.cpp:1974
+z80scc	z80scc:register:0x05	agrees mame 16	ok	cited src/devices/machine/z80scc.cpp:1974
+z80scc	z80scc:register:0x05	agrees mame 22	ok	cited src/devices/machine/z80scc.cpp:1974
+z80scc	z80scc:register:0x05	agrees mame 18	ok	cited src/devices/machine/z80scc.cpp:1982; src/devices/machine/z80scc.cpp:1360-1365; src/devices/machine/z80scc.cpp:1354-1358
+z80scc	z80scc:register:0x05	agrees mame 3	ok	cited src/devices/machine/z80scc.cpp:1368-1373; src/devices/machine/z80scc.cpp:2963-2965
+z80scc	z80scc:register:0x05	agrees mame 4	agrees-no	1142 m_wr5 = 0x00 resets D7, D4, D3 and D1 but also D6, D5, D2 and D0; no row or note says so
+z80scc	z80scc:register:0x05	agrees mame 12	agrees-no	1142 m_wr5 = 0x00 resets D7, D4, D3 and D1 but also D6, D5, D2 and D0; no row or note says so
+z80scc	z80scc:register:0x05	agrees mame 15	agrees-no	1142 m_wr5 = 0x00 resets D7, D4, D3 and D1 but also D6, D5, D2 and D0; no row or note says so
+z80scc	z80scc:register:0x05	agrees mame 21	agrees-no	1142 m_wr5 = 0x00 resets D7, D4, D3 and D1 but also D6, D5, D2 and D0; no row or note says so
+z80scc	z80scc:register:0x06	1	ok	SCC-UserManual-1992.raw.txt:7044-7046 say it
+z80scc	z80scc:register:0x06	2	ok	SCC-UserManual-1992.raw.txt:7046-7047 say it
+z80scc	z80scc:register:0x06	3	ok	SCC-UserManual-1992.raw.txt:7047-7049 say it
+z80scc	z80scc:register:0x06	4	ok	SCC-UserManual-1992.raw.txt:7049-7051 say it
+z80scc	z80scc:register:0x06	5	ok	SCC-UserManual-1992.raw.txt:7051-7052 say it
+z80scc	z80scc:register:0x06	agrees mame 1	ok	cited src/devices/machine/z80scc.cpp:1991
+z80scc	z80scc:register:0x06	agrees mame 3	ok	cited src/devices/machine/z80scc.cpp:1991
+z80scc	z80scc:register:0x07	1	ok	SCC-UserManual-1992.raw.txt:7062-7065 say it
+z80scc	z80scc:register:0x07	2	ok	SCC-UserManual-1992.raw.txt:7065-7067 say it
+z80scc	z80scc:register:0x07	3	ok	SCC-UserManual-1992.raw.txt:7067-7068 say it
+z80scc	z80scc:register:0x07	4	ok	SCC-UserManual-1992.raw.txt:7068-7069 say it
+z80scc	z80scc:register:0x07	5	ok	src/devices/machine/z80scc.cpp:1997-2000
+z80scc	z80scc:register:0x07	agrees mame 1	ok	cited src/devices/machine/z80scc.cpp:2000
+z80scc	z80scc:register:0x08	1	ok	SCC-UserManual-1992.raw.txt:7170 say it
+z80scc	z80scc:register:0x08	2	ok	SCC-UserManual-1992.raw.txt:7170 say it
+z80scc	z80scc:register:0x08	unfollowed mame 2	ok	cited src/devices/machine/z80scc.cpp:2007
+z80scc	z80scc:register:0x09	1	ok	SCC-UserManual-1992.raw.txt:7173-7174 say it
+z80scc	z80scc:register:0x09	2	ok	SCC-UserManual-1992.raw.txt:7174-7175 say it
+z80scc	z80scc:register:0x09	3	ok	SCC-UserManual-1992.raw.txt:7175-7178 say it
+z80scc	z80scc:register:0x09	4	ok	SCC-UserManual-1992.raw.txt:7188-7189; SCC-UserManual-1992.raw.txt:7198 ... say it
+z80scc	z80scc:register:0x09	5	ok	SCC-UserManual-1992.raw.txt:7189-7194 say it
+z80scc	z80scc:register:0x09	6	ok	SCC-UserManual-1992.raw.txt:7194-7197 say it
+z80scc	z80scc:register:0x09	7	ok	SCC-UserManual-1992.raw.txt:7198-7200 say it
+z80scc	z80scc:register:0x09	8	ok	SCC-UserManual-1992.raw.txt:7201-7202 say it
+z80scc	z80scc:register:0x09	9	ok	SCC-UserManual-1992.raw.txt:7203-7204 say it
+z80scc	z80scc:register:0x09	10	ok	SCC-UserManual-1992.raw.txt:7205-7209 say it
+z80scc	z80scc:register:0x09	11	ok	SCC-UserManual-1992.raw.txt:7210-7212 say it
+z80scc	z80scc:register:0x09	12	ok	SCC-UserManual-1992.raw.txt:7213-7216 say it
+z80scc	z80scc:register:0x09	13	ok	SCC-UserManual-1992.raw.txt:7217 say it
+z80scc	z80scc:register:0x09	14	ok	SCC-UserManual-1992.raw.txt:7218-7224 say it
+z80scc	z80scc:register:0x09	15	ok	SCC-UserManual-1992.raw.txt:7224-7225 say it
+z80scc	z80scc:register:0x09	16	ok	SCC-UserManual-1992.raw.txt:7226-7236 say it
+z80scc	z80scc:register:0x09	17	ok	SCC-UserManual-1992.raw.txt:7237-7239 say it
+z80scc	z80scc:register:0x09	18	ok	SCC-UserManual-1992.raw.txt:7239-7241 say it
+z80scc	z80scc:register:0x09	19	ok	SCC-UserManual-1992.raw.txt:7241-7242 say it
+z80scc	z80scc:register:0x09	20	ok	SCC-UserManual-1992.raw.txt:7243-7247 say it
+z80scc	z80scc:register:0x09	21	ok	SCC-UserManual-1992.raw.txt:7246-7248 say it
+z80scc	z80scc:register:0x09	22	ok	SCC-UserManual-1992.raw.txt:7249-7256 say it
+z80scc	z80scc:register:0x09	23	ok	SCC-UserManual-1992.raw.txt:7257-7262; SCC-UserManual-1992.raw.txt:7264 say it
+z80scc	z80scc:register:0x09	24	ok	SCC-UserManual-1992.raw.txt:7263 say it
+z80scc	z80scc:register:0x09	25	over	"MAME's hardware reset" is not in 507-508 alone; the function is device_reset_after_children at 502 (true around: z80scc.cpp:502-508)
+z80scc	z80scc:register:0x09	26	over	"MAME's hardware reset" is not in 507-508 alone; the function is device_reset_after_children at 502 (true around: z80scc.cpp:502-508)
+z80scc	z80scc:register:0x09	27	over	"MAME's hardware reset" is not in 507-508 alone; the function is device_reset_after_children at 502 (true around: z80scc.cpp:502-508)
+z80scc	z80scc:register:0x09	agrees mame 2	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 11	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 14	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 17	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 20	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 22	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 23	ok	cited src/devices/machine/z80scc.cpp:2016
+z80scc	z80scc:register:0x09	agrees mame 7	ok	cited src/devices/machine/z80scc.cpp:2020-2022
+z80scc	z80scc:register:0x09	unfollowed mame 8	ok	cited src/devices/machine/z80scc.cpp:2025
+z80scc	z80scc:register:0x09	unfollowed mame 9	ok	cited src/devices/machine/z80scc.cpp:2029
+z80scc	z80scc:register:0x09	agrees mame 10	ok	cited src/devices/machine/z80scc.cpp:2036-2047; src/devices/machine/z80scc.cpp:2049-2050
+z80scc	z80scc:register:0x09	unfollowed mame 4	ok	cited src/devices/machine/z80scc.cpp:2025; src/devices/machine/z80scc.cpp:2029
+z80scc	z80scc:register:0x09	unfollowed mame 5	ok	cited src/devices/machine/z80scc.cpp:2025; src/devices/machine/z80scc.cpp:2029
+z80scc	z80scc:register:0x0A	1	ok	SCC-UserManual-1992.raw.txt:7267-7268 say it
+z80scc	z80scc:register:0x0A	2	ok	SCC-UserManual-1992.raw.txt:7269-7270 say it
+z80scc	z80scc:register:0x0A	3	ok	SCC-UserManual-1992.raw.txt:7284-7289 say it
+z80scc	z80scc:register:0x0A	4	ok	SCC-UserManual-1992.raw.txt:7289-7292 say it
+z80scc	z80scc:register:0x0A	5	ok	SCC-UserManual-1992.raw.txt:7292-7293 say it
+z80scc	z80scc:register:0x0A	6	ok	SCC-UserManual-1992.raw.txt:7293-7294 say it
+z80scc	z80scc:register:0x0A	7	ok	SCC-UserManual-1992.raw.txt:7295-7297; SCC-UserManual-1992.raw.txt:7304-7309 say it
+z80scc	z80scc:register:0x0A	8	ok	SCC-UserManual-1992.raw.txt:7297-7301 say it
+z80scc	z80scc:register:0x0A	9	ok	SCC-UserManual-1992.raw.txt:7301-7303 say it
+z80scc	z80scc:register:0x0A	10	ok	SCC-UserManual-1992.raw.txt:7318-7325 say it
+z80scc	z80scc:register:0x0A	11	ok	SCC-UserManual-1992.raw.txt:7319-7323 say it
+z80scc	z80scc:register:0x0A	12	ok	SCC-UserManual-1992.raw.txt:7325-7332 say it
+z80scc	z80scc:register:0x0A	13	ok	SCC-UserManual-1992.raw.txt:7332-7336 say it
+z80scc	z80scc:register:0x0A	14	ok	SCC-UserManual-1992.raw.txt:7337-7343 say it
+z80scc	z80scc:register:0x0A	15	ok	SCC-UserManual-1992.raw.txt:7344-7346 say it
+z80scc	z80scc:register:0x0A	16	ok	SCC-UserManual-1992.raw.txt:7348-7349 say it
+z80scc	z80scc:register:0x0A	17	ok	SCC-UserManual-1992.raw.txt:7347-7348 say it
+z80scc	z80scc:register:0x0A	18	ok	SCC-UserManual-1992.raw.txt:7350-7354 say it
+z80scc	z80scc:register:0x0A	19	ok	SCC-UserManual-1992.raw.txt:7354-7360 say it
+z80scc	z80scc:register:0x0A	20	ok	SCC-UserManual-1992.raw.txt:7360-7362 say it
+z80scc	z80scc:register:0x0A	21	ok	SCC-UserManual-1992.raw.txt:7362-7363 say it
+z80scc	z80scc:register:0x0A	22	ok	SCC-UserManual-1992.raw.txt:7364-7368 say it
+z80scc	z80scc:register:0x0A	23	ok	SCC-UserManual-1992.raw.txt:7369-7374 say it
+z80scc	z80scc:register:0x0A	24	ok	SCC-UserManual-1992.raw.txt:7374-7381 say it
+z80scc	z80scc:register:0x0A	25	ok	SCC-UserManual-1992.raw.txt:7381-7386 say it
+z80scc	z80scc:register:0x0A	26	ok	SCC-UserManual-1992.raw.txt:7386-7387 say it
+z80scc	z80scc:register:0x0A	27	ok	SCC-UserManual-1992.raw.txt:7388 say it
+z80scc	z80scc:register:0x0A	28	ok	SCC-UserManual-1992.raw.txt:7389-7392 say it
+z80scc	z80scc:register:0x0A	29	ok	SCC-UserManual-1992.raw.txt:7392-7397 say it
+z80scc	z80scc:register:0x0A	30	ok	SCC-UserManual-1992.raw.txt:7397-7399 say it
+z80scc	z80scc:register:0x0A	31	ok	SCC-UserManual-1992.raw.txt:7400-7403 say it
+z80scc	z80scc:register:0x0A	32	ok	SCC-UserManual-1992.raw.txt:7403-7408 say it
+z80scc	z80scc:register:0x0A	33	ok	SCC-UserManual-1992.raw.txt:7408-7409 say it
+z80scc	z80scc:register:0x0A	34	ok	SCC-UserManual-1992.raw.txt:7409-7410 say it
+z80scc	z80scc:register:0x0A	35	ok	SCC-UserManual-1992.raw.txt:7409-7410 say it
+z80scc	z80scc:register:0x0A	36	ok	SCC-UserManual-1992.raw.txt:7412-7417 say it
+z80scc	z80scc:register:0x0A	37	ok	SCC-UserManual-1992.raw.txt:7417-7420 say it
+z80scc	z80scc:register:0x0A	38	ok	SCC-UserManual-1992.raw.txt:7420-7421 say it
+z80scc	z80scc:register:0x0A	agrees mame 3	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 7	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 10	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 18	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 23	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 28	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 36	ok	cited src/devices/machine/z80scc.cpp:2062
+z80scc	z80scc:register:0x0A	agrees mame 5	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 16	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 21	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 27	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 34	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 38	ok	cited src/devices/machine/z80scc.cpp:1147; src/devices/machine/z80scc.cpp:509-510
+z80scc	z80scc:register:0x0A	agrees mame 9	ok	cited src/devices/machine/z80scc.cpp:509-510

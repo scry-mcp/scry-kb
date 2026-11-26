@@ -1,0 +1,22 @@
+ibm-pc:call:0x16/0x00: rows 12, quotes 12, items 32, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x16/0x10: rows 12, quotes 14, items 31, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x16/0x01: rows 11, quotes 13, items 39, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x16/0x11: rows 11, quotes 13, items 26, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x16/0x02: rows 6, quotes 7, items 19, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x03: rows 14, quotes 16, items 27, open 0, owed elsewhere 4, faults 0
+ibm-pc:call:0x16/0x05: rows 11, quotes 12, items 31, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x12: rows 10, quotes 11, items 40, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x13: rows 9, quotes 14, items 37, open 0, owed elsewhere 3, faults 0
+ibm-pc:call:0x16/0x14: rows 6, quotes 8, items 19, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x50: rows 4, quotes 5, items 22, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x50/0x00: rows 7, quotes 8, items 27, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x50/0x01: rows 5, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x51: rows 7, quotes 8, items 17, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0x55: rows 14, quotes 16, items 42, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0xDB: rows 3, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0xF0: rows 3, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0xF1: rows 3, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0xF2: rows 3, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x16/0xF5: rows 4, quotes 6, items 8, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x16/0xF6: rows 5, quotes 13, items 24, open 0, owed elsewhere 2, faults 0
+TOTAL entries 21, items 460, open 0, faults 0

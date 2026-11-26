@@ -1,0 +1,240 @@
+dictionary	entry	row	verdict	evidence
+bda	ibm-pc:memory:0040:0088	1	ok	870-871 title 'VIDEO (EGA/VGA) SWITCHES: [MCGA: reserved]' and Size BYTE carry every part
+bda	ibm-pc:memory:0040:0088	2	ok	876-877 give bits 7-4 feature-connector power-on state and 3-0 switches 4-1 (=0 on, =1 off)
+bda	ibm-pc:memory:0040:0088	3	ok	878-880: bit 4 of 0089h zero -> 350-line EGA if x3h/x9h, else 200-line CGA in 400-line double scan
+bda	ibm-pc:memory:0040:0088	4	ok	880 'VGA resets this byte to x9h after the mode set', verbatim
+bda	ibm-pc:memory:0040:0088	5	ok	885-896 list 00h-0Bh pairing MDA, CGA 40/80x25, EGA+old colour, EGA+ECD, EGA mono as pri/sec
+bda	ibm-pc:memory:0040:0088	6	ok	bios.h 117 names 0x488 with the comment 'EGA/VGA switches'
+bda	ibm-pc:memory:0040:0088	7	ok	bios.h 121-129 name 0x488 'KB_FLAG_2 (PCjr)' with bits 0-7; official region 869-911 never speaks of a PCjr keyboard flag
+bda	ibm-pc:memory:0040:0088	closed layout 869	ok	header separator line
+bda	ibm-pc:memory:0040:0088	closed see-also 872	ok	'SeeAlso: MEM 0040h:0087h,MEM 0040h:0089h' is a cross reference
+bda	ibm-pc:memory:0040:0088	closed layout 874-875	ok	'Bitfields for EGA/VGA Video switches' and its column header
+bda	ibm-pc:memory:0040:0088	closed see-also 881	ok	'See also note for 0040h:0089h.' is a cross reference
+bda	ibm-pc:memory:0040:0088	closed layout 883	ok	'(Table M0026)' labels the values table
+bda	ibm-pc:memory:0040:0088	closed layout 884	ok	'Values for EGA/VGA configuration switches:' is the table's caption
+bda	ibm-pc:memory:0040:0088	closed see-also 897	ok	'SeeAlso: #M0025' is a cross reference
+bda	ibm-pc:memory:0040:0088	closed layout 898	ok	second header separator line
+bda	ibm-pc:memory:0040:0088	closed version 899-910	ok	an Olivetti EGA card variant header, another product, closed version as the rule allows
+bda	ibm-pc:memory:0040:0088	closed see-also 911	ok	'SeeAlso: C000h:0000h Olivetti' is a cross reference
+bda	ibm-pc:memory:0040:0089	1	ok	913 'VIDEO (MCGA/VGA) - MODE-SET OPTION CONTROL' and 914 Size BYTE
+bda	ibm-pc:memory:0040:0089	2	ok	919-923 give bits 7,4 and 00/01/10/11 as 350/400-at-next-set/200/reserved
+bda	ibm-pc:memory:0040:0089	3	ok	924-926 say 'Apparently VGA BIOS mode set disregards bit 7' and uses 40h:88h when bit 4 is zero
+bda	ibm-pc:memory:0040:0089	4	ok	926-927 keep the hedge 'Presumably' and say bit 7 is reset to zero after the mode set
+bda	ibm-pc:memory:0040:0089	5	ok	928-929 give bit 6 display switching enabled and bit 5 reserved
+bda	ibm-pc:memory:0040:0089	6	ok	930-932 give bit 4 set 400-line, clear: VGA emulate EGA, MCGA emulate CGA digital 200 lines 8x8 text
+bda	ibm-pc:memory:0040:0089	7	ok	933 'this bit is set by the video mode set on VGA, unchanged on MCGA'
+bda	ibm-pc:memory:0040:0089	8	ok	934-936 give bit 3 palette loading disabled, 2 mono, 1 gray scale summing
+bda	ibm-pc:memory:0040:0089	9	ok	937-938 give bit 0 =1 if VGA active, MCGA reserved zero
+bda	ibm-pc:memory:0040:0089	10	ok	bios.h 118 names 0x489 'MCGA/VGA control'
+bda	ibm-pc:memory:0040:0089	closed layout 912	ok	header separator line
+bda	ibm-pc:memory:0040:0089	closed see-also 915	ok	'SeeAlso: MEM 0040h:0087h,MEM 0040h:0088h'
+bda	ibm-pc:memory:0040:0089	closed layout 917-918	ok	'Bitfields for Video mode-set option control' and the column header
+bda	ibm-pc:memory:0040:0089	closed version 939-948	ok	a Tseng ET4000 BIOS v3.00 note, another product, closed version as the rule allows
+bda	ibm-pc:memory:0040:008A	1	ok	950 'INDEX INTO DISPLAY COMBINATION CODE TBL' and 951 Size BYTE
+bda	ibm-pc:memory:0040:008A	2	ok	bios.h 119 names 0x48A 'MCGA/VGA Display Combination Code'
+bda	ibm-pc:memory:0040:008A	closed layout 949	ok	header separator line
+bda	ibm-pc:memory:0040:008A	closed see-also 952	ok	'SeeAlso: INT 10/AX=1A00h,#M0039'
+bda	ibm-pc:memory:0040:008B	1	ok	954-955 'PC, PCjr, PC/XT 11/8/82, Convertible - RESERVED' and Size 11 BYTEs
+bda	ibm-pc:memory:0040:008B	2	ok	957-958 'DISKETTE MEDIA CONTROL' and Size BYTE
+bda	ibm-pc:memory:0040:008B	3	ok	962-963 bits 7-6 with 00=500kbps,01=300,10=250,11=1Mbps
+bda	ibm-pc:memory:0040:008B	4	ok	964-965 bits 5-4 step rate 00=0Ch,01=0Dh,10=0Eh,11=0Ah
+bda	ibm-pc:memory:0040:008B	5	ok	966-967 bits 3-2 data rate at start, 1-0 reserved
+bda	ibm-pc:memory:0040:008B	6	ok	968 states the EHD BIOS note verbatim, negation included
+bda	ibm-pc:memory:0040:008B	7	ok	bios.h 131 names 0x48b BIOS_FLOPPY_MEDIA_CONTROL
+bda	ibm-pc:memory:0040:008B	closed layout 953	ok	first header separator line
+bda	ibm-pc:memory:0040:008B	closed layout 956	ok	second header separator line
+bda	ibm-pc:memory:0040:008B	closed layout 960-961	ok	'Bitfields for diskette media control' and column header
+bda	ibm-pc:memory:0040:008C	1	ok	970-971 'FIXED DISK - CONTROLLER STATUS [not XT]' and Size BYTE
+bda	ibm-pc:memory:0040:008C	2	ok	bios.h 132 names 0x48c BIOS_FIXED_DISK_CTRL_STATUS
+bda	ibm-pc:memory:0040:008C	closed layout 969	ok	header separator line
+bda	ibm-pc:memory:0040:008C	closed see-also 972	ok	'SeeAlso: MEM 0040h:008Dh,MEM 0040h:008Eh'
+bda	ibm-pc:memory:0040:008D	1	ok	974-975 'FIXED DISK - CONTROLLER ERROR STATUS [not XT]' and Size BYTE
+bda	ibm-pc:memory:0040:008D	2	ok	bios.h 133 names 0x48d BIOS_FIXED_DISK_CTRL_ERROR
+bda	ibm-pc:memory:0040:008D	closed layout 973	ok	header separator line
+bda	ibm-pc:memory:0040:008D	closed see-also 976	ok	'SeeAlso: MEM 0040h:008Ch,MEM 0040h:008Eh'
+bda	ibm-pc:memory:0040:008E	1	ok	978-979 'FIXED DISK - INTERRUPT CONTROL [not XT]' and Size BYTE
+bda	ibm-pc:memory:0040:008E	2	ok	980-981 say cleared to 00h at start, set to FFh by IRQ14 handler on completion
+bda	ibm-pc:memory:0040:008E	3	ok	bios.h 134 names 0x48e BIOS_FIXED_DISK_INT_CTRL
+bda	ibm-pc:memory:0040:008E	closed layout 977	ok	header separator line
+bda	ibm-pc:memory:0040:008E	closed see-also 982	ok	'SeeAlso: MEM 0040h:008Ch,MEM 0040h:008Dh,MEM 0040h:008Fh'
+bda	ibm-pc:memory:0040:008F	1	ok	984-985 'DISKETTE CONTROLLER INFORMATION [not XT]' and Size BYTE
+bda	ibm-pc:memory:0040:008F	2	ok	990-993 give bits 7-4 as the row states
+bda	ibm-pc:memory:0040:008F	3	ok	994-997 give bits 3-0 as the row states
+bda	ibm-pc:memory:0040:008F	4	ok	998 states the EHD BIOS note verbatim, negation included
+bda	ibm-pc:memory:0040:008F	5	ok	bios.h 135 names 0x48f BIOS_FLOPPY_CONTROLLER_INFORMATION
+bda	ibm-pc:memory:0040:008F	closed layout 983	ok	header separator line
+bda	ibm-pc:memory:0040:008F	closed see-also 986	ok	'SeeAlso: MEM 0040h:008Ch,MEM 0040h:008Dh,MEM 0040h:008Eh'
+bda	ibm-pc:memory:0040:008F	closed layout 988-989	ok	'Bitfields for diskette controller information' and column header
+bda	ibm-pc:memory:0040:0090	1	ok	1000-1001 'DISKETTE DRIVE 0 MEDIA STATE' and Size BYTE
+bda	ibm-pc:memory:0040:0090	2	ok	1006-1007 bits 7-6 data rate 00/01/10/11 = 500/300/250kbps/1Mbps
+bda	ibm-pc:memory:0040:0090	3	ok	1008-1010 bit 5 double stepping, 4 media type established, 3 supports 4MB media
+bda	ibm-pc:memory:0040:0090	4	ok	1011-1014 bits 2-0 on exit from BIOS with 000/001/010
+bda	ibm-pc:memory:0040:0090	5	ok	1015-1019 give 011/100/101/110/111 as the row states
+bda	ibm-pc:memory:0040:0090	6	ok	bios.h 136 names 0x490 BIOS_FLOPPY_DRIVE_0_MEDIA_STATE
+bda	ibm-pc:memory:0040:0090	closed layout 999	ok	header separator line
+bda	ibm-pc:memory:0040:0090	closed see-also 1002	ok	'SeeAlso: MEM 0040h:0091h'
+bda	ibm-pc:memory:0040:0090	closed layout 1004-1005	ok	'Bitfields for diskette drive media state' and column header
+bda	ibm-pc:memory:0040:0090	closed see-also 1020	ok	'SeeAlso: #M0031,#M0032'
+bda	ibm-pc:memory:0040:0091	1	ok	1022-1024 title, Size BYTE and SeeAlso 0090h #M0030 carry the shared bitfields
+bda	ibm-pc:memory:0040:0091	2	ok	bios.h 137 names 0x491 BIOS_FLOPPY_DRIVE_1_MEDIA_STATE
+bda	ibm-pc:memory:0040:0091	closed layout 1021	ok	header separator line
+bda	ibm-pc:memory:0040:0092	1	ok	1026-1028 title, Size BYTE and Note officially 'Drive 2 media state'
+bda	ibm-pc:memory:0040:0092	2	ok	1033-1035 give 7-3 see #M0030 and bits 2,1 as the row states
+bda	ibm-pc:memory:0040:0092	3	ok	1036 '=1 if drive has 80 tracks, =0 if 40 tracks'
+bda	ibm-pc:memory:0040:0092	4	ok	bios.h 138 names 0x492 BIOS_FLOPPY_DRIVE_0_MEDIA_STATE_AT_START
+bda	ibm-pc:memory:0040:0092	closed layout 1025	ok	header separator line
+bda	ibm-pc:memory:0040:0092	closed see-also 1029	ok	'SeeAlso: MEM 0040h:0093h DRIVE 1'
+bda	ibm-pc:memory:0040:0092	closed layout 1031-1032	ok	'Bitfields for diskette drive 0 media state at start of operation' and column header
+bda	ibm-pc:memory:0040:0092	closed see-also 1037	ok	'SeeAlso: #M0030,#M0032'
+bda	ibm-pc:memory:0040:0092	closed layout 1038	ok	second header separator line
+bda	ibm-pc:memory:0040:0092	closed version 1039-1041	ok	an Olivetti Quaderno interpretation of the address, another product, closed version
+bda	ibm-pc:memory:0040:0093	1	ok	1043-1045 title, Size BYTE and Note officially 'Drive 3 media state'
+bda	ibm-pc:memory:0040:0093	2	over	1050 says '(see #M0030)', not 'as at 0040h:0092h' (true around: rbil61:MEMORY.LST:1033 where 0092h's 7-3 also read #M0030)
+bda	ibm-pc:memory:0040:0093	3	ok	bios.h 139 names 0x493 BIOS_FLOPPY_DRIVE_1_MEDIA_STATE_AT_START
+bda	ibm-pc:memory:0040:0093	closed layout 1042	ok	header separator line
+bda	ibm-pc:memory:0040:0093	closed see-also 1046	ok	'SeeAlso: MEM 0040h:0092h DRIVE 0'
+bda	ibm-pc:memory:0040:0093	closed layout 1048-1049	ok	'Bitfields for diskette drive 1 media state at start of operation' and column header
+bda	ibm-pc:memory:0040:0093	closed version 1054-1057	ok	an HP 100LX/200LX interpretation of the address, another product, closed version
+bda	ibm-pc:memory:0040:0094	1	ok	1059-1060 'DISKETTE DRIVE 0 CURRENT TRACK NUMBER' and Size BYTE
+bda	ibm-pc:memory:0040:0094	2	ok	bios.h 140 names 0x494 BIOS_FLOPPY_DRIVE_0_CURRENT_TRACK
+bda	ibm-pc:memory:0040:0094	3	ok	floppy.cpp 2820 writes cylinder at BIOS_FLOPPY_DRIVE_0_CURRENT_TRACK + drive; region 1058-1061 speaks of no such write
+bda	ibm-pc:memory:0040:0094	closed layout 1058	ok	header separator line
+bda	ibm-pc:memory:0040:0094	closed see-also 1061	ok	'SeeAlso: MEM 0040h:0095h'
+bda	ibm-pc:memory:0040:0095	1	ok	1063-1064 'DISKETTE DRIVE 1 CURRENT TRACK NUMBER' and Size BYTE
+bda	ibm-pc:memory:0040:0095	2	ok	bios.h 141 names 0x495 BIOS_FLOPPP_DRIVE_1_CURRENT_TRACK
+bda	ibm-pc:memory:0040:0095	closed layout 1062	ok	header separator line
+bda	ibm-pc:memory:0040:0095	closed see-also 1065	ok	'SeeAlso: MEM 0040h:0094h'
+bda	ibm-pc:memory:0040:0096	1	ok	1067-1068 'KEYBOARD STATUS BYTE 1' and Size BYTE
+bda	ibm-pc:memory:0040:0096	2	ok	1073-1076 give bits 7-4 as the row states
+bda	ibm-pc:memory:0040:0096	3	ok	1077-1080 give bits 3-0 as the row states
+bda	ibm-pc:memory:0040:0096	4	ok	bios.h 143-151 give 0x496 and bit 0-7 names matching each document bit
+bda	ibm-pc:memory:0040:0096	closed layout 1066	ok	header separator line
+bda	ibm-pc:memory:0040:0096	closed see-also 1069	ok	'SeeAlso: MEM 0040h:0097h,INT 16/AH=11h'
+bda	ibm-pc:memory:0040:0096	closed layout 1071-1072	ok	'Bitfields for keyboard status byte 1' and column header
+bda	ibm-pc:memory:0040:0096	closed see-also 1081	ok	'SeeAlso: #M0034,#M0010'
+bda	ibm-pc:memory:0040:0097	1	ok	1083-1084 'KEYBOARD STATUS BYTE 2' and Size BYTE
+bda	ibm-pc:memory:0040:0097	2	ok	1089-1093 give bits 7-3 as the row states, 3 reserved must be zero
+bda	ibm-pc:memory:0040:0097	3	ok	1094-1096 give bits 2-0 as Caps/Num/Scroll Lock LED
+bda	ibm-pc:memory:0040:0097	4	ok	bios.h 153-161 give 0x497 as BIOS_KEYBOARD_LEDS and the LED bits; the row claims only the name
+bda	ibm-pc:memory:0040:0097	closed layout 1082	ok	header separator line
+bda	ibm-pc:memory:0040:0097	closed see-also 1085	ok	'SeeAlso: MEM 0040h:0096h,INT 16/AH=11h'
+bda	ibm-pc:memory:0040:0097	closed layout 1087-1088	ok	'Bitfields for keyboard status byte 2' and column header
+bda	ibm-pc:memory:0040:0097	closed see-also 1097	ok	'SeeAlso: #M0033,#M0010'
+bda	ibm-pc:memory:0040:0098	1	ok	1099-1101 give the pointer title, Size DWORD and the INT 15/AX=8300h note
+bda	ibm-pc:memory:0040:0098	2	ok	bios.h 163 names 0x498 BIOS_WAIT_FLAG_POINTER as a uint32_t FAR 16:16
+bda	ibm-pc:memory:0040:0098	3	over	the quote is a bare 'case 0x86' with the comment 'BIOS - WAIT (AT,PS)'; INT 15/AH=86h is not in it (true around: dosbox-x:src/ints/bios.cpp:6652,6705 INT15_Handler and its switch(reg_ah))
+bda	ibm-pc:memory:0040:0098	closed layout 1098	ok	header separator line
+bda	ibm-pc:memory:0040:0098	closed see-also 1102	ok	'SeeAlso: MEM 0040h:009Ch,INT 15/AH=83h,INT 15/AH=86h'
+bda	ibm-pc:memory:0040:009C	1	ok	1104-1105 'USER WAIT COUNT IN MICROSECONDS' and Size DWORD
+bda	ibm-pc:memory:0040:009C	2	ok	bios.h 164 names 0x49c BIOS_WAIT_FLAG_COUNT
+bda	ibm-pc:memory:0040:009C	3	ok	bios.cpp 2806-2816: on a timer interrupt while the flag is active, count>997 subtracts 997 else writes 0; region 1103-1106 speaks of no handler
+bda	ibm-pc:memory:0040:009C	closed layout 1103	ok	header separator line
+bda	ibm-pc:memory:0040:009C	closed see-also 1106	ok	'SeeAlso: MEM 0040h:0098h,MEM 0040h:00A0h,INT 15/AH=83h,INT 15/AH=86h'
+bda	ibm-pc:memory:0040:009F	1	ok	1108-1109 'HP 100LX/200LX - VIDEO ZOOM MODE' and Size BYTE
+bda	ibm-pc:memory:0040:009F	2	ok	1113-1118 give 02h,03h,80h,81h,82h,83h as the row states
+bda	ibm-pc:memory:0040:009F	3	ok	1119-1120 give 84h and 85h as 40x16 mono and color
+bda	ibm-pc:memory:0040:009F	4	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:009F	closed layout 1107	ok	header separator line
+bda	ibm-pc:memory:0040:009F	closed layout 1111-1112	ok	'(Table M0035)' and the values caption
+bda	ibm-pc:memory:0040:009F	closed see-also 1121	ok	'SeeAlso: INT 10/AH=D0h'
+bda	ibm-pc:memory:0040:00A0	1	ok	1123-1124 'TIMER2 ... WAIT ACTIVE FLAG' and Size BYTE
+bda	ibm-pc:memory:0040:00A0	2	ok	1129-1131 give bit 7 elapsed, 6-1 reserved, 0 INT 15/AH=86h occurred
+bda	ibm-pc:memory:0040:00A0	3	ok	bios.h 165 names 0x4a0 BIOS_WAIT_FLAG_ACTIVE
+bda	ibm-pc:memory:0040:00A0	4	ok	bios.cpp 2815-2819 write count 0 then BIOS_WAIT_FLAG_ACTIVE 0; region 1122-1131 speaks of no such write
+bda	ibm-pc:memory:0040:00A0	closed layout 1122	ok	header separator line
+bda	ibm-pc:memory:0040:00A0	closed see-also 1125	ok	'SeeAlso: MEM 0040h:009Ch,INT 15/AH=83h,INT 15/AH=86h'
+bda	ibm-pc:memory:0040:00A0	closed layout 1127-1128	ok	'Bitfields for Timer2 wait active flag' and column header
+bda	ibm-pc:memory:0040:00A1	1	ok	1133-1135 give the bit 5 title, Size BYTE and DEVICE=DXMA0MOD.SYS
+bda	ibm-pc:memory:0040:00A1	2	ok	bios.h 167 names 0x4a1 BIOS_LAN_BYTES uint8_t[7]
+bda	ibm-pc:memory:0040:00A1	3	ok	bios.cpp 6805-6814 point the wait pointer at RealMake(0,BIOS_WAIT_FLAG_TEMP) and bios.h 166 gives 0x4a1; region 1132-1135 speaks of no wait flag
+bda	ibm-pc:memory:0040:00A1	closed layout 1132	ok	header separator line
+bda	ibm-pc:memory:0040:00A2	1	ok	1137-1138 'RESERVED FOR NETWORK ADAPTERS' and Size 6 BYTEs
+bda	ibm-pc:memory:0040:00A2	2	ok	bios.h 167 gives 0x4a1 as BIOS_LAN_BYTES uint8_t[7]
+bda	ibm-pc:memory:0040:00A2	closed layout 1136	ok	header separator line
+bda	ibm-pc:memory:0040:00A4	1	ok	1140-1141 'PS/2 Mod 30 - SAVED FIXED DISK INTERRUPT VECTOR' and Size DWORD
+bda	ibm-pc:memory:0040:00A4	2	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00A4	closed layout 1139	ok	header separator line
+bda	ibm-pc:memory:0040:00A8	1	ok	1143-1144 'POINTER TO VIDEO SAVE POINTER TABLE' and Size DWORD
+bda	ibm-pc:memory:0040:00A8	2	ok	1149-1150 give 00h and 04h dwords, the 04h line carrying 'else 0 [EGA/VGA only]'
+bda	ibm-pc:memory:0040:00A8	3	ok	1151-1152 give 08h and 0Ch dwords, else 0
+bda	ibm-pc:memory:0040:00A8	4	ok	1153-1155 give 10h VGA-only must be valid, 14h and 18h reserved zero
+bda	ibm-pc:memory:0040:00A8	5	ok	1156 'table initially in ROM, copy to RAM to alter, then update 40h:A8h'
+bda	ibm-pc:memory:0040:00A8	6	ok	1160-1161 give 00h length including the word (1Ah) and 02h DCC table must be valid
+bda	ibm-pc:memory:0040:00A8	7	ok	1162-1166 give 06h, 0Ah and the three reserved zero offsets
+bda	ibm-pc:memory:0040:00A8	8	ok	1167 'table initially in ROM, copy to RAM to alter, then alter Save Ptr Table'
+bda	ibm-pc:memory:0040:00A8	9	ok	1171-1174 give 00h-03h as the row states
+bda	ibm-pc:memory:0040:00A8	10	ok	1175-1176 'Each pair of bytes gives a valid display combination, one display type per byte'
+bda	ibm-pc:memory:0040:00A8	11	ok	1180-1186 give 00h-06h as the row states
+bda	ibm-pc:memory:0040:00A8	12	ok	1187-1193 give 07h-0Ch and FFh as the row states
+bda	ibm-pc:memory:0040:00A8	13	ok	1198-1200 give 00h-03h, 04h-0Eh, 0Fh-10h with only 64kB
+bda	ibm-pc:memory:0040:00A8	14	ok	1201-1206 give 11h-12h, 13h-16h, 17h-19h VGA 400-line, 1Ah-1Ch VGA 11h-13h
+bda	ibm-pc:memory:0040:00A8	15	ok	1207-1208 '23 [EGA] or 29 [VGA] elements, each 64 bytes' in the above order
+bda	ibm-pc:memory:0040:00A8	16	ok	1212-1215 give 00h columns, 01h rows minus one, 02h height, 03h WORD buffer size
+bda	ibm-pc:memory:0040:00A8	17	ok	1216-1218 give 05h 4 BYTEs, 09h Misc Output, 0Ah 25 BYTEs CRTC 00h-18h
+bda	ibm-pc:memory:0040:00A8	18	ok	1219-1220 give 23h 20 BYTEs Attribute 00h-13h and 37h 9 BYTEs Graphics 00h-08h
+bda	ibm-pc:memory:0040:00A8	19	ok	1222-1225 give the MCGA guesswork, 16 R,G,B triplets and 11 elements of 32 bytes
+bda	ibm-pc:memory:0040:00A8	20	over	1235 gives 'Mode 11h' with no line count and no display type, so the pairing the sentence gives it is not in the lines
+bda	ibm-pc:memory:0040:00A8	21	ok	1241-1244 give the MCGA element fields 00h-03h
+bda	ibm-pc:memory:0040:00A8	22	ok	1245-1247 give 05h WORD ??? always zero, 07h 21 BYTEs, 1Ch PEL mask 3C6h
+bda	ibm-pc:memory:0040:00A8	23	ok	1248-1250 give 1Dh, 1Eh, 1Fh as the row states
+bda	ibm-pc:memory:0040:00A8	24	ok	1254-1255 give 00h 16 BYTEs palette 0-15 and 10h overscan
+bda	ibm-pc:memory:0040:00A8	25	ok	1256-1257 give 11h-FFh Reserved and the note that the registers were write-only
+bda	ibm-pc:memory:0040:00A8	26	ok	1258-1261 say the Dynamic Save Area is updated with the default values, not the User Profile ones
+bda	ibm-pc:memory:0040:00A8	27	ok	1265-1267 give 00h length, 01h bank, 02h WORD number normally 256
+bda	ibm-pc:memory:0040:00A8	28	ok	1268-1270 give 04h code, 06h DWORD ptr, 0Ah displayable rows FFh maximum
+bda	ibm-pc:memory:0040:00A8	29	ok	1271-1272 give 0Bh BYTEs and FFh end of array
+bda	ibm-pc:memory:0040:00A8	30	ok	1276-1278 give 00h length, 01h bank normally non-zero, 02h reserved
+bda	ibm-pc:memory:0040:00A8	31	ok	1279-1281 give 03h DWORD ptr and 07h BYTEs ended by FFh
+bda	ibm-pc:memory:0040:00A8	32	ok	1282-1283 'Authorities differ, some say same as first override above, but IBM says it is as shown above'
+bda	ibm-pc:memory:0040:00A8	33	ok	1287-1289 give 00h rows, 01h WORD length, 03h DWORD ptr
+bda	ibm-pc:memory:0040:00A8	34	ok	1290-1291 give 07h BYTEs and FFh end of array
+bda	ibm-pc:memory:0040:00A8	35	ok	1295-1297 give 00h underlining 01h/00h/FFh
+bda	ibm-pc:memory:0040:00A8	36	ok	1298-1301 give 01h reserved, 02h WORD reserved, 04h and 06h WORD with their ranges
+bda	ibm-pc:memory:0040:00A8	37	ok	1302-1303 give 08h DWORD ptr and 'Table is an array of BYTEs'
+bda	ibm-pc:memory:0040:00A8	38	ok	1304-1305 give 0Ch (0-256) and 0Eh (0-255)
+bda	ibm-pc:memory:0040:00A8	39	ok	1306-1307 give 10h DWORD ptr and 'Table is ??? triplets ??? of BYTEs???'
+bda	ibm-pc:memory:0040:00A8	40	ok	1308-1309 give 14h BYTEs and FFh end of array
+bda	ibm-pc:memory:0040:00A8	41	ok	bios.h 168 names 0x4a8 BIOS_VIDEO_SAVEPTR as uint32_t FAR 16:16
+bda	ibm-pc:memory:0040:00A8	closed layout 1142	ok	header separator line
+bda	ibm-pc:memory:0040:00A8	closed see-also 1145	ok	'SeeAlso: INT 10/AH=1Ch'
+bda	ibm-pc:memory:0040:00A8	closed layout 1147-1148	ok	'Format of Video Save Pointer Table' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1158-1159	ok	'Format of Secondary Video Save Pointer Table' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1169-1170	ok	'Format of Display Combination Code Table' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1178-1179	ok	'(Table M0040)' and the display-type values caption
+bda	ibm-pc:memory:0040:00A8	closed see-also 1194	ok	'SeeAlso: #M0039'
+bda	ibm-pc:memory:0040:00A8	closed layout 1196-1197	ok	'Format of Video Parameter Table' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1210-1211	ok	'Format of Video Parameter Table element' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1239-1240	ok	'Format of Video Parameter Table element [MCGA only]' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1252-1253	ok	'Format of Video Parameter Dynamic Save Area' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1263-1264	ok	'Format of Alphanumeric Character Set Override' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1274-1275	ok	'Format of Second Alphanumeric Character Set Override' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1285-1286	ok	'Format of Graphics Character Set Override' and column header
+bda	ibm-pc:memory:0040:00A8	closed layout 1293-1294	ok	'Format of User Palette Profile Table' and column header
+bda	ibm-pc:memory:0040:00AC	1	ok	1311-1312 'RESERVED' and Size 4 BYTEs
+bda	ibm-pc:memory:0040:00AC	2	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00AC	closed layout 1310	ok	header separator line
+bda	ibm-pc:memory:0040:00B0	1	ok	1314-1317 give the Phoenix 386 BIOS 1.10 10a title, Size BYTE and the Desc, with its hedge 'should'
+bda	ibm-pc:memory:0040:00B0	2	ok	1318 'also used for delaying when beeping due to full keyboard buffer'
+bda	ibm-pc:memory:0040:00B0	3	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00B0	closed layout 1313	ok	header separator line
+bda	ibm-pc:memory:0040:00B0	closed see-also 1319	ok	'SeeAlso: MEM 0040h:00ECh Dell,INT 15/AH=BCh'
+bda	ibm-pc:memory:0040:00B0	closed layout 1320	ok	second header separator line
+bda	ibm-pc:memory:0040:00B0	closed version 1321-1326	ok	a 3363 optical disk driver header at the same address, another product
+bda	ibm-pc:memory:0040:00B0	closed layout 1327	ok	third header separator line
+bda	ibm-pc:memory:0040:00B0	closed version 1328-1330	ok	a 1988 Phoenix 386 BIOS 1.10 03 header at the same address, another version
+bda	ibm-pc:memory:0040:00B4	1	ok	1332-1333 'RESERVED' and Size WORD
+bda	ibm-pc:memory:0040:00B4	2	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00B4	closed layout 1331	ok	header separator line
+bda	ibm-pc:memory:0040:00B5	1	over	1335-1336 give 'Dell 4xxDE' and Size BYTE but never the word flags; it is at 1338 'Bitfields for Dell 4xxDE flags' (true around: rbil61:MEMORY.LST:1338)
+bda	ibm-pc:memory:0040:00B5	2	ok	1340-1342 give bit 2 ??? related to disk drives, 5 page tables, 6 Weitek present
+bda	ibm-pc:memory:0040:00B5	3	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00B5	closed layout 1334	ok	header separator line
+bda	ibm-pc:memory:0040:00B5	closed layout 1338-1339	ok	'Bitfields for Dell 4xxDE flags' and column header
+bda	ibm-pc:memory:0040:00B5	closed layout 1343	ok	second header separator line
+bda	ibm-pc:memory:0040:00B5	closed version 1344-1354	ok	a Tandy BIOS data flags header at the same address, another product
+bda	ibm-pc:memory:0040:00B6	1	ok	1372-1373 'RESERVED FOR POST???' and Size 3 BYTEs; the row keeps the question marks
+bda	ibm-pc:memory:0040:00B6	2	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00B6	closed layout 1371	ok	header separator line
+bda	ibm-pc:memory:0040:00B9	1	ok	1375-1376 give '???' and Size 7 BYTEs, so the purpose is not given
+bda	ibm-pc:memory:0040:00B9	2	ok	bios.cpp 6320-6322 define bda and BDA(x) as bda + (x - 0x400)
+bda	ibm-pc:memory:0040:00B9	closed layout 1374	ok	header separator line

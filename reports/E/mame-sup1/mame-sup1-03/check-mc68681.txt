@@ -1,0 +1,29 @@
+mc68681:register:0x00:read: rows 3, quotes 3, items 19, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x00:write: rows 13, quotes 17, items 116, open 0, owed elsewhere 1, faults 0
+mc68681:register:0x01:read: rows 14, quotes 18, items 103, open 0, owed elsewhere 8, faults 0
+mc68681:register:0x01:write: rows 12, quotes 24, items 63, open 0, owed elsewhere 2, faults 0
+mc68681:register:0x02:read: rows 4, quotes 5, items 9, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x02:write: rows 41, quotes 49, items 157, open 0, owed elsewhere 3, faults 0
+mc68681:register:0x03:read: rows 3, quotes 3, items 29, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x03:write: rows 7, quotes 12, items 43, open 0, owed elsewhere 3, faults 0
+mc68681:register:0x0B:read: rows 3, quotes 3, items 29, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x0B:write: rows 5, quotes 5, items 30, open 0, owed elsewhere 3, faults 0
+mc68681:register:0x0A:write: rows 5, quotes 5, items 100, open 0, owed elsewhere 3, faults 0
+mc68681:register:0x08:read: rows 3, quotes 3, items 17, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x08:write: rows 7, quotes 7, items 82, open 0, owed elsewhere 1, faults 0
+mc68681:register:0x09:read: rows 2, quotes 2, items 11, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x0A:read: rows 3, quotes 3, items 3, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x09:write: rows 9, quotes 25, items 92, open 0, owed elsewhere 2, faults 0
+mc68681:register:0x04:read: rows 8, quotes 16, items 48, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x04:write: rows 12, quotes 17, items 110, open 0, owed elsewhere 3, faults 0
+mc68681:register:0x05:read: rows 18, quotes 18, items 165, open 0, owed elsewhere 1, faults 0
+mc68681:register:0x05:write: rows 3, quotes 3, items 68, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x06:read: rows 2, quotes 3, items 11, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x07:read: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x06:write: rows 2, quotes 2, items 5, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x07:write: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x0C:read: rows 5, quotes 8, items 13, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x0C:write: rows 2, quotes 2, items 3, open 0, owed elsewhere 0, faults 0
+mc68681:register:0x0D:read: rows 5, quotes 9, items 31, open 0, owed elsewhere 1, faults 0
+official: official lines 445, owned by an entry 445, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 27, items 1372, open 0, faults 0

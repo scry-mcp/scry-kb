@@ -1,0 +1,317 @@
+int2f	ibm-pc:call:0x2F/0x46/0x80	1	ok	INT2F.4680 installation check of Windows 3.0, L7095
+int2f	ibm-pc:call:0x2F/0x46/0x80	2	ok	AX=0000h for real/standard mode or DOSSHELL, L7097-7099
+int2f	ibm-pc:call:0x2F/0x46/0x80	3	ok	nonzero for no Windows/prior/enhanced, L7100-7101
+int2f	ibm-pc:call:0x2F/0x46/0x80	4	ok	Windows 3.1 check AX=160Ah, L7102-7103
+int2f	ibm-pc:call:0x2F/0x46/0x80	5	ok	dos_misc.cpp 309 switch(reg_ax) and 878 case 0x4680
+int2f	ibm-pc:call:0x2F/0x46/0x80	6	ok	differs: body 879-881 only comment 'Leave AX as 0x4680' and return true; no 0000h store
+int2f	ibm-pc:call:0x2F/0x46/0x80	agrees dosbox-x 3	ok	whole case 878-881 stores nothing; comment says AX stays 0x4680 (nonzero)
+int2f	ibm-pc:call:0x2F/0x4A/0x01	1	ok	L7259 DOS 5+ query free HMA space
+int2f	ibm-pc:call:0x2F/0x4A/0x01	2	ok	L7261 BX = bytes available in HMA
+int2f	ibm-pc:call:0x2F/0x4A/0x01	3	ok	L7261 (0000h if DOS not using HMA)
+int2f	ibm-pc:call:0x2F/0x4A/0x01	4	ok	L7262 ES:DI -> start of available HMA area
+int2f	ibm-pc:call:0x2F/0x4A/0x01	5	ok	L7262 FFFFh:FFFFh if not using HMA
+int2f	ibm-pc:call:0x2F/0x4A/0x01	6	ok	dos_misc.cpp 309 switch and 882 case 0x4a01
+int2f	ibm-pc:call:0x2F/0x4A/0x01	7	vs	sentence true (dos.cpp 207 DOS_HMA_LIMIT, 213 DOS_HMA_FREE_START: major<5 return 0) but official L7259 'INT 2F - DOS 5+' (row 1) speaks of the version, and the program sees the 'not using HMA' reply (BX=0, FFFF:FFFF, 885-891): not extra
+int2f	ibm-pc:call:0x2F/0x4A/0x01	agrees dosbox-x 3	ok	885-891 limit==0 sets reg_bx=0; dos.cpp 208 shows limit 0 when !DOS_IS_IN_HMA
+int2f	ibm-pc:call:0x2F/0x4A/0x01	agrees dosbox-x 5	ok	888-889 reg_di=0xFFFF, es=0xFFFF in same limit==0 branch; dos.cpp 208
+int2f	ibm-pc:call:0x2F/0x4A/0x01	agrees dosbox-x 4	ok	896-897 es=FFFF, di=(start+0x10)&0xFFFF; dos.cpp 216-222 start of allocator
+int2f	ibm-pc:call:0x2F/0x4A/0x01	agrees dosbox-x 2	ok	895 reg_bx=limit-start; dos.cpp 209 limit, 216-222 start
+int2f	ibm-pc:call:0x2F/0x4A/0x02	1	ok	L7267 DOS 5+ allocate HMA space
+int2f	ibm-pc:call:0x2F/0x4A/0x02	2	ok	L7269 BX = number of bytes
+int2f	ibm-pc:call:0x2F/0x4A/0x02	3	ok	L7270 ES:DI -> start of allocated block
+int2f	ibm-pc:call:0x2F/0x4A/0x02	4	ok	L7270 or FFFFh:FFFFh
+int2f	ibm-pc:call:0x2F/0x4A/0x02	5	ok	L7271 BX = bytes actually allocated
+int2f	ibm-pc:call:0x2F/0x4A/0x02	6	ok	L7271-7272 rounded up for DOS 5.0 and 6.0
+int2f	ibm-pc:call:0x2F/0x4A/0x02	7	ok	L7273 not valid unless DOS=HIGH
+int2f	ibm-pc:call:0x2F/0x4A/0x02	8	ok	dos_misc.cpp 309 and 901 case 0x4a02
+int2f	ibm-pc:call:0x2F/0x4A/0x02	9	ok	916-917 version.major<7 rounds reg_bx up to paragraph (major only, so all 5.x/6.x)
+int2f	ibm-pc:call:0x2F/0x4A/0x02	10	ok	dos.cpp 238,239,241 E_Exit on limit==0 / allocator==0 / >limit; no official line on it
+int2f	ibm-pc:call:0x2F/0x4A/0x02	agrees dosbox-x 2	ok	dos_misc 935 DOS_HMA_CLAIMED(reg_bx); dos.cpp 240 allocator += bytes
+int2f	ibm-pc:call:0x2F/0x4A/0x02	agrees dosbox-x 3	ok	930-931 di=(start+0x10)&0xFFFF, es=FFFF (start = DOS_HMA_FREE_START at 922, outside quote but named by comment 929)
+int2f	ibm-pc:call:0x2F/0x4A/0x02	agrees dosbox-x 4	ok	904-910 and 923-926 set di=FFFF, es=FFFF and return true
+int2f	ibm-pc:call:0x2F/0x4A/0x02	agrees dosbox-x 5	ok	906 and 923 reg_bx=0; 916-917 rounding of reg_bx; success leaves rounded reg_bx
+int2f	ibm-pc:call:0x2F/0x4A/0x10	1	ok	L7388 SMARTDRV v4.00+ install check and hit ratios (BX=0000h L7390 is key)
+int2f	ibm-pc:call:0x2F/0x4A/0x10	2	ok	L7391 CX = EBABh (v4.1+; see Note), and CX <> 0EDCh
+int2f	ibm-pc:call:0x2F/0x4A/0x10	3	ok	L7392 AX = BABEh if installed
+int2f	ibm-pc:call:0x2F/0x4A/0x10	4	ok	L7393 DX:BX = cache hits
+int2f	ibm-pc:call:0x2F/0x4A/0x10	5	ok	L7394 DI:SI = cache misses
+int2f	ibm-pc:call:0x2F/0x4A/0x10	6	ok	L7395 CX = dirty cache elements
+int2f	ibm-pc:call:0x2F/0x4A/0x10	7	ok	L7396 BP = version in BCD
+int2f	ibm-pc:call:0x2F/0x4A/0x10	8	ok	L7404 BAMBI / BABE
+int2f	ibm-pc:call:0x2F/0x4A/0x10	9	ok	L7430-7433 BUG note on DS
+int2f	ibm-pc:call:0x2F/0x4A/0x10	10	ok	dos_misc.cpp 309 and 937 case 0x4a10
+int2f	ibm-pc:call:0x2F/0x4A/0x10	11	ok	937-939 whole body is one LOG with CX=%04x and return true; no test of CX
+int2f	ibm-pc:call:0x2F/0x4A/0x10	12	ok	whole body 937-939 stores nothing in AX
+int2f	ibm-pc:call:0x2F/0x4A/0x10	13	ok	whole body stores no DX/BX
+int2f	ibm-pc:call:0x2F/0x4A/0x10	14	ok	whole body stores no DI/SI
+int2f	ibm-pc:call:0x2F/0x4A/0x10	15	ok	whole body stores no CX
+int2f	ibm-pc:call:0x2F/0x4A/0x10	16	ok	whole body stores no BP
+int2f	ibm-pc:call:0x2F/0x4A/0x10	17	ok	whole body stores no DS
+int2f	ibm-pc:call:0x2F/0x4A/0x10	18	ok	938-939 LOG 'Unhandled SMARTDRV call AX BX CX DX BP' then return true; no official line on it
+int2f	ibm-pc:call:0x2F/0x4A/0x11	1	ok	L7632 DBLSPACE.BIN GetVersion install check
+int2f	ibm-pc:call:0x2F/0x4A/0x11	2	ok	L7635
+int2f	ibm-pc:call:0x2F/0x4A/0x11	3	ok	L7636
+int2f	ibm-pc:call:0x2F/0x4A/0x11	4	ok	L7637
+int2f	ibm-pc:call:0x2F/0x4A/0x11	5	ok	L7638
+int2f	ibm-pc:call:0x2F/0x4A/0x11	6	ok	L7639
+int2f	ibm-pc:call:0x2F/0x4A/0x11	7	ok	L7640-7641
+int2f	ibm-pc:call:0x2F/0x4A/0x11	8	ok	L7642-7643
+int2f	ibm-pc:call:0x2F/0x4A/0x11	9	ok	L7646-7647
+int2f	ibm-pc:call:0x2F/0x4A/0x11	10	ok	dos_misc.cpp 309 and 940 case 0x4a11
+int2f	ibm-pc:call:0x2F/0x4A/0x11	11	ok	whole body 940-942 stores no AX
+int2f	ibm-pc:call:0x2F/0x4A/0x11	12	ok	stores no BX
+int2f	ibm-pc:call:0x2F/0x4A/0x11	13	ok	stores no CL
+int2f	ibm-pc:call:0x2F/0x4A/0x11	14	ok	stores no CH
+int2f	ibm-pc:call:0x2F/0x4A/0x11	15	ok	stores no DX
+int2f	ibm-pc:call:0x2F/0x4A/0x11	16	over	lines show only that DX is not stored (940-942); 'so bit 15 is not set' says a value of DX, which stays whatever the caller held
+int2f	ibm-pc:call:0x2F/0x4A/0x11	17	ok	941-942 LOG 'Unhandled DBLSPACE call' with AX BX CX DX BP, return true
+int2f	ibm-pc:call:0x2F/0x4A/0x16	1	ok	L7986 Windows95 OPEN BOOT LOG
+int2f	ibm-pc:call:0x2F/0x4A/0x16	2	ok	L7988-7991 status values
+int2f	ibm-pc:call:0x2F/0x4A/0x16	3	ok	L7992 BX destroyed
+int2f	ibm-pc:call:0x2F/0x4A/0x16	4	ok	dos_misc.cpp 309 and 943 case 0x4a16
+int2f	ibm-pc:call:0x2F/0x4A/0x16	5	ok	whole body 943-944 is 'return true'
+int2f	ibm-pc:call:0x2F/0x4A/0x16	6	ok	whole body 943-944 stores nothing in AX
+int2f	ibm-pc:call:0x2F/0x4A/0x17	1	ok	L7995 WRITE TO BOOT LOG
+int2f	ibm-pc:call:0x2F/0x4A/0x17	2	ok	L7997
+int2f	ibm-pc:call:0x2F/0x4A/0x17	3	ok	L7998
+int2f	ibm-pc:call:0x2F/0x4A/0x17	4	ok	L7998 must include CR-LF
+int2f	ibm-pc:call:0x2F/0x4A/0x17	5	ok	L7999-8002
+int2f	ibm-pc:call:0x2F/0x4A/0x17	6	ok	L8003 calls 4A21h code after writing
+int2f	ibm-pc:call:0x2F/0x4A/0x17	7	ok	dos_misc.cpp 309 and 945 case 0x4a17
+int2f	ibm-pc:call:0x2F/0x4A/0x17	8	ok	946-947 MEM_StrCopy then LOG_MSG("BOOTLOG: %s"); no file write
+int2f	ibm-pc:call:0x2F/0x4A/0x17	9	ok	946 MEM_StrCopy(...,name,255) and 947 log; CX not in body 945-948
+int2f	ibm-pc:call:0x2F/0x4A/0x17	10	ok	whole body 945-948 stores nothing in AX
+int2f	ibm-pc:call:0x2F/0x4A/0x17	11	ok	whole body 945-948 has no 4A21h call
+int2f	ibm-pc:call:0x2F/0x4A/0x17	agrees dosbox-x 3	ok	946 reads string at SegPhys(ds)+reg_dx and 947 logs it
+int2f	ibm-pc:call:0x2F/0x4A/0x18	1	ok	L8006 CLOSE BOOT LOG
+int2f	ibm-pc:call:0x2F/0x4A/0x18	2	ok	L8008-8011
+int2f	ibm-pc:call:0x2F/0x4A/0x18	3	ok	L8012 BX destroyed
+int2f	ibm-pc:call:0x2F/0x4A/0x18	4	ok	dos_misc.cpp 309 and 949 case 0x4a18
+int2f	ibm-pc:call:0x2F/0x4A/0x18	5	ok	whole body 949-950 is 'return true'
+int2f	ibm-pc:call:0x2F/0x4A/0x18	6	ok	whole body 949-950 stores nothing in AX
+int2f	ibm-pc:call:0x2F/0x4A/0x33	1	ok	L8041 CHECK MS-DOS VERSION 7
+int2f	ibm-pc:call:0x2F/0x4A/0x33	2	ok	L8043
+int2f	ibm-pc:call:0x2F/0x4A/0x33	3	ok	L8044
+int2f	ibm-pc:call:0x2F/0x4A/0x33	4	ok	L8045 (undoc)
+int2f	ibm-pc:call:0x2F/0x4A/0x33	5	ok	L8046 (undoc)
+int2f	ibm-pc:call:0x2F/0x4A/0x33	6	ok	L8047 (undoc) BH = ??? (0000h)
+int2f	ibm-pc:call:0x2F/0x4A/0x33	7	ok	L8048 (undoc) BL = ??? (0000h)
+int2f	ibm-pc:call:0x2F/0x4A/0x33	8	ok	L8049
+int2f	ibm-pc:call:0x2F/0x4A/0x33	9	ok	dos_misc.cpp 309 and 951 case 0x4a33
+int2f	ibm-pc:call:0x2F/0x4A/0x33	10	ok	branch 952-955 stores only reg_ax
+int2f	ibm-pc:call:0x2F/0x4A/0x33	11	ok	branch 952-955 stores only reg_ax
+int2f	ibm-pc:call:0x2F/0x4A/0x33	12	ok	branch 952-955 stores only reg_ax
+int2f	ibm-pc:call:0x2F/0x4A/0x33	13	ok	branch 952-955 stores only reg_ax
+int2f	ibm-pc:call:0x2F/0x4A/0x33	14	over	951-958 show AX untouched and 'return false', not 'passing the call on' (true around: src/dos/dos_misc.cpp:99-102, INT2F_Handler tries the next handler on false); also AX staying 0x4A33 matches row 8 ('usually 4A33h'), so only the pass-on is a difference
+int2f	ibm-pc:call:0x2F/0x4A/0x33	agrees dosbox-x 2	agrees-no	953-954 store AX=0 but do only part of row 2: the '7.00 and later' condition is line 952 'if (dos.version.major > 6)', not cited
+int2f	ibm-pc:call:0x2F/0xB8/0x00	1	ok	L5295 NETWORK INSTALLATION CHECK
+int2f	ibm-pc:call:0x2F/0xB8/0x00	2	ok	L5297-5298 AL 00h not installed
+int2f	ibm-pc:call:0x2F/0xB8/0x00	3	ok	L5297, L5299 nonzero installed
+int2f	ibm-pc:call:0x2F/0xB8/0x00	4	over	quoted L5300 and L5304 give the flag layout but not 'When AL is nonzero' (true around: rbil61:INTERRUP.M 5297-5300)
+int2f	ibm-pc:call:0x2F/0xB8/0x00	5	over	same: quoted L5300-5303, L5305 do not say 'When AL is nonzero' (true around: rbil61:INTERRUP.M 5297-5300)
+int2f	ibm-pc:call:0x2F/0xB8/0x00	6	ok	L5300 (test in this order!)
+int2f	ibm-pc:call:0x2F/0xB8/0x00	7	ok	dos_misc.cpp 309 and 869 case 0xb800
+int2f	ibm-pc:call:0x2F/0xB8/0x00	8	ok	870 'if (!enable_network_redirector) return false;' then stores at 871-872; no official line speaks of it
+int2f	ibm-pc:call:0x2F/0xB8/0x00	9	ok	873 break, 958 return false; no official line speaks of it
+int2f	ibm-pc:call:0x2F/0xB8/0x00	10	vs	872 reg_bx = 8 stores bits 6,2,7,1 clear: row 5 only defines what those bits are, so nothing here differs from it; fits an agrees closed on the store (a bit's purpose is the document's)
+int2f	ibm-pc:call:0x2F/0xB8/0x00	agrees dosbox-x 2	agrees-no	870 only shows 'return false' with no store; AL=00h is not in the lines (it is the low byte of AX=B800h that case 0xb800 on line 869 selected), so the row's value is not shown
+int2f	ibm-pc:call:0x2F/0xB8/0x00	agrees dosbox-x 3	ok	871 reg_al = 1 (Installed)
+int2f	ibm-pc:call:0x2F/0xB8/0x00	agrees dosbox-x 4	ok	872 reg_bx = 8 with comment 'Bit 3 - redirector'
+int2f	ibm-pc:call:0x2F/0xB8/0x09	1	ok	L5404 LANtastic, NetWare Lite GET VERSION
+int2f	ibm-pc:call:0x2F/0xB8/0x09	2	ok	L5406
+int2f	ibm-pc:call:0x2F/0xB8/0x09	3	ok	L5407
+int2f	ibm-pc:call:0x2F/0xB8/0x09	4	ok	dos_misc.cpp 309 and 874 case 0xb809
+int2f	ibm-pc:call:0x2F/0xB8/0x09	5	ok	875 'if (!enable_network_redirector) return false;' then store at 876; no official line speaks of it
+int2f	ibm-pc:call:0x2F/0xB8/0x09	6	ok	877 break, 958 return false
+int2f	ibm-pc:call:0x2F/0xB8/0x09	agrees dosbox-x 2	ok	876 reg_ax = 0x0201, AH=02
+int2f	ibm-pc:call:0x2F/0xB8/0x09	agrees dosbox-x 3	ok	876 reg_ax = 0x0201, AL=01
+int2f	ibm-pc:call:0x2F/0x43/0x00	1	ok	L5946 XMS v2+ INSTALLATION CHECK
+int2f	ibm-pc:call:0x2F/0x43/0x00	2	ok	L5948
+int2f	ibm-pc:call:0x2F/0x43/0x00	3	ok	L5949
+int2f	ibm-pc:call:0x2F/0x43/0x00	4	ok	L5950-5951
+int2f	ibm-pc:call:0x2F/0x43/0x00	5	ok	L5952-5953
+int2f	ibm-pc:call:0x2F/0x43/0x00	6	ok	xms.cpp 396 switch and 397 case 0x4300
+int2f	ibm-pc:call:0x2F/0x43/0x00	7	vs	sentence is right (397-399: reg_al=0x80; return true) but a program sees a fixed answer AL=80h where the row says 'not 80h': that is differs, not absent
+int2f	ibm-pc:call:0x2F/0x43/0x00	agrees dosbox-x 2	ok	xms.cpp 398 reg_al=0x80
+int2f	ibm-pc:call:0x2F/0x43/0x10	1	ok	L5989 XMS v2+ GET DRIVER ADDRESS
+int2f	ibm-pc:call:0x2F/0x43/0x10	2	ok	L5991 ES:BX -> driver entry point
+int2f	ibm-pc:call:0x2F/0x43/0x10	3	ok	xms.cpp 396 and 400 case 0x4310
+int2f	ibm-pc:call:0x2F/0x43/0x10	agrees dosbox-x 2	ok	401-402 es:bx = xms_callback seg:off
+int2f	ibm-pc:call:0x2F/0x15/0x00	1	ok	L5883 CD-ROM INSTALLATION CHECK (BX=0000h L5885)
+int2f	ibm-pc:call:0x2F/0x15/0x00	2	ok	L5886
+int2f	ibm-pc:call:0x2F/0x15/0x00	3	ok	L5887
+int2f	ibm-pc:call:0x2F/0x15/0x00	4	ok	L5888 AX = 15FFh (Novell DOS 7 NWCDEX only!)
+int2f	ibm-pc:call:0x2F/0x15/0x00	5	ok	L5889-5890
+int2f	ibm-pc:call:0x2F/0x15/0x00	6	ok	dos_mscdex.cpp 1488 switch and 1489 case 0x1500
+int2f	ibm-pc:call:0x2F/0x15/0x00	7	ok	1482 'if (reg_ah!=0x15) return false' and 1483 'rootDriverHeaderSeg==0 return false'; no official line speaks of it
+int2f	ibm-pc:call:0x2F/0x15/0x00	8	ok	1491 'if (reg_bx>0) reg_cx = GetFirstDrive();' no CX store otherwise
+int2f	ibm-pc:call:0x2F/0x15/0x00	9	ok	1492 reg_al = 0xff unconditional, AH stays 0x15 of case 0x1500
+int2f	ibm-pc:call:0x2F/0x15/0x00	agrees dosbox-x 2	ok	1490 reg_bx = GetNumDrives()
+int2f	ibm-pc:call:0x2F/0x15/0x01	1	ok	L5986 GET DRIVE DEVICE LIST
+int2f	ibm-pc:call:0x2F/0x15/0x01	2	ok	L5988 ES:BX -> buffer
+int2f	ibm-pc:call:0x2F/0x15/0x01	3	ok	L5988 5 bytes per drive letter
+int2f	ibm-pc:call:0x2F/0x15/0x01	4	ok	L5989-5990 BYTE subunit number in driver
+int2f	ibm-pc:call:0x2F/0x15/0x01	5	ok	L5989, L5991 DWORD address of device driver header
+int2f	ibm-pc:call:0x2F/0x15/0x01	6	ok	dos_mscdex.cpp 1488 and 1494 case 0x1501
+int2f	ibm-pc:call:0x2F/0x15/0x01	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx); used as buffer at 632-634 (source 1494-1496 calls GetDriverInfo(data))
+int2f	ibm-pc:call:0x2F/0x15/0x01	agrees dosbox-x 4	ok	632 mem_writeb(data,(uint8_t)i) // subunit, per drive in loop 631
+int2f	ibm-pc:call:0x2F/0x15/0x01	agrees dosbox-x 5	ok	633 mem_writed(data+1,RealMake(rootDriverHeaderSeg,0))
+int2f	ibm-pc:call:0x2F/0x15/0x01	agrees dosbox-x 3	ok	631-634 loop per drive, data+=5
+int2f	ibm-pc:call:0x2F/0x15/0x02	1	ok	L5996 GET COPYRIGHT FILE NAME
+int2f	ibm-pc:call:0x2F/0x15/0x02	2	ok	L5998 ES:BX -> buffer for copyright name
+int2f	ibm-pc:call:0x2F/0x15/0x02	3	ok	L5998 38-byte buffer
+int2f	ibm-pc:call:0x2F/0x15/0x02	4	ok	L5999 CX = drive number (0=A:)
+int2f	ibm-pc:call:0x2F/0x15/0x02	5	ok	L6000-6001
+int2f	ibm-pc:call:0x2F/0x15/0x02	6	ok	L6002
+int2f	ibm-pc:call:0x2F/0x15/0x02	7	ok	dos_mscdex.cpp 1488 and 1497 case 0x1502
+int2f	ibm-pc:call:0x2F/0x15/0x02	8	over	line 1500 shows the pos argument 702+(reg_al-2)*37 but not that it is an offset 'of the volume descriptor' (true around: dos_mscdex.cpp:778-791, GetFileName reads ReadVTOC's buffer at ptoc+offset+pos)
+int2f	ibm-pc:call:0x2F/0x15/0x02	9	ok	786-791 scan len<37 stop at 0 or 0x20, copy len, mem_writeb(data+len,0)
+int2f	ibm-pc:call:0x2F/0x15/0x02	10	over	'(15)' is not in the lines: 1501 names DOSERR_INVALID_DRIVE only (true around: include/dos_inc.h:461 '#define DOSERR_INVALID_DRIVE 15'); the rest holds (1500-1503, 783-784, 793)
+int2f	ibm-pc:call:0x2F/0x15/0x02	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx), passed at 1500
+int2f	ibm-pc:call:0x2F/0x15/0x02	agrees dosbox-x 4	ok	1500 reg_cx passed as drive to GetFileName
+int2f	ibm-pc:call:0x2F/0x15/0x02	agrees dosbox-x 3	ok	790-791 copy name (len<=37 by 786) and 0 terminator into data: 38 bytes
+int2f	ibm-pc:call:0x2F/0x15/0x02	unfollowed dosbox-x 6	unfollowed-no	line 1487 'CALLBACK_SCF(false); // carry flag cleared for all functions (undocumented); only set on error' itself says CF is cleared: an agrees through a call that writes
+int2f	ibm-pc:call:0x2F/0x15/0x03	1	ok	L6005 GET ABSTRACT FILE NAME
+int2f	ibm-pc:call:0x2F/0x15/0x03	2	ok	L6007
+int2f	ibm-pc:call:0x2F/0x15/0x03	3	ok	L6007 38-byte buffer for abstract name
+int2f	ibm-pc:call:0x2F/0x15/0x03	4	ok	L6008
+int2f	ibm-pc:call:0x2F/0x15/0x03	5	ok	L6009-6010
+int2f	ibm-pc:call:0x2F/0x15/0x03	6	ok	L6011
+int2f	ibm-pc:call:0x2F/0x15/0x03	7	ok	1488 and 1498 case 0x1503
+int2f	ibm-pc:call:0x2F/0x15/0x03	8	over	line 1500 shows the pos argument (702+37=739 for AL=3) but not 'of the volume descriptor' (true around: dos_mscdex.cpp:778-791)
+int2f	ibm-pc:call:0x2F/0x15/0x03	9	vs	1500-1503 set CF and AX=DOSERR_INVALID_DRIVE when GetFileName is false: the constant is 15 = 000Fh (include/dos_inc.h:461) so nothing shown departs from row 5; '(15)' is also not in the lines
+int2f	ibm-pc:call:0x2F/0x15/0x03	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx)
+int2f	ibm-pc:call:0x2F/0x15/0x03	agrees dosbox-x 4	ok	1500 reg_cx passed as drive
+int2f	ibm-pc:call:0x2F/0x15/0x03	unfollowed dosbox-x 3	ok	1500 GetFileName call, body owned by entry 0x15/0x02; line shows nothing of the buffer
+int2f	ibm-pc:call:0x2F/0x15/0x03	unfollowed dosbox-x 6	unfollowed-no	line 1487 CALLBACK_SCF(false) with its own comment 'carry flag cleared for all functions' establishes CF clear
+int2f	ibm-pc:call:0x2F/0x15/0x04	1	ok	L6014 GET BIBLIOGRAPHIC DOC FILE NAME
+int2f	ibm-pc:call:0x2F/0x15/0x04	2	ok	L6016
+int2f	ibm-pc:call:0x2F/0x15/0x04	3	ok	L6016 38-byte buffer
+int2f	ibm-pc:call:0x2F/0x15/0x04	4	ok	L6017
+int2f	ibm-pc:call:0x2F/0x15/0x04	5	ok	L6018-6019
+int2f	ibm-pc:call:0x2F/0x15/0x04	6	ok	L6020
+int2f	ibm-pc:call:0x2F/0x15/0x04	7	ok	1488 and 1499 case 0x1504
+int2f	ibm-pc:call:0x2F/0x15/0x04	8	over	line 1500 shows the pos argument (702+74=776 for AL=4) but not 'of the volume descriptor' (true around: dos_mscdex.cpp:778-791)
+int2f	ibm-pc:call:0x2F/0x15/0x04	9	vs	same as 0x1503 row 9: CF and AX=DOSERR_INVALID_DRIVE (15 = 000Fh) show no departure from row 5; '(15)' not in the lines
+int2f	ibm-pc:call:0x2F/0x15/0x04	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx)
+int2f	ibm-pc:call:0x2F/0x15/0x04	agrees dosbox-x 4	ok	1500 reg_cx passed as drive
+int2f	ibm-pc:call:0x2F/0x15/0x04	unfollowed dosbox-x 3	ok	1500 GetFileName call, body owned by entry 0x15/0x02
+int2f	ibm-pc:call:0x2F/0x15/0x04	unfollowed dosbox-x 6	unfollowed-no	line 1487 CALLBACK_SCF(false) with its own comment establishes CF clear
+int2f	ibm-pc:call:0x2F/0x15/0x05	1	over	L6023 says only 'READ VTOC'; the expansion 'volume table of contents' and the word 'entry' are not in the line
+int2f	ibm-pc:call:0x2F/0x15/0x05	2	ok	L6025 ES:BX -> 2048-byte buffer
+int2f	ibm-pc:call:0x2F/0x15/0x05	3	ok	L6025
+int2f	ibm-pc:call:0x2F/0x15/0x05	4	ok	L6026
+int2f	ibm-pc:call:0x2F/0x15/0x05	5	ok	L6027
+int2f	ibm-pc:call:0x2F/0x15/0x05	6	ok	L6028
+int2f	ibm-pc:call:0x2F/0x15/0x05	7	ok	L6029
+int2f	ibm-pc:call:0x2F/0x15/0x05	8	ok	L6030
+int2f	ibm-pc:call:0x2F/0x15/0x05	9	ok	L6031
+int2f	ibm-pc:call:0x2F/0x15/0x05	10	ok	1488 and 1505 case 0x1505
+int2f	ibm-pc:call:0x2F/0x15/0x05	11	over	739-741 show fs_base+16u+volume, but 'plus DX' needs 1507 (ReadVTOC(reg_cx,reg_dx,...)) which is not cited (true around: dos_mscdex.cpp:733,1507)
+int2f	ibm-pc:call:0x2F/0x15/0x05	12	over	742 and 752 store DOSERR_DRIVE_NOT_READY / DOSERR_FORMAT_INVALID in error, but 21 and 11 (include/dos_inc.h:456,466), 'AX' (1508 reg_ax = error) and 'CD001 at offset 1' (746 MEM_BlockRead(data + 1,...)) are not in the cited lines
+int2f	ibm-pc:call:0x2F/0x15/0x05	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx)
+int2f	ibm-pc:call:0x2F/0x15/0x05	unfollowed dosbox-x 3	ok	741 ReadSectors(...,data) is the engine call; the line shows nothing of 2048 bytes
+int2f	ibm-pc:call:0x2F/0x15/0x05	agrees dosbox-x 4	ok	1507 reg_cx is passed to ReadVTOC as drive
+int2f	ibm-pc:call:0x2F/0x15/0x05	unfollowed dosbox-x 6	unfollowed-no	1509 'if (!success) CALLBACK_SCF(true);' calls the carry writer under the error condition: an agrees through a call that writes
+int2f	ibm-pc:call:0x2F/0x15/0x05	unfollowed dosbox-x 8	unfollowed-no	1487 CALLBACK_SCF(false) with its own comment 'carry flag cleared for all functions' establishes CF clear
+int2f	ibm-pc:call:0x2F/0x15/0x05	agrees dosbox-x 9	ok	756-757 error = type==1 ? 1 : type==0xFF ? 0xFF : 0 and 1508 reg_ax = error
+int2f	ibm-pc:call:0x2F/0x15/0x06	1	ok	L6035 TURN DEBUGGING ON
+int2f	ibm-pc:call:0x2F/0x15/0x06	2	ok	L6037
+int2f	ibm-pc:call:0x2F/0x15/0x06	3	ok	L6038
+int2f	ibm-pc:call:0x2F/0x15/0x06	4	ok	L6036-6039 whole region has no Return line
+int2f	ibm-pc:call:0x2F/0x15/0x06	5	ok	1488, 1512 case 0x1506 falling into 1513 case 0x1507
+int2f	ibm-pc:call:0x2F/0x15/0x06	6	ok	1512-1515 comment 'not functional in production MSCDEX' then break
+int2f	ibm-pc:call:0x2F/0x15/0x06	7	ok	whole body 1512-1515 reads no BX
+int2f	ibm-pc:call:0x2F/0x15/0x06	agrees dosbox-x 4	ok	whole body 1512-1515 stores nothing
+int2f	ibm-pc:call:0x2F/0x15/0x07	1	ok	L6041 TURN DEBUGGING OFF
+int2f	ibm-pc:call:0x2F/0x15/0x07	2	ok	L6043
+int2f	ibm-pc:call:0x2F/0x15/0x07	3	ok	L6044
+int2f	ibm-pc:call:0x2F/0x15/0x07	4	ok	L6042-6045 whole region has no Return line
+int2f	ibm-pc:call:0x2F/0x15/0x07	5	ok	1488, 1513 case 0x1507 shares body 1514-1515
+int2f	ibm-pc:call:0x2F/0x15/0x07	6	ok	1513-1515 comment and break
+int2f	ibm-pc:call:0x2F/0x15/0x07	7	ok	whole body 1513-1515 reads no BX
+int2f	ibm-pc:call:0x2F/0x15/0x07	agrees dosbox-x 4	ok	whole body 1513-1515 stores nothing
+int2f	ibm-pc:call:0x2F/0x15/0x08	1	ok	L6047 ABSOLUTE DISK READ
+int2f	ibm-pc:call:0x2F/0x15/0x08	2	ok	L6047, L6049 buffer, L6052 sectors to read
+int2f	ibm-pc:call:0x2F/0x15/0x08	3	ok	L6049
+int2f	ibm-pc:call:0x2F/0x15/0x08	4	ok	L6050
+int2f	ibm-pc:call:0x2F/0x15/0x08	5	ok	L6051
+int2f	ibm-pc:call:0x2F/0x15/0x08	6	ok	L6052
+int2f	ibm-pc:call:0x2F/0x15/0x08	7	ok	L6053
+int2f	ibm-pc:call:0x2F/0x15/0x08	8	ok	L6054
+int2f	ibm-pc:call:0x2F/0x15/0x08	9	ok	L6055
+int2f	ibm-pc:call:0x2F/0x15/0x08	10	ok	1488 and 1516 case 0x1508
+int2f	ibm-pc:call:0x2F/0x15/0x08	11	ok	1518-1519 on ReadSectors true: reg_ax = 0; no official line speaks of AX on success
+int2f	ibm-pc:call:0x2F/0x15/0x08	12	over	1520-1524 show reg_ax = DOSERR_INVALID_DRIVE and the 'possibly DOSERR_DRIVE_NOT_READY' comment, but '(15)' and 'never 0x15' need the constants (true around: include/dos_inc.h:461,466)
+int2f	ibm-pc:call:0x2F/0x15/0x08	agrees dosbox-x 3	ok	1485 data = PhysMake(SegValue(es),reg_bx)
+int2f	ibm-pc:call:0x2F/0x15/0x08	unfollowed dosbox-x 2	ok	1518 ReadSectors is an engine call; the line shows nothing of the read into the buffer
+int2f	ibm-pc:call:0x2F/0x15/0x08	agrees dosbox-x 5	ok	1517 sector = (si<<16)+di, passed at 1518
+int2f	ibm-pc:call:0x2F/0x15/0x08	agrees dosbox-x 4	ok	1518 reg_cx passed to ReadSectors
+int2f	ibm-pc:call:0x2F/0x15/0x08	agrees dosbox-x 6	ok	1518 reg_dx passed to ReadSectors
+int2f	ibm-pc:call:0x2F/0x15/0x08	unfollowed dosbox-x 7	ok	1523 CALLBACK_SCF(true) alone does not show it is the error path (the else on 1520 is not cited)
+int2f	ibm-pc:call:0x2F/0x15/0x08	unfollowed dosbox-x 9	unfollowed-no	1487 CALLBACK_SCF(false) with its own comment 'carry flag cleared for all functions' establishes CF clear
+int2f	ibm-pc:call:0x2F/0x15/0x09	1	ok	L6060 ABSOLUTE DISK WRITE
+int2f	ibm-pc:call:0x2F/0x15/0x09	2	ok	L6062
+int2f	ibm-pc:call:0x2F/0x15/0x09	3	ok	L6063
+int2f	ibm-pc:call:0x2F/0x15/0x09	4	ok	L6064
+int2f	ibm-pc:call:0x2F/0x15/0x09	5	ok	L6065
+int2f	ibm-pc:call:0x2F/0x15/0x09	6	ok	L6066-6067
+int2f	ibm-pc:call:0x2F/0x15/0x09	7	ok	L6066-6067
+int2f	ibm-pc:call:0x2F/0x15/0x09	8	ok	L6061-6068 whole region has no Return line
+int2f	ibm-pc:call:0x2F/0x15/0x09	9	ok	1488 and 1527 case 0x1509
+int2f	ibm-pc:call:0x2F/0x15/0x09	10	ok	whole body 1527-1530 reads no ES/BX
+int2f	ibm-pc:call:0x2F/0x15/0x09	11	ok	whole body reads no CX
+int2f	ibm-pc:call:0x2F/0x15/0x09	12	ok	whole body reads no SI/DI
+int2f	ibm-pc:call:0x2F/0x15/0x09	13	ok	whole body reads no DX
+int2f	ibm-pc:call:0x2F/0x15/0x09	14	over	'(1)' is not in 1528-1529 (names DOSERR_FUNCTION_NUMBER_INVALID only; true around: include/dos_inc.h:446)
+int2f	ibm-pc:call:0x2F/0x15/0x09	agrees dosbox-x 6	ok	1528-1529 refuse with an error and CF set; case comment 1527 'not supported'
+int2f	ibm-pc:call:0x2F/0x15/0x0A	1	ok	L6070 RESERVED
+int2f	ibm-pc:call:0x2F/0x15/0x0A	2	ok	L6070-6071 whole region has no Return line
+int2f	ibm-pc:call:0x2F/0x15/0x0A	3	ok	1488 and 1531 case 0x150A
+int2f	ibm-pc:call:0x2F/0x15/0x0A	agrees dosbox-x 2	ok	whole body 1531-1532 is a break
+int2f	ibm-pc:call:0x2F/0x15/0x0B	1	over	L6073 reads 'CD-ROM v2.00+ - DRIVE CHECK'; 'MSCDEX' is not in the line
+int2f	ibm-pc:call:0x2F/0x15/0x0B	2	ok	L6075
+int2f	ibm-pc:call:0x2F/0x15/0x0B	3	ok	L6076
+int2f	ibm-pc:call:0x2F/0x15/0x0B	4	ok	L6077-6078
+int2f	ibm-pc:call:0x2F/0x15/0x0B	5	ok	L6077, L6079
+int2f	ibm-pc:call:0x2F/0x15/0x0B	6	ok	1488 and 1533 case 0x150B
+int2f	ibm-pc:call:0x2F/0x15/0x0B	agrees dosbox-x 2	ok	1534 reg_cx passed to IsValidDrive
+int2f	ibm-pc:call:0x2F/0x15/0x0B	agrees dosbox-x 3	ok	1535 reg_bx = 0xADAD
+int2f	ibm-pc:call:0x2F/0x15/0x0B	agrees dosbox-x 4	ok	1534 ternary gives 0x0000 when not valid; 379-380 IsValidDrive false when no drive matches
+int2f	ibm-pc:call:0x2F/0x15/0x0B	agrees dosbox-x 5	ok	1534 0x5ad8 when valid; 379-380 true on a match
+int2f	ibm-pc:call:0x2F/0x15/0x0C	1	ok	L6082 'CD-ROM v2.00+ - GET MSCDEX.EXE VERSION'
+int2f	ibm-pc:call:0x2F/0x15/0x0C	2	ok	L6085
+int2f	ibm-pc:call:0x2F/0x15/0x0C	3	ok	L6086
+int2f	ibm-pc:call:0x2F/0x15/0x0C	4	ok	L6087-6088
+int2f	ibm-pc:call:0x2F/0x15/0x0C	5	ok	1488 and 1537 case 0x150C
+int2f	ibm-pc:call:0x2F/0x15/0x0C	agrees dosbox-x 2	ok	1538 reg_bx = GetVersion(); 280 (MSCDEX_VERSION_HIGH<<8)+MSCDEX_VERSION_LOW puts HIGH in BH
+int2f	ibm-pc:call:0x2F/0x15/0x0C	agrees dosbox-x 3	ok	1538 and 280 put MSCDEX_VERSION_LOW in BL
+int2f	ibm-pc:call:0x2F/0x15/0x0D	1	over	L6098 reads 'CD-ROM v2.00+ - GET CD-ROM DRIVE LETTERS'; 'MSCDEX' is not in the line
+int2f	ibm-pc:call:0x2F/0x15/0x0D	2	ok	L6100
+int2f	ibm-pc:call:0x2F/0x15/0x0D	3	ok	L6100 1 byte per drive
+int2f	ibm-pc:call:0x2F/0x15/0x0D	4	ok	L6101
+int2f	ibm-pc:call:0x2F/0x15/0x0D	5	ok	L6101-6102
+int2f	ibm-pc:call:0x2F/0x15/0x0D	6	ok	1488 and 1540 case 0x150D
+int2f	ibm-pc:call:0x2F/0x15/0x0D	agrees dosbox-x 2	ok	1485 data = PhysMake(SegValue(es),reg_bx)
+int2f	ibm-pc:call:0x2F/0x15/0x0D	agrees dosbox-x 4	ok	373 mem_writeb(data+i,dinfo[i].drive) for each drive
+int2f	ibm-pc:call:0x2F/0x15/0x0D	agrees dosbox-x 3	ok	373 one byte data+i per drive
+int2f	ibm-pc:call:0x2F/0x15/0x0E	1	over	L6105 reads 'CD-ROM v2.00+ - GET/SET VOLUME DESCRIPTOR PREFERENCE'; 'MSCDEX' is not in the line
+int2f	ibm-pc:call:0x2F/0x15/0x0E	2	ok	L6107, L6108, L6111
+int2f	ibm-pc:call:0x2F/0x15/0x0E	3	over	quoted L6109 'DX = 0000h' does not say 'for the get subfunction' (true around: rbil61:INTERRUP.K 6107-6111, layout under 00h get)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	4	over	quoted L6110 does not say 'for the get subfunction' (true around: rbil61:INTERRUP.K 6107-6111)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	5	over	quoted L6112-6114 do not say 'for the set subfunction' (true around: rbil61:INTERRUP.K 6111-6114)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	6	over	quoted L6115-6116 do not say 'for the set subfunction' (true around: rbil61:INTERRUP.K 6111-6116)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	7	ok	L6117
+int2f	ibm-pc:call:0x2F/0x15/0x0E	8	ok	L6118
+int2f	ibm-pc:call:0x2F/0x15/0x0E	9	ok	L6119
+int2f	ibm-pc:call:0x2F/0x15/0x0E	10	ok	L6120
+int2f	ibm-pc:call:0x2F/0x15/0x0E	11	ok	1488 and 1543 case 0x150E
+int2f	ibm-pc:call:0x2F/0x15/0x0E	12	over	1545-1554 show the branches, but 'AX=1' is not in the lines (1551 names DOSERR_FUNCTION_NUMBER_INVALID; true around: include/dos_inc.h:446)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	13	ok	1545-1548 get branch only assigns reg_dx = 0x100
+int2f	ibm-pc:call:0x2F/0x15/0x0E	14	over	1550-1553 show 'if (reg_dh != 1)' error path, but 'AX=1' is not in the lines (true around: include/dos_inc.h:446)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	15	ok	1548-1554 set branch compares reg_dh only; reg_dl absent
+int2f	ibm-pc:call:0x2F/0x15/0x0E	agrees dosbox-x 4	agrees-no	1547 alone is a store of constant 0x100 with comment '// preference?'; the get condition (1545-1546) is not cited and a fixed constant is not shown to be 'the preference settings' (the source hedges with '?')
+int2f	ibm-pc:call:0x2F/0x15/0x0E	agrees dosbox-x 7	ok	1544 reg_cx handed to IsValidDrive
+int2f	ibm-pc:call:0x2F/0x15/0x0E	agrees dosbox-x 9	agrees-no	1551, 1555, 1559 store DOSERR_FUNCTION_NUMBER_INVALID / DOSERR_INVALID_DRIVE by name; the row's values 1 and 15 are not in the lines (include/dos_inc.h:446,461, uncited)
+int2f	ibm-pc:call:0x2F/0x15/0x0E	unfollowed dosbox-x 8	ok	1552, 1556, 1560 bare CALLBACK_SCF(true) calls: the error conditions are on other uncited lines
+int2f	ibm-pc:call:0x2F/0x15/0x0E	unfollowed dosbox-x 10	unfollowed-no	1487 CALLBACK_SCF(false) with its own comment 'carry flag cleared for all functions' establishes CF clear

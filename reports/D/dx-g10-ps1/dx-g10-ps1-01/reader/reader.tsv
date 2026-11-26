@@ -1,0 +1,71 @@
+ps1_sound	ps1:register:0x200	row 0	ok	14607 read returns input ADC latch, 14610 write goes to output DAC FIFO; carries both
+ps1_sound	ps1:register:0x200	row 1	ok	14607-14609 read returns the ADC latch and clears the ADC Data Ready bit
+ps1_sound	ps1:register:0x200	row 2	ok	14610 write puts data into the FIFO for the output DAC
+ps1_sound	ps1:register:0x200	row 3	ok	14611-14612 when the FIFO is empty the data reaches the DAC on the next timer overflow
+ps1_sound	ps1:register:0x200	row S1	ok	236-239 return ps1.Command and clear FIFO_READ_AVAILABLE; 173 stores Command only at 0x202; 53 gives 0x10
+ps1_sound	ps1:register:0x200	row S3	ok	305-308 read FIFO[pos>>FRAC], advance pos by Adder; 186-188 Adder derives from the divisor
+ps1_sound	ps1:register:0x200	agrees dosbox-x 2	ok	159-167 append data to FIFO at WRIndex while the FIFO is not full
+ps1_sound	ps1:register:0x200	closed dosbox-x:src/hardware/ps1_sound.cpp 155 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x200	closed dosbox-x:src/hardware/ps1_sound.cpp 234 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x202	row 1	ok	14650 default value for the port is 00H after a RESET
+ps1_sound	ps1:register:0x202	row 2	ok	14642 ADR bit 4; 14655-14657 read only, ADC data latched, a 0x200 read resets it
+ps1_sound	ps1:register:0x202	row 3	ok	14643 FF bit 3; 14658-14659 FIFO full, further writes lose data
+ps1_sound	ps1:register:0x202	row 4	ok	14644 FE bit 2; 14660 bit 2 indicates the FIFO is empty
+ps1_sound	ps1:register:0x202	row 5	ok	14644-14645 modem audio 0 disabled 1 enabled; 14660-14661 a write controls the enable
+ps1_sound	ps1:register:0x202	row 6	ok	14646 read column of bit 1 is Almost Empty Int
+ps1_sound	ps1:register:0x202	row 7	ok	14662-14663 the interrupt flag is cleared by writing a 0 then a 1
+ps1_sound	ps1:register:0x202	row 8	ok	14640-14641 JIE bit 5 0/1; 14654 bit 5 enables interrupts from the joystick
+ps1_sound	ps1:register:0x202	row 9	ok	14640 read column of bit 5 is Joystick Int
+ps1_sound	ps1:register:0x202	row 10	ok	14638-14639 0 manual joystick, 1 auto mode; 14652 selects the trigger mode
+ps1_sound	ps1:register:0x202	row 11	ok	14652-14653 a read reads the value of the RINO bit
+ps1_sound	ps1:register:0x202	row 12	ok	14664-14665 bit 0 enables generation from the three internal sources; 14648-14649
+ps1_sound	ps1:register:0x202	row 13	ok	14651 reserves bit 7 and RINO/RIN1/ROUT; 14637-14638 give bit 7 to RIN1 and bit 6 to RINO
+ps1_sound	ps1:register:0x202	row S2	ok	245 returns ps1.Status = CalcStatus(); 94 starts from FIFO_IRQ, 95-110 from Pending
+ps1_sound	ps1:register:0x202	row S5	ok	whole 0x202 write case 171-181 acts only on bits 0-1 (174); bit 2 is never used
+ps1_sound	ps1:register:0x202	row S6	ok	98-100 set 0x02 when Pending < 128 bytes and Command&3 == 3; 56 defines 0x02
+ps1_sound	ps1:register:0x202	row S7	ok	173-174 store the byte and set CanTriggerIRQ on bits 0-1; the case clears no flag
+ps1_sound	ps1:register:0x202	row S8	ok	171-181 no use of bit 5 (0x20) in the case
+ps1_sound	ps1:register:0x202	row S9	ok	93-113 build the status with no 0x20 bit
+ps1_sound	ps1:register:0x202	row S10	vs	should be absent row 10: the whole 0x202 write case (171-181) ignores bit 6 and nothing observable replaces the selection; bits 2 and 5 get absent over the same body (S5, S8)
+ps1_sound	ps1:register:0x202	row S11	ok	93-113 build the status and set no bit 6 (0x40, RINO)
+ps1_sound	ps1:register:0x202	row S12	ok	173-174 data & 3 arms on bit 0 or bit 1
+ps1_sound	ps1:register:0x202	row SX	vs	not extra: datasheet 14655-14657 and 0x200 row 1 speak of a 0x200 read clearing bit 4 (0x10), so the second half names a subject the document has (already differs row 1 in S1)
+ps1_sound	ps1:register:0x202	row S2b	ok	94 carries FIFO_IRQ, 95-110 set the FIFO flags from Pending, 112 returns
+ps1_sound	ps1:register:0x202	agrees dosbox-x 4	ok	94-97 set FIFO_EMPTY (0x04) when !ps1.Pending
+ps1_sound	ps1:register:0x202	agrees dosbox-x 3	ok	101-105 set FIFO_FULL (0x08) when Pending > (FIFOSIZE-1)<<FRAC
+ps1_sound	ps1:register:0x202	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14635-14636 as layout	ok	table header MSB LSB / Bit Read Write
+ps1_sound	ps1:register:0x202	closed dosbox-x:src/hardware/ps1_sound.cpp 106-111 as dead	ok	FIFO_NEARLY_FULL and FIFO_HALF_FULL are 0x00 at 50-51, so both stores change nothing
+ps1_sound	ps1:register:0x202	closed dosbox-x:src/hardware/ps1_sound.cpp 155 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x202	closed dosbox-x:src/hardware/ps1_sound.cpp 234 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x203	row 1	ok	14678 timer clocked at a 1-microsecond rate
+ps1_sound	ps1:register:0x203	row 2	ok	14670 read column is FIFO Timer, the write column Timer Reload Value
+ps1_sound	ps1:register:0x203	row 3	ok	14680 the timer is used for both ADC and DAC timing
+ps1_sound	ps1:register:0x203	row 2w	ok	14670 write column Timer Reload Value; 14679-14680 the port controls the reload value
+ps1_sound	ps1:register:0x203	row S2	ok	185-186 store Divisor and Rate = DAC_CLOCK/(data+1); 34 DAC_CLOCK is 1000000
+ps1_sound	ps1:register:0x203	row S2b	ok	198-205 activate IRQ 7 when NEARLY_EMPTY and CanTriggerIRQ; 174 set CanTriggerIRQ on bits 0-1
+ps1_sound	ps1:register:0x203	row S2r	ok	250-252 return ps1.Divisor; 185 Divisor = data
+ps1_sound	ps1:register:0x203	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14668-14669 as layout	ok	table header MSB LSB / Bit Read Write
+ps1_sound	ps1:register:0x203	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14671-14677 as layout	ok	the T6..T0 bit rows of the same table
+ps1_sound	ps1:register:0x203	closed dosbox-x:src/hardware/ps1_sound.cpp 189-197 as dead	ok	the body 190-197 of the rate cap is entirely commented out
+ps1_sound	ps1:register:0x203	closed dosbox-x:src/hardware/ps1_sound.cpp 155 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x203	closed dosbox-x:src/hardware/ps1_sound.cpp 234 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x204	row 0	ok	14692 read the X position of Stick A; 14692-14693 a write controls the almost empty register
+ps1_sound	ps1:register:0x204	row 1	ok	14692 this port is used to read the X position of Stick A
+ps1_sound	ps1:register:0x204	row 2	ok	14693-14695 0 gives 0 bytes left, 1 gives 4 bytes, and so on
+ps1_sound	ps1:register:0x204	row S1	ok	257-259 default:break then return 0xFF
+ps1_sound	ps1:register:0x204	row S2	ok	210-212 store the byte in Unknown and PS1DAC_Reset(true) when !data
+ps1_sound	ps1:register:0x204	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14682-14683 as layout	ok	table header MSB LSB / Read Write
+ps1_sound	ps1:register:0x204	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14684-14691 as layout	ok	the bit rows of the 204H table
+ps1_sound	ps1:register:0x204	closed dosbox-x:src/hardware/ps1_sound.cpp 155 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x205	row 0	ok	14438 205H writes to the sound generator; 14782 read the Y position of Stick A
+ps1_sound	ps1:register:0x205	row 1	ok	14437-14438 three voices plus noise, write only, 205H writes to it
+ps1_sound	ps1:register:0x205	row 2	ok	14782 this port is used to read the Y position of Stick A
+ps1_sound	ps1:register:0x205	row S2	ok	253-256 cases 0x0205 and 0x0206 return 0 (Bush Buck detection)
+ps1_sound	ps1:register:0x205	unfollowed dosbox-x 1	ok	214-219 hand the byte to ps1_sn->write, the sn76496 engine the callee table leaves unfollowed
+ps1_sound	ps1:register:0x205	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14436 as layout	ok	section heading Sound Generator
+ps1_sound	ps1:register:0x205	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14772-14781 as layout	ok	the bit rows of the 205H read table
+ps1_sound	ps1:register:0x205	closed dosbox-x:src/hardware/ps1_sound.cpp 155 as structure	ok	switch(port)
+ps1_sound	ps1:register:0x206	row 1	ok	14794 this port is used to read the X position of Stick B
+ps1_sound	ps1:register:0x206	row 2	ok	14786-14793 write column Reserved on all eight bits
+ps1_sound	ps1:register:0x206	row S1	ok	253-256 cases 0x0205 and 0x0206 return 0 (Bush Buck detection)
+ps1_sound	ps1:register:0x206	closed datasheet:IBM-PS1-Technical-Reference-57F1970.raw.txt 14784-14785 as layout	ok	table header MSB LSB / Bit Read Write

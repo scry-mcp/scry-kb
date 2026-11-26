@@ -1,0 +1,1 @@
+int2f rc=0 TOTAL entries 58, items 1925, open 0, faults 0

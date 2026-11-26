@@ -1,0 +1,10 @@
+ins8250:register:0x00: rows 13, quotes 19, items 117, open 0, owed elsewhere 19, faults 0
+ins8250:register:0x01: rows 11, quotes 12, items 58, open 0, owed elsewhere 3, faults 0
+ins8250:register:0x02: rows 21, quotes 46, items 184, open 0, owed elsewhere 11, faults 0
+ins8250:register:0x03: rows 13, quotes 14, items 102, open 0, owed elsewhere 4, faults 0
+ins8250:register:0x04: rows 19, quotes 28, items 128, open 0, owed elsewhere 10, faults 0
+ins8250:register:0x05: rows 36, quotes 62, items 126, open 0, owed elsewhere 2, faults 0
+ins8250:register:0x06: rows 20, quotes 29, items 115, open 0, owed elsewhere 1, faults 0
+ins8250:register:0x07: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+official: official lines 318, owned by an entry 318, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 838, open 0, faults 0

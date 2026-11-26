@@ -1,0 +1,123 @@
+ym2610	ym2610:register:0x21	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x21	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x21	agrees mame 1	ok	store only via ymfm_opn.cpp:2036,ymfm_fm.ipp:1417,ymfm_opn.cpp:172-173; row says only that $21 is Test
+ym2610	ym2610:register:0x22	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	6	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x22	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x22	agrees mame 3	ok	ymfm_opn.h:194-195 reads D3 (lfo_enable) and D2-0 (lfo_rate); D7-4 read by no accessor; ym2610 uses opna_registers (ymfm_opn.h:650) so IsOpnA is true
+ym2610	ym2610:register:0x22	agrees mame 4	ok	ymfm_opn.cpp:214-216 table built from the manual's frequencies, indexed by lfo_rate() at 221
+ym2610	ym2610:register:0x22	agrees mame 6	ok	ymfm_opn.cpp:202-212 off path zeroes counter, 217 counts when enabled
+ym2610	ym2610:register:0x24	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x24	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x24	agrees mame 1	ok	store + ymfm_opn.h:196 timer_a_value takes 0x24 as the 8 upper bits
+ym2610	ym2610:register:0x25	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x25	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x25	agrees mame 1	ok	store + ymfm_opn.h:196 takes 2 low bits of 0x25
+ym2610	ym2610:register:0x26	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x26	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x26	agrees mame 1	ok	store + ymfm_opn.h:197 timer_b_value byte(0x26,0,8)
+ym2610	ym2610:register:0x30..0x3F	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x30..0x3F	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x30..0x3F	agrees mame 1	ok	store + ymfm_opn.h:221-222 detune bits 6-4, multiple bits 3-0
+ym2610	ym2610:register:0x40..0x4F	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x40..0x4F	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x40..0x4F	agrees mame 1	ok	store + ymfm_opn.h:223 total level 7 bits
+ym2610	ym2610:register:0x50..0x5F	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x50..0x5F	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x50..0x5F	agrees mame 1	ok	store + ymfm_opn.h:224-225 KS bits 7-6, AR bits 4-0
+ym2610	ym2610:register:0x60..0x6F	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x60..0x6F	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x60..0x6F	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x60..0x6F	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x60..0x6F	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x60..0x6F	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x60..0x6F	agrees mame 3	ok	ymfm_opn.h:226-227 AM at D7, decay rate D4-0; D6-5 unread
+ym2610	ym2610:register:0x60..0x6F	agrees mame 4	ok	ymfm_opn.h:226 op_decay_rate byte(0x60,0,5)
+ym2610	ym2610:register:0x60..0x6F	agrees mame 5	ok	ymfm_opn.h:227 op_lfo_am_enable byte(0x60,7,1)
+ym2610	ym2610:register:0x11	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x11	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x11	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x11	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x11	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x11	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte (address&0x0f=1)
+ym2610	ym2610:register:0x11	agrees mame 3	ok	ymfm_adpcm.h:278-279 pan_left=bit7, pan_right=bit6 of regdata[1]
+ym2610	ym2610:register:0x11	agrees mame 4	ok	ymfm_adpcm.cpp:543-544; NumOutputs==1 arm is not the chip's case: ymfm_opn.cpp:2190 outputs into the 2-output m_last_fm
+ym2610	ym2610:register:0x11	agrees mame 5	ok	ymfm_adpcm.cpp:545-546
+ym2610	ym2610:register:0x12..0x13	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x12..0x13	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x12..0x13	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x12..0x13	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x12..0x13	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x12..0x13	agrees mame 2	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x12..0x13	agrees mame 4	ok	ymfm_adpcm.h:284 start()=regdata[2]|regdata[3]<<8; h:374 latch uses start<<address_shift(); address_shift returns 8 via ctor arg (ymfm_opn.cpp:1854, ymfm_adpcm.cpp:658-659): low byte zero = fix level
+ym2610	ym2610:register:0x16..0x17	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x16..0x17	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x16..0x17	101	ok	ymfm_adpcm.h:286 prescale()=regdata[6]|bits2-0 of regdata[7]<<8; store lines shown; differs from the unlabelled doc cell
+ym2610	ym2610:register:0x18	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x18	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x18	101	ok	ymfm_adpcm.h:287 cpudata()=regdata[8]; store lines shown
+ym2610	ym2610:register:0x18	102	over	sentence says START is set; lines show m_regs.execute() (true around: ymfm_adpcm.h:272 execute()=bit7 of reg 0, the START bit of $10 per the 0x10 entry); the rest (record and external clear, set_reset_status(0,STATUS_BRDY)) is shown
+ym2610	ym2610:register:0x1B	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1B	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1B	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1B	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1B	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x1B	agrees mame 3	ok	ymfm_adpcm.h:289 level() returns all 8 bits of regdata[0x0b]
+ym2610	ym2610:register:0x1B	agrees mame 4	ok	ymfm_adpcm.cpp:540 output multiplied by level(), so all ones is the largest factor
+ym2610	ym2610:register:0x1C	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1C	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1C	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1C	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x1C	agrees mame 1	ok	ymfm_opn.cpp:2025-2032 is the 0x1C handler, comment 1C: EOS flag reset
+ym2610	ym2610:register:0x1C	agrees mame 3	agrees-no	lines show only m_flag_mask=~data&0xbf (D6 excluded); no cited line shows D7 is the ADPCM-B flag or D5-0 the ADPCM-A flags (true around: ymfm_opn.cpp:2030-2031 bit7 clears adpcm_b EOS; 2174 adpcm_a.clock(0x3f); 2182-2183 live_eos mirrored into bits 7 and 6)
+ym2610	ym2610:register:0x1C	agrees mame 4	agrees-no	does more than the row: 2029 and 2031 also clear the latched m_eos_status/ADPCM-B EOS on a written 1, not only mask the read (1942); no extra note says so
+ym2610	ym2610:register:0x0D	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x0D	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x0D	agrees mame 1	ok	ymfm_opn.cpp:2008-2012 sends 0x00-0x0D to SSG, ymfm_ssg.h:127-130 CON=bit3 ATT=bit2 ALT=bit1 HLD=bit0
+ym2610	ym2610:register:0x0D	101	ok	ymfm_ssg.cpp:260-262 override takes the write and returns; 268-270 regnum==0x0d sets m_envelope_state=0; the document's lines (663-665) do not speak of it
+ym2610	ym2610:register:0x28	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x28	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x28	agrees mame 1	ok	ymfm_opn.cpp:176-184 channel from bits 1-0 (+bit2*3), opmask bits 7-4, bit3 unread; ymfm_fm.ipp:1423 keyonoff
+ym2610	ym2610:register:0x27	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x27	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x27	agrees mame 1	ok	ymfm_opn.h:198-205 mode bits 7-6, reset B/A 5-4, enable B/A 3-2, load B/A 1-0; ymfm_fm.ipp:1567 stores via REG_MODE
+ym2610	ym2610:register:0x27	101	ok	ymfm_fm.ipp:1405-1408 returns after ymfm_sync_mode_write; ymfm_mame.h:62-65,147 synchronize then engine_mode_write; ymfm_fm.ipp:1560-1567 stores
+ym2610	ym2610:register:0x10	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	6	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	7	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	8	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x10	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x10	agrees mame 3	ok	ymfm_adpcm.h:272,275,277 execute=bit7, repeat=bit4, resetflag=bit0
+ym2610	ym2610:register:0x10	agrees mame 6	ok	ymfm_adpcm.cpp:497-499,516-518 repeat re-latches start address (h:374)
+ym2610	ym2610:register:0x10	agrees mame 7	ok	ymfm_adpcm.cpp:593-602 on execute() resets state and sets PLAYING flags
+ym2610	ym2610:register:0x10	101	ok	ymfm_opn.cpp:2021-2022 (data|0x20)&~0x40 and its comment; ymfm_adpcm.h:273-274 record=bit6 external=bit5
+ym2610	ym2610:register:0x10	102	ok	ymfm_adpcm.cpp:576-579 resetflag branch: its comment says it stops playback and holds output without clearing the visible playing flag; call clears INTERNAL_PLAYING only
+ym2610	ym2610:register:0x19..0x1A	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x19..0x1A	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x19..0x1A	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x19..0x1A	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x19..0x1A	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x19..0x1A	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x19..0x1A	agrees mame 2	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x19..0x1A	agrees mame 4	ok	ymfm_adpcm.h:288 delta_n()=regdata[9]|regdata[0xa]<<8
+ym2610	ym2610:register:0x19..0x1A	101	ok	ymfm_adpcm.cpp:459-465 adds delta_n to 16-bit position, returns below 0x10000, else consumes a nibble; ymfm_opn.cpp:2176-2177 clocked every cycle
+ym2610	ym2610:register:0x14..0x15	1	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x14..0x15	2	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x14..0x15	3	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x14..0x15	4	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x14..0x15	5	ok	datasheet lines quoted say it
+ym2610	ym2610:register:0x14..0x15	agrees mame 1	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x14..0x15	agrees mame 2	ok	write chain ymfm_opn.cpp:2023/2036 -> regs.write -> m_regdata[index]=data stores the byte
+ym2610	ym2610:register:0x14..0x15	agrees mame 4	agrees-no	lines show end()=regdata[4]|regdata[5]<<8 and a constant shift of 8, but none uses end() as address bits 23-8 (true around: ymfm_adpcm.cpp:691-692 unitaddr=curaddress>>shift compared with end())
+ym2610	ym2610:register:0x14..0x15	101	over	'8 here' rests on ymfm_opn.cpp:1854 alone: that line does not show the 8 is the address shift (true around: ymfm_adpcm.cpp:390-391,843-847, 658-659); and 'stops' is not shown, the cited body only returns true (true around: ymfm_adpcm.cpp:672-675 comment 'returns true if the end is hit')
+ym2610	ym2610:register:0x0E..0x0F	101	ok	ymfm_opn.cpp:1921-1925 read_data branch <0x10 sets result=0xff, comment I/O ports not supported
+ym2610	ym2610:register:0x0E..0x0F	102	ok	ymfm_opn.cpp:2013-2016 empty branch with the comment
+ym2610	ym2610:register:0x0E..0x0F	103	ok	ymfm_ssg.h:106 REGISTERS=0x10, 131-132 io_a_data/io_b_data read regdata[0x0e]/[0x0f]

@@ -1,0 +1,18 @@
+k054539:register:0x00..0x02:write: rows 2, quotes 10, items 1, open 0, owed elsewhere 0, faults 0
+k054539:register:0x03:write: rows 2, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+k054539:register:0x04:write: rows 2, quotes 5, items 3, open 0, owed elsewhere 0, faults 0
+k054539:register:0x05:write: rows 2, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+k054539:register:0x06..0x07:write: rows 2, quotes 3, items 2, open 0, owed elsewhere 0, faults 0
+k054539:register:0x08..0x0A:write: rows 2, quotes 7, items 2, open 0, owed elsewhere 0, faults 0
+k054539:register:0x0C..0x0E:write: rows 4, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+k054539:register:0x200:write: rows 4, quotes 17, items 12, open 0, owed elsewhere 0, faults 0
+k054539:register:0x201:write: rows 2, quotes 7, items 4, open 0, owed elsewhere 0, faults 0
+k054539:register:0x13F:write: rows 2, quotes 6, items 7, open 0, owed elsewhere 1, faults 0
+k054539:register:0x214:write: rows 3, quotes 8, items 14, open 0, owed elsewhere 0, faults 0
+k054539:register:0x215:write: rows 2, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+k054539:register:0x227:write: rows 3, quotes 3, items 10, open 0, owed elsewhere 4, faults 0
+k054539:register:0x22C:write: rows 3, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+k054539:register:0x22D:write: rows 3, quotes 9, items 24, open 0, owed elsewhere 1, faults 0
+k054539:register:0x22E:write: rows 2, quotes 5, items 5, open 0, owed elsewhere 0, faults 0
+k054539:register:0x22F:write: rows 3, quotes 9, items 6, open 0, owed elsewhere 1, faults 0
+TOTAL entries 17, items 127, open 0, faults 0

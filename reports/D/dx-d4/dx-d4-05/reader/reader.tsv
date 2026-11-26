@@ -1,0 +1,140 @@
+ports	ibm-pc:port:0x200..0x2FF	1	ok	Redeclares PORT 0200-02FF (uPW48) and the 20x-2Fx DIP range; the 8748/8749 wording matches.
+ports	ibm-pc:port:0x200..0x2FF	2	ok	0200-0203 is the 8255 and 0208-020B the "??? (all showing zeros)" device; matches.
+ports	ibm-pc:port:0x200..0x2FF	P	ok	iohandler.cpp 183-184,58-60,239 show the iolen-1 path to IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x200..0x2FF	Q	ok	iohandler.cpp 245-246,298,62-66 show the iolen-1 path to an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x200..0x2FF	E	over	The addresses 0220h-0223h/0228h and 0224h-022Fh need base=sbbase=220, which no cited line shows (true around: src/hardware/adlib.cpp 1631; src/hardware/sblaster.cpp 4124,4155).
+ports	ibm-pc:port:0x200..0x2FF	F	ok	Same blocked path plus line 533 casting to uint8_t, giving 0xFF.
+ports	ibm-pc:port:0x200..0x2FF	G	ok	Same blocked write path, empty body, stores nothing.
+ports	ibm-pc:port:0x238..0x23F	1	ok	Line 1284 says PORT 0238-023F, COM port addresses on the UniRAM card by c't.
+ports	ibm-pc:port:0x238..0x23F	2	ok	Line 1285 lists 238,2E8,2F8,338,3E0,3E8,3F8 as selectable.
+ports	ibm-pc:port:0x238..0x23F	P	ok	serialport.cpp 1131 parses base: and 1188-1190 install SERIAL_Read/Write at base+i, i=0..7.
+ports	ibm-pc:port:0x238..0x23F	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked (245-246,298,62-66).
+ports	ibm-pc:port:0x238..0x23B	1	ok	Lines 1287,1291-1292 name the secondary bus-mouse address for MS/Logitech/ATI.
+ports	ibm-pc:port:0x238..0x23B	2	ok	Lines 1288-1290 give DEh then a card-specific byte, with "(revision number???)" keeping the hedge.
+ports	ibm-pc:port:0x238..0x23B	3	ok	Lines 1295-1297 mark 0238/0239 "?W" and 023A "R?"; the "possibly" keeps the list's uncertainty.
+ports	ibm-pc:port:0x238..0x23B	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x238..0x23B	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x238..0x23B	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF, not DEh; a fixed answer is a differs.
+ports	ibm-pc:port:0x238..0x23B	S	ok	absent: cited body 62-66 is the whole body where the store would be and holds none.
+ports	ibm-pc:port:0x23C..0x23F	1	ok	Lines 1299,1303-1304 name the primary bus-mouse address for MS/Logitech/ATI/Commodore PC30III.
+ports	ibm-pc:port:0x23C..0x23F	2	ok	Lines 1300-1302 give DEh then a card-specific byte with the "???" hedge kept.
+ports	ibm-pc:port:0x23C..0x23F	3	ok	Lines 1307-1309 mark 023C/023D "?W" and 023E "R?"; the "possibly" keeps the list's uncertainty.
+ports	ibm-pc:port:0x23C..0x23F	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x23C..0x23F	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x23C..0x23F	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF, not DEh; differs is the right class.
+ports	ibm-pc:port:0x23C..0x23F	S	ok	absent: cited body 62-66 is the whole body where the store would be and holds none.
+ports	ibm-pc:port:0x240..0x24F	1	ok	Line 1311 names PORT 0240-024F as Gravis Ultra Sound by Advanced Gravis.
+ports	ibm-pc:port:0x240..0x24F	2	ok	Line 1323: 0240 -W Mix Control register.
+ports	ibm-pc:port:0x240..0x24F	3	ok	Lines 1324-1325: 0241 R- Read Data and 0241 -W Trigger Timer.
+ports	ibm-pc:port:0x240..0x24F	4	ok	Line 1326: 0246 R- IRQ Status Register.
+ports	ibm-pc:port:0x240..0x24F	5	ok	Lines 1327-1328: 0248 RW Timer Control Reg, same as ADLIB Board.
+ports	ibm-pc:port:0x240..0x24F	6	ok	Line 1329: 0249 -W Timer Data.
+ports	ibm-pc:port:0x240..0x24F	7	ok	Lines 1330-1331: 024B IRQ Control (0240 bit 6 = 1) and DMA Control (bit 6 = 0).
+ports	ibm-pc:port:0x240..0x24F	8	ok	Line 1332: 024F RW Register Controls (rev 3.4+).
+ports	ibm-pc:port:0x240..0x24F	9	ok	Lines 1334-1336: mix control bit 6 Control Register Select (see 024B).
+ports	ibm-pc:port:0x240..0x24F	10	ok	Lines 1337-1342 match the six bit meanings in order.
+ports	ibm-pc:port:0x240..0x24F	11	ok	Lines 1347-1353 match bits 7,6,5,3,2,1,0 with bit 4 absent in both.
+ports	ibm-pc:port:0x240..0x24F	12	ok	Lines 1358-1362 match bits 7,6,5,1,0 in the same order.
+ports	ibm-pc:port:0x240..0x24F	13	ok	Lines 1367-1385 give the combine bit, both selectors and the eight IRQ values each.
+ports	ibm-pc:port:0x240..0x24F	14	ok	Lines 1390-1404 give the combine bit, both selectors and the six DMA values each.
+ports	ibm-pc:port:0x240..0x24F	P	over	Cites only 0x200+GUS_BASE/0x300+GUS_BASE and Range(16); "0240h by default" and "the configured base" are not in those lines (true around: src/dosbox.cpp 4280; src/hardware/gus.cpp 2477).
+ports	ibm-pc:port:0x240..0x257	1	ok	Lines 1407-1408: PORT 0240-0257 RTC alternate for XT, 1st at 0340-0357, used by TIMER.COM v1.2.
+ports	ibm-pc:port:0x240..0x257	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x240..0x257	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x240..0x257	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; no official line speaks of the unanswered read.
+ports	ibm-pc:port:0x240..0x257	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x258..0x259	1	ok	Line 1410 names PORT 0258-0259 as Intel 82C212B Neat chipset EMS emulation control.
+ports	ibm-pc:port:0x258..0x259	2	ok	Line 1411 gives the same seven selectable base addresses.
+ports	ibm-pc:port:0x258..0x259	3	ok	Lines 1413-1415 name the AT RAMBANK board and its seven selectable bases.
+ports	ibm-pc:port:0x258..0x259	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x258..0x259	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x258..0x259	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x258..0x259	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x258..0x25F	1	ok	Line 1417: PORT 0258-025F - Intel Above Board.
+ports	ibm-pc:port:0x258..0x25F	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x258..0x25F	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x258..0x25F	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official line.
+ports	ibm-pc:port:0x258..0x25F	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x260..0x268	1	ok	Line 1419: PORT 0260-0268 LPT port address on the UniRAM card by c't.
+ports	ibm-pc:port:0x260..0x268	2	ok	Line 1420 lists 260,2E0,2E8,2F0,3E0,3E8 as selectable.
+ports	ibm-pc:port:0x260..0x268	P	over	Lines 382-383 parse base: into parallel_baseaddr and 244-245 install at base, but the link base=parallel_baseaddr[portnr] is not quoted (true around: src/hardware/parport/parport.cpp 204).
+ports	ibm-pc:port:0x268..0x269	1	ok	Line 1422 names PORT 0268-0269 as Intel 82C212B Neat chipset EMS emulation control.
+ports	ibm-pc:port:0x268..0x269	2	ok	Line 1423 gives the same seven selectable base addresses.
+ports	ibm-pc:port:0x268..0x269	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x268..0x269	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x268..0x269	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x268..0x269	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x26E..0x26F	1	ok	Line 1435: PORT 026E-026F - Dell Enhanced Parallel Port.
+ports	ibm-pc:port:0x26E..0x26F	2	ok	Line 1438: 026E -W index for data port.
+ports	ibm-pc:port:0x26E..0x26F	3	ok	Line 1439: 026F RW EPP command data.
+ports	ibm-pc:port:0x26E..0x26F	4	ok	Line 1439: 026F RW EPP command data.
+ports	ibm-pc:port:0x26E..0x26F	5	ok	Lines 1441-1443 name the Intel 82091AA and its four addresses.
+ports	ibm-pc:port:0x26E..0x26F	6	ok	Lines 1446-1447: 026E ?W configuration register index; 026F RW configuration register data.
+ports	ibm-pc:port:0x26E..0x26F	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x26E..0x26F	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x26E..0x26F	R	over	Says unconditionally that a read of 026Fh gives 0xFF; the cited lines give that only when nobody responded (239), and no hedge is in the sentence.
+ports	ibm-pc:port:0x26E..0x26F	S	over	States the write reaches IO_WriteBlocked without the nobody-responded premise and without the dispatch lines; 62-66 show only the empty body (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x26E..0x26F	T	over	States the write reaches IO_WriteBlocked without the nobody-responded premise and without the dispatch lines; 62-66 show only the empty body (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x278..0x27A	1	ok	Lines 1455-1456: PORT 0278-027A parallel printer port, usually LPT1/2, at 03BCh, 0278h or 0378h.
+ports	ibm-pc:port:0x278..0x27A	2	ok	Line 1459: 0278 -W data port.
+ports	ibm-pc:port:0x278..0x27A	3	ok	Line 1460: 0279 R- status port.
+ports	ibm-pc:port:0x278..0x27A	4	ok	Line 1461: 027A RW control port.
+ports	ibm-pc:port:0x278..0x27A	P	over	Lines 382-383 parse base: into parallel_baseaddr and 244-245 install at base, but the link base=parallel_baseaddr[portnr] is not quoted (true around: src/hardware/parport/parport.cpp 204).
+ports	ibm-pc:port:0x278..0x27F	1	ok	Lines 1463-1464: PORT 0278-027F Intel 82360SL/82091AA EPP-mode parallel port, at 0278h or 0378h.
+ports	ibm-pc:port:0x278..0x27F	2	ok	Line 1467: 0278-027A as for standard parallel port.
+ports	ibm-pc:port:0x278..0x27F	3	ok	Lines 1468-1472: 027B address strobe and 027C-027F data strobes 0-3, all RW.
+ports	ibm-pc:port:0x278..0x27F	P	over	Lines 382-383 parse base: into parallel_baseaddr and 244-245 install at base, but the link base=parallel_baseaddr[portnr] is not quoted (true around: src/hardware/parport/parport.cpp 204).
+ports	ibm-pc:port:0x280..0x288	1	ok	Line 1540: PORT 0280-0288 non-standard COM port addresses (V20-XT by c't).
+ports	ibm-pc:port:0x280..0x288	2	ok	Line 1541 lists 0280,0288,0290,0298,6A0,6A8 as selectable.
+ports	ibm-pc:port:0x280..0x288	P	ok	serialport.cpp 1131 parses base: and 1188-1190 install SERIAL_Read/Write at base+i, i=0..7.
+ports	ibm-pc:port:0x280..0x283	1	ok	Lines 1543-1545: PORT 0280-0283 PAS16, with the same seven selectable bases.
+ports	ibm-pc:port:0x280..0x283	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x280..0x283	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x280..0x283	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x280..0x283	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x284..0x287	1	ok	Lines 1552-1554: PORT 0284-0287 PAS16, with the same seven selectable bases.
+ports	ibm-pc:port:0x284..0x287	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x284..0x287	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x284..0x287	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x284..0x287	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x288..0x28F	1	ok	Line 1547: PORT 0288-028F non-standard COM port addresses (V20-XT by c't).
+ports	ibm-pc:port:0x288..0x28F	2	ok	Lines 1548-1550 give the six selectable bases and the three ranges 0280-0288, 0290-0298, 0298-029F.
+ports	ibm-pc:port:0x288..0x28F	P	ok	serialport.cpp 1131 parses base: and 1188-1190 install SERIAL_Read/Write at base+i, i=0..7.
+ports	ibm-pc:port:0x28C..0x28F	1	ok	Lines 1560-1562: PORT 028C-028F PAS16, with the same seven selectable bases.
+ports	ibm-pc:port:0x28C..0x28F	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x28C..0x28F	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x28C..0x28F	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x28C..0x28F	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2A0..0x2A7	1	ok	Lines 1564-1565: PORT 02A0-02A7 Sunshine EW-901BN/EW-904BN, release 1986, EPROMs up to 27512.
+ports	ibm-pc:port:0x2A0..0x2A7	2	ok	Line 1566: 02A0-02A3 addresses of the 8255 on the EW-90xBN.
+ports	ibm-pc:port:0x2A0..0x2A7	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2A0..0x2A7	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2A0..0x2A7	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x2A0..0x2A7	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2A2..0x2A3	1	ok	Line 1568: PORT 02A2-02A3 - MSM58321RS clock.
+ports	ibm-pc:port:0x2A2..0x2A3	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2A2..0x2A3	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2A2..0x2A3	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official line.
+ports	ibm-pc:port:0x2A2..0x2A3	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2A8..0x2A9	1	ok	Line 1570 names PORT 02A8-02A9 as Intel 82C212B Neat chipset EMS emulation control.
+ports	ibm-pc:port:0x2A8..0x2A9	2	ok	Line 1571 gives the same seven selectable base addresses.
+ports	ibm-pc:port:0x2A8..0x2A9	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2A8..0x2A9	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2A8..0x2A9	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x2A8..0x2A9	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2B0..0x2BF	1	ok	Line 1585: PORT 02B0-02BF - Trantor SCSI adapter.
+ports	ibm-pc:port:0x2B0..0x2BF	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2B0..0x2BF	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2B0..0x2BF	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official line.
+ports	ibm-pc:port:0x2B0..0x2BF	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2B0..0x2DF	1	ok	Line 1587: PORT 02B0-02DF alternate EGA, primary EGA at 03C0.
+ports	ibm-pc:port:0x2B0..0x2DF	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2B0..0x2DF	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2B0..0x2DF	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official line.
+ports	ibm-pc:port:0x2B0..0x2DF	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).
+ports	ibm-pc:port:0x2B8..0x2B9	1	ok	Line 1589 names PORT 02B8-02B9 as Intel 82C212B Neat chipset EMS emulation control.
+ports	ibm-pc:port:0x2B8..0x2B9	2	ok	Line 1590 gives the same seven selectable base addresses.
+ports	ibm-pc:port:0x2B8..0x2B9	P	ok	Blocked one-byte read reaches IO_ReadBlocked returning ~0ul.
+ports	ibm-pc:port:0x2B8..0x2B9	Q	ok	Blocked one-byte write reaches an empty IO_WriteBlocked.
+ports	ibm-pc:port:0x2B8..0x2B9	R	ok	Path to IO_ReadBlocked plus uint8_t cast at 533 gives 0xFF; subject not in the official lines.
+ports	ibm-pc:port:0x2B8..0x2B9	S	over	Cites only the empty body 62-66; "it reaches IO_WriteBlocked" is not in those lines (true around: src/hardware/iohandler.cpp 245-246,298).

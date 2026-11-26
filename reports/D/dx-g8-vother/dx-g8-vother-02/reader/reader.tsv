@@ -1,0 +1,102 @@
+vother	vother:register:0x00	1	ok	MC6845.raw.txt 561-563: determines HS frequency by defining the HS period in character times
+vother	vother:register:0x00	2	ok	MC6845.raw.txt 561-565: 8-bit write-only, total of displayed plus non-displayed character times minus one
+vother	vother:register:0x00	3	ok	MC6845.raw.txt 561: "8-bit write-only"
+vother	vother:register:0x00	4	ok	vga_other.cpp 245-246 returns vga.other.htotal, which line 75 stores
+vother	vother:register:0x00	5	ok	vga_other.cpp 74: if (vga.other.htotal ^ val) VGA_StartResize(); official region 561-565 speaks of no resize
+vother	vother:register:0x00	agrees dosbox-x 2	ok	vga_other.cpp 75 stores val into htotal
+vother	vother:register:0x01	1	ok	MC6845.raw.txt 637-640: displayed characters per line, R0 greater than R1
+vother	vother:register:0x01	2	ok	MC6845.raw.txt 637-639
+vother	vother:register:0x01	3	ok	MC6845.raw.txt 637 "write-only"
+vother	vother:register:0x01	4	ok	vga_other.cpp 247-248 returns vga.other.hdend
+vother	vother:register:0x01	5	ok	vga_other.cpp 78: if (vga.other.hdend ^ val) VGA_StartResize()
+vother	vother:register:0x01	agrees dosbox-x 2	ok	vga_other.cpp 79 stores val into hdend
+vother	vother:register:0x02	1	ok	MC6845.raw.txt 641-647: front and back porch, increased value shifts display left
+vother	vother:register:0x02	2	ok	MC6845.raw.txt 641-642
+vother	vother:register:0x02	3	ok	MC6845.raw.txt 648-650
+vother	vother:register:0x02	4	ok	MC6845.raw.txt 641 "write-only"
+vother	vother:register:0x02	5	ok	vga_other.cpp 249-250 returns vga.other.hsyncp
+vother	vother:register:0x02	agrees dosbox-x 2	ok	vga_other.cpp 82 stores val into hsyncp
+vother	vother:register:0x03	1	ok	MC6845.raw.txt 651-653
+vother	vother:register:0x03	2	ok	MC6845.raw.txt 654-657: 1 to 15 character clocks, zero gives no HS
+vother	vother:register:0x03	3	ok	MC6845.raw.txt 651-653: vertical sync width fixed at 16, so no second field is given the register
+vother	vother:register:0x03	4	ok	MC6845.raw.txt 651 "write-only"
+vother	vother:register:0x03	5	ok	vga_other.cpp 85-86 Tandy stores val>>4 as vsyncw, others set 16; 251-254 read it back only on Tandy
+vother	vother:register:0x03	6	ok	vga_other.cpp 251-254: Tandy returns hsyncw | vsyncw<<4, others hsyncw
+vother	vother:register:0x03	agrees dosbox-x 2	agrees-no	vga_other.cpp 87 stores val&0xf but shows nothing of the row's "writing zero provides no HS"; that effect is at src/hardware/vga_draw.cpp:7668 (hrend = hrstart + vga.other.hsyncw)
+vother	vother:register:0x04..0x05	1	ok	MC6845.raw.txt 672-680
+vother	vother:register:0x04..0x05	2	ok	MC6845.raw.txt 676-678 7-bit write-only, integer row times minus one
+vother	vother:register:0x04..0x05	3	ok	MC6845.raw.txt 678-680 5-bit write-only, scan lines required
+vother	vother:register:0x04..0x05	4	ok	MC6845.raw.txt 676-679 both "write-only"
+vother	vother:register:0x04..0x05	5	ok	vga_other.cpp 91-94 Tandy stores val&0xff, others val&0x7f
+vother	vother:register:0x04..0x05	6	ok	vga_other.cpp 90 resize when stored vtotal differs from val
+vother	vother:register:0x04..0x05	7	ok	vga_other.cpp 98 stores the whole byte into vadjust
+vother	vother:register:0x04..0x05	8	ok	vga_other.cpp 97 resize on differing vadjust
+vother	vother:register:0x04..0x05	9	ok	vga_other.cpp 255-258 returns vtotal and vadjust
+vother	vother:register:0x06	1	ok	MC6845.raw.txt 681-685
+vother	vother:register:0x06	2	ok	MC6845.raw.txt 681-683 7-bit write-only
+vother	vother:register:0x06	3	ok	MC6845.raw.txt 681 "write-only"
+vother	vother:register:0x06	4	ok	vga_other.cpp 102-105 Tandy 0xff, others 0x7f
+vother	vother:register:0x06	5	ok	vga_other.cpp 101 resize on differing vdend
+vother	vother:register:0x06	6	ok	vga_other.cpp 259-260 returns vdend
+vother	vother:register:0x07	1	ok	MC6845.raw.txt 686-691
+vother	vother:register:0x07	2	ok	MC6845.raw.txt 686-687 7-bit write-only
+vother	vother:register:0x07	3	ok	MC6845.raw.txt 692-694
+vother	vother:register:0x07	4	ok	MC6845.raw.txt 686 "write-only"
+vother	vother:register:0x07	5	ok	vga_other.cpp 107-109 stores the full byte into vsyncp
+vother	vother:register:0x07	6	ok	vga_other.cpp 261-262 returns vsyncp
+vother	vother:register:0x09	1	ok	MC6845.raw.txt 865-870
+vother	vother:register:0x09	2	ok	MC6845.raw.txt 865-866 5-bit write-only
+vother	vother:register:0x09	3	ok	MC6845.raw.txt 865 "write-only"
+vother	vother:register:0x09	4	ok	vga_other.cpp 263-264 returns max_scanline
+vother	vother:register:0x09	agrees dosbox-x 2	agrees-no	vga_other.cpp 111-113 quote the resize at 112, an effect the row does not state and no extra note covers (R0, R1, R4, R5, R6 carry it as a separate note)
+vother	vother:register:0x0A..0x0B	1	ok	MC6845.raw.txt 872-875
+vother	vother:register:0x0A..0x0B	2	ok	MC6845.raw.txt 875-879 7-bit; bits 6-5 control the cursor, leaving bits 4-0 the start scan line
+vother	vother:register:0x0A..0x0B	3	ok	MC6845.raw.txt 876-887 and Table 4
+vother	vother:register:0x0A..0x0B	4	ok	MC6845.raw.txt 880-881 5-bit write-only
+vother	vother:register:0x0A..0x0B	5	ok	MC6845.raw.txt 875 and 880 "write-only"
+vother	vother:register:0x0A..0x0B	6	ok	vga_other.cpp 115-119: cursor.enabled from (val & 0x60) != 0x20 only
+vother	vother:register:0x0A..0x0B	7	ok	vga_other.cpp 265-268 returns cursor_start and cursor_end
+vother	vother:register:0x0A..0x0B	agrees dosbox-x 2	ok	vga_other.cpp 116-118 store cursor_start, sline and enabled
+vother	vother:register:0x0A..0x0B	agrees dosbox-x 4	ok	vga_other.cpp 121-122 store cursor_end and eline
+vother	vother:register:0x0C..0x0D	1	ok	MC6845.raw.txt 910-917
+vother	vother:register:0x0C..0x0D	2	ok	MC6845.raw.txt 910-914 R12-H R13-L, 8-bit low and 6-bit high
+vother	vother:register:0x0C..0x0D	3	ok	MC6845.raw.txt 910-912 "write-only"
+vother	vother:register:0x0C..0x0D	4	ok	vga_other.cpp 127-133 MCGA, Olivetti, 3270PC take val&0xFF, others val&0x3F
+vother	vother:register:0x0C..0x0D	5	ok	vga_other.cpp 269-272 return the two halves of display_start
+vother	vother:register:0x0E..0x0F	1	ok	MC6845.raw.txt 903-908
+vother	vother:register:0x0E..0x0F	2	ok	MC6845.raw.txt 903-908 R14-H R15-L, 8-bit low and 6-bit high
+vother	vother:register:0x0E..0x0F	3	ok	MC6845.raw.txt 903-908 "14-bit read/write register pair"
+vother	vother:register:0x0E..0x0F	4	ok	vga_other.cpp 135-142 store a full 8-bit high half and 8-bit low, 16 bits
+vother	vother:register:0x0E..0x0F	5	ok	vga_other.cpp 273-276 return the two halves of cursor_start
+vother	vother:register:0x10..0x11	1	ok	MC6845.raw.txt 918-921
+vother	vother:register:0x10..0x11	2	ok	MC6845.raw.txt 918-922 R16-H R17-L
+vother	vother:register:0x10..0x11	3	ok	MC6845.raw.txt 922-928
+vother	vother:register:0x10..0x11	4	ok	MC6845.raw.txt 918 "read-only"
+vother	vother:register:0x10..0x11	5	ok	vga_other.cpp 277-280 return the two halves of lightpen
+vother	vother:register:0x10..0x11	6	ok	vga_other.cpp 143-151 store a written byte into lightpen
+vother	vother:register:0x10..0x11	7	ok	vga_other.cpp 385-396 preset computes lightpen from frame and line timings
+vother	vother:register:0x14	1	ok	vga_other.cpp 154 states bits 0 and 2 of xMode, 156 resizes on chg & 2
+vother	vother:register:0x14	2	ok	vga_other.cpp 152-162, 238-240: else goto unhandled, LOG only, no store
+vother	vother:register:0x15	1	ok	vga_other.cpp 163-167 store val, then val&0xF into crtc.underline_location
+vother	vother:register:0x15	2	ok	vga_other.cpp 163-171, 238-240 else logs, no store
+vother	vother:register:0x16	1	ok	vga_other.cpp 172-175 store val into strikethrough
+vother	vother:register:0x16	2	ok	vga_other.cpp 172-179, 238-240 else logs, no store
+vother	vother:register:0x17	1	ok	vga_other.cpp 180-186 on change store and SetPalette(i,i) for i<0x10
+vother	vother:register:0x17	2	ok	vga_other.cpp 180-191, 238-240 else logs, no store
+vother	vother:register:0x18	1	ok	vga_other.cpp 192-195 protect val>>4, visible val&0xF
+vother	vother:register:0x18	2	ok	vga_other.cpp 192-200, 238-240 else logs, no store
+vother	vother:register:0x19	1	ok	vga_other.cpp 201-205 maskpolarity from bit 6, write_mode val>>4&3, dont_care val&0xF
+vother	vother:register:0x19	2	ok	vga_other.cpp 201-210, 238-240 else logs, no store
+vother	vother:register:0x1A	1	ok	vga_other.cpp 211-214 fgcolor val&0xF, bgcolor val>>4&0xF
+vother	vother:register:0x1A	2	ok	vga_other.cpp 211-219, 238-240 else logs, no store
+vother	vother:register:0x1B	1	ok	vga_other.cpp 220-223 store val into latchprotect
+vother	vother:register:0x1B	2	ok	vga_other.cpp 220-227, 238-240 else logs, no store
+vother	vother:register:0x1C	1	ok	vga_other.cpp 228-232 palette[index] = val & 63, index advances and wraps at 0x10
+vother	vother:register:0x1C	2	ok	vga_other.cpp 233-240 else goto unhandled and LOG
+vother	vother:register:0x1C	3	over	vga_other.cpp 281-288 reset the index only inside if (hercCard == HERC_InColor); a non-InColor read goes to unhandled and LOG 290-291 without reset, though both fall to return ~0 at 293
+vother	vother:register:0x10..0x1F	1	ok	Tandy1000SL-Technical-Reference.raw.txt 834-838
+vother	vother:register:0x10..0x1F	2	ok	Tandy1000SL-Technical-Reference.raw.txt 835-837
+vother	vother:register:0x10..0x1F	3	ok	Tandy1000SL-Technical-Reference.raw.txt 839-843
+vother	vother:register:0x10..0x1F	4	vs	sentence matches vga_other.cpp 992-995 but its subject, a CPU write selecting a palette location, is what official row 2 (Tandy1000SL-Technical-Reference.raw.txt 835-837) speaks of; the agrees on row 2 already cites the same lines
+vother	vother:register:0x10..0x1F	5	ok	vga_other.cpp 992-997: other indexes of the default arm only LOG, no store
+vother	vother:register:0x10..0x1F	agrees dosbox-x 2	ok	vga_other.cpp 992-995 selects palette[reg_index-0x10] and stores val&0xf

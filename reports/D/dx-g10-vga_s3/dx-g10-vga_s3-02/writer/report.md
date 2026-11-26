@@ -1,0 +1,1 @@
+Ese aviso era solo la última espera en segundo plano; no cambia nada. La slice sigue cerrada como en el informe anterior: 25 entradas, `check --partial` en 0 y los tres ficheros de la carpeta de la slice escritos.

@@ -1,0 +1,5 @@
+msm5205:register:0x00: rows 10, quotes 14, items 37, open 0, owed elsewhere 0, faults 0
+msm5205:register:0x01: rows 6, quotes 10, items 22, open 0, owed elsewhere 9, faults 0
+msm5205:register:0x02: rows 4, quotes 9, items 4, open 0, owed elsewhere 1, faults 0
+official: official lines 27, owned by an entry 27, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 3, items 63, open 0, faults 0

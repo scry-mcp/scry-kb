@@ -1,0 +1,10 @@
+i8251:command:0x00..0x1F: rows 7, quotes 7, items 67, open 0, owed elsewhere 2, faults 0
+i8251:command:0x20..0x3F: rows 2, quotes 3, items 50, open 0, owed elsewhere 2, faults 0
+i8251:command:0x40..0x5F: rows 2, quotes 2, items 45, open 0, owed elsewhere 2, faults 0
+i8251:command:0x60..0x7F: rows 3, quotes 3, items 44, open 0, owed elsewhere 2, faults 0
+i8251:command:0x80..0x9F: rows 8, quotes 8, items 56, open 0, owed elsewhere 2, faults 0
+i8251:command:0xA0..0xBF: rows 3, quotes 3, items 43, open 0, owed elsewhere 2, faults 0
+i8251:command:0xC0..0xDF: rows 3, quotes 3, items 52, open 0, owed elsewhere 2, faults 0
+i8251:command:0xE0..0xFF: rows 3, quotes 3, items 58, open 0, owed elsewhere 2, faults 0
+official: official lines 83, owned by an entry 83, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 415, open 0, faults 0

@@ -1,0 +1,93 @@
+keys	keys:input:pageup	1	ok	INTERRUP.A 677 quoted; the table cell reads PgUp
+keys	keys:input:pageup	2	ok	INTERRUP.A 677 quoted; the cell's code is 49h, and the case sets ret=73 = 0x49
+keys	keys:input:pageup	101	ok	keyboard.cpp 1769 quoted at pin; it sets extend, and 1879-1880 send 0xe0 then ret; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:pageup	agrees dosbox-x 2	ok	keyboard.cpp 1769 cited; ret=73 = 0x49, the row's make code
+keys	keys:input:period	1	ok	INTERRUP.A 656 quoted; the table cell reads . >
+keys	keys:input:period	2	ok	INTERRUP.A 656 quoted; the cell's code is 34h, and the case sets ret=52 = 0x34
+keys	keys:input:period	101	ok	keyboard.cpp 1695 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:period	agrees dosbox-x 2	ok	keyboard.cpp 1695 cited; ret=52 = 0x34, the row's make code
+keys	keys:input:q	1	ok	INTERRUP.A 668 quoted; the table cell reads Q
+keys	keys:input:q	2	ok	INTERRUP.A 668 quoted; the cell's code is 10h, and the case sets ret=16 = 0x10
+keys	keys:input:q	101	ok	keyboard.cpp 1648 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:q	agrees dosbox-x 2	ok	keyboard.cpp 1648 cited; ret=16 = 0x10, the row's make code
+keys	keys:input:quote	1	ok	INTERRUP.A 692 quoted; the table cell reads ' "
+keys	keys:input:quote	2	ok	INTERRUP.A 692 quoted; the cell's code is 28h, and the case sets ret=40 = 0x28
+keys	keys:input:quote	101	ok	keyboard.cpp 1678 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:quote	agrees dosbox-x 2	ok	keyboard.cpp 1678 cited; ret=40 = 0x28, the row's make code
+keys	keys:input:r	1	ok	INTERRUP.A 671 quoted; the table cell reads R
+keys	keys:input:r	2	ok	INTERRUP.A 671 quoted; the cell's code is 13h, and the case sets ret=19 = 0x13
+keys	keys:input:r	101	ok	keyboard.cpp 1651 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:r	agrees dosbox-x 2	ok	keyboard.cpp 1651 cited; ret=19 = 0x13, the row's make code
+keys	keys:input:return	1	ok	INTERRUP.A 680 quoted; the table cell reads Enter
+keys	keys:input:return	2	ok	INTERRUP.A 680 quoted; the cell's code is 1Ch, and the case sets ret=28 = 0x1C
+keys	keys:input:return	101	ok	keyboard.cpp 1661 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:return	agrees dosbox-x 2	ok	keyboard.cpp 1661 cited; ret=28 = 0x1C, the row's make code
+keys	keys:input:right	1	ok	INTERRUP.A 681 quoted; the table cell reads RightArrow
+keys	keys:input:right	2	ok	INTERRUP.A 681 quoted; the cell's code is 4Dh, and the case sets ret=77 = 0x4D
+keys	keys:input:right	101	ok	keyboard.cpp 1771 quoted at pin; it sets extend, and 1879-1880 send 0xe0 then ret; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:right	agrees dosbox-x 2	ok	keyboard.cpp 1771 cited; ret=77 = 0x4D, the row's make code
+keys	keys:input:rightbracket	1	ok	INTERRUP.A 679 quoted; the table cell reads ] }
+keys	keys:input:rightbracket	2	ok	INTERRUP.A 679 quoted; the cell's code is 1Bh, and the case sets ret=27 = 0x1B
+keys	keys:input:rightbracket	101	ok	keyboard.cpp 1660 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:rightbracket	agrees dosbox-x 2	ok	keyboard.cpp 1660 cited; ret=27 = 0x1B, the row's make code
+keys	keys:input:s	1	ok	INTERRUP.A 683 quoted; the table cell reads S
+keys	keys:input:s	2	ok	INTERRUP.A 683 quoted; the cell's code is 1Fh, and the case sets ret=31 = 0x1F
+keys	keys:input:s	101	ok	keyboard.cpp 1668 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:s	agrees dosbox-x 2	ok	keyboard.cpp 1668 cited; ret=31 = 0x1F, the row's make code
+keys	keys:input:semicolon	1	ok	INTERRUP.A 691 quoted; the table cell reads ; :
+keys	keys:input:semicolon	2	ok	INTERRUP.A 691 quoted; the cell's code is 27h, and the case sets ret=39 = 0x27
+keys	keys:input:semicolon	101	ok	keyboard.cpp 1677 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:semicolon	agrees dosbox-x 2	ok	keyboard.cpp 1677 cited; ret=39 = 0x27, the row's make code
+keys	keys:input:slash	1	ok	INTERRUP.A 657 quoted; the table cell reads / ?
+keys	keys:input:slash	2	ok	INTERRUP.A 657 quoted; the cell's code is 35h, and the case sets ret=53 = 0x35
+keys	keys:input:slash	101	ok	keyboard.cpp 1696 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:slash	agrees dosbox-x 2	ok	keyboard.cpp 1696 cited; ret=53 = 0x35, the row's make code
+keys	keys:input:space	1	ok	INTERRUP.A 661 quoted; the table cell reads SpaceBar
+keys	keys:input:space	2	ok	INTERRUP.A 661 quoted; the cell's code is 39h, and the case sets ret=57 = 0x39
+keys	keys:input:space	101	ok	keyboard.cpp 1706 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:space	agrees dosbox-x 2	ok	keyboard.cpp 1706 cited; ret=57 = 0x39, the row's make code
+keys	keys:input:t	1	ok	INTERRUP.A 672 quoted; the table cell reads T
+keys	keys:input:t	2	ok	INTERRUP.A 672 quoted; the cell's code is 14h, and the case sets ret=20 = 0x14
+keys	keys:input:t	101	ok	keyboard.cpp 1652 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:t	agrees dosbox-x 2	ok	keyboard.cpp 1652 cited; ret=20 = 0x14, the row's make code
+keys	keys:input:tab	1	ok	INTERRUP.A 667 quoted; the table cell reads Tab
+keys	keys:input:tab	2	ok	INTERRUP.A 667 quoted; the cell's code is 0Fh, and the case sets ret=15 = 0x0F
+keys	keys:input:tab	101	ok	keyboard.cpp 1646 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:tab	agrees dosbox-x 2	ok	keyboard.cpp 1646 cited; ret=15 = 0x0F, the row's make code
+keys	keys:input:u	1	ok	INTERRUP.A 674 quoted; the table cell reads U
+keys	keys:input:u	2	ok	INTERRUP.A 674 quoted; the cell's code is 16h, and the case sets ret=22 = 0x16
+keys	keys:input:u	101	ok	keyboard.cpp 1654 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:u	agrees dosbox-x 2	ok	keyboard.cpp 1654 cited; ret=22 = 0x16, the row's make code
+keys	keys:input:up	1	ok	INTERRUP.A 676 quoted; the table cell reads UpArrow
+keys	keys:input:up	2	ok	INTERRUP.A 676 quoted; the cell's code is 48h, and the case sets ret=72 = 0x48
+keys	keys:input:up	101	ok	keyboard.cpp 1768 quoted at pin; it sets extend, and 1879-1880 send 0xe0 then ret; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:up	agrees dosbox-x 2	ok	keyboard.cpp 1768 cited; ret=72 = 0x48, the row's make code
+keys	keys:input:v	1	ok	INTERRUP.A 699 quoted; the table cell reads V
+keys	keys:input:v	2	ok	INTERRUP.A 699 quoted; the cell's code is 2Fh, and the case sets ret=47 = 0x2F
+keys	keys:input:v	101	ok	keyboard.cpp 1689 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:v	agrees dosbox-x 2	ok	keyboard.cpp 1689 cited; ret=47 = 0x2F, the row's make code
+keys	keys:input:w	1	ok	INTERRUP.A 669 quoted; the table cell reads W
+keys	keys:input:w	2	ok	INTERRUP.A 669 quoted; the cell's code is 11h, and the case sets ret=17 = 0x11
+keys	keys:input:w	101	ok	keyboard.cpp 1649 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:w	agrees dosbox-x 2	ok	keyboard.cpp 1649 cited; ret=17 = 0x11, the row's make code
+keys	keys:input:x	1	ok	INTERRUP.A 697 quoted; the table cell reads X
+keys	keys:input:x	2	ok	INTERRUP.A 697 quoted; the cell's code is 2Dh, and the case sets ret=45 = 0x2D
+keys	keys:input:x	101	ok	keyboard.cpp 1687 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:x	agrees dosbox-x 2	ok	keyboard.cpp 1687 cited; ret=45 = 0x2D, the row's make code
+keys	keys:input:y	1	ok	INTERRUP.A 673 quoted; the table cell reads Y
+keys	keys:input:y	2	ok	INTERRUP.A 673 quoted; the cell's code is 15h, and the case sets ret=21 = 0x15
+keys	keys:input:y	101	ok	keyboard.cpp 1653 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:y	agrees dosbox-x 2	ok	keyboard.cpp 1653 cited; ret=21 = 0x15, the row's make code
+keys	keys:input:z	1	ok	INTERRUP.A 696 quoted; the table cell reads Z
+keys	keys:input:z	2	ok	INTERRUP.A 696 quoted; the cell's code is 2Ch, and the case sets ret=44 = 0x2C
+keys	keys:input:z	101	ok	keyboard.cpp 1686 quoted at pin; 1917-1924 show the two routes into KEYBOARD_AddKey1
+keys	keys:input:z	agrees dosbox-x 2	ok	keyboard.cpp 1686 cited; ret=44 = 0x2C, the row's make code
+keys	keys:input:mouse-left	1	ok	mouse.cpp 1243-1246 quoted at pin; case 0 sets bit 0 in mouse.buttons and queues MOUSE_LEFT_PRESSED, returning if that bit is set
+keys	keys:input:mouse-left	2	ok	mouse.cpp 1218, 1220-1221, 1233 quoted at pin; under the not-PC-98 AUX branch case 0 sets bit 0 in mouse.buttons and KEYBOARD_AUX_Event follows
+keys	keys:input:mouse-left	3	ok	mouse.cpp 1219 and 1241 quote the two switch (button); 1220 and 1243 the case 0 in each
+keys	keys:input:mouse-right	1	ok	mouse.cpp 1250-1253 quoted at pin; case 1 sets bit 1 in mouse.buttons and queues MOUSE_RIGHT_PRESSED, returning if that bit is set
+keys	keys:input:mouse-right	2	ok	mouse.cpp 1218, 1223-1224, 1233 quoted at pin; under the not-PC-98 AUX branch case 1 sets bit 1 in mouse.buttons and KEYBOARD_AUX_Event follows
+keys	keys:input:mouse-right	3	ok	mouse.cpp 1219 and 1241 quote the two switch (button); 1223 and 1250 the case 1 in each
+keys	keys:input:mouse-middle	1	ok	mouse.cpp 1257-1260 quoted at pin; case 2 sets bit 2 in mouse.buttons and queues MOUSE_MIDDLE_PRESSED, returning if that bit is set
+keys	keys:input:mouse-middle	2	ok	mouse.cpp 1218, 1226-1227, 1233 quoted at pin; under the not-PC-98 AUX branch case 2 sets bit 2 in mouse.buttons and KEYBOARD_AUX_Event follows
+keys	keys:input:mouse-middle	3	ok	mouse.cpp 1219 and 1241 quote the two switch (button); 1226 and 1257 the case 2 in each

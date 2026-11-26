@@ -1,0 +1,43 @@
+k054539	k054539:register:0x00..0x02:write	1	over	"pitch" is the header's word (k054539.cpp:38), the channel block is 133 and the per-sample loop is 123, none quoted; 197 is only the 8-bit branch's add (true around: k054539.cpp:38,123,133)
+k054539	k054539:register:0x00..0x02:write	2	over	470 and 137 show the store and the rebuild; that 137 runs inside the stream's update is 109/123 and "at its next update" is 348, neither quoted (true around: k054539.cpp:109,123,348)
+k054539	k054539:register:0x03:write	1	ok	139 reads base1[0x03]; 519 gives 0 as no attenuation and 0x40 as -36 dB, 520-521 the table
+k054539	k054539:register:0x03:write	2	ok	470 stores the byte and 139 reads it into vol
+k054539	k054539:register:0x04:write	1	ok	141-143 add base1[0x04] to vol and clamp at 255; 164 and 287 carry rbvol into rbase
+k054539	k054539:register:0x04:write	2	ok	470 stores the byte and 141 reads base1[0x04] into the reverb sum
+k054539	k054539:register:0x05:write	1	ok	145-152 give both ranges and the else; 146 names 0x88 the middle, whose index 0x18-0x11 the else reuses
+k054539	k054539:register:0x05:write	2	ok	156 and 160 map pan through m_pantab for the left and right levels; 470 and 145 give store and read
+k054539	k054539:register:0x06..0x07:write	1	ok	168 builds the 16-bit value and shifts it three bits, 169 adds it to m_reverb_pos
+k054539	k054539:register:0x06..0x07:write	2	ok	470 stores and 168 rebuilds the delay from base1[6] and base1[7]
+k054539	k054539:register:0x08..0x0A:write	1	over	the quoted tests use base2[1]&1; that base2[1] is register 0x201 and bit 0 its loop enable is 134 and 51, not quoted (true around: k054539.cpp:51,134)
+k054539	k054539:register:0x08..0x0A:write	2	ok	470 stores the byte and 205 reads base1[0x08..0x0a]
+k054539	k054539:register:0x0C..0x0E:write	1	ok	171 reads the position, 184-193 resume or restart from it, 294-298 write it back under regupdate()
+k054539	k054539:register:0x0C..0x0E:write	2	ok	370 gives both latch conditions and 372-379 the per-channel latch store
+k054539	k054539:register:0x0C..0x0E:write	3	ok	with the guard at 372 false, 0x0c..0x0e fall through to the store at 470
+k054539	k054539:register:0x0C..0x0E:write	4	ok	397-403 copy the latch into regptr at 0xc and 405 then calls keyon
+k054539	k054539:register:0x200:write	1	over	174 and 195 show the two masks only; "sample type" and "reverse" are 196-240 and 175-177, and base2 as 0x200 is 134 (true around: k054539.cpp:134,175-181,196-240)
+k054539	k054539:register:0x200:write	2	over	174-181 negate delta and set pdelta; that delta is the pitch step (137) and that cur_pos walks by pdelta (200) are not quoted (true around: k054539.cpp:137,200)
+k054539	k054539:register:0x200:write	3	ok	196, 217 and 240 name the three encodings, 281-282 log the default, 190-192 keep chan->val and 285 emits it
+k054539	k054539:register:0x200:write	4	over	470 stores and 134 gives base2's address; the type and direction use of it (174,195) is not quoted (true around: k054539.cpp:174,195)
+k054539	k054539:register:0x201:write	1	over	the tests at 204, 227 and 255 use base2[1]&1; that it is register 0x201 and bit 0 its loop enable is 134 and 51, not quoted (true around: k054539.cpp:51,134)
+k054539	k054539:register:0x201:write	2	ok	470 stores the byte and 204 reads base2[1] bit 0
+k054539	k054539:register:0x13F:write	1	over	385-388 give the range and the else value 7; "the middle" rests on the pan table (527-528) and the comment 146, not quoted (true around: k054539.cpp:146,527-528)
+k054539	k054539:register:0x13F:write	2	ok	386 computes the pan, 388 calls m_apan_cb with both m_pantab levels, 470 stores the byte
+k054539	k054539:register:0x214:write	1	ok	392 is case 0x214 and 409-411 call keyon for each bit of data
+k054539	k054539:register:0x214:write	2	over	393-405 copy the latch and call keyon; the active bit is keyon's store at 100, not quoted (true around: k054539.cpp:97-101)
+k054539	k054539:register:0x214:write	3	ok	370 gives both conditions, 393-404 the latch branch, 408-412 the plain register path
+k054539	k054539:register:0x215:write	1	ok	415 is case 0x215 and 416-418 call keyoff for each bit of data
+k054539	k054539:register:0x215:write	2	ok	103-107 clear the channel's bit of m_regs[0x22c], 415-418 call it per bit
+k054539	k054539:register:0x227:write	1	ok	422 gives the period from 38+data halved by /2.0f, and 421 names the case
+k054539	k054539:register:0x227:write	2	ok	311 tests bit 0x20 and 312 toggles m_timer_state and calls the handler
+k054539	k054539:register:0x227:write	3	ok	422-424 program the timer, 426-427 clear the state and call the handler with it
+k054539	k054539:register:0x22C:write	1	ok	97-107 set and clear the channel's bit of m_regs[0x22c], both under regupdate()
+k054539	k054539:register:0x22C:write	2	ok	490 is case 0x22c and 498 returns m_regs[offset]
+k054539	k054539:register:0x22C:write	3	ok	470 stores the byte and 132 plays the channels whose bit is set
+k054539	k054539:register:0x22D:write	1	over	431-436 store under m_rom_addr==0x80 and advance; that m_ram is the reverb RAM is 118-129 and the header 63, not quoted (true around: k054539.cpp:63,118-129)
+k054539	k054539:register:0x22D:write	2	over	480-489 read m_ram or the ROM bank and advance; "reverb RAM" for m_ram is 118-129 and 63, not quoted (true around: k054539.cpp:63,118-129)
+k054539	k054539:register:0x22D:write	3	over	432-436 advance always and store only under 0x80; "the reverb RAM" is 118-129 and 63, not quoted (true around: k054539.cpp:63,118-129)
+k054539	k054539:register:0x22E:write	1	over	439-442 set the bank and 483 picks m_ram at 0x80; "the reverb RAM" is 118-129 and 63, not quoted (true around: k054539.cpp:63,118-129)
+k054539	k054539:register:0x22E:write	2	ok	440-441 store the bank and clear m_cur_ptr
+k054539	k054539:register:0x22F:write	1	ok	120 gates the stream on bit 0, 481 the read on bit 4, 311 the timer call on bit 5, 94 regupdate() on bit 7
+k054539	k054539:register:0x22F:write	2	ok	94 is the test; 294-298, 99-100 and 105-106 are the stores it guards
+k054539	k054539:register:0x22F:write	3	ok	445 tests bit 0x20 of the written byte and 446-447 reset the state and call the handler

@@ -1,0 +1,2 @@
+chip:device:sega315_5313: rows 20, quotes 33, items 109, open 0, owed elsewhere 16, faults 0
+TOTAL entries 1, items 109, open 0, faults 0

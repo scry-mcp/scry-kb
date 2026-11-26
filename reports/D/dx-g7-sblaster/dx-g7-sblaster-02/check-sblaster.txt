@@ -1,0 +1,33 @@
+sblaster:register:0x00: rows 9, quotes 12, items 22, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x02: rows 5, quotes 7, items 11, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x04: rows 5, quotes 5, items 13, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x05: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x06: rows 4, quotes 6, items 23, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x08: rows 5, quotes 7, items 11, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x0A: rows 5, quotes 7, items 23, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x0C: rows 3, quotes 7, items 21, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x0E: rows 5, quotes 11, items 40, open 0, owed elsewhere 4, faults 0
+sblaster:register:0x0F: rows 2, quotes 5, items 15, open 0, owed elsewhere 2, faults 0
+sblaster:register:0x14: rows 6, quotes 9, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x22: rows 5, quotes 8, items 10, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x26: rows 2, quotes 2, items 7, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x28: rows 5, quotes 7, items 10, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x2E: rows 2, quotes 2, items 6, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x30..0x31: rows 5, quotes 7, items 24, open 0, owed elsewhere 2, faults 0
+sblaster:register:0x32..0x33: rows 5, quotes 5, items 33, open 0, owed elsewhere 3, faults 0
+sblaster:register:0x34..0x35: rows 2, quotes 2, items 21, open 0, owed elsewhere 2, faults 0
+sblaster:register:0x36..0x37: rows 7, quotes 9, items 36, open 0, owed elsewhere 3, faults 0
+sblaster:register:0x38: rows 4, quotes 5, items 21, open 0, owed elsewhere 1, faults 0
+sblaster:register:0x39: rows 3, quotes 3, items 9, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x3A: rows 3, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x3E: rows 7, quotes 9, items 23, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x40: rows 6, quotes 11, items 28, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x80: rows 8, quotes 10, items 55, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x81: rows 10, quotes 12, items 86, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x82: rows 4, quotes 4, items 30, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x388: rows 4, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+sblaster:register:0x620: rows 9, quotes 9, items 35, open 0, owed elsewhere 0, faults 0
+sblaster:register:0xA20: rows 8, quotes 8, items 22, open 0, owed elsewhere 0, faults 0
+sblaster:register:0xE20: rows 8, quotes 8, items 28, open 0, owed elsewhere 0, faults 0
+official: official lines 231, owned by an entry 230, closed in the dictionary 1, owned by an entry of another file 0, owned by none 0
+TOTAL entries 31, items 704, open 0, faults 0

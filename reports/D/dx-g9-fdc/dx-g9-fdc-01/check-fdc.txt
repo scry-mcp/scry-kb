@@ -1,0 +1,10 @@
+fdc:register:0x00: rows 8, quotes 9, items 40, open 0, owed elsewhere 0, faults 0
+fdc:register:0x01: rows 7, quotes 8, items 29, open 0, owed elsewhere 0, faults 0
+fdc:register:0x02: rows 8, quotes 11, items 54, open 0, owed elsewhere 0, faults 0
+fdc:register:0x04: rows 6, quotes 11, items 116, open 0, owed elsewhere 0, faults 0
+fdc:register:0x05: rows 5, quotes 9, items 44, open 0, owed elsewhere 0, faults 0
+fdc:register:0x07: rows 8, quotes 10, items 61, open 0, owed elsewhere 0, faults 0
+fdc:register:0xBE: rows 4, quotes 7, items 28, open 0, owed elsewhere 0, faults 0
+fdc:register:0x4BE: rows 4, quotes 5, items 15, open 0, owed elsewhere 0, faults 0
+official: official lines 168, owned by an entry 168, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 387, open 0, faults 0

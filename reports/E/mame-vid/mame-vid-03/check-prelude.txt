@@ -1,0 +1,4 @@
+sega315_5313-regs not written (carried to the next slice)
+sega315_5313-commands not written (carried to the next slice)
+sega315_5313-device not written (carried to the next slice)
+sega315_5313 not written (carried to the next slice)

@@ -1,0 +1,14 @@
+innova	innova:register:0x1C	1	ok	625-628 name ENV 3 (Register $1C) and say the register lets the microprocessor read the Voice 3 Envelope Generator output.
+innova	innova:register:0x1C	2	ok	628-632 say the output can be added to the Filter Frequency for harmonic envelopes, WAH and similar effects, and to an oscillator's frequency control for Phaser sounds.
+innova	innova:register:0x1C	3	ok	626-628 say this register allows the microprocessor to read the Voice 3 Envelope Generator output; nothing more.
+innova	innova:register:0x1C	4	ok	632-634 say the Voice 3 Envelope Generator must be gated to produce any output from this register; the entry is ENV 3, so "the envelope generator" is its own.
+innova	innova:register:0x1C	5	ok	634-636 say OSC 3 always reflects the oscillator's changing output and is not affected in any way by the Envelope Generator.
+innova	innova:register:0x1C	6	ok	innova.cpp:42-45 enable the mixer channel on !last_used and set last_used=PIC_Ticks; no official line speaks of a mixer channel.
+innova	innova:register:0x1C	7	ok	innova.cpp:51-55: innova_read subtracts basePort and returns sid->read(sidPort); no official line speaks of the dispatch.
+innova	innova:register:0x1C	8	ok	sid.cpp:170-171 store bus_value=value and ttl=0x2000 on every write; 249-251 is the write switch's default arm doing nothing.
+innova	innova:register:0x1C	agrees dosbox-x 3	ok	sid.cpp:157-158 return voice[2].envelope.readENV(); envelope.cpp:225-228 readENV returns output(); envelope.h:303-306 output returns envelope_counter, the Voice 3 envelope value.
+innova	innova:register:0x1D..0x1F	1	ok	sid.cpp:150-161 list read cases 0x19-0x1c only and default return bus_value, so 0x1D-0x1F are not cases.
+innova	innova:register:0x1D..0x1F	2	ok	sid.cpp:144-146 say the read returns the last value written to any SID register for $2000 cycles; 608-611 zero bus_value when ttl runs out; 159-160 default returns it.
+innova	innova:register:0x1D..0x1F	3	ok	sid.cpp:170-171 store bus_value=value and ttl=0x2000 on every write; 249-251 is the write switch's default arm doing nothing.
+innova	innova:register:0x1D..0x1F	4	ok	innova.cpp:42-45 enable the mixer channel on !last_used and set last_used=PIC_Ticks; no official line speaks of a mixer channel.
+innova	innova:register:0x1D..0x1F	5	ok	innova.cpp:51-55: innova_read subtracts basePort and returns sid->read(sidPort); no official line speaks of the dispatch.

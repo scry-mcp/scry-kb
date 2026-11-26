@@ -1,0 +1,28 @@
+gameport	gameport:register:0x201	1	ok	2280-2284: up to four paddles or two joysticks, four inputs for switches.
+gameport	gameport:register:0x201	2	ok	2284-2287: resistive values, adapter plus system software convert to a relative position.
+gameport	gameport:register:0x201	3	ok	2291-2292: general purpose 110card, four analog and four digital inputs; the capture prints 110card.
+gameport	gameport:register:0x201	4	ok	2309-2312: two 74LS138s, AEN inactive at hex 201.
+gameport	gameport:register:0x201	5	ok	2313-2314: select allows a write to fire the one-shots or a read of buttons and one-shot outputs.
+gameport	gameport:register:0x201	6	ok	2315-2317: for an In from hex 201 the adapter will drive the data bus.
+gameport	gameport:register:0x201	7	ok	2320-2324: bits 7-4, open reads 1, pressed reads 0.
+gameport	gameport:register:0x201	8	ok	2325-2326: buttons not debounced in hardware, advice, an is row.
+gameport	gameport:register:0x201	9	ok	2288-2290 and 2327-2336: four timing circuits started, 0 to 100 k-ohms sets the time constant, time-out gives the position.
+gameport	gameport:register:0x201	10	ok	2333: all four one-shots fired at once by an Out to hex 201.
+gameport	gameport:register:0x201	11	ok	2337-2338: one-shot outputs read on data bits 3 through 0.
+gameport	gameport:register:0x201	12	ok	joystick.cpp 209-216: read and write handlers installed at 0x201, read_p201_timed/write_p201_timed when timed, read_p201/write_p201 else.
+gameport	gameport:register:0x201	13	over	the microsecond unit is not in 34-35, which give 0.0000242 and 0.000000011 with no unit; with timed off 79-88 and 128-133 show the counter (true around: src/hardware/joystick.cpp 142-143)
+gameport	gameport:register:0x201	14	ok	60-66 zero the four xcount/ycount when write_active and PIC_Ticks-last_write > TIMEOUT; 60 prints "ms" and 125-126 set last_write.
+gameport	gameport:register:0x201	closed layout datasheet:IBM-PCXT-TechnicalReference.raw.txt 2278-2279	ok	page and section header lines above the text.
+gameport	gameport:register:0x201	closed layout datasheet:IBM-PCXT-TechnicalReference.raw.txt 2293-2307	ok	OCR of the block diagram, no prose.
+gameport	gameport:register:0x201	closed layout datasheet:IBM-PCXT-TechnicalReference.raw.txt 2308	ok	page header and the Functional Description heading.
+gameport	gameport:register:0x201	closed electrical datasheet:IBM-PCXT-TechnicalReference.raw.txt 2318-2319	ok	buffer left in the high impedance state, an electrical property of the part.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 30	ok	a constant, the count scale, no behaviour of its own.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 33	ok	a constant, the resistance scale, no behaviour of its own.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 127	ok	the condition guarding the stores, not a store.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 146	ok	the condition guarding the stores, not a store.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 206-207	ok	the constructor head and its section cast.
+gameport	gameport:register:0x201	closed structure dosbox-x:src/hardware/joystick.cpp 217	ok	the closing brace of the constructor.
+gameport	gameport:register:0x201	agrees dosbox-x 6	ok	211 and 214 install a read handler at 0x201 for each timed setting, 92 and 117 return the byte the read gives.
+gameport	gameport:register:0x201	agrees dosbox-x 7	ok	79-90 and 109-117 clear bits 16,32,64,128 when the button is pressed and leave them set otherwise from ret=0xff.
+gameport	gameport:register:0x201	agrees dosbox-x 10	ok	212 and 215 install the write handler at 0x201, 128-133 and 147-156 set all four counters and ticks from one write.
+gameport	gameport:register:0x201	agrees dosbox-x 11	ok	81-82 and 87-88 clear bits 1,2,4,8 as each count reaches 0, 101-102 and 105-106 do the same on the ticks.

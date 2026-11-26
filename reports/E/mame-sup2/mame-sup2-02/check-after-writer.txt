@@ -1,0 +1,6 @@
+upd1990a-commands rc=0 TOTAL entries 16, items 261, open 0, faults 0
+z80sio-device rc=0 TOTAL entries 1, items 71, open 0, faults 0
+z80sio rc=0 TOTAL entries 11, items 1314, open 0, faults 0
+z80sio-ports rc=0 TOTAL entries 4, items 54, open 0, faults 0
+z80sio-commands rc=0 TOTAL entries 1, items 6, open 0, faults 0
+writer-check rc=0

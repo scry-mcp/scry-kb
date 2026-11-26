@@ -1,0 +1,36 @@
+ibm-pc:call:0x21/0x71: rows 11, quotes 12, items 126, open 0, owed elsewhere 0, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x71/0x39: rows 6, quotes 6, items 28, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0x3A: rows 6, quotes 6, items 29, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0x3B: rows 6, quotes 6, items 28, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0x41: rows 10, quotes 10, items 35, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0x43: rows 13, quotes 14, items 134, open 0, owed elsewhere 4, faults 0
+ibm-pc:call:0x21/0x71/0x47: rows 10, quotes 10, items 36, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0x4E: rows 14, quotes 15, items 120, open 0, owed elsewhere 2, faults 0
+ibm-pc:call:0x21/0x71/0x4F: rows 11, quotes 11, items 41, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0x56: rows 7, quotes 7, items 36, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0x6C: rows 10, quotes 13, items 58, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0xA0: rows 11, quotes 12, items 46, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0xA1: rows 8, quotes 8, items 29, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0xA6: rows 9, quotes 10, items 77, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0xA8: rows 12, quotes 14, items 68, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x21/0x71/0x60: rows 16, quotes 29, items 151, open 0, owed elsewhere 4, faults 0
+ibm-pc:call:0x21/0x71/0xA7: rows 9, quotes 13, items 67, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x21/0x71/0xAA: rows 11, quotes 22, items 100, open 0, owed elsewhere 3, faults 0
+ibm-pc:call:0x21/0x71/0xA9: rows 17, quotes 17, items 28, open 0, owed elsewhere 0, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x73: rows 11, quotes 11, items 142, open 0, owed elsewhere 4, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x73/0x00: rows 12, quotes 12, items 142, open 0, owed elsewhere 4, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x73/0x02: rows 11, quotes 13, items 171, open 0, owed elsewhere 4, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x73/0x03: rows 13, quotes 15, items 158, open 0, owed elsewhere 4, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0x73/0x05: rows 9, quotes 11, items 140, open 0, owed elsewhere 4, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0xE0: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+ibm-pc:call:0x21/0xEF: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 1
+  - closed dosbox-x:src/dos/dos.cpp:1145-1161 as preamble for ibm-pc:call:0x21, which is no entry of the dictionary: write it, or check with --partial while the dictionary is not whole
+TOTAL entries 26, items 2003, open 0, faults 9

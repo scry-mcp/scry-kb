@@ -1,0 +1,244 @@
+int31	ibm-pc:call:0x31/0x06/0x04	1	ok	rbil61:INTERRUP.N 4215 says "INT 31 P - DPMI 0.9+ - GET PAGE SIZE"
+int31	ibm-pc:call:0x31/0x06/0x04	2	ok	rbil61:INTERRUP.N 4217-4221 says "Return: CF clear if successful BX:CX = page size in bytes CF set on error AX = error code (D..."
+int31	ibm-pc:call:0x31/0x06/0x04	3	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to BX
+int31	ibm-pc:call:0x31/0x06/0x04	4	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x06/0x04	closed rbil61:INTERRUP.N 4216	ok	rbil61:INTERRUP.N 4216 is "AX = 0604h", the call key
+int31	ibm-pc:call:0x31/0x06/0x04	closed rbil61:INTERRUP.N 4222-4223	ok	rbil61:INTERRUP.N 4222-4223 is about another product: "BUG: the Borland C++ 3.1 DPMILOAD returns with CF clear but BX and ..."
+int31	ibm-pc:call:0x31/0x06/0x04	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x07/0x02	1	ok	rbil61:INTERRUP.N 4245 says "INT 31 P - DPMI 0.9+ - MARK PAGE AS DEMAND PAGING CANDIDATE"
+int31	ibm-pc:call:0x31/0x07/0x02	2	ok	rbil61:INTERRUP.N 4247 says "BX:CX = starting linear address"
+int31	ibm-pc:call:0x31/0x07/0x02	3	ok	rbil61:INTERRUP.N 4248 says "SI:DI = number of bytes to mark as paging candidates"
+int31	ibm-pc:call:0x31/0x07/0x02	4	ok	rbil61:INTERRUP.N 4249-4251 says "Return: CF clear if successful CF set on error AX = error code (DPMI 1.0+) (8025h) (see #03143)"
+int31	ibm-pc:call:0x31/0x07/0x02	5	ok	rbil61:INTERRUP.N 4252-4253 says "Notes: this function is advisory, and does not force immediate paging partial pages will not..."
+int31	ibm-pc:call:0x31/0x07/0x02	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x07/0x02	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x07/0x02	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x07/0x02	9	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x07/0x02	closed rbil61:INTERRUP.N 4246	ok	rbil61:INTERRUP.N 4246 is "AX = 0702h", the call key
+int31	ibm-pc:call:0x31/0x07/0x02	closed rbil61:INTERRUP.N 4254	ok	rbil61:INTERRUP.N 4254 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x07/0x02	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x07/0x03	1	ok	rbil61:INTERRUP.N 4256 says "INT 31 P - DPMI 0.9+ - DISCARD PAGE CONTENTS"
+int31	ibm-pc:call:0x31/0x07/0x03	2	ok	rbil61:INTERRUP.N 4258 says "BX:CX = starting linear address"
+int31	ibm-pc:call:0x31/0x07/0x03	3	ok	rbil61:INTERRUP.N 4259 says "SI:DI = number of bytes to mark as discarded"
+int31	ibm-pc:call:0x31/0x07/0x03	4	ok	rbil61:INTERRUP.N 4260-4262 says "Return: CF clear if successful CF set on error AX = error code (DPMI 1.0+) (8025h) (see #03143)"
+int31	ibm-pc:call:0x31/0x07/0x03	5	ok	rbil61:INTERRUP.N 4263-4264 says "Notes: this function is advisory, and may be ignored by DPMI implementations partial pages w..."
+int31	ibm-pc:call:0x31/0x07/0x03	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x07/0x03	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x07/0x03	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x07/0x03	9	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x07/0x03	closed rbil61:INTERRUP.N 4257	ok	rbil61:INTERRUP.N 4257 is "AX = 0703h", the call key
+int31	ibm-pc:call:0x31/0x07/0x03	closed rbil61:INTERRUP.N 4265	ok	rbil61:INTERRUP.N 4265 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x07/0x03	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x08/0x00	1	ok	rbil61:INTERRUP.N 4267 says "INT 31 P - DPMI 0.9+ - PHYSICAL ADDRESS MAPPING"
+int31	ibm-pc:call:0x31/0x08/0x00	2	ok	rbil61:INTERRUP.N 4269 says "BX:CX = physical address (should be above 1 MB)"
+int31	ibm-pc:call:0x31/0x08/0x00	3	ok	rbil61:INTERRUP.N 4270 says "SI:DI = size in bytes"
+int31	ibm-pc:call:0x31/0x08/0x00	4	ok	rbil61:INTERRUP.N 4271-4274 says "Return: CF clear if successful BX:CX = linear address which maps the requested physical memo..."
+int31	ibm-pc:call:0x31/0x08/0x00	5	ok	rbil61:INTERRUP.N 4275-4276 says "Notes: implementations may refuse this call because it can circumvent protects the caller mu..."
+int31	ibm-pc:call:0x31/0x08/0x00	6	ok	rbil61:INTERRUP.N 4277 says "do not use for memory mapped in the first megabyte"
+int31	ibm-pc:call:0x31/0x08/0x00	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x08/0x00	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x08/0x00	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to BX
+int31	ibm-pc:call:0x31/0x08/0x00	10	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x08/0x00	closed rbil61:INTERRUP.N 4268	ok	rbil61:INTERRUP.N 4268 is "AX = 0800h", the call key
+int31	ibm-pc:call:0x31/0x08/0x00	closed rbil61:INTERRUP.N 4278	ok	rbil61:INTERRUP.N 4278 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x08/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x08/0x01	1	ok	rbil61:INTERRUP.N 4280 says "INT 31 P - DPMI 1.0+ - FREE PHYSICAL ADDRESS MAPPING"
+int31	ibm-pc:call:0x31/0x08/0x01	2	ok	rbil61:INTERRUP.N 4282 says "BX:CX = linear address returned by AX=0800h"
+int31	ibm-pc:call:0x31/0x08/0x01	3	ok	rbil61:INTERRUP.N 4283-4285 says "Return: CF clear if successful CF set on error AX = error code (8025h) (see #03143)"
+int31	ibm-pc:call:0x31/0x08/0x01	4	ok	rbil61:INTERRUP.N 4286 says "Note: should be called at end of access to device mapped with AX=0800h"
+int31	ibm-pc:call:0x31/0x08/0x01	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x08/0x01	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x08/0x01	7	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x08/0x01	closed rbil61:INTERRUP.N 4281	ok	rbil61:INTERRUP.N 4281 is "AX = 0801h", the call key
+int31	ibm-pc:call:0x31/0x08/0x01	closed rbil61:INTERRUP.N 4287	ok	rbil61:INTERRUP.N 4287 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x08/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x09/0x00	1	ok	rbil61:INTERRUP.N 4289 says "INT 31 P - DPMI 0.9+ - GET AND DISABLE VIRTUAL INTERRUPT STATE"
+int31	ibm-pc:call:0x31/0x09/0x00	2	ok	rbil61:INTERRUP.N 4291-4294 says "Return: CF clear virtual interrupts disabled AL = previous interrupt state (00h disabled, 01..."
+int31	ibm-pc:call:0x31/0x09/0x00	3	ok	rbil61:INTERRUP.N 4295 says "Notes: the previous state may be restored simply by executing another INT 31"
+int31	ibm-pc:call:0x31/0x09/0x00	4	ok	rbil61:INTERRUP.N 4296-4297 says "a CLI instruction may be used if the previous state is unimportant, but should be assumed to..."
+int31	ibm-pc:call:0x31/0x09/0x00	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to AL
+int31	ibm-pc:call:0x31/0x09/0x00	6	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x09/0x00	closed rbil61:INTERRUP.N 4290	ok	rbil61:INTERRUP.N 4290 is "AX = 0900h", the call key
+int31	ibm-pc:call:0x31/0x09/0x00	closed rbil61:INTERRUP.N 4298	ok	rbil61:INTERRUP.N 4298 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x09/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x09/0x01	1	ok	rbil61:INTERRUP.N 4300 says "INT 31 P - DPMI 0.9+ - GET AND ENABLE VIRTUAL INTERRUPT STATE"
+int31	ibm-pc:call:0x31/0x09/0x01	2	ok	rbil61:INTERRUP.N 4302-4305 says "Return: CF clear virtual interrupts enabled AL = previous interrupt state (00h disabled, 01h..."
+int31	ibm-pc:call:0x31/0x09/0x01	3	ok	rbil61:INTERRUP.N 4306 says "Notes: the previous state may be restored simply by executing another INT 31"
+int31	ibm-pc:call:0x31/0x09/0x01	4	ok	rbil61:INTERRUP.N 4307-4308 says "a STI instruction may be used if the previous state is unimportant, but should be assumed to..."
+int31	ibm-pc:call:0x31/0x09/0x01	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to AL
+int31	ibm-pc:call:0x31/0x09/0x01	6	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x09/0x01	closed rbil61:INTERRUP.N 4301	ok	rbil61:INTERRUP.N 4301 is "AX = 0901h", the call key
+int31	ibm-pc:call:0x31/0x09/0x01	closed rbil61:INTERRUP.N 4309	ok	rbil61:INTERRUP.N 4309 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x09/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x09/0x02	1	ok	rbil61:INTERRUP.N 4311 says "INT 31 P - DPMI 0.9+ - GET VIRTUAL INTERRUPT STATE"
+int31	ibm-pc:call:0x31/0x09/0x02	2	ok	rbil61:INTERRUP.N 4313-4314 says "Return: CF clear AL = current interrupt state (00h disabled, 01h enabled)"
+int31	ibm-pc:call:0x31/0x09/0x02	3	ok	rbil61:INTERRUP.N 4315-4317 says "Note: should be used rather than PUSHF because that instruction yields the physical interrup..."
+int31	ibm-pc:call:0x31/0x09/0x02	4	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to AL
+int31	ibm-pc:call:0x31/0x09/0x02	5	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x09/0x02	closed rbil61:INTERRUP.N 4312	ok	rbil61:INTERRUP.N 4312 is "AX = 0902h", the call key
+int31	ibm-pc:call:0x31/0x09/0x02	closed rbil61:INTERRUP.N 4318	ok	rbil61:INTERRUP.N 4318 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x09/0x02	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0A/0x00	1	ok	rbil61:INTERRUP.N 4320 says "INT 31 P - DPMI 0.9+ - GET VENDOR SPECIFIC API ENTRY POINT"
+int31	ibm-pc:call:0x31/0x0A/0x00	2	ok	rbil61:INTERRUP.N 4322 says "DS:(E)SI -> case-sensitive ASCIZ vendor name or identifier"
+int31	ibm-pc:call:0x31/0x0A/0x00	3	ok	rbil61:INTERRUP.N 4323-4325 says "Return: CF clear if successful ES:(E)DI -> FAR extended API entry point DS, FS, GS, EAX, EBX..."
+int31	ibm-pc:call:0x31/0x0A/0x00	4	ok	rbil61:INTERRUP.N 4326-4327 says "CF set on error AX = error code (DPMI 1.0+) (8001h) (see #03143)"
+int31	ibm-pc:call:0x31/0x0A/0x00	5	ok	rbil61:INTERRUP.N 4328 says "Notes: extended API parameters are vendor-specific"
+int31	ibm-pc:call:0x31/0x0A/0x00	6	ok	rbil61:INTERRUP.N 4329-4330 says "DPMI 1.0+ supports this function solely for backward compatibility; use INT 2F/AX=168Ah instead"
+int31	ibm-pc:call:0x31/0x0A/0x00	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DS
+int31	ibm-pc:call:0x31/0x0A/0x00	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to ES
+int31	ibm-pc:call:0x31/0x0A/0x00	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0A/0x00	10	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0A/0x00	closed rbil61:INTERRUP.N 4321	ok	rbil61:INTERRUP.N 4321 is "AX = 0A00h", the call key
+int31	ibm-pc:call:0x31/0x0A/0x00	closed rbil61:INTERRUP.N 4331-4333	ok	rbil61:INTERRUP.N 4331-4333 is about another product: "this function is not supported by MS Windows 3.10, BC++ 3.1 DPMILOA..."
+int31	ibm-pc:call:0x31/0x0A/0x00	closed rbil61:INTERRUP.N 4334	ok	rbil61:INTERRUP.N 4334 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0A/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0B/0x00	1	ok	rbil61:INTERRUP.N 4336 says "INT 31 P - DPMI 0.9+ - SET DEBUG WATCHPOINT"
+int31	ibm-pc:call:0x31/0x0B/0x00	2	ok	rbil61:INTERRUP.N 4338 says "BX:CX = linear address"
+int31	ibm-pc:call:0x31/0x0B/0x00	3	ok	rbil61:INTERRUP.N 4339 says "DL = size (1,2,4 bytes)"
+int31	ibm-pc:call:0x31/0x0B/0x00	4	ok	rbil61:INTERRUP.N 4340 says "DH = type (00h execute, 01h write, 02h read/write)"
+int31	ibm-pc:call:0x31/0x0B/0x00	5	ok	rbil61:INTERRUP.N 4341-4344 says "Return: CF clear if successful BX = watchpoint handle CF set on error AX = error code (DPMI ..."
+int31	ibm-pc:call:0x31/0x0B/0x00	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x0B/0x00	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DL
+int31	ibm-pc:call:0x31/0x0B/0x00	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DH
+int31	ibm-pc:call:0x31/0x0B/0x00	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to BX
+int31	ibm-pc:call:0x31/0x0B/0x00	10	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0B/0x00	closed rbil61:INTERRUP.N 4337	ok	rbil61:INTERRUP.N 4337 is "AX = 0B00h", the call key
+int31	ibm-pc:call:0x31/0x0B/0x00	closed rbil61:INTERRUP.N 4345	ok	rbil61:INTERRUP.N 4345 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0B/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0B/0x01	1	ok	rbil61:INTERRUP.N 4347 says "INT 31 P - DPMI 0.9+ - CLEAR DEBUG WATCHPOINT"
+int31	ibm-pc:call:0x31/0x0B/0x01	2	ok	rbil61:INTERRUP.N 4349 says "BX = watchpoint handle"
+int31	ibm-pc:call:0x31/0x0B/0x01	3	ok	rbil61:INTERRUP.N 4350-4352 says "Return: CF clear if successful CF set on error AX = error code (DPMI 1.0+) (8023h) (see #03143)"
+int31	ibm-pc:call:0x31/0x0B/0x01	4	ok	rbil61:INTERRUP.N 4353 says "Note: the watchpoint handle is freed"
+int31	ibm-pc:call:0x31/0x0B/0x01	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x0B/0x01	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0B/0x01	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0B/0x01	8	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0B/0x01	closed rbil61:INTERRUP.N 4348	ok	rbil61:INTERRUP.N 4348 is "AX = 0B01h", the call key
+int31	ibm-pc:call:0x31/0x0B/0x01	closed rbil61:INTERRUP.N 4354	ok	rbil61:INTERRUP.N 4354 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0B/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0B/0x02	1	ok	rbil61:INTERRUP.N 4356 says "INT 31 P - DPMI 0.9+ - GET STATE OF DEBUG WATCHPOINT"
+int31	ibm-pc:call:0x31/0x0B/0x02	2	ok	rbil61:INTERRUP.N 4358 says "BX = watchpoint handle"
+int31	ibm-pc:call:0x31/0x0B/0x02	3	ok	rbil61:INTERRUP.N 4359-4361 says "Return: CF clear if successful AX = status flags bit 0: watch point has been executed since ..."
+int31	ibm-pc:call:0x31/0x0B/0x02	4	over	quote 4362-4363 has only "CF set on error" and the AX code; the success clause "CF clear if successful" is line 4359 (row 3): (true around: rbil61:INTERRUP.N 4359)
+int31	ibm-pc:call:0x31/0x0B/0x02	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x0B/0x02	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to AX
+int31	ibm-pc:call:0x31/0x0B/0x02	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0B/0x02	8	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0B/0x02	closed rbil61:INTERRUP.N 4357	ok	rbil61:INTERRUP.N 4357 is "AX = 0B02h", the call key
+int31	ibm-pc:call:0x31/0x0B/0x02	closed rbil61:INTERRUP.N 4364	ok	rbil61:INTERRUP.N 4364 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0B/0x02	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0B/0x03	1	ok	rbil61:INTERRUP.N 4366 says "INT 31 P - DPMI 0.9+ - RESET DEBUG WATCHPOINT"
+int31	ibm-pc:call:0x31/0x0B/0x03	2	ok	rbil61:INTERRUP.N 4368 says "BX = watchpoint handle"
+int31	ibm-pc:call:0x31/0x0B/0x03	3	ok	rbil61:INTERRUP.N 4369-4371 says "Return: CF clear if successful CF set on error AX = error code (DPMI 1.0+) (8023h) (see #03143)"
+int31	ibm-pc:call:0x31/0x0B/0x03	4	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x0B/0x03	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0B/0x03	6	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0B/0x03	closed rbil61:INTERRUP.N 4367	ok	rbil61:INTERRUP.N 4367 is "AX = 0B03h", the call key
+int31	ibm-pc:call:0x31/0x0B/0x03	closed rbil61:INTERRUP.N 4372	ok	rbil61:INTERRUP.N 4372 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0B/0x03	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0C/0x00	1	ok	rbil61:INTERRUP.N 4374 says "INT 31 P - DPMI 1.0+ - INSTALL RESIDENT HANDLER INIT CALLBACK"
+int31	ibm-pc:call:0x31/0x0C/0x00	2	ok	rbil61:INTERRUP.N 4376 says "ES:(E)DI -> resident service provider structure (see #03158)"
+int31	ibm-pc:call:0x31/0x0C/0x00	3	ok	rbil61:INTERRUP.N 4377-4379 says "Return: CF clear if successful CF set on error AX = error code (8015h,8021h,8025h) (see #031..."
+int31	ibm-pc:call:0x31/0x0C/0x00	4	ok	rbil61:INTERRUP.N 4380-4381 says "Note: calling this function declares an intent to provide resident protected mode services a..."
+int31	ibm-pc:call:0x31/0x0C/0x00	5	ok	rbil61:INTERRUP.N 4384-4387 says "Format of DPMI resident service provider structure: Offset Size Description (Table 03158) 00..."
+int31	ibm-pc:call:0x31/0x0C/0x00	6	ok	rbil61:INTERRUP.N 4388-4389 says "10h WORD offset of 16-bit callback procedure 12h 2 BYTEs reserved"
+int31	ibm-pc:call:0x31/0x0C/0x00	7	ok	rbil61:INTERRUP.N 4390-4391 says "14h QWORD descriptor for 32-bit data segment 1Ch QWORD descriptor for 32-bit code segment (z..."
+int31	ibm-pc:call:0x31/0x0C/0x00	8	ok	rbil61:INTERRUP.N 4392 says "24h DWORD offset of 32-bit callback procedure"
+int31	ibm-pc:call:0x31/0x0C/0x00	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of ES
+int31	ibm-pc:call:0x31/0x0C/0x00	10	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0C/0x00	11	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0C/0x00	closed rbil61:INTERRUP.N 4375	ok	rbil61:INTERRUP.N 4375 is "AX = 0C00h", the call key
+int31	ibm-pc:call:0x31/0x0C/0x00	closed rbil61:INTERRUP.N 4382	ok	rbil61:INTERRUP.N 4382 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0C/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0C/0x01	1	ok	rbil61:INTERRUP.N 4394 says "INT 31 P - DPMI 1.0+ - TERMINATE AND STAY RESIDENT"
+int31	ibm-pc:call:0x31/0x0C/0x01	2	ok	rbil61:INTERRUP.N 4396 says "BL = return code"
+int31	ibm-pc:call:0x31/0x0C/0x01	3	ok	rbil61:INTERRUP.N 4397 says "DX = number of paragraphs of DOS memory to reserve (0 or >= 6)"
+int31	ibm-pc:call:0x31/0x0C/0x01	4	ok	rbil61:INTERRUP.N 4398 says "Return: never"
+int31	ibm-pc:call:0x31/0x0C/0x01	5	ok	rbil61:INTERRUP.N 4399-4400 says "Notes: should only be used if the program will only provide services to other DPMI programs"
+int31	ibm-pc:call:0x31/0x0C/0x01	6	ok	rbil61:INTERRUP.N 4401-4402 says "any protected mode memory remains allocated to the program unless explicitly freed before th..."
+int31	ibm-pc:call:0x31/0x0C/0x01	7	ok	rbil61:INTERRUP.N 4403 says "must first call AX=0C00h or program will simply be terminated"
+int31	ibm-pc:call:0x31/0x0C/0x01	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BL
+int31	ibm-pc:call:0x31/0x0C/0x01	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DX
+int31	ibm-pc:call:0x31/0x0C/0x01	10	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to return
+int31	ibm-pc:call:0x31/0x0C/0x01	11	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0C/0x01	12	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0C/0x01	closed rbil61:INTERRUP.N 4395	ok	rbil61:INTERRUP.N 4395 is "AX = 0C01h", the call key
+int31	ibm-pc:call:0x31/0x0C/0x01	closed rbil61:INTERRUP.N 4404	ok	rbil61:INTERRUP.N 4404 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0C/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0D/0x00	1	ok	rbil61:INTERRUP.N 4406 says "INT 31 P - DPMI 1.0+ - ALLOCATE SHARED MEMORY"
+int31	ibm-pc:call:0x31/0x0D/0x00	2	ok	rbil61:INTERRUP.N 4408 says "ES:(E)DI -> shared memory allocation request structure (see #03159)"
+int31	ibm-pc:call:0x31/0x0D/0x00	3	ok	rbil61:INTERRUP.N 4409-4410 says "Return: CF clear if successful request structure updated"
+int31	ibm-pc:call:0x31/0x0D/0x00	4	ok	rbil61:INTERRUP.N 4411-4412 says "CF set on error AX = error code (8012h,8013h,8014h,8016h,8021h) (see #03143)"
+int31	ibm-pc:call:0x31/0x0D/0x00	5	ok	rbil61:INTERRUP.N 4413-4414 says "Note: first 16 bytes of memory block will be initialized to zeros on the first allocation"
+int31	ibm-pc:call:0x31/0x0D/0x00	6	ok	rbil61:INTERRUP.N 4417-4422 says "Format of DPMI shared memory allocation request structure: Offset Size Description (Table 03..."
+int31	ibm-pc:call:0x31/0x0D/0x00	7	ok	rbil61:INTERRUP.N 4423-4426 says "10h PWORD selector:offset32 of ASCIZ name for memory block (name max 128 bytes) 16h 2 BYTEs ..."
+int31	ibm-pc:call:0x31/0x0D/0x00	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of ES
+int31	ibm-pc:call:0x31/0x0D/0x00	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0D/0x00	10	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0D/0x00	11	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0D/0x00	12	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0D/0x00	closed rbil61:INTERRUP.N 4407	ok	rbil61:INTERRUP.N 4407 is "AX = 0D00h", the call key
+int31	ibm-pc:call:0x31/0x0D/0x00	closed rbil61:INTERRUP.N 4415	ok	rbil61:INTERRUP.N 4415 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0D/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0D/0x01	1	ok	rbil61:INTERRUP.N 4428 says "INT 31 P - DPMI 1.0+ - FREE SHARED MEMORY"
+int31	ibm-pc:call:0x31/0x0D/0x01	2	ok	rbil61:INTERRUP.N 4430 says "SI:DI = shared memory block handle"
+int31	ibm-pc:call:0x31/0x0D/0x01	3	ok	rbil61:INTERRUP.N 4431-4433 says "Return: CF clear if successful CF set on error AX = error code (8023h) (see #03143)"
+int31	ibm-pc:call:0x31/0x0D/0x01	4	ok	rbil61:INTERRUP.N 4434 says "Notes: handle becomes invalid after this call"
+int31	ibm-pc:call:0x31/0x0D/0x01	5	ok	rbil61:INTERRUP.N 4435-4437 says "DPMI maintains separate global and virtual machine use counts for each shared memory block; ..."
+int31	ibm-pc:call:0x31/0x0D/0x01	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x0D/0x01	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0D/0x01	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0D/0x01	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0D/0x01	10	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0D/0x01	closed rbil61:INTERRUP.N 4429	ok	rbil61:INTERRUP.N 4429 is "AX = 0D01h", the call key
+int31	ibm-pc:call:0x31/0x0D/0x01	closed rbil61:INTERRUP.N 4438	ok	rbil61:INTERRUP.N 4438 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0D/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0D/0x02	1	ok	rbil61:INTERRUP.N 4440 says "INT 31 P - DPMI 1.0+ - SERIALIZE SHARED MEMORY"
+int31	ibm-pc:call:0x31/0x0D/0x02	2	ok	rbil61:INTERRUP.N 4442 says "SI:DI = shared memory block handle"
+int31	ibm-pc:call:0x31/0x0D/0x02	3	ok	rbil61:INTERRUP.N 4443-4447 says "DX = flags bit 0: return immediately rather than suspending if serialization unavailable bit..."
+int31	ibm-pc:call:0x31/0x0D/0x02	4	ok	rbil61:INTERRUP.N 4448-4450 says "Return: CF clear if successful CF set on error AX = error code (8004h,8005h,8017h-8019h,8023..."
+int31	ibm-pc:call:0x31/0x0D/0x02	5	ok	rbil61:INTERRUP.N 4451-4453 says "Notes: an exclusive serialization blocks any other serialization attempts for the same block..."
+int31	ibm-pc:call:0x31/0x0D/0x02	6	ok	rbil61:INTERRUP.N 4454 says "hosts are not required to detect deadlock"
+int31	ibm-pc:call:0x31/0x0D/0x02	7	ok	rbil61:INTERRUP.N 4455-4456 says "a client's interrupt handler can cancel a serialization call which caused it to block by cal..."
+int31	ibm-pc:call:0x31/0x0D/0x02	8	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x0D/0x02	9	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DX
+int31	ibm-pc:call:0x31/0x0D/0x02	10	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0D/0x02	11	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, nothing done
+int31	ibm-pc:call:0x31/0x0D/0x02	12	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0D/0x02	closed rbil61:INTERRUP.N 4441	ok	rbil61:INTERRUP.N 4441 is "AX = 0D02h", the call key
+int31	ibm-pc:call:0x31/0x0D/0x02	closed rbil61:INTERRUP.N 4457	ok	rbil61:INTERRUP.N 4457 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0D/0x02	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0D/0x03	1	ok	rbil61:INTERRUP.N 4459 says "INT 31 P - DPMI 1.0+ - FREE SERIALIZATION ON SHARED MEMORY"
+int31	ibm-pc:call:0x31/0x0D/0x03	2	ok	rbil61:INTERRUP.N 4461 says "SI:DI = shared memory block handle"
+int31	ibm-pc:call:0x31/0x0D/0x03	3	ok	rbil61:INTERRUP.N 4462-4465 says "DX = flags bit 0: release shared serialization rather than exclusive serialztn bit 1: free p..."
+int31	ibm-pc:call:0x31/0x0D/0x03	4	ok	rbil61:INTERRUP.N 4466-4468 says "Return: CF clear if successful CF set on error AX = error code (8002h,8023h) (see #03143 at ..."
+int31	ibm-pc:call:0x31/0x0D/0x03	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of SI
+int31	ibm-pc:call:0x31/0x0D/0x03	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of DX
+int31	ibm-pc:call:0x31/0x0D/0x03	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0D/0x03	8	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0D/0x03	closed rbil61:INTERRUP.N 4460	ok	rbil61:INTERRUP.N 4460 is "AX = 0D03h", the call key
+int31	ibm-pc:call:0x31/0x0D/0x03	closed rbil61:INTERRUP.N 4469	ok	rbil61:INTERRUP.N 4469 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0D/0x03	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0E/0x00	1	ok	rbil61:INTERRUP.N 4471 says "INT 31 P - DPMI 1.0+ - GET COPROCESSOR STATUS"
+int31	ibm-pc:call:0x31/0x0E/0x00	2	ok	rbil61:INTERRUP.N 4473-4474 says "Return: CF clear AX = coprocessor status (see #03160)"
+int31	ibm-pc:call:0x31/0x0E/0x00	3	ok	rbil61:INTERRUP.N 4478-4482 says "Bitfields for DPMI coprocessor status: Bit(s) Description (Table 03160) 0 numeric coprocesso..."
+int31	ibm-pc:call:0x31/0x0E/0x00	4	ok	rbil61:INTERRUP.N 4483-4484 says "3 host is emulating coprocessor instructions 4-7 coprocessor type"
+int31	ibm-pc:call:0x31/0x0E/0x00	5	ok	rbil61:INTERRUP.N 4485-4489 says "0000 none 0010 80287 0011 80387 0100 80486 with numeric coprocessor other reserved"
+int31	ibm-pc:call:0x31/0x0E/0x00	6	ok	rbil61:INTERRUP.N 4490 says "8-15 not used"
+int31	ibm-pc:call:0x31/0x0E/0x00	7	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to AX
+int31	ibm-pc:call:0x31/0x0E/0x00	8	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0E/0x00	closed rbil61:INTERRUP.N 4472	ok	rbil61:INTERRUP.N 4472 is "AX = 0E00h", the call key
+int31	ibm-pc:call:0x31/0x0E/0x00	closed rbil61:INTERRUP.N 4475	ok	rbil61:INTERRUP.N 4475 is about another product: "Note: supported by 386MAX v6.01, which otherwise only supports DPMI..."
+int31	ibm-pc:call:0x31/0x0E/0x00	closed rbil61:INTERRUP.N 4476	ok	rbil61:INTERRUP.N 4476 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0E/0x00	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log
+int31	ibm-pc:call:0x31/0x0E/0x01	1	ok	rbil61:INTERRUP.N 4492 says "INT 31 P - DPMI 1.0+ - SET EMULATION"
+int31	ibm-pc:call:0x31/0x0E/0x01	2	ok	rbil61:INTERRUP.N 4494 says "BX = coprocessor flag bits (see #03161)"
+int31	ibm-pc:call:0x31/0x0E/0x01	3	ok	rbil61:INTERRUP.N 4495-4497 says "Return: CF clear if successful CF set on error AX = error code (8026h) (see #03143 at AX=0000h)"
+int31	ibm-pc:call:0x31/0x0E/0x01	4	ok	rbil61:INTERRUP.N 4501-4505 says "Bitfields for DPMI coprocessor flags: Bit(s) Description (Table 03161) 0 enable numeric copr..."
+int31	ibm-pc:call:0x31/0x0E/0x01	5	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no read of BX
+int31	ibm-pc:call:0x31/0x0E/0x01	6	ok	whole body callback.cpp 197-200: only LOG and return CBRET_NONE, no store to CF
+int31	ibm-pc:call:0x31/0x0E/0x01	7	ok	bios.cpp 10152-10153 fill vectors 0x00-0x5F with call_default, which callback.cpp 879 sets to default_handler
+int31	ibm-pc:call:0x31/0x0E/0x01	closed rbil61:INTERRUP.N 4493	ok	rbil61:INTERRUP.N 4493 is "AX = 0E01h", the call key
+int31	ibm-pc:call:0x31/0x0E/0x01	closed rbil61:INTERRUP.N 4498	ok	rbil61:INTERRUP.N 4498 is about another product: "Note: supported by 386MAX v6.01, which otherwise only supports DPMI..."
+int31	ibm-pc:call:0x31/0x0E/0x01	closed rbil61:INTERRUP.N 4499	ok	rbil61:INTERRUP.N 4499 is the SeeAlso line
+int31	ibm-pc:call:0x31/0x0E/0x01	closed dosbox-x:src/cpu/callback.cpp 197-200	ok	dosbox-x:src/cpu/callback.cpp 197-200 is the handler body the notes cite and the callee table leaves LOG as none:log

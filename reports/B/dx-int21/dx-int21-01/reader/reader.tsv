@@ -1,0 +1,407 @@
+int21	ibm-pc:call:0x21/0x00	1	ok	the sentence says what rbil61:INTERRUP.F 2465 say, no more
+int21	ibm-pc:call:0x21/0x00	2	ok	the sentence says what rbil61:INTERRUP.F 2467 say, no more
+int21	ibm-pc:call:0x21/0x00	3	ok	the sentence says what rbil61:INTERRUP.F 2468 say, no more
+int21	ibm-pc:call:0x21/0x00	4	ok	the sentence says what rbil61:INTERRUP.F 2469 say, no more
+int21	ibm-pc:call:0x21/0x00	5	ok	the sentence says what rbil61:INTERRUP.F 2470-2471 say, no more
+int21	ibm-pc:call:0x21/0x00	6	ok	the sentence says what rbil61:INTERRUP.F 2471-2473 say, no more
+int21	ibm-pc:call:0x21/0x00	7	ok	the sentence says what rbil61:INTERRUP.F 2474-2475 say, no more
+int21	ibm-pc:call:0x21/0x00	8	ok	the sentence says what rbil61:INTERRUP.F 2474-2476 say, no more
+int21	ibm-pc:call:0x21/0x00	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1163 say, no more
+int21	ibm-pc:call:0x21/0x00	10	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1176-1181 say, no more
+int21	ibm-pc:call:0x21/0x00	11	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1195 say, no more
+int21	ibm-pc:call:0x21/0x00	12	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1196-1198 say, no more
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1188
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1188
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1188
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1188
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos.cpp 1188
+int21	ibm-pc:call:0x21/0x01	1	ok	the sentence says what rbil61:INTERRUP.F 2480 say, no more
+int21	ibm-pc:call:0x21/0x01	2	ok	the sentence says what rbil61:INTERRUP.F 2482 say, no more
+int21	ibm-pc:call:0x21/0x01	3	ok	the sentence says what rbil61:INTERRUP.F 2483 say, no more
+int21	ibm-pc:call:0x21/0x01	4	ok	the sentence says what rbil61:INTERRUP.F 2484 say, no more
+int21	ibm-pc:call:0x21/0x01	5	ok	the sentence says what rbil61:INTERRUP.F 2485 say, no more
+int21	ibm-pc:call:0x21/0x01	6	ok	the sentence says what rbil61:INTERRUP.F 2486 say, no more
+int21	ibm-pc:call:0x21/0x01	7	ok	the sentence says what rbil61:INTERRUP.F 2487-2488 say, no more
+int21	ibm-pc:call:0x21/0x01	8	ok	the sentence says what rbil61:INTERRUP.F 2487-2488 say, no more
+int21	ibm-pc:call:0x21/0x01	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1200 say, no more
+int21	ibm-pc:call:0x21/0x01	10	over	"so a redirected input reaches the call" is not in lines 1200-1213: they show DOS_ReadFile(STDIN) at any version, nothing about redirection
+int21	ibm-pc:call:0x21/0x01	11	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1203 say, no more
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x01	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1209
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1204
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1204
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos.cpp 1204
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1210
+int21	ibm-pc:call:0x21/0x02	1	ok	the sentence says what rbil61:INTERRUP.F 2496 say, no more
+int21	ibm-pc:call:0x21/0x02	2	ok	the sentence says what rbil61:INTERRUP.F 2498 say, no more
+int21	ibm-pc:call:0x21/0x02	3	ok	the sentence says what rbil61:INTERRUP.F 2499-2500 say, no more
+int21	ibm-pc:call:0x21/0x02	4	ok	the sentence says what rbil61:INTERRUP.F 2504-2505 say, no more
+int21	ibm-pc:call:0x21/0x02	5	ok	the sentence says what rbil61:INTERRUP.F 2501 say, no more
+int21	ibm-pc:call:0x21/0x02	6	ok	the sentence says what rbil61:INTERRUP.F 2502-2503 say, no more
+int21	ibm-pc:call:0x21/0x02	7	ok	the sentence says what rbil61:INTERRUP.F 2502-2503 say, no more
+int21	ibm-pc:call:0x21/0x02	8	ok	the sentence says what rbil61:INTERRUP.F 2506-2507 say, no more
+int21	ibm-pc:call:0x21/0x02	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1214 say, no more
+int21	ibm-pc:call:0x21/0x02	10	over	"so a redirected output reaches the call" is not in lines 1214-1221: they show DOS_WriteFile(STDOUT) with no version test, nothing about redirection
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1216-1217
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1219
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1219
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1217
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos.cpp 1217
+int21	ibm-pc:call:0x21/0x03	1	ok	the sentence says what rbil61:INTERRUP.F 2510 say, no more
+int21	ibm-pc:call:0x21/0x03	2	ok	the sentence says what rbil61:INTERRUP.F 2512 say, no more
+int21	ibm-pc:call:0x21/0x03	3	ok	the sentence says what rbil61:INTERRUP.F 2513 say, no more
+int21	ibm-pc:call:0x21/0x03	4	ok	the sentence says what rbil61:INTERRUP.F 2514 say, no more
+int21	ibm-pc:call:0x21/0x03	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1222 say, no more
+int21	ibm-pc:call:0x21/0x03	6	vs	lines 1222-1232 read serialports[0] (the first serial port, as row 4 says STDAUX usually is); what departs (nothing read, AL unchanged without a port) is no departure from row 4, it would be a differs on row 2
+int21	ibm-pc:call:0x21/0x03	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1224 say, no more
+int21	ibm-pc:call:0x21/0x03	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x03	unfollowed dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1229
+int21	ibm-pc:call:0x21/0x04	1	ok	the sentence says what rbil61:INTERRUP.F 2517 say, no more
+int21	ibm-pc:call:0x21/0x04	2	ok	the sentence says what rbil61:INTERRUP.F 2519 say, no more
+int21	ibm-pc:call:0x21/0x04	3	ok	the sentence says what rbil61:INTERRUP.F 2520 say, no more
+int21	ibm-pc:call:0x21/0x04	4	ok	the sentence says what rbil61:INTERRUP.F 2521 say, no more
+int21	ibm-pc:call:0x21/0x04	5	ok	the sentence says what rbil61:INTERRUP.F 2522 say, no more
+int21	ibm-pc:call:0x21/0x04	6	ok	the sentence says what rbil61:INTERRUP.F 2517-2523 say, no more
+int21	ibm-pc:call:0x21/0x04	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1233 say, no more
+int21	ibm-pc:call:0x21/0x04	8	vs	lines 1233-1244 write through serialports[0] (the first serial port, as row 4 says); the drop with no port departs from nothing in row 4
+int21	ibm-pc:call:0x21/0x04	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1237-1238 say, no more
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x04	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1239
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1239
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 6	unfollowed-no	body 1233-1244 stores no register and Putchar takes reg_dl by value: it is the whole-body "nothing returned" case, an agrees with nothing:true
+int21	ibm-pc:call:0x21/0x05	1	ok	the sentence says what rbil61:INTERRUP.F 2525 say, no more
+int21	ibm-pc:call:0x21/0x05	2	ok	the sentence says what rbil61:INTERRUP.F 2527 say, no more
+int21	ibm-pc:call:0x21/0x05	3	ok	the sentence says what rbil61:INTERRUP.F 2528 say, no more
+int21	ibm-pc:call:0x21/0x05	4	ok	the sentence says what rbil61:INTERRUP.F 2529-2530 say, no more
+int21	ibm-pc:call:0x21/0x05	5	ok	the sentence says what rbil61:INTERRUP.F 2531 say, no more
+int21	ibm-pc:call:0x21/0x05	6	ok	the sentence says what rbil61:INTERRUP.F 2525-2532 say, no more
+int21	ibm-pc:call:0x21/0x05	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1245 say, no more
+int21	ibm-pc:call:0x21/0x05	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1245-1255 say, no more
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x05	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1250
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1250
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 6	unfollowed-no	body 1246-1255 stores no register and Putchar takes reg_dl by value: it is the whole-body "nothing returned" case, an agrees with nothing:true
+int21	ibm-pc:call:0x21/0x06	1	ok	the sentence says what rbil61:INTERRUP.F 2534-2536 say, no more
+int21	ibm-pc:call:0x21/0x06	2	ok	the sentence says what rbil61:INTERRUP.F 2536 say, no more
+int21	ibm-pc:call:0x21/0x06	3	ok	the sentence says what rbil61:INTERRUP.F 2537-2538 say, no more
+int21	ibm-pc:call:0x21/0x06	4	ok	the sentence says what rbil61:INTERRUP.F 2539 say, no more
+int21	ibm-pc:call:0x21/0x06	5	ok	the sentence says what rbil61:INTERRUP.F 2540-2541 say, no more
+int21	ibm-pc:call:0x21/0x06	6	ok	the sentence says what rbil61:INTERRUP.F 2540-2541 say, no more
+int21	ibm-pc:call:0x21/0x06	7	ok	the sentence says what rbil61:INTERRUP.F 2544-2546 say, no more
+int21	ibm-pc:call:0x21/0x06	8	ok	the sentence says what rbil61:INTERRUP.F 2547-2548 say, no more
+int21	ibm-pc:call:0x21/0x06	9	ok	the sentence says what rbil61:INTERRUP.F 2548 say, no more
+int21	ibm-pc:call:0x21/0x06	10	ok	the sentence says what rbil61:INTERRUP.F 2549-2550 say, no more
+int21	ibm-pc:call:0x21/0x06	11	ok	the sentence says what rbil61:INTERRUP.F 2549-2550 say, no more
+int21	ibm-pc:call:0x21/0x06	12	ok	the sentence says what rbil61:INTERRUP.F 2551 say, no more
+int21	ibm-pc:call:0x21/0x06	13	ok	the sentence says what rbil61:INTERRUP.F 2552-2554 say, no more
+int21	ibm-pc:call:0x21/0x06	14	ok	the sentence says what rbil61:INTERRUP.F 2555-2556 say, no more
+int21	ibm-pc:call:0x21/0x06	15	ok	the sentence says what rbil61:INTERRUP.F 2555-2556 say, no more
+int21	ibm-pc:call:0x21/0x06	16	over	lines 1256 and 1258 show the case labels; that DL=0xFF is what selects the input branch needs the switch on DL (true around: src/dos/dos.cpp:1257)
+int21	ibm-pc:call:0x21/0x06	17	over	"so a redirected output reaches the call" is not in lines 1275-1284: they show DOS_WriteFile(STDOUT) with no version test
+int21	ibm-pc:call:0x21/0x06	18	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1278 say, no more
+int21	ibm-pc:call:0x21/0x06	19	over	"so a redirected input reaches the call" is not in lines 1258-1274: they show DOS_ReadFile(STDIN) with no version test
+int21	ibm-pc:call:0x21/0x06	20	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1262 say, no more
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1145-1153
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 12	ok	the closure matches dosbox-x:src/dos/dos.cpp 1145-1153
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1277-1279
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1281
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1279
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos.cpp 1264-1266
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 9	ok	the closure matches dosbox-x:src/dos/dos.cpp 1264-1266
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 10	ok	the closure matches dosbox-x:src/dos/dos.cpp 1264-1272
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 11	ok	the closure matches dosbox-x:src/dos/dos.cpp 1264-1271
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 13	ok	the closure matches dosbox-x:src/dos/dos.cpp 1270
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 15	ok	the closure matches dosbox-x:src/dos/dos.cpp 1270
+int21	ibm-pc:call:0x21/0x07	1	ok	the sentence says what rbil61:INTERRUP.F 2561 say, no more
+int21	ibm-pc:call:0x21/0x07	2	ok	the sentence says what rbil61:INTERRUP.F 2563 say, no more
+int21	ibm-pc:call:0x21/0x07	3	ok	the sentence says what rbil61:INTERRUP.F 2564 say, no more
+int21	ibm-pc:call:0x21/0x07	4	ok	the sentence says what rbil61:INTERRUP.F 2565-2566 say, no more
+int21	ibm-pc:call:0x21/0x07	5	ok	the sentence says what rbil61:INTERRUP.F 2565-2566 say, no more
+int21	ibm-pc:call:0x21/0x07	6	ok	the sentence says what rbil61:INTERRUP.F 2567-2568 say, no more
+int21	ibm-pc:call:0x21/0x07	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1286 say, no more
+int21	ibm-pc:call:0x21/0x07	8	over	"so a redirected input reaches the call" is not in lines 1286-1292: they show DOS_ReadFile(STDIN) with no version test
+int21	ibm-pc:call:0x21/0x07	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1145-1153
+int21	ibm-pc:call:0x21/0x07	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1290
+int21	ibm-pc:call:0x21/0x07	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1289
+int21	ibm-pc:call:0x21/0x07	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1289
+int21	ibm-pc:call:0x21/0x08	1	ok	the sentence says what rbil61:INTERRUP.F 2571 say, no more
+int21	ibm-pc:call:0x21/0x08	2	ok	the sentence says what rbil61:INTERRUP.F 2573 say, no more
+int21	ibm-pc:call:0x21/0x08	3	ok	the sentence says what rbil61:INTERRUP.F 2574 say, no more
+int21	ibm-pc:call:0x21/0x08	4	ok	the sentence says what rbil61:INTERRUP.F 2575-2576 say, no more
+int21	ibm-pc:call:0x21/0x08	5	ok	the sentence says what rbil61:INTERRUP.F 2575-2576 say, no more
+int21	ibm-pc:call:0x21/0x08	6	ok	the sentence says what rbil61:INTERRUP.F 2577-2578 say, no more
+int21	ibm-pc:call:0x21/0x08	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1293 say, no more
+int21	ibm-pc:call:0x21/0x08	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1302-1307 say, no more
+int21	ibm-pc:call:0x21/0x08	9	over	"so a redirected input reaches the call" is not in lines 1293-1312: they show DOS_ReadFile(STDIN) with no version test
+int21	ibm-pc:call:0x21/0x08	10	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1298-1301 say, no more
+int21	ibm-pc:call:0x21/0x08	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1298
+int21	ibm-pc:call:0x21/0x08	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1298
+int21	ibm-pc:call:0x21/0x08	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1310
+int21	ibm-pc:call:0x21/0x09	1	ok	the sentence says what rbil61:INTERRUP.F 2581 say, no more
+int21	ibm-pc:call:0x21/0x09	2	ok	the sentence says what rbil61:INTERRUP.F 2583 say, no more
+int21	ibm-pc:call:0x21/0x09	3	ok	the sentence says what rbil61:INTERRUP.F 2581 say, no more
+int21	ibm-pc:call:0x21/0x09	4	ok	the sentence says what rbil61:INTERRUP.F 2584-2586 say, no more
+int21	ibm-pc:call:0x21/0x09	5	ok	the sentence says what rbil61:INTERRUP.F 2587 say, no more
+int21	ibm-pc:call:0x21/0x09	6	ok	the sentence says what rbil61:INTERRUP.F 2588-2589 say, no more
+int21	ibm-pc:call:0x21/0x09	7	ok	the sentence says what rbil61:INTERRUP.F 2588-2589 say, no more
+int21	ibm-pc:call:0x21/0x09	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1313 say, no more
+int21	ibm-pc:call:0x21/0x09	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1318-1327 say, no more
+int21	ibm-pc:call:0x21/0x09	10	over	"so a redirected output reaches the call" is not in lines 1313-1330: they show DOS_WriteFile(STDOUT) with no version test
+int21	ibm-pc:call:0x21/0x09	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x09	unfollowed dosbox-x 2	unfollowed-no	line 1327 holds only the write; DS:DX as the string pointer is established by the entry's own lines 1316 (buf=SegPhys(ds)+reg_dx) and 1326 (reads bytes until '$'), so row 2 is an agrees
+int21	ibm-pc:call:0x21/0x09	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1327
+int21	ibm-pc:call:0x21/0x09	agrees dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1326-1328
+int21	ibm-pc:call:0x21/0x0A	1	ok	the sentence says what rbil61:INTERRUP.F 2593 say, no more
+int21	ibm-pc:call:0x21/0x0A	2	ok	the sentence says what rbil61:INTERRUP.F 2595 say, no more
+int21	ibm-pc:call:0x21/0x0A	3	ok	the sentence says what rbil61:INTERRUP.F 2596 say, no more
+int21	ibm-pc:call:0x21/0x0A	4	ok	the sentence says what rbil61:INTERRUP.F 2597 say, no more
+int21	ibm-pc:call:0x21/0x0A	5	ok	the sentence says what rbil61:INTERRUP.F 2598 say, no more
+int21	ibm-pc:call:0x21/0x0A	6	ok	the sentence says what rbil61:INTERRUP.F 2599-2600 say, no more
+int21	ibm-pc:call:0x21/0x0A	7	ok	the sentence says what rbil61:INTERRUP.F 2605 say, no more
+int21	ibm-pc:call:0x21/0x0A	8	ok	the sentence says what rbil61:INTERRUP.F 2606-2607 say, no more
+int21	ibm-pc:call:0x21/0x0A	9	ok	the sentence says what rbil61:INTERRUP.F 2606-2607 say, no more
+int21	ibm-pc:call:0x21/0x0A	10	ok	the sentence says what rbil61:INTERRUP.F 2608 say, no more
+int21	ibm-pc:call:0x21/0x0A	11	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1331 say, no more
+int21	ibm-pc:call:0x21/0x0A	12	over	cited lines 1336 and 1423 show only the initial 0 and the final store; "while the line is typed" and "whatever byte 01h held on entry" need the body (true around: src/dos/dos.cpp:1331-1423, data+1 is written only at 1423 and never read)
+int21	ibm-pc:call:0x21/0x0A	13	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1342-1343 say, no more
+int21	ibm-pc:call:0x21/0x0A	14	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1344-1345 say, no more
+int21	ibm-pc:call:0x21/0x0A	15	over	lines 1346-1369 only set a flag by isKanji1/CheckHat; "how many cells and bytes the last one takes" is read from the flag in lines 1370-1391 (true around: src/dos/dos.cpp:1370-1391)
+int21	ibm-pc:call:0x21/0x0A	16	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1370-1381 say, no more
+int21	ibm-pc:call:0x21/0x0A	17	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1399-1406 say, no more
+int21	ibm-pc:call:0x21/0x0A	18	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1407-1416 say, no more
+int21	ibm-pc:call:0x21/0x0A	19	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1417-1418 say, no more
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1418
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 10	ok	the closure matches dosbox-x:src/dos/dos.cpp 1418
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 9	ok	the closure matches dosbox-x:src/dos/dos.cpp 1419-1423
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1335-1338
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1337
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1334
+int21	ibm-pc:call:0x21/0x0A	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1340
+int21	ibm-pc:call:0x21/0x0A	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1341
+int21	ibm-pc:call:0x21/0x0B	1	ok	the sentence says what rbil61:INTERRUP.F 2618 say, no more
+int21	ibm-pc:call:0x21/0x0B	2	ok	the sentence says what rbil61:INTERRUP.F 2620-2621 say, no more
+int21	ibm-pc:call:0x21/0x0B	3	ok	the sentence says what rbil61:INTERRUP.F 2620 say, no more
+int21	ibm-pc:call:0x21/0x0B	4	ok	the sentence says what rbil61:INTERRUP.F 2623 say, no more
+int21	ibm-pc:call:0x21/0x0B	5	ok	the sentence says what rbil61:INTERRUP.F 2624-2625 say, no more
+int21	ibm-pc:call:0x21/0x0B	6	ok	the sentence says what rbil61:INTERRUP.F 2624-2625 say, no more
+int21	ibm-pc:call:0x21/0x0B	7	ok	the sentence says what rbil61:INTERRUP.F 2626-2628 say, no more
+int21	ibm-pc:call:0x21/0x0B	8	over	lines 1426 and dos_ioctl.cpp 810 show the case label and the definition of DOS_GetSTDINStatus, not that the case takes its status from it (true around: src/dos/dos.cpp:1427)
+int21	ibm-pc:call:0x21/0x0B	9	over	"so a redirected input is polled" is not in dos_ioctl.cpp 810-815: they show the STDIN handle looked up with no version test, nothing about redirection
+int21	ibm-pc:call:0x21/0x0B	10	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1426-1432 say, no more
+int21	ibm-pc:call:0x21/0x0B	11	ok	the sentence says what dosbox-x:src/dos/dos_ioctl.cpp 810-815 say, no more
+int21	ibm-pc:call:0x21/0x0B	12	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1431 say, no more
+int21	ibm-pc:call:0x21/0x0B	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1155
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1427
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1428
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos_ioctl.cpp 811-814
+int21	ibm-pc:call:0x21/0x0C	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C	3	ok	the sentence says what rbil61:INTERRUP.F 2639 say, no more
+int21	ibm-pc:call:0x21/0x0C	4	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C	5	ok	the sentence says what rbil61:INTERRUP.F 2641-2642 say, no more
+int21	ibm-pc:call:0x21/0x0C	6	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1433 say, no more
+int21	ibm-pc:call:0x21/0x0C	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1436-1442 say, no more
+int21	ibm-pc:call:0x21/0x0C	9	over	line 1458 alone stores AL=0; "for an AL that selects no input function" needs the default label (true around: src/dos/dos.cpp:1456-1458)
+int21	ibm-pc:call:0x21/0x0C	10	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0C	agrees dosbox-x 5	agrees-no	lines 1457-1459 (a comment, reg_al=0, break) do not show which AL they serve; the default label that carries "AL is not one of 01h,06h,07h,08h,0Ah" is at src/dos/dos.cpp:1456, closed as structure and not cited
+int21	ibm-pc:call:0x21/0x0C/0x01	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x01	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x01	3	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x01	4	over	lines 1433 and 1444 show two case labels; "switch on AL inside its case 0x0c" needs the switch (true around: src/dos/dos.cpp:1443)
+int21	ibm-pc:call:0x21/0x0C/0x01	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x01	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C/0x01	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0C/0x06	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x06	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x06	3	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x06	4	over	lines 1433 and 1445 show two case labels; "switch on AL inside its case 0x0c" needs the switch (true around: src/dos/dos.cpp:1443)
+int21	ibm-pc:call:0x21/0x0C/0x06	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x06	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C/0x06	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0C/0x07	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x07	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x07	3	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x07	4	over	lines 1433 and 1446 show two case labels; "switch on AL inside its case 0x0c" needs the switch (true around: src/dos/dos.cpp:1443)
+int21	ibm-pc:call:0x21/0x0C/0x07	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x07	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C/0x07	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0C/0x08	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x08	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x08	3	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x08	4	over	lines 1433 and 1447 show two case labels; "switch on AL inside its case 0x0c" needs the switch (true around: src/dos/dos.cpp:1443)
+int21	ibm-pc:call:0x21/0x0C/0x08	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x08	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C/0x08	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0C/0x0A	1	ok	the sentence says what rbil61:INTERRUP.F 2636 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x0A	2	ok	the sentence says what rbil61:INTERRUP.F 2638 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x0A	3	ok	the sentence says what rbil61:INTERRUP.F 2640 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x0A	4	over	lines 1433 and 1448 show two case labels; "switch on AL inside its case 0x0c" needs the switch (true around: src/dos/dos.cpp:1443)
+int21	ibm-pc:call:0x21/0x0C/0x0A	5	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1450 say, no more
+int21	ibm-pc:call:0x21/0x0C/0x0A	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1451
+int21	ibm-pc:call:0x21/0x0C/0x0A	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1452
+int21	ibm-pc:call:0x21/0x0D	1	ok	the sentence says what rbil61:INTERRUP.F 2645 say, no more
+int21	ibm-pc:call:0x21/0x0D	2	ok	the sentence says what rbil61:INTERRUP.F 2647 say, no more
+int21	ibm-pc:call:0x21/0x0D	3	ok	the sentence says what rbil61:INTERRUP.F 2647 say, no more
+int21	ibm-pc:call:0x21/0x0D	4	ok	the sentence says what rbil61:INTERRUP.F 2648-2649 say, no more
+int21	ibm-pc:call:0x21/0x0D	5	ok	the sentence says what rbil61:INTERRUP.F 2649-2650 say, no more
+int21	ibm-pc:call:0x21/0x0D	6	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1465 say, no more
+int21	ibm-pc:call:0x21/0x0D	7	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1465-1467 say, no more
+int21	ibm-pc:call:0x21/0x0D	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1465-1467 say, no more
+int21	ibm-pc:call:0x21/0x0D	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1465-1467
+int21	ibm-pc:call:0x21/0x0D	agrees dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1465-1467
+int21	ibm-pc:call:0x21/0x0E	1	ok	the sentence says what rbil61:INTERRUP.F 2658 say, no more
+int21	ibm-pc:call:0x21/0x0E	2	ok	the sentence says what rbil61:INTERRUP.F 2660 say, no more
+int21	ibm-pc:call:0x21/0x0E	3	ok	the sentence says what rbil61:INTERRUP.F 2661 say, no more
+int21	ibm-pc:call:0x21/0x0E	4	ok	the sentence says what rbil61:INTERRUP.F 2664-2665 say, no more
+int21	ibm-pc:call:0x21/0x0E	5	ok	the sentence says what rbil61:INTERRUP.F 2666-2668 say, no more
+int21	ibm-pc:call:0x21/0x0E	6	ok	the sentence says what rbil61:INTERRUP.F 2669-2670 say, no more
+int21	ibm-pc:call:0x21/0x0E	7	ok	the sentence says what rbil61:INTERRUP.F 2674-2675 say, no more
+int21	ibm-pc:call:0x21/0x0E	8	over	lines 1468 and dos_files.cpp 370 show the case label and the definition of DOS_SetDefaultDrive, not that the case calls it (true around: src/dos/dos.cpp:1469, src/dos/dos_files.cpp:373)
+int21	ibm-pc:call:0x21/0x0E	9	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1468-1475 say, no more
+int21	ibm-pc:call:0x21/0x0E	10	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1468-1475 say, no more
+int21	ibm-pc:call:0x21/0x0E	11	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1468-1475 say, no more
+int21	ibm-pc:call:0x21/0x0E	12	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 371 say, no more
+int21	ibm-pc:call:0x21/0x0E	13	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 373 say, no more
+int21	ibm-pc:call:0x21/0x0E	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1469
+int21	ibm-pc:call:0x21/0x0E	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1473
+int21	ibm-pc:call:0x21/0x0F	1	ok	the sentence says what rbil61:INTERRUP.F 2699 say, no more
+int21	ibm-pc:call:0x21/0x0F	2	ok	the sentence says what rbil61:INTERRUP.F 2701 say, no more
+int21	ibm-pc:call:0x21/0x0F	3	ok	the sentence says what rbil61:INTERRUP.F 2702-2703 say, no more
+int21	ibm-pc:call:0x21/0x0F	4	ok	the sentence says what rbil61:INTERRUP.F 2702 say, no more
+int21	ibm-pc:call:0x21/0x0F	5	ok	the sentence says what rbil61:INTERRUP.F 2705 say, no more
+int21	ibm-pc:call:0x21/0x0F	6	ok	the sentence says what rbil61:INTERRUP.F 2706-2707 say, no more
+int21	ibm-pc:call:0x21/0x0F	7	ok	the sentence says what rbil61:INTERRUP.F 2710-2711 say, no more
+int21	ibm-pc:call:0x21/0x0F	8	ok	the sentence says what rbil61:INTERRUP.F 2712 say, no more
+int21	ibm-pc:call:0x21/0x0F	9	over	lines 1476 and dos_files.cpp 2162 show the case label and the definition of DOS_FCBOpen, not that the case calls it (true around: src/dos/dos.cpp:1477)
+int21	ibm-pc:call:0x21/0x0F	10	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2168-2179 say, no more
+int21	ibm-pc:call:0x21/0x0F	11	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2193-2199 say, no more
+int21	ibm-pc:call:0x21/0x0F	12	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2170-2173 say, no more
+int21	ibm-pc:call:0x21/0x0F	13	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1476-1483 say, no more
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1477
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1478
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 4	agrees-no	line 1480 stores FFh but not what leads there: the failure of DOS_FCBOpen (1477, 1479) and its not-found or denied exits (src/dos/dos_files.cpp:2201-2204) are not cited
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2201
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2201
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2165
+int21	ibm-pc:call:0x21/0x10	1	ok	the sentence says what rbil61:INTERRUP.F 2831 say, no more
+int21	ibm-pc:call:0x21/0x10	2	ok	the sentence says what rbil61:INTERRUP.F 2833 say, no more
+int21	ibm-pc:call:0x21/0x10	3	ok	the sentence says what rbil61:INTERRUP.F 2834-2835 say, no more
+int21	ibm-pc:call:0x21/0x10	4	ok	the sentence says what rbil61:INTERRUP.F 2834 say, no more
+int21	ibm-pc:call:0x21/0x10	5	ok	the sentence says what rbil61:INTERRUP.F 2837-2838 say, no more
+int21	ibm-pc:call:0x21/0x10	6	over	lines 1484 and dos_files.cpp 2209 show the case label and the definition of DOS_FCBClose, not that the case calls it (true around: src/dos/dos.cpp:1485)
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1485
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1486
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1488
+int21	ibm-pc:call:0x21/0x10	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2217
+int21	ibm-pc:call:0x21/0x11	1	ok	the sentence says what rbil61:INTERRUP.F 2842 say, no more
+int21	ibm-pc:call:0x21/0x11	2	ok	the sentence says what rbil61:INTERRUP.F 2844 say, no more
+int21	ibm-pc:call:0x21/0x11	3	ok	the sentence says what rbil61:INTERRUP.F 2845-2846 say, no more
+int21	ibm-pc:call:0x21/0x11	4	ok	the sentence says what rbil61:INTERRUP.F 2846-2847 say, no more
+int21	ibm-pc:call:0x21/0x11	5	ok	the sentence says what rbil61:INTERRUP.F 2845 say, no more
+int21	ibm-pc:call:0x21/0x11	6	ok	the sentence says what rbil61:INTERRUP.F 2849-2850 say, no more
+int21	ibm-pc:call:0x21/0x11	7	ok	the sentence says what rbil61:INTERRUP.F 2851-2854 say, no more
+int21	ibm-pc:call:0x21/0x11	8	ok	the sentence says what rbil61:INTERRUP.F 2855-2856 say, no more
+int21	ibm-pc:call:0x21/0x11	9	ok	the sentence says what rbil61:INTERRUP.F 2857 say, no more
+int21	ibm-pc:call:0x21/0x11	10	ok	the sentence says what rbil61:INTERRUP.F 2858-2859 say, no more
+int21	ibm-pc:call:0x21/0x11	11	ok	the sentence says what rbil61:INTERRUP.F 2860-2864 say, no more
+int21	ibm-pc:call:0x21/0x11	12	ok	the sentence says what rbil61:INTERRUP.F 2865-2866 say, no more
+int21	ibm-pc:call:0x21/0x11	13	over	lines 1492 and dos_files.cpp 2221 show the case label and the definition of DOS_FCBFindFirst, not that the case calls it (true around: src/dos/dos.cpp:1493)
+int21	ibm-pc:call:0x21/0x11	15	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2223 say, no more
+int21	ibm-pc:call:0x21/0x11	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1493
+int21	ibm-pc:call:0x21/0x11	agrees dosbox-x 5	agrees-no	line 1494 stores FFh but not what leads there: the failed DOS_FCBFindFirst (1493) and the paths that make it fail (no match, bad FCB) are not cited
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2224
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2229
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2229
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2229
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2227
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 9	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2227
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 11	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2229
+int21	ibm-pc:call:0x21/0x12	1	ok	the sentence says what rbil61:INTERRUP.F 2949 say, no more
+int21	ibm-pc:call:0x21/0x12	2	ok	the sentence says what rbil61:INTERRUP.F 2951 say, no more
+int21	ibm-pc:call:0x21/0x12	3	ok	the sentence says what rbil61:INTERRUP.F 2952-2953 say, no more
+int21	ibm-pc:call:0x21/0x12	4	ok	the sentence says what rbil61:INTERRUP.F 2953-2954 say, no more
+int21	ibm-pc:call:0x21/0x12	5	ok	the sentence says what rbil61:INTERRUP.F 2952 say, no more
+int21	ibm-pc:call:0x21/0x12	6	ok	the sentence says what rbil61:INTERRUP.F 2957 say, no more
+int21	ibm-pc:call:0x21/0x12	7	over	lines 1497 and dos_files.cpp 2233 show the case label and the definition of DOS_FCBFindNext, not that the case calls it (true around: src/dos/dos.cpp:1498)
+int21	ibm-pc:call:0x21/0x12	8	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2235 say, no more
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1498
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 5	agrees-no	line 1499 stores FFh but not what leads there: the failed DOS_FCBFindNext (1498) and the paths that make it fail are not cited
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1498
+int21	ibm-pc:call:0x21/0x12	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2238
+int21	ibm-pc:call:0x21/0x12	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2236
+int21	ibm-pc:call:0x21/0x13	1	ok	the sentence says what rbil61:INTERRUP.F 2960 say, no more
+int21	ibm-pc:call:0x21/0x13	2	ok	the sentence says what rbil61:INTERRUP.F 2962-2963 say, no more
+int21	ibm-pc:call:0x21/0x13	3	ok	the sentence says what rbil61:INTERRUP.F 2964-2965 say, no more
+int21	ibm-pc:call:0x21/0x13	4	ok	the sentence says what rbil61:INTERRUP.F 2964 say, no more
+int21	ibm-pc:call:0x21/0x13	5	ok	the sentence says what rbil61:INTERRUP.F 2967-2971 say, no more
+int21	ibm-pc:call:0x21/0x13	6	ok	the sentence says what rbil61:INTERRUP.F 2967-2969 say, no more
+int21	ibm-pc:call:0x21/0x13	7	ok	the sentence says what rbil61:INTERRUP.F 2971-2973 say, no more
+int21	ibm-pc:call:0x21/0x13	8	ok	the sentence says what rbil61:INTERRUP.F 2973-2975 say, no more
+int21	ibm-pc:call:0x21/0x13	9	ok	the sentence says what rbil61:INTERRUP.F 2976 say, no more
+int21	ibm-pc:call:0x21/0x13	10	ok	the sentence says what rbil61:INTERRUP.F 2977-2978 say, no more
+int21	ibm-pc:call:0x21/0x13	11	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1502 say, no more
+int21	ibm-pc:call:0x21/0x13	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	agrees dosbox-x 4	agrees-no	line 1504 stores FFh but not the cases the row names (no match, read-only, locked): DOS_FCBDeleteFile is an engine callee and none of its body is cited
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 10	ok	the closure matches dosbox-x:src/dos/dos.cpp 1503
+int21	ibm-pc:call:0x21/0x16	1	ok	the sentence says what rbil61:INTERRUP.F 3016 say, no more
+int21	ibm-pc:call:0x21/0x16	2	ok	the sentence says what rbil61:INTERRUP.F 3018 say, no more
+int21	ibm-pc:call:0x21/0x16	3	ok	the sentence says what rbil61:INTERRUP.F 3019-3020 say, no more
+int21	ibm-pc:call:0x21/0x16	4	ok	the sentence says what rbil61:INTERRUP.F 3019 say, no more
+int21	ibm-pc:call:0x21/0x16	5	ok	the sentence says what rbil61:INTERRUP.F 3022 say, no more
+int21	ibm-pc:call:0x21/0x16	6	ok	the sentence says what rbil61:INTERRUP.F 3023-3024 say, no more
+int21	ibm-pc:call:0x21/0x16	7	ok	the sentence says what rbil61:INTERRUP.F 3026-3027 say, no more
+int21	ibm-pc:call:0x21/0x16	8	over	lines 1515 and dos_files.cpp 2144 show the case label and the definition of DOS_FCBCreate, not that the case calls it (true around: src/dos/dos.cpp:1516)
+int21	ibm-pc:call:0x21/0x16	9	vs	official lines 3023-3024 speak of the attribute the file is given from the FCB; replacing an attribute of 0 by archive departs from that, so it is a differs on row 6, not an extra
+int21	ibm-pc:call:0x21/0x16	10	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2158 say, no more
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1516
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 4	agrees-no	line 1517 stores FFh but not the cases the row names (directory full, existing file read-only or locked): the failures of DOS_FCBCreate (2157) are not cited
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1516
+int21	ibm-pc:call:0x21/0x16	unfollowed dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2157
+int21	ibm-pc:call:0x21/0x16	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2157
+int21	ibm-pc:call:0x21/0x16	unfollowed dosbox-x 6	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2151-2154
+int21	ibm-pc:call:0x21/0x17	1	ok	the sentence says what rbil61:INTERRUP.F 3030 say, no more
+int21	ibm-pc:call:0x21/0x17	2	ok	the sentence says what rbil61:INTERRUP.F 3032 say, no more
+int21	ibm-pc:call:0x21/0x17	3	ok	the sentence says what rbil61:INTERRUP.F 3033-3034 say, no more
+int21	ibm-pc:call:0x21/0x17	4	ok	the sentence says what rbil61:INTERRUP.F 3034-3035 say, no more
+int21	ibm-pc:call:0x21/0x17	5	ok	the sentence says what rbil61:INTERRUP.F 3036-3037 say, no more
+int21	ibm-pc:call:0x21/0x17	6	ok	the sentence says what rbil61:INTERRUP.F 3036 say, no more
+int21	ibm-pc:call:0x21/0x17	7	ok	the sentence says what rbil61:INTERRUP.F 3039-3040 say, no more
+int21	ibm-pc:call:0x21/0x17	8	ok	the sentence says what dosbox-x:src/dos/dos.cpp 1520 say, no more
+int21	ibm-pc:call:0x21/0x17	agrees dosbox-x 5	ok	the closure matches dosbox-x:src/dos/dos.cpp 1521
+int21	ibm-pc:call:0x21/0x17	agrees dosbox-x 6	agrees-no	line 1522 stores FFh but not the cases the row names (no match, read-only, new name exists): DOS_FCBRenameFile is an engine callee and none of its body is cited
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1521
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1521
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos.cpp 1521
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos.cpp 1521
+int21	ibm-pc:call:0x21/0x14	1	ok	the sentence says what rbil61:INTERRUP.F 2984 say, no more
+int21	ibm-pc:call:0x21/0x14	2	ok	the sentence says what rbil61:INTERRUP.F 2986 say, no more
+int21	ibm-pc:call:0x21/0x14	3	ok	the sentence says what rbil61:INTERRUP.F 2987-2988 say, no more
+int21	ibm-pc:call:0x21/0x14	4	ok	the sentence says what rbil61:INTERRUP.F 2987 say, no more
+int21	ibm-pc:call:0x21/0x14	5	ok	the sentence says what rbil61:INTERRUP.F 2987 say, no more
+int21	ibm-pc:call:0x21/0x14	6	ok	the sentence says what rbil61:INTERRUP.F 2987 say, no more
+int21	ibm-pc:call:0x21/0x14	7	ok	the sentence says what rbil61:INTERRUP.F 2992 say, no more
+int21	ibm-pc:call:0x21/0x14	8	ok	the sentence says what rbil61:INTERRUP.F 2993-2994 say, no more
+int21	ibm-pc:call:0x21/0x14	9	ok	the sentence says what rbil61:INTERRUP.F 2994-2995 say, no more
+int21	ibm-pc:call:0x21/0x14	10	ok	the sentence says what rbil61:INTERRUP.F 2996 say, no more
+int21	ibm-pc:call:0x21/0x14	11	over	lines 1507 and dos_files.cpp 2242 show the case label and the definition of DOS_FCBRead, not that the case calls it (true around: src/dos/dos.cpp:1508)
+int21	ibm-pc:call:0x21/0x14	12	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2265 say, no more
+int21	ibm-pc:call:0x21/0x14	13	vs	official line 2989 speaks of the 01h end-of-data result; returning FCB_READ_NODATA also on a failed reopen, seek or read departs from "01h at end of file", so it is a differs on row 4, not an extra
+int21	ibm-pc:call:0x21/0x14	14	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2246-2250 say, no more
+int21	ibm-pc:call:0x21/0x14	15	ok	the sentence says what dosbox-x:src/dos/dos_files.cpp 2251-2254 say, no more
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 2	ok	the closure matches dosbox-x:src/dos/dos.cpp 1508
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 3	ok	the closure matches dosbox-x:src/dos/dos.cpp 1508
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 4	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2260
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 6	agrees-no	line 2269 returns FCB_READ_PARTIAL with no condition: it is the fall-through of 2260 and 2268 (toread nonzero and less than rec_size), which this agrees does not cite
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 7	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2265
+int21	ibm-pc:call:0x21/0x14	unfollowed dosbox-x 8	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2257
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 9	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2266-2267
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 10	ok	the closure matches dosbox-x:src/dos/dos_files.cpp 2261-2264

@@ -1,0 +1,2 @@
+dictionary	entry	row	verdict	evidence
+INVALID	-	-	INVALID	no row read: sega315_5313, sega315_5313-regs and sega315_5313-device do not exist in pkg/knowledge_rows; the three review-*.txt say "No dictionary written: NEEDS-OCR"

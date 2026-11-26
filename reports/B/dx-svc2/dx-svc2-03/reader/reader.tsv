@@ -1,0 +1,460 @@
+int33	ibm-pc:call:0x33/0x53/0xC1	1	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 670
+int33	ibm-pc:call:0x33/0x53/0xC1	2	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 671-673
+int33	ibm-pc:call:0x33/0x53/0xC1	3	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 676
+int33	ibm-pc:call:0x33/0x53/0xC1	4	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 678-680
+int33	ibm-pc:call:0x33/0x53/0xC1	5	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 681
+int33	ibm-pc:call:0x33/0x53/0xC1	6	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 683-685
+int33	ibm-pc:call:0x33/0x53/0xC1	7	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 686-691
+int33	ibm-pc:call:0x33/0x53/0xC1	8	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 692
+int33	ibm-pc:call:0x33/0x53/0xC1	9	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 694-696
+int33	ibm-pc:call:0x33/0x53/0xC1	10	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 697-698
+int33	ibm-pc:call:0x33/0x53/0xC1	11	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 704
+int33	ibm-pc:call:0x33/0x53/0xC1	12	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 707
+int33	ibm-pc:call:0x33/0x53/0xC1	13	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 705
+int33	ibm-pc:call:0x33/0x53/0xC1	14	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 709-710
+int33	ibm-pc:call:0x33/0x53/0xC1	15	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 711-712
+int33	ibm-pc:call:0x33/0x53/0xC1	16	ok	sentence matches its quoted lines: datasheet:CyberMan3D-SWIFT.raw.txt 713-715
+int33	ibm-pc:call:0x33/0x53/0xC1	17	ok	sentence matches its quoted lines: dosbox-x:src/ints/mouse.cpp 1598
+int33	ibm-pc:call:0x33/0x53/0xC1	18	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	19	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	20	ok	sentence matches its quoted lines: dosbox-x:src/ints/mouse.cpp 2158-2160
+int33	ibm-pc:call:0x33/0x53/0xC1	21	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	22	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	23	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	24	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	25	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	26	vs	the case only logs 'Ignored by regular mouse driver' (mouse.cpp 2159, a logged refusal) and stores nothing; a logged ignore is observable, so differs not absent
+int33	ibm-pc:call:0x33/0x53/0xC1	27	ok	sentence matches its quoted lines: dosbox-x:src/ints/mouse.cpp 2159
+int33	ibm-pc:call:0x33/0x53/0xC1	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/mouse.cpp 2158-2160 / 2158 | case 0x53C1:  /* Logitech CyberMan */
+int67	ibm-pc:call:0x67/0x40	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6414
+int67	ibm-pc:call:0x67/0x40	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6416
+int67	ibm-pc:call:0x67/0x40	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6416
+int67	ibm-pc:call:0x67/0x40	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6416
+int67	ibm-pc:call:0x67/0x40	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6417-6418
+int67	ibm-pc:call:0x67/0x40	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006-1007
+int67	ibm-pc:call:0x67/0x40	7	vs	ems.cpp 1007-1009: the body stores a fixed EMM_NO_ERROR status instead (a fixed answer), so a program sees 00h where the row allows 80h/81h/84h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x40	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1008 / 1008 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x40	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1008 / 1008 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x41	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6462
+int67	ibm-pc:call:0x67/0x41	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6464
+int67	ibm-pc:call:0x67/0x41	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6465
+int67	ibm-pc:call:0x67/0x41	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6465-6466
+int67	ibm-pc:call:0x67/0x41	5	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x41	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1011 / 1011 | reg_bx=EMM_PAGEFRAME;
+int67	ibm-pc:call:0x67/0x41	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1012 / 1012 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x41	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1012 / 1012 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x42	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6469
+int67	ibm-pc:call:0x67/0x42	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6471
+int67	ibm-pc:call:0x67/0x42	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6472
+int67	ibm-pc:call:0x67/0x42	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6472-6473
+int67	ibm-pc:call:0x67/0x42	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6472
+int67	ibm-pc:call:0x67/0x42	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x42	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1015
+int67	ibm-pc:call:0x67/0x42	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 407
+int67	ibm-pc:call:0x67/0x42	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1016 / 1016 | reg_bx=EMM_GetFreePages();
+int67	ibm-pc:call:0x67/0x42	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1017 / 1017 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x42	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1017 / 1017 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x43	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6480
+int67	ibm-pc:call:0x67/0x43	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6482
+int67	ibm-pc:call:0x67/0x43	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6483
+int67	ibm-pc:call:0x67/0x43	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6483
+int67	ibm-pc:call:0x67/0x43	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6483
+int67	ibm-pc:call:0x67/0x43	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6484
+int67	ibm-pc:call:0x67/0x43	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6480
+int67	ibm-pc:call:0x67/0x43	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x43	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 449-453
+int67	ibm-pc:call:0x67/0x43	10	over	ems.cpp 458 shows only a call to EMS_ZeroAllocation under dbg_zero_on_ems_allocmem; the zero fill is in the callee body (true around: ems.cpp:421-431)
+int67	ibm-pc:call:0x67/0x43	11	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 445
+int67	ibm-pc:call:0x67/0x43	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1020 / 1020 | reg_ah=EMM_AllocateMemory(reg_bx,reg_dx,false);
+int67	ibm-pc:call:0x67/0x43	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1020 / 1020 | reg_ah=EMM_AllocateMemory(reg_bx,reg_dx,false);
+int67	ibm-pc:call:0x67/0x43	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 444-446 / 444 | if (!pages) {
+int67	ibm-pc:call:0x67/0x43	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 463 / 463 | dhandle = handle;
+int67	ibm-pc:call:0x67/0x43	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 455-461 / 455 | if (pages) {
+int67	ibm-pc:call:0x67/0x44	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6499
+int67	ibm-pc:call:0x67/0x44	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6501
+int67	ibm-pc:call:0x67/0x44	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6502
+int67	ibm-pc:call:0x67/0x44	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6503
+int67	ibm-pc:call:0x67/0x44	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6504
+int67	ibm-pc:call:0x67/0x44	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6505
+int67	ibm-pc:call:0x67/0x44	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6505
+int67	ibm-pc:call:0x67/0x44	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6505
+int67	ibm-pc:call:0x67/0x44	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6501-6502
+int67	ibm-pc:call:0x67/0x44	10	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x44	11	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 540
+int67	ibm-pc:call:0x67/0x44	12	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 532
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1023 / 1023 | reg_ah=EMM_MapPage(reg_al,reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1023 / 1023 | reg_ah=EMM_MapPage(reg_al,reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1023 / 1023 | reg_ah=EMM_MapPage(reg_al,reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1023 / 1023 | reg_ah=EMM_MapPage(reg_al,reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 543-553 / 543 | if (log_page==NULL_PAGE) {
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 532 / 532 | if (phys_page>=EMM_MAX_PHYS) return EMM_ILL_PHYS;
+int67	ibm-pc:call:0x67/0x44	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 557-567 / 557 | if (log_page<emm_handles[handle].pages) {
+int67	ibm-pc:call:0x67/0x45	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6508
+int67	ibm-pc:call:0x67/0x45	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6510
+int67	ibm-pc:call:0x67/0x45	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6511
+int67	ibm-pc:call:0x67/0x45	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6511
+int67	ibm-pc:call:0x67/0x45	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6511
+int67	ibm-pc:call:0x67/0x45	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6508
+int67	ibm-pc:call:0x67/0x45	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x45	8	over	ems.cpp 657-666: the free of the memory (657-659) applies to handle 0 too when its page count is not 0, but the sentence confines 'the memory is freed' to a handle other than 0, which reads as handle 0's memory being kept
+int67	ibm-pc:call:0x67/0x45	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 667-668
+int67	ibm-pc:call:0x67/0x45	10	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 651
+int67	ibm-pc:call:0x67/0x45	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1026 / 1026 | reg_ah=EMM_ReleaseMemory(reg_dx);
+int67	ibm-pc:call:0x67/0x45	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1026 / 1026 | reg_ah=EMM_ReleaseMemory(reg_dx);
+int67	ibm-pc:call:0x67/0x45	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 651 / 651 | if (!ValidHandle(handle)) return EMM_INVALID_HANDLE;
+int67	ibm-pc:call:0x67/0x46	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6514
+int67	ibm-pc:call:0x67/0x46	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6516
+int67	ibm-pc:call:0x67/0x46	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6516
+int67	ibm-pc:call:0x67/0x46	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6516
+int67	ibm-pc:call:0x67/0x46	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6517
+int67	ibm-pc:call:0x67/0x46	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x46	7	vs	ems.cpp 1028-1031: the body stores a fixed EMM_NO_ERROR status instead (a fixed answer), so a program sees 00h where the row allows 80h/81h/84h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x46	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1029 / 1029 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x46	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1029 / 1029 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x46	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1030 / 1030 | reg_al=EMM_VERSION;
+int67	ibm-pc:call:0x67/0x47	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6519
+int67	ibm-pc:call:0x67/0x47	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6521
+int67	ibm-pc:call:0x67/0x47	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6522
+int67	ibm-pc:call:0x67/0x47	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6522
+int67	ibm-pc:call:0x67/0x47	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6522
+int67	ibm-pc:call:0x67/0x47	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6519
+int67	ibm-pc:call:0x67/0x47	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x47	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 676-678
+int67	ibm-pc:call:0x67/0x47	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 677
+int67	ibm-pc:call:0x67/0x47	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1033 / 1033 | reg_ah=EMM_SavePageMap(reg_dx);
+int67	ibm-pc:call:0x67/0x47	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1033 / 1033 | reg_ah=EMM_SavePageMap(reg_dx);
+int67	ibm-pc:call:0x67/0x47	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 676-678 / 676 | if (handle>=EMM_MAX_HANDLES || (handle != 0 && emm_handles[handle].pages==NULL_HANDLE)) {
+int67	ibm-pc:call:0x67/0x47	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 682-686 / 682 | for (Bitu i=0;i<EMM_MAX_PHYS;i++) {
+int67	ibm-pc:call:0x67/0x48	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6525
+int67	ibm-pc:call:0x67/0x48	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6527
+int67	ibm-pc:call:0x67/0x48	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6528
+int67	ibm-pc:call:0x67/0x48	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6528
+int67	ibm-pc:call:0x67/0x48	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6528
+int67	ibm-pc:call:0x67/0x48	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6525
+int67	ibm-pc:call:0x67/0x48	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x48	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 710-712
+int67	ibm-pc:call:0x67/0x48	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 711
+int67	ibm-pc:call:0x67/0x48	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1036 / 1036 | reg_ah=EMM_RestorePageMap(reg_dx);
+int67	ibm-pc:call:0x67/0x48	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1036 / 1036 | reg_ah=EMM_RestorePageMap(reg_dx);
+int67	ibm-pc:call:0x67/0x48	agrees dosbox-x 4	agrees-no	ems.cpp 710-712 and 714 show only 83h and 8Eh; 00h is not shown (the missing code is line 721 'return EMM_RestoreMappingTable()', whose NO_ERROR return is ems.cpp 703)
+int67	ibm-pc:call:0x67/0x48	agrees dosbox-x 6	agrees-no	ems.cpp 716: also clears saved_page_map, so a second restore gets EMM_NO_SAVED_PAGE_MAP; the row does not say it and no extra note records it (does more than the row)
+int67	ibm-pc:call:0x67/0x4B	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6539
+int67	ibm-pc:call:0x67/0x4B	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6541
+int67	ibm-pc:call:0x67/0x4B	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6541
+int67	ibm-pc:call:0x67/0x4B	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6541
+int67	ibm-pc:call:0x67/0x4B	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6542
+int67	ibm-pc:call:0x67/0x4B	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4B	7	vs	ems.cpp 1038-1042: the body stores a fixed EMM_NO_ERROR status instead (a fixed answer), so a program sees 00h where the row allows 80h/81h/84h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x4B	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1041 / 1041 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4B	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1041 / 1041 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4B	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1039-1040 / 1039 | reg_bx=0;
+int67	ibm-pc:call:0x67/0x4C	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6544
+int67	ibm-pc:call:0x67/0x4C	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6546
+int67	ibm-pc:call:0x67/0x4C	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6547
+int67	ibm-pc:call:0x67/0x4C	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6548
+int67	ibm-pc:call:0x67/0x4C	5	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4C	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1044
+int67	ibm-pc:call:0x67/0x4C	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 414-416
+int67	ibm-pc:call:0x67/0x4C	8	over	ems.cpp 2005-2008 shows a loop; that it is a startup loop is not in the quoted lines (true around: ems.cpp:2004-2008, comment 'Clear handle and page tables' in the init code)
+int67	ibm-pc:call:0x67/0x4C	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1046 / 1046 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4C	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1044 / 1044 | if (!ValidHandle(reg_dx)) {reg_ah=EMM_INVALID_HANDLE;break;}
+int67	ibm-pc:call:0x67/0x4C	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1045 / 1045 | reg_bx=emm_handles[reg_dx].pages;
+int67	ibm-pc:call:0x67/0x4D	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6551
+int67	ibm-pc:call:0x67/0x4D	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6553
+int67	ibm-pc:call:0x67/0x4D	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6554
+int67	ibm-pc:call:0x67/0x4D	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6554
+int67	ibm-pc:call:0x67/0x4D	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6554
+int67	ibm-pc:call:0x67/0x4D	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6555-6556
+int67	ibm-pc:call:0x67/0x4D	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6557-6558
+int67	ibm-pc:call:0x67/0x4D	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4D	9	vs	ems.cpp 726-737: the callee returns a fixed EMM_NO_ERROR (a fixed answer) where the row allows 80h/81h/84h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x4D	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1049 / 1049 | reg_ah=EMM_GetPagesForAllHandles(SegPhys(es)+reg_di,reg_bx);
+int67	ibm-pc:call:0x67/0x4D	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1049 / 1049 | reg_ah=EMM_GetPagesForAllHandles(SegPhys(es)+reg_di,reg_bx);
+int67	ibm-pc:call:0x67/0x4D	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1049 / 1049 | reg_ah=EMM_GetPagesForAllHandles(SegPhys(es)+reg_di,reg_bx);
+int67	ibm-pc:call:0x67/0x4D	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 736 / 736 | return EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4D	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 731-733 / 731 | mem_writew(table,i);
+int67	ibm-pc:call:0x67/0x4E	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6561
+int67	ibm-pc:call:0x67/0x4E	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6563
+int67	ibm-pc:call:0x67/0x4E	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6574-6575
+int67	ibm-pc:call:0x67/0x4E	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4E	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1070-1073 / 1070 | default:
+int67	ibm-pc:call:0x67/0x4E	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1070-1073 / 1070 | default:
+int67	ibm-pc:call:0x67/0x4E/0x00	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6564
+int67	ibm-pc:call:0x67/0x4E/0x00	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6569
+int67	ibm-pc:call:0x67/0x4E/0x00	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x00	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570-6571
+int67	ibm-pc:call:0x67/0x4E/0x00	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x00	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6573
+int67	ibm-pc:call:0x67/0x4E/0x00	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4E/0x00	8	vs	ems.cpp 1053-1056: the body stores a fixed EMM_NO_ERROR status instead (a fixed answer), so a program sees 00h where the row allows 80h/81h/84h/8Fh/A3h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x4E/0x00	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1055 / 1055 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4E/0x00	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1055 / 1055 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4E/0x00	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1054 / 1054 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x00	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1054 / 1054 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x01	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6565
+int67	ibm-pc:call:0x67/0x4E/0x01	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6568
+int67	ibm-pc:call:0x67/0x4E/0x01	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x01	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570-6571
+int67	ibm-pc:call:0x67/0x4E/0x01	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x01	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6565
+int67	ibm-pc:call:0x67/0x4E/0x01	7	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4E/0x01	8	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1059
+int67	ibm-pc:call:0x67/0x4E/0x01	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1058 / 1058 | MEM_BlockRead(SegPhys(ds)+reg_si,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x01	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1059 / 1059 | reg_ah=EMM_RestoreMappingTable();
+int67	ibm-pc:call:0x67/0x4E/0x01	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 703 / 703 | return EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4E/0x01	unfollowed dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 694-698 / 694 | for (Bitu i=0;i<0x40;i++) {
+int67	ibm-pc:call:0x67/0x4E/0x02	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6566
+int67	ibm-pc:call:0x67/0x4E/0x02	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6568
+int67	ibm-pc:call:0x67/0x4E/0x02	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6569
+int67	ibm-pc:call:0x67/0x4E/0x02	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x02	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570-6571
+int67	ibm-pc:call:0x67/0x4E/0x02	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x02	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6573
+int67	ibm-pc:call:0x67/0x4E/0x02	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6566
+int67	ibm-pc:call:0x67/0x4E/0x02	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4E/0x02	10	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1064
+int67	ibm-pc:call:0x67/0x4E/0x02	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1063 / 1063 | MEM_BlockRead(SegPhys(ds)+reg_si,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x02	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1062 / 1062 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x02	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1062 / 1062 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_mappings,sizeof(emm_mappings));
+int67	ibm-pc:call:0x67/0x4E/0x02	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1064 / 1064 | reg_ah=EMM_RestoreMappingTable();
+int67	ibm-pc:call:0x67/0x4E/0x02	unfollowed dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1064 / 1064 | reg_ah=EMM_RestoreMappingTable();
+int67	ibm-pc:call:0x67/0x4E/0x02	agrees dosbox-x 8	agrees-no	ems.cpp 1063-1064: BlockRead copies the array into emm_mappings and the mapping itself is done inside EMM_RestoreMappingTable (ems.cpp 694-701, not cited); the lines do only part of the row, and 0x4E/0x01 closes the same behaviour as unfollowed
+int67	ibm-pc:call:0x67/0x4E/0x03	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6567
+int67	ibm-pc:call:0x67/0x4E/0x03	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x03	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570-6571
+int67	ibm-pc:call:0x67/0x4E/0x03	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6570
+int67	ibm-pc:call:0x67/0x4E/0x03	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6572
+int67	ibm-pc:call:0x67/0x4E/0x03	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4E/0x03	7	vs	ems.cpp 1066-1069: the body stores a fixed EMM_NO_ERROR status instead (a fixed answer), so a program sees 00h where the row allows 80h/81h/84h/8Fh/A3h; observable, so differs not absent (judgement call)
+int67	ibm-pc:call:0x67/0x4E/0x03	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1068 / 1068 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4E/0x03	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1068 / 1068 | reg_ah=EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4E/0x03	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1067 / 1067 | reg_al=sizeof(emm_mappings);
+int67	ibm-pc:call:0x67/0x4F	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6579
+int67	ibm-pc:call:0x67/0x4F	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6581
+int67	ibm-pc:call:0x67/0x4F	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6582
+int67	ibm-pc:call:0x67/0x4F	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6583-6584
+int67	ibm-pc:call:0x67/0x4F	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6585
+int67	ibm-pc:call:0x67/0x4F	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6586
+int67	ibm-pc:call:0x67/0x4F	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6587
+int67	ibm-pc:call:0x67/0x4F	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6588
+int67	ibm-pc:call:0x67/0x4F	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6589
+int67	ibm-pc:call:0x67/0x4F	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6590
+int67	ibm-pc:call:0x67/0x4F	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6590
+int67	ibm-pc:call:0x67/0x4F	12	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6590
+int67	ibm-pc:call:0x67/0x4F	13	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6590
+int67	ibm-pc:call:0x67/0x4F	14	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6591
+int67	ibm-pc:call:0x67/0x4F	15	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6592-6593
+int67	ibm-pc:call:0x67/0x4F	16	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6594
+int67	ibm-pc:call:0x67/0x4F	17	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x4F	18	over	ems.cpp 111,121 are #define lines of the source; 'the dictionary maps EMM_INVALID_SUB to 0x8F' names a dictionary no quoted line shows
+int67	ibm-pc:call:0x67/0x4F	19	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 762
+int67	ibm-pc:call:0x67/0x4F	20	vs	ems.cpp 747-770: the sentence says the count bounds the loops and never states what departs from row 15 (A3h for a corrupt map or a count over the total); the departure is an absent over the whole function, not a differs
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1077 / 1077 | reg_ah=EMM_PartialPageMapping();
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 745 / 745 | list = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 746 / 746 | data = SegPhys(es)+reg_di;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 768 / 768 | data = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 745-748 / 745 | list = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 768-774 / 768 | data = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 784-786 / 784 | case 0x02: /* Get Partial Page Map Array Size */
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 785 / 785 | reg_al=(uint8_t)(2+reg_bx*4);
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 16	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 785 / 785 | reg_al=(uint8_t)(2+reg_bx*4);
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 11	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 791 / 791 | return EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x4F	agrees dosbox-x 14	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 761-763 / 761 | } else {
+int67	ibm-pc:call:0x67/0x50	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6597
+int67	ibm-pc:call:0x67/0x50	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6599
+int67	ibm-pc:call:0x67/0x50	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50	6	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x50	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1080 / 1080 | reg_ah = EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x50	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1080 / 1080 | reg_ah = EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x50	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1100-1103 / 1100 | default:
+int67	ibm-pc:call:0x67/0x50/0x00	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6600
+int67	ibm-pc:call:0x67/0x50/0x00	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6602
+int67	ibm-pc:call:0x67/0x50/0x00	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6603
+int67	ibm-pc:call:0x67/0x50/0x00	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6604
+int67	ibm-pc:call:0x67/0x50/0x00	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6610-6611
+int67	ibm-pc:call:0x67/0x50/0x00	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x00	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x00	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x00	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6610
+int67	ibm-pc:call:0x67/0x50/0x00	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x50/0x00	10	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1082-1090
+int67	ibm-pc:call:0x67/0x50/0x00	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1087 / 1087 | reg_ah = EMM_MapPage(physPage,reg_dx,logPage);
+int67	ibm-pc:call:0x67/0x50/0x00	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1084-1089 / 1084 | for (int i=0; i<reg_cx; i++) {
+int67	ibm-pc:call:0x67/0x50/0x00	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1083 / 1083 | { PhysPt data = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x50/0x00	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1085-1087 / 1085 | uint16_t logPage = mem_readw(data); data+=2;
+int67	ibm-pc:call:0x67/0x50/0x00	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1087 / 1087 | reg_ah = EMM_MapPage(physPage,reg_dx,logPage);
+int67	ibm-pc:call:0x67/0x50/0x00	unfollowed dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1087 / 1087 | reg_ah = EMM_MapPage(physPage,reg_dx,logPage);
+int67	ibm-pc:call:0x67/0x50/0x00	unfollowed dosbox-x 11	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1087 / 1087 | reg_ah = EMM_MapPage(physPage,reg_dx,logPage);
+int67	ibm-pc:call:0x67/0x50/0x01	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6601
+int67	ibm-pc:call:0x67/0x50/0x01	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6602
+int67	ibm-pc:call:0x67/0x50/0x01	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6603
+int67	ibm-pc:call:0x67/0x50/0x01	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6604
+int67	ibm-pc:call:0x67/0x50/0x01	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6610-6611
+int67	ibm-pc:call:0x67/0x50/0x01	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x01	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x01	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6605
+int67	ibm-pc:call:0x67/0x50/0x01	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6610
+int67	ibm-pc:call:0x67/0x50/0x01	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6610-6611
+int67	ibm-pc:call:0x67/0x50/0x01	11	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x50/0x01	12	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 583-589
+int67	ibm-pc:call:0x67/0x50/0x01	13	over	ems.cpp 606-609 and 625-628 show only the else arms; the condition that makes the segment 'outside the page frame' is not quoted (true around: ems.cpp:603-609, 622-628)
+int67	ibm-pc:call:0x67/0x50/0x01	14	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 615
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1095 / 1095 | reg_ah = EMM_MapSegment(mem_readw(data),reg_dx,logPage); data+=2;
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1093-1098 / 1093 | for (int i=0; i<reg_cx; i++) {
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1092 / 1092 | { PhysPt data = SegPhys(ds)+reg_si;
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1094-1095 / 1094 | uint16_t logPage = mem_readw(data); data+=2;
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1095 / 1095 | reg_ah = EMM_MapSegment(mem_readw(data),reg_dx,logPage); data+=2;
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 615 / 615 | return EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 597-605 / 597 | if (valid_segment) {
+int67	ibm-pc:call:0x67/0x50/0x01	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 620-624 / 620 | if (log_page<emm_handles[handle].pages) {
+int67	ibm-pc:call:0x67/0x51	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6613
+int67	ibm-pc:call:0x67/0x51	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6615
+int67	ibm-pc:call:0x67/0x51	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6616
+int67	ibm-pc:call:0x67/0x51	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6617
+int67	ibm-pc:call:0x67/0x51	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6617
+int67	ibm-pc:call:0x67/0x51	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6617
+int67	ibm-pc:call:0x67/0x51	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6618
+int67	ibm-pc:call:0x67/0x51	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6613
+int67	ibm-pc:call:0x67/0x51	9	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x51	10	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1106-1108
+int67	ibm-pc:call:0x67/0x51	11	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 508
+int67	ibm-pc:call:0x67/0x51	agrees dosbox-x 2	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1107 / 1107 | reg_ah=EMM_ReallocatePages(reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x51	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1107 / 1107 | reg_ah=EMM_ReallocatePages(reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x51	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1107 / 1107 | reg_ah=EMM_ReallocatePages(reg_dx,reg_bx);
+int67	ibm-pc:call:0x67/0x51	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 508 / 508 | if (!ValidHandle(handle)) return EMM_INVALID_HANDLE;
+int67	ibm-pc:call:0x67/0x51	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 509-518 / 509 | if (emm_handles[handle].pages != 0) {
+int67	ibm-pc:call:0x67/0x52	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6637
+int67	ibm-pc:call:0x67/0x52	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6639
+int67	ibm-pc:call:0x67/0x52	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6640
+int67	ibm-pc:call:0x67/0x52	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6641-6643
+int67	ibm-pc:call:0x67/0x52	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6644
+int67	ibm-pc:call:0x67/0x52	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6645-6647
+int67	ibm-pc:call:0x67/0x52	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6648
+int67	ibm-pc:call:0x67/0x52	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6649-6651
+int67	ibm-pc:call:0x67/0x52	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6652
+int67	ibm-pc:call:0x67/0x52	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6653
+int67	ibm-pc:call:0x67/0x52	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6653
+int67	ibm-pc:call:0x67/0x52	12	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6653
+int67	ibm-pc:call:0x67/0x52	13	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x52	14	over	ems.cpp 859: an invalid handle returns before AL is stored, so 'AL is always EMM_VOLATILE' holds only for a valid handle
+int67	ibm-pc:call:0x67/0x52	15	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 862-871
+int67	ibm-pc:call:0x67/0x52	16	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 864-868
+int67	ibm-pc:call:0x67/0x52	17	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 859
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 860-861 / 860 | reg_al = EMM_VOLATILE; // We only support volatile
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 870-871 / 870 | reg_al = EMM_VOLATILE; // We only support volatile
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 870 / 870 | reg_al = EMM_VOLATILE; // We only support volatile
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 859 / 859 | if (!ValidHandle(reg_dx)) return EMM_INVALID_HANDLE;
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1110 / 1110 | reg_ah=GetSetHandleAttributes();
+int67	ibm-pc:call:0x67/0x52	agrees dosbox-x 11	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 859 / 859 | if (!ValidHandle(reg_dx)) return EMM_INVALID_HANDLE;
+int67	ibm-pc:call:0x67/0x53	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6656
+int67	ibm-pc:call:0x67/0x53	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6658
+int67	ibm-pc:call:0x67/0x53	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6659
+int67	ibm-pc:call:0x67/0x53	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6660
+int67	ibm-pc:call:0x67/0x53	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6661
+int67	ibm-pc:call:0x67/0x53	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6662
+int67	ibm-pc:call:0x67/0x53	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6663
+int67	ibm-pc:call:0x67/0x53	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6664
+int67	ibm-pc:call:0x67/0x53	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6664
+int67	ibm-pc:call:0x67/0x53	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6664
+int67	ibm-pc:call:0x67/0x53	11	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x53	12	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 839
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 840 / 840 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_handles[handle].name,8);
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 840 / 840 | MEM_BlockWrite(SegPhys(es)+reg_di,emm_handles[handle].name,8);
+int67	ibm-pc:call:0x67/0x53	unfollowed dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 844 / 844 | MEM_BlockRead(SegPhys(ds)+reg_si,emm_handles[handle].name,8);
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 844 / 844 | MEM_BlockRead(SegPhys(ds)+reg_si,emm_handles[handle].name,8);
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 836-840 / 836 | uint16_t handle=reg_dx;
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1113 / 1113 | reg_ah=GetSetHandleName();
+int67	ibm-pc:call:0x67/0x53	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 839 / 839 | if (handle>=EMM_MAX_HANDLES || emm_handles[handle].pages==NULL_HANDLE) return EMM_INVALID_HANDLE;
+int67	ibm-pc:call:0x67/0x54	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6667
+int67	ibm-pc:call:0x67/0x54	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6669
+int67	ibm-pc:call:0x67/0x54	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6670
+int67	ibm-pc:call:0x67/0x54	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6671
+int67	ibm-pc:call:0x67/0x54	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6672
+int67	ibm-pc:call:0x67/0x54	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6673
+int67	ibm-pc:call:0x67/0x54	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6674
+int67	ibm-pc:call:0x67/0x54	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6675
+int67	ibm-pc:call:0x67/0x54	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6676
+int67	ibm-pc:call:0x67/0x54	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6677
+int67	ibm-pc:call:0x67/0x54	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6678
+int67	ibm-pc:call:0x67/0x54	12	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6678
+int67	ibm-pc:call:0x67/0x54	13	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6678
+int67	ibm-pc:call:0x67/0x54	14	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6678-6679
+int67	ibm-pc:call:0x67/0x54	15	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6683
+int67	ibm-pc:call:0x67/0x54	16	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6684
+int67	ibm-pc:call:0x67/0x54	17	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x54	18	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 817
+int67	ibm-pc:call:0x67/0x54	19	vs	ems.cpp 811-821: the loop returns EMM_NO_ERROR for a first match even with an empty name, where row 14 says A1h; the sentence itself states what is returned instead, so differs not absent
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 802-810 / 802 | for (handle=0;handle<EMM_MAX_HANDLES;handle++) {
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 801 / 801 | reg_al=0;data=SegPhys(es)+reg_di;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 813-821 / 813 | for (handle=0;handle<EMM_MAX_HANDLES;handle++) {
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 812 / 812 | MEM_StrCopy(SegPhys(ds)+reg_si,name,8);name[8]=0;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 824-825 / 824 | reg_bx=EMM_MAX_HANDLES;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 801 / 801 | reg_al=0;data=SegPhys(es)+reg_di;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 816 / 816 | reg_dx=handle;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 824 / 824 | reg_bx=EMM_MAX_HANDLES;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 11	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1116 / 1116 | reg_ah=HandleNameSearch();
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 12	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 817 / 817 | return EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 15	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 805 / 805 | mem_writew(data,handle);
+int67	ibm-pc:call:0x67/0x54	agrees dosbox-x 16	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 806-807 / 806 | MEM_BlockWrite(data+2,emm_handles[handle].name,8);
+int67	ibm-pc:call:0x67/0x58	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6765
+int67	ibm-pc:call:0x67/0x58	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6767
+int67	ibm-pc:call:0x67/0x58	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6768
+int67	ibm-pc:call:0x67/0x58	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6769
+int67	ibm-pc:call:0x67/0x58	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6770
+int67	ibm-pc:call:0x67/0x58	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6771
+int67	ibm-pc:call:0x67/0x58	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6772
+int67	ibm-pc:call:0x67/0x58	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6772
+int67	ibm-pc:call:0x67/0x58	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6772
+int67	ibm-pc:call:0x67/0x58	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6773-6774
+int67	ibm-pc:call:0x67/0x58	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6778
+int67	ibm-pc:call:0x67/0x58	12	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6779
+int67	ibm-pc:call:0x67/0x58	13	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x58	14	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1123
+int67	ibm-pc:call:0x67/0x58	15	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1123-1133
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1123-1130 / 1123 | if (reg_al==0x00) {
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1124 / 1124 | PhysPt data = SegPhys(es)+reg_di;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1132 / 1132 | reg_cx = EMM_MAX_PHYS;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1132 / 1132 | reg_cx = EMM_MAX_PHYS;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 7	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1133 / 1133 | reg_ah = EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1133 / 1133 | reg_ah = EMM_NO_ERROR;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1126-1129 / 1126 | for (uint16_t i=0; i<EMM_MAX_PHYS; i++) {
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 11	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1127 / 1127 | mem_writew(data,EMM_PAGEFRAME+step*i); data+=2;
+int67	ibm-pc:call:0x67/0x58	agrees dosbox-x 12	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1128 / 1128 | mem_writew(data,i);      data+=2;
+int67	ibm-pc:call:0x67/0x57	1	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6719
+int67	ibm-pc:call:0x67/0x57	2	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6721
+int67	ibm-pc:call:0x67/0x57	3	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6722
+int67	ibm-pc:call:0x67/0x57	4	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6723
+int67	ibm-pc:call:0x67/0x57	5	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6724
+int67	ibm-pc:call:0x67/0x57	6	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6725
+int67	ibm-pc:call:0x67/0x57	7	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6726-6728
+int67	ibm-pc:call:0x67/0x57	8	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6751
+int67	ibm-pc:call:0x67/0x57	9	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6752-6754
+int67	ibm-pc:call:0x67/0x57	10	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6755
+int67	ibm-pc:call:0x67/0x57	11	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6755
+int67	ibm-pc:call:0x67/0x57	12	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6756
+int67	ibm-pc:call:0x67/0x57	13	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6757
+int67	ibm-pc:call:0x67/0x57	14	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6758-6760
+int67	ibm-pc:call:0x67/0x57	15	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6761
+int67	ibm-pc:call:0x67/0x57	16	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6762
+int67	ibm-pc:call:0x67/0x57	17	ok	sentence matches its quoted lines: rbil61:INTERRUP.P 6763
+int67	ibm-pc:call:0x67/0x57	18	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1006
+int67	ibm-pc:call:0x67/0x57	19	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 937-939
+int67	ibm-pc:call:0x67/0x57	20	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 886
+int67	ibm-pc:call:0x67/0x57	21	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 934-936
+int67	ibm-pc:call:0x67/0x57	22	ok	sentence matches its quoted lines: dosbox-x:src/ints/ems.cpp 1120
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 3	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 977-986 / 977 | if (!region.dest_type) {
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 4	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 964-975 / 964 | /* Write to the source */
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 5	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 905 / 905 | LoadMoveRegion(SegPhys(ds)+reg_si,region);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 6	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 1119 / 1119 | reg_ah=MemoryRegion();
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 8	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 882 / 882 | region.bytes=mem_readd(data+0x0);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 9	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 884 / 884 | region.src_type=mem_readb(data+0x4);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 10	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 885 / 885 | region.src_handle=mem_readw(data+0x5);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 13	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 887 / 887 | region.src_page_seg=mem_readw(data+0x9);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 14	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 889 / 889 | region.dest_type=mem_readb(data+0xb);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 15	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 890 / 890 | region.dest_handle=mem_readw(data+0xc);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 16	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 891 / 891 | region.dest_offset=mem_readw(data+0xe);
+int67	ibm-pc:call:0x67/0x57	agrees dosbox-x 17	ok	cited lines do what the row says: dosbox-x:src/ints/ems.cpp 892 / 892 | region.dest_page_seg=mem_readw(data+0x10);

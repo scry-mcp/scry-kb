@@ -1,0 +1,124 @@
+sn76496-device	chip:device:sn76496	1	ok	SN76494.raw.txt 154/159-162/166-170 name CE, D0 to D7 and WE strobing the data bus
+sn76496-device	chip:device:sn76496	2	ok	SN76494.raw.txt 171-172 and 240-243: open-collector READY low during a write, high on completion
+sn76496-device	chip:device:sn76496	3	ok	SN76494.raw.txt 173-174 AUDIO IN external source, AUDIO OUT drive out
+sn76496-device	chip:device:sn76496	4	ok	SN76494.raw.txt 230-232 CE low selects the chip and WE strobes the bus into the control register
+sn76496-device	chip:device:sn76496	5	ok	SN76494.raw.txt 239-240 give 4 and 32 clock cycles, 167-170 hold WE until READY is high
+sn76496-device	chip:device:sn76496	6	ok	SN76494.raw.txt 298-301 eight registers and a 3-bit destination field
+sn76496-device	chip:device:sn76496	7	ok	SN76494.raw.txt 277-284 Table 4: initialised by pulling WE and CE high
+sn76496-device	chip:device:sn76496	mame 101	over	lines 238-249 give both ?: branches; sega=false is only at mame src/devices/sound/sn76496.cpp:180-181 and the "device start" frame is line 231 (true around: mame:src/devices/sound/sn76496.cpp:180-181,231)
+sn76496-device	chip:device:sn76496	dosbox-x 102	over	"at device start" is the function at dosbox-x src/hardware/mame/sn76496.cpp:230, outside 246-257; that the 10th argument is the Sega flag needs the signature 146-159 (true around: dosbox-x:src/hardware/mame/sn76496.cpp:146-159,230)
+sn76496	sn76496:register:0x00	1	ok	SN76494.raw.txt 305 "0 0 0 Tone 1 Frequency"
+sn76496	sn76496:register:0x00	2	ok	SN76494.raw.txt 177-180 ten bits F0-F9, F0 most significant, 10-stage counter at N/2
+sn76496	sn76496:register:0x00	3	ok	SN76494.raw.txt 180-182 borrow toggles the flip-flop, reloads, period twice the register value
+sn76496	sn76496:register:0x00	4	ok	SN76494.raw.txt 183-187 formula in N and n, garbled as the row says
+sn76496	sn76496:register:0x00	5	ok	SN76494.raw.txt 298-301 eight registers and a three-bit destination field
+sn76496	sn76496:register:0x00	6	ok	SN76494.raw.txt 292-293 double-byte frequency, single-byte attenuator
+sn76496	sn76496:register:0x00	7	ok	SN76494.raw.txt 294-297 address latched, six most significant bits modified by later second bytes
+sn76496	sn76496:register:0x00	8	ok	SN76494.raw.txt 313-317 "REG ADDR DATA DATA"; the row flags the garbled field labels
+sn76496	sn76496:register:0x00	agrees mame 8	ok	335-339 address bits 4-6 and data bits 0-3; 354-358 the six upper bits shifted by 4
+sn76496	sn76496:register:0x00	agrees dosbox-x 8	ok	321-324 and 338-340 the same two halves
+sn76496	sn76496:register:0x01	1	ok	SN76494.raw.txt 306 "0 0 1 Tone 1 Attenuation"
+sn76496	sn76496:register:0x01	2	ok	SN76494.raw.txt 188-190 four-stage attenuator, bits true together, maximum 30 dB
+sn76496	sn76496:register:0x01	3	ok	SN76494.raw.txt 197-204 weights 16/8/4/2 dB for A0-A3 and 1111 = OFF
+sn76496	sn76496:register:0x01	4	ok	SN76494.raw.txt 322-325 single-byte transfer with A0-A3 in the low field, labels garbled
+sn76496	sn76496:register:0x01	agrees mame 4	ok	371-373 m_volume[c] = m_vol_table[data & 0x0f], register store of the low four bits
+sn76496	sn76496:register:0x01	agrees dosbox-x 4	ok	352-353 the same two statements
+sn76496	sn76496:register:0x02	1	ok	SN76494.raw.txt 307 "0 1 0 Tone 2 Frequency"
+sn76496	sn76496:register:0x02	2	ok	SN76494.raw.txt 307 names register 2 as the tone 2 frequency
+sn76496	sn76496:register:0x02	agrees mame 2	ok	352-358 case 2 stores the six upper bits and the period
+sn76496	sn76496:register:0x02	agrees dosbox-x 2	ok	336-340 the same case 2 body
+sn76496	sn76496:register:0x03	1	ok	SN76494.raw.txt 308 "0 1 1 Tone 2 Attenuation"
+sn76496	sn76496:register:0x03	2	ok	SN76494.raw.txt 308 names register 3 as the tone 2 attenuation
+sn76496	sn76496:register:0x03	agrees mame 2	ok	368-373 case 3 sets m_volume and the register's low four bits
+sn76496	sn76496:register:0x03	agrees dosbox-x 2	ok	349-353 the same case 3 body
+sn76496	sn76496:register:0x04	1	ok	SN76494.raw.txt 309 "1 0 0 Tone 3 Frequency"
+sn76496	sn76496:register:0x04	2	ok	SN76494.raw.txt 309 names register 4 as the tone 3 frequency
+sn76496	sn76496:register:0x04	mame 3	vs	extra, but the noise clock from tone generator 3 is an official subject: sn76496 row 0x06/5 quotes SN76494.raw.txt 221 "Tone generator #3 output"; the class should be differs on that row
+sn76496	sn76496:register:0x04	dosbox-x 4	vs	same: SN76494.raw.txt 221 speaks of the noise rate from tone generator 3, so extra is not available
+sn76496	sn76496:register:0x04	agrees mame 2	ok	353-358 case 4 stores the register and the period
+sn76496	sn76496:register:0x04	agrees dosbox-x 2	ok	337-340 the same case 4 body
+sn76496	sn76496:register:0x05	1	ok	SN76494.raw.txt 310 "1 0 1 Tone 3 Attenuation"
+sn76496	sn76496:register:0x05	2	ok	SN76494.raw.txt 310 names register 5 as the tone 3 attenuation
+sn76496	sn76496:register:0x05	agrees mame 2	ok	369-373 case 5 sets the volume and the register
+sn76496	sn76496:register:0x05	agrees dosbox-x 2	ok	350-353 the same case 5 body
+sn76496	sn76496:register:0x06	1	ok	SN76494.raw.txt 311 "1 1 0 Noise Control"
+sn76496	sn76496:register:0x06	2	ok	SN76494.raw.txt 206-208 shift register, XOR feedback, guarded against the zero state
+sn76496	sn76496:register:0x06	3	ok	SN76494.raw.txt 209-212 feedback 0 periodic, 1 white
+sn76496	sn76496:register:0x06	4	ok	SN76494.raw.txt 213-214 cleared on change; two NF bits choose one of four rates from the clock
+sn76496	sn76496:register:0x06	5	over	"N being the input clock" is not in 215-221; the definition is line 180 (true around: datasheet:SN76494.raw.txt:180)
+sn76496	sn76496:register:0x06	6	ok	SN76494.raw.txt 222 noise output through a programmable attenuator
+sn76496	sn76496:register:0x06	7	ok	SN76494.raw.txt 318-321 single-byte noise-source format, garbled labels flagged
+sn76496	sn76496:register:0x06	agrees mame 7	ok	379-386 stores data & 0x0f and recomputes the noise period from register 6
+sn76496	sn76496:register:0x06	agrees dosbox-x 7	ok	358-361 and 362 the same store and period update
+sn76496	sn76496:register:0x07	1	ok	SN76494.raw.txt 312 "1 1 1 Noise Attenuation"
+sn76496	sn76496:register:0x07	2	ok	SN76494.raw.txt 312 names register 7 as the noise attenuation
+sn76496	sn76496:register:0x07	agrees mame 2	ok	370-373 case 7 sets the volume and the register
+sn76496	sn76496:register:0x07	agrees dosbox-x 2	ok	351-353 the same case 7 body
+saa1099-device	chip:device:saa1099	1	ok	SAA1099.raw.txt 339-341 write-only bus, address then data, repeated data loads allowed
+saa1099-device	chip:device:saa1099	2	ok	SAA1099.raw.txt 342-343 and 366-371 A0=0 data, A0=1 register address
+saa1099-device	chip:device:saa1099	3	ok	SAA1099.raw.txt 121-122 DTACK acknowledges; 344-346 WR and CS control the bus
+saa1099-device	chip:device:saa1099	4	ok	SAA1099.raw.txt 123-124 externally generated clock at a nominal 8 MHz
+saa1099-device	chip:device:saa1099	7	ok	SAA1099.raw.txt 333-336 PWM at a minimum rate of 62,5 kHz
+saa1099-device	chip:device:saa1099	5	ok	SAA1099.raw.txt 337-338 8 MHz rates; 346-349 amplitude loads may need waits before DTACK
+saa1099-device	chip:device:saa1099	6	ok	SAA1099.raw.txt 487-490 SE reset to 0 at power-up, 0 = all channels disabled
+saa1099-device	chip:device:saa1099	mame 101	vs	differs shows no difference: 145-153 set m_all_ch_enable(false), the row's reset value; "channel state" is set by the member initialisers in saa1099.h, not these constructor lines
+saa1099-device	chip:device:saa1099	dosbox-x 102	vs	differs shows no difference: 150-157 set m_all_ch_enable(0), the row's value; the write at 451-452 is the documented path
+saa1099	saa1099:register:0x00..0x05	1	ok	SAA1099.raw.txt 378-384 map rows 00-05, AR then AL across the eight bit columns
+saa1099	saa1099:register:0x00..0x05	2	ok	SAA1099.raw.txt 420-425 ARn3-ARn0 right channel, ALn3-ALn0 left channel
+saa1099	saa1099:register:0x00..0x05	3	ok	SAA1099.raw.txt 422-423 and 426-427 0000 minimum (off), 1111 maximum
+saa1099	saa1099:register:0x00..0x05	4	ok	SAA1099.raw.txt 167-172 twelve amplitude controllers of sixteen levels
+saa1099	saa1099:register:0x00..0x05	5	ok	SAA1099.raw.txt 173-175 envelope halves the levels to eight by disabling the LSB
+saa1099	saa1099:register:0x00..0x05	6	over	quote 378-381 is registers 00-02 while the sentence covers 00 to 05 (true around: datasheet:SAA1099.raw.txt:378-384)
+saa1099	saa1099:register:0x00..0x05	agrees mame 6	ok	378-382 both nibbles into amplitude[LEFT]/[RIGHT] from one byte
+saa1099	saa1099:register:0x00..0x05	agrees dosbox-x 6	ok	399-403 the same two stores
+saa1099	saa1099:register:0x08..0x0D	1	ok	SAA1099.raw.txt 387-392 and 428-429 eight frequency bits per tone
+saa1099	saa1099:register:0x08..0x0D	2	ok	SAA1099.raw.txt 430-431 00000000 lowest, 11111111 highest
+saa1099	saa1099:register:0x08..0x0D	3	ok	SAA1099.raw.txt 133-134 eight octaves and 256 tones, 31 Hz to 7,81 kHz
+saa1099	saa1099:register:0x08..0x0D	4	ok	SAA1099.raw.txt 135-137 enable bit and frequency reset synchronisation
+saa1099	saa1099:register:0x08..0x0D	5	over	quote 387 is register 08 only while the sentence covers 08 to 0D (true around: datasheet:SAA1099.raw.txt:387-392)
+saa1099	saa1099:register:0x08..0x0D	agrees mame 5	ok	384-387 stores data & 0xff for cases 0x08-0x0d
+saa1099	saa1099:register:0x08..0x0D	agrees dosbox-x 5	ok	405-408 the same store
+saa1099	saa1099:register:0x10..0x12	1	ok	SAA1099.raw.txt 395-397 two octave fields per register, one per channel of the pair
+saa1099	saa1099:register:0x10..0x12	2	ok	SAA1099.raw.txt 432-440 eight octaves from 31-61 Hz to 3,91-7,81 kHz
+saa1099	saa1099:register:0x10..0x12	3	ok	SAA1099.raw.txt 138-147 the per-octave range list
+saa1099	saa1099:register:0x10..0x12	4	ok	SAA1099.raw.txt 395-397 one write fills both octave fields
+saa1099	saa1099:register:0x10..0x12	agrees mame 4	ok	389-393 writes ch and ch+1 octaves from the low and high nibbles
+saa1099	saa1099:register:0x10..0x12	agrees dosbox-x 4	ok	410-414 the same two stores
+saa1099	saa1099:register:0x14	1	ok	SAA1099.raw.txt 399 FE5-FE0 and 441 one enable per generator
+saa1099	saa1099:register:0x14	2	ok	SAA1099.raw.txt 442 FEn = 0 means frequency n is off
+saa1099	saa1099:register:0x14	agrees mame 2	ok	395-398 BIT(data,ch) into each channel's freq_enable
+saa1099	saa1099:register:0x14	agrees dosbox-x 2	ok	416-423 one bit per channel
+saa1099	saa1099:register:0x15	1	ok	SAA1099.raw.txt 400 NE5-NE0 and 443 one enable bit per generator
+saa1099	saa1099:register:0x15	2	ok	SAA1099.raw.txt 159-164 the four mixer selections
+saa1099	saa1099:register:0x15	3	ok	SAA1099.raw.txt 165-166 three channels per noise generator
+saa1099	saa1099:register:0x15	4	ok	SAA1099.raw.txt 444 NEn = 0 means noise n is off
+saa1099	saa1099:register:0x15	agrees mame 4	ok	400-403 BIT(data,ch) into each channel's noise_enable
+saa1099	saa1099:register:0x15	agrees dosbox-x 4	ok	425-432 the same six stores
+saa1099	saa1099:register:0x16	1	ok	SAA1099.raw.txt 401-402 and 445-446 two fields, N01/N00 and N11/N10
+saa1099	saa1099:register:0x16	2	ok	SAA1099.raw.txt 447-451 31,3 / 15,6 / 7,6 kHz or frequency generator 0/3
+saa1099	saa1099:register:0x16	3	ok	SAA1099.raw.txt 150-153 software-controlled noise or three predefined noises
+saa1099	saa1099:register:0x16	4	ok	SAA1099.raw.txt 156-158 tone amplitude raised when noise and tone are mixed
+saa1099	saa1099:register:0x16	6	ok	SAA1099.raw.txt 154-156 noise 0 with generators 0-2, noise 1 with 3-5
+saa1099	saa1099:register:0x16	5	ok	SAA1099.raw.txt 401-402 both fields sit in the one register
+saa1099	saa1099:register:0x16	agrees mame 5	ok	405-408 stores both noise fields
+saa1099	saa1099:register:0x16	agrees dosbox-x 5	ok	434-437 the same two stores
+saa1099	saa1099:register:0x18..0x19	1	over	"of the two channel groups" is in no line: 404-405 name envelope generator 0 and 1 only, and the capture never groups channels (grep "group" gives only line 355 "grouped together")
+saa1099	saa1099:register:0x18..0x19	2	ok	SAA1099.raw.txt 456-460 and 193-194 0 same envelope, 1 inverted right component
+saa1099	saa1099:register:0x18..0x19	3	ok	SAA1099.raw.txt 461-471 eight modes, labels garbled as the row says
+saa1099	saa1099:register:0x18..0x19	4	ok	SAA1099.raw.txt 476-477 four bits at 977 Hz, three at 1,95 kHz
+saa1099	saa1099:register:0x18..0x19	5	ok	SAA1099.raw.txt 480-481 internal clock from generator 1 or 4, external from the write pulse
+saa1099	saa1099:register:0x18..0x19	6	ok	SAA1099.raw.txt 190-192 timing from a frequency generator; the mode halves to eight levels by rounding down
+saa1099	saa1099:register:0x18..0x19	7	ok	SAA1099.raw.txt 178-180 two of the six tone generators on both outputs
+saa1099	saa1099:register:0x18..0x19	9	ok	SAA1099.raw.txt 181-189 eight modes from zero amplitude to continuous attack-decay
+saa1099	saa1099:register:0x18..0x19	10	ok	SAA1099.raw.txt 195-196 direct enable starts and terminates an envelope
+saa1099	saa1099:register:0x18..0x19	11	ok	SAA1099.raw.txt 197-199 envelope appears as a non-square tone when the frequency channel is off
+saa1099	saa1099:register:0x18..0x19	12	ok	SAA1099.raw.txt 200-202 up to 2 kHz with halved resolution, rates on an 8 MHz clock
+saa1099	saa1099:register:0x18..0x19	8	wrong	register 19's bits are E17 to E10, not E07 to E00: line 405 "19 E17 |X E15 |&14 |€13 |€12 |€11 E10"
+saa1099	saa1099:register:0x18..0x19	agrees mame 8	ok	410-419 case 0x18/0x19 writes bits 0-5 and 7, bit 6 unused
+saa1099	saa1099:register:0x18..0x19	agrees dosbox-x 8	ok	439-448 the same bit writes
+saa1099	saa1099:register:0x1C	1	ok	SAA1099.raw.txt 408 RST in D1, SE in D0, six unused bits
+saa1099	saa1099:register:0x1C	2	ok	SAA1099.raw.txt 487-490 SE reset to 0 at power-up, 0 disables all channels
+saa1099	saa1099:register:0x1C	3	ok	SAA1099.raw.txt 491-493 0 enables all generators, 1 resets and synchronises
+saa1099	saa1099:register:0x1C	4	ok	SAA1099.raw.txt 408 the register carries both bits
+saa1099	saa1099:register:0x1C	agrees mame 4	ok	421-427 set BIT(data,0) and BIT(data,1); 428-434 the generator reset
+saa1099	saa1099:register:0x1C	agrees dosbox-x 4	ok	450-461 both bits and the reset; 462-465 the channel level and counter

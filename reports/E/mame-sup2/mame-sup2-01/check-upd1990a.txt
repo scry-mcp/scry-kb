@@ -1,0 +1,12 @@
+upd1990a:register:0x00: rows 4, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x01: rows 4, quotes 4, items 9, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x02: rows 9, quotes 12, items 27, open 0, owed elsewhere 2, faults 0
+upd1990a:register:0x03: rows 7, quotes 11, items 26, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x04: rows 2, quotes 2, items 4, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x05: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x06: rows 2, quotes 2, items 5, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x07: rows 2, quotes 2, items 4, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x08: rows 2, quotes 2, items 4, open 0, owed elsewhere 0, faults 0
+upd1990a:register:0x09: rows 2, quotes 2, items 5, open 0, owed elsewhere 0, faults 0
+official: official lines 38, owned by an entry 32, closed in the dictionary 6, owned by an entry of another file 0, owned by none 0
+TOTAL entries 10, items 98, open 0, faults 0

@@ -1,0 +1,6 @@
+acia6850:register:0x00:read: rows 9, quotes 11, items 41, open 0, owed elsewhere 0, faults 0
+acia6850:register:0x00:write: rows 18, quotes 19, items 131, open 0, owed elsewhere 0, faults 0
+acia6850:register:0x01:read: rows 8, quotes 9, items 27, open 0, owed elsewhere 0, faults 0
+acia6850:register:0x01:write: rows 4, quotes 5, items 16, open 0, owed elsewhere 0, faults 0
+official: official lines 101, owned by an entry 101, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 215, open 0, faults 0

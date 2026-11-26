@@ -1,0 +1,151 @@
+sblaster-commands	sblaster:command:0x16	1	ok	2286-2287 say 16h is Creative 8-bit to 2-bit ADPCM single-cycle DMA digitized sound output.
+sblaster-commands	sblaster:command:0x16	2	ok	2288 gives Output 16h, wLength.LowByte, wLength.HighByte.
+sblaster-commands	sblaster:command:0x16	3	ok	2289-2291 give the blocks, single-cycle DMA and wLength as bytes less 1.
+sblaster-commands	sblaster:command:0x16	4	over	2292-2293 say only "the reference byte command"; the 17h is in the see-also at 2294 (true around: datasheet:SBHWPG.raw.txt 2294).
+sblaster-commands	sblaster:command:0x16	agrees dosbox-x 3	agrees-no	2267-2268 hold a local dma.recording=false and an engine call; the 2-bit single-cycle mode and the wLength less 1 are in DSP_PrepareDMA_Old, dma.total=1+data[0]+(data[1]<<8) at sblaster.cpp:1364.
+sblaster-commands	sblaster:command:0x16	unfollowed dosbox-x 2	ok	2268 alone hands the parameter bytes to the engine callee; their use is not shown.
+sblaster-commands	sblaster:command:0x80	1	ok	2524 says 80h Pause DAC for a duration.
+sblaster-commands	sblaster:command:0x80	2	ok	2525 gives Output 80h, wDuration.LowByte, wDuration.HighByte.
+sblaster-commands	sblaster:command:0x80	3	ok	2526-2527 give wDuration in units of sampling period less 1.
+sblaster-commands	sblaster:command:0x80	4	ok	2528 says the DSP generates an interrupt when the duration elapses.
+sblaster-commands	sblaster:command:0x80	unfollowed dosbox-x 2	unfollowed-no	2271-2273 read dsp.in.data[0] and dsp.in.data[1] and combine them low then high.
+sblaster-commands	sblaster:command:0x80	unfollowed dosbox-x 3	unfollowed-no	2272 divides (1+data[0]+(data[1]<<8)) by freq, wDuration+1 sampling periods.
+sblaster-commands	sblaster:command:0x80	unfollowed dosbox-x 4	ok	no cited line raises the IRQ itself; it is scheduled through the engine's PIC_AddEvent and raised in DSP_RaiseIRQEvent (3886-3890).
+sblaster-commands	sblaster:command:0xB0..0xCF	1	ok	2586 says Bxh programs 16-bit DMA mode digitized sound I/O.
+sblaster-commands	sblaster:command:0xB0..0xCF	2	ok	2587 gives Output bCommand, bMode, wLength.LowByte, wLength.HighByte.
+sblaster-commands	sblaster:command:0xB0..0xCF	3	ok	2588-2598 give the bCommand layout 1011 plus A/D, auto-init, FIFO, 0 and the FIFO re-initialisation.
+sblaster-commands	sblaster:command:0xB0..0xCF	4	ok	2599-2603 put stereo at D5 and signed at D4.
+sblaster-commands	sblaster:command:0xB0..0xCF	5	ok	2604-2606 give signed/unsigned selection and the minimum amplitudes 0000h and 8000h.
+sblaster-commands	sblaster:command:0xB0..0xCF	6	ok	2607 gives wLength as 16-bit samples less 1.
+sblaster-commands	sblaster:command:0xB0..0xCF	7	ok	2608 refers to command 1Ch for terminating auto-init.
+sblaster-commands	sblaster:command:0xB0..0xCF	8	ok	2614-2618 give Cxh, its output layout and the 1100 high nibble.
+sblaster-commands	sblaster:command:0xB0..0xCF	9	ok	2619-2620 give the 8-bit minimum amplitudes 00h and 80h.
+sblaster-commands	sblaster:command:0xB0..0xCF	10	ok	2621 gives wLength as 8-bit samples less 1.
+sblaster-commands	sblaster:command:0xB0..0xCF	11	over	1949-1960 gate the register write and read on ess_extended_mode (1953, 1958), and the rest of C1h-CFh falls to "ESS: Unknown command" (1961-1965); the range is not uniformly register access.
+sblaster-commands	sblaster:command:0xB0..0xCF	12	ok	2319-2330 accept only B6h, BEh, C6h, CEh on an SC400 and log and break on the rest.
+sblaster-commands	sblaster:command:0xB0..0xCF	13	vs	differs shows no difference: 2337-2345 apply the bits row 3 describes; the FIFO bit's non-use is an absence, shown only by the case body 2279-2346 holding no FIFO store or reset.
+sblaster-commands	sblaster:command:0xB0..0xCF	unfollowed dosbox-x 2	unfollowed-no	2341-2345 take data[0] as bMode and data[1], data[2] as the length low then high.
+sblaster-commands	sblaster:command:0xB0..0xCF	agrees dosbox-x 4	ok	2339 stores the signed bit from data[0] bit 4 and 2344 passes the stereo bit 5.
+sblaster-commands	sblaster:command:0xB0..0xCF	unfollowed dosbox-x 5	ok	no cited line selects signed or unsigned data or gives a minimum amplitude.
+sblaster-commands	sblaster:command:0xB0..0xCF	unfollowed dosbox-x 6	ok	2342 gives the length word but not the 16-bit sample count.
+sblaster-commands	sblaster:command:0xB0..0xCF	agrees dosbox-x 8	agrees-no	2339-2341 show the A/D and 8/16-bit selection but not the wLength low and high bytes at 2342 that the row also carries.
+sblaster-commands	sblaster:command:0xB0..0xCF	unfollowed dosbox-x 9	ok	no cited line gives a minimum amplitude.
+sblaster-commands	sblaster:command:0xB0..0xCF	unfollowed dosbox-x 10	ok	2342 gives the length word but not the 8-bit sample count.
+sblaster-commands	sblaster:command:0xD0	1	ok	2628 says D0h pauses 8-bit DMA mode digitized sound I/O.
+sblaster-commands	sblaster:command:0xD0	2	ok	2629 gives Output D0h.
+sblaster-commands	sblaster:command:0xD0	3	ok	2630 says the DSP will cease to send out DMA requests.
+sblaster-commands	sblaster:command:0xD0	4	ok	2631 says it applies to both single-cycle and auto-init DMA modes.
+sblaster-commands	sblaster:command:0xD0	unfollowed dosbox-x 2	ok	2350 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD0	agrees dosbox-x 3	ok	2356-2358 set mode=MODE_DMA_PAUSE and remove the end and DAC events; the callback's MODE_DMA_PAUSE case adds silence (3366-3372).
+sblaster-commands	sblaster:command:0xD0	agrees dosbox-x 4	ok	2349-2358 hold no branch on auto-init, so the pause applies to both modes.
+sblaster-commands	sblaster:command:0xD5	1	ok	2670 says D5h pauses 16-bit DMA mode digitized sound I/O.
+sblaster-commands	sblaster:command:0xD5	2	ok	2671 gives Output D5h.
+sblaster-commands	sblaster:command:0xD5	3	ok	2672-2673 say it acts on I/O from Bxh in both single-cycle and auto-init modes.
+sblaster-commands	sblaster:command:0xD5	unfollowed dosbox-x 2	ok	2350 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD5	agrees dosbox-x 3	ok	2347-2358 fall into the same handler as D0h with no branch on auto-init.
+sblaster-commands	sblaster:command:0xD1	1	ok	2635 says D1h Turn on speaker.
+sblaster-commands	sblaster:command:0xD1	2	ok	2636 gives Output D1h.
+sblaster-commands	sblaster:command:0xD1	3	ok	2637-2638 define the speaker and its no effect on FM music.
+sblaster-commands	sblaster:command:0xD1	4	ok	2639 gives a maximum of 112 milliseconds.
+sblaster-commands	sblaster:command:0xD1	5	ok	2640-2642 say on version 1.xx the DSP pauses the DMA transfer.
+sblaster-commands	sblaster:command:0xD1	6	ok	2643-2645 say on 4.xx no practical effect but the speaker flag is set on for D8h.
+sblaster-commands	sblaster:command:0xD1	7	ok	2361-2362 set the speaker inside the handler with no delay scheduled.
+sblaster-commands	sblaster:command:0xD1	8	ok	the whole case 2360-2363 does no pause of the DMA transfer.
+sblaster-commands	sblaster:command:0xD1	unfollowed dosbox-x 2	ok	2361-2362 say nothing about a parameter.
+sblaster-commands	sblaster:command:0xD1	unfollowed dosbox-x 6	ok	the flag and its reading by D8h are inside DSP_SetSpeaker, not in 2361-2362, and the no-output-effect half is not shown.
+sblaster-commands	sblaster:command:0xD3	1	ok	2650 says D3h Turn off speaker.
+sblaster-commands	sblaster:command:0xD3	2	ok	2651 gives Output D3h.
+sblaster-commands	sblaster:command:0xD3	3	ok	2652 gives a maximum of 220 milliseconds.
+sblaster-commands	sblaster:command:0xD3	4	ok	2653-2655 say on version 1.xx the DSP pauses the DMA transfer.
+sblaster-commands	sblaster:command:0xD3	5	ok	2656-2658 say on 4.xx no practical effect but the speaker flag is set off for D8h.
+sblaster-commands	sblaster:command:0xD3	6	ok	2364-2366 set the speaker inside the handler with no delay scheduled.
+sblaster-commands	sblaster:command:0xD3	7	vs	extra's subject is spoken of: doc row 5 at 2656 says on 4.xx the command has no practical effect on the output signal, so this belongs as a note on row 5, not an extra.
+sblaster-commands	sblaster:command:0xD3	8	ok	the whole case 2364-2385 does no pause of the DMA transfer.
+sblaster-commands	sblaster:command:0xD3	unfollowed dosbox-x 2	ok	2366 DSP_SetSpeaker(false) says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD3	unfollowed dosbox-x 5	ok	2366 does not show the flag read back by D8h nor the no-output-effect half.
+sblaster-commands	sblaster:command:0xD8	1	ok	2685 says D8h Get speaker status.
+sblaster-commands	sblaster:command:0xD8	2	ok	2686 gives Output D8h.
+sblaster-commands	sblaster:command:0xD8	3	ok	2687-2688 say FFh is on and 00h is off.
+sblaster-commands	sblaster:command:0xD8	unfollowed dosbox-x 2	ok	2388 DSP_FlushData says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD8	unfollowed dosbox-x 3	unfollowed-no	2389-2390 queue 0xff when speaker is set and 0x00 otherwise, exactly the row.
+sblaster-commands	sblaster:command:0xD6	1	ok	2678 says D6h continues 16-bit DMA mode digitized sound I/O.
+sblaster-commands	sblaster:command:0xD6	2	ok	2679 gives Output D6h.
+sblaster-commands	sblaster:command:0xD6	3	ok	2680-2681 say it acts on I/O from Bxh in both single-cycle and auto-init modes.
+sblaster-commands	sblaster:command:0xD6	unfollowed dosbox-x 2	ok	2395 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD6	agrees dosbox-x 3	ok	2394-2399 leave the pause mode for MODE_DMA_MASKED and re-register the DMA callback, with no branch on auto-init.
+sblaster-commands	sblaster:command:0xD4	1	ok	2663 says D4h continues 8-bit DMA mode digitized sound I/O.
+sblaster-commands	sblaster:command:0xD4	2	ok	2664 gives Output D4h.
+sblaster-commands	sblaster:command:0xD4	3	ok	2665-2666 say it resumes what D0h paused, in both modes.
+sblaster-commands	sblaster:command:0xD4	unfollowed dosbox-x 2	ok	2395 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD4	agrees dosbox-x 3	ok	2394-2399 turn MODE_DMA_PAUSE into MODE_DMA_MASKED and re-register the callback, with no branch on auto-init.
+sblaster-commands	sblaster:command:0x47	1	ok	2401-2405 set dma.autoinit on an SB16 (DSP_SB16_ONLY at 397) and do not resume playback.
+sblaster-commands	sblaster:command:0x47	2	ok	the length table at 257 gives 0x47 zero data bytes.
+sblaster-commands	sblaster:command:0x45	1	ok	2402-2405 set dma.autoinit on an SB16 (DSP_SB16_ONLY at 397) and do not resume playback.
+sblaster-commands	sblaster:command:0x45	2	ok	the length table at 257 gives 0x45 zero data bytes.
+sblaster-commands	sblaster:command:0xD9	1	ok	2693 says D9h exits 16-bit auto-init DMA mode.
+sblaster-commands	sblaster:command:0xD9	2	ok	2694 gives Output D9h.
+sblaster-commands	sblaster:command:0xD9	3	ok	2695-2696 say it exits at the end of the current block and terminates the I/O process.
+sblaster-commands	sblaster:command:0xD9	unfollowed dosbox-x 2	ok	2413 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xD9	agrees dosbox-x 3	ok	2411-2412 clear dma.autoinit so the transfer ends with the current block.
+sblaster-commands	sblaster:command:0xDA	1	ok	2700 says DAh exits 8-bit auto-init DMA mode.
+sblaster-commands	sblaster:command:0xDA	2	ok	2701 gives Output DAh.
+sblaster-commands	sblaster:command:0xDA	3	ok	2702-2703 say it exits at the end of the current block and terminates the I/O process.
+sblaster-commands	sblaster:command:0xDA	unfollowed dosbox-x 2	ok	2413 chan->FillUp says nothing about a parameter.
+sblaster-commands	sblaster:command:0xDA	agrees dosbox-x 3	ok	2411-2412 clear dma.autoinit so the transfer ends with the current block.
+sblaster-commands	sblaster:command:0xE0	1	ok	2415-2418 flush the output and queue the complement of the data byte.
+sblaster-commands	sblaster:command:0xE0	2	ok	2415-2418 read dsp.in.data[0], one parameter byte.
+sblaster-commands	sblaster:command:0xE1	1	ok	2708 says E1h Get DSP version number.
+sblaster-commands	sblaster:command:0xE1	2	ok	2709 gives Output E1h.
+sblaster-commands	sblaster:command:0xE1	3	ok	2710-2711 say the first byte is major and the second minor.
+sblaster-commands	sblaster:command:0xE1	4	ok	2424-2425 and 2434-2435 return 1.0 or 1.5 by subtype and 2.0 or 2.1 by subtype.
+sblaster-commands	sblaster:command:0xE1	5	ok	2428-2433 toggle between 1.48 and 2.0.
+sblaster-commands	sblaster:command:0xE1	6	ok	2437-2448 return 3.0, 3.1, the stored SC400 version or 3.2.
+sblaster-commands	sblaster:command:0xE1	7	ok	2450-2462 return 4.12, 4.13 or 4.5.
+sblaster-commands	sblaster:command:0xE1	unfollowed dosbox-x 2	ok	2421 DSP_FlushData says nothing about a parameter.
+sblaster-commands	sblaster:command:0xE1	unfollowed dosbox-x 3	unfollowed-no	2424 queues 0x1 then 0x0 for a Sound Blaster 1.0, two bytes in that order.
+sblaster-commands	sblaster:command:0xE2	1	ok	2471-2474 add data[0]^valxor, rotate the key two bits and register the DMA-8 callback.
+sblaster-commands	sblaster:command:0xE2	2	ok	2471 uses dsp.in.data[0], one parameter byte.
+sblaster-commands	sblaster:command:0xE3	1	ok	2480-2482 queue a single zero on an ESS.
+sblaster-commands	sblaster:command:0xE3	2	ok	2484-2490 return "SC-6000" for i<=strlen, the NUL included.
+sblaster-commands	sblaster:command:0xE3	3	ok	2492-2497 leave an empty branch for type <= SBT_PRO2.
+sblaster-commands	sblaster:command:0xE3	4	ok	2498-2502 return copyright_string with its NUL.
+sblaster-commands	sblaster:command:0xE3	5	ok	the length table at 269 gives 0xE3 zero data bytes.
+sblaster-commands	sblaster:command:0xE4	1	ok	2506-2508 store the data byte in dsp.test_register.
+sblaster-commands	sblaster:command:0xE4	2	ok	2507 reads dsp.in.data[0], one parameter byte.
+sblaster-commands	sblaster:command:0xE7	1	ok	2514-2523 return 0x68 then 0x84 on ESS_688 and 0x68 then 0x89 on ESS_1688.
+sblaster-commands	sblaster:command:0xE7	2	ok	the length table at 269 gives 0xE7 zero data bytes.
+sblaster-commands	sblaster:command:0xE8	1	ok	2527-2529 flush and queue dsp.test_register.
+sblaster-commands	sblaster:command:0xE8	2	over	2527-2529 return dsp.test_register but do not show who writes it; command E4h's store is at sblaster.cpp:2507 (true around: sblaster.cpp 2506-2508).
+sblaster-commands	sblaster:command:0xE8	3	ok	the length table at 269 gives 0xE8 zero data bytes.
+sblaster-commands	sblaster:command:0xF2	1	ok	2531-2533 schedule DSP_RaiseIRQEvent 0.01f later, 10 ms.
+sblaster-commands	sblaster:command:0xF2	2	ok	the length table at 270 gives 0xF2 zero data bytes.
+sblaster-commands	sblaster:command:0xA0	1	ok	2571 says A0h Set input mode to mono.
+sblaster-commands	sblaster:command:0xA0	2	ok	2572 gives Output A0h.
+sblaster-commands	sblaster:command:0xA0	3	ok	2573 says the default input mode is mono.
+sblaster-commands	sblaster:command:0xA0	4	ok	2535-2539 accept A0h/A8h only for PRO1/PRO2 and log a warning otherwise, leaving mixer.stereo alone.
+sblaster-commands	sblaster:command:0xA0	agrees dosbox-x 2	ok	2535-2540 hold the whole case and read no data byte.
+sblaster-commands	sblaster:command:0xF3	1	ok	2541-2543 raise SB_IRQ_16 at once and are SB16-only (DSP_SB16_ONLY at 397).
+sblaster-commands	sblaster:command:0xF3	2	ok	the length table at 270 gives 0xF3 zero data bytes.
+sblaster-commands	sblaster:command:0xF8	1	ok	2545-2547 flush and queue one zero byte.
+sblaster-commands	sblaster:command:0xF8	2	ok	the length table at 270 gives 0xF8 zero data bytes.
+sblaster-commands	sblaster:command:0x30..0x33	1	ok	2367 says 30h Polling mode MIDI input.
+sblaster-commands	sblaster:command:0x30..0x33	2	ok	2368 and 2377 give Output 30h and Output 31h.
+sblaster-commands	sblaster:command:0x30..0x33	3	ok	2369-2371 give command 30h then polling.
+sblaster-commands	sblaster:command:0x30..0x33	4	ok	2376 says 31h Interrupt mode MIDI input.
+sblaster-commands	sblaster:command:0x30..0x33	5	ok	2381 says to send 31h again to terminate.
+sblaster-commands	sblaster:command:0x30..0x33	6	ok	2378-2380 say the DSP interrupts when in-bound MIDI data arrives.
+sblaster-commands	sblaster:command:0x30..0x33	7	ok	2549-2551 log an unimplemented MIDI I/O command and break, a logged refusal.
+sblaster-commands	sblaster:command:0x30..0x33	8	vs	differs shows no difference to row 2: the table at 255 gives 30h-33h no data byte, agreeing for 30h/31h, and the 32h/33h part and the log are an extra and row 7's subject, not a departure from row 2.
+sblaster-commands	sblaster:command:0x34	1	ok	2386 says 34h UART polling mode MIDI I/O.
+sblaster-commands	sblaster:command:0x34	2	ok	2387 gives Output 34h.
+sblaster-commands	sblaster:command:0x34	3	ok	2388 says a read from the DSP is taken as reading MIDI data.
+sblaster-commands	sblaster:command:0x34	4	ok	2388-2389 say a write to the DSP is taken as sending MIDI data.
+sblaster-commands	sblaster:command:0x34	5	ok	2390-2393 say a DSP reset terminates the mode and restores the parameters.
+sblaster-commands	sblaster:command:0x34	6	ok	1351-1360 return dsp.out bytes, where command replies are queued, not MIDI data.
+sblaster-commands	sblaster:command:0x34	agrees dosbox-x 2	ok	2553-2555 hold the whole case and read no data byte.
+sblaster-commands	sblaster:command:0x34	agrees dosbox-x 4	ok	1841-1845 send the written byte to MIDI_RawOutByte while the poll mode is on.
+sblaster-commands	sblaster:command:0x35	1	ok	2398 says 35h UART interrupt mode MIDI I/O.
+sblaster-commands	sblaster:command:0x35	2	ok	2399 gives Output 35h.
+sblaster-commands	sblaster:command:0x35	3	ok	2400-2401 say the DSP generates an interrupt when in-bound MIDI data arrives.
+sblaster-commands	sblaster:command:0x35	4	ok	2557-2562 set midi_rwpoll_mode and midi_read_interrupt and break, which a program observes as the poll mode instead of interrupts.
+sblaster-commands	sblaster:command:0x35	agrees dosbox-x 2	ok	2557-2561 hold the whole case and read no data byte.

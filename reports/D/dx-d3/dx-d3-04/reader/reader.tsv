@@ -1,0 +1,176 @@
+bda	ibm-pc:memory:0040:00BC	1	ok	1378-1379 name the 1993 Phoenix 486 CPU type/mask revision row, Size WORD
+bda	ibm-pc:memory:0040:00BC	2	ok	1380-1381 say high byte CPU type, low byte mask revision, reported in DX at startup
+bda	ibm-pc:memory:0040:00BC	3	ok	6320-6322 define BDA(x) as linear base plus (x - 0x400), a place row
+bda	ibm-pc:memory:0040:00BC	closed rbil61:MEMORY.LST 1377	ok	separator line, layout
+bda	ibm-pc:memory:0040:00BC	closed rbil61:MEMORY.LST 1382	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00C0	1	ok	1384-1385 name the 1988 Phoenix 386 type 49 params row, Size 16 BYTEs
+bda	ibm-pc:memory:0040:00C0	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00C0	closed rbil61:MEMORY.LST 1383	ok	separator line, layout
+bda	ibm-pc:memory:0040:00C0	closed rbil61:MEMORY.LST 1386	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00C0	closed rbil61:MEMORY.LST 1387	ok	separator line, layout
+bda	ibm-pc:memory:0040:00C0	closed rbil61:MEMORY.LST 1388-1389	ok	another BIOS's RESERVED 14 BYTEs, version
+bda	ibm-pc:memory:0040:00C2	1	ok	1391-1392 name AMI 1.00.12.AX1T KEYBOARD TYPE, Size WORD
+bda	ibm-pc:memory:0040:00C2	2	ok	1393-1394 say keyboard (controller???) indication, question marks kept
+bda	ibm-pc:memory:0040:00C2	3	ok	1395-1396 say AMI APM checks 4147h vs 5047h seen on Intel Plato
+bda	ibm-pc:memory:0040:00C2	4	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00C2	closed rbil61:MEMORY.LST 1390	ok	separator line, layout
+bda	ibm-pc:memory:0040:00C2	closed rbil61:MEMORY.LST 1397	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00CE	1	ok	1399-1400 name COUNT OF DAYS SINCE LAST BOOT, Size WORD
+bda	ibm-pc:memory:0040:00CE	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00CE	closed rbil61:MEMORY.LST 1398	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D0	1	ok	1402-1403 say RESERVED, Size 32 BYTEs
+bda	ibm-pc:memory:0040:00D0	2	over	3047 stores buffer length and 2944 writes a remainder at buffer setup only; "as the transfer proceeds" needs the IRQ path (true around: src/ints/bios.cpp 2984-3001)
+bda	ibm-pc:memory:0040:00D0	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1401	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1404	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1405-1406	ok	Digiboard LENGTH OF DATA TABLE, another product's use, version
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1407	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1408-1409	ok	EHD floppy installation flags, another product's use, version
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1411-1414	ok	EHD bitfield detail, another product's use, version
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1415	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1416-1418	ok	AMI EPP scratch space, another product's use, version
+bda	ibm-pc:memory:0040:00D0	closed rbil61:MEMORY.LST 1419-1420	ok	SeeAlso lines
+bda	ibm-pc:memory:0040:00D1	1	ok	1422-1423 name Digiboard PRODUCT ID, Size BYTE
+bda	ibm-pc:memory:0040:00D1	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D1	closed rbil61:MEMORY.LST 1421	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D2	1	ok	1425-1426 name Digiboard BASE ADDRESS FOUND, Size WORD
+bda	ibm-pc:memory:0040:00D2	2	ok	3049 writes delay in low 12 bits and volume in bits 13-15, 2951-2952 read both masks, 2976 sets 0x1000 for recording
+bda	ibm-pc:memory:0040:00D2	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D2	closed rbil61:MEMORY.LST 1424	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D2	closed rbil61:MEMORY.LST 1427	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D2	closed rbil61:MEMORY.LST 1428-1429	ok	AMI EPP BASE I/O PORT, another product's use, version
+bda	ibm-pc:memory:0040:00D4	1	ok	1431-1432 name Digiboard PORTS, Size BYTE
+bda	ibm-pc:memory:0040:00D4	2	ok	2939 writes the buffer page, 10494 reads 0xFF there to take the Tandy DAC path
+bda	ibm-pc:memory:0040:00D4	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D4	closed rbil61:MEMORY.LST 1430	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D5	1	ok	1434-1435 name Digiboard IRQ, Size BYTE
+bda	ibm-pc:memory:0040:00D5	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1433	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1436	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1437-1438	ok	EHD floppy controller count, another product's use, version
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1439	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1440-1441	ok	AMI EPP parallel port 0 capabilities, another product's use, version
+bda	ibm-pc:memory:0040:00D5	closed rbil61:MEMORY.LST 1442-1443	ok	SeeAlso lines
+bda	ibm-pc:memory:0040:00D6	1	ok	1445-1446 name EHD AND-BITS TO ADJUST PORT ADDRESS, Size BYTE
+bda	ibm-pc:memory:0040:00D6	2	ok	1447-1449 say FFh at 03Fxh, 7Fh at 037xh, ANDed with DL before IN/OUT DX
+bda	ibm-pc:memory:0040:00D6	3	ok	2905-2909 save the displaced vector at 0xD6, 3004 and 3012 restore it when playing/recording finishes
+bda	ibm-pc:memory:0040:00D6	4	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1444	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1450	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1451-1452	ok	Digiboard keyboards found, another product's use, version
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1453	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1454	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1455-1456	ok	AMI EPP port 0 IRQ, another product's use, version
+bda	ibm-pc:memory:0040:00D6	closed rbil61:MEMORY.LST 1457-1458	ok	SeeAlso lines
+bda	ibm-pc:memory:0040:00D7	1	ok	1460-1461 name EHD DRIVE 0 DISKETTE MEDIA STATE, Size BYTE
+bda	ibm-pc:memory:0040:00D7	2	ok	1462 says the value is copied into 0040h:0090h
+bda	ibm-pc:memory:0040:00D7	3	ok	1467-1469 give bits 7-6 data rate, 5 double stepping, 4 media type established
+bda	ibm-pc:memory:0040:00D7	4	ok	1470-1475 give bit 3 reserved and the 2-0 try/established values
+bda	ibm-pc:memory:0040:00D7	5	ok	1476-1479 give the remaining 100-111 values
+bda	ibm-pc:memory:0040:00D7	6	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1459	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1463	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1465-1466	ok	bitfield header lines, layout
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1480	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1481-1482	ok	AMI EPP parallel port 1 capabilities, another product's use, version
+bda	ibm-pc:memory:0040:00D7	closed rbil61:MEMORY.LST 1483-1484	ok	SeeAlso lines
+bda	ibm-pc:memory:0040:00D8	1	ok	1486-1487 name Digiboard NUMBER OF MICE FOUND, Size WORD
+bda	ibm-pc:memory:0040:00D8	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1485	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1488	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1489	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1490-1491	ok	EHD drive 1 media state, another product's use, version
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1492	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1493	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1494-1495	ok	AMI EPP parallel port 1 IRQ, another product's use, version
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1496-1497	ok	SeeAlso lines
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1498	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1499-1500	ok	Phoenix power management flags, another product's use, version
+bda	ibm-pc:memory:0040:00D8	closed rbil61:MEMORY.LST 1501	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00D9	1	ok	1503-1504 name EHD DRIVE 2 DISKETTE MEDIA STATE, Size BYTE
+bda	ibm-pc:memory:0040:00D9	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00D9	closed rbil61:MEMORY.LST 1502	ok	separator line, layout
+bda	ibm-pc:memory:0040:00D9	closed rbil61:MEMORY.LST 1505	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DA	1	ok	1507-1508 name Digiboard CURRENT PORT (used by VGA initializatn only), Size BYTE
+bda	ibm-pc:memory:0040:00DA	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DA	closed rbil61:MEMORY.LST 1506	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DA	closed rbil61:MEMORY.LST 1509	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DA	closed rbil61:MEMORY.LST 1510	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DA	closed rbil61:MEMORY.LST 1511-1512	ok	EHD drive 3 media state, another product's use, version
+bda	ibm-pc:memory:0040:00DA	closed rbil61:MEMORY.LST 1513	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DB	1	ok	1515-1516 name Digiboard MASTER 8259 MASK (used by VGA init only), Size BYTE
+bda	ibm-pc:memory:0040:00DB	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DB	closed rbil61:MEMORY.LST 1514	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DB	closed rbil61:MEMORY.LST 1517	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DB	closed rbil61:MEMORY.LST 1518	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DB	closed rbil61:MEMORY.LST 1519-1520	ok	EHD drive 0 needs recalibration, another product's use, version
+bda	ibm-pc:memory:0040:00DB	closed rbil61:MEMORY.LST 1521	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DC	1	ok	1523-1524 name Digiboard SLAVE 8259 MASK (used by VGA init only), Size BYTE
+bda	ibm-pc:memory:0040:00DC	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1522	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1525	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1526	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1527-1530	ok	AMI EPP parallel port 0 mode, another product's use, version
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1532-1537	ok	AMI EPP mode values, another product's use, version
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1538	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1539-1540	ok	EHD drive 1 needs recalibration, another product's use, version
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1541	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1542	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1543-1544	ok	AMI EPP parallel port 1 mode, another product's use, version
+bda	ibm-pc:memory:0040:00DC	closed rbil61:MEMORY.LST 1545	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DD	1	ok	1547-1548 name EHD DRIVE 2 NEEDS RECALIBARATION, Size BYTE
+bda	ibm-pc:memory:0040:00DD	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DD	closed rbil61:MEMORY.LST 1546	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DD	closed rbil61:MEMORY.LST 1549	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DE	1	ok	1551-1552 name EHD DRIVE 3 NEEDS RECALIBARATION, Size BYTE
+bda	ibm-pc:memory:0040:00DE	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DE	closed rbil61:MEMORY.LST 1550	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DE	closed rbil61:MEMORY.LST 1553	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00DF	1	ok	1555-1556 name AMI EPP PARALLEL PORT LOCK STATE, Size BYTE
+bda	ibm-pc:memory:0040:00DF	2	ok	1557-1558 say 01h after lock, 00h after unlock
+bda	ibm-pc:memory:0040:00DF	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00DF	closed rbil61:MEMORY.LST 1554	ok	separator line, layout
+bda	ibm-pc:memory:0040:00DF	closed rbil61:MEMORY.LST 1559	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E0	1	ok	1561-1562 name AMI EPP REAL-TIME DEVICE COUNT, Size BYTE
+bda	ibm-pc:memory:0040:00E0	2	ok	1563-1564 say the count is set by EPP function 12h
+bda	ibm-pc:memory:0040:00E0	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00E0	closed rbil61:MEMORY.LST 1560	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E0	closed rbil61:MEMORY.LST 1565	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E0	closed rbil61:MEMORY.LST 1566	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E0	closed rbil61:MEMORY.LST 1567-1568	ok	Phoenix 386 first hard disk parameter table, another product's use, version
+bda	ibm-pc:memory:0040:00E0	closed rbil61:MEMORY.LST 1569-1570	ok	type 47 parameter table note, another product's use, version
+bda	ibm-pc:memory:0040:00E3	1	ok	1572-1573 name EHD DRIVE 0 DISKETTE TYPE (from jumpers), Size BYTE
+bda	ibm-pc:memory:0040:00E3	2	ok	1577-1582 give 01h-05h with the same meanings
+bda	ibm-pc:memory:0040:00E3	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00E3	closed rbil61:MEMORY.LST 1571	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E3	closed rbil61:MEMORY.LST 1574	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E3	closed rbil61:MEMORY.LST 1576	ok	table header line, layout
+bda	ibm-pc:memory:0040:00E4	1	ok	1584-1585 name EHD DRIVE 1 DISKETTE TYPE (from jumpers), Size BYTE
+bda	ibm-pc:memory:0040:00E4	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00E4	closed rbil61:MEMORY.LST 1583	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E4	closed rbil61:MEMORY.LST 1586	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E5	1	ok	1592-1593 name AWARD v4.51PG drive numbers to physical interfaces, Size BYTE
+bda	ibm-pc:memory:0040:00E5	2	ok	1597-1602 give bits 7-6 for drive 83h with the four interface values
+bda	ibm-pc:memory:0040:00E5	3	ok	1603-1605 give bits 5-4, 3-2, 1-0 for 82h, 81h, 80h as for 7-6
+bda	ibm-pc:memory:0040:00E5	4	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1587	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1588-1589	ok	EHD drive 2 diskette type, another product's use, version
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1590	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1591	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1594	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1596	ok	bitfield header line, layout
+bda	ibm-pc:memory:0040:00E5	closed rbil61:MEMORY.LST 1606	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00E6	1	ok	1608-1609 name EHD DRIVE 3 DISKETTE TYPE (from jumpers), Size BYTE
+bda	ibm-pc:memory:0040:00E6	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00E6	closed rbil61:MEMORY.LST 1607	ok	separator line, layout
+bda	ibm-pc:memory:0040:00E6	closed rbil61:MEMORY.LST 1610	ok	SeeAlso line
+bda	ibm-pc:memory:0040:00EA	1	ok	1612-1613 name Omti SEGMENT OF EXTENDED BIOS DATA AREA??? with the question marks kept, Size WORD
+bda	ibm-pc:memory:0040:00EA	2	ok	1614 says the drive parameter tables are stored in that segment
+bda	ibm-pc:memory:0040:00EA	3	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00EA	closed rbil61:MEMORY.LST 1611	ok	separator line, layout
+bda	ibm-pc:memory:0040:00EC	1	ok	1616-1617 name Dell 4xxDE LOOP COUNT FOR DELAYS, Size WORD
+bda	ibm-pc:memory:0040:00EC	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00EC	closed rbil61:MEMORY.LST 1615	ok	separator line, layout
+bda	ibm-pc:memory:0040:00F0	1	ok	1619-1620 name INTRA-APPLICATION COMMUNICATION AREA, Size 16 BYTEs
+bda	ibm-pc:memory:0040:00F0	2	ok	6320-6322 define BDA(x), a place row
+bda	ibm-pc:memory:0040:00F0	closed rbil61:MEMORY.LST 1618	ok	separator line, layout

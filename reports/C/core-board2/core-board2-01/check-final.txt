@@ -1,0 +1,5 @@
+ins8250-device rc=0 TOTAL entries 1, items 133, open 0, faults 0
+ins8250 rc=0 TOTAL entries 8, items 819, open 0, faults 0
+mc146818-device rc=0 TOTAL entries 1, items 56, open 0, faults 0
+mc146818 rc=0 TOTAL entries 12, items 473, open 0, faults 0
+final-check rc=0

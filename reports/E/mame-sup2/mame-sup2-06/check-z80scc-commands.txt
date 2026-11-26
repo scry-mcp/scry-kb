@@ -1,0 +1,18 @@
+z80scc:command:0x00..0x3F: rows 2, quotes 2, items 6, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x40..0x7F: rows 4, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x80..0xBF: rows 5, quotes 5, items 10, open 0, owed elsewhere 0, faults 0
+z80scc:command:0xC0..0xFF: rows 7, quotes 7, items 17, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x100: rows 2, quotes 2, items 5, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x108: rows 2, quotes 2, items 14, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x110: rows 3, quotes 3, items 23, open 0, owed elsewhere 2, faults 0
+z80scc:command:0x118: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x120: rows 3, quotes 4, items 20, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x128: rows 3, quotes 3, items 19, open 0, owed elsewhere 1, faults 0
+z80scc:command:0x130: rows 4, quotes 4, items 23, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x138: rows 5, quotes 5, items 15, open 0, owed elsewhere 1, faults 0
+z80scc:command:0x200..0x23F: rows 2, quotes 2, items 5, open 0, owed elsewhere 0, faults 0
+z80scc:command:0x240..0x27F: rows 2, quotes 2, items 5, open 0, owed elsewhere 1, faults 0
+z80scc:command:0x280..0x2BF: rows 2, quotes 2, items 5, open 0, owed elsewhere 1, faults 0
+z80scc:command:0x2C0..0x2FF: rows 3, quotes 3, items 15, open 0, owed elsewhere 2, faults 0
+official: official lines 119, owned by an entry 109, closed in the dictionary 10, owned by an entry of another file 0, owned by none 0
+TOTAL entries 16, items 198, open 0, faults 0

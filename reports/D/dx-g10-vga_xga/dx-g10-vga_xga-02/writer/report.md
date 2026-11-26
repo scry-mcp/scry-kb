@@ -1,0 +1,1 @@
+Entradas escritas y `rows check --partial` en verde (rc=0): 18 entradas propias y 10 claves fusionadas en entradas ya existentes. Espero el informe del auditor para cerrar el pase final.

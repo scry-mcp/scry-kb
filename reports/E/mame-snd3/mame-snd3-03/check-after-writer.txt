@@ -1,0 +1,3 @@
+ym2608 rc=0 TOTAL entries 60, items 2117, open 0, faults 0
+ym2610 rc=0 TOTAL entries 6, items 122, open 0, faults 0
+writer-check rc=0

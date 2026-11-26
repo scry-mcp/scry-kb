@@ -1,0 +1,3 @@
+Queda un proceso ajeno a esta tarea, y no lo he tocado: el DOSBox-X que corre desde hace más de siete horas con la configuración de `demos/bricks/bricks.conf` y `-break-start` (PID 89587, lanzado por otra sesión). El detector de procesos lo señala como huérfano.
+
+¿Lo mato, o lo conservo? Si se conserva, se registra con `python3 ~/.claude/hooks/process-check.py --accept 89587` y deja de salir en el aviso. Mi recomendación es matarlo: está parado en el arranque del depurador y lleva un límite de media hora, así que no va a terminar solo.

@@ -1,0 +1,229 @@
+am9517a-device	chip:device:am9517a	1	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	2	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	3	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	4	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	5	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	6	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	7	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	8	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	9	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	10	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	11	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	12	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	12b	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	13	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	14	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	15	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	15x	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	16	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	17	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	17x	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	18	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	19	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	20	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	21	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	22	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	23	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	24	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	25	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	26	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	27	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	28	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	28b	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	29	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	30	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	31	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	32	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	33	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	34	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	35	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	36	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	37	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	38	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	39	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	40	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	41	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	42	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	43	ok	doc row says what its datasheet lines say
+am9517a-device	chip:device:am9517a	201	over	DMA_Reset is named but no cited line shows it (lines 736-740 show only 'new DmaController(0)'); the reset claim rests on that name (true around: dosbox-x:src/hardware/dma.cpp:697-740, 'DMA_Reset(): reinitializing DMA controller(s)' at 700, DMA_FreeControllers at 697)
+am9517a-device	chip:device:am9517a	202	ok	whole DmaChannel constructor 415-440 shown, no Idle/state store in it
+am9517a-device	chip:device:am9517a	203	ok	dma.h 132-135 ReachedTC: tcount=true; DoCallBack(DMA_REACHED_TC); no EOP line
+am9517a-device	chip:device:am9517a	204	ok	514-553 shows autoinit reload of currcnt/curraddr from base and no request store
+am9517a-device	chip:device:am9517a	216	vs	differs shows no difference from row 25: memory is not written in Verify (602-603, 608-609 skip DMA_BlockWrite4KB), which is what row 25 says; also 'counts' is not in the cited lines (true around: dma.cpp:615 'currcnt -= cando' and the comment above 'A channel configured for verify ... counting')
+am9517a-device	chip:device:am9517a	205	over	'or their EOP' is shown by no line: case 0x8 (314-315) is an empty 'Command reg not used' break; row 9 (EOP at channel 1 TC) would live in the transfer path, not in this case
+am9517a-device	chip:device:am9517a	206	ok	Mode write 325-332 stores autoinit, increment and transfer_mode only; TODO comment at 331 about bits 6-7
+am9517a-device	chip:device:am9517a	207	ok	same Mode write case 325-332
+am9517a-device	chip:device:am9517a	208	ok	same Mode write case 325-332
+am9517a-device	chip:device:am9517a	209	ok	same Mode write case 325-332
+am9517a-device	chip:device:am9517a	210	ok	case 0x8 314-315 is an empty break
+am9517a-device	chip:device:am9517a	211	ok	case 0x8 314-315 is an empty break
+am9517a-device	chip:device:am9517a	212	ok	case 0x8 314-315 is an empty break
+am9517a-device	chip:device:am9517a	213	ok	case 0x8 314-315 is an empty break
+am9517a-device	chip:device:am9517a	214	ok	case 0x8 314-315 is an empty break
+am9517a-device	chip:device:am9517a	215	vs	extra but official line 261-263 speaks of it ('a non-masked channel requests a DMA service ... HRQ'): a masked channel gets no service; the note belongs on that row as differs or absent
+am9517a-device	chip:device:am9517a	101	ok	line 552 m_status &= 0xf0 (clears low nibble, keeps bits 4-7)
+am9517a-device	chip:device:am9517a	102	ok	282-285 VERIFY/WRITE m_in_ior_cb; 304-310 VERIFY m_in_memr_cb (function names dma_read/dma_write are locators only: true around am9517a.cpp:273-310)
+am9517a-device	chip:device:am9517a	104	over	'states S11 and S21 then take channels 0 and 1': lines 699 and 719 show only 'm_current_channel = 0/1', no state label (true around: am9517a.cpp:698-719, case STATE_S11 / STATE_S21)
+am9517a-device	chip:device:am9517a	103	ok	557-561 current=-1, last=3, m_hreq=-1, set_hreq(0); no official line gives these values
+am9517a-device	chip:device:am9517a	agrees mame 1	ok	551 m_command, 553 m_request, 555 m_temp, 556 m_msb cleared (m_msb is the byte flip-flop); 543-546 device_reset -> soft_reset
+am9517a-device	chip:device:am9517a	agrees mame 3	ok	554 m_mask = 0x0f
+am9517a-device	chip:device:am9517a	agrees mame 4	ok	550 m_state = STATE_SI (the idle state of the STATE_SI case)
+am9517a-device	chip:device:am9517a	agrees mame 6	ok	667-668 set_eop(ASSERT_LINE) at count 0, set_eop body, 425 set_eop(CLEAR_LINE): a pulse at terminal count
+am9517a-device	chip:device:am9517a	agrees mame 7	ok	400-411 request cleared, 413-418 base->current on autoinit, 425-431 service ended (hreq 0, state SI)
+am9517a-device	chip:device:am9517a	agrees mame 8	ok	413-423 autoinit else mask_channel(current,true); 166-174 sets the mask bit
+am9517a-device	chip:device:am9517a	agrees mame 9	ok	719 current channel = 1, 729-731 count==0 -> set_eop(ASSERT_LINE) in S23 (current channel is still 1)
+am9517a-device	chip:device:am9517a	agrees mame 11	ok	376-380 case MODE_SINGLE after one transfer: hreq 0, dack, state SI
+am9517a-device	chip:device:am9517a	agrees mame 12	ok	333-347 address -=/+= transfer_size after the transfer, 695 dma_advance() in S4
+am9517a-device	chip:device:am9517a	agrees mame 13	ok	355-358 count-- == 0 -> end_of_process, 413-418 autoinit reload (inside end_of_process: true around 395-431)
+am9517a-device	chip:device:am9517a	agrees mame 15	ok	382-384 Block keeps going, 355-358 TC ends, 425-431 service end
+am9517a-device	chip:device:am9517a	agrees mame 17	ok	363-374 Demand: request inactive -> hreq 0/state SI else continue; 355-358 TC ends
+am9517a-device	chip:device:am9517a	agrees mame 20	ok	622 cascade -> STATE_SC; 631-645 SC drives only hreq and dack, no read/write callbacks, no m_ready
+am9517a-device	chip:device:am9517a	agrees mame 23	ok	282-285 m_in_ior_cb (IOR) and 312-314 m_out_memw_cb (MEMW) in WRITE
+am9517a-device	chip:device:am9517a	agrees mame 24	ok	287-289 m_in_memr_cb (MEMR) and 316-317 m_out_iow_cb (IOW) in READ
+am9517a-device	chip:device:am9517a	agrees mame 28	agrees-no	lines show dma_read into m_temp (S14), dma_write via memw and advance (S24), but not that the read uses channel 0's address and the write channel 1's: current channel is set at 699 (=0) and 719 (=1) and the offset taken at 275 (m_channel[m_current_channel].m_address), none cited; the 740-741 'm_current_channel = 0; count--' comes after the write
+am9517a-device	chip:device:am9517a	agrees mame 31	ok	413-418 base address/count -> current
+am9517a-device	chip:device:am9517a	agrees mame 35	ok	580 priority {0,1,2,3}; 594-600 first requesting channel in that order wins
+am9517a-device	chip:device:am9517a	agrees mame 37	ok	582-592 rotating: priority[3]=last channel, others shift; 598 sets m_last_channel to the served channel
+am9517a-device	chip:device:am9517a	agrees mame 39	ok	651-659 compressed: S2 -> S4 skipping S3; 685-689 read and write in S4
+am9517a-device	chip:device:am9517a	agrees dosbox-x 2	ok	438-439 tcount=false, request=false; true around 388-397 the Status read is built from tcount (bits 0-3) and request (bits 4-7)
+am9517a-device	chip:device:am9517a	agrees dosbox-x 3	ok	416 masked = true
+am9517a-device	chip:device:am9517a	agrees dosbox-x 8	ok	514-520 and 545-551 (631-637, 662-667): TC with autoinit reloads and leaves masked, else masked = true
+am9517a-device	chip:device:am9517a	agrees dosbox-x 12	ok	485-498 curraddr += / -= cando after the block, currcnt -= cando
+am9517a-device	chip:device:am9517a	agrees dosbox-x 13	ok	498/615 currcnt -= cando; 514-518 and 631-636 currcnt == 0xFFFF -> TC and autoinit reload
+am9517a-device	chip:device:am9517a	agrees dosbox-x 23	agrees-no	lines do only the memory half of 'from an I/O device to memory by activating MEMW and IOR': Write moves buffer into memory (600-611); nothing shown reads the I/O device (IOR), the data arrives in the caller's buffer
+am9517a-device	chip:device:am9517a	agrees dosbox-x 24	agrees-no	lines do only the memory half of 'from memory to an I/O device by activating MEMR and IOW': Read copies memory into buffer (485-488); nothing shown writes the I/O device (IOW)
+am9517a-device	chip:device:am9517a	agrees dosbox-x 31	ok	514-518 and 631-636 currcnt=basecnt, curraddr=baseaddr on autoinit at TC
+am9517a	am9517a:register:0x00..0x07	1	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	2	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	3	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	4	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	5	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	6	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	7	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	8	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	9	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	10	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	11	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	12	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	13	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	14	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	15	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	16	ok	doc row says what its datasheet lines say (table rows read as CS IOR IOW A3 A2 A1 A0 flip-flop, header at 624)
+am9517a	am9517a:register:0x00..0x07	201	ok	dosbox-x dma.cpp 371 and 381 call chan->DoCallBack(DMA_READ_COUNTER) right after GetChannel; no official line speaks of a callback
+am9517a	am9517a:register:0x00..0x07	101	vs	extra but the official table (625-656, Flip-Flop column: 0 then 1 per read) and row 3 speak of the flip-flop on reads; belongs as differs/absent naming that row
+am9517a	am9517a:register:0x00..0x07	agrees mame 13	ok	841-851 base and current address low/high by m_msb
+am9517a	am9517a:register:0x00..0x07	agrees mame 15	ok	856-866 base and current count low/high by m_msb
+am9517a	am9517a:register:0x00..0x07	agrees mame 11	ok	842-851 and 857-866 base and current written together
+am9517a	am9517a:register:0x00..0x07	agrees mame 3	ok	write 842-851 and 872 toggle, read 776-783 and 798-799 toggle
+am9517a	am9517a:register:0x00..0x07	agrees mame 8	ok	write 857-866 and 872, read 787-794 and 798-799
+am9517a	am9517a:register:0x00..0x07	agrees mame 14	ok	775-784 address read by m_msb, 825 return data
+am9517a	am9517a:register:0x00..0x07	agrees mame 16	ok	786-795 count read by m_msb, 825 return data
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 13	ok	289-300 flipflop toggled, base and curr address low/high
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 15	ok	302-313 same for count
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 11	ok	294-298 and 307-311 base and current written together
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 3	ok	292-298 write toggle, 372-376 read toggle
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 8	ok	305-311 write, 382-386 read
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 14	ok	369-376 curraddr returned low/high by flipflop (callback at 371 is the extra)
+am9517a	am9517a:register:0x00..0x07	agrees dosbox-x 16	ok	379-386 currcnt returned low/high by flipflop
+am9517a	am9517a:register:0x08:read	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	5	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	6	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	7	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:read	101	vs	extra but official lines 566-567 say bits 0-3 are cleared on each Status Read, which is the subject; belongs as differs naming row 5
+am9517a	am9517a:register:0x08:read	102	ok	lines 101 and 807-808: COMMAND_DREQ_ACTIVE_LOW is bit 6 of m_command and inverts data ^= 0xf0; no official line speaks of the polarity (command bits are an image, not in the region)
+am9517a	am9517a:register:0x08:read	agrees mame 2	ok	805-806 case REGISTER_STATUS data = m_status
+am9517a	am9517a:register:0x08:read	agrees mame 5	ok	811-812 m_status &= 0xf0 unless side effects disabled
+am9517a	am9517a:register:0x08:read	agrees mame 7	ok	153-156 set or clear m_status bit channel+4 (dma_request(channel,state): true around 147-158)
+am9517a	am9517a:register:0x08:read	agrees dosbox-x 2	ok	388-397 Status read builds ret from tcount and request
+am9517a	am9517a:register:0x08:read	agrees dosbox-x 5	ok	393-394 tcount reported then cleared
+am9517a	am9517a:register:0x08:read	agrees dosbox-x 7	ok	395 request flag sets bit 4+ct
+am9517a	am9517a:register:0x08:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:write	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x08:write	201	ok	case 0x8 314-315 is only a break with the comment 'Command reg not used'
+am9517a	am9517a:register:0x08:write	agrees mame 4	ok	878-882 case REGISTER_COMMAND m_command = data
+am9517a	am9517a:register:0x09:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	5	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	6	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	7	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x09:write	201	ok	case 0x9 316-318 holds only a comment and a break
+am9517a	am9517a:register:0x09:write	202	ok	same case body 316-318
+am9517a	am9517a:register:0x09:write	agrees mame 3	ok	885-895 bit 2 of data sets or clears m_request bit of channel data&3
+am9517a	am9517a:register:0x09:write	agrees mame 6	ok	same block 885-895 loads the Request register from the data word
+am9517a	am9517a:register:0x0A:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	5	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	6	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0A:write	201	ok	dma.cpp 322 masked_by = DMAA_GUEST before SetMask; no official line speaks of masked_by
+am9517a	am9517a:register:0x0A:write	agrees mame 3	ok	901-906 mask_channel(channel, BIT(data,2)), 166-174 sets or clears m_mask bit
+am9517a	am9517a:register:0x0A:write	agrees mame 6	ok	same lines 901-906 and 166-174
+am9517a	am9517a:register:0x0A:write	agrees dosbox-x 3	ok	319-324 SetMask((val&4)>0) per channel val&3, dma.h 111-114 masked = _mask
+am9517a	am9517a:register:0x0A:write	agrees dosbox-x 6	ok	same lines 319-324 and dma.h 111-114
+am9517a	am9517a:register:0x0B:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0B:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0B:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0B:write	201	vs	extra but official line 505-506 speaks of the Mode register as 6 bits wide; storing only bits 2-5 and nothing from 6-7 (325-332) departs from it, so it belongs as differs on that row (low confidence: the bit table is an image)
+am9517a	am9517a:register:0x0B:write	101	ok	line 915 m_status &= ~(1 << channel) in the Mode write; Status lines of this entry say nothing of a Mode write
+am9517a	am9517a:register:0x0B:write	agrees mame 2	ok	908-919 channel = data & 3 selects m_channel[channel].m_mode
+am9517a	am9517a:register:0x0B:write	agrees mame 3	ok	same case REGISTER_MODE 908-919
+am9517a	am9517a:register:0x0B:write	agrees dosbox-x 2	ok	325-332 chan=GetChannel(val & 3) then its mode fields
+am9517a	am9517a:register:0x0B:write	agrees dosbox-x 3	ok	same case 0xb 325-332
+am9517a	am9517a:register:0x0C:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	5	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	6	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	7	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0C:write	agrees mame 3	ok	921-925 m_msb = 0
+am9517a	am9517a:register:0x0C:write	agrees mame 7	ok	same case REGISTER_BYTE_POINTER
+am9517a	am9517a:register:0x0C:write	agrees dosbox-x 3	ok	333-335 flipflop=false
+am9517a	am9517a:register:0x0C:write	agrees dosbox-x 7	ok	same case 0xc
+am9517a	am9517a:register:0x0D:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	5	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	6	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:write	201	ok	case 0xd 336-344 stores masked, tcount and flipflop only; no Command, Request or Temporary
+am9517a	am9517a:register:0x0D:write	202	ok	336-344 tcount=false per channel, 393-395 Status read reports tcount as bits 0-3, no request store
+am9517a	am9517a:register:0x0D:write	203	ok	whole case 336-344: masks channels, clears tcount and flipflop
+am9517a	am9517a:register:0x0D:write	101	ok	line 552 m_status &= 0xf0 (reached through device_reset, see agrees mame 6)
+am9517a	am9517a:register:0x0D:write	102	ok	556-564 m_last_channel = 3, set_hreq(0), set_eop(CLEAR_LINE), set_dack(); region 590-595 speaks of registers and Idle only
+am9517a	am9517a:register:0x0D:write	agrees mame 2	ok	551, 553, 555, 556 clear command, request, temp, flip-flop
+am9517a	am9517a:register:0x0D:write	agrees mame 4	ok	554 m_mask = 0x0f
+am9517a	am9517a:register:0x0D:write	agrees mame 5	ok	550 m_state = STATE_SI
+am9517a	am9517a:register:0x0D:write	agrees mame 6	ok	927-931 case REGISTER_MASTER_CLEAR calls device_reset, 543-546 calls soft_reset
+am9517a	am9517a:register:0x0D:write	agrees dosbox-x 4	ok	337-340 every channel SetMask(true)
+am9517a	am9517a:register:0x0D:write	agrees dosbox-x 6	ok	336-344 whole Master Clear case
+am9517a	am9517a:register:0x0D:read	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:read	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:read	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:read	4	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0D:read	201	ok	switch 367-412 has no case 0x0D; default logs 'undefined DMA port' and falls to return 0xffffffff
+am9517a	am9517a:register:0x0D:read	agrees mame 4	ok	815-817 case REGISTER_TEMPORARY data = m_temp
+am9517a	am9517a:register:0x0E:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0E:write	3	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0E:write	1	over	'Clearing a mask bit enables its channel': lines 597-598 say the Clear Mask Register command clears the mask bits of all four channels, enabling them; the single-bit generalisation is not shown (true around: datasheet:8237A.raw.txt 530-532)
+am9517a	am9517a:register:0x0E:write	201	ok	349 masked_by = DMAA_GUEST before SetMask(false); no official line speaks of masked_by
+am9517a	am9517a:register:0x0E:write	agrees mame 2	ok	933-935 set_mask_register(0), 181-186 m_mask = mask
+am9517a	am9517a:register:0x0E:write	agrees mame 3	ok	same case REGISTER_CLEAR_MASK
+am9517a	am9517a:register:0x0E:write	agrees dosbox-x 2	ok	345-352 SetMask(false) on all four channels
+am9517a	am9517a:register:0x0E:write	agrees dosbox-x 3	ok	same case 0xe
+am9517a	am9517a:register:0x0F:write	1	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0F:write	2	ok	doc row says what its datasheet lines say
+am9517a	am9517a:register:0x0F:write	201	ok	357 masked_by = DMAA_GUEST then SetMask(val & 1); no official line speaks of masked_by
+am9517a	am9517a:register:0x0F:write	agrees mame 2	ok	937-939 set_mask_register(data & 0x0f), 181-186 m_mask = mask
+am9517a	am9517a:register:0x0F:write	agrees dosbox-x 2	ok	353-361 SetMask(val & 1) per channel, val >>= 1
+am9517a	am9517a:register:0x0E..0x0F:read	1	ok	doc row says what its datasheet lines say (616 and 618 are A3A2A1A0 = 1110 and 1111 with IOR low)
+am9517a	am9517a:register:0x0E..0x0F:read	2	ok	doc row says what its datasheet lines say (616 and 618 are A3A2A1A0 = 1110 and 1111 with IOR low)
+am9517a	am9517a:register:0x0E..0x0F:read	201	ok	switch 367-412: case 0xf returns one bit per masked channel (comment 'undocumented read back'); 0x0E has no case, default logs
+am9517a	am9517a:register:0x0E..0x0F:read	101	ok	enum 80-91 puts REGISTER_MASK at 0x0F, 767 data = 0, 819-821 data = m_mask, no case for 0x0E, 825 return data

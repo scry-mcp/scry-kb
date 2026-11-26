@@ -1,0 +1,17 @@
+z80scc:register:0x100:read: rows 4, quotes 5, items 11, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x100:write: rows 4, quotes 5, items 13, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x101:read: rows 4, quotes 5, items 12, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x101:write: rows 4, quotes 5, items 13, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x102:read: rows 4, quotes 4, items 7, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x102:write: rows 4, quotes 4, items 9, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x103:read: rows 4, quotes 4, items 7, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x103:write: rows 4, quotes 4, items 5, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x104:read: rows 3, quotes 3, items 17, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x104:write: rows 3, quotes 3, items 13, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x105:read: rows 2, quotes 2, items 10, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x105:write: rows 3, quotes 3, items 11, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x106:read: rows 6, quotes 8, items 30, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x106:write: rows 3, quotes 4, items 23, open 0, owed elsewhere 4, faults 0
+z80scc:register:0x107:read: rows 4, quotes 4, items 11, open 0, owed elsewhere 1, faults 0
+official: official lines 87, owned by an entry 86, closed in the dictionary 1, owned by an entry of another file 0, owned by none 0
+TOTAL entries 15, items 192, open 0, faults 0

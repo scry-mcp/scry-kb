@@ -1,0 +1,295 @@
+int16	ibm-pc:call:0x16/0x51	1	over	Kana lock is not in 1049-1050, which give the title and AH only (true around: rbil61:INTERRUP.D 1052)
+int16	ibm-pc:call:0x16/0x51	2	ok	1051 gives AL = standard shift key states
+int16	ibm-pc:call:0x16/0x51	3	ok	1052 gives AH = Kana lock (00h off, 01h on)
+int16	ibm-pc:call:0x16/0x51	4	ok	1053 gives K3PLUS support and its AH=00h
+int16	ibm-pc:call:0x16/0x51	5	ok	1321 switch reg_ah and 1520 case 0x51
+int16	ibm-pc:call:0x16/0x51	6	ok	1521-1522 break on non-JEGA and on mode != 0x51, no store
+int16	ibm-pc:call:0x16/0x51	7	ok	1525 stores the status byte masked with 0x02 in reg_ah
+int16	ibm-pc:call:0x16/0x51	agrees dosbox-x 2	ok	1524 stores FLAGS1 in reg_al; row 2 says AL is the shift states
+int16	ibm-pc:call:0x16/0x55	1	ok	1088-1089 and 1091-1092 give the AX=5500h Word call to TSRs at startup
+int16	ibm-pc:call:0x16/0x55	2	ok	1090 gives AX = 4D53h if keyboard TSR present
+int16	ibm-pc:call:0x16/0x55	3	ok	1093-1094 give the install choice on the return
+int16	ibm-pc:call:0x16/0x55	4	ok	1097-1103 give AX=55FEh, DX function, 0000h initialize, FFFFh shutdown
+int16	ibm-pc:call:0x16/0x55	5	ok	1104-1107 give AX result, 4D4Bh and other
+int16	ibm-pc:call:0x16/0x55	6	ok	1108-1110 give the ES:CX structure, the "seems" and the 4D4Bh stop
+int16	ibm-pc:call:0x16/0x55	7	ok	1111-1114 name DOSSHELL, EDIT.COM and HELP.COM through QBASIC
+int16	ibm-pc:call:0x16/0x55	8	ok	1115-1116 give K3PLUS v6.07+ never invoking the callback
+int16	ibm-pc:call:0x16/0x55	9	ok	1119-1121 give AX=55FFh, BX version and BL major
+int16	ibm-pc:call:0x16/0x55	10	ok	1122-1124 give CX function 0000h set / other clear
+int16	ibm-pc:call:0x16/0x55	11	ok	1125-1128 name SWAPSH, SWAPDT v1.77j, SCRNBLNK.COM and German Word 5.0
+int16	ibm-pc:call:0x16/0x55	12	ok	1321 switch reg_ah and 1527 case 0x55
+int16	ibm-pc:call:0x16/0x55	13	ok	1527-1530 log and break; no store, so AX stays as passed
+int16	ibm-pc:call:0x16/0x55	14	ok	1527-1530 is the whole case and stores nothing, never 4D53h
+int16	ibm-pc:call:0x16/0xDB	1	ok	1321 switch reg_ah and 1531 case 0xdb
+int16	ibm-pc:call:0x16/0xDB	2	ok	1531-1534 hold two comments and a break, no statement
+int16	ibm-pc:call:0x16/0xDB	3	over	1533 reads "// reg_ax = 8000;", no h suffix; the not-compiled half is shown
+int16	ibm-pc:call:0x16/0xF0	1	ok	1321 switch reg_ah and 1535 case 0xf0
+int16	ibm-pc:call:0x16/0xF0	2	ok	1535-1537 hold a comment and a break, nothing else
+int16	ibm-pc:call:0x16/0xF0	3	ok	1535-1537 store nothing, so AX is as passed
+int16	ibm-pc:call:0x16/0xF1	1	ok	1321 switch reg_ah and 1538 case 0xf1
+int16	ibm-pc:call:0x16/0xF1	2	ok	1538-1540 hold a comment and a break, nothing else
+int16	ibm-pc:call:0x16/0xF1	3	ok	1538-1540 store nothing, so AX is as passed
+int16	ibm-pc:call:0x16/0xF2	1	ok	1321 switch reg_ah and 1541 case 0xf2
+int16	ibm-pc:call:0x16/0xF2	2	ok	1541-1543 hold a comment and a break, no sound call
+int16	ibm-pc:call:0x16/0xF2	3	ok	1541-1543 store nothing, so AX is as passed
+int16	ibm-pc:call:0x16/0xF5	1	ok	1321 switch reg_ah and 1544 case 0xf5
+int16	ibm-pc:call:0x16/0xF5	2	ok	1546 gates on J3_IsJapanese and 2699 is IS_J3100 && mode 0x74; the break leaves registers
+int16	ibm-pc:call:0x16/0xF5	3	ok	1547 hands reg_bx to BIOS_AddKeyToBuffer
+int16	ibm-pc:call:0x16/0xF5	4	ok	1547-1552 give reg_ax=0x0000 on store and 0xffff on full
+int16	ibm-pc:call:0x16/0xF6	1	ok	1321 switch reg_ah and 1555 case 0xf6
+int16	ibm-pc:call:0x16/0xF6	2	ok	1557 gates on J3_IsJapanese and 2699 is IS_J3100 && mode 0x74
+int16	ibm-pc:call:0x16/0xF6	3	ok	1559-1570 halve tail-head and give 0xffff at size/2
+int16	ibm-pc:call:0x16/0xF6	4	ok	1571 stores J3_GetMachineCode() in reg_bx
+int16	ibm-pc:call:0x16/0xF6	5	ok	390-391, 479-480, 526-527 read 0x524/0x526 under IS_PC98_ARCH in the store, read and check helpers
+int1a	ibm-pc:call:0x1A/0x00	1	ok	5772-5774 give the call, AH=00h and CX:DX the ticks since midnight
+int1a	ibm-pc:call:0x1A/0x00	2	ok	5775 gives AL as the midnight flag
+int1a	ibm-pc:call:0x1A/0x00	3	ok	5776-5777 give 18.2, 1800B0h and Tandy 2000 at 20
+int1a	ibm-pc:call:0x1A/0x00	4	ok	5778-5780 give the set-not-increment and the lost day
+int1a	ibm-pc:call:0x1A/0x00	5	ok	5781-5783 give the cleared flag and DOS not advancing
+int1a	ibm-pc:call:0x1A/0x00	6	ok	5784-5785 give the day counter of modern releases
+int1a	ibm-pc:call:0x1A/0x00	7	ok	5786-5788 give SWITCHES=/T for DOS 5-7.10
+int1a	ibm-pc:call:0x1A/0x00	8	ok	3104 switch reg_ah and 3105 case 0x00
+int1a	ibm-pc:call:0x1A/0x00	9	over	3110 shows only ticks>>16 into reg_cx; 0040:006C and the 32-bit count are at 3107 and include/bios.h:94
+int1a	ibm-pc:call:0x1A/0x00	10	ok	3111 gives reg_dx = ticks & 0xffff, the low word
+int1a	ibm-pc:call:0x1A/0x00	11	vs	5775 states AL is the midnight flag and 5781 states the flag is cleared, so the subject is spoken of and is not an extra
+int1a	ibm-pc:call:0x1A/0x00	agrees dosbox-x 2	ok	3108 stores the flag byte in reg_al, row 2 says AL is the flag
+int1a	ibm-pc:call:0x1A/0x01	1	ok	5793-5795 give the call, AH=01h and CX:DX
+int1a	ibm-pc:call:0x1A/0x01	2	ok	5797-5798 give 18.2, 1800B0h and Tandy 2000 at 20
+int1a	ibm-pc:call:0x1A/0x01	3	ok	5799 gives the reset of the midnight-passed flag
+int1a	ibm-pc:call:0x1A/0x01	4	ok	5796 gives Return: nothing
+int1a	ibm-pc:call:0x1A/0x01	5	ok	3104 switch reg_ah and 3114 case 0x01
+int1a	ibm-pc:call:0x1A/0x01	6	over	3115 shows the mem_writed of CX:DX; 0040:006C is the constant at include/bios.h:94, not in the line
+int1a	ibm-pc:call:0x1A/0x01	agrees dosbox-x 4	ok	3114-3116 is the whole case and stores nothing to AH
+int1a	ibm-pc:call:0x1A/0x02	1	ok	5802-5803 give the call and AH=02h
+int1a	ibm-pc:call:0x1A/0x02	2	ok	5804 gives CF clear to avoid the bug
+int1a	ibm-pc:call:0x1A/0x02	3	ok	5805 and 5810 give CF clear on success and set on error
+int1a	ibm-pc:call:0x1A/0x02	4	ok	5806 gives CH = hour (BCD)
+int1a	ibm-pc:call:0x1A/0x02	5	ok	5807 gives CL = minutes (BCD)
+int1a	ibm-pc:call:0x1A/0x02	6	ok	5808 gives DH = seconds (BCD)
+int1a	ibm-pc:call:0x1A/0x02	7	ok	5809 gives DL the daylight savings flag
+int1a	ibm-pc:call:0x1A/0x02	8	ok	5811-5813 give the Sperry PC, binary values, DL always 00h
+int1a	ibm-pc:call:0x1A/0x02	9	ok	5814-5817 give the MS-DOS preset-RTC detection
+int1a	ibm-pc:call:0x1A/0x02	10	ok	5818-5819 give the BIOSes leaving CF unchanged
+int1a	ibm-pc:call:0x1A/0x02	11	ok	3104 switch reg_ah and 3117 case 0x02
+int1a	ibm-pc:call:0x1A/0x02	12	over	3118-3119 give InitRtc and RtcUpdateDone; the write of CMOS 0Bh is at 3099, not in the cited lines
+int1a	ibm-pc:call:0x1A/0x02	13	ok	3127 is the four idles and 3129 CALLBACK_SCF(false)
+int1a	ibm-pc:call:0x1A/0x02	14	ok	3120 gives reg_ch from CMOS 04h, hours
+int1a	ibm-pc:call:0x1A/0x02	15	ok	3121 gives reg_cl from CMOS 02h, minutes
+int1a	ibm-pc:call:0x1A/0x02	16	ok	3122 gives reg_dh from CMOS 00h, seconds
+int1a	ibm-pc:call:0x1A/0x02	17	ok	3123 gives reg_dl = CMOS 0Bh bit 0
+int1a	ibm-pc:call:0x1A/0x02	18	ok	3129 clears CF always and 3084-3087 say the wait cannot fail
+int1a	ibm-pc:call:0x1A/0x02	agrees dosbox-x 4	agrees-no	row says hour (BCD); 3120 shows the CMOS read only, the BCD comes from InitRtc at 3118/3099, not cited
+int1a	ibm-pc:call:0x1A/0x02	agrees dosbox-x 5	agrees-no	row says minutes (BCD); 3121 shows the CMOS read only, BCD from InitRtc at 3118/3099
+int1a	ibm-pc:call:0x1A/0x02	agrees dosbox-x 6	agrees-no	row says seconds (BCD); 3122 shows the CMOS read only, BCD from InitRtc at 3118/3099
+int1a	ibm-pc:call:0x1A/0x02	agrees dosbox-x 7	ok	3123 masks CMOS 0Bh with 0x01, the DST flag the row gives
+int1a	ibm-pc:call:0x1A/0x03	1	ok	5831-5836 give the call and CH, CL, DH BCD plus DL
+int1a	ibm-pc:call:0x1A/0x03	2	ok	5837 gives Return: nothing
+int1a	ibm-pc:call:0x1A/0x03	3	ok	5838-5840 give the Sperry PC, binary and DL ignored
+int1a	ibm-pc:call:0x1A/0x03	4	ok	3104 switch reg_ah and 3131 case 0x03
+int1a	ibm-pc:call:0x1A/0x03	5	ok	3132-3138 show BCD/24h, the wait, prohibit, the three writes and the allow
+int1a	ibm-pc:call:0x1A/0x03	6	ok	3138 writes the DST bit from reg_dh & 0x01, so DL is not read
+int1a	ibm-pc:call:0x1A/0x03	agrees dosbox-x 2	ok	3132-3143 is the whole case and stores nothing to AH
+int1a	ibm-pc:call:0x1A/0x04	1	ok	5853-5854 give the call and AH=04h
+int1a	ibm-pc:call:0x1A/0x04	2	ok	5855 gives CF clear to avoid the bug
+int1a	ibm-pc:call:0x1A/0x04	3	ok	5856 and 5861 give CF clear on success and set on error
+int1a	ibm-pc:call:0x1A/0x04	4	ok	5857 gives CH = century (BCD)
+int1a	ibm-pc:call:0x1A/0x04	5	ok	5858 gives CL = year (BCD)
+int1a	ibm-pc:call:0x1A/0x04	6	ok	5859 gives DH = month (BCD)
+int1a	ibm-pc:call:0x1A/0x04	7	ok	5860 gives DL = day (BCD)
+int1a	ibm-pc:call:0x1A/0x04	8	ok	5880-5881 give PC DOS 7 and PC DOS 2000 means
+int1a	ibm-pc:call:0x1A/0x04	9	ok	5882-5883 give MS-DOS and older PC DOS without the means
+int1a	ibm-pc:call:0x1A/0x04	10	ok	5884-5886 give the Compaq Deskpro EP/SB and the CF bug
+int1a	ibm-pc:call:0x1A/0x04	11	ok	3104 switch reg_ah and 3145 case 0x04
+int1a	ibm-pc:call:0x1A/0x04	12	ok	3146-3151 give InitRtc's BCD/24h comment and the four CMOS reads
+int1a	ibm-pc:call:0x1A/0x04	13	ok	3155 is the four idles and 3157 CALLBACK_SCF(false)
+int1a	ibm-pc:call:0x1A/0x04	14	ok	3157 clears CF always and 3084-3087 say the wait cannot fail
+int1a	ibm-pc:call:0x1A/0x04	agrees dosbox-x 4	agrees-no	row says century (BCD); 3148 shows the CMOS read only, BCD from InitRtc at 3146
+int1a	ibm-pc:call:0x1A/0x04	agrees dosbox-x 5	agrees-no	row says year (BCD); 3149 shows the CMOS read only, BCD from InitRtc at 3146
+int1a	ibm-pc:call:0x1A/0x04	agrees dosbox-x 6	agrees-no	row says month (BCD); 3150 shows the CMOS read only, BCD from InitRtc at 3146
+int1a	ibm-pc:call:0x1A/0x04	agrees dosbox-x 7	agrees-no	row says day (BCD); 3151 shows the CMOS read only, BCD from InitRtc at 3146
+int1a	ibm-pc:call:0x1A/0x05	1	ok	5908-5913 give the call and the four BCD inputs
+int1a	ibm-pc:call:0x1A/0x05	2	ok	5914 gives Return: nothing
+int1a	ibm-pc:call:0x1A/0x05	3	ok	3104 switch reg_ah and 3159 case 0x05
+int1a	ibm-pc:call:0x1A/0x05	4	ok	3160-3167 show BCD/24h, the wait, prohibit, the four writes and the allow
+int1a	ibm-pc:call:0x1A/0x05	agrees dosbox-x 2	ok	3160-3171 is the whole case and stores nothing to AH
+int1a	ibm-pc:call:0x1A/0xB1	1	ok	3184-3187 show the PCI case, the enable test and the switch on AL
+int1a	ibm-pc:call:0x1A/0xB1	2	ok	3104 switch reg_ah and 3184 case 0xb1
+int1a	ibm-pc:call:0x1A/0xB1	3	ok	3303-3305 is the whole else, SCF(true), with no store to AH
+int1a	ibm-pc:call:0x1A/0xB1	4	ok	3296-3300 is the whole default, log and SCF(true), with no store to AH
+int1a	ibm-pc:call:0x1A/0xB1/0x01	1	ok	4-6 give AX=B101h with EDI zero and the installation check
+int1a	ibm-pc:call:0x1A/0xB1/0x01	2	ok	7 gives AH = 00h if installed
+int1a	ibm-pc:call:0x1A/0xB1/0x01	3	ok	8 gives CF clear
+int1a	ibm-pc:call:0x1A/0xB1/0x01	4	ok	9 gives EDX = 20494350h
+int1a	ibm-pc:call:0x1A/0xB1/0x01	5	ok	10 gives EDI the protected-mode entry point address
+int1a	ibm-pc:call:0x1A/0xB1/0x01	6	ok	11 gives AL the PCI hardware characteristics
+int1a	ibm-pc:call:0x1A/0xB1/0x01	7	ok	12 gives BH the major version (BCD)
+int1a	ibm-pc:call:0x1A/0xB1/0x01	8	ok	13 gives BL the minor version (BCD)
+int1a	ibm-pc:call:0x1A/0xB1/0x01	9	ok	14 gives CL the number of the last bus
+int1a	ibm-pc:call:0x1A/0xB1/0x01	10	ok	15-16 give the registers and flags that may be modified
+int1a	ibm-pc:call:0x1A/0xB1/0x01	11	ok	17-18 give the stack and the interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x01	12	ok	19-21 give the BIOSes that do not change EDI
+int1a	ibm-pc:call:0x1A/0xB1/0x01	13	ok	3104, 3184, 3187 and 3188 give the case 0xB1 then 0x01 on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x01	14	ok	3189-3195 give AH, AL, BX, CX, EDX and EDI stores
+int1a	ibm-pc:call:0x1A/0xB1/0x01	15	ok	3196 and 3198 give SCF false and true
+int1a	ibm-pc:call:0x1A/0xB1/0x01	16	ok	3197-3198 is the whole else, no store to AH
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 2	ok	3190 stores 00h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 3	ok	3196 clears CF
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 4	ok	3194 stores 20494350h in EDX
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 5	ok	3195 stores the protected-mode interface pointer in EDI
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 6	ok	3191 stores 01h in AL, the characteristics
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 7	ok	3192 stores 0210h in BX, BH=02 the major version
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 8	ok	3192 stores 0210h in BX, BL=10 the minor version
+int1a	ibm-pc:call:0x1A/0xB1/0x01	agrees dosbox-x 9	ok	3193 stores 0000h in CX, CL=00 the last bus
+int1a	ibm-pc:call:0x1A/0xB1/0x02	1	ok	47-51 give AX=B102h, CX, DX and SI
+int1a	ibm-pc:call:0x1A/0xB1/0x02	2	ok	52-53 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x02	3	over	54-55 give the codes and only 00h successful; the 83h and 86h meanings are the table at INTERRUP.E 26-30
+int1a	ibm-pc:call:0x1A/0xB1/0x02	4	ok	56 gives BH the bus number
+int1a	ibm-pc:call:0x1A/0xB1/0x02	5	ok	57 gives BL device/function with the bit split
+int1a	ibm-pc:call:0x1A/0xB1/0x02	6	ok	58-59 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x02	7	ok	60-61 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x02	8	ok	62 gives the FFFFh wildcard reservation
+int1a	ibm-pc:call:0x1A/0xB1/0x02	9	ok	63-64 give the BL/BH exchange
+int1a	ibm-pc:call:0x1A/0xB1/0x02	10	ok	65-66 give the SI enumeration
+int1a	ibm-pc:call:0x1A/0xB1/0x02	11	ok	3104, 3184, 3187 and 3201 give the case 0xB1 then 0x02 on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x02	12	ok	3202-3226 show the scan, the compare, the counting and the two exits
+int1a	ibm-pc:call:0x1A/0xB1/0x02	13	ok	3219 and 3224 store 00h and 86h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x02	14	ok	3220 stores 00h in BH with the bus 0 comment
+int1a	ibm-pc:call:0x1A/0xB1/0x02	15	ok	3221 stores the found index low byte in BL
+int1a	ibm-pc:call:0x1A/0xB1/0x02	16	ok	3222 and 3225 give SCF false and true
+int1a	ibm-pc:call:0x1A/0xB1/0x02	agrees dosbox-x 2	ok	3222 clears CF on the match
+int1a	ibm-pc:call:0x1A/0xB1/0x02	agrees dosbox-x 3	agrees-no	cites 3219 only, the 00h half; the 86h store is at 3224 and 83h is never produced
+int1a	ibm-pc:call:0x1A/0xB1/0x02	agrees dosbox-x 4	ok	3220 stores 00h in BH, the bus number
+int1a	ibm-pc:call:0x1A/0xB1/0x02	agrees dosbox-x 5	ok	3221 stores the found number in BL
+int1a	ibm-pc:call:0x1A/0xB1/0x03	1	ok	2432-2439 give AX=B103h, the ECX bit split and SI
+int1a	ibm-pc:call:0x1A/0xB1/0x03	2	ok	2440-2441 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x03	3	ok	2442-2443 and 2446 give 00h successful and 86h device not found
+int1a	ibm-pc:call:0x1A/0xB1/0x03	4	ok	2444 gives BH the bus number
+int1a	ibm-pc:call:0x1A/0xB1/0x03	5	ok	2445 gives BL device/function with the bit split
+int1a	ibm-pc:call:0x1A/0xB1/0x03	6	ok	2447-2448 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x03	7	ok	2449-2450 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x03	8	ok	2451-2452 give the BL/BH exchange
+int1a	ibm-pc:call:0x1A/0xB1/0x03	9	ok	2453-2454 give the SI enumeration
+int1a	ibm-pc:call:0x1A/0xB1/0x03	10	ok	3104, 3184, 3187 and 3229 give the case 0xB1 then 0x03 on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x03	11	ok	3230-3256 show the scan, the 24-bit compare, the counting and the two exits
+int1a	ibm-pc:call:0x1A/0xB1/0x03	12	ok	3250 and 3255 store 00h and 86h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x03	13	ok	3251 stores 00h in BH with the bus 0 comment
+int1a	ibm-pc:call:0x1A/0xB1/0x03	14	ok	3252 stores the found index low byte in BL
+int1a	ibm-pc:call:0x1A/0xB1/0x03	15	ok	3253 and 3256 give SCF false and true
+int1a	ibm-pc:call:0x1A/0xB1/0x03	agrees dosbox-x 2	ok	3253 clears CF on the match
+int1a	ibm-pc:call:0x1A/0xB1/0x03	agrees dosbox-x 3	agrees-no	cites 3250 only, the 00h half; the 86h store is at 3255
+int1a	ibm-pc:call:0x1A/0xB1/0x03	agrees dosbox-x 4	ok	3251 stores 00h in BH, the bus number
+int1a	ibm-pc:call:0x1A/0xB1/0x03	agrees dosbox-x 5	ok	3252 stores the found number in BL
+int1a	ibm-pc:call:0x1A/0xB1/0x08	1	ok	2470-2474 give AX=B108h, BH, BL and DI
+int1a	ibm-pc:call:0x1A/0xB1/0x08	2	ok	2475 and 2477 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x08	3	ok	2476 gives CL the byte read
+int1a	ibm-pc:call:0x1A/0xB1/0x08	4	over	2478 gives only the codes (00h,87h); 00h successful and 87h bad register number are the table at INTERRUP.E 26 and 30
+int1a	ibm-pc:call:0x1A/0xB1/0x08	5	ok	2479-2480 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x08	6	ok	2481-2482 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x08	7	ok	2483-2484 give the BL/BH exchange on entry
+int1a	ibm-pc:call:0x1A/0xB1/0x08	8	ok	2485-2486 give the Award BIOS wrong FFh
+int1a	ibm-pc:call:0x1A/0xB1/0x08	9	ok	3104, 3184, 3187 and 3260 give the case 0xB1 then 0x08 on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x08	10	ok	3261 writes 0CF8h and 3262 reads 0CFCh plus DI low bits
+int1a	ibm-pc:call:0x1A/0xB1/0x08	11	ok	3262 stores the read value in CL
+int1a	ibm-pc:call:0x1A/0xB1/0x08	12	ok	3264 stores 00h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x08	13	over	3263 shows SCF(false); the masking of DI is at 3261-3262, not in the cited line
+int1a	ibm-pc:call:0x1A/0xB1/0x08	14	over	3264 shows the store; that the case always stores and never 87h is the whole body 3260-3265
+int1a	ibm-pc:call:0x1A/0xB1/0x08	agrees dosbox-x 3	ok	3262 stores the read value in CL
+int1a	ibm-pc:call:0x1A/0xB1/0x09	1	ok	2489-2493 give AX=B109h, BH, BL and DI
+int1a	ibm-pc:call:0x1A/0xB1/0x09	2	ok	2494 and 2496 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x09	3	ok	2495 gives CX the word read
+int1a	ibm-pc:call:0x1A/0xB1/0x09	4	over	2497 gives only the codes (00h,87h); the meanings are the table at INTERRUP.E 26 and 30
+int1a	ibm-pc:call:0x1A/0xB1/0x09	5	ok	2498-2499 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x09	6	ok	2500-2501 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x09	7	ok	2502-2503 give the BL/BH exchange on entry
+int1a	ibm-pc:call:0x1A/0xB1/0x09	8	ok	2504-2505 give the Award BIOS wrong FFFFh
+int1a	ibm-pc:call:0x1A/0xB1/0x09	9	ok	3104, 3184, 3187 and 3266 give the case 0xB1 then 0x09 on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x09	10	ok	3267 writes 0CF8h and 3268 reads 0CFCh plus DI low bits
+int1a	ibm-pc:call:0x1A/0xB1/0x09	11	ok	3268 stores the read value in CX
+int1a	ibm-pc:call:0x1A/0xB1/0x09	12	ok	3270 stores 00h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x09	13	over	3269 shows SCF(false); the masking of DI is at 3267-3268, not in the cited line
+int1a	ibm-pc:call:0x1A/0xB1/0x09	14	over	3270 shows the store; always and never 87h is the whole body 3266-3271
+int1a	ibm-pc:call:0x1A/0xB1/0x09	agrees dosbox-x 3	ok	3268 stores the read value in CX
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	1	ok	2508-2512 give AX=B10Ah, BH, BL and DI
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	2	ok	2513 and 2515 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	3	ok	2514 gives ECX the dword read
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	4	over	2516 gives only the codes (00h,87h); the meanings are the table at INTERRUP.E 26 and 30
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	5	ok	2517-2518 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	6	ok	2519-2520 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	7	ok	2521-2522 give the BL/BH exchange on entry
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	8	ok	2523-2524 give the Award BIOS wrong FFFFFFFFh
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	9	ok	3104, 3184, 3187 and 3272 give the case 0xB1 then 0x0A on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	10	ok	3273 writes 0CF8h and 3274 reads 0CFCh plus DI low bits
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	11	ok	3274 stores the read value in ECX
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	12	ok	3276 stores 00h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	13	over	3275 shows SCF(false); the masking of DI is at 3273-3274, not in the cited line
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	14	over	3276 shows the store; always and never 87h is the whole body 3272-3277
+int1a	ibm-pc:call:0x1A/0xB1/0x0A	agrees dosbox-x 3	ok	3274 stores the read value in ECX
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	1	ok	8834-8839 give AX=B10Bh, BH, BL, DI and CL
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	2	ok	8840-8841 give CF clear and set
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	3	over	8842 gives only the codes (00h,87h); the meanings are the table at INTERRUP.E 26 and 30
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	4	ok	8843-8844 give the registers and flags
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	5	ok	8845-8846 give the stack and interrupt advice
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	6	ok	8847-8848 give the BL/BH exchange on entry
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	7	ok	3104, 3184, 3187 and 3278 give the case 0xB1 then 0x0B on AL
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	8	ok	3279 selects on 0CF8h and 3280 writes CL to 0CFCh plus DI low bits
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	9	ok	3282 stores 00h in AH
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	10	over	3281 shows SCF(false); the masking of DI is at 3279-3280, not in the cited line
+int1a	ibm-pc:call:0x1A/0xB1/0x0B	11	over	3282 shows the store; always and never 87h is the whole body 3278-3283
+int1a	ibm-pc:call:0x1A/0x80	1	ok	6291-6296 give AH=80h and the four AL sources
+int1a	ibm-pc:call:0x1A/0x80	2	ok	6297-6298 give the 1000TL IRET note
+int1a	ibm-pc:call:0x1A/0x80	3	ok	6291-6298 is the whole section with no Return line
+int1a	ibm-pc:call:0x1A/0x80	4	ok	3104 switch reg_ah and 3174 case 0x80
+int1a	ibm-pc:call:0x1A/0x80	5	ok	3174-3176 is log and break, no store and no SCF
+int1a	ibm-pc:call:0x1A/0x80	6	ok	3174-3176 is the whole case and sets up no multiplexer
+int1a	ibm-pc:call:0x1A/0x80	agrees dosbox-x 3	ok	3174-3176 is the whole case and stores nothing
+int1a	ibm-pc:call:0x1A/0x81	1	ok	6393-6394 give the installation check and AX=8100h
+int1a	ibm-pc:call:0x1A/0x81	2	ok	6395-6396 give AL>80h and AX=00C4h if supported
+int1a	ibm-pc:call:0x1A/0x81	3	ok	6397-6398 give CF set busy and clear free
+int1a	ibm-pc:call:0x1A/0x81	4	ok	6399-6400 give CF not definitive and the AH=84h follow-up
+int1a	ibm-pc:call:0x1A/0x81	5	ok	3104, 3177-3182, 3029 and 3030 show the shared body and the case
+int1a	ibm-pc:call:0x1A/0x81	6	ok	3028 returns at once with neither port set
+int1a	ibm-pc:call:0x1A/0x81	7	ok	3031-3035 store the DAC port or 0xc4 in AX
+int1a	ibm-pc:call:0x1A/0x81	8	ok	3036 sets CF from Tandy_TransferInProgress
+int1a	ibm-pc:call:0x1A/0x81	9	over	2862 and 10497 show the stores; the initialisation and BIOS-post contexts are around them, 2858-2865 and 10490-10500
+int1a	ibm-pc:call:0x1A/0x81	agrees dosbox-x 2	ok	3032 and 3034 store the port or 0xc4, the 00C4h/AL>80h case
+int1a	ibm-pc:call:0x1A/0x81	agrees dosbox-x 3	ok	3036 sets CF from the transfer state, busy or free
+int1a	ibm-pc:call:0x1A/0x82	1	ok	6402-6406 give AH=82h, ES:BX, CX and DX
+int1a	ibm-pc:call:0x1A/0x82	2	ok	6407 gives AH = 00h
+int1a	ibm-pc:call:0x1A/0x82	3	ok	6408-6409 give CF set busy and clear free
+int1a	ibm-pc:call:0x1A/0x82	4	ok	6410-6411 give 1/10 and 1/11.5 of the AH=83h value
+int1a	ibm-pc:call:0x1A/0x82	5	ok	6412 gives the AX=8100h and AH=84h advice
+int1a	ibm-pc:call:0x1A/0x82	6	ok	6413 gives INT 15/AX=91FBh on completion
+int1a	ibm-pc:call:0x1A/0x82	7	ok	6414 gives the 64K boundary masking
+int1a	ibm-pc:call:0x1A/0x82	8	ok	3104, 3177-3182, 3029 and 3038-3039 show the shared body and the case
+int1a	ibm-pc:call:0x1A/0x82	9	ok	3028 returns at once with neither port set
+int1a	ibm-pc:call:0x1A/0x82	10	ok	3042 and 3051 store 00h in AH in both branches
+int1a	ibm-pc:call:0x1A/0x82	11	ok	3040-3044 and 3052 give SCF true busy and false after
+int1a	ibm-pc:call:0x1A/0x82	12	ok	3047-3050 store CX and DX/AL at 0040:00D0 and 0040:00D2
+int1a	ibm-pc:call:0x1A/0x82	agrees dosbox-x 2	ok	3042 and 3051 store 00h in AH
+int1a	ibm-pc:call:0x1A/0x82	agrees dosbox-x 3	ok	3043 and 3052 give CF busy and free
+int1a	ibm-pc:call:0x1A/0x83	1	ok	6495-6501 give AH=83h, AL, CX, DX and ES:BX
+int1a	ibm-pc:call:0x1A/0x83	2	ok	6502 gives AH = 00h
+int1a	ibm-pc:call:0x1A/0x83	3	ok	6503-6504 give CF set busy and clear free
+int1a	ibm-pc:call:0x1A/0x83	4	ok	6505-6507 give the background play, 3.57 MHz and the DX divisor
+int1a	ibm-pc:call:0x1A/0x83	5	ok	6508-6510 give the 91FBh underflow callback
+int1a	ibm-pc:call:0x1A/0x83	6	ok	3104, 3177-3182, 3029 and 3039 show the shared body and the case
+int1a	ibm-pc:call:0x1A/0x83	7	ok	3028 returns at once with neither port set
+int1a	ibm-pc:call:0x1A/0x83	8	ok	3042 and 3051 store 00h in AH in both branches
+int1a	ibm-pc:call:0x1A/0x83	9	ok	3040-3044 and 3052 give SCF true busy and false after
+int1a	ibm-pc:call:0x1A/0x83	10	ok	3047-3050 store CX and DX/AL at 0040:00D0 and 0040:00D2
+int1a	ibm-pc:call:0x1A/0x83	agrees dosbox-x 2	ok	3042 and 3051 store 00h in AH
+int1a	ibm-pc:call:0x1A/0x83	agrees dosbox-x 3	ok	3043 and 3052 give CF busy and free
+int1a	ibm-pc:call:0x1A/0x84	1	ok	6527-6528 give the stop call and AH=84h
+int1a	ibm-pc:call:0x1A/0x84	2	ok	6529 gives Return: ???
+int1a	ibm-pc:call:0x1A/0x84	3	ok	6530 gives the 91FBh call when the sound stops
+int1a	ibm-pc:call:0x1A/0x84	4	ok	3104, 3177-3182, 3029 and 3054 show the shared body and the case
+int1a	ibm-pc:call:0x1A/0x84	5	ok	3028 returns at once with neither port set
+int1a	ibm-pc:call:0x1A/0x84	6	ok	3057-3060 install the 0a/1c silence buffer at F000:A084
+int1a	ibm-pc:call:0x1A/0x84	7	ok	3055 and 3061 store 00h in AH and clear CF
+int1a	ibm-pc:call:0x1A/0x85	1	ok	6566-6568 give the DIGITAL SOUND??? section, AH=85h and ???
+int1a	ibm-pc:call:0x1A/0x85	2	ok	6569 gives Return: ???
+int1a	ibm-pc:call:0x1A/0x85	3	ok	6570 gives the call unsupported by the 1000SL/TL
+int1a	ibm-pc:call:0x1A/0x85	4	ok	3104, 3177-3182, 3029 and 3063 show the shared body and the case
+int1a	ibm-pc:call:0x1A/0x85	5	ok	3028 returns at once with neither port set
+int1a	ibm-pc:call:0x1A/0x85	6	ok	3064-3066 clear the low five bits of the port byte with 0xe0
+int1a	ibm-pc:call:0x1A/0x85	7	ok	3067-3068 store 00h in AH and clear CF

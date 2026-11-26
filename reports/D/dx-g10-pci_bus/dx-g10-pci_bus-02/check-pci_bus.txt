@@ -1,0 +1,21 @@
+ibm-pc:register:0xCF8: rows 5, quotes 8, items 25, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0xCFC..0xCFF: rows 5, quotes 11, items 34, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x00..0x01: rows 4, quotes 9, items 37, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x02..0x03: rows 3, quotes 6, items 25, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x04..0x05: rows 6, quotes 12, items 45, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x06..0x07: rows 8, quotes 11, items 40, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x08: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x09..0x0B: rows 3, quotes 5, items 16, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x0C: rows 3, quotes 4, items 6, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x0D: rows 3, quotes 4, items 6, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x0E: rows 4, quotes 7, items 12, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x10..0x13: rows 8, quotes 14, items 43, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x3C: rows 3, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x40: rows 3, quotes 8, items 17, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x41..0x43: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x4C: rows 3, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x4D..0x4F: rows 3, quotes 5, items 9, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x54..0x57: rows 4, quotes 8, items 21, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0xC0: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0xE0: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+TOTAL entries 20, items 383, open 0, faults 0

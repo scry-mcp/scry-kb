@@ -1,0 +1,11 @@
+z80:vector:0x00: rows 14, quotes 26, items 53, open 0, owed elsewhere 4, faults 0
+z80:vector:0x08: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x10: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x18: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x20: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x28: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x30: rows 3, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+z80:vector:0x38: rows 8, quotes 8, items 31, open 0, owed elsewhere 0, faults 0
+z80:vector:0x66: rows 13, quotes 17, items 46, open 0, owed elsewhere 1, faults 0
+official: official lines 65, owned by an entry 65, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 9, items 166, open 0, faults 0

@@ -1,0 +1,672 @@
+int10	ibm-pc:call:0x10/0x12	1	over	"BL picks the function" is not in 464-466; the switch on BL is (true around: dosbox-x:src/ints/int10.cpp:508)
+int10	ibm-pc:call:0x10/0x12	2	ok	697-700: default logs and sets reg_al=0 unless MCH_EGA
+int10	ibm-pc:call:0x10/0x12	3	ok	468-474: BH=0x55, VGA, ATI, BL>6 breaks; no store in the branch
+int10	ibm-pc:call:0x10/0x12	4	ok	477-478: reg_al = 0x08|(2<<5) = 0x48
+int10	ibm-pc:call:0x10/0x12	5	over	"AL from 0 to 7..." reads video_mode; its copy from reg_al is (true around: dosbox-x:src/ints/int10.cpp:481)
+int10	ibm-pc:call:0x10/0x12	6	ok	497-504: cases 00,01,03,04,05 and default only log
+int10	ibm-pc:call:0x10/0x12	7	over	"the mode read from the BIOS data" is not in 70-72; the comment says it (true around: dosbox-x:src/ints/int10.cpp:65-69)
+int10	ibm-pc:call:0x10/0x12	8	ok	464 case 0x12 and 508 switch on BL
+int10	ibm-pc:call:0x10/0x12	parent 509-556	wrong	owner ibm-pc:call:0x10/0x12/BL=0x10 is not an entry of this dictionary (only BL=0x30 is written)
+int10	ibm-pc:call:0x10/0x12	parent 557-558	wrong	owner ibm-pc:call:0x10/0x12/BL=0x20 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 559-595	ok	owner BL=0x30 holds 561,563-566,571-593 by its rows
+int10	ibm-pc:call:0x10/0x12	parent 596-609	wrong	owner ibm-pc:call:0x10/0x12/BL=0x31 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 610-616	wrong	owner ibm-pc:call:0x10/0x12/BL=0x32 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 617-630	wrong	owner ibm-pc:call:0x10/0x12/BL=0x33 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 631-644	wrong	owner ibm-pc:call:0x10/0x12/BL=0x34 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 645-649	wrong	owner ibm-pc:call:0x10/0x12/BL=0x35 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	parent 650-667	wrong	owner ibm-pc:call:0x10/0x12/BL=0x36 is not an entry of this dictionary
+int10	ibm-pc:call:0x10/0x12	key 74	ok	the dispatch line switch (reg_ah)
+int10	ibm-pc:call:0x10/0x12	build 668-696	ok	#if 0 block closed as build
+int10	ibm-pc:call:0x10/0x12/BL=0x30	1	ok	3179 title line
+int10	ibm-pc:call:0x10/0x12/BL=0x30	2	ok	3182-3185: AL 00/01/02 for 200/350/400 lines
+int10	ibm-pc:call:0x10/0x12/BL=0x30	3	ok	3186: AL=12h if supported
+int10	ibm-pc:call:0x10/0x12/BL=0x30	4	ok	3187 desc line
+int10	ibm-pc:call:0x10/0x12/BL=0x30	5	ok	3188 note: takes effect on next mode set
+int10	ibm-pc:call:0x10/0x12/BL=0x30	place P	over	"whose switch on BL has the case 0x30" is not in 508; the case is (true around: dosbox-x:src/ints/int10.cpp:559)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	6	ok	561: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x12/BL=0x30	7	ok	563-566: SVGA and AL>2 sets reg_al=0 and breaks
+int10	ibm-pc:call:0x10/0x12/BL=0x30	8	over	"Without an SVGA card an AL above 2 takes the default branch" is (true around: dosbox-x:src/ints/int10.cpp:563-571)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 2	ok	571-585: AL 0/1/2 pick the three cases
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 4	ok	591-592: the two stores of the modeset control
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 5	agrees-no	591-592 store the two BIOS bytes only; "next mode set" is the comment at dosbox-x:src/ints/int10.cpp:583
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 3	ok	593: reg_al=0x12
+int10	ibm-pc:call:0x10/0x12/BL=0x30	preamble 64-73	ok	owner 0x10/0x12 documents the shared prefix
+int10	ibm-pc:call:0x10/0x12/BL=0x30	parent 464-466	ok	owner 0x10/0x12 holds them by its row 1
+int10	ibm-pc:call:0x10/0x12/BL=0x30	parent 468-474	ok	owner 0x10/0x12 holds them by its row 3
+int10	ibm-pc:call:0x10/0x12/BL=0x30	build 236-238	ok	#if defined(USE_TTF) block
+int10	ibm-pc:call:0x10/0x12/BL=0x30	build 245-247	ok	#if defined(USE_TTF) block
+int10	ibm-pc:call:0x10/0x12/BL=0x30	build 325-334	ok	#if defined(USE_TTF) block
+int10	ibm-pc:call:0x10/0x12/BL=0x30	build 338-344	ok	#if defined(USE_TTF) block
+int10	ibm-pc:call:0x10/0x12/BL=0x30	key 3178	ok	section header line
+int10	ibm-pc:call:0x10/0x12/BL=0x30	key 3180	ok	AH = 12h
+int10	ibm-pc:call:0x10/0x12/BL=0x30	key 3181	ok	BL = 30h
+int10	ibm-pc:call:0x10/0x12/BL=0x30	see-also 3189	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x12/BL=0x30	parent 475-506	ok	owner 0x10/0x12 holds them by its rows 4-6
+int10	ibm-pc:call:0x10/0x13	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	12	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	13	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	14	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	15	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	16	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	17	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	18	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	19	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	20	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x13	place P	over	"hands it to the read or the write routine" is at (true around: dosbox-x:src/ints/int10.cpp:704-707)
+int10	ibm-pc:call:0x10/0x13	21	ok	704-705 send AL with bit 4 set in a CJK mode to INT10_ReadString, whose body fills the buffer
+int10	ibm-pc:call:0x10/0x13	22	ok	704-707: condition is DOSV_CheckCJKVideoMode, no mode 73h test
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 2	ok	707 calls INT10_WriteString, engine in the callee table
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 3	ok	707 passes reg_bh
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 4	ok	707 passes reg_bl
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 5	ok	707 passes reg_cx
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 6	ok	705 and 707 pass reg_dh and reg_dl
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 7	ok	705 and 707 pass SegPhys(es)+reg_bp
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 9	ok	707 calls INT10_WriteString, engine
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 15	ok	705 passes reg_cx, reg_dh, reg_dl and the ES:BP pointer
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 16	ok	705 calls INT10_ReadString, engine
+int10	ibm-pc:call:0x10/0x13	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x13	key 3770	ok	section header
+int10	ibm-pc:call:0x10/0x13	key 3772	ok	AH = 13h
+int10	ibm-pc:call:0x10/0x13	version 3786	ok	HP 95LX limitation line
+int10	ibm-pc:call:0x10/0x13	version 3788-3789	ok	PTS ROM-DOS behaviour line
+int10	ibm-pc:call:0x10/0x13	see-also 3792	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x13	key 3793	ok	DOS/V section header
+int10	ibm-pc:call:0x10/0x13	key 3795	ok	AH = 13h
+int10	ibm-pc:call:0x10/0x13	see-also 3815	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x18	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x18	place P	ok	709 case 0x18
+int10	ibm-pc:call:0x10/0x18	10	ok	717-718: if reg_al==0 then reg_al=1; AL=1 does nothing
+int10	ibm-pc:call:0x10/0x18	11	ok	720-726: size from DH/DL, reg_cl given to the font getters
+int10	ibm-pc:call:0x10/0x18	12	ok	739-742: writes at SegValue(es):reg_si
+int10	ibm-pc:call:0x10/0x18	13	ok	713: IS_DOSV && DOSV_CheckCJKVideoMode
+int10	ibm-pc:call:0x10/0x18	14	ok	731-733: 12x24 uses GetSbcs24Font and size 2*24
+int10	ibm-pc:call:0x10/0x18	15	ok	718 and 738: reg_al stays 1 when size stays 0
+int10	ibm-pc:call:0x10/0x18	16	ok	739-742: buffer at ES:SI
+int10	ibm-pc:call:0x10/0x18	17	ok	728-736: 2*16 and 3*24 bytes
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 3	ok	719-723: the work is under if (reg_bx == 0)
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 5	ok	720-726: DH and DL choose the size
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 7	ok	718 and 743: reg_al=1 on failure, 0 on success
+int10	ibm-pc:call:0x10/0x18	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x18	build 710	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x18	build 712	ok	#else arm
+int10	ibm-pc:call:0x10/0x18	key 3890	ok	section header
+int10	ibm-pc:call:0x10/0x18	key 3892	ok	AH = 18h
+int10	ibm-pc:call:0x10/0x18	see-also 3906	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1A	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1A	place P	over	"hands the display codes to one routine for both directions" is at (true around: dosbox-x:src/ints/int10.cpp:752)
+int10	ibm-pc:call:0x10/0x1A	12	ok	750: guard breaks on non-VGA, non-MCGA
+int10	ibm-pc:call:0x10/0x1A	13	over	751 shows the condition only; the guarded call is (true around: dosbox-x:src/ints/int10.cpp:751-754)
+int10	ibm-pc:call:0x10/0x1A	14	ok	int10_misc.cpp 78-81: MCGA answers 0x0C and returns before the index store
+int10	ibm-pc:call:0x10/0x1A	15	ok	int10_misc.cpp 84 and 117: 0xffff default, else assigned
+int10	ibm-pc:call:0x10/0x1A	16	ok	int10_misc.cpp 91-102 and 116: index found then written when set
+int10	ibm-pc:call:0x10/0x1A	agrees dosbox-x 2	ok	752-753: reg_ax=0x1A makes AL=1Ah
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 3	ok	752 calls INT10_DisplayCombinationCode, engine
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 4	ok	752 calls INT10_DisplayCombinationCode, engine
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 9	ok	752 calls INT10_DisplayCombinationCode, engine
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 10	ok	752 calls INT10_DisplayCombinationCode, engine
+int10	ibm-pc:call:0x10/0x1A	agrees dosbox-x 11	ok	753: reg_ax=0x1A
+int10	ibm-pc:call:0x10/0x1A	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1A	key 3913	ok	section header
+int10	ibm-pc:call:0x10/0x1A	key 3915	ok	AX = 1A00h
+int10	ibm-pc:call:0x10/0x1A	key 3943	ok	section header
+int10	ibm-pc:call:0x10/0x1A	key 3945	ok	AX = 1A01h
+int10	ibm-pc:call:0x10/0x1A	see-also 3949	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1A	see-also 3924	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1A	key 3925	ok	Index line
+int10	ibm-pc:call:0x10/0x1D	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1D	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1D	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1D	place P	ok	794 case 0x1d
+int10	ibm-pc:call:0x10/0x1D	4	ok	798: IS_DOSV && DOSV_CheckCJKVideoMode
+int10	ibm-pc:call:0x10/0x1D	5	ok	800-806: 00h stores text_row-reg_bl, 01h stores text_row, 02h reads back, no else
+int10	ibm-pc:call:0x10/0x1D	agrees dosbox-x 3	ok	805: reg_bx = text_row - BIOS rows
+int10	ibm-pc:call:0x10/0x1D	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1D	build 795	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1D	build 797	ok	#else arm
+int10	ibm-pc:call:0x10/0x1D	key 4162	ok	section header
+int10	ibm-pc:call:0x10/0x1D	key 4164	ok	AH = 1Dh
+int10	ibm-pc:call:0x10/0x1D	see-also 4172	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1D	version 4173-4181	ok	SpeedSTAR Plus BIOS lines
+int10	ibm-pc:call:0x10/0x1C	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C	place P	ok	769 case 0x1C
+int10	ibm-pc:call:0x10/0x1C	9	ok	770: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x1C	10	ok	788-791: ET4000 zeroes AX, others AL
+int10	ibm-pc:call:0x10/0x1C	11	ok	int10_video_state.cpp 132-143: 1+0x1e+7+4+4*4 = 58 bytes at the named locations
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 2	ok	771-787: 00h sizes, 01h saves, 02h restores
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 3	ok	773, 781, 785 pass reg_cx to the three routines
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 4	ok	775, 781, 785 store reg_al=0x1c
+int10	ibm-pc:call:0x10/0x1C	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1C	key 4105	ok	section header
+int10	ibm-pc:call:0x10/0x1C	key 4107	ok	AH = 1Ch
+int10	ibm-pc:call:0x10/0x1C	see-also 4125	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1C/0x00	0	ok	4106 title line
+int10	ibm-pc:call:0x10/0x1C/0x00	1	ok	4109-4110: 00h size, BX blocks
+int10	ibm-pc:call:0x10/0x1C/0x00	2	ok	4116: AL=1Ch if supported
+int10	ibm-pc:call:0x10/0x1C/0x00	3	ok	770: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x1C/0x00	4	ok	773-777: else reg_al=0
+int10	ibm-pc:call:0x10/0x1C/0x00	place P	over	771 switches on AL but the value 0x00 is the case at (true around: dosbox-x:src/ints/int10.cpp:772)
+int10	ibm-pc:call:0x10/0x1C/0x00	5	ok	int10_video_state.cpp 26-36: 0x20+0x46+0x3a+0x303, rounded to 64-byte blocks
+int10	ibm-pc:call:0x10/0x1C/0x00	6	ok	int10_video_state.cpp 34: +0x43 on an S3 Trio with bit 3
+int10	ibm-pc:call:0x10/0x1C/0x00	agrees dosbox-x 1	ok	776: reg_bx=(uint16_t)ret
+int10	ibm-pc:call:0x10/0x1C/0x00	agrees dosbox-x 2	ok	773-777: reg_al=0x1c or 0
+int10	ibm-pc:call:0x10/0x1C/0x00	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4105	ok	owner 0x10/0x1C closes it as key
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4115	ok	owner 0x10/0x1C holds it by its row 3
+int10	ibm-pc:call:0x10/0x1C/0x00	build 236-238	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 245-247	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 325-334	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 338-344	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 668-696	ok	#if 0 block
+int10	ibm-pc:call:0x10/0x1C/0x00	build 710	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 712	ok	#else arm
+int10	ibm-pc:call:0x10/0x1C/0x00	build 795	ok	#if defined(USE_TTF)
+int10	ibm-pc:call:0x10/0x1C/0x00	build 797	ok	#else arm
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4111-4112	ok	owner 0x10/0x1C/0x01 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4113-4114	ok	owner 0x10/0x1C/0x02 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4107-4108	ok	owner 0x10/0x1C: 4107 key, 4108 its row 2
+int10	ibm-pc:call:0x10/0x1C/0x00	elsewhere 4117-4125	ok	owner 0x10/0x1C holds them by its rows 5-8 and 4125 as see-also
+int10	ibm-pc:call:0x10/0x1C/0x01	0	ok	4106 title line
+int10	ibm-pc:call:0x10/0x1C/0x01	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C/0x01	2	ok	4116: AL=1Ch if supported
+int10	ibm-pc:call:0x10/0x1C/0x01	3	ok	770: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x1C/0x01	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C/0x01	place P	ok	the case label and the switch on AL are cited
+int10	ibm-pc:call:0x10/0x1C/0x01	unfollowed dosbox-x 1	ok	the call to INT10_VideoState_Save/Restore, engine
+int10	ibm-pc:call:0x10/0x1C/0x01	agrees dosbox-x 2	ok	the call stores 0x1c or 0
+int10	ibm-pc:call:0x10/0x1C/0x01	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4105	ok	owner 0x10/0x1C closes it as key
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4115	ok	owner 0x10/0x1C holds it by its row 3
+int10	ibm-pc:call:0x10/0x1C/0x01	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4109-4110	ok	owner 0x10/0x1C/0x00 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4113-4114	ok	owner 0x10/0x1C/0x02 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4107-4108	ok	owner 0x10/0x1C: 4107 key, 4108 its row 2
+int10	ibm-pc:call:0x10/0x1C/0x01	elsewhere 4117-4125	ok	owner 0x10/0x1C holds them by its rows 5-8 and 4125 as see-also
+int10	ibm-pc:call:0x10/0x1C/0x02	0	ok	4106 title line
+int10	ibm-pc:call:0x10/0x1C/0x02	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C/0x02	2	ok	4116: AL=1Ch if supported
+int10	ibm-pc:call:0x10/0x1C/0x02	3	ok	770: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x1C/0x02	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1C/0x02	place P	ok	the case label and the switch on AL are cited
+int10	ibm-pc:call:0x10/0x1C/0x02	unfollowed dosbox-x 1	ok	the call to INT10_VideoState_Save/Restore, engine
+int10	ibm-pc:call:0x10/0x1C/0x02	agrees dosbox-x 2	ok	the call stores 0x1c or 0
+int10	ibm-pc:call:0x10/0x1C/0x02	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4105	ok	owner 0x10/0x1C closes it as key
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4115	ok	owner 0x10/0x1C holds it by its row 3
+int10	ibm-pc:call:0x10/0x1C/0x02	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4111-4112	ok	owner 0x10/0x1C/0x00 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4109-4110	ok	owner 0x10/0x1C/0x00 holds them by its row 1
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4107-4108	ok	owner 0x10/0x1C: 4107 key, 4108 its row 2
+int10	ibm-pc:call:0x10/0x1C/0x02	elsewhere 4117-4125	ok	owner 0x10/0x1C holds them by its rows 5-8 and 4125 as see-also
+int10	ibm-pc:call:0x10/0x1B	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	12	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	10B	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x1B	place P	ok	756 case 0x1B
+int10	ibm-pc:call:0x10/0x1B	13	ok	757: if (!IS_VGA_ARCH) break
+int10	ibm-pc:call:0x10/0x1B	14	ok	763-766: default logs and sets reg_al=0
+int10	ibm-pc:call:0x10/0x1B	15	ok	int10_misc.cpp 176-178: 0x21 in text, 0x01 otherwise
+int10	ibm-pc:call:0x10/0x1B	16	ok	int10_misc.cpp 179-180: mem_writeb(save+0x31,3)
+int10	ibm-pc:call:0x10/0x1B	17	ok	int10_misc.cpp 143-154: 16/1 by mode 7, 2 CGA2, 4 CGA4, 2 or 16 EGA
+int10	ibm-pc:call:0x10/0x1B	18	over	"the counts are written" after the zeroing is at (true around: dosbox-x:src/ints/int10_misc.cpp:162-164)
+int10	ibm-pc:call:0x10/0x1B	19	ok	int10_misc.cpp 122: mem_writed(save, static_state)
+int10	ibm-pc:call:0x10/0x1B	20	ok	758-762: one case 0x0000, fills the buffer and sets AL=1Bh
+int10	ibm-pc:call:0x10/0x1B	17B	ok	int10_misc.cpp 155-157: M_VGA col_count=256
+int10	ibm-pc:call:0x10/0x1B	17C	over	"leaves the count at 0" rests on the initialiser (true around: dosbox-x:src/ints/int10_misc.cpp:142)
+int10	ibm-pc:call:0x10/0x1B	agrees dosbox-x 3	agrees-no	761 sets AL only; the buffer fill is the call at dosbox-x:src/ints/int10.cpp:760
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 5	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 6	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 7	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 8	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 9	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 10	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 11	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 12	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 10B	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 2	ok	760 calls INT10_GetFuncStateInformation, engine
+int10	ibm-pc:call:0x10/0x1B	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x1B	key 3950	ok	section header
+int10	ibm-pc:call:0x10/0x1B	key 3952	ok	AH = 1Bh
+int10	ibm-pc:call:0x10/0x1B	see-also 3961	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x1B	version 3958-3960	ok	Trident BIOS bug line
+int10	ibm-pc:call:0x10/0x50	place P	ok	993-994 case 0x50 and switch on AL
+int10	ibm-pc:call:0x10/0x50	1	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	2	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	3	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	4	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	5	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	6	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	7	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x50/0x00	place P	ok	994-995: switch on AL, case 0x00
+int10	ibm-pc:call:0x10/0x50/0x00	1	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x00	2	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x00	3	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x00	4	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x00	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x50/0x01	place P	ok	994 and 1000: switch on AL, case 0x01
+int10	ibm-pc:call:0x10/0x50/0x01	1	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x01	2	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x01	3	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x01	4	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x50/0x01	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F	place P	ok	809 case 0x4f
+int10	ibm-pc:call:0x10/0x4F	1	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F	2	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F	3	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F	4	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F	5	ok	emulator line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F	parent 818-821	ok	owner ibm-pc:call:0x10/0x4F/0x00 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 822-825	ok	owner ibm-pc:call:0x10/0x4F/0x01 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 826-831	ok	owner ibm-pc:call:0x10/0x4F/0x02 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 832-835	ok	owner ibm-pc:call:0x10/0x4F/0x03 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 836-859	ok	owner ibm-pc:call:0x10/0x4F/0x04 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 860-871	ok	owner ibm-pc:call:0x10/0x4F/0x05 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 872-875	ok	owner ibm-pc:call:0x10/0x4F/0x06 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 876-893	ok	owner ibm-pc:call:0x10/0x4F/0x07 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 894-933	ok	owner ibm-pc:call:0x10/0x4F/0x08 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 934-950	ok	owner ibm-pc:call:0x10/0x4F/0x09 is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F	parent 951-985	ok	owner ibm-pc:call:0x10/0x4F/0x0A is an entry and cites these lines
+int10	ibm-pc:call:0x10/0x4F/0x00	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	12	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	9B	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x00	place P	ok	818 case 0x00
+int10	ibm-pc:call:0x10/0x4F/0x00	13	ok	819-820: AL=4Fh then AH = callee result
+int10	ibm-pc:call:0x10/0x4F/0x00	agrees dosbox-x 3	ok	819: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x00	agrees dosbox-x 2	ok	820 passes SegValue(es) and reg_di
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 5	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 6	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 7	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 8	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 9	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 10	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 11	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 12	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 9B	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 4	ok	820 calls VESA_GetSVGAInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x00	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x00	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x00	key 5030	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x00	key 5032	ok	AX = 4F00h
+int10	ibm-pc:call:0x10/0x4F/0x00	see-also 5044	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x00	layout 5045	vs	5045 is an "Index:" line; layout closes the format/offset lines, this one is a key or see-also
+int10	ibm-pc:call:0x10/0x4F/0x00	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x00	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	7B	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	8B	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	10B	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x01	12	vs	the subject, bit 11 of the mode, is the official line 5125 of row 6, not row 2
+int10	ibm-pc:call:0x10/0x4F/0x01	place P	ok	822 case 0x01
+int10	ibm-pc:call:0x10/0x4F/0x01	agrees dosbox-x 3	ok	823: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x01	agrees dosbox-x 4	ok	824 stores the callee result in AH
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 5	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 7	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 7B	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 8	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 8B	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 9	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 10	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 10B	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 11	ok	824 calls VESA_GetSVGAModeInformation, engine
+int10	ibm-pc:call:0x10/0x4F/0x01	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x01	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x01	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x01	key 5106	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x01	key 5108	ok	AX = 4F01h
+int10	ibm-pc:call:0x10/0x4F/0x01	see-also 5117	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x02	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x02	9	over	5240 stops mid-sentence ("in the list of"); the rest is (true around: rbil61:INTERRUP.A 5241)
+int10	ibm-pc:call:0x10/0x4F/0x02	place P	ok	826 case 0x02
+int10	ibm-pc:call:0x10/0x4F/0x02	7	ok	826-831: nothing reads ES:DI in the case
+int10	ibm-pc:call:0x10/0x4F/0x02	8	ok	827 before and 830 after the set call
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 4	ok	828: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 5	ok	829 stores the callee result in AH
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 2	ok	829 passes reg_bx
+int10	ibm-pc:call:0x10/0x4F/0x02	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x02	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x02	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x02	key 5230	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x02	see-also 5244	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x03	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x03	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x03	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x03	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x03	place P	ok	832 case 0x03
+int10	ibm-pc:call:0x10/0x4F/0x03	5	ok	int10_vesa.cpp 563-567: last 4F02h mode or CurMode->mode
+int10	ibm-pc:call:0x10/0x4F/0x03	agrees dosbox-x 2	ok	833: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x03	unfollowed dosbox-x 4	ok	834 calls VESA_GetSVGAMode, engine
+int10	ibm-pc:call:0x10/0x4F/0x03	agrees dosbox-x 3	ok	834 stores the callee result in AH
+int10	ibm-pc:call:0x10/0x4F/0x03	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x03	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x03	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x03	key 5337	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x03	key 5339	ok	AX = 4F03h
+int10	ibm-pc:call:0x10/0x4F/0x03	see-also 5348	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x04	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x04	place P	ok	836 case 0x04
+int10	ibm-pc:call:0x10/0x4F/0x04	7	ok	855-859: default sets reg_ah=1 and breaks
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 4	ok	837: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 5	ok	842-844, 848-849, 852-853 set AH to 0 or 1
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 2	ok	838-854: the DL switch with its three cases
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 3	ok	840, 848, 852 pass reg_cx
+int10	ibm-pc:call:0x10/0x4F/0x04	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x04	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x04	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x04	key 5349	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x04	key 5351	ok	AX = 4F04h
+int10	ibm-pc:call:0x10/0x4F/0x04	see-also 5364	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x04	see-also 5372	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x05	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x05	place P	ok	860 case 0x05
+int10	ibm-pc:call:0x10/0x4F/0x05	7	ok	861-870: else branch logs and sets reg_ah=0x01
+int10	ibm-pc:call:0x10/0x4F/0x05	9	ok	860-871: nothing reads ES
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 5	ok	862 and 865 store the callee result in AH
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 4	ok	863 and 866: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 3	ok	862 passes reg_bl
+int10	ibm-pc:call:0x10/0x4F/0x05	unfollowed dosbox-x 2	ok	862 calls VESA_SetCPUWindow, engine
+int10	ibm-pc:call:0x10/0x4F/0x05	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x05	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x05	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x05	key 5373	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x05	key 5375	ok	AX = 4F05h
+int10	ibm-pc:call:0x10/0x4F/0x05	version 5393-5394	ok	Phoenix S3 Trio64V+ bug line
+int10	ibm-pc:call:0x10/0x4F/0x05	see-also 5395	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x06	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	8	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	9	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	11	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x06	place P	ok	872 case 0x06
+int10	ibm-pc:call:0x10/0x4F/0x06	12	ok	873-874: one routine called with BL, CX and the BX/CX/DX outputs
+int10	ibm-pc:call:0x10/0x4F/0x06	agrees dosbox-x 4	agrees-no	873 cites reg_al; the register of the row, AH, is set by the call at dosbox-x:src/ints/int10.cpp:874
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 2	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 3	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 5	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 7	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 8	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 9	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 10	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 11	ok	874 calls VESA_ScanLineLength, engine
+int10	ibm-pc:call:0x10/0x4F/0x06	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x06	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x06	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x06	key 5396	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x06	key 5398	ok	AX = 4F06h
+int10	ibm-pc:call:0x10/0x4F/0x06	see-also 5415	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x06	key 5416	ok	section header BL=02h
+int10	ibm-pc:call:0x10/0x4F/0x06	see-also 5433	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x06	key 5434	ok	section header BL=03h
+int10	ibm-pc:call:0x10/0x4F/0x06	see-also 5446	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x07	1	ok	5448 title line
+int10	ibm-pc:call:0x10/0x4F/0x07	2	over	5450-5453 stop at the set subfunctions; "BL=01h gets it" is (true around: rbil61:INTERRUP.A 5454)
+int10	ibm-pc:call:0x10/0x4F/0x07	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	10	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x07	place P	ok	876 case 0x07
+int10	ibm-pc:call:0x10/0x4F/0x07	8	ok	888-891: default logs and sets reg_ah=1
+int10	ibm-pc:call:0x10/0x4F/0x07	9	ok	881 passes reg_bl==0x80; 885 clears BH for the get
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 5	ok	880 and 884: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 2	ok	877-887: cases 0x80/0x00 set, 0x01 gets
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 3	ok	881 and 886 pass reg_cx and reg_dx
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 4	ok	885-886: reg_bh=0 and the get call with CX and DX
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 6	ok	881 and 886 store the callee result in AH
+int10	ibm-pc:call:0x10/0x4F/0x07	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x07	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x07	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x07	key 5447	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x07	key 5449	ok	AX = 4F07h
+int10	ibm-pc:call:0x10/0x4F/0x07	see-also 5467	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x08	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x08	9	over	the set case stores AH=0 at (true around: dosbox-x:src/ints/int10.cpp:908); the cites stop at 907
+int10	ibm-pc:call:0x10/0x4F/0x08	place P	ok	894 case 0x08
+int10	ibm-pc:call:0x10/0x4F/0x08	7	over	the mode types listed are the guards at (true around: dosbox-x:src/ints/int10.cpp:897 and 918), not cited
+int10	ibm-pc:call:0x10/0x4F/0x08	8	ok	895 switch on BL; 928-931 default logs and sets AH=1
+int10	ibm-pc:call:0x10/0x4F/0x08	10	vs	the sentence is about the set case's side effects, not about AH
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 5	ok	907, 913, 920, 924: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 2	agrees-no	only the 00h half is cited (896-907, 912-915); the 01h get case is at dosbox-x:src/ints/int10.cpp:917-927
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 3	ok	900-903 use reg_bh to choose the width
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 4	ok	906 and 919 set reg_bh to 8 or 6
+int10	ibm-pc:call:0x10/0x4F/0x08	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x08	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x08	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x08	key 5499	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x08	key 5501	ok	AX = 4F08h
+int10	ibm-pc:call:0x10/0x4F/0x09	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x09	place P	ok	934 case 0x09
+int10	ibm-pc:call:0x10/0x4F/0x09	7	ok	936-947: 00h/80h set, 01h get, others log and set AH=1
+int10	ibm-pc:call:0x10/0x4F/0x09	8	ok	938 and 942: the writer and reader calls with ES:DI, DX and CX
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 4	ok	939 and 943: reg_al=0x4f
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 3	ok	938 and 942 pass SegPhys(es)+reg_di, reg_dx, reg_cx
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 5	ok	938 and 942 store the callee status in AH
+int10	ibm-pc:call:0x10/0x4F/0x09	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x09	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x09	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x09	key 5511	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x09	key 5513	ok	AX = 4F09h
+int10	ibm-pc:call:0x10/0x4F/0x09	see-also 5527	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x0A	1	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	2	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	3	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	4	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	5	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	6	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	7	ok	doc line(s) as quoted
+int10	ibm-pc:call:0x10/0x4F/0x0A	place P	ok	951 case 0x0a
+int10	ibm-pc:call:0x10/0x4F/0x0A	8	ok	963-980: cases 01h, 02h, 03h answer with the code offsets
+int10	ibm-pc:call:0x10/0x4F/0x0A	9	ok	952-954: old VBE or no table sets AX=014Fh
+int10	ibm-pc:call:0x10/0x4F/0x0A	10	ok	956-962: case 00h sets ES, DI and CX
+int10	ibm-pc:call:0x10/0x4F/0x0A	11	ok	981-983: default sets AX=014Fh
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 3	ok	961 and 982 set AX=004Fh / 014Fh
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 4	ok	953 (AH=01h) and 961 (AH=00h)
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 5	ok	958-961 set ES, DI and CX
+int10	ibm-pc:call:0x10/0x4F/0x0A	preamble 64-73	ok	owner 0x10/0x12
+int10	ibm-pc:call:0x10/0x4F/0x0A	parent 810-815	ok	owner 0x10/0x4F holds them by its rows 2-4
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 236-238	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 245-247	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 325-334	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 338-344	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 668-696	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 710	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 712	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 795	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	build 797	ok	build block
+int10	ibm-pc:call:0x10/0x4F/0x0A	key 5535	ok	section header
+int10	ibm-pc:call:0x10/0x4F/0x0A	key 5537	ok	AX = 4F0Ah
+int10	ibm-pc:call:0x10/0x4F/0x0A	see-also 5545	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x4F/0x0A	see-also 5570	ok	SeeAlso line
+int10	ibm-pc:call:0x10/0x12/0x00	-	wrong	no entry with this key; the AL=00h case is written as ibm-pc:call:0x10/0x12/BL=0x30, rows 2 and its agrees verdicts
+int10	ibm-pc:call:0x10/0x12/0x01	-	wrong	no entry with this key; the AL=01h case is written as ibm-pc:call:0x10/0x12/BL=0x30, row 2
+int10	ibm-pc:call:0x10/0x12/0x02	-	wrong	no entry with this key; the AL=02h case is written as ibm-pc:call:0x10/0x12/BL=0x30, row 2

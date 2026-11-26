@@ -1,0 +1,14 @@
+sega315_5124:register:0x100: rows 12, quotes 16, items 67, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x101: rows 12, quotes 16, items 62, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x102: rows 15, quotes 18, items 30, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x103: rows 5, quotes 5, items 14, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x104: rows 5, quotes 5, items 14, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x105: rows 9, quotes 13, items 26, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x106: rows 10, quotes 13, items 27, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x107: rows 6, quotes 6, items 20, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x108: rows 8, quotes 12, items 24, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x109: rows 7, quotes 8, items 27, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x10A: rows 17, quotes 21, items 69, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x10B..0x10F: rows 3, quotes 7, items 13, open 0, owed elsewhere 0, faults 0
+official: official lines 195, owned by an entry 195, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 12, items 393, open 0, faults 0

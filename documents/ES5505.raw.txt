@@ -1,0 +1,756 @@
+9°? OTIS SPECIFICATION
+1 INTRODUCTION
+OTIS is a VLSI device designed in a 2 micron double metal CMOS process. The device is the
+next generation of audio technology from Ensoniq. This new chip achieves a new level of audio
+fidelity performance. These improvements are achieved through the use of frequency interpola-
+tion and on board real time digital filters. All calculations in the device are made with at least 16
+bit accuracy. The major features of OTIS are:
+48 PIN DUAL IN LINE PACKAGE
+ON CHIP REAL TIME DIGITAL FILTERS
+FREQUENCY INTERPOLATION
+32 INDEPENDENT VOICES, UP FROM 25 IN DOCII
+LOOP START AND STOP POSITIONS FOR EACH VOICE
+BIDIRECTIONAL AND REVERSE LOOPING
+68000 COMPATIBILITY FOR ASYNCHRONOUS BUS COMMUNICATION
+ON BOARD PULSE WIDTH MODULATED DTOA
+4 CHANNEL STEREO SERIAL COMMUNICATION PORT
+INTERNAL VOLUME MULTIPLICATION AND STEREO PANNING
+A TO D INPUT FOR POTS AND WHEELS
+UP TO 10 MHz OPERATIONTHEORY OF OPERATION
+OTIS operates in a separate memory
+space called sound memory. The sound
+memory space can be up to 2 Mword of 16
+bit ram. OTIS communicates to the micro-
+processor through its 16 bit data bus and 4
+bit address bus. OTIS contains 32
+independent voices each of which are con-
+trolled by 16 voice specific registers and 3
+global registers. OTIS creates sound for
+each voice in succession by performing the
+' following algorithm. The 20 bit integer
+portion ofthe 29 bit accumulator is placed
+on the Address Bus (AO thru A19) along
+with a 1 bit bank select (BS) to select
+between 1Mword memory banks.
+OTIS PINOUT
+A17/D13 -}1
+A18/D14 -|2
+A19/D15 -|3
+BS -]4
+PWZERO -|5
+SERO -/6
+SERI -|7
+SER2 -/8
+SER3 -}9
+SERWCLE -}10
+SERLR -}11
+SERBCLK -|12
+RLO -}13
+RHI -/14
+LLO -]15
+LHI -}16
+~ POT -117
+DTACK -/ 18
+R/W -}19
+MS -}20
+CS -/21
+RES -|22
+VSS -{23
+VDD -| 24
+48
+47
+46
+45
+44
+43
+42
+41
+40
+39
+38
+37
+36
+35
+34
+33
+31
+- VSS
+- Al6/D12
+- A15/Di1
+- Al4/D10
+- A13/D9
+- A12/D8
+- Al1/D7
+- A10/D6
+- A9/D5
+- A8/D4
+- A7/D3
+- A6/D2
+- AS/D1
+- A4/D0
+- CLKIN
+- CAS
+- AMUX
+-~RAS
+-E
+-IRQ
+-A3
+-A2
+-Al
+- AO
+The sample data S1 is received from the Data Bus and placed in a temporary holding register.
+The accumulator is then incremented by one and placed on the Address Bus. This sample, S2, is
+used with the previous sample, S1, to compute SF, the actual sample.
+The value SF is now transferred to the filter computation section. In this section a real time 4
+pole digital filter is implemented as 4 one pole filters cascaded in a chain. The first two poles are
+fixed as low pass filters the second two poles can be set independently as either high pass or low
+pass.
+The address generation for each voice consists of a 29 bit Voice Accumulator, a Loop Start
+Register, a Loop End Register, and a Control Register. The Voice Accumulator contains a 20 bit
+integer portion anda 9 bit fractional portion. The integer portion of the Voice Accumulator is
+used to address the external sound ram while the fractional portion is used in the interpolation
+calculation. The Control Register is used to control interrupts, the various modes of looping,
+stopping and starting the voice, and a 1 bit bank select to select a IMword bank ofmemory.
+The three global registers are used to set the total number of active voices, the Voice Interrupt
+Vector, and the Page Register. There are nine additional registers for setting OTIS modes and
+testing the channel registers.2 REGISTER DESCRIPTION
+2.1 THE GLOBAL REGISTERS
+The following section describes in detail the structure and purpose of each of the registers in
+the OTIS chip.
+Page Register - F
+The page register is used to access the set of 16 registers which control all aspects of a
+voice. The Page register appears at location F,,, in all pages. There are a total of 128 pages
+which can be accessed through the page register. Locations 0 thru A,,, of pages 0 to 31
+control the most often used settings for each voice. Locations 1 thru 6 of pages 32 to 63
+offer access to the temporary registers for the intermediate data used in the real time filter
+calculations. Locations 0 thru 8 of pages 64 to 127 access the serial communication regis-
+ters and the special mode register.
+Voice Interrupt Vector Register - IRQV - E
+The Voice Interrupt Vector register is used by the microprocessor to determine which
+voice has caused an interrupt to occur. When a voice has its interrupt enabled in its corre-
+sponding control register and the proper events occur to Cause an interrupt to be issued, the
+voice number is placed into this register so that the processor can read the value and
+determine which voice requires servicing. The IRQ output line of the OTIS chip will go
+high after the processor reads this register. Bit 7 of this register is a monitor of the IRQ
+output line and bits 4 through 0 determine the voice interrupt. Conditions sufficient to
+cause an interrupt will be defined in the Interrupt Control Section.
+Active Voice Register - ACT - D
+. The Active Voice Register defines how many voices are actually enabled to produce
+sound. This register uses bits 4 through 0, encoding values 31 through 0. The actual num-
+ber of active voices is equal to the number in this register plus one. The number of active
+voices determines the output sample rate of OTIS. Each voice takes 1.6 microseconds to
+be processed if OTIS is running at 1OMHz. When all 32 voices are active, this corre-
+sponds to a 19.5KHz sample rate. If only 16 voices are active, the sample rate is 39KHz.
+2.2 THE VOICE SPECIFIC REGISTERS
+The following section describes the registers which control a voice in OTIS. The registers
+for a specific voice are accessed using the A3-A0 address lines. The page register is used to
+direct the data flow to a particular voice. Al bits in all the voice specific registers can be
+written to and read from. Note the abbreviation in parentheses following the register name
+may be used interchangeably.
+The Control Register (CR) - 0
+The Control Register is an eight bit register which directs various aspects of OTIS. The
+following is a list of control register bits and their function.
+LP4,LP3 The Filter Configuration bits define the four possible modes of the digi-
+tal filter. The two bits used are referred to as LP4 and LP3, which are
+lowpass pole 4 and lowpass pole 3, respectively. The following chart
+indicates these configurations.CA1,CA0
+IRQ
+DIR
+IRQE
+BLE
+LPE
+BS
+Filter Configuration and Coefficient Assignments
+LP4 —LP3 Filter Pole 4 Filter Pole 3
+Coefficient Coefficient
+0 0 HP / K2 HP /K2
+0 1 HP / K2 LP/K1
+1 0 LP /K2 LP /K2
+1 1 LP /K2 LP/K1
+Note that the above chart shows both the mode of the filter pole as well
+as the coefficient value used in the filter computation. In the digital
+filter poles one and two are low
+pass and use coefficient K1. we
+The Channel Assign information is a 2 bit code normally used to spec-
+ify an output channel for the current voice. There are four serial output
+channels 0 to 3. Channel 0 is also connected to the pulse width
+modulated playback outputs.
+A status flag showing that this voice has requested service through the
+Voice Interrupt Vector or has an interrupt request pending and is wait-
+ing for the Voice Interrupt Vector to be cleared of the current voice.
+This bit indicates the direction the sample is being scanned by the
+address ALU. A zero indicates the forward (incrementing) through
+memory, a one indicates the decrementing case. If the bidirectional
+looping mode has been selected the address ALU will automatically
+toggle this bit when the address reaches either the Loop Start orLoop
+End positions.
+This bit enables the Interrupt for the voice if IRQE=1.
+Bidirectional looping enabled if BLE=1 and LPE=1.
+Looping is enabled if LPE=1. Looping refers to restoring the address
+accumulator to the Loop Start position when the address accumulator
+exceeds the value in the Loop Stop register. If the LPE bit is a zero
+then the accumulator will stop when it reaches Loop Stop. The role of
+the Start and Stop positions is reversed if the DIR bit is aone. The
+state of BLE is ignored if LPE=0.
+This bank select bit is output on the BS pin at the same time as address
+for amemory cycle. It can be used to distinguish between 2 1Mword
+banks of ram in a 2Meg system. It can also be used as an external
+indication of the state of the voice counter.STOPI This bit is used by the processor to stop the address ALU from modify-
+ing any bits is a voice during its normal processing. For example, if
+this bitis set then the newly calculated address for the next sample will
+not be stored in to the address accumulator or the direction bit will not
+be changed. This feature allows the microprocessor to change the con-
+tents of either the control register or accumulator with concern.
+STOPO This bit performs the same function as the STOP! bit. The difference
+is that this bit can be set by the address ALU. This bit is set when
+Looping is disabled and the accumulator reaches the Loop Stop posi-
+tion. Note that both STOP! and STOPO must equal zero for the voice
+to run.
+The Frequency Control Register (FC) - 1
+The Frequency Control Register is used to define the rate at which the address ALU will
+step through the sample memory. The register is a 15 bit word, left justified, that is
+divided into a 6 bit integer portion and a 9 bit fractional portion. At 10Mhz operation this
+yields an effective 2 cents resolution.
+The Start Registers (STRT) - high=2, low=3 .
+The Start Register, also called the Loop Start Register, is a 24 bit value divided into two
+register locations, namely registers 2 and 3. Register 2 contains the upper 13 bits of the
+Loop Start position while register 3 contains the lower 11 bit of the position. The upper 13
+bits are right justified and lower 11 bits are left justified (See Register Map). The Loop
+Start position, as its name implies, is used to define where in the sample memory the accu-
+mulator will jump to when it reaches the Loop End position. Note that the Loop Start
+register has a 20 bit integer portion anda 4 bit fractional nibble. This fractional
+positioning capability allows much finer frequency resolution tuning when looping a wave-
+form.
+The End Registers (END) - high=4, low=5
+The End Register, also called the Loop End Register, is partitioned the same way as the
+Start Register, a right justified 13 bit MSW anda left justified 11 bit LSW. It is used to
+mark the end of a loop in the sample memory. Note that the Start and End Registers
+reverse their roles if the Direction bit is a one. The End register contains the same integer
+and fractional partition as the Start register.
+Filter Cutoff High (K2) - 6
+The Filter Cutoff High Register is used to determine the 3dB point of poles three and
+four of the digital filter. It is a 12 bit register, left justified, using bits 15 through 4. The
+use of this register will be discussed in the explanation of the Digital Filter.
+Filter Cutoff Low (K1) - 7
+The Filter Cutoff Low Register is used to determine the 3dB point of poles one and two
+of the digital filter. It is a 12 bit register, left justified, using bits 15 through 4. The use of
+this register will be discussed in the explanation of the Digital Filter.
+Left Volume (LVOL) - 8The Left Volume Register is an8 bit left justified register used to define the effective
+amplitude of the left channel of the sampled signal. It contains a 4 bit mantissa and a 4 bit
+exponent. The output of the filter is multiplied by a 5 bit value consisting a leading ’1’
+followed by the 4 bit mantissa. The result of the multiplication is then shifted by the 4 bit
+exponent as shown below.
+Right Volume (RVOL) - 9
+This register is used to define the effective amplitude of the right channel of the sampled
+signal. Its’ contains match those of LVOL. Together with LVOL it allows amplitude
+manipulation and stereo panning.
+Accumulator (ACCH/ACCL) - high/low - A/B
+The Accumulator is a 29 bit register divided into two parts, Accumulator High and Accu-
+mulator Low. The Accumulator high is 13 bits right justified (ACCH,, thru ACCH,) and
+the Accumulator low is a full 16 bit word (ACCL,, thru ACCL,). The Accumulator is
+comprised of an integer portion anda fractional portion. The integer part is 20 bits using
+ACCH,,-ACCH,, ACCL,,-ACCL,. This 20 bit value is the actual information used to
+fetch the sample data from memory. The9 bit fractional part is needed to obtain proper
+frequency resolution and also for the interpolation calculation to be discussed in the Signal
+Processing section. ~
+The Accumulator is also used as the waveform start position. This is not to be confused
+with the use of the Loop Start register. The initial Accumulator value is the beginning of
+the waveform while the Loop Start position defines the beginning of the sustain part of the
+waveform.
+The Filter Storage Registers
+Pages 32 through 63 are used to address six Filter Storage Registers in each voice. These
+registers are used as temporary storage location for the real time digital filters in each
+voice. Each digital filter requires six sixteen bit registers to complete is calculations.
+These six registers are addressable by the processor mainly for testing purposes and initial-
+ization, but there may be some yet to be determined audio benefits achieved by some real
+time processor intervention.
+Note that when accessing these pages the global registers are still available.
+Filter Pole 4(n-1) - Reg 1
+A sixteen bit register containing the last output of final stage of the digital filter. This
+register is the actual data that is presented to the signal D to A converter.
+Filter Pole 3(n-1) - Reg 2
+A sixteen bit register containing the last output of the third stage of the digital filter.
+The output of this stage becomes the input to the fourth stage and the data pushed into
+Pole 3(n-2) on the next cycle.
+Filter Pole 3(n-2) - Reg 3
+A sixteen bit register which records the output of the third stage of the digital filter
+from the previous sample time. This information is needed to process the high pass
+filter mode of filter pole 4.
+Filter Pole 2(n-1) - Reg 4A sixteen bit register containing the last output of the second stage of the digital filter.
+The output of this stage becomes the input to the third stage and the data pushed into
+Pole 2(n-2) on the next cycle.
+Filter Pole 2(n-2) - Reg 5
+A sixteen bit register which records the output of the second stage of the digital filter
+from the previous sample time. This information is needed to process the high pass
+filter mode of filter pole 3.
+Filter Pole L(n-1) - Reg 6
+A sixteen bit register containing the last output of the first stage of the digital filter.
+The output of this stage becomes the input to the the second stage.
+2.3 THE CHANNEL REGISTERS
+Pages 64 through 128 are used to address eight output channel registers mode register
+and the pot a/d conversion register. These registers are global to this.address space and are
+accessed when the MSB of the page register is a 1.
+Channel 0 Left/Right (CHOL/CHOR) - 0,1
+These sixteen bit registers contain the accumulation of the result of the left and right
+volume multiplications. The registers are connected to serial port 0 and the PWM D/A
+output. They can be accessed only for testing these output sections. Therefore they can
+be written when the test bit of the SERMODE register is set, but can not be read.
+Channel | Left/Right (CHIL/CHIR) - 2,3
+These registers have the same function as CHOL/CHOR but they are not connected to
+PWM outputs. The registers are connected to serial port 1 and can be access for testing
+in the same way as CHOL/CHOR.
+Channel 2 Left/Right (CH2L/CH2R) - 4,5
+Same as CH1L/CHIR, but connected to serial port 2.
+Channel 3 Left/Right (CH3L/CH3R) - 6,7
+These registers serve the output function on serial port 3 as described above. Port can
+also be designated as a serial input by setting the A/D bit of the SERMODE register.
+This is to allow OTIS to accept digital information from an external A/D and hold the
+information for retrieval by the processor. For this reason these two registers are read-
+able in any mode, but can only be written for testing as described above.
+Serial Mode Register (SERMODE) - 8
+This register contains the bits for configuring and testing the serial and PWM output
+ports. Following is a list of bits and there functions.
+~
+MSB[4:0] The channel registers are 16 bits with 5 guard bits to prevent over-
+flow during accumulation. Since the bus interface is 16 bits, these 5
+bits are prevented and are written to the 5 MSB’s when a channel
+register is written. If these bits are not either all 0’s or all 1’s, thenoverflow has occurred and the output will be saturated at either most
+positive or most negative depending on the state of MSB [4]. These
+bits are used to test the overflow detect logic of the channel registers.
+SONY/BB This bit designates that the serial input on port 3 during A/D mode
+follows either SONY or BURR-BROWN convention. SONY con-
+vention is that the first bit transferred occurs in the BCLK cycle
+immediately following assertion of WCLK. In BURR-BROWN
+format there is a 1 BCLK cycle delay after WCLK falls before the
+first bit of data is valid.
+TEST This bit turns of the signal accumulation function and allows write
+access to the channel registers. In this way the serial and PWM
+output sections can be isolated for testing.
+A/D This bit puts serial port 3 in input mode for accepting serial data
+from and external A/D. The serial data received is stored in
+CH3L/CH3R for access by the processor. This bit is set on chip
+reset to tristate the output to avoid contention. '
+Pot A/D register (PAR) - 9
+This register contains the digital value resulting from the A/D conversion for tracking
+pots and wheels. The conversion is performed by comparing the input voltage on the
+POT pin to an internal reference ~2.8V. A internal pulldown on the POT pin discharged
+the pin. The pulldown is tumed off allowing an external R-C to charge while the
+counter is clocked. When the voltage level on the input reaches the reference the value
+in the counter is loaded into this register for reading by the processor. The counter is
+clocked at 1.25Mhz, therefore, a conversion is done every 1.6ms2.4 THE REGISTER MAP
+PAGES 0 THROUGH 31
+Reg Symbol Description bits Justification
+0 CR CONTROL REGISTER 12 [11:0]
+5» 1 FC FREQUENCY CONTROL 15 [15:1]
+y 2 STRT-H LOOP START REG - HIGH 13 [12:0]
+( 3 STRT-L LOOP START REG - LOW 11 [15:5]
+% 4 END-H LOOP END REG - HIGH 13 [12:0]
+fh 5 END-L LOOP END REG - LOW 11 [15:5]
+¢ 6 K2 FILTER CUTOFF COEFFICIENT #2 12 [15:4]
+~ 7 Ki FILTER CUTOFF COEFFICIENT #1 12 [15:4]
+y 8 ~~ LVOL LEFT VOLUME 8 [15:12] EXP
+[11:8] MANT
+9 RVOL RIGHT VOLUME “8 [15:12] EXP
+[11:8] MANT
+10 ACCH ACCUMULATOR HIGH 13 [12:0]
+WIL = ACCL ACCUMULATOR LOW 16 [15:0]
+}A13 acT NUMBER OF VOICES 5 [4:0]
+£¢14 IRQV_ INTERRUPTING VOICE VECTOR 5 [4:0]
+/£15 PAGE PAGE SELECT REGISTER 7 [6:0]
+PAGES 32 THROUGH 63
+Reg Symbol Description bits Justification
+21 O4(n-1) FILTER4TEMPREGISTER 16 — [15:0]
+y 2 O3(n-1) FILTER 3 TEMP REG #1 16 [15:0]
+6 3 03(n-2) FILTER 3 TEMP REG #2 16 [15:0]
+; 4 O2(n-1) FILTER 2 TEMP REG #1 16 [15:0]
+AS 02(n-2) FILTER 2 TEMP REG #2 16 [15:0]
+6 O1(n-1) FILTER 1 TEMPREGISTER 16 [15:0]
+iA 13 ACT NUMBER OF VOICES 5 [4:0]
+/f 14 IRQV INTERRUPTING VOICE VECTOR 5 [4:0]
+yf 35 PAGE PAGE SELECT REGISTER 6 [5:0]PAGES 64 THROUGH 127
+eI AUAYNH OF \O
+2.5 DEFINITION OF SPECIFIC BITS IN THE MULTIPURPOSE REG-
+ISTERS
+Reg
+CR
+SERMODE
+me UV OD RWAS
+wns
+NWu®
+mrWwne
+oWng
+Symbol
+CHOL
+CHOR
+CHIL
+CHIR
+CH2L
+CH2R
+CH3L
+CH3R
+SERMODE
+— pmo
+PAR
+mG ee OS
+B
+1
+2
+1
+- fg tt =e od
+Description
+CHANNEL 0 LEFT
+CHANNEL 0 RIGHT
+CHANNEL | LEFT
+CHANNEL | RIGHT
+CHANNEL 2 LEFT
+CHANNEL 2 RIGHT
+CHANNEL 3 LEFT
+CHANNEL 3 RIGHT
+SERIAL MODE
+POT A/D REGISTER -
+\o Os
+oo
+~ oS
+aw
+n
+BBB
+432
+YwYuUl oma
+mPa
+orn
+KD Al es
+Arno
+tm A
+rm to
+inom
+wn td
+1ii1i1%31i1d1éi1
+WW ~ Kd AOn
+10
+bits Justification
+16
+16
+16
+16
+16
+16
+16
+16
+8
+‘10
+mm
+ow
+mi ae SP)
+omyrHyn
+er LESS ae |
+U~>
+[15:11,2:0]
+4
+[15:0]
+[15:0]
+[15:0]
+[15:0]
+[15:0]
+[15:0]
+[15:0]
+[15:0]
+[15:6]
+arte EEN nt
+Se AM nines tne Senter we3 THE PIN DESCRIPTIONS
+The following section describes the function of each of pins of the 5505.
+The pins of the chip can be divided in to six functional categories, 1) clocks, 2) control, 3)
+address/data transfer, 4) serial port 5) playback outputs and 6) potentiometer a/d.
+‘3.1 CLOCKS
+CLKIN The CLKIN pin is the input clock for OTIS. The clock can be any frequency
+RAS
+CAS
+AMUX
+from 1 Mhz to 10Mhz. The clock input should be as close to 50-50 duty cycle as
+possible, since the chip times events on both input clock edges.
+The RAS pin is an output pin which generates a clock used to strobe the row
+address information into dynamic rams. This clock occurs whenever OTIS
+fetches data from memory (E clock low), or when the Memory Select (MSB)
+input line is low and the E clock is high. The RAS clock is high for one clock
+cycle and low for three clock cycles.
+The CAS pin is an output pin which generates a clock’used to strobe the
+column address information into dynamic rams. This clock occurs whenever
+OTIS fetches information from memory (E clock low), or when the MSB input is
+low and the E clock is high. The CAS clock is high for two clock cycles and low
+for two clock cycles.
+The AMUX pin is an output pin which generates a clock used to multiplex the
+row addresses and column addresses to the dynamic ram. The AMUX line is
+generated whenever RAS and CAS occurs. This clock is high for 1.5 clock
+cycles and low for 2.5 clock cycles, which means it occurs exactly between the
+RAS falling edge and the CAS falling edge.
+TheE clock is an output used to indicate the current state of the OTIS chip.
+OTIS uses a shared bus structure, when the E signal is low OTIS accesses
+memory for sound generation and when E is high OTIS and the sound memory
+are available for access by the processor. The E clock is high for 4 clock cycles
+and low for four clock cycles. E is normally used to enable tristate buffers and
+gate the direction of data and address information to the dynamic memory. Note
+that even though the system shares memory the CSB, MSB and DTACK lines
+create as simply asynchronous bus communication environment.
+3.2 CONTROL
+R/W
+CSB
+The R/W pin is an input that controls the direction of the data transfer
+between OTIS and the processor. When R/W is low the processor is writing
+data into OTIS. The R/W line is strobed at the rising edge of the E clock and
+if the CSB line is low OTIS will respond to the read/write request. The setup
+time for R/W is Ons and the hold time after the rising edge of E is 100ns.
+The CSB (Chip Select) pin is an input used to select OTIS for a read or write
+operation. The CSB line is strobed at the rising edge of the E clock and if the
+CSB line is low OTIS will perform the operation requested by the R/W signal
+and generate a DTACK signal. The setup time for CSB is Ons. and the hold
+time after the rising edge of E is 100ns.
+11MSB
+DTACKB
+IRQ
+The MSB (Memory Select) pin is an input used to assist in the processor
+access of shared dynamic memory. The MSB line is strobed at the rising edge
+of the E clock. The setup time is Ons. and the hold time is 100ns. after the
+rising edge of the E clock. When the MSB line is low OTIS will generate
+RAS,CAS,AMUX, and DTACK during an E clock high cycle.
+The DTACK pin is an open drain output used to synchronize the transfer of
+data between a 68000 microprocessor and OTIS or memory. The DTACK
+signal will go low during an E clock high cycle whenever the CSB or MSB
+line is low at the rising edge of the E clock. The DTACK line goes low two
+clock cycles after the rising edge of the E clock and will release at the falling
+edge of the E clock.
+The IRQ pin is an open drain output used to signal the processor that a
+special case has occurred that requires servicing. The line will go low when
+the interrupt is required by a particular voice. When the processor reads the
+Voice Vector register the line will then be released. -° _
+3.3 ADDRESS/DATA TRANSFER
+A0-A3
+A4/D0 -
+A19/D15
+BS
+These four bidirectional lines are used for two purposes, determined by the
+state of the E clock. WhenE is high these pins are used as inputs, and allow the
+processor to access any of the data registers in OTIS. These address inputs
+must be valid 100ns. after the rising edge of the E clock and are latched at the
+falling edge of DTACK. WhenE is low these address lines are outputs used to
+address the external sound ram. These pins will output the voice address at the
+falling edge of the E clock. The address will remain valid until the falling edge
+of CAS at which time the pins will go to tristate.
+These 16 lines are bidirectional and perform the data transfers from the pro-
+cessor or memory to OTIS. The function of this bus depends on the state of the
+E clock.
+When the E clock is low these lines are first used to output the address for the
+sound memory access. The lines AO through A3 together with A4 through A19
+form the entire 20 bit address generated by OTIS. The addresses A4 through
+A19 will tum on 5Ons. after E goes low and are valid 35ns. prior to the fall of
+RAS. The address will remain valid until the fall of CAS at which time the bus
+will go to the input mode to accept the data from the memory (D0 through
+D15).
+When the E clock is high these 16 pins are used for data transfer only. If the
+CSB is low and the R/W line is high at the rising edge of the E clock then the
+chip will output the data from the register requested on pins AO through A3. If
+both the CSB and the R/W lines low then the chip will accept the data from the
+bus and write it into the register specified by AO through A3. The data is latched
+into the chip on the falling edge of the E clock.
+When the E clock is low this pin is driven based on the BS bit of the voice
+dependent control register. It can be used to select between 2 1Mword banks of
+sound memory. Since the state of this bit is voice dependent, it can also be used
+as an external indication as to the state of the voice counter.
+123.4 SERIAL OUTPUT PORTS
+SERBCLK _ This is the bit clock for transfers on the serial port. It is a free running 2.5
+Mhz clock.
+SERWCLK _ This is the word clock for transfers on the serial port. A low going trans-
+ition on this clock signals the end of a 16 bit transfer. The 16 bits shifted
+previous to the transition should be latched as valid data.
+SERLR This is the left/right clock for transferring stereo information. It signifies
+left when in the high state and right when in the low state. Transitions on
+this clock occur with the first bit of a 16bit transfer.
+SERO,1, These are the serial data lines. Data is transferred on these lines in 2 word
+2 of 16bits each for stereo. Transfer begins with SERLR going high and the
+left MSB output on the data line. The each additional bit is clocked out on
+the falling edge of SERBCLK until the LSB of the 16 bit word is output.
+On the next falling edge of SERBCLK, the LSB of left is followed by the
+MSB for right, SERLR is negated and SERWCLEK is driven low. SER3 is
+also capable of data input when the A/D bit of SERMODE is set.
+3.5 PLAYBACK OUTPUTS
+LHI,LHO These outputs are left and write D/A outputs for the value in the channel 0
+RHI,RLO left and right and right registers. The use of
+these outputs will be discussed further later.
+PWMZERO__ This is a zero reference pulse to be used along with the above four signals
+~
+for the playback scheme.
+3.6 POTENTIOMETER A/D
+POT This pin is the input to a 10 bit A/D converter for tracking pots and wheels
+in the system. It’s use is described previously in the description of the PAR
+register.
+134 ALGORITHMS
+The following section describes the data flow and algorithms used in OTIS. To adequately
+explain the the functions which eventually produce the the final output, the architecture will be
+presented in three sections, address generation, sample interpolation and digital filtering.
+4.1 Address Generation
+OTIS uses a technique called "Phase Accumulating Counters" to achieve pitch transposi-
+tion of a previously sampled waveform. This technique uses an adder, an accumulator and a
+frequency control word. Each of these component pieces contains an integer and a fractional
+portion. At each voice time slot, the frequency control word is added to the accumulator and
+stored back to the accumulator. Consider, for example, that we wish to transpose a sinewave
+already in memory up one-half octave. This requires that we add to the accumulator the
+value 1.5 at each accumulation. This calculation can certainly be performed since all the
+structures have a fractional portion, but the sampled data does not contain a sample 35.5 for
+instance, only sample 35 or 36. In order to approximate sample 35.5.we must interpolate half
+way between the two data points contain in samples 35 and 36. Interpolation will be dis-
+cussed in the next section, and is referred to here since the fractional aspect of the phase
+accumulating technique requires careful consideration when dealing with the looping.
+In order to loop on a waveform the following algorithm is performed.
+i. Fetch the Accumulator and put integer portion of accumulator on
+external address bus.
+2. Add 1 to Accumulator and place on extemal address bus. This is used for interpola-
+tion. The incremented value is not retained.
+3. Add Frequency Control Word to Accumulator
+4. Subtract Loop End from Accumulator
+5. If Loop End > Accumulator then add Frequency Control to Accumulator else add
+remainder of subtraction in Step 4 to Loop start.
+As can be seen the remainder of the subtraction in step 4 is important to keep the phase of
+the waveform intact when looping and transposing. The counting algorithm presented here is
+used for all modes of looping except that the roles of the Loop Start and Loop End registers
+will be swapped depending on the direction of the count. -
+4.2 Interpolation
+Once two successive samples have been fetched from the sound memory it is necessary to
+use linear interpolation to approximate a new sample. This approximation is done using by
+performing the following calculation.
+SF = $1 + ACCfr * (S2 - S1), where
+SF is the new sample,
+51 is first sample fetched,
+§2 is the second sample fetched,
+ACCfr is the 9 fractional bits of the Accumulator.
+144.3 Digital Filtering
+The new sample generated by linear interpolation is ready to be filtered. Each voice in
+OTIS is passed through four one pole filters. These digital filters each simulate a one pole
+Butterworth filter. As previously mentioned in the discussion of the filter configuration bits
+in register 9, filters one and two are fixed as low pass and filters three and four are selectable
+as either low pass or high pass. The table shown previously describes the four possible filter
+configurations and how the filter coefficients are applied.
+The filter coefficients K1 and K2 are used to define the cutoff frequency of the filter. The
+following set of equations show the set of calculations performed on the sample data stream
+for each voice. The low pass filter is modeled by:
+Y,, is the new output,
+K is cutoff coefficient,
+X, is the input,
+Y,,1 is the previous output.
+The high pass filter is modeled with: ;
+Y,= X,-X,,+K* Y,,, where nn
+Y, is the new output,
+K is cutoff coefficient,
+X, is the input,
+X,, is the previous input.
+The four filters are cascaded such that the output of the first is the input to the second and
+so on.
+The coefficients K1 and K2 define the cutoff frequency of the filters. Given a desired
+attenuation (normally the -3dB point) the value for K can be determined from the following
+relationship for the low pass filter. Note that K is always a number less than 1.
+K = (1-cos(W)-V[cos*(w) + (2/N”)*[1-cos(W)]-1] } /[1-(1/N’)] , where
+K is the cutoff coefficient,
+W = 2nf/F,where f=frequency of interest and F is the sampling frequency,
+N is the attenuation factor, .707 for -3dB.
+A similar relationship can be developed for the high pass filter.
+K = {cos(W)-V[cos*(w) + (2/N?)*[1-cos(W)]-1]} , where
+K is the cutoff coefficient,
+W = 2rf/F,where f=frequency of interest and F is the sampling frequency,
+N is the attenuation factor, .707 for -3dB.
+The most useful range of a high pass filter is generally below 4kHz. In order to maximize
+the resolution of the filter in that range an offset of .5 has been added to the K coefficient.
+This offset means the highest cutoff frequency achievable is approximately 8000Hz. for one
+high pass pole.
+To determine the 12 bit digital value required for the K register perform the following
+calculation. For the low pass filter, multiply the value obtained from the previous equation
+by 4096. For the high pass filter subtract 0.5 and multiply by 8192.
+Remember that the equations presented here are for one pole only, and the value for the
+15attenuation factor N must be scaled for the number of poles. For a one pole filter the 3dB
+point means N is equal to .707, a two pole filter requires each one pole filter to have N equal
+to .84, a three pole and N equals .89, etc.
+4.4 Stereo Panning
+The filter outputs go througha stereo pan calculation in which the signal is multiplied by
+left and right volume values to split into left and right signals. This allows panning with the
+same resolution as volume adjust. The volume values are contained in registers as a 4 bit
+mantissa and a 4 bit exponent. The computation is performed as follows:
+1. The L6bit signal is multiplied by the value IMMMM where M represents the bits of the
+mantissa. ;
+2. The 16 MSB’s of the result of step 1 are then shifted by the exponent as follows.
+exponent 16 hit result 16 bit input =
+- abcdefghijkimnop
+0 [0 [0 10 [0 [0 [0 {0 [0 [0 [0 [0 {0 {0 [0 JO [0
+1 ja ja ja ja ja ja ja ja ja ja ja ja ja ja [a |b
+2 ja ja ja ja fa ja ja ja fa ja ja ja Ja Ja |b Ie
+3 ja ja ja ja ja ja ja Ja {a ja ja fa ja jb I[c |[d
+4 |a |a ja Ja ja fa Ja Ja fa [a Ja ja [b [c Id le
+5 ja ja ja ja ja ja fa ja {a ja ja |b Ic Id fe |f
+6 |a ja ja ja ja ja ja Ja ja la |b Ic {[d je |f Ig
+7 |a ja ja fa fa ja ja ja ja |b jc jd Je |f jg jh
+8 ja ja ja ja ja ja ja fa {b [ce Jd [e If jig fh fi
+9 |a ja ja ja ja fa ja |b [c |d Je |f [g [h fi [j
+A ja {ala fa jaja {b lc {d je if Ig [h ji [j [k
+B_ {a {a Ja fa Ja jb |[c [d Je |f |g fh fi Uj [k ]1
+C ja ja fa sa |b [ec Id Je [f |g |h ji [j [k [1 |[m
+D ja jafa |b jc {dle /f {g th ji [j [k [1 [m[n
+E ja ja {b {c jd Je /f [g jh fi fj {k |] [min Jo
+F ja |b [c {d Je j/f |g [h fi [j |k [1 |mjn Jo Ip
+The result of the stereo pan calculation will be assigned to one of four channels based on
+the two voice dependent channel assign bits. These four channels are implemented as eight
+accumulating registers (left and night for each of four channels) and will sum signals during a
+complete sample cycle.
+4.5 Serial Output and Playback
+Once a cycle of the total number of voices has completed, the results of the channel accu-
+mulations are latched into shift registers and transmitted out through the serial port for used
+by extemal DSP’s or D/A’s. The accumulators are cleared to begin the next voice cycle.
+Since the bit clock for serial transmission is a 2.5MHz clock and each voice takes 1.6uS, A
+minimum of 8 voices must be used to insure enough time to transfer a full 32 bits of stereo -
+information.
+At the same time that the results are being output serially, the values in CHOL and CHOR
+are output on the playback outputs. The playback scheme is a pulse width modulated
+method. Each 16 bit register is separated into high and low bytes corresponding to the
+16LHYLLO and RHI/RLO pins. At the start of a cycle all outputs are asserted, an internal 8 bit counter is clocked at a 10MHz rate and when the value of the counter matches one of the registers bytes, the output associated with that byte will be reset. The result is a pulse on the outputs whose width as measured in cycles of the 10OMHz clock is the value in the register. Integrating these pulses and mixing the HI and LO with a ratio of 256:1 will produce an ana- log signal correspond to the 16 bit value for left and right. 256 cycles of the 1OMHz clock are required to represent the maximum8 bit value. This times corresponds to 16 voices at 1.6uS/voice and represents a 39KHz playback rate. More than 16 voices can be used but the playback rate will slow proportionally.
+With more than 16 voices a negative offset would be introduced proportional to the number of voices above 16 (full scale). The PWMZERO output is supplied as a zero reference pulse with opposite polarity as the signal pulses. Because of the opposite polarity, greater than 16 voices will producea positive offset on the reference pulse. The reference can therefore be mixed with the signal pulses to eliminate the offset problem.
+4.6 INTERRUPT HANDLING
+An interrupt can be caused by any active voice in OTIS. A voice will request interrupt servicing when the interrupt enable bit has been set and the accumulator has reached the loop end point (loop start if the direction bit is set). An interruptwill be issued by a voice regard- less of the state of the loop mode bits when the accumulator reaches the loop end.
+When an interrupt has been requested, the interrupt bit (bit 7 in the Control Register) is set, the voice number is latched into the Voice Interrupt Vector register and bit 7 of the Voice
+Vector register is cleared low. When the processor reads the Voice Vector register, bit 7 of the Voice Vector register is set high and when the voice which caused the interrupt is next
+processed, bit 7 of its Control Register is cleared.
+If a voice has reached an interrupt condition and the Voice Vector is already contains infor- mation from another voice, that new tequested will be stacked. This stacking occurs auto-
+matically since the interrupt bit in the Control Register of the voice will be set when the
+interrupt condition occurs. Eventually the processor reads the Voice Vector clearing the old interrupt vector information and the new vector will be placed in the register when the new voice is again processed. Note this ability allows the processor to force an interrupt from a voice simply by setting the interrupt enable bit and the interrupt bit of a particular voice.
+5 ELECTRICAL SPECIFICATIONS
+5.1 Maximum Ratings
+Rating Symbol| Value | Units
+Supply Voltage VDD -3 to7 Vv
+Input Voltage VIN -3 to 7 Vv
+Operating Temperature) TA 0 to 70 Cc
+Storage Temperature | TSTG |-55to 150| C
+17§.2 DC Electrical Characteristics
+VDD = 5.0V + 5%, VSS = 0V
+Characteristic Symbol |MIN | MAX] Units
+Input High Voltage VIH | 2.0 |} VDD} V
+Input Low Voltage VIL | -0.5; 08 | V
+Input Leakage Current TIN uA
+VSS < VIN < VDD -
+Hi-Z leakage ITS! -
+@2.4V/0.5V
+Output High Voltage VOH | 2.4 Vv
+IOH=
+(except DTACKB open collector)
+Output Low Voltage
+IOL= VOL - 0.5 Vv
+Input Capacitance
+CIN
+5.3 AC Electrical Characteristics
+Characteristic Symbol |MIN |MAX] Units
+Frequency of operation f 5 10 | Mhz
+Clock Pulse Width tCL,tCH| 45 55 ns
+Rise and Fall Times tR,tF i) 5
+Clock low to E,RAS,CAS,AMUX | tCLA
+Address valid to RAS
+setup DOC read tAVR
+Clock to DTACKB
+CSB,MSB,R/W setup to E
+Clock to Address valid
+Clock to Address tristate
+SERBCLK low to SERx
+SERBCLK low to SERWCLK
+SERBCLK low to SERLR
+18

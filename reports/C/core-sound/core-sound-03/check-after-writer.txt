@@ -1,0 +1,5 @@
+sn76496 rc=0 TOTAL entries 8, items 234, open 0, faults 0
+saa1099-device rc=0 TOTAL entries 1, items 222, open 0, faults 0
+saa1099 rc=0 TOTAL entries 8, items 284, open 0, faults 0
+sn76496-device rc=0 TOTAL entries 1, items 153, open 0, faults 0
+writer-check rc=0

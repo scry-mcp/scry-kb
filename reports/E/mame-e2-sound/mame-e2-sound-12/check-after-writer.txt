@@ -1,0 +1,2 @@
+scsp rc=0 TOTAL entries 22, items 410, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,88 @@
+mc68681	mc68681:register:0x02:write	101	ok	lines 1729-1738 clear RxRDY, RB/FE/PE, OE; no FIFO-full store in the whole case
+mc68681	mc68681:register:0x02:write	102	ok	case 6 sets m_tx_break with no tx-enabled test, TODO at 1778, loopback sets delta break and pushes STATUS_RECEIVED_BREAK
+mc68681	mc68681:register:0x02:write	103	ok	case 7 clears m_tx_break, loopback sets delta break; whole case shows no TxD write
+mc68681	mc68681:register:0x02:write	104	vs	official 1732-1733 "All other registers are unaltered" and 1731-1735 speak of what reset transmitter changes; the extra effects (TxD, shifter, held char) are a differs on row 11, not extra
+mc68681	mc68681:register:0x02:write	105	vs	"acts only when CR bit 2 was clear" (1810, CR=data at 1832) departs from row 20 "enables the transmitter", and TxEMT set vs only TxRDY asserted at 1759: differs row 20 not extra
+mc68681	mc68681:register:0x02:write	106	over	lines 1383 show only (MR2 & 0xc0)==0x80; they do not say it is local loopback (true around: mc68681.cpp:1769-1771 comment "Local loopback mode")
+mc68681	mc68681:register:0x02:write	107	ok	1804-1808 rx_enabled=0 and SR &= ~STATUS_RECEIVER_READY; doc 1774-1775 says no effect on status bits
+mc68681	mc68681:register:0x02:write	108	vs	official 1761-1763 speaks of a character at transmitter disable (completed before inactive state); MAME dropping a held char (1823) is a differs on row 21, not extra
+mc68681	mc68681:register:0x02:write	109	ok	1810-1814 enable step then 1820-1824 disable step clears TxRDY/TxEMT, m_tx_enabled=false
+mc68681	mc68681:register:0x02:write	110	ok	1800-1808 rx_enabled=1 then rx_enabled=0 and RxRDY cleared
+mc68681	mc68681:register:0x02:write	111	ok	1800-1803 block only sets rx_enabled (whole block shown)
+mc68681	mc68681:register:0x02:write	agrees mame 6	ok	case 0 is a bare break, whole body
+mc68681	mc68681:register:0x02:write	agrees mame 2	ok	MR_ptr=0 (misc), tx enable stores, rx_enabled=1 are in one write_CR call (misc switch then independent ifs, 1722-1835)
+mc68681	mc68681:register:0x02:write	agrees mame 7	ok	MR_ptr = 0 stored in case 1 (comment 1726 "point to MR1")
+mc68681	mc68681:register:0x02:write	agrees mame 8	ok	rx_enabled=0 and fifo ptrs/num zeroed at 1730,1734-1736
+mc68681	mc68681:register:0x02:write	agrees mame 11	ok	SR TxRDY/TxEMT cleared 1740, m_tx_enabled=false 1754, ISR TXRDYA cleared 1744
+mc68681	mc68681:register:0x02:write	agrees mame 13	ok	1757 clears RB|FE|PE|OE in SR
+mc68681	mc68681:register:0x02:write	agrees mame 15	ok	1761 clear_ISR_bits(INT_DELTA_BREAK_A)
+mc68681	mc68681:register:0x02:write	agrees mame 25	ok	1802 rx_enabled=1
+mc68681	mc68681:register:0x02:write	agrees mame 27	ok	1806 rx_enabled=0
+mc68681	mc68681:register:0x02:write	agrees mame 20	agrees-no	the three stores at 1812/1814/1816 run only under "if (!BIT(CR,2) && BIT(data,2))" (1810): a second enable with CR bit 2 already set does none of it; also sets TxEMT
+mc68681	mc68681:register:0x02:write	agrees mame 21	ok	1822 SR clear, 1824 m_tx_enabled=false, 1826 ISR TXRDYA clear under BIT(data,3)
+mc68681	mc68681:register:0x03:read	101	ok	1561-1566 underflow LOG, update_interrupts, return 0; no official line (1169, 997-1000) speaks of an empty-FIFO read
+mc68681	mc68681:register:0x03:read	agrees mame 2	ok	1568 reads FIFO head, 1574-1585 pops it and refreshes SR bits from the next entry, 1590 returns it
+mc68681	mc68681:register:0x03:write	101	over	1443-1452 quote starts at "if (m_tx_data_in_buffer)", the name tra_complete is not in any quoted line (true around: mc68681.cpp:1429-1441)
+mc68681	mc68681:register:0x03:write	102	ok	1837-1841 log and return when TxRDY clear, 1843 write clears TxRDY, so a second write is discarded
+mc68681	mc68681:register:0x03:write	agrees mame 3	ok	1843 clears TxRDY|TxEMT on a write
+mc68681	mc68681:register:0x0B:read	101	ok	same lines 1561-1566 as RHRA; official 1020-1022 do not speak of an empty read
+mc68681	mc68681:register:0x0B:read	agrees mame 2	ok	1611-1613 SR read is only rv=SR (no FIFO touch); 1568-1579 pop happens in read_rx_fifo called at 1619
+mc68681	mc68681:register:0x0B:write	agrees mame 3	agrees-no	1843 clears TxEMT but "transmission resumes" rests on transmit_register_setup, an engine callee whose body is not cited (1851-1852 are the idle-register branch only)
+mc68681	mc68681:register:0x0B:write	agrees mame 2	agrees-no	1451-1455 are only the else arm setting TxEMT; the trigger (shift register emptied, tra_complete 1429-1441) and the "no character waits" test (1443) are not cited
+mc68681	mc68681:register:0x0A:write	agrees mame 2	ok	same three effects as CRA row 2 (MR_ptr=0, rx_enabled=1, tx enable stores) in the shared write_CR
+mc68681	mc68681:register:0x0A:write	agrees mame 4	agrees-no	the six cited lines are only the channel-B arms (write_b_tx, ISR _B bits); "every control action" (SR, rx_enabled, FIFO, m_tx_*) is not cited, and 1775/1791 sit under the loopback test
+mc68681	mc68681:register:0x08:read	agrees mame 3	ok	1600-1604 MR_ptr==0 returns MR1 and sets MR_ptr=1; 715 dispatches to chan B
+mc68681	mc68681:register:0x08:write	agrees mame 1	agrees-no	1655-1658 show only the MR1 arm setting MR_ptr=1; "MR2B is accessed when the pointer points to MR2" is the else arm 1660-1663, not cited here
+mc68681	mc68681:register:0x08:write	agrees mame 2	ok	1660-1663 whole else arm stores MR2 and does not touch MR_ptr
+mc68681	mc68681:register:0x08:write	agrees mame 3	agrees-no	[every] row: only MR1=data and the parity switch cut at 1682 are cited; the other MR1 bits (rx int select, error mode, bits per char 1717) are not
+mc68681	mc68681:register:0x08:write	agrees mame 4	agrees-no	[every] row: only MR2=data and the stop-bit switch 1699-1713 are cited; the MR2 channel mode, TxRTS/CTS bits are not
+mc68681	mc68681:register:0x09:read	agrees mame 2	ok	715 dispatches to chan B read_chan_reg, 1612 returns the channel's own SR
+mc68681	mc68681:register:0x0A:read	101	ok	718-720 case 0x0a r = 0x61
+mc68681	mc68681:register:0x09:write	101	ok	source lines 82/84 hold the full arrays: all fixed rates equal the doc tables except index 2 = 134 vs 134.5 (OCR glyph rows aside)
+mc68681	mc68681:register:0x09:write	102	ok	calc_baud 1135-1165: ch==1 codes 0xe/0xf get ip5clk/16 and ip5clk only in the ACR[7]==0 arm; ACR_1 table ends in 0,0,0 (source line 84)
+mc68681	mc68681:register:0x09:write	103	ok	same calc_baud arms, called with rx=false at 1636
+mc68681	mc68681:register:0x09:write	agrees mame 2	ok	1635 CSR=data, 1637 rx_baud_rate from data>>4, calc_baud picks ACR_0 or ACR_1 table by ACR[7], 1173 returns
+mc68681	mc68681:register:0x09:write	agrees mame 3	ok	1636 tx_baud_rate from data&0xf through the same ACR[7] table choice
+mc68681	mc68681:register:0x04:read	101	ok	ip0_w 1032-1047 sets IPCR bit 4 on any pin change, no timing test in the whole function; ip1_w..ip3_w quoted with the same shape
+mc68681	mc68681:register:0x04:read	agrees mame 6	ok	693 returns IPCR; 1039/1056/1073/1090 put the new pin state in IPCR[3:0]
+mc68681	mc68681:register:0x04:read	agrees mame 4	ok	696-697 IPCR &= 0x0f and clear_ISR_bits(INT_INPUT_PORT_CHANGE) in the read case
+mc68681	mc68681:register:0x04:read	agrees mame 5	ok	1042/1059/1076/1093 set ISR input-change bit only if the ACR bit is set
+mc68681	mc68681:register:0x04:write	101	ok	counter-mode switch 465-483: 0 clock(), 1 TxCA tx rate, 2 TxCB tx rate, 3 clock()/16
+mc68681	mc68681:register:0x04:write	102	ok	timer-mode switch 446-463: 0/1 clock(), 2 clock(), 3 clock()/16
+mc68681	mc68681:register:0x04:write	103	over	lines 967-982 show CTR.w.l only as a name; "the preload" is the header comment on CTR (true around: mc68681.h:159 and mc68681.cpp:282 "Counter/Timer Preset Value")
+mc68681	mc68681:register:0x04:write	104	ok	984-986 (IPCR>>4)&data&0x0f nonzero sets INT_INPUT_PORT_CHANGE; no official ACR/IPCR line speaks of a write with a pending bit
+mc68681	mc68681:register:0x04:write	agrees mame 2	ok	963 ACR = data, row is written as a stored bit
+mc68681	mc68681:register:0x04:write	agrees mame 6	ok	963 ACR = data
+mc68681	mc68681:register:0x04:write	agrees mame 7	ok	963 ACR = data
+mc68681	mc68681:register:0x04:write	agrees mame 8	ok	1042-1094 four if (ACR & n) set_ISR_bits(INT_INPUT_PORT_CHANGE), no else
+mc68681	mc68681:register:0x05:read	agrees mame 8	agrees-no	1529 tests "MR1 & MODE_RX_INT_SELECT_BIT": the bit position (MR1[6]) is not in the lines (true around: mc68681.cpp:108 #define 0x40)
+mc68681	mc68681:register:0x05:read	agrees mame 15	agrees-no	same lines 1529-1550; MR1A[6] needs the #define (true around: mc68681.cpp:108)
+mc68681	mc68681:register:0x05:read	agrees mame 9	ok	1417-1419 RxRDY set on first entry, 1582-1583 cleared at empty and kept otherwise, 1426/1586 update_interrupts, 1542-1549 ISR from SR
+mc68681	mc68681:register:0x05:read	agrees mame 16	ok	same lines as row 9 for channel A through the m_ch ternary
+mc68681	mc68681:register:0x05:read	agrees mame 10	ok	1424-1425 FIFO_FULL set when num==SIZE, 1575-1578 cleared on read, 1531-1538 ISR from it
+mc68681	mc68681:register:0x05:read	agrees mame 17	ok	same lines as row 10
+mc68681	mc68681:register:0x05:read	agrees mame 11	ok	1514-1527 ISR TXRDYB set/cleared from SR TxRDY
+mc68681	mc68681:register:0x05:read	agrees mame 18	ok	1514-1527 ISR TXRDYA set/cleared from SR TxRDY
+mc68681	mc68681:register:0x05:read	agrees mame 3	ok	358-374 IRQ asserted iff (ISR & IMR) != 0
+mc68681	mc68681:register:0x05:read	agrees mame 4	ok	701 r = ISR with no IMR term
+mc68681	mc68681:register:0x05:read	agrees mame 5	ok	279 ISR = 0 stored in device_reset (header comment at 272-274 of the same function)
+mc68681	mc68681:register:0x05:read	agrees mame 6	ok	696-697 clear_ISR_bits(INT_INPUT_PORT_CHANGE) on the IPCR read
+mc68681	mc68681:register:0x05:read	agrees mame 7	ok	1763 clears INT_DELTA_BREAK_B in the reset-break-change command
+mc68681	mc68681:register:0x05:read	agrees mame 14	ok	1761 clears INT_DELTA_BREAK_A in the same command
+mc68681	mc68681:register:0x05:read	agrees mame 12	ok	549 set ISR counter-ready in counter mode, 760 clear on stop
+mc68681	mc68681:register:0x05:read	agrees mame 13	ok	505 half_period toggle, 536-537 set only when !half_period, 750-760 stop does not disable the timer when ACR&0x40 and clears the bit
+mc68681	mc68681:register:0x05:write	agrees mame 2	ok	995 IMR=data, 358-374 IRQ from ISR&IMR
+mc68681	mc68681:register:0x05:write	agrees mame 3	ok	378-406 OP4..OP7 follow ISR bits by OPCR with no IMR term, 508-511/545-546 OP3, 701 ISR read has no IMR term
+mc68681	mc68681:register:0x06:read	agrees mame 2	ok	705 returns get_ct_count()>>8, 490-491 count is the timer's remaining ticks
+mc68681	mc68681:register:0x07:read	agrees mame 2	ok	709 returns get_ct_count()&0xff from the same remaining-ticks count
+mc68681	mc68681:register:0x06:write	agrees mame 2	ok	1000 CTR.b.h = data
+mc68681	mc68681:register:0x07:write	agrees mame 3	ok	1004 CTR.b.l = data
+mc68681	mc68681:register:0x0C:read	101	ok	420-421 set m_read_vector unless side effects are disabled, 414-415 update_interrupts clears it when no irq pending; no official line (2029-2033) speaks of it
+mc68681	mc68681:register:0x0C:read	agrees mame 2	agrees-no	557-558 is a plain read of register 0x0C (not an acknowledge cycle) and 423 "return IVR" does not show it is the acknowledge path (true around: mc68681.cpp:417-423 get_irq_vector)
+mc68681	mc68681:register:0x0C:read	agrees mame 3	ok	295 IVR = 0x0f in mc68681_device::device_reset
+mc68681	mc68681:register:0x0C:write	agrees mame 2	ok	775 IVR = data under offset==0x0c
+mc68681	mc68681:register:0x0D:read	101	ok	1100-1119 ip4_w..ip6_w only compute newIP and store IP_last_state, TODO comments at 1103/1110/1117, read at 723-730 returns it when no read_inport
+mc68681	mc68681:register:0x0D:read	agrees mame 4	ok	725 read_inport() or 729 IP_last_state returned as the input levels
+mc68681	mc68681:register:0x0D:read	agrees mame 2	ok	732 r |= 0x80 in the whole case 722-733
+mc68681	mc68681:register:0x0D:read	agrees mame 3	ok	564-568 bit 6 cleared when m_read_vector (IACK, active low), else set
+mc68681	mc68681:register:0x04:read	102	ok	ip0_w..ip3_w store IP_last_state (1046,1063,1080,1097), read 723-730 returns it; IPCR region 1951-1961 does not speak of the input port read

@@ -1,0 +1,30 @@
+sblaster:command:0x10: rows 9, quotes 9, items 37, open 0, owed elsewhere 4, faults 0
+sblaster:command:0x14: rows 4, quotes 5, items 15, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x24: rows 4, quotes 5, items 12, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x99: rows 2, quotes 2, items 13, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x91: rows 6, quotes 7, items 15, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x98: rows 2, quotes 2, items 13, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x90: rows 8, quotes 8, items 19, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x2C: rows 4, quotes 4, items 12, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x1C: rows 6, quotes 6, items 22, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x1F: rows 4, quotes 4, items 19, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x17: rows 4, quotes 5, items 17, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x74: rows 3, quotes 4, items 12, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x75: rows 3, quotes 4, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x76: rows 3, quotes 4, items 12, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x77: rows 3, quotes 4, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x7D: rows 3, quotes 3, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x7F: rows 3, quotes 3, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x38: rows 4, quotes 6, items 12, open 0, owed elsewhere 0, faults 0
+sblaster:command:0x40: rows 5, quotes 5, items 19, open 0, owed elsewhere 2, faults 0
+sblaster:command:0x41: rows 6, quotes 8, items 18, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x42: rows 3, quotes 3, items 14, open 0, owed elsewhere 1, faults 0
+sblaster:command:0x48: rows 5, quotes 6, items 16, open 0, owed elsewhere 0, faults 0
+sblaster:command:0x04: rows 4, quotes 4, items 15, open 0, owed elsewhere 4, faults 0
+sblaster:command:0x05: rows 2, quotes 2, items 3, open 0, owed elsewhere 0, faults 0
+sblaster:command:0x08: rows 4, quotes 4, items 16, open 0, owed elsewhere 2, faults 0
+sblaster:command:0x0E: rows 8, quotes 8, items 21, open 0, owed elsewhere 2, faults 0
+sblaster:command:0x0F: rows 8, quotes 8, items 19, open 0, owed elsewhere 3, faults 0
+sblaster:command:0x15: rows 2, quotes 3, items 4, open 0, owed elsewhere 1, faults 0
+official: official lines 213, owned by an entry 213, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 28, items 431, open 0, faults 0

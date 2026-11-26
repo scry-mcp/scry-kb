@@ -1,0 +1,176 @@
+- ibm-pc:call:0x2F/0x15/0x0F, row 13: `text` is 31 words, over 30
+- ibm-pc:call:0x2F/0x15/0x0F, row 14: `text` is 31 words, over 30
+ibm-pc:call:0x2F/0x08/0x00: rows 6, quotes 6, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x08/0x01: rows 8, quotes 9, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x08/0x02: rows 11, quotes 12, items 19, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x08/0x03: rows 4, quotes 6, items 11, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x10/0x00: rows 12, quotes 13, items 30, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x13/0x00: rows 17, quotes 18, items 39, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x13/0x02: rows 3, quotes 4, items 3, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x12/0x16: rows 18, quotes 37, items 99, open 0, owed elsewhere 4, faults 0
+ibm-pc:call:0x2F/0x16/0x00: rows 11, quotes 12, items 30, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x05: rows 19, quotes 21, items 71, open 0, owed elsewhere 2, faults 0
+ibm-pc:call:0x2F/0x16/0x06: rows 9, quotes 10, items 21, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x07: rows 9, quotes 16, items 61, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x0A: rows 6, quotes 7, items 20, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x11: rows 12, quotes 15, items 33, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x12: rows 7, quotes 8, items 18, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x13: rows 11, quotes 14, items 20, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x14: rows 5, quotes 6, items 16, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x80: rows 11, quotes 12, items 28, open 0, owed elsewhere 2, faults 0
+ibm-pc:call:0x2F/0x16/0x89: rows 7, quotes 8, items 12, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x16/0x8F: rows 10, quotes 11, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x1A/0x00: rows 6, quotes 7, items 20, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x2F/0x17/0x00: rows 7, quotes 8, items 31, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x17/0x01: rows 6, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x17/0x02: rows 6, quotes 7, items 16, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x17/0x03: rows 12, quotes 19, items 61, open 0, owed elsewhere 5, faults 0
+ibm-pc:call:0x2F/0x17/0x04: rows 7, quotes 11, items 60, open 0, owed elsewhere 3, faults 0
+ibm-pc:call:0x2F/0x17/0x05: rows 9, quotes 13, items 59, open 0, owed elsewhere 3, faults 0
+ibm-pc:call:0x2F/0x17/0x08: rows 5, quotes 6, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x46/0x80: rows 6, quotes 7, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x01: rows 7, quotes 10, items 40, open 0, owed elsewhere 2, faults 0
+ibm-pc:call:0x2F/0x4A/0x02: rows 10, quotes 12, items 41, open 0, owed elsewhere 3, faults 0
+ibm-pc:call:0x2F/0x4A/0x10: rows 18, quotes 19, items 53, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x11: rows 17, quotes 18, items 23, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x16: rows 6, quotes 7, items 11, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x17: rows 11, quotes 12, items 16, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x18: rows 6, quotes 7, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x4A/0x33: rows 14, quotes 16, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0xB8/0x00: rows 9, quotes 15, items 24, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0xB8/0x09: rows 6, quotes 8, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x43/0x00: rows 7, quotes 8, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x43/0x10: rows 3, quotes 4, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x00: rows 9, quotes 11, items 27, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x01: rows 7, quotes 9, items 48, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x02: rows 10, quotes 16, items 58, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x03: rows 9, quotes 15, items 46, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x04: rows 9, quotes 15, items 45, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x05: rows 12, quotes 19, items 72, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x2F/0x15/0x06: rows 7, quotes 8, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x07: rows 7, quotes 8, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x08: rows 12, quotes 17, items 51, open 0, owed elsewhere 1, faults 0
+ibm-pc:call:0x2F/0x15/0x09: rows 14, quotes 16, items 19, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0A: rows 3, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0B: rows 6, quotes 9, items 25, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0C: rows 5, quotes 6, items 26, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0D: rows 7, quotes 8, items 43, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0E: rows 15, quotes 20, items 65, open 0, owed elsewhere 0, faults 0
+ibm-pc:call:0x2F/0x15/0x0F: rows 23, quotes 24, items 187, open 72, owed elsewhere 3, faults 116
+  - row 1: rbil61:INTERRUP.K:6122 has no digest: `rows quote --stamp` writes it
+  - row 2: rbil61:INTERRUP.K:6124 has no digest: `rows quote --stamp` writes it
+  - row 3: rbil61:INTERRUP.K:6125-6127 has no digest: `rows quote --stamp` writes it
+  - row 4: rbil61:INTERRUP.K:6128 has no digest: `rows quote --stamp` writes it
+  - row 5: rbil61:INTERRUP.K:6129 has no digest: `rows quote --stamp` writes it
+  - row 6: rbil61:INTERRUP.K:6130 has no digest: `rows quote --stamp` writes it
+  - row 7: rbil61:INTERRUP.K:6131 has no digest: `rows quote --stamp` writes it
+  - row 8: rbil61:INTERRUP.K:6131-6132 has no digest: `rows quote --stamp` writes it
+  - row 9: rbil61:INTERRUP.K:6133 has no digest: `rows quote --stamp` writes it
+  - row 10: rbil61:INTERRUP.K:6133-6134 has no digest: `rows quote --stamp` writes it
+  - row 11: rbil61:INTERRUP.K:6140-6145 has no digest: `rows quote --stamp` writes it
+  - row 12: rbil61:INTERRUP.K:6146-6149 has no digest: `rows quote --stamp` writes it
+  - row 15: rbil61:INTERRUP.K:6160-6162 has no digest: `rows quote --stamp` writes it
+  - row 16: rbil61:INTERRUP.K:6167-6168 has no digest: `rows quote --stamp` writes it
+  - row 17: rbil61:INTERRUP.K:6169 has no digest: `rows quote --stamp` writes it
+  - row 18: rbil61:INTERRUP.K:6170 has no digest: `rows quote --stamp` writes it
+  - row 19: rbil61:INTERRUP.K:6171-6172 has no digest: `rows quote --stamp` writes it
+  - row 20: rbil61:INTERRUP.K:6173-6175 has no digest: `rows quote --stamp` writes it
+  - row 21: rbil61:INTERRUP.K:6176 has no digest: `rows quote --stamp` writes it
+  - row 22: rbil61:INTERRUP.K:6177 has no digest: `rows quote --stamp` writes it
+  - row 23: rbil61:INTERRUP.K:6178 has no digest: `rows quote --stamp` writes it
+  - row 24: rbil61:INTERRUP.K:6179-6180 has no digest: `rows quote --stamp` writes it
+  - row 30: dosbox-x:src/dos/dos_mscdex.cpp:1488 has no digest: `rows quote --stamp` writes it
+  - row 30: dosbox-x:src/dos/dos_mscdex.cpp:1563 has no digest: `rows quote --stamp` writes it
+  - row 2 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 3 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 4 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 5 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 7 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 8 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 9 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 10 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 11 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 12 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 15 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 16 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 17 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 18 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 19 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 20 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 21 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 22 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 23 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - row 24 has no verdict of dosbox-x: a note `differs` or `absent` or a closure `agrees` or `unfollowed` names it
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:1565 call mscdex->GetDirectoryEntry
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:1566 store reg_ax =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:1567 branch if (!success)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:1567 call CALLBACK_SCF
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:1487 call CALLBACK_SCF
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:833 store char volumeID[6] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:841 store error =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:848 branch if (searchlen > 1 && strcmp(searchName," "))
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:849 branch if (searchName[searchlen-1] ==' ')
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:849 store searchName[searchlen-1] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:853 call GetDefaultBuffer
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:855 branch ternary in: const uint32_t fs_base = (vtoc_unit < MSCDEX_MAX_DRIVES && cdrom[vtoc_
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:856 branch if (!ReadSectors(vtoc_unit,false,fs_base+16,1,defBuffer))
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:856 exit return false
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:857 store volumeID[5] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:859 branch if (!iso)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:861 branch if (strcmp(" ",volumeID)!=0)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:863 branch ternary in: uint16_t offset = iso ? 156:180
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:867 branch while (dirSize>0)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:869 branch if (!ReadSectors(GetSubUnit(drive),false,dirEntrySector,1,defBuffer))
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:869 exit return false
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:872 branch if (nextPart)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:873 branch if (searchPos)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:877 branch if (searchPos)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:877 store *searchPos =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:878 branch else of line 877
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:881 branch do while (index+33<=2048)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:882 store entryLength =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:883 branch if (entryLength==0)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:883 exit break
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:884 branch if (mem_readb(defBuffer + index + (iso?0x19:0x18) ) & 4)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:887 exit continue
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:889 store nameLength =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:893 branch if (separator)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:893 store *separator =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:896 branch if (entrylen>0 && entryName[entrylen-1]==' ')
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:896 store entryName[entrylen-1] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:898 branch if (strcmp(entryName,useName)==0)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:901 exit break
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:906 branch if (foundName)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:907 branch if (foundComplete)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:908 branch if (copyFlag)
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:913 store writeBuf[0] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:915 store writeBuf[5] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:915 store writeBuf[6] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:918 branch ternary in: writeBuf[0x11] = iso ? readBuf[0x18]:0
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:918 store writeBuf[0x11] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:919 branch ternary in: writeBuf[0x12] = readBuf[iso ? 0x19:0x18]
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:919 store writeBuf[0x12] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:920 store writeBuf[0x13] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:921 store writeBuf[0x14] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:923 store writeBuf[0x17] =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:924 branch ternary in: memcpy( &writeBuf[0x18], &readBuf[21], readBuf[0x20] <= 38 ? readBuf[0
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:925 call MEM_BlockWrite
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:926 branch else of line 908
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:928 call MEM_BlockCopy
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:930 branch ternary in: error = iso ? 1:0
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:930 store error =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:931 exit return true
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:937 branch else of line 906
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:944 store error =
+  - OPEN dosbox-x:src/dos/dos_mscdex.cpp:945 exit return false
+  - OPEN rbil61:INTERRUP.K:6150 list ---ISO 9660---
+  - OPEN rbil61:INTERRUP.K:6151 list 12h  7 BYTEs	date and time
+  - OPEN rbil61:INTERRUP.K:6152 list (seventh byte is offset from GMT in 15-minute increments)
+  - OPEN rbil61:INTERRUP.K:6153 list 19h	BYTE	bit flags
+  - OPEN rbil61:INTERRUP.K:6154 list ---both formats---
+  - OPEN rbil61:INTERRUP.K:6155 list 1Ah	BYTE	interleave size
+  - OPEN rbil61:INTERRUP.K:6156 list 1Bh	BYTE	interleave skip factor
+  - OPEN rbil61:INTERRUP.K:6157 list 1Ch	WORD	volume set sequence number, Intel format
+  - OPEN rbil61:INTERRUP.K:6158 list 1Eh	WORD	volume set sequence number, Motorola format
+  - OPEN rbil61:INTERRUP.K:6159 list 20h	BYTE	length of file name
+TOTAL entries 57, items 1885, open 72, faults 118

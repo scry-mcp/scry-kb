@@ -1,0 +1,1 @@
+La búsqueda global que dejé en segundo plano (`find /` para localizar `rows.py`) se detuvo al agotar su tiempo de fondo. No hacía falta ya: el fichero está en `src/scry_core/knowledge/rows.py` del árbol de scry-core-knowledge, y no cambié nada por ello. El trabajo del tramo sigue cerrado como en el informe anterior.

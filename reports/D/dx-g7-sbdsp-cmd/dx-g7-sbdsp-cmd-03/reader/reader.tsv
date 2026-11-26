@@ -1,0 +1,69 @@
+sblaster-commands	sblaster:command:0x37	1	ok	SBHWPG.raw.txt 2419 names 37h as UART interrupt mode MIDI I/O with time stamping
+sblaster-commands	sblaster:command:0x37	2	ok	SBHWPG.raw.txt 2420 "Output 37h" shows no parameter byte
+sblaster-commands	sblaster:command:0x37	3	ok	SBHWPG.raw.txt 2421-2422 say the DSP generates an interrupt on in-bound MIDI data
+sblaster-commands	sblaster:command:0x37	4	ok	SBHWPG.raw.txt 2422-2423 say in-bound MIDI data is time stamped by the DSP
+sblaster-commands	sblaster:command:0x37	5	ok	sblaster.cpp 2563-2569 sets midi_rwpoll_mode, midi_read_interrupt and midi_read_with_timestamps and holds no SB_RaiseIRQ; 398 logs and breaks for type<=SBT_1; grep finds no reader of midi_read_interrupt
+sblaster-commands	sblaster:command:0x37	6	ok	sblaster.cpp 2568 records the flag; 398 refuses on SB 1.x; the case 2563-2569 queues nothing
+sblaster-commands	sblaster:command:0x37	agrees dosbox-x 2	ok	the cited handler 2563-2569 reads no dsp.in.data byte, so the command takes no parameter
+sblaster-commands	sblaster:command:0x37	closed datasheet:SBHWPG.raw.txt 2424-2425	ok	"Refer to command 34h on the characteristics of MIDI UART mode" is a cross-reference, see-also
+sblaster-commands	sblaster:command:0x37	closed datasheet:SBHWPG.raw.txt 2426	ok	"Refer to command 36h on MIDI time stamping mode" is a cross-reference, see-also
+sblaster-commands	sblaster:command:0x37	closed datasheet:SBHWPG.raw.txt 2427	ok	"See Also command 36h" is a cross-reference, see-also
+sblaster-commands	sblaster:command:0x37	closed datasheet:SBHWPG.raw.txt 2428	ok	"Available 1.xx 2.00 ..." names availability, version
+sblaster-commands	sblaster:command:0x37	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x37	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0x20	1	ok	SBHWPG.raw.txt 2341 names 20h as 8-bit direct mode single byte digitized sound input
+sblaster-commands	sblaster:command:0x20	2	ok	SBHWPG.raw.txt 2342 "Output 20h" shows no parameter byte
+sblaster-commands	sblaster:command:0x20	3	ok	SBHWPG.raw.txt 2343 says one byte of unsigned digitized sound data is input from the DSP
+sblaster-commands	sblaster:command:0x20	4	ok	SBHWPG.raw.txt 2343-2344 say the application controls the sampling rate
+sblaster-commands	sblaster:command:0x20	5	ok	SBHWPG.raw.txt 2345-2348 give send/read/wait-until-end-of-recording as the transfer sequence
+sblaster-commands	sblaster:command:0x20	6	ok	sblaster.cpp 2571-2579: the #else and the if's else queue DSP_AddData(0x7f), the _MSC_VER/__MINGW64__ arm queues MIC_GetDirectADCSample only for REC_MICROPHONE && MIC_IsAvailable()
+sblaster-commands	sblaster:command:0x20	agrees dosbox-x 2	ok	the cited case 2570-2580 reads no dsp.in.data byte, so the command takes no parameter
+sblaster-commands	sblaster:command:0x20	closed datasheet:SBHWPG.raw.txt 2349	ok	"See Also command 10h" is a cross-reference, see-also
+sblaster-commands	sblaster:command:0x20	closed datasheet:SBHWPG.raw.txt 2350	ok	"Available 1.xx 2.00 ..." names availability, version
+sblaster-commands	sblaster:command:0x20	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x20	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0x88	1	ok	sblaster.cpp 2581-2584 holds case 0x88, the RSC_SC400 guard, a comment and a break; nothing else, so it changes nothing
+sblaster-commands	sblaster:command:0x88	2	ok	DSP_cmd_len_sc400 (205-225) line 216 holds 0 at index 0x88, so no data byte follows
+sblaster-commands	sblaster:command:0x88	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x88	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0xE6	1	ok	sblaster.cpp 2585-2590 registers DSP_SC400_E6_DMA_CallBack on GetDMAChannel(hw.dma8), sets dsp.out.lastval=0x80 and used=0
+sblaster-commands	sblaster:command:0xE6	2	ok	sblaster.cpp 2585-2586: without RSC_SC400 the case breaks, so the callback is not registered
+sblaster-commands	sblaster:command:0xE6	3	ok	sblaster.cpp 3919-3926: on DMA_UNMASKED it writes "\x01\x02\x04\x08\x10\x20\x40\x80" (8 bytes) and calls SB_RaiseIRQ(SB_IRQ_8)
+sblaster-commands	sblaster:command:0xE6	4	ok	DSP_cmd_len_sc400 line 223 holds 0 at index 0xE6, so no data byte follows
+sblaster-commands	sblaster:command:0xE6	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0xE6	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0x50	1	ok	sblaster.cpp 2592-2594 stores dsp.in.data[0] in sc400_cfg (the card's member, 454) under the RSC_SC400 guard
+sblaster-commands	sblaster:command:0x50	2	ok	sblaster.cpp 2593 breaks before 2594 reads the byte
+sblaster-commands	sblaster:command:0x50	3	ok	sblaster.cpp 2596-2601: data[0]&3 gives -1,0,1,3 for 0,1,2,3
+sblaster-commands	sblaster:command:0x50	4	ok	sblaster.cpp 2602 hw.dma16 = hw.dma8
+sblaster-commands	sblaster:command:0x50	5	ok	sblaster.cpp 2603-2612: (data[0]>>3)&7 gives -1,7,9,10,11,5,-1,-1 for 0..7
+sblaster-commands	sblaster:command:0x50	6	ok	sblaster.cpp 2616-2623: bit 0x04 picks 9 or 5 by bit 0x80, else -1; a different MPU401_GetIRQ() logs the unsupported-change warning
+sblaster-commands	sblaster:command:0x50	7	ok	sblaster.cpp 2625-2626 logs data[0], hw.irq and hw.dma8
+sblaster-commands	sblaster:command:0x50	8	ok	DSP_cmd_len_sc400 line 212 holds 1 at index 0x50, one data byte
+sblaster-commands	sblaster:command:0x50	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x50	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0x58	1	ok	sblaster.cpp 2629-2633 queues sc400_jumper_status_1, sc400_jumper_status_2 and sc400_cfg under the RSC_SC400 guard
+sblaster-commands	sblaster:command:0x58	2	ok	sblaster.cpp 2630 breaks before any DSP_AddData
+sblaster-commands	sblaster:command:0x58	3	ok	sblaster.cpp 4513-4514: 0x2C plus 1 for base 0x240, plus 0x02 when neither gameport is enabled
+sblaster-commands	sblaster:command:0x58	4	ok	sblaster.cpp 4532: 0xC0 | (((hw.base+0x10)>>4)&0xF); comment 4518 calls those the CD-ROM base bits 8-4
+sblaster-commands	sblaster:command:0x58	5	ok	sblaster.cpp 4536 sets sc400_cfg=0 in the SBLASTER constructor's Find_Type_And_Opl call (4273); 4542-4558 OR in dma8, irq and MPU401_GetIRQ()
+sblaster-commands	sblaster:command:0x58	6	ok	DSP_cmd_len_sc400 line 212 holds 0 at index 0x58, no data byte
+sblaster-commands	sblaster:command:0x58	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x58	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0x6E	1	ok	sblaster.cpp 2635-2640 stores data[0] and data[1] in sc400_dsp_major/minor under the RSC_SC400 guard and logs them
+sblaster-commands	sblaster:command:0x6E	2	ok	sblaster.cpp 2636 breaks before any store
+sblaster-commands	sblaster:command:0x6E	3	ok	sblaster.cpp 2443-2444: on RSC_SC400, E1h queues sc400_dsp_major then sc400_dsp_minor
+sblaster-commands	sblaster:command:0x6E	4	ok	DSP_cmd_len_sc400 line 213 holds 2 at index 0x6E; 2637-2638 store data[0] and data[1]
+sblaster-commands	sblaster:command:0x6E	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0x6E	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0xFA	1	ok	sblaster.cpp 2642-2645: on type==SBT_16, sb16_8051_mem[data[0]] = data[1] and the pair is logged
+sblaster-commands	sblaster:command:0xFA	2	ok	sblaster.cpp 2646-2648: the else only logs "Unhandled (undocumented) command"; no store
+sblaster-commands	sblaster:command:0xFA	3	ok	sblaster.cpp 1975-1978 writes sb16_8051_mem[0x20] before the switch; 2663-2666 writes [0x30] after it; both store dsp.last_cmd under type==SBT_16
+sblaster-commands	sblaster:command:0xFA	4	ok	DSP_cmd_len_sb16 line 270 holds 2 at index 0xFA, two data bytes
+sblaster-commands	sblaster:command:0xFA	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0xFA	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode
+sblaster-commands	sblaster:command:0xF9	1	ok	sblaster.cpp 2650-2653: on type==SBT_16, DSP_AddData(sb16_8051_mem[data[0]]) queues the byte
+sblaster-commands	sblaster:command:0xF9	2	ok	sblaster.cpp 2654-2656: the else only logs the unhandled command; nothing is queued
+sblaster-commands	sblaster:command:0xF9	3	ok	DSP_cmd_len_sb16 line 270 holds 1 at index 0xF9, one data byte
+sblaster-commands	sblaster:command:0xF9	closed dosbox-x:src/hardware/sblaster.cpp 1972	ok	the return ending the ESS early exit before the command switch, structure
+sblaster-commands	sblaster:command:0xF9	closed dosbox-x:src/hardware/sblaster.cpp 1986	ok	switch (dsp.cmd) is the command dispatch, decode

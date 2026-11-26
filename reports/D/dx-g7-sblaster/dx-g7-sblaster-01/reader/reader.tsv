@@ -1,0 +1,199 @@
+sblaster	sblaster:register:0x00	1	ok	SBHWPG.raw.txt 1627 names Register 0x00 (Reset Mixer).
+sblaster	sblaster:register:0x00	2	ok	1628-1629: any 8-bit value resets the mixer and all registers return to their defaults.
+sblaster	sblaster:register:0x00	3	ok	1701 names Register 0x00 (Reset Mixer) in the CT1345.
+sblaster	sblaster:register:0x00	4	ok	1702-1703: resets the mixer, registers restored to their defaults.
+sblaster	sblaster:register:0x00	5	ok	1843 names Register 0x00 (Reset Mixer) in the CT1745.
+sblaster	sblaster:register:0x00	6	ok	1844-1845: resets the mixer, registers restored to their defaults.
+sblaster	sblaster:register:0x00	7	ok	sblaster.cpp 2766 sends case 0x00 to CTMIXER_Reset; 1930-1937 store 31 in fm, cda, dac and master, so the departure from row 2's defaults holds.
+sblaster	sblaster:register:0x00	8	ok	the same reset path; 1930-1937 store 31, not the CT1345 defaults row 4 names.
+sblaster	sblaster:register:0x00	9	ok	the same reset path; 1930-1937 store 31, not the CT1745 defaults row 6 names.
+sblaster	sblaster:register:0x00	closed key sblaster.cpp 2764	ok	the switch (mixer.index) the case sits in.
+sblaster	sblaster:register:0x02	1	ok	1630 names Register 0x02 (Master volume).
+sblaster	sblaster:register:0x02	2	ok	1632-1633: 3 bits, 0 to 7 from -46 dB to 0 dB in about 4 dB steps, shared with 0x06 as 1745-1755 shares likewise.
+sblaster	sblaster:register:0x02	3	ok	1634: default 4, -11 dB.
+sblaster	sblaster:register:0x02	4	ok	1936-1937 set master[0] and master[1] to 31; row 3's default is 4.
+sblaster	sblaster:register:0x02	agrees dosbox-x 2	agrees-no	2770 takes (val&0xf)|(val<<4), a 4-bit field, not the row's 3 bits: a write of 0x07 reaches 15 of 31, so 0 to 7 does not span -46..0 dB; nothing cited shows 3 bits (macro 401-403 masks 0xf0/0x0f).
+sblaster	sblaster:register:0x02	closed structure sblaster.cpp 3016-3017	ok	the case label and return of the read switch; the entry owes no read row.
+sblaster	sblaster:register:0x02	closed key sblaster.cpp 2764	ok	the switch (mixer.index) of the write side.
+sblaster	sblaster:register:0x02	closed key sblaster.cpp 3013	ok	the switch (mixer.index) of the read side.
+sblaster	sblaster:register:0x02	closed parent sblaster.cpp 2847 owner sblaster:register:0x30..0x31	ok	the case 0x31 store, held by the owner's row 2 verdict at 2845-2849.
+sblaster	sblaster:register:0x04	1	ok	1561-1563: two consecutive ports 2x4h and 2x5h, 2x4h the write-only address port.
+sblaster	sblaster:register:0x04	2	ok	2921: Base + 4h Mixer chip Register Address Port Write Only.
+sblaster	sblaster:register:0x04	3	ok	1564-1565: step 1 writes the mixer register index to the address port.
+sblaster	sblaster:register:0x04	4	ok	sblaster.cpp 3216-3217 return mixer.index on a read, against the manual's write-only call.
+sblaster	sblaster:register:0x04	agrees dosbox-x 3	agrees-no	3319-3321 also clear ess_id_str_pos when the index is 0x40 on an ESS; the cited lines do more than row 3 says, so an extra note is owed for that reset or the verdict cites only 3317-3318.
+sblaster	sblaster:register:0x04	closed key sblaster.cpp 3307	ok	the write switch over the port offset.
+sblaster	sblaster:register:0x04	closed layout SBHWPG.raw.txt 1560	ok	the Programming Sequence heading.
+sblaster	sblaster:register:0x05	1	ok	2922: Base + 5h Mixer chip Data Port Read/Write.
+sblaster	sblaster:register:0x05	2	ok	1566: read the mixer register value from the Data Port.
+sblaster	sblaster:register:0x05	3	ok	1566: write the mixer register value to the Data Port.
+sblaster	sblaster:register:0x05	agrees dosbox-x 2	ok	3218-3219 return CTMIXER_Read() for the data port.
+sblaster	sblaster:register:0x05	agrees dosbox-x 3	ok	3323-3324 pass the byte on to CTMIXER_Write().
+sblaster	sblaster:register:0x05	closed key sblaster.cpp 3215	ok	the read switch over the port offset.
+sblaster	sblaster:register:0x05	closed key sblaster.cpp 3307	ok	the write switch over the port offset.
+sblaster	sblaster:register:0x06	1	ok	622-624 and 2923: 2x6h is the write-only DSP reset port.
+sblaster	sblaster:register:0x06	2	ok	648-657: reset returns the DSP to its default; write 1 then 0 to 2x6h and poll.
+sblaster	sblaster:register:0x06	3	ok	651 and 658-661: 0AAh at the read data port, else the card may be missing or the address wrong.
+sblaster	sblaster:register:0x06	4	ok	sblaster.cpp 3284-3285 return 0xff on a read of the reset port, against the write-only call.
+sblaster	sblaster:register:0x06	unfollowed dosbox-x 2	ok	3308-3310 only call DSP_DoReset, an engine callee; no cited line shows the reset it performs.
+sblaster	sblaster:register:0x06	closed key sblaster.cpp 3307	ok	the write switch over the port offset.
+sblaster	sblaster:register:0x06	closed key sblaster.cpp 3215	ok	the read switch over the port offset.
+sblaster	sblaster:register:0x06	closed layout SBHWPG.raw.txt 647	ok	the Resetting DSP heading.
+sblaster	sblaster:register:0x08	1	ok	1635 names Register 0x08 (CD volume).
+sblaster	sblaster:register:0x08	2	ok	1636-1637: 3 bits, 0 to 7, about 4 dB steps.
+sblaster	sblaster:register:0x08	3	ok	1638: default 0, -46 dB.
+sblaster	sblaster:register:0x08	4	ok	1932-1935 set cda[0] and cda[1] to 31 with dac; row 3's default is 0.
+sblaster	sblaster:register:0x08	agrees dosbox-x 2	agrees-no	2785 stores (val&0xf)|(val<<4), 4 bits per channel, not the row's 3 bits: a write of 0x07 reaches 15 of 31 (macro 401-403 masks 0xf0/0x0f), so 0 to 7 does not span -46..0 dB.
+sblaster	sblaster:register:0x08	closed structure sblaster.cpp 3024-3025	ok	the case label and return of the read switch.
+sblaster	sblaster:register:0x08	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x08	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x08	closed parent sblaster.cpp 1930 owner sblaster:register:0x00	ok	the CTMIXER_Reset assignment, held by 0x00's reset rows at 1928-1938.
+sblaster	sblaster:register:0x08	closed parent sblaster.cpp 2895 owner sblaster:register:0x36..0x37	ok	the case 0x37 store, held by the owner's row 2 verdict at 2894-2896.
+sblaster	sblaster:register:0x0A	1	ok	625-627 and 2927: 2xAh is the read-only in-bound data port.
+sblaster	sblaster:register:0x0A	2	ok	689-691: check bit 7 of the Read-Buffer Status port before reading.
+sblaster	sblaster:register:0x0A	3	ok	688: data is read in from the Read Data port when available.
+sblaster	sblaster:register:0x0A	4	ok	sblaster.cpp 2589 (case 0xE6 of DSP_DoCommand) and 4418 (card start) set dsp.out.lastval; no official line speaks of it.
+sblaster	sblaster:register:0x0A	agrees dosbox-x 3	agrees-no	the cited body also repeats dsp.out.lastval when the buffer is empty (1352-1359), a read behaviour row 3 does not say; an extra note is owed for it or the agrees is refuted.
+sblaster	sblaster:register:0x0A	closed key sblaster.cpp 3215	ok	the read switch over the port offset.
+sblaster	sblaster:register:0x0A	closed layout SBHWPG.raw.txt 692-693	ok	the heading of the assembly fragment.
+sblaster	sblaster:register:0x0A	closed layout SBHWPG.raw.txt 687	ok	the Reading from DSP heading.
+sblaster	sblaster:register:0x0C	1	ok	628-637 and 2928: 2xCh write carries commands and data to the DSP.
+sblaster	sblaster:register:0x0C	2	over	the quote names the Write-Buffer Status port only; that it is 2xCh read and that bit 7 clear means empty come from 634-639, not from 702-707 (true around: SBHWPG.raw.txt:634-639)
+sblaster	sblaster:register:0x0C	3	ok	sblaster.cpp 3311-3316 pass the byte to DSP_DoWrite with no status test; the FIXME says the busy handling is missing.
+sblaster	sblaster:register:0x0C	closed see-also SBHWPG.raw.txt 634-635	ok	the read direction of the same port.
+sblaster	sblaster:register:0x0C	closed see-also SBHWPG.raw.txt 638-639	ok	the ready-to-accept meaning of that read.
+sblaster	sblaster:register:0x0C	closed key sblaster.cpp 3307	ok	the write switch over the port offset.
+sblaster	sblaster:register:0x0E	1	ok	640-645 and 2930: 2xEh is the read-only Read-Buffer Status, bit 7.
+sblaster	sblaster:register:0x0E	2	ok	640-645 and 2930: the port indicates whether in-bound data is available for reading.
+sblaster	sblaster:register:0x0E	3	over	757-762 name the Read-Buffer Status port and the acknowledgment; that the port is 2xEh and that a read performs it comes from 640-645 and 750-751, not from the quote (true around: SBHWPG.raw.txt:640-645, 750-751)
+sblaster	sblaster:register:0x0E	4	ok	sblaster.cpp 2590, 1345, 816 and 1357 clear, raise and lower dsp.out.used; no official line speaks of the count.
+sblaster	sblaster:register:0x0E	agrees dosbox-x 2	ok	3238-3241 return a byte whose bit 7 follows dsp.out.used.
+sblaster	sblaster:register:0x0E	agrees dosbox-x 3	ok	3224-3227 clear pending_8bit and deactivate the IRQ on the read.
+sblaster	sblaster:register:0x0E	closed structure sblaster.cpp 3229-3232	ok	the MODE_DMA_REQUIRE_IRQ_ACK refill inside the status read.
+sblaster	sblaster:register:0x0E	closed key sblaster.cpp 3215	ok	the read switch over the port offset.
+sblaster	sblaster:register:0x0E	closed structure sblaster.cpp 3242-3254	ok	the 16-bit ack case, held by 0x0F's row 2 verdict.
+sblaster	sblaster:register:0x0E	closed unseen sblaster.cpp 3234-3237	wrong	the reason says no register behaviour, but 3236 does dsp.out.used++, the count bit 7 of this same port reports, so the two-game hack is program-visible.
+sblaster	sblaster:register:0x0F	1	ok	750-755: a read from 2xFh is the acknowledgment for 16-bit DMA-mode sound.
+sblaster	sblaster:register:0x0F	2	ok	750-751 and 755: a read of 2xFh sends the acknowledgment to the DSP.
+sblaster	sblaster:register:0x0F	agrees dosbox-x 2	ok	3242-3246 clear pending_16bit and deactivate the IRQ on a read of the port, on the SB16.
+sblaster	sblaster:register:0x0F	closed see-also SBHWPG.raw.txt 752	ok	the in al,dx instruction of the fragment.
+sblaster	sblaster:register:0x0F	closed see-also SBHWPG.raw.txt 754	ok	the 8-bit DMA or SB-MIDI port.
+sblaster	sblaster:register:0x0F	closed see-also SBHWPG.raw.txt 756	ok	the MPU-401 port.
+sblaster	sblaster:register:0x0F	closed structure sblaster.cpp 3247-3254	ok	the close of the ack case and its DMA refill.
+sblaster	sblaster:register:0x0F	closed key sblaster.cpp 3215	ok	the read switch over the port offset.
+sblaster	sblaster:register:0x22	1	ok	1746 names Register 0x22 (Master volume .L/.R).
+sblaster	sblaster:register:0x22	2	ok	1748-1749: 3 bits per channel, 0 to 7, about 4 dB steps.
+sblaster	sblaster:register:0x22	3	ok	1750: default 4, -11 dB.
+sblaster	sblaster:register:0x22	4	over	1936-1937 show the reset body only; that a write to register 0x00 reaches it is case 0x00 at 2765-2766, not cited (true around: dosbox-x:src/hardware/sblaster.cpp:2765-2766)
+sblaster	sblaster:register:0x22	agrees dosbox-x 2	agrees-no	2823 stores a 4-bit nibble per channel (macro 401-403 masks 0xf0/0x0f), not the row's 3 bits: a write of 0x7F reaches 15 of 31, so 0 to 7 does not span -46..0 dB.
+sblaster	sblaster:register:0x22	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x22	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x26	1	ok	1747 names Register 0x26 (MIDI volume .L/.R).
+sblaster	sblaster:register:0x26	2	over	1747 only names the register; that a write sets the fields is step 2 of the sequence at 1564-1566, not quoted (true around: SBHWPG.raw.txt:1564-1566)
+sblaster	sblaster:register:0x26	agrees dosbox-x 2	ok	2826-2828 store the byte into fm through SETPROVOL; 3034-3035 read it back.
+sblaster	sblaster:register:0x26	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x26	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x28	1	ok	1751 names Register 0x28 (CD volume .L/.R).
+sblaster	sblaster:register:0x28	2	ok	1753-1754: 3 bits per channel, 0 to 7, about 4 dB steps.
+sblaster	sblaster:register:0x28	3	ok	1755: default 0, -46 dB.
+sblaster	sblaster:register:0x28	4	ok	1932-1935 set cda[0] and cda[1] to 31; row 3's default is 0.
+sblaster	sblaster:register:0x28	agrees dosbox-x 2	agrees-no	2831 stores a 4-bit nibble per channel (macro 401-403 masks 0xf0/0x0f), not the row's 3 bits: a write of 0x7F reaches 15 of 31, so 0 to 7 does not span -46..0 dB.
+sblaster	sblaster:register:0x28	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x28	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x2E	1	ok	1752 names Register 0x2E (Line volume .L/.R).
+sblaster	sblaster:register:0x2E	2	over	1752 only names the register; the write that sets its fields is step 2 at 1564-1566, not quoted (true around: SBHWPG.raw.txt:1564-1566)
+sblaster	sblaster:register:0x2E	3	vs	2835 stores both fields and 3039 reads them back, which is what row 2 says a write does; only the missing volume update departs, and row 2 claims no audible change, so this differs shows no difference.
+sblaster	sblaster:register:0x2E	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x2E	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x30..0x31	1	ok	1868 names Registers 0x30/0x31 (Master volume .L/.R).
+sblaster	sblaster:register:0x30..0x31	2	ok	1871-1872: 5 bits per channel, 0 to 31, 2 dB steps.
+sblaster	sblaster:register:0x30..0x31	3	ok	1873: default 24, -14 dB.
+sblaster	sblaster:register:0x30..0x31	4	ok	1936-1937 set master[0] and master[1] to 31; row 3's default is 24.
+sblaster	sblaster:register:0x30..0x31	agrees dosbox-x 2	ok	2838-2842 and 2845-2849 store val>>3 into master[0] and master[1], a 5-bit field, and update the volumes.
+sblaster	sblaster:register:0x30..0x31	closed structure sblaster.cpp 3040-3047	ok	the read cases of 0x30 and 0x31.
+sblaster	sblaster:register:0x30..0x31	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x30..0x31	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x30..0x31	closed parent sblaster.cpp 2858-2859 owner sblaster:register:0x32..0x33	ok	the ESS branch of case 0x32, held by that entry's row 3 note at 2857-2861.
+sblaster	sblaster:register:0x32..0x33	1	ok	1869 names Registers 0x32/0x33 (Voice volume .L/.R).
+sblaster	sblaster:register:0x32..0x33	2	over	1869 only names the registers; that a write sets the fields is step 2 at 1564-1566, not quoted (true around: SBHWPG.raw.txt:1564-1566)
+sblaster	sblaster:register:0x32..0x33	3	ok	sblaster.cpp 2857-2861 store the byte into master[0] and master[1] on an ESS; no official line speaks of the ESS.
+sblaster	sblaster:register:0x32..0x33	4	ok	3051 returns the master volume on an ESS read; no official line speaks of it.
+sblaster	sblaster:register:0x32..0x33	5	ok	2788-2791 store the byte into dac on an SB2; no official line speaks of it.
+sblaster	sblaster:register:0x32..0x33	agrees dosbox-x 2	ok	2853-2855 and 2864-2866 store val>>3 into dac[0] and dac[1] on the SB16.
+sblaster	sblaster:register:0x32..0x33	closed structure sblaster.cpp 3048-3057	ok	the read cases of 0x32 and 0x33.
+sblaster	sblaster:register:0x32..0x33	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x32..0x33	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x32..0x33	closed parent sblaster.cpp 1930 owner sblaster:register:0x00	ok	the CTMIXER_Reset assignment.
+sblaster	sblaster:register:0x32..0x33	closed parent sblaster.cpp 1936-1937 owner sblaster:register:0x00	ok	the master=31 reset store.
+sblaster	sblaster:register:0x32..0x33	closed parent sblaster.cpp 2840 owner sblaster:register:0x30..0x31	ok	the case 0x30 store.
+sblaster	sblaster:register:0x32..0x33	closed parent sblaster.cpp 2847 owner sblaster:register:0x30..0x31	ok	the case 0x31 store.
+sblaster	sblaster:register:0x34..0x35	1	ok	1870 names Registers 0x34/0x35 (MIDI volume .L/.R).
+sblaster	sblaster:register:0x34..0x35	2	over	1870 only names the registers; the write is step 2 at 1564-1566, not quoted (true around: SBHWPG.raw.txt:1564-1566)
+sblaster	sblaster:register:0x34..0x35	agrees dosbox-x 2	ok	2869-2873 and 2875-2879 store val>>3 into fm[0] and fm[1] on the SB16.
+sblaster	sblaster:register:0x34..0x35	closed structure sblaster.cpp 3058-3065	ok	the read cases of 0x34 and 0x35.
+sblaster	sblaster:register:0x34..0x35	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x34..0x35	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x34..0x35	closed parent sblaster.cpp 1930 owner sblaster:register:0x00	ok	the reset assignment.
+sblaster	sblaster:register:0x34..0x35	closed parent sblaster.cpp 2888-2889 owner sblaster:register:0x36..0x37	ok	the ESS branch of case 0x36, held by that entry's row 5 note at 2887-2891.
+sblaster	sblaster:register:0x36..0x37	1	ok	1874 names Registers 0x36/0x37 (CD volume .L/.R).
+sblaster	sblaster:register:0x36..0x37	2	ok	1877-1878: 5 bits per channel, 0 to 31, 2 dB steps.
+sblaster	sblaster:register:0x36..0x37	3	ok	1879: default 0, -62 dB; the 0x36/0x37 heading shares the group's description.
+sblaster	sblaster:register:0x36..0x37	4	ok	1932-1935 set cda[0] and cda[1] to 31; row 3's default is 0.
+sblaster	sblaster:register:0x36..0x37	5	ok	2887-2891 store the byte into fm on an ESS; no official line speaks of the ESS.
+sblaster	sblaster:register:0x36..0x37	6	ok	3069 returns the FM volume on an ESS read of 0x36.
+sblaster	sblaster:register:0x36..0x37	agrees dosbox-x 2	ok	2883-2885 and 2894-2896 store val>>3 into cda[0] and cda[1] on the SB16.
+sblaster	sblaster:register:0x36..0x37	closed structure sblaster.cpp 3066-3075	ok	the read cases of 0x36 and 0x37.
+sblaster	sblaster:register:0x36..0x37	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x36..0x37	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x36..0x37	closed parent sblaster.cpp 1930 owner sblaster:register:0x00	ok	the reset assignment.
+sblaster	sblaster:register:0x36..0x37	closed parent sblaster.cpp 2904-2905 owner sblaster:register:0x38	ok	the ESS branch of case 0x38, held by that entry's row 4 note at 2903-2907.
+sblaster	sblaster:register:0x36..0x37	closed parent sblaster.cpp 2871 owner sblaster:register:0x34..0x35	ok	the case 0x34 store.
+sblaster	sblaster:register:0x36..0x37	closed parent sblaster.cpp 2877 owner sblaster:register:0x34..0x35	ok	the case 0x35 store.
+sblaster	sblaster:register:0x38	1	ok	1875 names Registers 0x38/0x39 (Line volume .L/.R), 0x38 the left.
+sblaster	sblaster:register:0x38	2	over	1875 only names the registers; that a write sets the field is step 2 at 1564-1566, not quoted (true around: SBHWPG.raw.txt:1564-1566)
+sblaster	sblaster:register:0x38	3	vs	2901-2902 store lin[0] and 3078 reads it back, which is what row 2 says; only the missing mixer update departs, and row 2 claims no audible change, so this differs shows no difference.
+sblaster	sblaster:register:0x38	4	ok	2903-2907 store the CD fields and 3079 return them on an ESS; no official line speaks of the ESS.
+sblaster	sblaster:register:0x38	5	ok	2915-2919 store the byte into lin on an ESS through register 0x3E; no official line speaks of it.
+sblaster	sblaster:register:0x38	closed structure sblaster.cpp 3080-3081	ok	the retained default return of the case.
+sblaster	sblaster:register:0x38	closed key sblaster.cpp 2764	ok	the write switch.
+sblaster	sblaster:register:0x38	closed key sblaster.cpp 3013	ok	the read switch.
+sblaster	sblaster:register:0x38	closed parent sblaster.cpp 1930 owner sblaster:register:0x00	ok	the reset assignment.
+sblaster	sblaster:register:0x38	closed parent sblaster.cpp 2884 owner sblaster:register:0x36..0x37	ok	the case 0x36 store.
+sblaster	sblaster:register:0x38	closed parent sblaster.cpp 2895 owner sblaster:register:0x36..0x37	ok	the case 0x37 store.
+sblaster	sblaster:register:0x388	1	ok	2936: FM music is also reachable at 388h and 389h.
+sblaster	sblaster:register:0x388	2	ok	2936: a write through 388h reaches the FM music.
+sblaster	sblaster:register:0x388	3	ok	sblaster.cpp 4306-4311 install adlib_gusforward at 0x388 when oplmode is OPL_none; no official line speaks of the install.
+sblaster	sblaster:register:0x388	4	ok	3334-3336 forward the write to GUS_AdLibWrite; the GUS destination is not in the official region.
+sblaster	sblaster:register:0x388	agrees dosbox-x 2	ok	3334-3336 forward 388h writes to GUS_AdLibWrite.
+sblaster	sblaster:register:0x620	1	ok	EMU8KPGM.raw.txt 126-128: one doubleword port, two ports doubleword or two words, two word-only ports.
+sblaster	sblaster:register:0x620	2	ok	139-142: the E parameter gives the base, no longer always BLASTER+0x400.
+sblaster	sblaster:register:0x620	3	ok	129-130: BLASTER+0x400, doubleword, Data0, read and write of doubleword data.
+sblaster	sblaster:register:0x620	4	ok	130: Data0 reads doubleword data.
+sblaster	sblaster:register:0x620	5	ok	130: Data0 writes doubleword data.
+sblaster	sblaster:register:0x620	6	ok	147-150: word or doubleword transactions only, no byte.
+sblaster	sblaster:register:0x620	7	ok	sblaster.cpp 639-641 fall to Inb for a byte; 147-148 forbid byte transactions.
+sblaster	sblaster:register:0x620	8	ok	648-651 fall to Outb for a byte write.
+sblaster	sblaster:register:0x620	9	ok	4405-4406 install read_emu8k and write_emu8k at emu8k_base.
+sblaster	sblaster:register:0x620	agrees dosbox-x 4	ok	635-641 read the port for a word (Inw) or a byte (Inb); the doubleword is the two word transfers 148-150 define.
+sblaster	sblaster:register:0x620	agrees dosbox-x 5	ok	644-651 write through Outw for a word, Outb for a byte.
+sblaster	sblaster:register:0x620	closed layout EMU8KPGM.raw.txt 136	ok	the copyright footer of the page.
+sblaster	sblaster:register:0xA20	1	ok	131-134: BLASTER+0x800, word or doubleword, Data1, read and write.
+sblaster	sblaster:register:0xA20	2	ok	135: BLASTER+0x802, word, Data2, read and write of word data.
+sblaster	sblaster:register:0xA20	3	ok	131-134: Data1 reads word and doubleword data.
+sblaster	sblaster:register:0xA20	4	ok	131-134: Data1 writes word and doubleword data.
+sblaster	sblaster:register:0xA20	5	ok	131-134: Data1 is the word-or-doubleword port.
+sblaster	sblaster:register:0xA20	6	ok	sblaster.cpp 639-641 pass a byte read to Inb.
+sblaster	sblaster:register:0xA20	7	ok	648-651 pass a byte write to Outb.
+sblaster	sblaster:register:0xA20	8	ok	4407-4408 install the handlers at emu8k_base+0x400.
+sblaster	sblaster:register:0xA20	agrees dosbox-x 3	ok	635-641 return the chip's word for a word access at the port.
+sblaster	sblaster:register:0xA20	agrees dosbox-x 4	ok	644-651 write the chip's word for a word access.
+sblaster	sblaster:register:0xE20	1	ok	137-138: BLASTER+0xC00 word Data3, BLASTER+0xC02 word Pointer.
+sblaster	sblaster:register:0xE20	2	ok	137: Data3 reads word data.
+sblaster	sblaster:register:0xE20	3	ok	137: Data3 writes word data.
+sblaster	sblaster:register:0xE20	4	ok	151-154: LS five bits the channel number, bits 7-5 the register number.
+sblaster	sblaster:register:0xE20	5	ok	155-159: after the pointer is set the register is read or written at the data port.
+sblaster	sblaster:register:0xE20	6	ok	sblaster.cpp 639-641 pass a byte read to Inb.
+sblaster	sblaster:register:0xE20	7	ok	648-651 pass a byte write to Outb.
+sblaster	sblaster:register:0xE20	8	ok	4409-4410 install the handlers at emu8k_base+0x800.
+sblaster	sblaster:register:0xE20	agrees dosbox-x 2	ok	635-641 return the chip's word for a word access at the port.
+sblaster	sblaster:register:0xE20	agrees dosbox-x 3	ok	644-651 write the chip's word for a word access.

@@ -1,0 +1,7 @@
+v30:vector:0: rows 21, quotes 28, items 114, open 0, owed elsewhere 0, faults 0
+v30:vector:1: rows 6, quotes 10, items 27, open 0, owed elsewhere 0, faults 0
+v30:vector:2: rows 10, quotes 15, items 46, open 0, owed elsewhere 0, faults 0
+v30:vector:4: rows 6, quotes 12, items 33, open 0, owed elsewhere 0, faults 0
+v30:vector:5: rows 9, quotes 11, items 52, open 0, owed elsewhere 0, faults 0
+official: official lines 123, owned by an entry 123, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 5, items 272, open 0, faults 0

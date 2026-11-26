@@ -1,0 +1,373 @@
+SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+62801, JUNE 1984— REVISED JANUARY 1989
+Each Gircuit Contains 3 Programmable N
+Tone Generators DUAL-IN-LINE PACKAGE
+. . (TOP VIEW)
+@ Programmaole White-Noise Generator
+, b201 Uiel vec
+@ Programmable Attenuation 01 (2 ish) D3
+® Simultaneous Sounds DO H 3. 14) CLK
+® Up to 500 kHz Clock input for SN76494 and on cs 's ; Ds
+4 MHz for SN76496 CeCe sif}os
+e External Audio Input for SN76496 May Be AUDIO OUT(]7 10] D7
+Summed with Internally Generated Tones GND {js 9) AUDIO IN
+© The SN76494A and SN76496A are
+Interchangeable with the SN76494
+and SN76496, Respectively
+description
+The SN76494 and SN76494A digital complex sound generators are integrated injection logic (I2L) tone
+generators designed to provide low-cost tone or noise generation capability in microprocessor systems. The
+SN76494 and SN76494A are data-bus-based input-output peripheral devices that interface the
+microprocessor through 8 data lines and 3 control lines.
+The SN76494 and SN76494A are identical to the SN76496 and SN76496A except that the maximum clock
+input frequency for SN76494 and SN76494A is 500 kHz and for SN76496 and SN76496A, it is 4 MHz. A
+“divide-by-eight” stage is deleted from the SN76496 and SN76496A circuitry so that only 4 clack pulses are
+required to load the data into the SN76494 and SN76494A, compared to 32 pulses for the SN76496 and
+SN76496A.
+Either of these devices may also be used as a replacement for the SN76489A in all applications if pin 9 is left
+open or grounded. The output load must be limited to 10 mA.
+When audio input is not desired in the SN76494, SN76494A, SN76496 or SN76496A, the audio input pin
+should be grounded.
+functional block diagram
+TONE AUOIO 14
+(7) crock (14) cick “2 +N +2 GENERATOR NO. 1 output
+IN ATTENUATION | DECODER
+bo {3)
+21 inpur DECODER Ps TONE
+ot AUFFERS +N Fd +2 GENERATOR NO. 2
+a)
+ATTENUATION D2
+(18) T
+p34
+113) i TONE
+D4 wml aN bd +2 GENERATOR NO. 3
+(12)
+ATTENUATION
+ps ——
+T
+(11)
+6 —— Ly NOISE
+5 fo! +16 |] +248 GENERATOR
+® ATTENUATION
+JT ] we ©
+w SELECT
+ze EL] CONTROL SHIFT-RATE NOISE
+SELECTOR GENERATOR
+| ‘@)
+AEADY
+AubIO (3) |
+INPUT |
+PRODUCTION DATA documents contain information Copyright © 1984, Texas Instruments Incorporated
+current as of publication date. Products conform to ‘
+specifications per the terms of Texas lastrumonts TEXAS
+standard warranty. Production processing does not
+necessarily includ testing of all parameters. INSTRUMENTS
+POST OFFICE BOX 655303 + DALLAS, TEXAS 75265
+4-37SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+schematies of inputs and outputs
+EQUIVALENT OF DATA INPUTS
+Voc
+INPUT
+EQUIVALENT OF CLOCK INPUT
+Vcc
+INPUT 20 kQ
+20 kN
+TYPICAL OF ALL OUTPUTS
+OUTPUT
+Supply voltage, Voc (see Note 1) oo ee 7V
+Input voltage, Vj: Audio input 2.06. ee 0.9V
+AllotherinputS 2... 0... ee ee ee eens 7V
+Output current at PIN 7 ee ene ee nee ne 10 mA
+Continuous total power dissipation at (or below) 25°C free-air temperature (see Note 2) ...... 1150 mW
+Operating free-air temperature range ...........- 00 eee eee arn 0°C to 70°C
+Storage temperature range «0. ee eee ee ~55°C to 150°C
+Lead temperature 1,6 mm (1/16 inch) from case for 10 seconds ... 1.20.0... ce eee 260°C
+NOTES: 1. All voltage values are with respect to network ground terminal.
+2. For operation above 25°C free-air temperature, derate linearly to 736 mW at 70°C at the rate of 9.2 mW/°C.
+recommended operating conditions
+SN76494, SN76494A | SN76496, SN76496A UNIT
+MIN NOM MAX) MIN NOM MAX
+Voc Supply voltage 45 5 5.5 45 5 5.5 V
+VIH High-level input voltage 2 2 Vv
+VIL. Low-level input voltage 0.8 0.8 Vv
+\ Audio input current 0 1.8 0 1.8 mA
+VOH High-level output voltage (pin 4) 5.5 5.5 Vv
+lo. Low-level output current (pin 4) 2 2 mA
+folock __ Input clock frequency 0.5 4 | MHz
+tgwe) _ Delay time, CE iow to WE low ) ) ns
+tsu Setup time, data before WE] or CE] 0 0 ns
+th Hold time, data after READYt 0 0 ns
+Ta Operating free-air temperature 0 70 0 70 ue}
+4-38
+EXAS
+INSTRUMENTS
+POST OFFICE BOX 656303 + DALLAS, TEXAS 75265SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+A Te ae eae ae aeRO ten ee
+electrical ¢haracteristics over recommended ranges of supply voltage and operating free-air
+temperature range (unless otherwise noted)
+PARAMETER TEST CONDITIONS MIN TyPt MAX | UNIT
+lou High-level output current (pin 4) Vo = 55V 10 pA
+IH High-level input current (All digital inputs) Vi = Voc 10 pA
+CE input ~25 175 I Low-level i ent Vv, =0
+IL Ow-level input curren All other digital inputs =i9-70| ¥A
+Vip Input bias voltage, audio (pin 9) R= 4.7kQto Voc 0.5 0.7 0.9 Vv
+VOH — High-level output voltage (pin 7) 5.5 Vv
+Val Low-level output voltage (pin 4) lol = 2mA 0,25 0.4 v
+Voo = 5V,
+Vopp Peak-to-peak output voltage (pin 7) Attenuation: 260 mv Generator under test = 0 dB
+All other generators = 30 dB
+loc Supply current 30 50 mA
+208 NOM 1 3
+4dB NOM 3 4 5
+Att i See Table 1 dB enuation ¢d8 NOM ee Table 3 3 3
+16 dB NOM 15 16 17
+Cj Input capacitance 18 pF
+t Typical values are at Voc = 5 V, Ta = 28°C.
+switching characteristics, Vcc = 5 V, Ta = 25°C
+PARAMETER TEST CONDITIONS MIN TYP MAX | UNIT
+tpHt utputtoniad time, high-to-low level RDY 90 150 ns
+tPHL saa none time high-to-low level, RDY OL = 225 pF, RL = 2kNt0VoG 90 ne
+tpLH stato aoe time low-to-high level, RDY 90 ne
+=
+—
+PARAMETER MEASUREMENT INFORMATION
+Vec
+° SN76494,
+SN76494A
+(16) 2k
+Vee
+‘6) CE READY ) PULSE
+Li PE GENERATOR OSCILLOSCO
+SK 225 pF
+GND
+(8)
+FIGURE 1. tpHL TEST CIRCUIT
+TEXAS ¥%
+INSTRUMENTS
+POST OFFICE BOX 655303 + DALLAS, TEXAS 75265 4-39$N76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+pin assignments and functions
+SIGNATURE | PIN | 1/0 DESCRIPTION
+CE 6 , |Chip Enable. When chip enable is low, the device is operational, input terminals are enabled, and data may be
+entered.
+Do (MSB) 3 |
+DI 2 |
+D2 1 |
+D3 15 | Do th
+D4 13 I 0 through D7 — Input data bus
+D5 12 |
+D6 sa} |
+D7 (LSB) 10 |
+Voc i6 1 | Supply voltage (5 V nom)
+GND 8 OQ | Ground reference
+CLOCK 14 | | Input Clock
+Write Enable. When CE is enabled and WE is active (low), input on the data bus is accepted. CE and WE must
+WE 5 i be held low until READY returns high (four clock cycles for the SN76494 and SN76494A or 32 clock cycles for
+the SN76496 and SN76496A). If WE remains low throughout four additional clock cycles for the SN76494 and
+SN76494A (32 clock cycles for the SN76496 and SN76496A) a new write cycle will be initiated.
+READY 4 fe) When low, READY indicates that a write cycle is in progress; data on the input bus must remain valid until
+READY returns high.
+AUDIO IN 9 { |Audio input from external source
+AUDIO OUT 7 O | Audio Drive Out
+PRINCIPLES OF OPERATION
+tone generators
+Each tone generator consists of a frequency synthesis section and an attenuation section. The frequency
+synthesis section requires 10 bits of information (FO-F9) to define half the period of the desired frequency (f).
+FO is the most significant bit and F9 is the least significant bit. This information is loaded into a 10-stage tone
+counter, which counts down at an N/2 rate where N is the input clock frequency. When the tone counter
+counts down to zero, a borrow signal is produced. This borrow signal toggles the frequency flip-flop and also
+reloads the tone counter. Thus, the period of the desired frequency is twice the value of the period register.
+The frequency can be calculated by the following:
+N
+faa for SN76494 and SN76494A, or f = an for SN76496 and SN76496A
+where N = clock in Hz
+n= 10-bit binary number
+The output level of each tone/noise generator may be selected by programminga four stage attenuator. The
+attenuator values, along with their bit position in the data word, are shown in Table 1. Multiple attenuation
+control bits may be true simultaneously. Thus, the maximum attenuation is 30 dB.
+4-40
+TEXAS w
+INSTRUMENTS
+POST OFFICE BOX 655012 * DALLAS, TEXAS 75265SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+———— EE,
+TABLE 1. ATTENUATION CONTROL
+BIT POSITION WEIGHT
+AO At A2 = A3 (in dB)
+0 0 0 1 2
+0 0 1 0 4
+0 1 0 0 8
+1 0 0 ) 16
+1 1 1 1 OFF
+noise generator
+The noise generator consists of a noise source and an attenuator. The noise source is a shift register with an
+exclusive OR-feedback network. The feedback network has provisions to protect the shift register from being
+locked in the zero state.
+TABLE 2. NOISE FEEDBACK CONTROL
+FEEDBACK CONFIGURATION
+0 “Periodic” noise
+1 “White” noise
+Whenever the noise control register is changed, the shift register is cleared. The shift register will shift at one
+of four rates as determined by the two NF bits. The fixed shift rates are derived from the input clock.
+TABLE 3. NOISE GENERATOR FREQUENCY CONTROL
+BITS 5
+‘NFO NFI HIFT RATE
+0 0 N/64
+0 1 N/128
+1 0 N/256
+1 1 Tone generator #3 output
+The output of the noise source is connected to a programmable attenuator as shown in Figure 4.
+output buffer/amplifier
+The output buffer is a conventional operational amplifier summing circuit. It sums the three tone generator
+outputs, the noise generator output, and any audio input through pin 9. The output buffer will generate up to
+10 mA.
+To prevent oscillations in the output buffer, the output (pin 7) should be decoupled. This is done by putting
+10 ohms in series with 0.1 uF from pin 7 to ground (see Figure 3).
+data transfer
+The microprocessor selects the SN76494, SN76494A, SN76496, or SN76496A by taking CE low (low
+voltage). Uniess CE is low, no data transfer can occur. When CE is low, the WE signal strobes the contents of
+the data bus to the appropriate control register. The data bus contents must be valid at this time.
+%%
+TEXAS
+INSTRUMENTS
+POST OFFICE BOX 665303 + DALLAS, TEXAS 75265 4445N76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+nen A iene,
+The SN76494 and SN76494A require approximately 4 clock cycles to load the data into the control register.
+The SN76496 and SN76496A require approximately 32 clack cycles. The open-collector READY output is
+used to synchronize the microprocessor to this transfer and is pulled to the false state (low) immediately
+following the falling edge of CE (or WE when data transfer is initiated by WE). READY will go high upon
+completion of the data transfer cycle. The data transfer timing is shown below.
+DATA TRANSFER TIMING \ SUBSEQUENT DATA TRANSFER
+INITIATED BY CE INITIATED BY WE (CE HAS
+{ REMAINED LOW SINCE LAST
+\ TRANSFER CYCLE)
+—pl he tue) pl ke tel ke— tri
+|
+|
+|
+|
+|
+I
+Rpyt \
+\
+—x---]-
+tpHL > | \
+SN76494,
+| |
+SN76494A | 1 2 3 4 1 1 2 3 4
+CLK
+|
+SN76496, | |
+SN76496A i | 1 | 2f ls, 32 t 1 2 3 32
+CLK 1
+> —tsu —> le—th > fe tse
+|
+|
+j
+INPUT DATA\ /| i) |
+p0-07 /\y || |
+| I |
+t WE must be returned high (inactive) within 4 clock pulses for the SN76494 and SN76494A (32 clock pulses for the SN76496 and SN76496A}
+after RDY returns high. Otherwise, a new data transfer cycle will be initiated.
+FIGURE 2. DATA TRANSFER TIMING
+TABLE 4. FUNCTION TABLE
+INPUTS OUTPUT This table is valid when the
+CE WE READY device is:
+L L L (1) not being clocked, and
+L H L (2) is initialized by pulling WE
+H L H and CE high,
+H H H
+TEXAS 4
+INSTRUMENTS
+4-42 POST OFFICE BOX 655012 * DALLAS, TEXAS 75265SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+i
+CPU interface to SN76494, SN76494A, SN76496 or SN76496A
+The microprocessor interfaces with the SN76494, SN76494A, SN76496, or SN76496A by means of the 8 data
+lines and 3 control lines (WE, CE and READY). Each tone generator requires 10 bits of information to select
+the frequency and four bits of information to select the attenuation. A frequency selection requires a double-
+byte transfer, while an attenuator selection requires a single-byte transfer,
+If no other control registers on the chip are accessed, a tone generator may be rapidly updated by initially
+sending both bytes of frequency and register data, followed by just the second byte of data for succeeding
+values, The register address is latched on the chip, so the data will continue going into the same register. This
+allows the six most significant bits to be quickly modified for frequency sweeps.
+control registers
+The devices have 8 internal registers that are used to control the 3 tone generators and the noise source.
+During all data transfers to the devices, the first byte contains a 3-bit field that determines the destination
+control register. The register address codes are shown in Table 5.
+TABLE 5. REGISTER ADDRESS FIELD
+DESTINATION
+Ro RT R2 CONTROL REGISTER
+0 0 0 Tone 1 Frequency
+0 0 1 Tone 1 Attenuation
+0 1 0 Tone 2 Frequency
+0 1 1 Tone 2 Attenuation
+1 0 0 Tone 3 Frequency
+1 0 1 Tone 3 Attenuation
+1 1 0 Noise Control
+1 1 1 Noise Attenuation
+data formats
+The formats required to transfer data are shown below.
+REG ADDR DATA DATA
+1 | Ro | Ri | R2 | Fe | F7 | FB { Fe o | x | Fo | F1 | Fe | Fa | Fa | Fs
+BIT 0 FIRST BYTE BIT 7 BIT 0 SECOND BYTE BIT7
+UPDATE NOISE SOURCE (SINGLE BYTE TRANSFER)
+REG ADDR SHIFT
+1} RO | R1 | R2 | x | FB | NFO | NF
+BIT 0 BIT7
+UPDATE ATTENUATOR (SINGLE BYTE TRANSFER)
+REG ADDA DATA
+1 | RO | R1 | Re | AO | At | a2 | AS
+BIT 0 BIT 7
+we
+TEXAS
+INSTRUMENTS
+POST OFFICE BOX 655303 + DALLAS, TEXAS 75265 4-43SN76494, SN76494A, SN76496, SN76496A
+PROGRAMMABLE TONE/NOISE GENERATOR
+TYPICAL APPLICATION DATA
+eT 17 kQ
+| BUFFER
+(SEE NOTE 3)
+C1 c2
+¢ AUDIO
+AMPLIFIER
+| ore r6of
+[4A
+SN76494 | =
+SN76494A
+| = sn76as6 | 0.1 uF
+| sn76a96a | L
+1.5 V (TYPICAL)
+Le LL Z
+NOTE 3: The capacitance values of C1 and C2 are determined by the frequency response desired and the audio amplifier used.
+FIGURE 3. EXTERNAL AUDIO OUTPUT INTERFACE
+pa
+CLOCK
+D3
+Vec
+b2
+D1
+SN76494,
+SN76494A,
+po SN76496,
+Voc READY OR
+SN76496A
+2.5 ko
+SELECT
+AUDIO OUT
+AUDIO IN
+D7
+D6
+D5
+NOTES: 4. The data lines must be latched so that the data remains on them at least 32 clock cycles for the SN76496 and SN76496A or (4 clock
+cycles for the SN76494 and SN76494A) after the select line goes low,
+5, The select pulse should be a negative-going pulse with minimum duration of 150 ns.
+FIGURE 4, MICROCOMPUTER PARALLEL PORT INTERFACE
+TEXAS wy
+INSTRUMENTS
+4—Ad
+POST OFFICE BOX 655303 + DALLAS, TEXAS 75265

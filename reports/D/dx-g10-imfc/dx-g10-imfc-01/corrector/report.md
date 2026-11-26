@@ -1,0 +1,11 @@
+SLICE dx-g10-imfc-01 — dictionary `imfc`, emulator dosbox-x, 22 entries (28 listed keys, 0x20..0x27 covering the merged 0x20..0x2F).
+
+FIXED 36 — every non-ok line of `reader.tsv` (`over` 26, `vs` 7, `agrees-no` 3). Each fix is in `corrector/corrections.tsv` with the lines or closures that carry it. The main ones: whole-handler quotes for the two negations (0x00/4, 0x01/4); `readPort0`, `readPort1`, `readPort2`, `readPort1`'s stored byte added (0x00/4, 0x01/6, 0x02/5); datasheet quotes moved onto the lines that name the address (0x02/1, 0x04/1, 0x05/1, 0x07/8, 0x08/6, 0x08/7); `clearAllData()` and `set_connect()`'s switch cited (0x03/5, 0x20/2); the OPP place rows widened to 5204-5216 so ROM Address 0x00AB and both calls are in the quote (twelve entries). Three class changes: 0x03 rows 6 and 9 are now `differs` on row 3, and the entry's six `agrees` closures on row 3 were removed, since one row cannot hold two classes; 0x04/8, 0x05/8 and 0x06/7 are now `place`. 0x04/9 and 0x08/12 are removed: the latch is documented at entry 0x07 (rows 3 and 8) whose closures already cite 2075-2078, and row 12's lines are already closed by the `agrees` on rows 2-8. The TSR's three `agrees-no` now cite the flip-flop wiring (new region 12604-12621; closures over 12604, 12605, 12607-12612, 12614-12616, 12618-12621).
+
+KEPT 0.
+
+CHECK — imfc: `rows check --partial` exit code 0 (22 entries, 556 items, 0 open, 0 faults).
+
+ALSO CHANGED — no row the reader did not refute was rewritten. Structural changes only, each forced by a refuted row: `closed` of 0x03 emptied (differs on row 3), `closed` of 0x04 gains a `parent` to `imfc:register:0x07` for the m_latchedCounter state item the deleted row used to claim, 0x02's layout closure shrunk from 577-584 to 579-584 because row 1 now quotes 577-578, and 0x0C's region 12604-12621 added for the three agrees. No callee decision was added or changed.
+
+QUESTIONS — The three readCounterByte notes: `extra` is barred (the document's read row speaks of the subject), `differs` would be false (the cited line is a call, no observable departure), so only `place` was left for an internal call path. If these should instead be deleted as redundant with row 7's quote, that is a policy call, not a defect I can settle from the rules.

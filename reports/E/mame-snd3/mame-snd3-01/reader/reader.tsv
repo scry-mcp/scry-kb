@@ -1,0 +1,176 @@
+ym2608	ym2608:register:0x00..0x05	1	ok	datasheet 996-997 says SSG read/write is possible
+ym2608	ym2608:register:0x00..0x05	2	ok	1000-1001 three 1:1 rectangular waves at once
+ym2608	ym2608:register:0x00..0x05	3	ok	1005-1007 formula and 12-bit TP
+ym2608	ym2608:register:0x00..0x05	4	ok	1002-1003,1008,1010-1014 fine tune $00,$02,$04 8bit
+ym2608	ym2608:register:0x00..0x05	5	ok	1002-1003,1009,1010-1014 coarse tune $01,$03,$05 4bit
+ym2608	ym2608:register:0x00..0x05	6	ok	1015-1017 TP 4095..1 and ftone range
+ym2608	ym2608:register:0x00..0x05	agrees mame 1	ok	ymfm_opn.cpp 1056-1060 address<0x10 reads m_ssg.read; ssg.h 119 returns m_regdata
+ym2608	ym2608:register:0x00..0x05	agrees mame 4	ok	write stores m_regdata; ssg.h 137 ch_tone_period low byte = m_regdata[0x00+2*ch]
+ym2608	ym2608:register:0x00..0x05	agrees mame 5	ok	ssg.h 137 high part = bitfield(m_regdata[0x01+2*ch],0,4)<<8
+ym2608	ym2608:register:0x06	1	ok	1019-1020
+ym2608	ym2608:register:0x06	2	ok	1021-1023
+ym2608	ym2608:register:0x06	3	ok	1024-1026
+ym2608	ym2608:register:0x06	agrees mame 3	ok	store plus ssg.h 123 noise_period = bitfield(m_regdata[0x06],0,5)
+ym2608	ym2608:register:0x07	1	ok	1028-1029
+ym2608	ym2608:register:0x07	5	ok	1030-1033 table IN/OUT !NOISE !TONE IOB IOA C B A C B A
+ym2608	ym2608:register:0x07	2	ok	1034-1035 hedged ('suggests') over a garbled line
+ym2608	ym2608:register:0x07	3	over	names channels C, B, A but quoted lines 1036-1037 do not (true around: YM2608.raw.txt:1032-1033)
+ym2608	ym2608:register:0x07	4	over	names channels C, B, A but quoted lines 1038-1039 do not (true around: YM2608.raw.txt:1032-1033)
+ym2608	ym2608:register:0x07	agrees mame 1	ok	store of m_regdata at write path (row is what the register holds)
+ym2608	ym2608:register:0x07	agrees mame 2	ok	store plus ssg.h 124-125 io_b_out bit7, io_a_out bit6
+ym2608	ym2608:register:0x07	agrees mame 3	ok	ssg.h 135 bit 3+ch, ssg.cpp 204/211-212 bit 0 lets noise_state pass, 1 neutral
+ym2608	ym2608:register:0x07	agrees mame 4	ok	ssg.h 136 bit 0+ch, ssg.cpp 207/211-212
+ym2608	ym2608:register:0x08..0x0A	1	ok	1041,1044-1046
+ym2608	ym2608:register:0x08..0x0A	2	ok	1041-1043 fixed or envelope level mode
+ym2608	ym2608:register:0x08..0x0A	3	ok	1047-1050
+ym2608	ym2608:register:0x08..0x0A	4	ok	1051-1053
+ym2608	ym2608:register:0x08..0x0A	5	ok	1054-1058 weights 16 8 4 2 1, max 31, hedged as garbled
+ym2608	ym2608:register:0x08..0x0A	6	ok	1085-1090
+ym2608	ym2608:register:0x08..0x0A	agrees mame 1	ok	store of the written byte into m_regdata
+ym2608	ym2608:register:0x08..0x0A	agrees mame 3	agrees-no	lines show bit 4 selects envelope_volume (ssg.cpp 215-216) and amplitude*2 (222) but not that D3-D0 are the amplitude bits; that is ssg.h:139, cited only in the row 4 closure
+ym2608	ym2608:register:0x08..0x0A	agrees mame 4	ok	ssg.h 139 bits 0-3, 215-216 envelope wins, 219-224 amplitude*2|1 gives 31 at 15
+ym2608	ym2608:register:0x0B	1	ok	1060-1062
+ym2608	ym2608:register:0x0B	2	ok	1063
+ym2608	ym2608:register:0x0B	3	ok	1067-1071
+ym2608	ym2608:register:0x0B	4	ok	1072
+ym2608	ym2608:register:0x0B	agrees mame 2	ok	store plus ssg.h 126 envelope_period low byte m_regdata[0x0b]
+ym2608	ym2608:register:0x0C	1	ok	1065-1066 Coarse Tune over Fine Tune
+ym2608	ym2608:register:0x0C	2	ok	1064
+ym2608	ym2608:register:0x0C	agrees mame 2	ok	store plus ssg.h 126 m_regdata[0x0c]<<8
+ym2608	ym2608:register:0x0D	1	ok	1073-1076,1078
+ym2608	ym2608:register:0x0D	2	ok	1075-1076
+ym2608	ym2608:register:0x0D	note mame 101	ok	ssg.cpp 268-270 regnum==0x0d sets m_envelope_state=0; region 1073-1078 does not speak of it, extra stands
+ym2608	ym2608:register:0x0D	agrees mame 1	ok	store plus ssg.h 127-130 bits 3..0 as continue, attack, alternate, hold
+ym2608	ym2608:register:0x0E..0x0F	1	ok	1092-1093
+ym2608	ym2608:register:0x0E..0x0F	2	ok	1094-1096
+ym2608	ym2608:register:0x0E..0x0F	3	ok	1096-1097
+ym2608	ym2608:register:0x0E..0x0F	4	over	says it disagrees with the heading $0E and $0F but the quoted lines 1098-1100 do not hold the heading (true around: YM2608.raw.txt:1094)
+ym2608	ym2608:register:0x0E..0x0F	5	ok	1102-1103
+ym2608	ym2608:register:0x0E..0x0F	6	ok	1104-1107
+ym2608	ym2608:register:0x0E..0x0F	7	ok	1108-1109
+ym2608	ym2608:register:0x0E..0x0F	8	ok	1110-1111
+ym2608	ym2608:register:0x0E..0x0F	note mame 101	vs	lines 273-276 and ymfm_mame.h 129-134 show a write callback on each write in output mode, which row 6 (keeps outputting what was written) does not contradict, so no difference is shown; also 'stores the byte' is not in these lines (true around: ymfm_ssg.cpp:266)
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 2	ok	store at ssg.cpp 266 plus 273-276 external write when port is output
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 3	ok	ssg.cpp 244-247 input port reads ymfm_external_read; ymfm_mame.h 124 returns m_io_read
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 7	ok	reset clears m_regdata (ssg.cpp 46) so bits 7,6 of reg 7 read 0 = not out (ssg.h 124-125)
+ym2608	ym2608:register:0x10	1	ok	1113-1121
+ym2608	ym2608:register:0x10	2	ok	1122-1124
+ym2608	ym2608:register:0x10	3	ok	1127,1132-1133
+ym2608	ym2608:register:0x10	4	ok	1128-1130,1134
+ym2608	ym2608:register:0x10	5	ok	1133,1135
+ym2608	ym2608:register:0x10	6	ok	1128-1129
+ym2608	ym2608:register:0x10	7	ok	1130-1131
+ym2608	ym2608:register:0x10	agrees mame 3	ok	adpcm.cpp 346-349 loops 6 channels by bit, keyonoff(~data bit7)
+ym2608	ym2608:register:0x10	agrees mame 4	ok	keyonoff(!D7): m_playing=on (125) so D7=1 stops the tone
+ym2608	ym2608:register:0x10	agrees mame 5	ok	channel n = bit n; opn.cpp 1002-1007 comments name 0 BD,1 SD,2 TOP,3 HH,4 TOM,5 rim
+ym2608	ym2608:register:0x10	agrees mame 7	ok	keyonoff runs at the write itself and restarts or stops m_playing (125-132)
+ym2608	ym2608:register:0x11	1	ok	1136-1137
+ym2608	ym2608:register:0x11	6	ok	1137-1138
+ym2608	ym2608:register:0x11	2	ok	1139-1140
+ym2608	ym2608:register:0x11	3	over	says the paragraph above gives -47.25 dB but the quoted line 1141 holds only -47.5 db (true around: YM2608.raw.txt:1137)
+ym2608	ym2608:register:0x11	4	ok	1142
+ym2608	ym2608:register:0x11	5	ok	1145-1148 hedged as garbled
+ym2608	ym2608:register:0x11	note mame 101	over	lines 226 and 229-230 show vol>=63 returns, but not that this function adds to the outputs or that the tone is silent (true around: ymfm_adpcm.cpp:228 and 242-245); the arithmetic RTL 0 -> 0x3F -> 63 is shown
+ym2608	ym2608:register:0x11	agrees mame 1	ok	address 0x11 -> m_adpcm_a.write(0x01), store, h 99 total_level = regdata[0x01] bits 0-5
+ym2608	ym2608:register:0x11	agrees mame 2	ok	h 99 bitfield(m_regdata[0x01],0,6)
+ym2608	ym2608:register:0x11	agrees mame 4	ok	RTL^0x3f = 0 at all ones, so total level adds nothing to vol (226,234-239)
+ym2608	ym2608:register:0x12	1	ok	1143-1144
+ym2608	ym2608:register:0x12	3	ok	1143-1144
+ym2608	ym2608:register:0x12	2	ok	1144
+ym2608	ym2608:register:0x12	agrees mame 3	ok	store only; row says only what the register is for
+ym2608	ym2608:register:0x12	agrees mame 2	ok	reset path ends in fill_n(m_regdata,REGISTERS,0)
+ym2608	ym2608:register:0x18..0x1D	1	ok	1150-1151
+ym2608	ym2608:register:0x18..0x1D	2	ok	1152-1153
+ym2608	ym2608:register:0x18..0x1D	3	ok	1154-1157
+ym2608	ym2608:register:0x18..0x1D	4	ok	1158
+ym2608	ym2608:register:0x18..0x1D	5	ok	1159
+ym2608	ym2608:register:0x18..0x1D	6	ok	1160
+ym2608	ym2608:register:0x18..0x1D	7	ok	1161
+ym2608	ym2608:register:0x18..0x1D	8	ok	1163-1168
+ym2608	ym2608:register:0x18..0x1D	note mame 101	ok	226,234-239: vol 31 -> mul 8 shift 8 = 8/256; vol 0 -> mul 15 shift 5 = 15/32; ratio about -23.5 dB
+ym2608	ym2608:register:0x18..0x1D	note mame 102	over	lines show m_regdata[0x08..0x0d]=0xdf, not that these are $18-$1D (true around: ymfm_opn.cpp:1189 m_address & 0x0f)
+ym2608	ym2608:register:0x18..0x1D	agrees mame 2	ok	store, h 103-105 pan bits 7,6 and level bits 0-4 of regdata[choffs+8]
+ym2608	ym2608:register:0x18..0x1D	agrees mame 4	ok	h 103 and adpcm.cpp 242-243 pan_left adds value to data[0]
+ym2608	ym2608:register:0x18..0x1D	agrees mame 5	ok	h 104 and 244-245 pan_right adds to data[1]
+ym2608	ym2608:register:0x18..0x1D	agrees mame 7	ok	IL^0x1f = 0 at all ones, no step added (226,234-239)
+ym2608	ym2608:register:0x18..0x1D	agrees mame 8	ok	write path, regdata[choffs+8] and set_start_end channel 0..5 BD..rim
+ym2608	ym2608:register:0x21	1	ok	468-469
+ym2608	ym2608:register:0x21	2	ok	469
+ym2608	ym2608:register:0x21	agrees mame 1	ok	store only (opn.cpp 173); row says what the register is for
+ym2608	ym2608:register:0x22	1	ok	881-885
+ym2608	ym2608:register:0x22	2	ok	471-472
+ym2608	ym2608:register:0x22	3	ok	470,886-889
+ym2608	ym2608:register:0x22	4	ok	890
+ym2608	ym2608:register:0x22	5	ok	891
+ym2608	ym2608:register:0x22	agrees mame 3	ok	store at opn.cpp 173
+ym2608	ym2608:register:0x22	agrees mame 4	ok	store plus opn.h 194 lfo_enable = byte(0x22,3,1)
+ym2608	ym2608:register:0x22	agrees mame 5	ok	store plus opn.h 195 lfo_rate = byte(0x22,0,3)
+ym2608	ym2608:register:0x24	1	ok	937-938
+ym2608	ym2608:register:0x24	6	ok	938-940
+ym2608	ym2608:register:0x24	2	ok	941-943
+ym2608	ym2608:register:0x24	3	ok	944-945
+ym2608	ym2608:register:0x24	4	ok	947-949
+ym2608	ym2608:register:0x24	5	ok	950-952
+ym2608	ym2608:register:0x24	agrees mame 3	ok	opn.h 196 word(0x24,0,8,0x25,0,2) takes 0x24 as the 8 high bits shifted by 2 (h 244)
+ym2608	ym2608:register:0x25	1	ok	946
+ym2608	ym2608:register:0x25	2	ok	946 six slashes in D7-D2
+ym2608	ym2608:register:0x25	agrees mame 1	ok	opn.h 196 and 244: 0x25 bits 0-1 are the low 2 bits
+ym2608	ym2608:register:0x26	1	ok	954-955
+ym2608	ym2608:register:0x26	2	ok	956-957
+ym2608	ym2608:register:0x26	3	ok	958-960
+ym2608	ym2608:register:0x26	agrees mame 2	ok	opn.h 197 timer_b_value = byte(0x26,0,8)
+ym2608	ym2608:register:0x27	1	ok	962
+ym2608	ym2608:register:0x27	2	ok	963-965
+ym2608	ym2608:register:0x27	3	over	says B and A in the capture's table order but quoted lines 966-968 do not show the table (true around: YM2608.raw.txt:963-965)
+ym2608	ym2608:register:0x27	4	ok	969
+ym2608	ym2608:register:0x27	11	ok	970-972
+ym2608	ym2608:register:0x27	12	ok	973-974
+ym2608	ym2608:register:0x27	5	ok	975-976
+ym2608	ym2608:register:0x27	6	over	quoted line 977 is only 'to 0 at the same time'; that D5 and D4 are what is cleared is in the line before (true around: YM2608.raw.txt:976-977)
+ym2608	ym2608:register:0x27	7	over	normal, CSM and effect sound are named in lines 982-993, not in the quoted 979-981 (true around: YM2608.raw.txt:979-993)
+ym2608	ym2608:register:0x27	8	ok	982
+ym2608	ym2608:register:0x27	9	ok	983-986
+ym2608	ym2608:register:0x27	10	ok	991-993
+ym2608	ym2608:register:0x27	note mame 101	ok	ymfm_fm.ipp 1565-1567 passes data unchanged to m_regs.write(REG_MODE); no clearing of D5-D4 there
+ym2608	ym2608:register:0x27	agrees mame 2	ok	bit-table labels; closed on the mode write path and the store (ipp 1405-1408, 1565-1567, opn.cpp 173)
+ym2608	ym2608:register:0x27	agrees mame 3	ok	opn.h 204-205 load bits 1,0; ipp 1477-1487 starts when enable and not running, 1491-1494 stops when 0
+ym2608	ym2608:register:0x27	agrees mame 4	ok	opn.h 202-203 bits 3,2 are enable_timer_b/a (accessor names the purpose)
+ym2608	ym2608:register:0x27	agrees mame 11	agrees-no	lines 1510-1513 set the flag on expiry, but the IRQ part is more than the row says: 1540 gates it with m_irq_mask and ~status_mask, and the lines do not show the step from set_reset_status to engine_check_interrupts (ymfm_fm.h:385-388)
+ym2608	ym2608:register:0x27	agrees mame 12	ok	1510-1513 set the flag only when enable_timer_a/b is set; nothing else in engine_timer_expired touches status
+ym2608	ym2608:register:0x27	agrees mame 5	ok	opn.h 200-201 bits 5,4; ipp 1577-1582 set_reset_status(0, mask)
+ym2608	ym2608:register:0x27	agrees mame 7	ok	opn.h 198-199 csm = value 2, multi_freq = nonzero; row hedges the garbled codes
+ym2608	ym2608:register:0x27	agrees mame 8	ok	opn.cpp 283,287-295 channel 3 takes its own block_freq unless multi_freq
+ym2608	ym2608:register:0x27	agrees mame 9	ok	opn.h 198 csm, 287-295 per-slot freq, ipp 1516-1522 timer A expiry keys on, 434 clears CSM live bit
+ym2608	ym2608:register:0x27	agrees mame 10	ok	opn.h 199 multi_freq, opn.cpp 287-295 per-slot block_freq on channel 3
+ym2608	ym2608:register:0x28	1	over	'key assign of each channel' is line 477 and 'four slots' is 481-484; quoted 476,479-480 hold only 'Key on/off: $28' and '$28 SLOT / CH' (true around: YM2608.raw.txt:477-484)
+ym2608	ym2608:register:0x28	2	ok	481-484
+ym2608	ym2608:register:0x28	3	ok	481-486
+ym2608	ym2608:register:0x28	4	ok	477-478
+ym2608	ym2608:register:0x28	5	ok	477
+ym2608	ym2608:register:0x28	note mame 101	ok	opn.cpp 176-185 whole branch of index 0x28: channel += bit2*3 on OPNA, no SCH test in it
+ym2608	ym2608:register:0x28	agrees mame 1	ok	write path, decode 176-185, ipp 1417-1423 channel keyonoff(opmask), 842-844 per-operator keyonoff, 521 sets keyon_live
+ym2608	ym2608:register:0x28	agrees mame 2	ok	opmask = bitfield(data,4,4) applied per operator (842-844, 521)
+ym2608	ym2608:register:0x28	agrees mame 3	ok	opn.cpp 178-182 channel from bits 1-0, +3 when bit 2 on OPNA, 3 refused
+ym2608	ym2608:register:0x29	1	ok	488-499
+ym2608	ym2608:register:0x29	2	ok	500-503
+ym2608	ym2608:register:0x29	3	ok	503-504
+ym2608	ym2608:register:0x29	4	ok	504-505
+ym2608	ym2608:register:0x29	5	ok	506-508
+ym2608	ym2608:register:0x29	6	ok	509
+ym2608	ym2608:register:0x29	note mame 101	vs	branch 1191-1196 stores the byte and sets the mask but the sentence states no departure from row 2 (SCH sets the channel count); nothing in the branch does row 2, so the class is absent, not differs
+ym2608	ym2608:register:0x29	agrees mame 1	ok	opn.cpp 1194 m_irq_enable = data keeps the whole byte (SCH and D4-D0)
+ym2608	ym2608:register:0x29	agrees mame 3	ok	opn.cpp 1011 m_irq_enable = 0x1f, bit 7 is 0
+ym2608	ym2608:register:0x29	agrees mame 5	agrees-no	mask is m_irq_enable & ~m_flag_control & 0x1f (1195); m_flag_control starts at 0x1c (opn.cpp:1012), so at reset only D1-D0 can raise the IRQ; the row says each bit of D4-D0 does
+ym2608	ym2608:register:0x29	agrees mame 6	ok	opn.cpp 1011 m_irq_enable = 0x1f
+ym2608	ym2608:register:0x2D	1	ok	511-512,531
+ym2608	ym2608:register:0x2D	2	over	'$2D to $2F' is the section title at 510 and 'address alone' is not in 512-513 (true around: YM2608.raw.txt:510-513)
+ym2608	ym2608:register:0x2D	3	ok	519,522,525,528 hedged by table order
+ym2608	ym2608:register:0x2D	4	ok	513
+ym2608	ym2608:register:0x2D	5	ok	532
+ym2608	ym2608:register:0x2D	6	ok	533-535
+ym2608	ym2608:register:0x2D	note mame 101	ok	opn.cpp 1161-1162, 1338-1339, 1360, 1365 (case 6 at medium: configure(4,3))
+ym2608	ym2608:register:0x2D	note mame 102	ok	reset body 993-1014 holds no prescale call of its own; ctor 985 and ipp 1184, opn.h 122 give 6
+ym2608	ym2608:register:0x2D	agrees mame 2	ok	write_address 1155-1162: address write alone calls update_prescale for 0x2d
+ym2608	ym2608:register:0x2E	1	ok	520,523,526
+ym2608	ym2608:register:0x2E	2	ok	529
+ym2608	ym2608:register:0x2E	note mame 101	ok	opn.cpp 1163-1164, 1338-1339, 1360, 1366 (case 3 at medium: configure(2,3))

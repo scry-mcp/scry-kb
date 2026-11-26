@@ -1,0 +1,133 @@
+ports	ibm-pc:port:0xE0..0xEF	1	ok	9590: the line names PORT 00E0-00EF as the IBM PS/1 clock
+ports	ibm-pc:port:0xE0..0xEF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0xE0..0xEF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xE0..0xEF	R	ok	183-184,58-60,239,533: an unanswered one-byte read takes IO_ReadBlocked, and IO_ReadB truncates ~0ul to 0xFF
+ports	ibm-pc:port:0xE0..0xEF	S	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xEC..0xED	1	ok	9622: title names 00EC-00ED as the Compaq LTE Elite
+ports	ibm-pc:port:0xEC..0xED	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0xEC..0xED	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xEC..0xED	R	over	00ECh-00EDh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xEC..0xED	S	over	00ECh-00EDh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xF5	1	ok	9636: title names 00F0-00F5 as the PCjr disk controller
+ports	ibm-pc:port:0xF0..0xF5	2	ok	9638-9641: each port role given as the lines give it
+ports	ibm-pc:port:0xF0..0xF5	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0xF0..0xF5	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xF0..0xF5	R	over	00F0h-00F5h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xF5	S	over	00F0h-00F5h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xFF	1	ok	9643: title names 00F0-00FF as the math coprocessor
+ports	ibm-pc:port:0xF0..0xFF	2	ok	9645: -W clear busy latch, write 00h
+ports	ibm-pc:port:0xF0..0xFF	3	ok	9646: -W reset, write 00h
+ports	ibm-pc:port:0xF0..0xFF	4	ok	9647-9649: opcode transfer, CPU-coprocessor communication
+ports	ibm-pc:port:0xF0..0xFF	5	ok	9647-9649: RW opcode transfer on all three ports
+ports	ibm-pc:port:0xF0..0xFF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0xF0..0xFF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xF0..0xFF	R	over	00F0h-00FFh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xFF	S	over	00F0h-00FFh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xFF	T	over	00F0h-00FFh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0xF0..0xFF	U	over	00F0h-00FFh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0xF9..0xFF	1	ok	9655-9664: title and the eight dipswitch pairs
+ports	ibm-pc:port:0xF9..0xFF	2	ok	9665-9666: FFh initially, FBh once started
+ports	ibm-pc:port:0xF9..0xFF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0xF9..0xFF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0xF9..0xFF	R	over	00F9h-00FFh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xF9..0xFF	S	over	00F9h-00FFh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x100..0x107	1	ok	9672-9673: title and the CMOS 31h default for 0102h
+ports	ibm-pc:port:0x100..0x107	2	ok	9675-9676: 0100 low, 0101 high adapter ID byte
+ports	ibm-pc:port:0x100..0x107	3	ok	9673,9677: 0102 option select data byte 1, default in CMOS 31h
+ports	ibm-pc:port:0x100..0x107	4	ok	9678-9680: 0103/0104/0105 give data bytes 2/3/4
+ports	ibm-pc:port:0x100..0x107	5	ok	9680-9682: 0105 bits 7 and 6 as written
+ports	ibm-pc:port:0x100..0x107	6	ok	9683-9684: 0106/0107 low/high subaddress extension
+ports	ibm-pc:port:0x100..0x107	7	ok	9677-9680,9683-9684: all six listed RW
+ports	ibm-pc:port:0x100..0x107	8	ok	9686-9694: bit 7 and bits 6-5 as written
+ports	ibm-pc:port:0x100..0x107	9	ok	9695-9700: bits 4,3,2,1 as written
+ports	ibm-pc:port:0x100..0x107	10	ok	9701-9704: bit 0 card enable, MCA override, VGA sleep
+ports	ibm-pc:port:0x100..0x107	11	ok	9705-9709: ET4000 7-4 reserved???, 3-1 wait enables
+ports	ibm-pc:port:0x100..0x107	12	ok	9710: access only while 0094h bit 7 is low
+ports	ibm-pc:port:0x100..0x107	13	over	9713-9715 give the Wingine table; that 0103h points to it is 9678 (true around: rbil61:PORTS.A 9678)
+ports	ibm-pc:port:0x100..0x107	14	ok	9716-9717: read-only via 0100h-0107hR70 on some C&T chips
+ports	ibm-pc:port:0x100..0x107	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x100..0x107	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x100..0x107	R	over	0100h-0107h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x100..0x107	S	over	0100h-0107h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x100..0x107	T	over	0100h-0107h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x100..0x107	U	over	0100h-0107h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x100..0x107	V	over	0100h-0107h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x100..0x10F	1	ok	9720: title names 0100-010F, alternate address at 0300
+ports	ibm-pc:port:0x100..0x10F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x100..0x10F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x100..0x10F	R	over	0100h-010Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x100..0x10F	S	over	0100h-010Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x108..0x10F	1	ok	9754: title names 0108-010F as the PS/2 LED info panel
+ports	ibm-pc:port:0x108..0x10F	2	ok	9756-9759: 010F leftmost, 0108 eighth, one character per port
+ports	ibm-pc:port:0x108..0x10F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x108..0x10F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x108..0x10F	R	over	0108h-010Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x108..0x10F	S	over	0108h-010Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x110	1	ok	9761-9762: 3C509 ID port, present only on that card
+ports	ibm-pc:port:0x110	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x110	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x110	R	over	0110h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x110	S	over	0110h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x120	1	ok	9765-9766: 0120h the same, present only on that card
+ports	ibm-pc:port:0x120	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x120	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x120	R	over	0120h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x120	S	over	0120h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x130..0x13F	1	ok	9769: Compaq SCSI adapter, alternate address at 0330
+ports	ibm-pc:port:0x130..0x13F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x130..0x13F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x130..0x13F	R	over	0130h-013Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x130..0x13F	S	over	0130h-013Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x130..0x133	1	ok	9771-9772: four ports, the six possible bases
+ports	ibm-pc:port:0x130..0x133	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x130..0x133	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x130..0x133	R	over	0130h-0133h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x130..0x133	S	over	0130h-0133h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x134..0x137	1	ok	9774-9775: four ports, the six possible bases
+ports	ibm-pc:port:0x134..0x137	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x134..0x137	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x134..0x137	R	over	0134h-0137h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x134..0x137	S	over	0134h-0137h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x138..0x13F	1	ok	9777-9786: title and the eight dipswitch pairs
+ports	ibm-pc:port:0x138..0x13F	2	ok	9787-9788: FFh initially, FBh once started
+ports	ibm-pc:port:0x138..0x13F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x138..0x13F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x138..0x13F	R	over	0138h-013Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x138..0x13F	S	over	0138h-013Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x140..0x14F	1	ok	PORTS.B 4-5: alternate SCSI adapter, first at 0340-034F
+ports	ibm-pc:port:0x140..0x14F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x140..0x14F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x140..0x14F	R	over	0140h-014Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x140..0x14F	S	over	0140h-014Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x140..0x157	1	ok	PORTS.B 310: 0140h-0157hT alternate RTC, first at 0340-0357
+ports	ibm-pc:port:0x140..0x157	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x140..0x157	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x140..0x157	R	over	0140h-0157h unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x140..0x157	S	over	0140h-0157h unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x140..0x15F	1	ok	PORTS.B 312-313: AHA-152x, alternate at 0340
+ports	ibm-pc:port:0x140..0x15F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x140..0x15F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x140..0x15F	R	over	0140h-015Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x140..0x15F	S	over	0140h-015Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x150..0x15F	1	ok	PORTS.B 315-316: 0150h-015Fhirlink adapter, alternate at 0140/0160/0170
+ports	ibm-pc:port:0x150..0x15F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x150..0x15F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x150..0x15F	R	over	0150h-015Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x150..0x15F	S	over	0150h-015Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x15C..0x15D	1	ok	PORTS.B 327: Dell EPP at 015C-015D
+ports	ibm-pc:port:0x15C..0x15D	2	ok	PORTS.B 330-331: 015C index, 015D RW command data
+ports	ibm-pc:port:0x15C..0x15D	3	ok	PORTS.B 331: 015D RW command data
+ports	ibm-pc:port:0x15C..0x15D	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x15C..0x15D	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x15C..0x15D	R	over	015Ch-015Dh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x15C..0x15D	S	over	015Ch-015Dh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x160..0x16F	1	ok	PORTS.B 335-336: 0160h-016Fhirlink adapter, alternate at 0140/0150/0170
+ports	ibm-pc:port:0x160..0x16F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x160..0x16F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x160..0x16F	R	over	0160h-016Fh unclaimed is not shown by 58-60,533; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x160..0x16F	S	over	0160h-016Fh unclaimed is not shown by 62-66; the sentence drops the 'no device answers' condition (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298; no Install at those ports)
+ports	ibm-pc:port:0x168..0x16F	1	ok	PORTS.B 347-348: fourth EIDE controller, primary and secondary given
+ports	ibm-pc:port:0x168..0x16F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x168..0x16F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x168..0x16F	R	over	0168h-016Fh is the quaternary IDE base when [ide, quaternary] is enabled (dosbox-x:src/hardware/ide.cpp 114,9265-9273; off by default dosbox-x:src/dosbox.cpp 5471); the cited lines 58-60,533 show only the fallback, so the 0xFF holds only with that controller off
+ports	ibm-pc:port:0x168..0x16F	S	over	0168h-016Fh is the quaternary IDE base when [ide, quaternary] is enabled (dosbox-x:src/hardware/ide.cpp 114,9265-9273; off by default dosbox-x:src/dosbox.cpp 5471); the cited lines 62-66 show only the fallback, so the 0xFF/stores-nothing holds only with that controller off

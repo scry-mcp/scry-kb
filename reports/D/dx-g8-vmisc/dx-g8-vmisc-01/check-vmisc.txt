@@ -1,0 +1,7 @@
+vmisc:register:0x3B0..0x3B7: rows 7, quotes 13, items 47, open 0, owed elsewhere 0, faults 0
+vmisc:register:0x3BA: rows 12, quotes 18, items 85, open 0, owed elsewhere 0, faults 0
+vmisc:register:0x3C2: rows 15, quotes 21, items 121, open 0, owed elsewhere 0, faults 0
+vmisc:register:0x3C8: rows 3, quotes 6, items 10, open 0, owed elsewhere 0, faults 0
+vmisc:register:0x3CA: rows 3, quotes 6, items 12, open 0, owed elsewhere 0, faults 0
+official: official lines 89, owned by an entry 89, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 5, items 275, open 0, faults 0

@@ -1,0 +1,179 @@
+bda	ibm-pc:memory:0040:0000	1	ok	MEMORY.LST 32-33: title names the first serial port base, Size: WORD.
+bda	ibm-pc:memory:0040:0000	2	ok	MEMORY.LST 34-37: the BIOS sets this word and the base I/O addresses are stored here.
+bda	ibm-pc:memory:0040:0000	3	ok	MEMORY.LST 34-35: sets this word to zero if it is unable to find any serial ports at boot.
+bda	ibm-pc:memory:0040:0000	4	ok	bios.h 24: BIOS_BASE_ADDRESS_COM1 is 0x400, uint16_t.
+bda	ibm-pc:memory:0040:0000	closed version 38-41	ok	MEMORY.LST 38-41: the DR-OpenDOS 7.02 COM1= directive, another product.
+bda	ibm-pc:memory:0040:0000	closed see-also 42-43	ok	MEMORY.LST 42-43: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0000	closed structure 12684	ok	bios.cpp 12684: switch(port) {, the dispatch the case sits in.
+bda	ibm-pc:memory:0040:0000	agrees dosbox-x 2	agrees-no	bios.cpp 12687 also writes 10 to BIOS_COM1_TIMEOUT, which row 2 does not say.
+bda	ibm-pc:memory:0040:0002	1	ok	MEMORY.LST 45-46: title names the second serial port base, Size: WORD.
+bda	ibm-pc:memory:0040:0002	2	ok	MEMORY.LST 47-50: the BIOS sets this word and the base I/O addresses are stored here.
+bda	ibm-pc:memory:0040:0002	3	ok	MEMORY.LST 47-48: sets this word to zero if it cannot find more than one serial port at boot.
+bda	ibm-pc:memory:0040:0002	4	ok	bios.h 25: BIOS_BASE_ADDRESS_COM2 is 0x402, uint16_t.
+bda	ibm-pc:memory:0040:0002	closed version 51-54	ok	MEMORY.LST 51-54: the DR-OpenDOS 7.02 COM2= directive, another product.
+bda	ibm-pc:memory:0040:0002	closed see-also 55-56	ok	MEMORY.LST 55-56: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0002	closed structure 12684	ok	bios.cpp 12684: switch(port) {.
+bda	ibm-pc:memory:0040:0002	agrees dosbox-x 2	agrees-no	bios.cpp 12691 also writes 10 to BIOS_COM2_TIMEOUT, which row 2 does not say.
+bda	ibm-pc:memory:0040:0004	1	ok	MEMORY.LST 58-59: title names the third serial port base, Size: WORD.
+bda	ibm-pc:memory:0040:0004	2	ok	MEMORY.LST 60-61: sets this word to zero if it cannot find more than two serial ports at boot.
+bda	ibm-pc:memory:0040:0004	3	ok	bios.h 26: BIOS_BASE_ADDRESS_COM3 is 0x404, uint16_t.
+bda	ibm-pc:memory:0040:0004	closed version 62-65	ok	MEMORY.LST 62-65: the DR-OpenDOS 7.02 COM3= directive, another product.
+bda	ibm-pc:memory:0040:0004	closed see-also 66-67	ok	MEMORY.LST 66-67: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0006	1	ok	MEMORY.LST 69-70: title names the fourth serial port base, Size: WORD.
+bda	ibm-pc:memory:0040:0006	2	ok	MEMORY.LST 71-72: sets this word to zero if it cannot find more than three serial ports at boot.
+bda	ibm-pc:memory:0040:0006	3	ok	bios.h 27: BIOS_BASE_ADDRESS_COM4 is 0x406, uint16_t.
+bda	ibm-pc:memory:0040:0006	closed version 73-76	ok	MEMORY.LST 73-76: the DR-OpenDOS 7.02 COM4= directive, another product.
+bda	ibm-pc:memory:0040:0006	closed see-also 77-78	ok	MEMORY.LST 77-78: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0008	1	ok	MEMORY.LST 80-81: title names the first parallel port base, Size: WORD.
+bda	ibm-pc:memory:0040:0008	2	ok	MEMORY.LST 82-83: the POST routine fills the parallel port address fields as it finds ports.
+bda	ibm-pc:memory:0040:0008	3	ok	MEMORY.LST 82-83: the fields are filled in turn as parallel ports are found.
+bda	ibm-pc:memory:0040:0008	4	ok	MEMORY.LST 83-84: all fields beyond the last valid port are set to zero.
+bda	ibm-pc:memory:0040:0008	5	ok	MEMORY.LST 85-86: the INT 17 handler uses these fields to address the ports.
+bda	ibm-pc:memory:0040:0008	6	ok	bios.h 28: BIOS_ADDRESS_LPT1 is 0x408, uint16_t.
+bda	ibm-pc:memory:0040:0008	closed version 87-90	ok	MEMORY.LST 87-90: the DR-OpenDOS 7.02 LPT1= directive, another product.
+bda	ibm-pc:memory:0040:0008	closed see-also 91-92	ok	MEMORY.LST 91-92: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0008	closed structure 12705	ok	bios.cpp 12705: switch(port) {.
+bda	ibm-pc:memory:0040:0008	agrees dosbox-x 2	agrees-no	bios.cpp 12708 also writes 10 to BIOS_LPT1_TIMEOUT, which row 2 does not say.
+bda	ibm-pc:memory:0040:000A	1	ok	MEMORY.LST 94-95: title names the second parallel port base, Size: WORD.
+bda	ibm-pc:memory:0040:000A	2	ok	MEMORY.LST 96: zero if fewer than two parallel ports installed.
+bda	ibm-pc:memory:0040:000A	3	ok	bios.h 29: BIOS_ADDRESS_LPT2 is 0x40a, uint16_t.
+bda	ibm-pc:memory:0040:000A	closed version 97-100	ok	MEMORY.LST 97-100: the DR-OpenDOS 7.02 LPT2= directive, another product.
+bda	ibm-pc:memory:0040:000A	closed see-also 101-102	ok	MEMORY.LST 101-102: two SeeAlso lines.
+bda	ibm-pc:memory:0040:000C	1	ok	MEMORY.LST 104-105: title names the third parallel port base, Size: WORD.
+bda	ibm-pc:memory:0040:000C	2	ok	MEMORY.LST 106: zero if fewer than three parallel ports installed.
+bda	ibm-pc:memory:0040:000C	3	ok	bios.h 30: BIOS_ADDRESS_LPT3 is 0x40c, uint16_t.
+bda	ibm-pc:memory:0040:000C	closed version 107-110	ok	MEMORY.LST 107-110: the DR-OpenDOS 7.02 LPT3= directive, another product.
+bda	ibm-pc:memory:0040:000C	closed see-also 111-112	ok	MEMORY.LST 111-112: two SeeAlso lines.
+bda	ibm-pc:memory:0040:000E	1	ok	MEMORY.LST 114-115: title names the fourth parallel port base, pre-PS/2, Size: WORD.
+bda	ibm-pc:memory:0040:000E	2	ok	MEMORY.LST 116: zero if fewer than four parallel ports installed.
+bda	ibm-pc:memory:0040:000E	3	ok	bios.h 31-32: 0x40e is BIOS_ADDRESS_LPT4 for older systems and the extended BIOS data segment for newer ones.
+bda	ibm-pc:memory:0040:000E	4	vs	bios.cpp 12704-12719 is where a fourth store would be and does nothing, so the class is absent, not differs.
+bda	ibm-pc:memory:0040:000E	closed structure 12705	ok	bios.cpp 12705: switch(port) {.
+bda	ibm-pc:memory:0040:000E	closed version 117-122	ok	MEMORY.LST 117-122: the DR-OpenDOS 7.02 LPT4= directive, another product.
+bda	ibm-pc:memory:0040:000E	closed see-also 123-124	ok	MEMORY.LST 123-124: two SeeAlso lines.
+bda	ibm-pc:memory:0040:0010	1	ok	MEMORY.LST 267-268: installed hardware, a word.
+bda	ibm-pc:memory:0040:0010	2	ok	MEMORY.LST 271-274: bits 15-14, 00 or 11 sometimes four LPT ports.
+bda	ibm-pc:memory:0040:0010	3	ok	MEMORY.LST 275-276: bit 13 internal modem on those machines, bit 12 game port.
+bda	ibm-pc:memory:0040:0010	4	ok	MEMORY.LST 277-278: bits 11-9, 000 or 111 sometimes eight COM ports.
+bda	ibm-pc:memory:0040:0010	5	ok	MEMORY.LST 279: bit 8 reserved.
+bda	ibm-pc:memory:0040:0010	6	ok	MEMORY.LST 280: bits 7-6 floppy drives minus one.
+bda	ibm-pc:memory:0040:0010	7	ok	MEMORY.LST 281-285: the four initial video mode values.
+bda	ibm-pc:memory:0040:0010	8	ok	MEMORY.LST 286-289: motherboard RAM values for the PC and some XTs.
+bda	ibm-pc:memory:0040:0010	9	ok	MEMORY.LST 290-291: reserved pre-PS/2 except the PC, pointing device on the PS/2 and others.
+bda	ibm-pc:memory:0040:0010	10	ok	MEMORY.LST 292-294: bit 1 coprocessor, bit 0 floppy drives.
+bda	ibm-pc:memory:0040:0010	11	ok	bios.cpp 10611-10613: config |= 0x40 is unconditional for the floppy bits.
+bda	ibm-pc:memory:0040:0010	12	ok	bios.h 33-44: the 0x410 word and the bit comment beside it.
+bda	ibm-pc:memory:0040:0010	closed see-also 269	ok	MEMORY.LST 269: SeeAlso: INT 11.
+bda	ibm-pc:memory:0040:0012	1	ok	MEMORY.LST 296-297: Convertible POST status, Size: BYTE.
+bda	ibm-pc:memory:0040:0012	2	ok	MEMORY.LST 299-305: AT manufacturing test initialization flags, bit 0 and 1-7 unused.
+bda	ibm-pc:memory:0040:0012	3	ok	MEMORY.LST 307-318: MCA manufacturing test flags with bit 0 selecting the mode.
+bda	ibm-pc:memory:0040:0012	4	ok	MEMORY.LST 320-326: PS/2 Model 25 POST system flag, bits 0 and 1.
+bda	ibm-pc:memory:0040:0012	5	ok	bios.h 45: 0x412 is reserved (POST flag?).
+bda	ibm-pc:memory:0040:0012	closed layout 298	ok	MEMORY.LST 298: the section separator line.
+bda	ibm-pc:memory:0040:0012	closed layout 306	ok	MEMORY.LST 306: the section separator line.
+bda	ibm-pc:memory:0040:0012	closed layout 319	ok	MEMORY.LST 319: the section separator line.
+bda	ibm-pc:memory:0040:0013	1	ok	MEMORY.LST 328-329: base memory size in kbytes, Size: WORD.
+bda	ibm-pc:memory:0040:0013	2	ok	bios.h 46: BIOS_MEMORY_SIZE is 0x413, uint16_t.
+bda	ibm-pc:memory:0040:0013	closed see-also 330	ok	MEMORY.LST 330: SeeAlso: INT 12.
+bda	ibm-pc:memory:0040:0015	1	ok	MEMORY.LST 332-333: PC, XT adapter memory size in kbytes, Size: WORD.
+bda	ibm-pc:memory:0040:0015	2	ok	MEMORY.LST 335-336: AT manufacturing test scratch pad, Size: BYTE.
+bda	ibm-pc:memory:0040:0015	3	ok	MEMORY.LST 338-339: Compaq Deskpro 386 previous scan code, Size: BYTE.
+bda	ibm-pc:memory:0040:0015	4	ok	bios.h 47: BIOS_TRUE_MEMORY_SIZE is 0x415, uint16_t.
+bda	ibm-pc:memory:0040:0015	closed layout 334	ok	MEMORY.LST 334: the section separator line.
+bda	ibm-pc:memory:0040:0015	closed layout 337	ok	MEMORY.LST 337: the section separator line.
+bda	ibm-pc:memory:0040:0016	1	ok	MEMORY.LST 341-342: AT manufacturing test scratch pad, Size: BYTE.
+bda	ibm-pc:memory:0040:0016	2	ok	MEMORY.LST 344-345: PS/2 Model 30 BIOS control flags, Size: BYTE.
+bda	ibm-pc:memory:0040:0016	3	ok	MEMORY.LST 347-349: keyclick volume, Size: BYTE, Range: 00h-7Fh.
+bda	ibm-pc:memory:0040:0016	4	ok	bios.h 47: a uint16_t at 0x415, so the byte at 0x416 is its high half.
+bda	ibm-pc:memory:0040:0016	closed layout 343	ok	MEMORY.LST 343: the section separator line.
+bda	ibm-pc:memory:0040:0016	closed layout 346	ok	MEMORY.LST 346: the section separator line.
+bda	ibm-pc:memory:0040:0017	1	ok	MEMORY.LST 351-352: keyboard status flags 1, Size: BYTE.
+bda	ibm-pc:memory:0040:0017	2	ok	MEMORY.LST 355-360: bits 7 to 4 of the bitfields.
+bda	ibm-pc:memory:0040:0017	3	ok	MEMORY.LST 361-364: bits 3 to 0 of the bitfields.
+bda	ibm-pc:memory:0040:0017	4	ok	bios.h 50-59: 0x417 and the eight bit defines of the same meaning.
+bda	ibm-pc:memory:0040:0017	closed see-also 353	ok	MEMORY.LST 353: SeeAlso line.
+bda	ibm-pc:memory:0040:0017	closed see-also 365	ok	MEMORY.LST 365: SeeAlso line.
+bda	ibm-pc:memory:0040:0018	1	ok	MEMORY.LST 367-368: keyboard status flags 2, Size: BYTE.
+bda	ibm-pc:memory:0040:0018	2	ok	MEMORY.LST 371-376: bits 7 to 4 of the bitfields.
+bda	ibm-pc:memory:0040:0018	3	ok	MEMORY.LST 377-380: bits 3 to 0 of the bitfields.
+bda	ibm-pc:memory:0040:0018	4	ok	bios.h 61-69: 0x418 and the eight bit defines, pause active at bit 3.
+bda	ibm-pc:memory:0040:0018	closed see-also 369	ok	MEMORY.LST 369: SeeAlso line.
+bda	ibm-pc:memory:0040:0018	closed see-also 381	ok	MEMORY.LST 381: SeeAlso line.
+bda	ibm-pc:memory:0040:0019	1	ok	MEMORY.LST 383-385: holds the current value of an Alt-NNN keypad sequence.
+bda	ibm-pc:memory:0040:0019	2	ok	MEMORY.LST 385-387: when Alt is released and the byte non-zero, the character goes to the buffer.
+bda	ibm-pc:memory:0040:0019	3	ok	bios.h 71: BIOS_KEYBOARD_TOKEN is 0x419, the Alt+Numpad work area.
+bda	ibm-pc:memory:0040:0019	closed see-also 388	ok	MEMORY.LST 388: SeeAlso line.
+bda	ibm-pc:memory:0040:001A	1	ok	MEMORY.LST 390-391: pointer to next character in the keyboard buffer, Size: WORD.
+bda	ibm-pc:memory:0040:001A	2	ok	bios.h 72: BIOS_KEYBOARD_BUFFER_HEAD is 0x41a, uint16_t.
+bda	ibm-pc:memory:0040:001A	closed see-also 392	ok	MEMORY.LST 392: SeeAlso line.
+bda	ibm-pc:memory:0040:001C	1	ok	MEMORY.LST 394-395: pointer to the first free slot in the keyboard buffer, Size: WORD.
+bda	ibm-pc:memory:0040:001C	2	ok	bios.h 73: BIOS_KEYBOARD_BUFFER_TAIL is 0x41c, uint16_t.
+bda	ibm-pc:memory:0040:001C	closed see-also 396-397	ok	MEMORY.LST 396-397: two SeeAlso lines.
+bda	ibm-pc:memory:0040:001E	1	ok	MEMORY.LST 399-400: the default keyboard circular buffer, Size: 16 WORDs.
+bda	ibm-pc:memory:0040:001E	2	ok	bios.h 74: BIOS_KEYBOARD_BUFFER is 0x41e, uint16_t[16].
+bda	ibm-pc:memory:0040:001E	closed see-also 401-402	ok	MEMORY.LST 401-402: two SeeAlso lines.
+bda	ibm-pc:memory:0040:003E	1	ok	MEMORY.LST 404-405: diskette recalibrate status, Size: BYTE.
+bda	ibm-pc:memory:0040:003E	2	ok	MEMORY.LST 408-411: bit 7 hardware interrupt occurred, bits 6-4 reserved.
+bda	ibm-pc:memory:0040:003E	3	ok	MEMORY.LST 412-415: bits 3 and 2 PC,XT only, then bits 1 and 0.
+bda	ibm-pc:memory:0040:003E	4	ok	bios.h 75: BIOS_DRIVE_ACTIVE is 0x43e, floppy calibration status.
+bda	ibm-pc:memory:0040:003E	closed see-also 406	ok	MEMORY.LST 406: SeeAlso line.
+bda	ibm-pc:memory:0040:003F	1	ok	MEMORY.LST 417-418: diskette motor status, Size: BYTE.
+bda	ibm-pc:memory:0040:003F	2	ok	MEMORY.LST 421-424: bit 7 write or format, bit 6 reserved.
+bda	ibm-pc:memory:0040:003F	3	ok	MEMORY.LST 425-429: bits 5-4 drive selected, bits 3 to 0 motor on.
+bda	ibm-pc:memory:0040:003F	4	ok	bios.h 76: BIOS_DRIVE_RUNNING is 0x43f, floppy motor status.
+bda	ibm-pc:memory:0040:003F	closed see-also 419	ok	MEMORY.LST 419: SeeAlso line.
+bda	ibm-pc:memory:0040:0040	1	ok	MEMORY.LST 431-433: motor turn-off timeout count, Size: BYTE.
+bda	ibm-pc:memory:0040:0040	2	ok	MEMORY.LST 434-436: INT 08 decrements on every clock tick and forces the motor off at zero.
+bda	ibm-pc:memory:0040:0040	3	over	(each tick and the motor-off call are outside 6428-6431) true around: dosbox-x:src/ints/bios.cpp:6319, 6432-6435
+bda	ibm-pc:memory:0040:0040	4	ok	bios.h 77: BIOS_DISK_MOTOR_TIMEOUT is 0x440, floppy motor timeout.
+bda	ibm-pc:memory:0040:0040	closed see-also 437	ok	MEMORY.LST 437: SeeAlso line.
+bda	ibm-pc:memory:0040:0041	1	ok	MEMORY.LST 439-440: diskette last operation status, Size: BYTE.
+bda	ibm-pc:memory:0040:0041	2	ok	MEMORY.LST 443-448: bits 7 to 5, then 4-0 error reason.
+bda	ibm-pc:memory:0040:0041	3	ok	MEMORY.LST 449-453: error reasons 00h to 04h.
+bda	ibm-pc:memory:0040:0041	4	ok	MEMORY.LST 454-458: error reasons 06h, 08h, 09h, 0Ch, 10h.
+bda	ibm-pc:memory:0040:0041	5	ok	MEMORY.LST 459-464: the 30h to AAh values that differ from the bitfield.
+bda	ibm-pc:memory:0040:0041	6	ok	bios.h 78: BIOS_DISK_STATUS is 0x441, floppy drive status.
+bda	ibm-pc:memory:0040:0041	closed see-also 441	ok	MEMORY.LST 441: SeeAlso line.
+bda	ibm-pc:memory:0040:0042	1	ok	MEMORY.LST 466-467: floppy/hard drive status and command bytes, Size: 7 BYTEs.
+bda	ibm-pc:memory:0040:0042	2	ok	MEMORY.LST 470-471: XT command byte, AT precompensation cylinder / 4.
+bda	ibm-pc:memory:0040:0042	3	ok	MEMORY.LST 472-473: XT drive bit 5 and head bits 3-0, AT sector count.
+bda	ibm-pc:memory:0040:0042	4	ok	MEMORY.LST 474-475: XT high track bits and start sector minus one, AT starting sector.
+bda	ibm-pc:memory:0040:0042	5	ok	MEMORY.LST 476: low byte of track number.
+bda	ibm-pc:memory:0040:0042	6	ok	MEMORY.LST 477-478: XT sector count, AT high bits of track number.
+bda	ibm-pc:memory:0040:0042	7	ok	MEMORY.LST 479-485: XT control byte, AT bits 7 to 0.
+bda	ibm-pc:memory:0040:0042	8	ok	MEMORY.LST 486-487: XT INT 13h subfunction, AT command byte.
+bda	ibm-pc:memory:0040:0042	9	ok	MEMORY.LST 490-491: the same 0040h:0042h as disk controller status register 0.
+bda	ibm-pc:memory:0040:0042	10	ok	MEMORY.LST 496-500: bits 7-6 interrupt code and its four values.
+bda	ibm-pc:memory:0040:0042	11	ok	MEMORY.LST 501-505: bits 5 to 2, then 1-0 selected drive.
+bda	ibm-pc:memory:0040:0042	12	ok	bios.h 79: BIOS_FLOPPY_CONTROLLER_STAT_CMD_REGS is 0x442, uint8_t[7].
+bda	ibm-pc:memory:0040:0042	closed see-also 468	ok	MEMORY.LST 468: SeeAlso line.
+bda	ibm-pc:memory:0040:0042	closed see-also 488	ok	MEMORY.LST 488: SeeAlso line.
+bda	ibm-pc:memory:0040:0042	closed layout 489	ok	MEMORY.LST 489: the section separator line.
+bda	ibm-pc:memory:0040:0042	closed see-also 492	ok	MEMORY.LST 492: SeeAlso line.
+bda	ibm-pc:memory:0040:0042	closed see-also 506	ok	MEMORY.LST 506: SeeAlso line.
+bda	ibm-pc:memory:0040:0043	1	ok	MEMORY.LST 508-509: diskette controller status register 1, Size: BYTE.
+bda	ibm-pc:memory:0040:0043	2	ok	MEMORY.LST 512-517: bits 7 to 4 of the bitfields.
+bda	ibm-pc:memory:0040:0043	3	ok	MEMORY.LST 518-521: bits 3 to 0 of the bitfields.
+bda	ibm-pc:memory:0040:0043	4	ok	bios.h 79: a uint8_t[7] at 0x442, so 0x443 is its second byte.
+bda	ibm-pc:memory:0040:0043	closed layout 507	ok	MEMORY.LST 507: the section separator line.
+bda	ibm-pc:memory:0040:0043	closed see-also 510	ok	MEMORY.LST 510: SeeAlso line.
+bda	ibm-pc:memory:0040:0043	closed see-also 522	ok	MEMORY.LST 522: SeeAlso line.
+bda	ibm-pc:memory:0040:0044	1	ok	MEMORY.LST 524-525: diskette controller status register 2, Size: BYTE.
+bda	ibm-pc:memory:0040:0044	2	ok	MEMORY.LST 528-533: bits 7 to 4 of the bitfields.
+bda	ibm-pc:memory:0040:0044	3	ok	MEMORY.LST 534-537: bits 3 to 0 of the bitfields.
+bda	ibm-pc:memory:0040:0044	4	ok	bios.h 79: a uint8_t[7] at 0x442, so 0x444 is its third byte.
+bda	ibm-pc:memory:0040:0044	closed layout 523	ok	MEMORY.LST 523: the section separator line.
+bda	ibm-pc:memory:0040:0044	closed see-also 526	ok	MEMORY.LST 526: SeeAlso line.
+bda	ibm-pc:memory:0040:0044	closed see-also 538	ok	MEMORY.LST 538: SeeAlso line.
+bda	ibm-pc:memory:0040:0049	1	ok	MEMORY.LST 540-541: current video mode, Size: BYTE.
+bda	ibm-pc:memory:0040:0049	2	ok	bios.h 80: BIOS_VIDEO_MODE is 0x449, the current INT 10h mode.
+bda	ibm-pc:memory:0040:0049	closed see-also 542	ok	MEMORY.LST 542: SeeAlso line.
+bda	ibm-pc:memory:0040:004A	1	ok	MEMORY.LST 544-545: columns on screen, Size: WORD.
+bda	ibm-pc:memory:0040:004A	2	ok	bios.h 81: BIOS_SCREEN_COLUMNS is 0x44a, uint16_t.
+bda	ibm-pc:memory:0040:004A	closed see-also 546	ok	MEMORY.LST 546: SeeAlso line.
+bda	ibm-pc:memory:0040:004C	1	ok	MEMORY.LST 548-549: page (regen buffer) size in bytes, Size: WORD.
+bda	ibm-pc:memory:0040:004C	2	ok	bios.h 82: BIOS_VIDEO_MEMORY_USED is 0x44c, uint16_t.
+bda	ibm-pc:memory:0040:004C	closed see-also 550	ok	MEMORY.LST 550: SeeAlso line.
+bda	ibm-pc:memory:0040:004E	1	ok	MEMORY.LST 552-553: current page start address in the regen buffer, Size: WORD.
+bda	ibm-pc:memory:0040:004E	2	ok	bios.h 83: BIOS_VIDEO_MEMORY_ADDRESS is 0x44e, uint16_t.
+bda	ibm-pc:memory:0040:004E	closed see-also 554	ok	MEMORY.LST 554: SeeAlso line.

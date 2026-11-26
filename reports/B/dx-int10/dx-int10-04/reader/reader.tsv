@@ -1,0 +1,203 @@
+dictionary	entry	row	verdict	evidence
+int10	ibm-pc:call:0x10/0x51	S	ok	1011's comment names the case Save/Read JFONT pattern and 1013 switches on AL for the two variants
+int10	ibm-pc:call:0x10/0x51	O	ok	1098-1101 are the default that logs the unmatched AL and sets reg_al=0x1
+int10	ibm-pc:call:0x10/0x51	P	ok	74, 1011, 1013 show switch(reg_ah), case 0x51, switch(reg_al)
+int10	ibm-pc:call:0x10/0x51	1	ok	1012 is the first statement of the case, breaking on CRTBIOSMode()==0x01 with its comment naming US mode
+int10	ibm-pc:call:0x10/0x51	2	ok	1098-1101 default logs the unmatched AL and sets reg_al=0x1
+int10	ibm-pc:call:0x10/0x51/0x00	1	over	7514-7515 say REGISTER EXTERNAL CHARACTER and AX = 5100h, not pattern (true around: rbil61:INTERRUP.A 7519)
+int10	ibm-pc:call:0x10/0x51/0x00	2	ok	7516 says BH = character width in bits (10h)
+int10	ibm-pc:call:0x10/0x51/0x00	3	over	7517 says BL = character height (10h) with no unit; in bits is in neither it nor the region
+int10	ibm-pc:call:0x10/0x51/0x00	4	ok	7518 says DX = character code
+int10	ibm-pc:call:0x10/0x51/0x00	4b	ok	7518 gives DH = F0h-F3h and DL = 40h-7Eh,80h-FCh
+int10	ibm-pc:call:0x10/0x51/0x00	5	ok	7519 says ES:BP -> character bitmap
+int10	ibm-pc:call:0x10/0x51/0x00	6	ok	7520 says AL = status (00h successful, 01h failed)
+int10	ibm-pc:call:0x10/0x51/0x00	P	over	the sentence's case 0x51 is line 1011, which the quote 74, 1013, 1022 does not include (true around: dosbox-x:src/ints/int10.cpp 1011)
+int10	ibm-pc:call:0x10/0x51/0x00	7	over	32 bytes is not in 1034-1038, which hold no loop bound; the 16 iterations are at 1032 (true around: dosbox-x:src/ints/int10.cpp 1032)
+int10	ibm-pc:call:0x10/0x51/0x00	8	over	16 by 16 is at 1031 and 32 bytes needs the 16 iterations at 1032, neither quoted (true around: dosbox-x:src/ints/int10.cpp 1031-1032)
+int10	ibm-pc:call:0x10/0x51/0x00	4c	ok	whole case 1022-1045 reads chr=reg_dx at 1027 and indexes chr*32 with no DX range test
+int10	ibm-pc:call:0x10/0x51/0x00	agrees dosbox-x 5	ok	1025-1026 take es and reg_bp into buf_es/buf_bp and 1035-1038 read through them, showing ES:BP as the source buffer
+int10	ibm-pc:call:0x10/0x51/0x00	agrees dosbox-x 6	ok	1032-1043 store reg_al=0x00 on the width/height path and 0x01 on the else
+int10	ibm-pc:call:0x10/0x51/0x00	agrees dosbox-x 2	agrees-no	place 1031-1042 tests w_chr but never cites 1028 where reg_bh is read, so read alone it does not name BH
+int10	ibm-pc:call:0x10/0x51/0x00	agrees dosbox-x 3	agrees-no	place 1031-1042 tests h_chr but never cites 1029 where reg_bl is read, so read alone it does not name BL
+int10	ibm-pc:call:0x10/0x51/0x00	agrees dosbox-x 4	ok	1027 reads reg_dx into chr and 1036 indexes with it, the input the row names
+int10	ibm-pc:call:0x10/0x51/0x01	1	over	7523-7524 say READ CHARACTER and AX = 5101h, not pattern or into a buffer (true around: rbil61:INTERRUP.A 7528)
+int10	ibm-pc:call:0x10/0x51/0x01	2	ok	7525 says BH = character width in bits
+int10	ibm-pc:call:0x10/0x51/0x01	3	over	7526 says BL = character height with no unit; in bits is not in it or the region
+int10	ibm-pc:call:0x10/0x51/0x01	4	ok	7527 says DX = character code
+int10	ibm-pc:call:0x10/0x51/0x01	4b	ok	7527 gives DH = 00h if 8-bit character
+int10	ibm-pc:call:0x10/0x51/0x01	5	ok	7528 says ES:BP -> buffer for character bitmap
+int10	ibm-pc:call:0x10/0x51/0x01	6	ok	7529 says AL = status (00h successful, 01h failed)
+int10	ibm-pc:call:0x10/0x51/0x01	P	over	the sentence's case 0x51 is line 1011, which the quote 74, 1013, 1054 does not include (true around: dosbox-x:src/ints/int10.cpp 1011)
+int10	ibm-pc:call:0x10/0x51/0x01	7	over	the width 8 of 8 by is at 1063, outside the quote 1067-1078 (true around: dosbox-x:src/ints/int10.cpp 1063)
+int10	ibm-pc:call:0x10/0x51/0x01	8	ok	1084 tests w_chr==16 && h_chr==16 and 1086-1091 read the dbcs_16 table's two bytes per line
+int10	ibm-pc:call:0x10/0x51/0x01	9	ok	1079-1081 default and 1094-1095 else set reg_al=0x01 and store nothing else
+int10	ibm-pc:call:0x10/0x51/0x01	4c	ok	whole case 1054-1097 reads chr=reg_dx at 1059 and indexes with it, no DH test
+int10	ibm-pc:call:0x10/0x51/0x01	agrees dosbox-x 2	agrees-no	place 1063-1074 tests w_chr but never cites 1060 where reg_bh is read, so read alone it does not name BH
+int10	ibm-pc:call:0x10/0x51/0x01	agrees dosbox-x 3	agrees-no	place 1063-1074 tests h_chr but never cites 1061 where reg_bl is read, so read alone it does not name BL
+int10	ibm-pc:call:0x10/0x51/0x01	agrees dosbox-x 5	agrees-no	1089-1091 write through buf_es/buf_bp but never cite 1057-1058 where they are set from ES:BP
+int10	ibm-pc:call:0x10/0x51/0x01	agrees dosbox-x 6	ok	1064 sets reg_al=0x00 and 1080, 1095 set 0x01 on the failure paths
+int10	ibm-pc:call:0x10/0x51/0x01	agrees dosbox-x 4	ok	1059 reads reg_dx into chr and 1069 indexes with it, the input the row names
+int10	ibm-pc:call:0x10/0x52	S	ok	1104's comment names Set/Read of the virtual text ram buffer and 1107 switches on AL
+int10	ibm-pc:call:0x10/0x52	O	ok	1129-1131 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x52	P	ok	74, 1104, 1107 show switch(reg_ah), case 0x52, switch(reg_al)
+int10	ibm-pc:call:0x10/0x52	1	ok	1105 is the first statement, breaking on CRTBIOSMode()==0x01 with its comment naming US mode
+int10	ibm-pc:call:0x10/0x52	2	ok	1129-1131 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x52/0x00	1	ok	7532-7533 give SET VIRTUAL TEXT RAM BUFFER for AX PC and AX = 5200h
+int10	ibm-pc:call:0x10/0x52/0x00	2	ok	7534 says BX = segment of buffer
+int10	ibm-pc:call:0x10/0x52/0x00	3	ok	7535 says Return: nothing
+int10	ibm-pc:call:0x10/0x52/0x00	P	over	the sentence's case 0x52 is line 1104, which the quote 74, 1107, 1108 does not include (true around: dosbox-x:src/ints/int10.cpp 1104)
+int10	ibm-pc:call:0x10/0x52/0x00	4	over	a nonzero buffer is the if/else at 1110-1111, outside the quote 1112-1118 (true around: dosbox-x:src/ints/int10.cpp 1110-1111)
+int10	ibm-pc:call:0x10/0x52/0x00	agrees dosbox-x 2	ok	1110 stores 0 when reg_bx==0 and 1114 stores reg_bx into the VTRAM segment field
+int10	ibm-pc:call:0x10/0x52/0x00	unfollowed dosbox-x 3	unfollowed-no	SetVTRAMChar at 1118 is a video-RAM fill; no return to the guest goes through it, and 1112-1118 store no guest register, which is what row 3 needs
+int10	ibm-pc:call:0x10/0x52/0x01	1	over	7538-7539 say GET VIRTUAL TEXT RAM BUFFER and AX = 5201h, not the segment (true around: rbil61:INTERRUP.A 7540)
+int10	ibm-pc:call:0x10/0x52/0x01	2	ok	7540 says Return: BX = segment of buffer or 0000h if failed
+int10	ibm-pc:call:0x10/0x52/0x01	P	over	the sentence's case 0x52 is line 1104, which the quote 74, 1107, 1122 does not include (true around: dosbox-x:src/ints/int10.cpp 1104)
+int10	ibm-pc:call:0x10/0x52/0x01	3	ok	1124-1126 read the stored word and set reg_bx to it or 0, unchanged
+int10	ibm-pc:call:0x10/0x52/0x01	agrees dosbox-x 2	ok	1125-1126 set reg_bx=0 when the stored word is zero and reg_bx=the stored segment otherwise, the two halves of row 2
+int10	ibm-pc:call:0x10/0x82	S	over	the quoted 1134-1141 and 1156 do not name the AX CRT BIOS; the AX CRT BIOS test is at 1154 (true around: dosbox-x:src/ints/int10.cpp 1154)
+int10	ibm-pc:call:0x10/0x82	O	ok	1168-1170 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x82	P	ok	74, 1134, 1156 show switch(reg_ah), case 0x82, switch(reg_al)
+int10	ibm-pc:call:0x10/0x82	1	ok	1135-1141 show the J3 test, AL==0, the J3_SCROLL read into AL and the 0x01 store for BL 0 or 1
+int10	ibm-pc:call:0x10/0x82	2	over	On a J3 machine is the condition at 1135, outside the quote 1142-1152 (true around: dosbox-x:src/ints/int10.cpp 1135)
+int10	ibm-pc:call:0x10/0x82	3	over	1154 breaks on CRTBIOSMode()==0x01, which its own comment calls US mode; no cited line ties that to a machine neither J3 nor Japanese (true around: dosbox-x:src/ints/int10.cpp 1135, 1154)
+int10	ibm-pc:call:0x10/0x82	4	ok	1168-1170 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x82/0x00	1	ok	9077-9078 give GET/SET SCROLL MODE for AX PC and AX = 8200h
+int10	ibm-pc:call:0x10/0x82/0x00	2	ok	9079-9080 give BL = new scroll mode or FFh to get current mode, 00h dynamic 01h software
+int10	ibm-pc:call:0x10/0x82/0x00	3	ok	9081 gives AL = scroll mode (current if BL=FFh, previous otherwise)
+int10	ibm-pc:call:0x10/0x82/0x00	P	over	the sentence's case 0x82 is line 1134, which the quote 74, 1156, 1157 does not include (true around: dosbox-x:src/ints/int10.cpp 1134)
+int10	ibm-pc:call:0x10/0x82/0x00	4	ok	1162-1165 read the status byte, return bit 0, or in reg_bl&0x01 and write the byte back, keeping its other bits
+int10	ibm-pc:call:0x10/0x82/0x00	5	ok	1156 switches on AL and 1168-1170 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x82/0x00	agrees dosbox-x 2	ok	1158-1165 branch on reg_bl==0xff to read and otherwise store reg_bl&0x01
+int10	ibm-pc:call:0x10/0x82/0x00	agrees dosbox-x 3	agrees-no	place 1159 alone never cites 1158 where BL==FFh picks the current-mode read; the previous-mode half is only 1163's comment
+int10	ibm-pc:call:0x10/0x83	S	over	the quoted 1173-1183 do not name the AX CRT BIOS; its test is at 1181 (true around: dosbox-x:src/ints/int10.cpp 1181)
+int10	ibm-pc:call:0x10/0x83	O	ok	1192-1194 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x83	P	ok	74, 1173, 1183 show switch(reg_ah), case 0x83, switch(reg_al)
+int10	ibm-pc:call:0x10/0x83	1	ok	1174-1179 show the J3 test, reg_ax=0, reg_bx=0 and the break
+int10	ibm-pc:call:0x10/0x83	2	wrong	1174 if (J3_IsJapanese()) is the case's first test; 1181 is the second
+int10	ibm-pc:call:0x10/0x83	3	ok	1192-1194 default logs and breaks without setting a register
+int10	ibm-pc:call:0x10/0x83/0x00	1	ok	9084-9085 give GET VIDEO RAM ADDRESS for AX PC and AX = 8300h
+int10	ibm-pc:call:0x10/0x83/0x00	2	ok	9086 says Return: AX = offset of video RAM
+int10	ibm-pc:call:0x10/0x83/0x00	3	ok	9087 says ES:BX -> virtual text RAM buffer
+int10	ibm-pc:call:0x10/0x83/0x00	P	over	the sentence's case 0x83 is line 1173, which the quote 74, 1183, 1184 does not include (true around: dosbox-x:src/ints/int10.cpp 1173)
+int10	ibm-pc:call:0x10/0x83/0x00	4	ok	1186-1189 show RealMakeSeg(es,...), which returns RealMake(SegValue(es),off) and leaves es, and reg_bx=vtram_seg<<4
+int10	ibm-pc:call:0x10/0x83/0x00	agrees dosbox-x 2	ok	1186 stores CurMode->pstart into reg_ax, the video start the row names
+int10	ibm-pc:call:0x10/0x85	S	over	the comment at 1199 says Get attr; kanji comes from GetKanjiAttr() at 1200, not quoted (true around: dosbox-x:src/ints/int10.cpp 1200)
+int10	ibm-pc:call:0x10/0x85	O	ok	1198-1200 show the J3 test and reg_al = GetKanjiAttr()
+int10	ibm-pc:call:0x10/0x85	1	ok	whole case 1197-1202 does nothing outside the J3 branch
+int10	ibm-pc:call:0x10/0x85	P	ok	74 and 1197 show switch(reg_ah) and case 0x85
+int10	ibm-pc:call:0x10/0x88	S	over	the quoted lines name the gaiji font table but answering its address is 1206-1207, not quoted (true around: dosbox-x:src/ints/int10.cpp 1206-1207)
+int10	ibm-pc:call:0x10/0x88	O	ok	1204-1207 show the J3 test, reg_bx=0 and SegSet16(es, GetGaijiSeg())
+int10	ibm-pc:call:0x10/0x88	1	ok	whole case 1203-1209 does nothing outside the J3 branch
+int10	ibm-pc:call:0x10/0x88	P	ok	74 and 1203 show switch(reg_ah) and case 0x88
+int10	ibm-pc:call:0x10/0xDB	S	ok	1210-1211 show the case label and the comment ETen call as the only naming in the case
+int10	ibm-pc:call:0x10/0xDB	O	ok	1210-1213 hold two comments and a break, doing nothing
+int10	ibm-pc:call:0x10/0xDB	P	ok	74 and 1210 show switch(reg_ah) and case 0xdb
+int10	ibm-pc:call:0x10/0xF0	1	ok	756-758 give READ ONE REGISTER, AH = F0h and BL = register number
+int10	ibm-pc:call:0x10/0xF0	2	ok	758 says BL = register number
+int10	ibm-pc:call:0x10/0xF0	3	ok	759 says BH = 00h
+int10	ibm-pc:call:0x10/0xF0	4	ok	760 says DX = group index (see #00223)
+int10	ibm-pc:call:0x10/0xF0	5	ok	761 says Return: BL = data
+int10	ibm-pc:call:0x10/0xF0	6	ok	762-763 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF0	6b	ok	763-766 say software virtualization of write-only registers on an EGA so multiple programs coexist without clobbering display settings
+int10	ibm-pc:call:0x10/0xF0	7	ok	770-780 give 00h CRTC, 08h Sequencer, 10h Graphics Controller, 18h Attribute Controller and the single registers 20h, 28h, 30h, 38h
+int10	ibm-pc:call:0x10/0xF0	P	ok	74 and 1214-1215 show case 0xf0 and the call INT10_EGA_RIL_ReadRegister(reg_bl, reg_dx)
+int10	ibm-pc:call:0x10/0xF0	8	ok	231-237 show the single-register read of port and the group write of bl to port then read of port+1
+int10	ibm-pc:call:0x10/0xF0	3b	ok	the whole function 227-240 takes only bl and dx; bh is never read
+int10	ibm-pc:call:0x10/0xF0	unfollowed dosbox-x 2	unfollowed-no	235 IO_Write(port,bl) shows bl written to the port as the register number, so the row is established there
+int10	ibm-pc:call:0x10/0xF0	unfollowed dosbox-x 4	ok	230 hands dx to EGA_RIL, an engine the table does not follow; what it makes of the group index is not shown
+int10	ibm-pc:call:0x10/0xF0	agrees dosbox-x 5	ok	232 and 236 assign bl from the port reads, the data the row returns
+int10	ibm-pc:call:0x10/0xF1	1	ok	790-791 give WRITE ONE REGISTER and AH = F1h
+int10	ibm-pc:call:0x10/0xF1	2	ok	792 says DX = group index (see #00223)
+int10	ibm-pc:call:0x10/0xF1	3	ok	793-794 say if single register, BL = value to write
+int10	ibm-pc:call:0x10/0xF1	4	ok	795-797 say otherwise BL = register number and BH = value to write
+int10	ibm-pc:call:0x10/0xF1	5	ok	798 says Return: BL = data
+int10	ibm-pc:call:0x10/0xF1	6	ok	799-800 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF1	P	ok	74 and 1217-1218 show case 0xf1 and the call INT10_EGA_RIL_WriteRegister(reg_bl, reg_bh, reg_dx)
+int10	ibm-pc:call:0x10/0xF1	7	ok	246-247 show the single-register branch writing bl to the port and leaving bl unchanged
+int10	ibm-pc:call:0x10/0xF1	unfollowed dosbox-x 2	ok	245 hands dx to EGA_RIL, an engine the table does not follow; what it makes of the group index is not shown
+int10	ibm-pc:call:0x10/0xF1	unfollowed dosbox-x 3	unfollowed-no	247 IO_Write(port,bl) shows bl written to the port as the value to write, so the row is established there
+int10	ibm-pc:call:0x10/0xF1	unfollowed dosbox-x 4	unfollowed-no	251 and 254 write only bl; bh is written at 252 and 255, which the closure does not cite, and the bl write shows the BL half
+int10	ibm-pc:call:0x10/0xF1	agrees dosbox-x 5	ok	246-257 set bl=bh at 257 and leave the single-register bl holding the written value, so BL is the data returned
+int10	ibm-pc:call:0x10/0xF2	1	ok	812-813 give READ REGISTER RANGE and AH = F2h
+int10	ibm-pc:call:0x10/0xF2	2	ok	814 says CH = starting register number
+int10	ibm-pc:call:0x10/0xF2	3	ok	815 says CL = number of registers (>1)
+int10	ibm-pc:call:0x10/0xF2	4	ok	816 gives DX = group index (00h,08h,10h,18h)
+int10	ibm-pc:call:0x10/0xF2	5	ok	817 says ES:BX -> buffer, CL bytes
+int10	ibm-pc:call:0x10/0xF2	6	ok	818 says Return: nothing
+int10	ibm-pc:call:0x10/0xF2	7	ok	819-820 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF2	P	ok	74 and 1220-1221 show case 0xf2 and the call with reg_ch, reg_cl, reg_dx, SegPhys(es)+reg_bx
+int10	ibm-pc:call:0x10/0xF2	8	over	that DX 20h-38h leave regs at 0 is EGA_RIL's initialisation at 189-191, which the quote 209-219 and 266-268 does not include (true around: dosbox-x:src/ints/int10_misc.cpp 189-191)
+int10	ibm-pc:call:0x10/0xF2	9	ok	269 and 277 show the else that logs an error for ch>=regs with no read
+int10	ibm-pc:call:0x10/0xF2	10	ok	270 clamps cl to regs-ch when ch+cl overruns regs
+int10	ibm-pc:call:0x10/0xF2	unfollowed dosbox-x 2	unfollowed-no	273 IO_Write(port,ch+i) shows ch as the starting register number written to the index port, so the row is established there
+int10	ibm-pc:call:0x10/0xF2	agrees dosbox-x 3	ok	271-274 loop i<cl and read one register per iteration, the count the row names
+int10	ibm-pc:call:0x10/0xF2	unfollowed dosbox-x 4	ok	265 hands dx to EGA_RIL, an engine the table does not follow; what it makes of the group index is not shown
+int10	ibm-pc:call:0x10/0xF2	agrees dosbox-x 5	agrees-no	place 274 writes to an uncited dst and never cites 1221 nor the cl loop at 271, so read alone it names neither ES:BX nor CL bytes
+int10	ibm-pc:call:0x10/0xF2	unfollowed dosbox-x 6	unfollowed-no	276 is a port read, not the path a return to the guest would take; the body 266-277 stores no guest register, which is what row 6 needs
+int10	ibm-pc:call:0x10/0xF3	1	ok	830-831 give WRITE REGISTER RANGE and AH = F3h
+int10	ibm-pc:call:0x10/0xF3	2	ok	832 says CH = starting register
+int10	ibm-pc:call:0x10/0xF3	3	ok	833 says CL = number of registers (>1)
+int10	ibm-pc:call:0x10/0xF3	4	ok	834 gives DX = group index (00h,08h,10h,18h)
+int10	ibm-pc:call:0x10/0xF3	5	ok	835 says ES:BX -> buffer, CL bytes
+int10	ibm-pc:call:0x10/0xF3	6	ok	836 says Return: nothing
+int10	ibm-pc:call:0x10/0xF3	7	ok	837-838 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF3	P	ok	74 and 1223-1224 show case 0xf3 and the call with reg_ch, reg_cl, reg_dx, SegPhys(es)+reg_bx
+int10	ibm-pc:call:0x10/0xF3	8	over	that regs==0 is a single-register port is EGA_RIL's initialisation at 189-191, which the quote 285-287 does not include (true around: dosbox-x:src/ints/int10_misc.cpp 189-191)
+int10	ibm-pc:call:0x10/0xF3	9	ok	288-297 show the clamp at 289 and the loops writing each register of cl
+int10	ibm-pc:call:0x10/0xF3	10	ok	288 and 302 show the else that logs an error for ch>=regs with no write
+int10	ibm-pc:call:0x10/0xF3	unfollowed dosbox-x 4	ok	284 hands dx to EGA_RIL, an engine the table does not follow; what it makes of the group index is not shown
+int10	ibm-pc:call:0x10/0xF3	unfollowed dosbox-x 2	unfollowed-no	298 IO_Write(port,ch+i) shows ch as the starting register number written to the index port, so the row is established there
+int10	ibm-pc:call:0x10/0xF3	unfollowed dosbox-x 3	unfollowed-no	298 writes the register number and never mentions cl; the count is the loop bound at 292 and 297, not cited
+int10	ibm-pc:call:0x10/0xF3	unfollowed dosbox-x 5	unfollowed-no	299 reads one byte of src but never cites 1224 where ES:BX becomes src, nor the cl loop at 292 and 297, so the row is not shown there
+int10	ibm-pc:call:0x10/0xF3	unfollowed dosbox-x 6	unfollowed-no	294 is a port write of a buffer byte, not the path a return to the guest would take; the body 283-303 stores no guest register
+int10	ibm-pc:call:0x10/0xF4	1	ok	848-849 give READ REGISTER SET and AH = F4h
+int10	ibm-pc:call:0x10/0xF4	2	ok	850 says CX = number of registers to read (>1)
+int10	ibm-pc:call:0x10/0xF4	3	ok	851 says ES:BX -> table of register records (see #00224)
+int10	ibm-pc:call:0x10/0xF4	4	ok	852 says Return: register values in table filled in
+int10	ibm-pc:call:0x10/0xF4	5	ok	853-854 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF4	6	ok	857-859 and 870-871 give 00h WORD group index, 02h BYTE register number, 03h BYTE register value
+int10	ibm-pc:call:0x10/0xF4	7	ok	860-871 give 00h CRTC, 08h Sequencer, 10h Graphics Controller, 18h Attribute Controller and the single registers 20h, 28h, 30h, 38h
+int10	ibm-pc:call:0x10/0xF4	P	ok	74 and 1226-1227 show case 0xf4 and the call with reg_cx, SegPhys(es)+reg_bx
+int10	ibm-pc:call:0x10/0xF4	agrees dosbox-x 2	ok	313-317 loop i<cx, each iteration reading one register record, the count the row names
+int10	ibm-pc:call:0x10/0xF4	agrees dosbox-x 3	agrees-no	314-316 use tbl but never cite 1227 where ES:BX becomes tbl, so read alone they do not name ES:BX
+int10	ibm-pc:call:0x10/0xF4	agrees dosbox-x 4	ok	316 writes vl into tbl+3, the record's value byte, the fill the row names
+int10	ibm-pc:call:0x10/0xF5	1	ok	880-881 give WRITE REGISTER SET and AH = F5h
+int10	ibm-pc:call:0x10/0xF5	2	ok	882 says CX = number of registers to write (>1)
+int10	ibm-pc:call:0x10/0xF5	3	ok	883 says ES:BX -> table of records (see #00224)
+int10	ibm-pc:call:0x10/0xF5	4	ok	884 says Return: nothing
+int10	ibm-pc:call:0x10/0xF5	5	ok	885-886 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xF5	P	ok	74 and 1229-1230 show case 0xf5 and the call with reg_cx, SegPhys(es)+reg_bx
+int10	ibm-pc:call:0x10/0xF5	6	ok	325 and 341 show the i<cx loop and tbl+=4, four bytes a record
+int10	ibm-pc:call:0x10/0xF5	7	ok	327-338 show the value byte read from tbl+3 written to the port after the register number when regs is not 0
+int10	ibm-pc:call:0x10/0xF5	unfollowed dosbox-x 2	unfollowed-no	329 is one port write in the regs==0 branch and mentions no cx; the count is the loop bound at 325 and the records are the body 327-341
+int10	ibm-pc:call:0x10/0xF5	unfollowed dosbox-x 3	unfollowed-no	326 reads the record's group word but never cites 1230 where ES:BX becomes tbl, so read alone it does not name ES:BX
+int10	ibm-pc:call:0x10/0xF5	unfollowed dosbox-x 4	unfollowed-no	338 is a port write, not the path a return to the guest would take; the body 324-342 stores no guest register
+int10	ibm-pc:call:0x10/0xFA	1	ok	936-938 give INTERROGATE DRIVER, AH = FAh and BX = 0000h
+int10	ibm-pc:call:0x10/0xFA	2	ok	938 says BX = 0000h
+int10	ibm-pc:call:0x10/0xFA	3	ok	939 says Return: BX = 0000h if RIL driver not present
+int10	ibm-pc:call:0x10/0xFA	4	ok	940-942 say ES:BX -> EGA Register Interface version number, byte 0 major and byte 1 minor
+int10	ibm-pc:call:0x10/0xFA	5	ok	943-944 name EGA.SYS, the Microsoft Mouse driver, the OS/2 compatibility box and others
+int10	ibm-pc:call:0x10/0xFA	P	wrong	the sentence says no call to a helper of its own, but 1233 calls INT10_EGA_RIL_GetVersionPt()
+int10	ibm-pc:call:0x10/0xFA	7	ok	183-187 and 1235 show the fixed RealMake(0xc000,0x30) pointer and its comment that checks test bx!=0 only
+int10	ibm-pc:call:0x10/0xFA	2b	ok	whole case 1232-1237 never reads reg_bx; it only assigns it
+int10	ibm-pc:call:0x10/0xFA	3b	over	the case alone cannot show BX is never 0; GetVersionPt returning offset 0x30 is at int10_misc.cpp 186 (true around: dosbox-x:src/ints/int10_misc.cpp 183-187)
+int10	ibm-pc:call:0x10/0xFE	1	ok	955-956 give TopView - GET SHADOW BUFFER and AH = FEh
+int10	ibm-pc:call:0x10/0xFE	2	ok	957-959 give the assumed buffer with B800h, B000h and A000h, RSIS only on A000h
+int10	ibm-pc:call:0x10/0xFE	3	ok	960 says Return: ES:DI -> actual video buffer for calling process
+int10	ibm-pc:call:0x10/0xFE	4	ok	961-965 say the address lets programs be multitasked and memory managers move video memory
+int10	ibm-pc:call:0x10/0xFE	5	ok	966-968 say ES:DI is returned unchanged with no multitasker or RSIS environment
+int10	ibm-pc:call:0x10/0xFE	6	ok	969-970 say for display pages other than 0 use AH=05h and AH=0Fh to determine whether a page exists
+int10	ibm-pc:call:0x10/0xFE	P	ok	74 and 1238 show switch(reg_ah) and case 0xfe
+int10	ibm-pc:call:0x10/0xFE	7	ok	1239-1242 show the DOS/V CJK branch setting reg_di=0 and SegSet16(es, GetTextSeg())
+int10	ibm-pc:call:0x10/0xFE	2b	ok	whole case 1238-1243 never reads reg_di or es; it only assigns them
+int10	ibm-pc:call:0x10/0xFE	unfollowed dosbox-x 5	unfollowed-no	the whole case 1238-1243 has no else and stores ES:DI only inside the engine condition, so ES:DI unchanged is established; 1239 is not where the answer goes through
+int10	ibm-pc:call:0x10/0xFF	1	ok	977-978 give UPDATE SCREEN FROM SHADOW BUFFER and AH = FFh
+int10	ibm-pc:call:0x10/0xFF	2	ok	979 says CX = number of consecutive changed characters
+int10	ibm-pc:call:0x10/0xFF	3	ok	980 says ES:DI -> first changed character in shadow buffer
+int10	ibm-pc:call:0x10/0xFF	4	ok	981 says Return: nothing
+int10	ibm-pc:call:0x10/0xFF	5	ok	982 says avoid CX=0000h
+int10	ibm-pc:call:0x10/0xFF	P	over	inside a DOS/V CJK video mode is the condition at 1245 within the case, not a condition on reaching case 0xff at 1244
+int10	ibm-pc:call:0x10/0xFF	6	ok	1247-1249 show the else branch logging once and doing nothing else
+int10	ibm-pc:call:0x10/0xFF	7	over	the characters' source is WriteCharTopView's body (seg = GetTextSeg() at int10_char.cpp 991), not the cited call (true around: dosbox-x:src/ints/int10_char.cpp 990-998)
+int10	ibm-pc:call:0x10/0xFF	agrees dosbox-x 2	ok	1246 hands reg_cx to WriteCharTopView as the count, the input the row names
+int10	ibm-pc:call:0x10/0xFF	unfollowed dosbox-x 4	unfollowed-no	WriteCharTopView at 1246 writes screen memory, not a register; the whole case 1244-1251 stores no guest register, so nothing returned is established

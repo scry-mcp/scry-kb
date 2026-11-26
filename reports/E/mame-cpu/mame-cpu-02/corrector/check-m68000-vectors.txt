@@ -1,0 +1,36 @@
+m68000:vector:0: rows 13, quotes 23, items 58, open 0, owed elsewhere 0, faults 0
+m68000:vector:2: rows 9, quotes 11, items 52, open 0, owed elsewhere 0, faults 0
+m68000:vector:3: rows 10, quotes 19, items 61, open 0, owed elsewhere 0, faults 0
+m68000:vector:4: rows 6, quotes 9, items 33, open 0, owed elsewhere 0, faults 0
+m68000:vector:5: rows 5, quotes 13, items 47, open 0, owed elsewhere 0, faults 0
+m68000:vector:6: rows 2, quotes 6, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:7: rows 4, quotes 8, items 12, open 0, owed elsewhere 0, faults 0
+m68000:vector:8: rows 10, quotes 16, items 122, open 0, owed elsewhere 0, faults 0
+m68000:vector:9: rows 7, quotes 9, items 41, open 0, owed elsewhere 0, faults 0
+m68000:vector:10: rows 3, quotes 5, items 9, open 0, owed elsewhere 0, faults 0
+m68000:vector:11: rows 4, quotes 9, items 35, open 0, owed elsewhere 0, faults 0
+m68000:vector:25: rows 3, quotes 6, items 15, open 0, owed elsewhere 0, faults 0
+m68000:vector:26: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:27: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:28: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:29: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:30: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:31: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+m68000:vector:32: rows 8, quotes 10, items 35, open 0, owed elsewhere 0, faults 0
+m68000:vector:33: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:34: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:35: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:36: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:37: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:38: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:39: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:40: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:41: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:42: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:43: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:44: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:45: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:46: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+m68000:vector:47: rows 2, quotes 5, items 4, open 0, owed elsewhere 0, faults 0
+official: official lines 111, owned by an entry 111, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 34, items 622, open 0, faults 0

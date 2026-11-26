@@ -1,0 +1,579 @@
+int21	ibm-pc:call:0x21/0x71	1	over	3338 says only "INT 21 - Windows95 - LONG FILENAME FUNCTIONS"; AH=71h is 3339 and "DOS 7+" is inferred from 3369 (true around: rbil61:INTERRUP.H 3339,3369)
+int21	ibm-pc:call:0x21/0x71	2a	ok	3340 and 3342-3347 list exactly the six functions named
+int21	ibm-pc:call:0x21/0x71	2b	ok	3348-3359 give all those; the sentence omits only A9h (3358), which has its own entry
+int21	ibm-pc:call:0x21/0x71	2c	ok	3341 "0Dh reset drive"
+int21	ibm-pc:call:0x21/0x71	3	ok	3360-3362 CF set, AX error code, 7100h if unsupported
+int21	ibm-pc:call:0x21/0x71	4	ok	3363-3364 CF clear if successful, other registers as old function
+int21	ibm-pc:call:0x21/0x71	5	ok	3365 says just that, hedge "should" kept
+int21	ibm-pc:call:0x21/0x71	6	ok	3366-3368 search handle to 714Fh, 71A1h terminates
+int21	ibm-pc:call:0x21/0x71	7	ok	3369-3370 carry flag set on call for pre-v7.00 compatibility, "should" kept
+int21	ibm-pc:call:0x21/0x71	8	ok	3209-3213 condition, reg_ax=2 and CALLBACK_SCF(true); the UTF-8 reason is the comment on 3209, and dos_utf8names.cpp:308 returns false only in UTF-8 mode on an invalid name
+int21	ibm-pc:call:0x21/0x71	9	over	3266-3270 show the default but not that AL=0Dh has no case of its own (true around: dosbox-x:src/dos/dos.cpp 3214-3271, the switch has no 0x0d)
+int21	ibm-pc:call:0x21/0x71	agrees dosbox-x 3	ok	3203-3206 and 3266-3270 set reg_ax=0x7100 with CF when not supported
+int21	ibm-pc:call:0x21/0x71	unfollowed dosbox-x 2a	ok	calls go to DOS_Int21_7139..7147, shared entries of this dictionary
+int21	ibm-pc:call:0x21/0x71	unfollowed dosbox-x 2b	ok	calls go to DOS_Int21_714e..71aa, shared entries
+int21	ibm-pc:call:0x21/0x71	unfollowed dosbox-x 4	ok	the success path is inside the sub-entries' bodies, not shown here
+int21	ibm-pc:call:0x21/0x71	closed rbil61:INTERRUP.H 3337	ok	the INT 21 header separator line
+int21	ibm-pc:call:0x21/0x71	closed rbil61:INTERRUP.H 3339	ok	"AH = 71h" is the key line
+int21	ibm-pc:call:0x21/0x71	closed rbil61:INTERRUP.H 3371-3390	ok	DR-DOS LONGNAME.EXE, 4DOS and RxDOS versions
+int21	ibm-pc:call:0x21/0x71	closed rbil61:INTERRUP.H 3391-3392	ok	SeeAlso lines
+int21	ibm-pc:call:0x21/0x71	closed dosbox-x:src/dos/dos.cpp 3208	ok	#if !defined(OSFREE) is a build line
+int21	ibm-pc:call:0x21/0x71	closed dosbox-x:src/dos/dos.cpp 3214-3271	ok	the switch(reg_al) whole has no 0x0d case, which is what row 9 relies on
+int21	ibm-pc:call:0x21/0x71	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x71	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah) is the key line
+int21	ibm-pc:call:0x21/0x71/0x39	1	over	3414 gives MAKE DIRECTORY only; "from an ASCIZ long name" is 3416 (true around: rbil61:INTERRUP.H 3416)
+int21	ibm-pc:call:0x21/0x71/0x39	2	ok	3416 says exactly that
+int21	ibm-pc:call:0x21/0x71/0x39	3	ok	3418-3420 CF set, AX error code, 7100h unsupported
+int21	ibm-pc:call:0x21/0x71/0x39	4	ok	3421-3422 the note on pre-v7.00 compatibility
+int21	ibm-pc:call:0x21/0x71/0x39	5	ok	3417 CF clear if successful
+int21	ibm-pc:call:0x21/0x71/0x39	6	over	5392-5397 show copy, quotes and strip; "before making the directory" needs the DOS_MakeDir call at 5398, not cited (true around: dosbox-x:src/dos/dos.cpp 5398)
+int21	ibm-pc:call:0x21/0x71/0x39	agrees dosbox-x 2	ok	5392 reads SegPhys(ds)+reg_dx into name1
+int21	ibm-pc:call:0x21/0x71/0x39	agrees dosbox-x 1	agrees-no	5398-5400 show the call DOS_MakeDir(name1) and the success reporting; the directory is made in DOS_MakeDir's body, held by the shared entry ibm-pc:call:0x21/0x39 (callee decision shared), and no line of it is cited
+int21	ibm-pc:call:0x21/0x71/0x39	agrees dosbox-x 5	ok	5398-5400 CALLBACK_SCF(false) in the success branch
+int21	ibm-pc:call:0x21/0x71/0x39	agrees dosbox-x 3	ok	5401-5404 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x39	closed rbil61:INTERRUP.H 3413	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x39	closed rbil61:INTERRUP.H 3415	ok	"AX = 7139h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x39	closed rbil61:INTERRUP.H 3423	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x39	closed dosbox-x:src/dos/dos.cpp 397	ok	dos.errorcode=code in DOS_SetError, a shared setter, not this call's body
+int21	ibm-pc:call:0x21/0x71/0x39	closed dosbox-x:src/dos/dos.cpp 3073	ok	dos.errorcode = 2 is in another case of the handler (code page), not this call's path
+int21	ibm-pc:call:0x21/0x71/0x39	closed dosbox-x:src/dos/dos.cpp 5669	ok	dos.errorcode=error is in the long-file-name find body, not this call's
+int21	ibm-pc:call:0x21/0x71/0x3A	1	over	3425 gives REMOVE DIRECTORY only; "from an ASCIZ long name" is 3427 (true around: rbil61:INTERRUP.H 3427)
+int21	ibm-pc:call:0x21/0x71/0x3A	2	ok	3427 says exactly that
+int21	ibm-pc:call:0x21/0x71/0x3A	3	ok	3429-3431
+int21	ibm-pc:call:0x21/0x71/0x3A	4	ok	3432-3433
+int21	ibm-pc:call:0x21/0x71/0x3A	5	ok	3428
+int21	ibm-pc:call:0x21/0x71/0x3A	6	over	5411-5416 show copy, quotes and strip; "before the call" needs the DOS_RemoveDir call at 5417, not cited (true around: dosbox-x:src/dos/dos.cpp 5417)
+int21	ibm-pc:call:0x21/0x71/0x3A	agrees dosbox-x 2	ok	5411 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0x3A	agrees dosbox-x 1	agrees-no	5417-5419 show the call DOS_RemoveDir(name1) and the success reporting; the removal is in DOS_RemoveDir's body, the shared entry ibm-pc:call:0x21/0x3A, and no line of it is cited
+int21	ibm-pc:call:0x21/0x71/0x3A	agrees dosbox-x 5	ok	5417-5419 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x3A	agrees dosbox-x 3	ok	5420-5422 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x3A	closed rbil61:INTERRUP.H 3424	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x3A	closed rbil61:INTERRUP.H 3426	ok	"AX = 713Ah" is the key line
+int21	ibm-pc:call:0x21/0x71/0x3A	closed rbil61:INTERRUP.H 3434	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x3A	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x3A	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x3A	closed dosbox-x:src/dos/dos.cpp 5669	ok	the find call's store
+int21	ibm-pc:call:0x21/0x71/0x3B	1	over	3436 gives CHANGE DIRECTORY only; "to an ASCIZ long name" is 3438 (true around: rbil61:INTERRUP.H 3438)
+int21	ibm-pc:call:0x21/0x71/0x3B	2	ok	3438 says exactly that
+int21	ibm-pc:call:0x21/0x71/0x3B	3	ok	3440-3442
+int21	ibm-pc:call:0x21/0x71/0x3B	4	ok	3443-3444
+int21	ibm-pc:call:0x21/0x71/0x3B	5	ok	3439
+int21	ibm-pc:call:0x21/0x71/0x3B	6	over	5431-5436 show copy, quotes and strip; "before the call" needs the DOS_ChangeDir call at 5437, not cited (true around: dosbox-x:src/dos/dos.cpp 5437)
+int21	ibm-pc:call:0x21/0x71/0x3B	agrees dosbox-x 2	ok	5431 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0x3B	agrees dosbox-x 1	agrees-no	5437-5439 show the call DOS_ChangeDir(name1) and the success reporting; the change happens in DOS_ChangeDir's body, the shared entry ibm-pc:call:0x21/0x3B, and no line of it is cited
+int21	ibm-pc:call:0x21/0x71/0x3B	agrees dosbox-x 5	ok	5437-5439 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x3B	agrees dosbox-x 3	ok	5440-5442 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x3B	closed rbil61:INTERRUP.H 3435	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x3B	closed rbil61:INTERRUP.H 3437	ok	"AX = 713Bh" is the key line
+int21	ibm-pc:call:0x21/0x71/0x3B	closed rbil61:INTERRUP.H 3445	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x3B	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x3B	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x3B	closed dosbox-x:src/dos/dos.cpp 5669	ok	the find call's store
+int21	ibm-pc:call:0x21/0x71/0x41	1	over	3447 gives DELETE FILE only; "given by an ASCIZ long name" is 3449 (true around: rbil61:INTERRUP.H 3449)
+int21	ibm-pc:call:0x21/0x71/0x41	2	ok	3449
+int21	ibm-pc:call:0x21/0x71/0x41	3	ok	3450-3454 both halves of SI
+int21	ibm-pc:call:0x21/0x71/0x41	4	ok	3455-3456
+int21	ibm-pc:call:0x21/0x71/0x41	5	ok	3458-3460
+int21	ibm-pc:call:0x21/0x71/0x41	6	ok	3457
+int21	ibm-pc:call:0x21/0x71/0x41	7	ok	3461-3462
+int21	ibm-pc:call:0x21/0x71/0x41	8	ok	5450-5461 are the body: copy from reg_dx, DOS_UnlinkFile, no read of reg_si/reg_cl/reg_ch
+int21	ibm-pc:call:0x21/0x71/0x41	9	over	5456 alone shows the call takes only name1; the negation that CL and CH reach nothing needs the whole body (true around: dosbox-x:src/dos/dos.cpp 5448-5463)
+int21	ibm-pc:call:0x21/0x71/0x41	10	over	5450-5455 show copy, quotes and strip; "before deleting" needs the DOS_UnlinkFile call at 5456, not cited (true around: dosbox-x:src/dos/dos.cpp 5456)
+int21	ibm-pc:call:0x21/0x71/0x41	agrees dosbox-x 2	ok	5450 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0x41	agrees dosbox-x 1	agrees-no	5456-5458 show the call DOS_UnlinkFile(name1) and the success reporting; the deletion is in DOS_UnlinkFile's body, the shared entry ibm-pc:call:0x21/0x41, and no line of it is cited
+int21	ibm-pc:call:0x21/0x71/0x41	agrees dosbox-x 6	ok	5456-5458 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x41	agrees dosbox-x 5	ok	5459-5461 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x41	closed rbil61:INTERRUP.H 3446	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x41	closed rbil61:INTERRUP.H 3448	ok	"AX = 7141h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x41	closed rbil61:INTERRUP.H 3463	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x41	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x41	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x41	closed dosbox-x:src/dos/dos.cpp 5669	ok	the find call's store
+int21	ibm-pc:call:0x21/0x71/0x43	1	over	3465 gives EXTENDED GET/SET FILE ATTRIBUTES only; "times" and "physical size of a compressed file" are 3473-3492 (true around: rbil61:INTERRUP.H 3473-3492)
+int21	ibm-pc:call:0x21/0x71/0x43	2	ok	3467
+int21	ibm-pc:call:0x21/0x71/0x43	3a	ok	3468-3472 both actions
+int21	ibm-pc:call:0x21/0x71/0x43	3a2	ok	3473-3474
+int21	ibm-pc:call:0x21/0x71/0x43	3b	ok	3475-3482
+int21	ibm-pc:call:0x21/0x71/0x43	3c	ok	3483-3492
+int21	ibm-pc:call:0x21/0x71/0x43	4	ok	3494-3496
+int21	ibm-pc:call:0x21/0x71/0x43	5	ok	3493
+int21	ibm-pc:call:0x21/0x71/0x43	6	ok	3497-3498
+int21	ibm-pc:call:0x21/0x71/0x43	7	over	5469-5474 show copy, quotes and strip; "before acting" needs the switch at 5475, not cited (true around: dosbox-x:src/dos/dos.cpp 5475)
+int21	ibm-pc:call:0x21/0x71/0x43	8	over	5576-5577 show the default and E_Exit, not that a BL above 8 reaches it; that needs the case list of the switch (true around: dosbox-x:src/dos/dos.cpp 5475-5578)
+int21	ibm-pc:call:0x21/0x71/0x43	9	ok	5500-5501 set AX and DX to 0 before the call, 5508 clears CF, and 5504-5507 only store the size under WIN32, so on this build it never reaches them
+int21	ibm-pc:call:0x21/0x71/0x43	10	vs	setting a time is what doc row 3b (3475-3477) and row 3c (3485-3487) speak of, so this is a differs naming that row, not an extra; a build where the branch returns CF set is an observable answer
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 2	ok	5469 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 3a	agrees-no	the BL=0 half is shown (5479 accessor fills attr_val, 5480 stores CX); the BL=1 half only calls DOS_SetFileAttr(name1,reg_cx), an engine callee the table does not follow, so the setting is not established; that half needs an unfollowed
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 3b	agrees-no	BL=3 and BL=4 are shown, but the BL=5 branch sets the access date from DI and also the access time of day from CX (5533, 5536 pass &time for 0x05), which 3481-3482 and the row do not say: it does more than the row
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 3c	agrees-no	BL=7 and BL=8 are shown, but 5562-5563 also store the access time in CX for BL=6, while 3484 and the row give only DI for 06h: it does more than the row
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 4	ok	5483-5485 CALLBACK_SCF(true) and reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x71/0x43	agrees dosbox-x 5	ok	5481-5482 and 5567-5568 reg_ax=0 with CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x43	closed rbil61:INTERRUP.H 3464	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x43	closed rbil61:INTERRUP.H 3466	ok	"AX = 7143h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x43	closed rbil61:INTERRUP.H 3499	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x43	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x43	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x43	closed dosbox-x:src/dos/dos.cpp 5669	ok	the find call's store
+int21	ibm-pc:call:0x21/0x71/0x43	closed dosbox-x:src/dos/dos.cpp 5475-5578	ok	the whole switch(reg_bl), no other arm beyond 0x08
+int21	ibm-pc:call:0x21/0x71/0x47	1	over	3501 gives GET CURRENT DIRECTORY only; "of a drive" and "as an ASCIZ path" are 3503-3504 (true around: rbil61:INTERRUP.H 3503-3504)
+int21	ibm-pc:call:0x21/0x71/0x47	2	ok	3503
+int21	ibm-pc:call:0x21/0x71/0x47	3	ok	3504
+int21	ibm-pc:call:0x21/0x71/0x47	4	ok	3506-3508
+int21	ibm-pc:call:0x21/0x71/0x47	5	ok	3505
+int21	ibm-pc:call:0x21/0x71/0x47	6	ok	3509-3513 all three clauses
+int21	ibm-pc:call:0x21/0x71/0x47	7	over	3514-3515 say "the value indicated by AX=71A0h", not that the value is the maximum path (true around: rbil61:INTERRUP.H 3738, DX = maximum length of path)
+int21	ibm-pc:call:0x21/0x71/0x47	8	ok	3516-3517
+int21	ibm-pc:call:0x21/0x71/0x47	9	ok	5585-5589 StoreCommandTail, the get, the write and RestoreCommandTail, in that order; its on should be does, not in DL
+int21	ibm-pc:call:0x21/0x71/0x47	10	vs	row 7 is advice to the caller (an is row, owes no verdict) and the line only shows the handler writes strlen+1 bytes it was given; nothing there departs from a buffer the caller was told to size, so the differs shows no difference
+int21	ibm-pc:call:0x21/0x71/0x47	agrees dosbox-x 2	ok	5587 hands reg_dl to DOS_GetCurrentDir
+int21	ibm-pc:call:0x21/0x71/0x47	agrees dosbox-x 3	ok	5588 DOS_LFN_NameWrite (writes) into SegPhys(ds)+reg_si
+int21	ibm-pc:call:0x21/0x71/0x47	agrees dosbox-x 4	ok	5592-5594 reg_ax=dos.errorcode, CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x47	agrees dosbox-x 5	ok	5590-5591 reg_ax=0, CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x47	unfollowed dosbox-x 6	ok	the path's content comes from DOS_GetCurrentDir, an engine callee
+int21	ibm-pc:call:0x21/0x71/0x47	closed rbil61:INTERRUP.H 3500	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x47	closed rbil61:INTERRUP.H 3502	ok	"AX = 7147h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x47	closed rbil61:INTERRUP.H 3518	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x47	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x47	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x47	closed dosbox-x:src/dos/dos.cpp 5669	ok	the find call's store
+int21	ibm-pc:call:0x21/0x71/0x4E	1	over	3520 gives FIND FIRST MATCHING FILE only; "ASCIZ long filespec" is 3526 (true around: rbil61:INTERRUP.H 3526)
+int21	ibm-pc:call:0x21/0x71/0x4E	2	ok	3522-3523
+int21	ibm-pc:call:0x21/0x71/0x4E	3	ok	3524
+int21	ibm-pc:call:0x21/0x71/0x4E	4	ok	3525 with 3542-3547
+int21	ibm-pc:call:0x21/0x71/0x4E	5	ok	3526
+int21	ibm-pc:call:0x21/0x71/0x4E	6	ok	3527 the FindData record the call fills
+int21	ibm-pc:call:0x21/0x71/0x4E	7	ok	3528-3530
+int21	ibm-pc:call:0x21/0x71/0x4E	8	ok	3531-3533
+int21	ibm-pc:call:0x21/0x71/0x4E	9	ok	3534-3535 say "only available when IFSMgr is running, not under bare MS-DOS 7"
+int21	ibm-pc:call:0x21/0x71/0x4E	10	ok	3536-3537
+int21	ibm-pc:call:0x21/0x71/0x4E	11	ok	3538-3539
+int21	ibm-pc:call:0x21/0x71/0x4E	12	over	5603-5608 show copy, quotes and strip; "before the search" needs the DOS_FindFirst call at 5629, not cited (true around: dosbox-x:src/dos/dos.cpp 5629)
+int21	ibm-pc:call:0x21/0x71/0x4E	13	over	5622-5626 show only the full-table branch: that the handle is a PSP file slot wrapping a device is 5643-5658, and 0x04 is DOSERR_TOO_MANY_OPEN_FILES (include/dos_inc.h:449), neither cited
+int21	ibm-pc:call:0x21/0x71/0x4E	14	over	5629-5640 show DOS_FindFirst called by the emulator; "returns its result" is the success branch that writes the record and sets AX/CX at 5641-5667, not cited
+int21	ibm-pc:call:0x21/0x71/0x4E	agrees dosbox-x 5	agrees-no	5603 shows only the DS:DX half; that both * and *.* match is inside DOS_FindFirst (shared to 0x21/0x4E) and the trailing \* -> .* rewrite at 5627-5628, neither cited
+int21	ibm-pc:call:0x21/0x71/0x4E	unfollowed dosbox-x 2	ok	5630 hands reg_cx to DOS_FindFirst, shared to entry 0x21/0x4E
+int21	ibm-pc:call:0x21/0x71/0x4E	unfollowed dosbox-x 3	ok	same call, attribute mask not followed
+int21	ibm-pc:call:0x21/0x71/0x4E	agrees dosbox-x 4	ok	5665 hands reg_si to GetFindData
+int21	ibm-pc:call:0x21/0x71/0x4E	agrees dosbox-x 6	ok	5665 MEM_BlockWrite (writes) of the record to SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0x4E	agrees dosbox-x 7	agrees-no	AX=handle is shown at 5661; CX is reg_cx=c, and that c is the Unicode conversion flag value is DOS_DTA::GetFindData (src/dos/dos_classes.cpp 604-606), not cited
+int21	ibm-pc:call:0x21/0x71/0x4E	agrees dosbox-x 8	ok	5668-5671 reg_ax=dos.errorcode, CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x4E	closed rbil61:INTERRUP.H 3519	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x4E	closed rbil61:INTERRUP.H 3521	ok	"AX = 714Eh" is the key line
+int21	ibm-pc:call:0x21/0x71/0x4E	closed rbil61:INTERRUP.H 3540	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x4E	closed rbil61:INTERRUP.H 3549-3573	ok	the FindData record layout and the Unicode flag bitfields, closed as layout
+int21	ibm-pc:call:0x21/0x71/0x4E	closed dosbox-x:src/dos/dos.cpp 5609-5667	ok	the body from the SFN path check to the success branch
+int21	ibm-pc:call:0x21/0x71/0x4E	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x4E	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x4E	closed dosbox-x:src/dos/dos.cpp 5669	wrong	5669 is dos.errorcode=error in this call's own else branch (5668-5673) and is already cited by the agrees on row 8; the reason "not by this one" is false here
+int21	ibm-pc:call:0x21/0x71/0x4F	1	over	3575 gives FIND NEXT MATCHING FILE only; "Continue the search started by AX=714Eh" is 3577 (true around: rbil61:INTERRUP.H 3577)
+int21	ibm-pc:call:0x21/0x71/0x4F	2	ok	3577
+int21	ibm-pc:call:0x21/0x71/0x4F	3	ok	3578
+int21	ibm-pc:call:0x21/0x71/0x4F	4	ok	3579
+int21	ibm-pc:call:0x21/0x71/0x4F	5	ok	3580-3583 all three clauses
+int21	ibm-pc:call:0x21/0x71/0x4F	6	ok	3584-3586
+int21	ibm-pc:call:0x21/0x71/0x4F	7	ok	3587-3588
+int21	ibm-pc:call:0x21/0x71/0x4F	8	ok	3589-3590
+int21	ibm-pc:call:0x21/0x71/0x4F	9	vs	official 3581-3582 speak of exactly this (AH = 4Fh undocumented, AL becomes the low byte of the handle), so it is an extra whose subject an official line speaks of; it restates row 5
+int21	ibm-pc:call:0x21/0x71/0x4F	10	over	5687 shows the call to DOS_FindNext only; "returns its result" is the success branch at 5688-5694, not cited
+int21	ibm-pc:call:0x21/0x71/0x4F	11	over	5681-5685 show DOSERR_INVALID_HANDLE and the return before the search; the numeric 0x06 is include/dos_inc.h:451, not cited
+int21	ibm-pc:call:0x21/0x71/0x4F	agrees dosbox-x 3	ok	5691 hands reg_si to GetFindData
+int21	ibm-pc:call:0x21/0x71/0x4F	agrees dosbox-x 4	ok	5691 MEM_BlockWrite to SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0x4F	agrees dosbox-x 5	agrees-no	AH/AL are shown at 5694 (reg_ax=0x4f00+handle); CX is reg_cx=c, and that c is the Unicode conversion flag value is DOS_DTA::GetFindData (src/dos/dos_classes.cpp 604-606), not cited
+int21	ibm-pc:call:0x21/0x71/0x4F	agrees dosbox-x 6	ok	5681-5685 and 5695-5698 reg_ax error code with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x4F	unfollowed dosbox-x 2	ok	DOS_FindNext is an engine callee, and the handle it uses is set at 5686
+int21	ibm-pc:call:0x21/0x71/0x4F	closed rbil61:INTERRUP.H 3574	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x4F	closed rbil61:INTERRUP.H 3576	ok	"AX = 714Fh" is the key line
+int21	ibm-pc:call:0x21/0x71/0x4F	closed rbil61:INTERRUP.H 3591	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x4F	closed dosbox-x:src/dos/dos.cpp 5686-5700	ok	the body from the handle store to the reset of lfn_filefind_handle
+int21	ibm-pc:call:0x21/0x71/0x4F	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x4F	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x4F	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body (714e), not this call's
+int21	ibm-pc:call:0x21/0x71/0x56	1	over	3593 gives RENAME FILE only; directory, the two ASCIZ long names and "to another" are 3595-3596 (true around: rbil61:INTERRUP.H 3595-3596)
+int21	ibm-pc:call:0x21/0x71/0x56	2	ok	3595
+int21	ibm-pc:call:0x21/0x71/0x56	3	ok	3596
+int21	ibm-pc:call:0x21/0x71/0x56	4	ok	3598-3600
+int21	ibm-pc:call:0x21/0x71/0x56	5	ok	3597
+int21	ibm-pc:call:0x21/0x71/0x56	6	ok	3601-3602
+int21	ibm-pc:call:0x21/0x71/0x56	7	over	5705-5716 show both copies, quotes and strips; "before renaming" needs the DOS_Rename call at 5717, not cited (true around: dosbox-x:src/dos/dos.cpp 5717)
+int21	ibm-pc:call:0x21/0x71/0x56	agrees dosbox-x 2	ok	5705 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0x56	agrees dosbox-x 3	ok	5711 reads SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0x56	agrees dosbox-x 1	agrees-no	5717-5719 show the call DOS_Rename(name1,name2) and the success reporting; DOS_Rename is an engine callee the table does not follow, so the renaming is not established and that needs an unfollowed
+int21	ibm-pc:call:0x21/0x71/0x56	agrees dosbox-x 5	ok	5717-5719 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0x56	agrees dosbox-x 4	ok	5720-5723 reg_ax=dos.errorcode, CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x56	unfollowed dosbox-x 6	ok	DOS_Rename is engine, so the directory/disk rule was not established
+int21	ibm-pc:call:0x21/0x71/0x56	closed rbil61:INTERRUP.H 3592	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x56	closed rbil61:INTERRUP.H 3594	ok	"AX = 7156h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x56	closed rbil61:INTERRUP.H 3603	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x56	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x56	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x56	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x71/0x6C	1	over	3685 gives CREATE OR OPEN FILE only; "by ASCIZ long name" is 3690 and "the long filename form of AX=6C00h" is 3687,3701 (true around: rbil61:INTERRUP.H 3690,3701)
+int21	ibm-pc:call:0x21/0x71/0x6C	2	ok	3687 with 3710-3726: every bit named
+int21	ibm-pc:call:0x21/0x71/0x6C	3	ok	3688 CX = attributes
+int21	ibm-pc:call:0x21/0x71/0x6C	4	ok	3689 with 3703-3708, the pairs are in 3708
+int21	ibm-pc:call:0x21/0x71/0x6C	5	ok	3690
+int21	ibm-pc:call:0x21/0x71/0x6C	6	ok	3691
+int21	ibm-pc:call:0x21/0x71/0x6C	7	ok	3692-3697
+int21	ibm-pc:call:0x21/0x71/0x6C	8	ok	3698-3700
+int21	ibm-pc:call:0x21/0x71/0x6C	9	ok	5800 passes name1, reg_bx, reg_cx, reg_dx and the two output pointers: reg_di is not among the arguments
+int21	ibm-pc:call:0x21/0x71/0x6C	10	over	5794-5799 show the copy, quotes and strip; "before opening" needs the DOS_OpenFileExtended call at 5800, not cited (true around: dosbox-x:src/dos/dos.cpp 5800)
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 5	ok	5794 reads SegPhys(ds)+reg_si
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 2	ok	5800 hands reg_bx to DOS_OpenFileExtended
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 3	ok	5800 hands reg_cx to the extended open
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 4	ok	5800 hands reg_dx to the extended open
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 7	agrees-no	5801 shows CALLBACK_SCF(false) only; AX=CX's handle and the action taken are written by DOS_OpenFileExtended (engine), whose body sets 1, 3 and the handle (src/dos/dos_files.cpp 1431-1480), not cited
+int21	ibm-pc:call:0x21/0x71/0x6C	agrees dosbox-x 8	ok	5802-5805 reg_ax=dos.errorcode, CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0x6C	closed rbil61:INTERRUP.H 3684	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x6C	closed rbil61:INTERRUP.H 3686	ok	"AX = 716Ch" is the key line
+int21	ibm-pc:call:0x21/0x71/0x6C	closed rbil61:INTERRUP.H 3701	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x6C	closed rbil61:INTERRUP.H 3727	ok	SeeAlso line closing the bitfield block
+int21	ibm-pc:call:0x21/0x71/0x6C	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x6C	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x6C	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x71/0xA1	1	over	3758 gives "FindClose" - TERMINATE DIRECTORY SEARCH only; "started by AX=714Eh" is 3765-3766 (true around: rbil61:INTERRUP.H 3765-3766)
+int21	ibm-pc:call:0x21/0x71/0xA1	2	ok	3760
+int21	ibm-pc:call:0x21/0x71/0xA1	3	ok	3761
+int21	ibm-pc:call:0x21/0x71/0xA1	4	ok	3762-3764
+int21	ibm-pc:call:0x21/0x71/0xA1	5	ok	3765-3767
+int21	ibm-pc:call:0x21/0x71/0xA1	6	ok	3768-3769
+int21	ibm-pc:call:0x21/0x71/0xA1	7	over	5855-5859 show DOSERR_INVALID_HANDLE and the return before any release; the numeric 0x06 is include/dos_inc.h:451, not cited
+int21	ibm-pc:call:0x21/0x71/0xA1	8	ok	5860-5869 release the snapshot, the PSP slot and the file object in the emulator's own DOS
+int21	ibm-pc:call:0x21/0x71/0xA1	agrees dosbox-x 4	ok	5855-5859 reg_ax=DOSERR_INVALID_HANDLE with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0xA1	agrees dosbox-x 1	ok	5860-5869 DOS_CloseFindSnapshot and the slot release end the search
+int21	ibm-pc:call:0x21/0x71/0xA1	agrees dosbox-x 3	ok	5868-5869 reg_ax=0, CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0xA1	unfollowed dosbox-x 2	ok	DOS_CloseFindSnapshot is engine, and the handle it takes is reg_bx at 5853
+int21	ibm-pc:call:0x21/0x71/0xA1	closed rbil61:INTERRUP.H 3757	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA1	closed rbil61:INTERRUP.H 3759	ok	"AX = 71A1h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA1	closed rbil61:INTERRUP.H 3770	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA1	closed dosbox-x:src/dos/dos.cpp 5862-5867	ok	the slot lookup and release block, also inside the agrees on row 1
+int21	ibm-pc:call:0x21/0x71/0xA0	1	over	3729 gives GET VOLUME INFORMATION only; "file system name, flags and name and path limits" is 3732-3739 (true around: rbil61:INTERRUP.H 3732-3739)
+int21	ibm-pc:call:0x21/0x71/0xA0	2	ok	3731
+int21	ibm-pc:call:0x21/0x71/0xA0	3	ok	3732
+int21	ibm-pc:call:0x21/0x71/0xA0	4	ok	3733
+int21	ibm-pc:call:0x21/0x71/0xA0	5	ok	3734-3739 every register
+int21	ibm-pc:call:0x21/0x71/0xA0	6	ok	3740-3742
+int21	ibm-pc:call:0x21/0x71/0xA0	7	ok	3743-3744, hedge "should" kept
+int21	ibm-pc:call:0x21/0x71/0xA0	8	ok	3745
+int21	ibm-pc:call:0x21/0x71/0xA0	9	ok	5836-5842 give 0x4006, 0x00ff, 0x0104, AX=0, the conditional write and CF clear
+int21	ibm-pc:call:0x21/0x71/0xA0	10	ok	5833-5835 and 5843-5846 show the canonicalize call and its error branch
+int21	ibm-pc:call:0x21/0x71/0xA0	11	over	5836 shows the test alone; "only" needs the body 5833-5846 (no other use of reg_cx) and the 4-byte write is 5837, not cited
+int21	ibm-pc:call:0x21/0x71/0xA0	agrees dosbox-x 2	ok	5833 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0xA0	agrees dosbox-x 3	ok	5837 MEM_BlockWrite (writes) into SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0xA0	agrees dosbox-x 6	ok	5843-5846 reg_ax=dos.errorcode, CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0xA0	closed rbil61:INTERRUP.H 3728	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA0	closed rbil61:INTERRUP.H 3730	ok	"AX = 71A0h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA0	closed rbil61:INTERRUP.H 3746	ok	the Win95 SP1 CD-ROM bug line, closed as version
+int21	ibm-pc:call:0x21/0x71/0xA0	closed rbil61:INTERRUP.H 3747	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA0	closed rbil61:INTERRUP.H 3749-3756	ok	the volume flag bitfields, closed as layout
+int21	ibm-pc:call:0x21/0x71/0xA0	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0xA0	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0xA0	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x71/0xA6	1	over	3805 gives GET FILE INFO BY HANDLE only; "about an open file" is 3829-3830 (true around: rbil61:INTERRUP.H 3829-3830)
+int21	ibm-pc:call:0x21/0x71/0xA6	2	ok	3807
+int21	ibm-pc:call:0x21/0x71/0xA6	3	ok	3808
+int21	ibm-pc:call:0x21/0x71/0xA6	4	ok	3812-3814
+int21	ibm-pc:call:0x21/0x71/0xA6	5	ok	3810-3811
+int21	ibm-pc:call:0x21/0x71/0xA6	6	ok	3817-3828 give every field named
+int21	ibm-pc:call:0x21/0x71/0xA6	7	ok	3829-3831
+int21	ibm-pc:call:0x21/0x71/0xA6	8	over	5948-5951 show the serial, size, links and the handle in buf[48]; "identifies the file only in this session" needs the handle's origin, the Files index found at 5898-5900, not cited
+int21	ibm-pc:call:0x21/0x71/0xA6	9	over	5889 gives the 0x1234 default; that a drive may report its own serial is 5903-5912, and that st_nlink is the host's needs DOS_GetFileAttrEx at 5916, neither cited
+int21	ibm-pc:call:0x21/0x71/0xA6	agrees dosbox-x 3	ok	5952 MEM_BlockWrite to SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0xA6	agrees dosbox-x 4	ok	5892-5895 and 5955-5961 reg_ax error code with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0xA6	agrees dosbox-x 5	ok	5936-5954 fill buf and write it, then reg_ax=0 and CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x71/0xA6	agrees dosbox-x 2	ok	5890 reads reg_bx and maps that PSP entry to the file
+int21	ibm-pc:call:0x21/0x71/0xA6	closed rbil61:INTERRUP.H 3804	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA6	closed rbil61:INTERRUP.H 3806	ok	"AX = 71A6h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA6	closed rbil61:INTERRUP.H 3809	ok	a stray "CF set" line in the header block, not the return rows; key is the only reason left that fits
+int21	ibm-pc:call:0x21/0x71/0xA6	closed rbil61:INTERRUP.H 3815	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA6	closed dosbox-x:src/dos/dos.cpp 5888-5962	ok	the whole body
+int21	ibm-pc:call:0x21/0x71/0xA6	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0xA6	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0xA6	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x71/0xA7	1	over	3833 gives FILE TIME TO DOS TIME only; the other direction is the second header at 3850, not cited (true around: rbil61:INTERRUP.H 3850)
+int21	ibm-pc:call:0x21/0x71/0xA7	2	ok	3835-3840
+int21	ibm-pc:call:0x21/0x71/0xA7	3	ok	3852-3856
+int21	ibm-pc:call:0x21/0x71/0xA7	4	ok	3837-3840 and 3857-3858
+int21	ibm-pc:call:0x21/0x71/0xA7	5	ok	3841-3843 and 3859-3861
+int21	ibm-pc:call:0x21/0x71/0xA7	6	ok	3844-3845 and 3862-3863
+int21	ibm-pc:call:0x21/0x71/0xA7	7	ok	3846-3847
+int21	ibm-pc:call:0x21/0x71/0xA7	8	ok	6002-6003 default with the message naming the illegal call and reg_bl
+int21	ibm-pc:call:0x21/0x71/0xA7	9	ok	5973-5982 are the whole case: no range test, localtime null skips the packs, CF cleared
+int21	ibm-pc:call:0x21/0x71/0xA7	agrees dosbox-x 2	ok	5973 reads the QWORD at SegPhys(ds)+reg_si, 5977-5979 store CX, DX and BH
+int21	ibm-pc:call:0x21/0x71/0xA7	agrees dosbox-x 3	ok	5988-5993 read DX, CX and BH, 5996-5997 write the QWORD to SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0xA7	agrees dosbox-x 4	ok	5977-5982 and 5996-5999 do both halves and clear CF
+int21	ibm-pc:call:0x21/0x71/0xA7	agrees dosbox-x 6	ok	5974-5975 convert the 1601-based count to time_t and take localtime, which is UTC to local
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3832	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3834	ok	"AX = 71A7h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3848	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3849	ok	separator of the BL=01h section
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3850	ok	the BL=01h section header
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3851	ok	"AX = 71A7h" of the second section
+int21	ibm-pc:call:0x21/0x71/0xA7	closed rbil61:INTERRUP.H 3864	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA7	closed dosbox-x:src/dos/dos.cpp 5970-6004	ok	the whole switch(reg_bl) with its two cases and the default
+int21	ibm-pc:call:0x21/0x71/0xA8	1	over	3866 gives GENERATE SHORT FILENAME only; "from a long filename" is 3868 and "the filesystem's own algorithm" is 3881 (true around: rbil61:INTERRUP.H 3868,3881)
+int21	ibm-pc:call:0x21/0x71/0xA8	2	ok	3868
+int21	ibm-pc:call:0x21/0x71/0xA8	3	ok	3869
+int21	ibm-pc:call:0x21/0x71/0xA8	4	ok	3870-3872
+int21	ibm-pc:call:0x21/0x71/0xA8	5	ok	3873-3875 and 3885-3889
+int21	ibm-pc:call:0x21/0x71/0xA8	6	ok	3876-3877
+int21	ibm-pc:call:0x21/0x71/0xA8	7	ok	3878-3880
+int21	ibm-pc:call:0x21/0x71/0xA8	8	ok	3881-3882
+int21	ibm-pc:call:0x21/0x71/0xA8	9	ok	6009-6048 whole body: no reg_dl read, MEM_StrCopy of the bytes with no conversion
+int21	ibm-pc:call:0x21/0x71/0xA8	10	ok	6023 skips the invalid bytes and 6024 uppercases
+int21	ibm-pc:call:0x21/0x71/0xA8	11	vs	the note restates row 8 (6017-6028 add no numeric tail) and shows a truncation computed in the handler; that it is computed there is not an observable difference from "the same algorithm as the filesystem", and no name is shown where the two would differ
+int21	ibm-pc:call:0x21/0x71/0xA8	12	ok	6020 pads with blanks for format 0, 6029 inserts the dot for format 1
+int21	ibm-pc:call:0x21/0x71/0xA8	agrees dosbox-x 2	ok	6012 MEM_StrCopy from SegPhys(ds)+reg_si
+int21	ibm-pc:call:0x21/0x71/0xA8	agrees dosbox-x 3	ok	6041 MEM_BlockWrite to SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0xA8	agrees dosbox-x 4	ok	6041 writes 11 bytes for DH=0 and the dotted name for DH=1
+int21	ibm-pc:call:0x21/0x71/0xA8	agrees dosbox-x 6	ok	6041-6043 write the buffer and clear CF
+int21	ibm-pc:call:0x21/0x71/0xA8	agrees dosbox-x 7	ok	6044-6047 reg_ax=1 with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0xA8	closed rbil61:INTERRUP.H 3865	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA8	closed rbil61:INTERRUP.H 3867	ok	"AX = 71A8h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA8	closed rbil61:INTERRUP.H 3883	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA8	closed dosbox-x:src/dos/dos.cpp 6011-6047	ok	the whole body of the handler
+int21	ibm-pc:call:0x21/0x71/0xA9	1	over	3891 gives SERVER CREATE OR OPEN FILE only; "as a real-mode server" is 3907 and "the long filename form of AX=6C00h" is 3893,3908 (true around: rbil61:INTERRUP.H 3893,3907)
+int21	ibm-pc:call:0x21/0x71/0xA9	2	ok	3893
+int21	ibm-pc:call:0x21/0x71/0xA9	3	ok	3894
+int21	ibm-pc:call:0x21/0x71/0xA9	4	over	3895 says only "DX = action (see #01781)"; what the action does with an existing or missing file is the table at 3703-3708, not cited
+int21	ibm-pc:call:0x21/0x71/0xA9	5	ok	3896
+int21	ibm-pc:call:0x21/0x71/0xA9	6	ok	3897
+int21	ibm-pc:call:0x21/0x71/0xA9	7	ok	3898-3903
+int21	ibm-pc:call:0x21/0x71/0xA9	8	ok	3904-3906
+int21	ibm-pc:call:0x21/0x71/0xA9	9	ok	3907 "for use by real-mode servers only"
+int21	ibm-pc:call:0x21/0x71/0xA9	10	ok	3266-3270: the case sets 0x7100 and falls into default which sets 0x7100 and CF
+int21	ibm-pc:call:0x21/0x71/0xA9	11	vs	official 3904-3906 already say CF set with AX=0x7100h when unsupported, so the note's subject is spoken of; the "whatever BX, CX, DX, SI and DI hold" half is rows d2-d6
+int21	ibm-pc:call:0x21/0x71/0xA9	d2	ok	3266-3270 hold the whole path and read no reg_bx
+int21	ibm-pc:call:0x21/0x71/0xA9	d3	ok	same path, no reg_cx
+int21	ibm-pc:call:0x21/0x71/0xA9	d4	ok	same path, no reg_dx
+int21	ibm-pc:call:0x21/0x71/0xA9	d5	ok	same path, no SegPhys(ds)+reg_si
+int21	ibm-pc:call:0x21/0x71/0xA9	d6	ok	same path, no reg_di
+int21	ibm-pc:call:0x21/0x71/0xA9	d7	ok	no handle is stored, only reg_ax=0x7100 with CF
+int21	ibm-pc:call:0x21/0x71/0xA9	agrees dosbox-x 8	ok	3267-3270 reg_ax=0x7100 with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x71/0xA9	closed rbil61:INTERRUP.H 3890	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xA9	closed rbil61:INTERRUP.H 3892	ok	"AX = 71A9h" is the key line
+int21	ibm-pc:call:0x21/0x71/0xA9	closed rbil61:INTERRUP.H 3908	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 3268-3270	ok	the default block the case falls into
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah), the handler's key line
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 3203-3206	ok	the uselfn refusal, held by the parent 0x71 as its agrees on row 3
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 3209-3213	ok	the UTF-8 check, held by the parent 0x71 as note 8
+int21	ibm-pc:call:0x21/0x71/0xA9	closed dosbox-x:src/dos/dos.cpp 3214	ok	the parent's switch line; the parent already closes 3214-3271 as structure
+int21	ibm-pc:call:0x21/0x71/0xAA	1	over	3910 gives CREATE SUBST only; terminate and query are the sections at 3921 and 3933, not cited (true around: rbil61:INTERRUP.H 3921,3933)
+int21	ibm-pc:call:0x21/0x71/0xAA	2a	ok	3910-3918
+int21	ibm-pc:call:0x21/0x71/0xAA	2b	ok	3920-3928
+int21	ibm-pc:call:0x21/0x71/0xAA	2c	ok	3932-3942
+int21	ibm-pc:call:0x21/0x71/0xAA	3	ok	3913,3924,3936 with 3929-3930 and 3943
+int21	ibm-pc:call:0x21/0x71/0xAA	4	ok	3914 and 3937
+int21	ibm-pc:call:0x21/0x71/0xAA	5	ok	3915,3925,3938-3939
+int21	ibm-pc:call:0x21/0x71/0xAA	6	ok	the three error blocks
+int21	ibm-pc:call:0x21/0x71/0xAA	8	ok	6070-6075 build "X <path> -Q" and mount, 6093-6098 build "X -Q -U"
+int21	ibm-pc:call:0x21/0x71/0xAA	9	ok	6112-6114 return the local directory path, 6118 sets 3 with CF
+int21	ibm-pc:call:0x21/0x71/0xAA	3b	over	6063 shows the create branch and 6111 the query branch; the terminate branch's refusal is at 6088-6089, not cited
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 2a	agrees-no	6070-6078 show the drive from reg_bl and the mount, but the path is copied from DS:DX at 6067, not cited
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 4	agrees-no	6067 shows the BH=0 half only; the BH=2 half, the buffer written at 6114, is not cited
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 2b	ok	6095-6104 build the unmount for the drive from reg_bl and report success when the drive is gone
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 2c	ok	6111-6119 read the drive and write the path into SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 5	ok	6077-6078, 6100-6101 and 6114-6116 clear CF, the last with the buffer filled
+int21	ibm-pc:call:0x21/0x71/0xAA	agrees dosbox-x 6	ok	6055-6056, 6064-6065 and 6118-6119 set CF with an AX error code
+int21	ibm-pc:call:0x21/0x71/0xAA	closed rbil61:INTERRUP.H 3909	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0xAA	closed rbil61:INTERRUP.H 3919	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xAA	closed rbil61:INTERRUP.H 3931	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xAA	closed rbil61:INTERRUP.H 3944	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0xAA	closed dosbox-x:src/dos/dos.cpp 6054-6125	ok	the pre-check and the whole switch(reg_bh)
+int21	ibm-pc:call:0x21/0x71/0x60	1	over	3605 gives "TRUENAME" - CANONICALIZE PATH; "undocumented" is 3621-3622 (true around: rbil61:INTERRUP.H 3621-3622)
+int21	ibm-pc:call:0x21/0x71/0x60	2	over	3607,3639,3659 give CL = 00h/01h/02h and 3637,3657 the CL=1 and CL=2 titles; what CL=0 gives comes from 3605, not cited
+int21	ibm-pc:call:0x21/0x71/0x60	3	ok	3608-3610
+int21	ibm-pc:call:0x21/0x71/0x60	4	ok	3611
+int21	ibm-pc:call:0x21/0x71/0x60	5	ok	3612, 3644 and 3664
+int21	ibm-pc:call:0x21/0x71/0x60	6	ok	the three error blocks 3613-3617, 3645-3649, 3665-3669
+int21	ibm-pc:call:0x21/0x71/0x60	7	ok	the three success blocks
+int21	ibm-pc:call:0x21/0x71/0x60	8	ok	3623-3627
+int21	ibm-pc:call:0x21/0x71/0x60	9	ok	3621-3622 and 3673-3674
+int21	ibm-pc:call:0x21/0x71/0x60	10	ok	3653-3654
+int21	ibm-pc:call:0x21/0x71/0x60	11	ok	3628-3629
+int21	ibm-pc:call:0x21/0x71/0x60	12	over	5729-5740 show the DS:SI copy and no reg_ch; "the form from CL" is used at 5742,5747 and the canonicalization is 5741, neither cited
+int21	ibm-pc:call:0x21/0x71/0x60	13	over	5736-5740 show the quotes and the strip; "before canonicalizing" needs the DOS_Canonicalize call at 5741, not cited
+int21	ibm-pc:call:0x21/0x71/0x60	14	ok	5735 computes the tail flag for a trailing backslash and 5750 appends it before the write at 5751
+int21	ibm-pc:call:0x21/0x71/0x60	15	ok	5781-5782 default with the message naming reg_cl and the illegal call
+int21	ibm-pc:call:0x21/0x71/0x60	16	ok	5730-5733 NUL -> 2, any other byte under 32 -> 3; 5784-5787 the canonicalize error with CF
+int21	ibm-pc:call:0x21/0x71/0x60	agrees dosbox-x 4	ok	5729 reads SegPhys(ds)+reg_si
+int21	ibm-pc:call:0x21/0x71/0x60	agrees dosbox-x 2	ok	5748,5755,5769 name the three cases and 5757/5770 call GetSFNPath with false/true
+int21	ibm-pc:call:0x21/0x71/0x60	agrees dosbox-x 5	ok	5751 writes into SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x71/0x60	agrees dosbox-x 7	ok	5741 fills name2 from DOS_Canonicalize, 5751 writes it, 5752 stores 0 into AX
+int21	ibm-pc:call:0x21/0x71/0x60	unfollowed dosbox-x 8	ok	DOS_Canonicalize is engine, and the path form it returns is not shown
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3604	ok	header separator line
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3606	ok	"AX = 7160h" is the key line
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3630-3634	ok	the Win95 UNC bug, closed as version
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3635	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3636	ok	separator of the CL=01h section
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3638	ok	"AX = 7160h" of the second section
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3640-3643	ok	the second section's restatement of CH and DS:SI, already stated by rows 3 and 4
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3655	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3656	ok	separator of the CL=02h section
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3658	ok	"AX = 7160h" of the third section
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3660-3663	ok	the third section's restatement of CH and DS:SI
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3675-3682	ok	the Win95 BUGS block, closed as version
+int21	ibm-pc:call:0x21/0x71/0x60	closed rbil61:INTERRUP.H 3683	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x71/0x60	closed dosbox-x:src/dos/dos.cpp 5747-5783	ok	the whole switch(reg_cl)
+int21	ibm-pc:call:0x21/0x71/0x60	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x71/0x60	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x71/0x60	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x73	1	over	3957 gives DRIVE LOCKING AND FLUSHING; "selected by AL" is 3963 (true around: rbil61:INTERRUP.H 3963)
+int21	ibm-pc:call:0x21/0x73	2	ok	3959
+int21	ibm-pc:call:0x21/0x73	3	ok	3960-3962
+int21	ibm-pc:call:0x21/0x73	4	ok	3963-3968
+int21	ibm-pc:call:0x21/0x73	5	ok	3969-3974
+int21	ibm-pc:call:0x21/0x73	6	ok	3975-3977
+int21	ibm-pc:call:0x21/0x73	7	ok	3978-3979 "these two subfunctions"
+int21	ibm-pc:call:0x21/0x73	8	over	3405-3408 show the last else only; that AL=1 reaches it is the if-chain at 3279-3404, not cited
+int21	ibm-pc:call:0x21/0x73	9	over	3276-3278 show the refusal; "before any subfunction runs" needs the chain that follows at 3279, not cited
+int21	ibm-pc:call:0x21/0x73	3b	ok	3281-3282 are the whole branch body: no table, no flag logic
+int21	ibm-pc:call:0x21/0x73	5b	ok	3281-3283 are the whole branch: AL from CL, AH=0, CF clear, no table read
+int21	ibm-pc:call:0x21/0x73	agrees dosbox-x 6	ok	3276-3278 set CF and AX=0x7300 before DOS 7
+int21	ibm-pc:call:0x21/0x73	unfollowed dosbox-x 2	ok	DOS_GetFreeDiskSpace32 is engine and takes reg_dl; 3321 shows nothing of the drive selection by itself
+int21	ibm-pc:call:0x21/0x73	closed rbil61:INTERRUP.H 3956	ok	header separator line
+int21	ibm-pc:call:0x21/0x73	closed rbil61:INTERRUP.H 3958	ok	"AH = 73h" is the key line
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3284-3350	ok	the reg_al==2 block, owned by entry ibm-pc:call:0x21/0x73/0x02
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3351-3394	ok	the reg_al==3 block, owned by entry ibm-pc:call:0x21/0x73/0x03
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3395-3404	ok	the reg_al==5 block, owned by entry ibm-pc:call:0x21/0x73/0x05
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah), the handler's key line
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3275	ok	#if !defined(OSFREE) is a build line
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3410	ok	#else is a build line
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body, not this call's
+int21	ibm-pc:call:0x21/0x73	closed dosbox-x:src/dos/dos.cpp 3279-3283	ok	the AL=0, CL<2 drive-locking branch, also claimed by notes 3b and 5b
+int21	ibm-pc:call:0x21/0x73/0x00	1	over	3957 gives DRIVE LOCKING AND FLUSHING only; "get a drive flag" is 3964 and "AL=0" is 3963 (true around: rbil61:INTERRUP.H 3963-3964)
+int21	ibm-pc:call:0x21/0x73/0x00	2	ok	3959
+int21	ibm-pc:call:0x21/0x73/0x00	3	ok	3960-3962
+int21	ibm-pc:call:0x21/0x73/0x00	4	ok	3963-3968
+int21	ibm-pc:call:0x21/0x73/0x00	5	ok	3969-3974
+int21	ibm-pc:call:0x21/0x73/0x00	6	ok	3975-3977
+int21	ibm-pc:call:0x21/0x73/0x00	7	ok	3978-3979
+int21	ibm-pc:call:0x21/0x73/0x00	8	over	3405-3408 show the else; "AL=1 has no branch" needs the chain at 3279-3404, not cited
+int21	ibm-pc:call:0x21/0x73/0x00	9	ok	3279-3283 are the whole AL=0 branch: no reg_dl, the answer is AL=CL and AH=0 for any drive
+int21	ibm-pc:call:0x21/0x73/0x00	10	ok	3276-3278: version test, CF set, AX=0x7300
+int21	ibm-pc:call:0x21/0x73/0x00	3b	ok	3281-3282 are the whole branch body, no flag logic
+int21	ibm-pc:call:0x21/0x73/0x00	5b	ok	3281-3283 return AL=CL, AH=0, CF clear, no table
+int21	ibm-pc:call:0x21/0x73/0x00	agrees dosbox-x 6	ok	3276-3278 CF set with AX=0x7300 below DOS 7
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3275	ok	#if !defined(OSFREE)
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3410	ok	#else
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body
+int21	ibm-pc:call:0x21/0x73/0x00	closed rbil61:INTERRUP.H 3956	ok	header separator line
+int21	ibm-pc:call:0x21/0x73/0x00	closed rbil61:INTERRUP.H 3958	ok	"AH = 73h" is the key line
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3284-3350	ok	the reg_al==2 block, owned by entry 0x73/0x02
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3351-3394	ok	the reg_al==3 block, owned by entry 0x73/0x03
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3395-3404	ok	the reg_al==5 block, owned by entry 0x73/0x05
+int21	ibm-pc:call:0x21/0x73/0x00	closed dosbox-x:src/dos/dos.cpp 3279-3283	ok	the AL=0 branch, also claimed by notes 9, 3b and 5b
+int21	ibm-pc:call:0x21/0x73/0x02	1	over	3981 gives FAT32 - Get_ExtDPB - GET EXTENDED DPB; "AX=7302h" is 3982 and "of a drive" is 3983 (true around: rbil61:INTERRUP.H 3982-3983)
+int21	ibm-pc:call:0x21/0x73/0x02	2	ok	3983
+int21	ibm-pc:call:0x21/0x73/0x02	3	ok	3984
+int21	ibm-pc:call:0x21/0x73/0x02	4	ok	3985
+int21	ibm-pc:call:0x21/0x73/0x02	5	ok	3986-3987
+int21	ibm-pc:call:0x21/0x73/0x02	6	ok	3988-3989
+int21	ibm-pc:call:0x21/0x73/0x02	7	ok	3990-3992
+int21	ibm-pc:call:0x21/0x73/0x02	8	over	3300 shows the CX >= 0x3F test; "otherwise answers error 0x18h" is the else at 3347-3349 and the fixed record is written at 3311-3337, neither cited
+int21	ibm-pc:call:0x21/0x73/0x02	9	over	3327 shows the 0xFFFFFFFF store; "no signature is read" needs the whole block 3284-3350 (no reg_si), not cited
+int21	ibm-pc:call:0x21/0x73/0x02	10	ok	3300-3308 give the conditions and 3344-3349 both error tails with 0x18
+int21	ibm-pc:call:0x21/0x73/0x02	11	ok	3300 with 3344-3349: every failure path ends at reg_ax=0x18 and CF
+int21	ibm-pc:call:0x21/0x73/0x02	agrees dosbox-x 2	ok	3295-3298 map reg_dl to the drive, 0 to the default
+int21	ibm-pc:call:0x21/0x73/0x02	agrees dosbox-x 3	ok	3286 takes ptr from SegPhys(es)+reg_di, 3311-3316 write through it
+int21	ibm-pc:call:0x21/0x73/0x02	agrees dosbox-x 6	ok	3326-3337 fill the buffer, 3339 clears CF
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3275	ok	#if !defined(OSFREE)
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3410	ok	#else
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body
+int21	ibm-pc:call:0x21/0x73/0x02	closed rbil61:INTERRUP.H 3980	ok	header separator line
+int21	ibm-pc:call:0x21/0x73/0x02	closed rbil61:INTERRUP.H 3982	ok	"AX = 7302h" is the key line
+int21	ibm-pc:call:0x21/0x73/0x02	closed rbil61:INTERRUP.H 3993	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x73/0x02	closed rbil61:INTERRUP.H 3995-4035	ok	the DPB and FSInfo tables, closed as layout
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3276-3278	ok	the DOS 7 gate, owned by the parent 0x73
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3279-3283	ok	the AL=0 branch, owned by entry 0x73/0x00
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3351-3394	ok	the AL=3 block, owned by entry 0x73/0x03
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3395-3404	ok	the AL=5 block, owned by entry 0x73/0x05
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3405-3408	ok	the last else, owned by the parent 0x73
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3318-3340	ok	the DPB filling block, also claimed by the agrees on row 6
+int21	ibm-pc:call:0x21/0x73/0x02	closed dosbox-x:src/dos/dos.cpp 3284	ok	the branch header } else if (reg_al==2)
+int21	ibm-pc:call:0x21/0x73/0x03	1	over	4037 gives FAT32 - GET EXTENDED FREE SPACE ON DRIVE; "AX=7303h" is 4038 (true around: rbil61:INTERRUP.H 4038)
+int21	ibm-pc:call:0x21/0x73/0x03	2	ok	4039
+int21	ibm-pc:call:0x21/0x73/0x03	3	ok	4040
+int21	ibm-pc:call:0x21/0x73/0x03	4	ok	4041
+int21	ibm-pc:call:0x21/0x73/0x03	5	ok	4042-4043
+int21	ibm-pc:call:0x21/0x73/0x03	6	ok	4044-4045
+int21	ibm-pc:call:0x21/0x73/0x03	7	ok	4046-4048
+int21	ibm-pc:call:0x21/0x73/0x03	8	ok	4049-4053
+int21	ibm-pc:call:0x21/0x73/0x03	9	ok	4060-4075 every field named
+int21	ibm-pc:call:0x21/0x73/0x03	10	ok	3353 copies with reg_cx and 3384 writes sizeof(ext_space_info_t); the block 3351-3394 uses reg_cx nowhere else
+int21	ibm-pc:call:0x21/0x73/0x03	11	ok	3276-3278 are the version path the handler has: a refusal with AX=0x7300 and CF
+int21	ibm-pc:call:0x21/0x73/0x03	12	ok	3354-3365: X:\ required, bad letter 0x15, otherwise 0xFFFF with CF
+int21	ibm-pc:call:0x21/0x73/0x03	13	over	3355-3361 uppercase the letter and store it in DL; "before the free-space query" needs DOS_GetFreeDiskSpace32 at 3371, not cited
+int21	ibm-pc:call:0x21/0x73/0x03	agrees dosbox-x 2	ok	3353 reads SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x73/0x03	agrees dosbox-x 3	ok	3384 MEM_BlockWrite to SegPhys(es)+reg_di
+int21	ibm-pc:call:0x21/0x73/0x03	agrees dosbox-x 5	ok	3373-3384 fill the structure and 3387 clears CF
+int21	ibm-pc:call:0x21/0x73/0x03	agrees dosbox-x 6	ok	3389-3392 reg_ax=dos.errorcode with CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x73/0x03	agrees dosbox-x 9	ok	3374-3383 set every field the row names
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3275	ok	#if !defined(OSFREE)
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3410	ok	#else
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body
+int21	ibm-pc:call:0x21/0x73/0x03	closed rbil61:INTERRUP.H 4036	ok	header separator line
+int21	ibm-pc:call:0x21/0x73/0x03	closed rbil61:INTERRUP.H 4038	ok	"AX = 7303h" is the key line
+int21	ibm-pc:call:0x21/0x73/0x03	closed rbil61:INTERRUP.H 4054-4057	ok	the Win95/Win98 2GB bug, closed as version
+int21	ibm-pc:call:0x21/0x73/0x03	closed rbil61:INTERRUP.H 4058	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3353-3394	ok	the whole reg_al==3 block
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3351	ok	the branch header } else if (reg_al==3)
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3279-3283	ok	the AL=0 branch, owned by entry 0x73/0x00
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3284-3350	ok	the AL=2 block, owned by entry 0x73/0x02
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3395-3404	ok	the AL=5 block, owned by entry 0x73/0x05
+int21	ibm-pc:call:0x21/0x73/0x03	closed dosbox-x:src/dos/dos.cpp 3405-3408	ok	the last else, owned by the parent 0x73
+int21	ibm-pc:call:0x21/0x73/0x05	1	over	4130 gives FAT32 - EXTENDED ABSOLUTE DISK READ/WRITE; "AX=7305h" is 4131 and "CX=FFFFh" is 4132 (true around: rbil61:INTERRUP.H 4131-4132)
+int21	ibm-pc:call:0x21/0x73/0x05	2	ok	4132
+int21	ibm-pc:call:0x21/0x73/0x05	3	ok	4133 with 4139
+int21	ibm-pc:call:0x21/0x73/0x05	4	ok	4134 with 4142-4151
+int21	ibm-pc:call:0x21/0x73/0x05	5	ok	4135
+int21	ibm-pc:call:0x21/0x73/0x05	6	ok	4136
+int21	ibm-pc:call:0x21/0x73/0x05	7	ok	4137-4138
+int21	ibm-pc:call:0x21/0x73/0x05	8	ok	3398-3401 test reg_si once, bit 0, and pick the read or write handler
+int21	ibm-pc:call:0x21/0x73/0x05	9	over	3397 shows reg_al=reg_dl-1 with no refusal; "the disk handler decides what that drive is" needs the calls at 3399 and 3401, not cited
+int21	ibm-pc:call:0x21/0x73/0x05	agrees dosbox-x 2	ok	3395 tests reg_cx == 0xFFFF in the branch condition
+int21	ibm-pc:call:0x21/0x73/0x05	unfollowed dosbox-x 4	ok	only the bit 0 test is here; the rest of the mode flags go to the engine handlers
+int21	ibm-pc:call:0x21/0x73/0x05	unfollowed dosbox-x 5	ok	the I/O packet is used inside DOS_25Handler_Actual/DOS_26Handler_Actual
+int21	ibm-pc:call:0x21/0x73/0x05	unfollowed dosbox-x 6	ok	the CF on success is the engine's; 3398-3401 show nothing of it
+int21	ibm-pc:call:0x21/0x73/0x05	unfollowed dosbox-x 7	ok	the CF and error code on failure are the engine's
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3275	ok	#if !defined(OSFREE)
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3410	ok	#else
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 397	ok	shared DOS_SetError store
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3073	ok	another case's store
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 5669	ok	this store is in the find-first body
+int21	ibm-pc:call:0x21/0x73/0x05	closed rbil61:INTERRUP.H 4129	ok	header separator line
+int21	ibm-pc:call:0x21/0x73/0x05	closed rbil61:INTERRUP.H 4131	ok	"AX = 7305h" is the key line
+int21	ibm-pc:call:0x21/0x73/0x05	closed rbil61:INTERRUP.H 4140	ok	SeeAlso line
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3395	ok	the branch header, the call's key line, also inside the agrees on row 2
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3276-3278	ok	the DOS 7 gate, owned by the parent 0x73
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3279-3283	ok	the AL=0 branch, owned by entry 0x73/0x00
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3284-3350	ok	the AL=2 block, owned by entry 0x73/0x02
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3351-3394	ok	the AL=3 block, owned by entry 0x73/0x03
+int21	ibm-pc:call:0x21/0x73/0x05	closed dosbox-x:src/dos/dos.cpp 3405-3408	ok	the last else, owned by the parent 0x73
+int21	ibm-pc:call:0x21/0xE0	1	ok	3415-3418: the E0h label, then EFh and default, so no statement of its own
+int21	ibm-pc:call:0x21/0xE0	2	ok	3419-3421: the log line, reg_al=0 and break; no other guest register store, and the line's comment says the rest are untouched
+int21	ibm-pc:call:0x21/0xE0	3	ok	3419 logs under reg_ah < 0x6b; nothing else runs either way
+int21	ibm-pc:call:0x21/0xE0	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0xE0	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)
+int21	ibm-pc:call:0x21/0xEF	1	ok	3415-3418: the EFh label with only a comment, then default
+int21	ibm-pc:call:0x21/0xEF	2	ok	3419-3421: the log line, reg_al=0 and break; no other guest register store
+int21	ibm-pc:call:0x21/0xEF	3	ok	3419 logs under reg_ah < 0x6b; otherwise nothing
+int21	ibm-pc:call:0x21/0xEF	closed dosbox-x:src/dos/dos.cpp 1145-1161	ok	preamble of the INT 21 handler, owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0xEF	closed dosbox-x:src/dos/dos.cpp 1162	ok	switch (reg_ah)

@@ -1,0 +1,488 @@
+# dictionary	entry	row	verdict	evidence
+# 0x21/0x58/0x00, 0x21/0x58/0x01, 0x21/0x58/0x02 and 0x21/0x58/0x03 (listed in entries.tsv) have no entry in pkg/knowledge_rows/int21.json and no section in review-int21.txt: no rows to read
+int21	ibm-pc:call:0x21/0x5A	row 1	ok	the quoted rbil61:INTERRUP.G 8437 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 2	ok	the quoted rbil61:INTERRUP.G 8439 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 3	ok	the quoted rbil61:INTERRUP.G 8440-8441 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 4	ok	the quoted rbil61:INTERRUP.G 8442-8444 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 5	ok	the quoted rbil61:INTERRUP.G 8445-8446 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 7	ok	the quoted rbil61:INTERRUP.G 8447 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 8	ok	the quoted rbil61:INTERRUP.G 8449-8451 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 9	ok	the quoted rbil61:INTERRUP.G 8452-8454 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 10	ok	the quoted rbil61:INTERRUP.G 8457-8459 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 11	ok	the quoted rbil61:INTERRUP.G 8460-8462 say exactly this
+int21	ibm-pc:call:0x21/0x5A	row 6	over	0x02 is not in the cited lines; DOSERR_FILE_NOT_FOUND is 2 at include/dos_inc.h:447 (true around: include/dos_inc.h:447)
+int21	ibm-pc:call:0x21/0x5A	row 12	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5A	row 13	over	the literal 0 is quoted but 'whatever CX holds' is not shown; the whole function never reads reg_cx (true around: src/dos/dos_files.cpp 1881-1915)
+int21	ibm-pc:call:0x21/0x5A	row 14	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5A	row 15	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5A	row 16	over	line 2710 alone does not show the path read from DS:DX at 2709 (true around: src/dos/dos.cpp 2709-2710)
+int21	ibm-pc:call:0x21/0x5A	row 17	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x50	row 1	ok	the quoted rbil61:INTERRUP.G 6306 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 2	ok	the quoted rbil61:INTERRUP.G 6308 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 3	ok	the quoted rbil61:INTERRUP.G 6309-6310 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 4	ok	the quoted rbil61:INTERRUP.G 6311-6312 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 5	ok	the quoted rbil61:INTERRUP.G 6313-6315 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 6	ok	the quoted rbil61:INTERRUP.G 6316-6321 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 7	ok	the quoted rbil61:INTERRUP.G 6323 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 8	ok	the quoted rbil61:INTERRUP.G 6305-6315 say exactly this
+int21	ibm-pc:call:0x21/0x50	row 9	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x50	row 10	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x51	row 1	ok	the quoted rbil61:INTERRUP.G 6331 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 2	ok	the quoted rbil61:INTERRUP.G 6333 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 3	ok	the quoted rbil61:INTERRUP.G 6334-6335 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 4	ok	the quoted rbil61:INTERRUP.G 6336-6337 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 5	ok	the quoted rbil61:INTERRUP.G 6338-6340 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 6	ok	the quoted rbil61:INTERRUP.G 6342 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 7	ok	the quoted rbil61:INTERRUP.G 6343 say exactly this
+int21	ibm-pc:call:0x21/0x51	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x51	row 9	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x54	row 1	ok	the quoted rbil61:INTERRUP.G 7616 say exactly this
+int21	ibm-pc:call:0x21/0x54	row 2	ok	the quoted rbil61:INTERRUP.G 7618-7620 say exactly this
+int21	ibm-pc:call:0x21/0x54	row 3	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x62	row 1	ok	the quoted rbil61:INTERRUP.H 2077 say exactly this
+int21	ibm-pc:call:0x21/0x62	row 2	ok	the quoted rbil61:INTERRUP.H 2079 say exactly this
+int21	ibm-pc:call:0x21/0x62	row 3	ok	the quoted rbil61:INTERRUP.H 2080-2081 say exactly this
+int21	ibm-pc:call:0x21/0x62	row 4	ok	the quoted rbil61:INTERRUP.H 2082 say exactly this
+int21	ibm-pc:call:0x21/0x62	row 5	ok	the quoted rbil61:INTERRUP.H 2083 say exactly this
+int21	ibm-pc:call:0x21/0x62	row 6	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x52	row 1	ok	the quoted rbil61:INTERRUP.G 6346 say exactly this
+int21	ibm-pc:call:0x21/0x52	row 2	ok	the quoted rbil61:INTERRUP.G 6348 say exactly this
+int21	ibm-pc:call:0x21/0x52	row 3	ok	the quoted rbil61:INTERRUP.G 6359-6361 say exactly this
+int21	ibm-pc:call:0x21/0x52	row 4	ok	the quoted rbil61:INTERRUP.G 6367-6368 say exactly this
+int21	ibm-pc:call:0x21/0x52	row 5	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x52	row 6	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x52	row 7	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x52	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x55	row 1	ok	the quoted rbil61:INTERRUP.G 7635 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 2	ok	the quoted rbil61:INTERRUP.G 7637 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 3	ok	the quoted rbil61:INTERRUP.G 7638 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 4	ok	the quoted rbil61:INTERRUP.G 7639 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 5	ok	the quoted rbil61:INTERRUP.G 7640-7642 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 6	ok	the quoted rbil61:INTERRUP.G 7643 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 7	ok	the quoted rbil61:INTERRUP.G 7644 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 8	ok	the quoted rbil61:INTERRUP.G 7645-7648 say exactly this
+int21	ibm-pc:call:0x21/0x55	row 9	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x55	row 10	vs	extra whose subject is official: 'makes DX current' is row 6's '(DOS 2.0+) sets current PSP to DX', and the DX/SI inputs are rows 2 and 3
+int21	ibm-pc:call:0x21/0x56	row 1	ok	the quoted rbil61:INTERRUP.G 7651 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 2	ok	the quoted rbil61:INTERRUP.G 7653 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 3	ok	the quoted rbil61:INTERRUP.G 7654 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 4	ok	the quoted rbil61:INTERRUP.G 7655 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 5	ok	the quoted rbil61:INTERRUP.G 7656 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 6	ok	the quoted rbil61:INTERRUP.G 7657-7658 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 7	ok	the quoted rbil61:INTERRUP.G 7659 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 8	ok	the quoted rbil61:INTERRUP.G 7660-7662 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 9	ok	the quoted rbil61:INTERRUP.G 7663 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 10	ok	the quoted rbil61:INTERRUP.G 7664-7665 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 11	ok	the quoted rbil61:INTERRUP.G 7666 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 12	ok	the quoted rbil61:INTERRUP.G 7667-7675 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 13	ok	the quoted rbil61:INTERRUP.G 7676-7677 say exactly this
+int21	ibm-pc:call:0x21/0x56	row 14	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x56	row 15	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x56	row 16	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x53	row 1	ok	the quoted rbil61:INTERRUP.G 7546 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 2	ok	the quoted rbil61:INTERRUP.G 7548 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 3	ok	the quoted rbil61:INTERRUP.G 7549 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 4	ok	the quoted rbil61:INTERRUP.G 7550 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 5	ok	the quoted rbil61:INTERRUP.G 7551-7553 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 6	ok	the quoted rbil61:INTERRUP.G 7554 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 7	ok	the quoted rbil61:INTERRUP.G 7555-7556 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 8	ok	the quoted rbil61:INTERRUP.G 7557-7560 say exactly this
+int21	ibm-pc:call:0x21/0x53	row 9	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x53	row 10	over	the cited lines compute clusters and shift but show no write; the block is written at 2595-2602 (true around: src/dos/dos.cpp 2595-2602)
+int21	ibm-pc:call:0x21/0x53	row 11	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x57	row 1	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x57	row 2	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x57	row 3	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x57/0x00	row 1	ok	the quoted rbil61:INTERRUP.G 7689 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 2	ok	the quoted rbil61:INTERRUP.G 7691 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 3	ok	the quoted rbil61:INTERRUP.G 7693 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 4	ok	the quoted rbil61:INTERRUP.G 7694 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 5	ok	the quoted rbil61:INTERRUP.G 7692 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 6	ok	the quoted rbil61:INTERRUP.G 7695-7696 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 7	ok	the quoted rbil61:INTERRUP.G 7701-7711 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x00	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x57/0x01	row 1	ok	the quoted rbil61:INTERRUP.G 7713 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 2	ok	the quoted rbil61:INTERRUP.G 7715 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 3	ok	the quoted rbil61:INTERRUP.G 7716 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 4	ok	the quoted rbil61:INTERRUP.G 7717 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 5	ok	the quoted rbil61:INTERRUP.G 7718 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 6	ok	the quoted rbil61:INTERRUP.G 7719-7720 say exactly this
+int21	ibm-pc:call:0x21/0x57/0x01	row 7	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x58	row 1	ok	the quoted rbil61:INTERRUP.G 8049 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 2	ok	the quoted rbil61:INTERRUP.G 8051 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 3	ok	the quoted rbil61:INTERRUP.G 8052-8053 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 4	ok	the quoted rbil61:INTERRUP.G 8054-8056 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 5	ok	the quoted rbil61:INTERRUP.G 8057-8059 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 6	ok	the quoted rbil61:INTERRUP.G 8060-8062 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 7	ok	the quoted rbil61:INTERRUP.G 8063-8065 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 8	ok	the quoted rbil61:INTERRUP.G 8066-8067 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 9	ok	the quoted rbil61:INTERRUP.G 8068-8069 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 10	ok	the quoted rbil61:INTERRUP.G 8073-8084 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 11	ok	the quoted rbil61:INTERRUP.G 8086 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 12	ok	the quoted rbil61:INTERRUP.G 8088 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 13	ok	the quoted rbil61:INTERRUP.G 8089-8092 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 14	ok	the quoted rbil61:INTERRUP.G 8093-8096 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 15	ok	the quoted rbil61:INTERRUP.G 8097-8099 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 16	ok	the quoted rbil61:INTERRUP.G 8100-8105 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 20	ok	the quoted rbil61:INTERRUP.G 8057 say exactly this
+int21	ibm-pc:call:0x21/0x58	row 17	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x58	row 18	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x58	row 19	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 1	ok	the quoted rbil61:INTERRUP.G 8119 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 2	ok	the quoted rbil61:INTERRUP.G 8121 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 3	ok	the quoted rbil61:INTERRUP.G 8122 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 4	ok	the quoted rbil61:INTERRUP.G 8123 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 5	ok	the quoted rbil61:INTERRUP.G 8124 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 6	ok	the quoted rbil61:INTERRUP.G 8125 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 7	ok	the quoted rbil61:INTERRUP.G 8126 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 8	ok	the quoted rbil61:INTERRUP.G 8127 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 9	ok	the quoted rbil61:INTERRUP.G 8128-8129 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 10	ok	the quoted rbil61:INTERRUP.G 8130-8131 say exactly this
+int21	ibm-pc:call:0x21/0x59	row 11	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 12	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 13	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 14	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 15	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 16	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x59	row 17	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5B	row 1	ok	the quoted rbil61:INTERRUP.G 8465 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 2	ok	the quoted rbil61:INTERRUP.G 8467 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 3	ok	the quoted rbil61:INTERRUP.G 8468 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 4	ok	the quoted rbil61:INTERRUP.G 8469-8470 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 5	ok	the quoted rbil61:INTERRUP.G 8471-8472 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 6	ok	the quoted rbil61:INTERRUP.G 8473-8475 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 7	ok	the quoted rbil61:INTERRUP.G 8476 say exactly this
+int21	ibm-pc:call:0x21/0x5B	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5C	row 1	ok	the quoted rbil61:INTERRUP.G 8479 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 2	ok	the quoted rbil61:INTERRUP.G 8481-8483 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 3	ok	the quoted rbil61:INTERRUP.G 8484 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 4	ok	the quoted rbil61:INTERRUP.G 8485 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 5	ok	the quoted rbil61:INTERRUP.G 8486 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 6	ok	the quoted rbil61:INTERRUP.G 8487 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 7	ok	the quoted rbil61:INTERRUP.G 8488-8489 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 8	ok	the quoted rbil61:INTERRUP.G 8490 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 9	ok	the quoted rbil61:INTERRUP.G 8491 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 10	ok	the quoted rbil61:INTERRUP.G 8492 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 11	ok	the quoted rbil61:INTERRUP.G 8493-8494 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 14	ok	the quoted rbil61:INTERRUP.G 6170 say exactly this
+int21	ibm-pc:call:0x21/0x5C	row 12	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5C	row 15	over	the share gate is quoted but 'a network alone does not enable it' negates the whole case, unquoted (true around: src/dos/dos.cpp 2745-2765)
+int21	ibm-pc:call:0x21/0x5D	row 1	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D	row 2	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D	row 3	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D/0x00	row 1	ok	the quoted rbil61:INTERRUP.G 8502 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 2	ok	the quoted rbil61:INTERRUP.G 8504 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 3	ok	the quoted rbil61:INTERRUP.G 8505 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 4	ok	the quoted rbil61:INTERRUP.G 8506 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 5	ok	the quoted rbil61:INTERRUP.G 8507 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 6	ok	the quoted rbil61:INTERRUP.G 8508-8510 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 7	ok	the quoted rbil61:INTERRUP.G 8511-8512 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 8	ok	the quoted rbil61:INTERRUP.G 8515-8516 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 9	ok	the quoted rbil61:INTERRUP.G 8517-8518 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 12	ok	the quoted rbil61:INTERRUP.F 6469 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x00	row 10	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D/0x00	row 11	vs	extra whose subject is official: loading the register values is row 3's 'DPL contains all register values'; only the word count is extra
+int21	ibm-pc:call:0x21/0x5D/0x06	row 1	ok	the quoted rbil61:INTERRUP.G 8617 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 2	ok	the quoted rbil61:INTERRUP.G 8621 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 3	ok	the quoted rbil61:INTERRUP.G 8622-8623 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 4	ok	the quoted rbil61:INTERRUP.G 8624 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 5	ok	the quoted rbil61:INTERRUP.G 8625 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 6	ok	the quoted rbil61:INTERRUP.G 8619-8620 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 7	ok	the quoted rbil61:INTERRUP.G 8626-8629 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 8	ok	the quoted rbil61:INTERRUP.G 8630-8632 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 9	ok	the quoted rbil61:INTERRUP.G 8633-8635 say exactly this
+int21	ibm-pc:call:0x21/0x5D/0x06	row 10	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D/0x06	row 11	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5D/0x06	row 12	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E	row 1	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E	row 2	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E	row 3	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E	row 4	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E/0x00	row 1	ok	the quoted rbil61:INTERRUP.H 4 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 2	ok	the quoted rbil61:INTERRUP.H 6 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 3a	ok	the quoted rbil61:INTERRUP.H 8-9 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 3b	ok	the quoted rbil61:INTERRUP.H 8 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 4	ok	the quoted rbil61:INTERRUP.H 11 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 5	ok	the quoted rbil61:INTERRUP.H 12 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 6	ok	the quoted rbil61:INTERRUP.H 7 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 7	ok	the quoted rbil61:INTERRUP.H 13-14 say exactly this
+int21	ibm-pc:call:0x21/0x5E/0x00	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E/0x00	row 9	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E/0x00	row 10	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E/0x00	row 12	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5E/0x00	row 13	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 1	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 2	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 3	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 4	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 5	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 6	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 7	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5F	row 8	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x60	row 1	ok	the quoted rbil61:INTERRUP.H 1976 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 2	ok	the quoted rbil61:INTERRUP.H 1978 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 3	ok	the quoted rbil61:INTERRUP.H 1979 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 4	ok	the quoted rbil61:INTERRUP.H 1980-1984 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 5	ok	the quoted rbil61:INTERRUP.H 1985 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 6	ok	the quoted rbil61:INTERRUP.H 1986 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 7	ok	the quoted rbil61:INTERRUP.H 1987-1988 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 8	ok	the quoted rbil61:INTERRUP.H 1989-1990 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 9	ok	the quoted rbil61:INTERRUP.H 1991-1992 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 10	ok	the quoted rbil61:INTERRUP.H 1993 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 11	ok	the quoted rbil61:INTERRUP.H 1994-1996 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 12	ok	the quoted rbil61:INTERRUP.H 1998 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 13	ok	the quoted rbil61:INTERRUP.H 1999-2000 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 14	ok	the quoted rbil61:INTERRUP.H 2001-2005 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 15	ok	the quoted rbil61:INTERRUP.H 2006-2012 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 16	ok	the quoted rbil61:INTERRUP.H 2013-2014 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 17	ok	the quoted rbil61:INTERRUP.H 2015-2016 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 18	ok	the quoted rbil61:INTERRUP.H 2024-2026 say exactly this
+int21	ibm-pc:call:0x21/0x60	row 19	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x60	row 20	vs	extra whose subject is official: the copy to ES:DI is row 8's 'buffer filled with the qualified name'; only the callee's name is extra
+int21	ibm-pc:call:0x21/0x60	row 21	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x60	row 22	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x61	row 1	ok	the quoted rbil61:INTERRUP.H 2051 say exactly this
+int21	ibm-pc:call:0x21/0x61	row 2	ok	the quoted rbil61:INTERRUP.H 2053 say exactly this
+int21	ibm-pc:call:0x21/0x61	row 3	ok	the quoted rbil61:INTERRUP.H 2054 say exactly this
+int21	ibm-pc:call:0x21/0x61	row 4	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x61	row 5	ok	the cited lines show this and no more
+int21	ibm-pc:call:0x21/0x5A	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5A	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5A	agrees dosbox-x 7	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5A	agrees dosbox-x 9	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5A	closed rbil61:INTERRUP.G 8436	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed rbil61:INTERRUP.G 8438	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed rbil61:INTERRUP.G 8448	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed rbil61:INTERRUP.G 8455-8456	vs	COMPAQ DOS 3.31 is an MS-DOS version the line names, and such lines got doc rows (rows 8-11); this one owes a doc row, not a version closure
+int21	ibm-pc:call:0x21/0x5A	closed rbil61:INTERRUP.G 8463	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 2707	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 2718-2722	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos_files.cpp 1915	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5A	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x50	agrees dosbox-x 2	agrees-no	cites only the SetPSP store at dos.cpp 294; BX's hand-off is line 2551, uncited, so the in-BX part is not shown
+int21	ibm-pc:call:0x21/0x50	agrees dosbox-x 8	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x50	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x50	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x51	closed rbil61:INTERRUP.G 6330	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	closed rbil61:INTERRUP.G 6332	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	closed rbil61:INTERRUP.G 6341	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	closed rbil61:INTERRUP.G 6344	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x51	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x54	closed rbil61:INTERRUP.G 7615	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	closed rbil61:INTERRUP.G 7617	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	closed rbil61:INTERRUP.G 7621	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x54	closed dosbox-x:src/dos/dos.cpp 1806	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x62	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x62	closed rbil61:INTERRUP.H 2076	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x62	closed rbil61:INTERRUP.H 2078	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x62	closed rbil61:INTERRUP.H 2084	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x62	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x62	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6345	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6347	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6349-6351	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6352-6353	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6355-6358	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6362-6366	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed rbil61:INTERRUP.G 6369	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x52	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x55	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x55	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x55	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x55	closed rbil61:INTERRUP.G 7634	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x55	closed rbil61:INTERRUP.G 7636	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x55	closed rbil61:INTERRUP.G 7649	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x55	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x55	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x56	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x56	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x56	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x56	unfollowed dosbox-x 7	ok	the call is left to the engine and the cited line shows the row's behaviour not at all
+int21	ibm-pc:call:0x21/0x56	closed rbil61:INTERRUP.G 7650	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed rbil61:INTERRUP.G 7652	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed rbil61:INTERRUP.G 7678-7680	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed rbil61:INTERRUP.G 7681	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed rbil61:INTERRUP.G 7682	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x56	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x53	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x53	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x53	agrees dosbox-x 7	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x53	closed rbil61:INTERRUP.G 7545	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed rbil61:INTERRUP.G 7547	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed rbil61:INTERRUP.G 7561	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed dosbox-x:src/dos/dos.cpp 2584	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x53	closed dosbox-x:src/dos/dos.cpp 2587	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 2644-2650	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 2651-2657	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x00	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x00	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x00	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x00	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x00	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x00	closed rbil61:INTERRUP.G 7688	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x00	closed rbil61:INTERRUP.G 7690	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x00	closed rbil61:INTERRUP.G 7697-7698	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x00	closed rbil61:INTERRUP.G 7699	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x01	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x01	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x01	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x01	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x01	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x57/0x01	closed rbil61:INTERRUP.G 7712	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x01	closed rbil61:INTERRUP.G 7714	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x57/0x01	closed rbil61:INTERRUP.G 7721	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 13	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 14	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 15	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	agrees dosbox-x 20	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8048	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8050	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8070	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8071	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8085	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8087	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed rbil61:INTERRUP.G 8106	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2664	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2665	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2676	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2680	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2668	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2675	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2679	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x58	closed dosbox-x:src/dos/dos.cpp 2686	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x59	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x59	closed rbil61:INTERRUP.G 8118	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed rbil61:INTERRUP.G 8120	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed rbil61:INTERRUP.G 8132-8133	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed rbil61:INTERRUP.G 8134	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x59	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5B	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5B	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5B	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5B	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5B	closed rbil61:INTERRUP.G 8464	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed rbil61:INTERRUP.G 8466	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed rbil61:INTERRUP.G 8477	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5B	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5C	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5C	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5C	agrees dosbox-x 7	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5C	unfollowed dosbox-x 4	ok	the call is left to the engine and the cited line shows the row's behaviour not at all
+int21	ibm-pc:call:0x21/0x5C	unfollowed dosbox-x 5	ok	the call is left to the engine and the cited line shows the row's behaviour not at all
+int21	ibm-pc:call:0x21/0x5C	closed rbil61:INTERRUP.G 8478	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed rbil61:INTERRUP.G 8480	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed rbil61:INTERRUP.G 8495-8499	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed rbil61:INTERRUP.G 8500	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 2746	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 2762	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5C	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D	closed dosbox-x:src/dos/dos.cpp 2771-2787	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D	closed dosbox-x:src/dos/dos.cpp 2788-2797	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5D/0x00	agrees dosbox-x 4	agrees-no	cites DOS_21Handler, which the table leaves to entry 0x21 (shared), and dos.cpp 2787 shows no store to AX; the row needs an unfollowed or an effect in the callee's body
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8501	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8503	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8513-8514	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8519-8520	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8521-8523	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed rbil61:INTERRUP.G 8524	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x00	closed dosbox-x:src/dos/dos.cpp 2772-2776	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5D/0x06	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5D/0x06	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5D/0x06	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5D/0x06	closed rbil61:INTERRUP.G 8616	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	closed rbil61:INTERRUP.G 8618	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	closed rbil61:INTERRUP.G 8636-8637	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	closed rbil61:INTERRUP.G 8638-8639	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	closed rbil61:INTERRUP.G 8640	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5D/0x06	closed dosbox-x:src/dos/dos.cpp 2789-2791	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E	closed dosbox-x:src/dos/dos.cpp 2817-2838	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5E/0x00	agrees dosbox-x 4	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5E/0x00	agrees dosbox-x 5	agrees-no	cites the 16-byte write at dos.cpp 2833 but not the 15 blanks appended at 2827, so 'padded with blanks' is not shown
+int21	ibm-pc:call:0x21/0x5E/0x00	agrees dosbox-x 6	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5E/0x00	agrees dosbox-x 3b	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x5E/0x00	closed rbil61:INTERRUP.H 3	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	closed rbil61:INTERRUP.H 5	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	closed rbil61:INTERRUP.H 15	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	closed rbil61:INTERRUP.H 16	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	closed dosbox-x:src/dos/dos.cpp 2837-2838	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5E/0x00	closed dosbox-x:src/dos/dos.cpp 2839-2842	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5F	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x5F	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x60	agrees dosbox-x 3	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x60	agrees dosbox-x 4	agrees-no	the error branch shows CF and AX but not 'the buffer is unchanged'; the whole if/else at dos.cpp 2897-2903 is what shows it
+int21	ibm-pc:call:0x21/0x60	agrees dosbox-x 5	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x60	agrees dosbox-x 8	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 1975	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 1977	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2017	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2018-2021	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2022-2023	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2027-2031	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2032-2034	vs	the line states MS-DOS 7.00's behaviour ('even MS-DOS 7.00 only return the local drive path'); it owes a doc row naming the version
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2035-2043	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2044-2048	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 2049	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed dosbox-x:src/dos/dos.cpp 397	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed dosbox-x:src/dos/dos.cpp 3073	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed dosbox-x:src/dos/dos.cpp 5669	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x60	closed rbil61:INTERRUP.H 1997	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x61	agrees dosbox-x 2	ok	the cited places do every part of the row
+int21	ibm-pc:call:0x21/0x61	closed rbil61:INTERRUP.H 2050	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x61	closed rbil61:INTERRUP.H 2052	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x61	closed dosbox-x:src/dos/dos.cpp 1100-1161	ok	the reason fits the line
+int21	ibm-pc:call:0x21/0x61	closed dosbox-x:src/dos/dos.cpp 1162	ok	the reason fits the line

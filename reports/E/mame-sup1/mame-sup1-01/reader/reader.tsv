@@ -1,0 +1,204 @@
+i8255-device	chip:device:i8255	1	ok	82C55A lines 20-23 say CHMOS version of 8255A, 24 pins in 2 groups of 12, 3 modes
+i8255-device	chip:device:i8255	2	ok	lines 24-26 match; 'handshake' for 'handshaking and interrupt control' is a fair shortening
+i8255-device	chip:device:i8255	3	ok	lines 77-78 match
+i8255-device	chip:device:i8255	4	ok	lines 164-167 match
+i8255-device	chip:device:i8255	5	ok	lines 167-175 match
+i8255-device	chip:device:i8255	6	ok	lines 299-300 match
+i8255-device	chip:device:i8255	7	ok	lines 301-305 match
+i8255-device	chip:device:i8255	8	ok	lines 304-305 match
+i8255-device	chip:device:i8255	9	over	'In mode 1 input' is not in lines 306-313 (they say 'input device'); (true around: datasheet:82C55A.raw.txt 285-298, Mode 1 definitions and 'Input Control Signal Definition')
+i8255-device	chip:device:i8255	10	ok	lines 324-328 match
+i8255-device	chip:device:i8255	11	ok	lines 324-328 match
+i8255-device	chip:device:i8255	12	ok	lines 329-333 match
+i8255-device	chip:device:i8255	13	over	'In mode 1 output' is not in lines 334-339 (they say 'output device'); (true around: datasheet:82C55A.raw.txt 285-290 and 'Output Control Signal Definition' ~322)
+i8255-device	chip:device:i8255	114	ok	device_reset 265-268 calls set_mode(0x9b); 572 m_control = data is set_mode's first store (i8255.cpp:570-572)
+i8255-device	chip:device:i8255	115	ok	82-84 set_intr(port, inte && ibf) with no STB term; 153 stores m_intr
+i8255-device	chip:device:i8255	116	ok	86-88 set_intr(port, inte && obf) with no ACK term
+i8255-device	chip:device:i8255	117	ok	92-94 match; official region speaks of INTR only for mode 1 lines, nothing of mode 2 INTR
+i8255-device	chip:device:i8255	118	over	lines 123/133/143 are the setters set_inte/set_inte1/set_inte2 and show a store only, not that the bit set/reset command calls them (true around: i8255.cpp:651-692); also note: official lines 309-310, 337-338 (in the region) and datasheet:82C55A.raw.txt 314-317 'INTE A controlled by bit set/reset of PC4' speak of INTE, so class extra is doubtful (vs)
+i8255-device	chip:device:i8255	agrees mame 6	ok	885/905 store m_input from the port callback, the whole row (latch load); STB-low test is in structure closures 880/900
+i8255-device	chip:device:i8255	agrees mame 7	ok	888/908 set_ibf(...,1) and 103 m_ibf=state; strobe condition in closures
+i8255-device	chip:device:i8255	agrees mame 10	ok	869-875/919-925 if !obf && !ack then set_obf(1), 113 stores
+i8255-device	chip:device:i8255	unfollowed mame 4	ok	only line 267 set_mode(0x9b), callee left to shared:i8255:command:0x80..0xFF; nothing shows ports input or lines held at one
+i8255	i8255:register:0x00:read	1	ok	lines 49-51 match
+i8255	i8255:register:0x00:read	2	ok	lines 42-43, 81-82 match
+i8255	i8255:register:0x00:read	3	ok	line 53 matches
+i8255	i8255:register:0x00:read	104	over	lines 304-313 and 326-335 hold the clears but not 'mode 1' nor 'port A an input' (the branch tests are lines 291-300, the function name read_mode1/mode 2 at 291, 322); (true around: i8255.cpp:291-313, 322-335)
+i8255	i8255:register:0x00:read	agrees mame 3	ok	710-712 dispatch, 275-286/294-302/324 read the port or latch, 317/338 return the value
+i8255	i8255:register:0x00:write	1	ok	line 58 matches
+i8255	i8255:register:0x00:write	2	ok	line 58 matches
+i8255	i8255:register:0x00:write	103	over	lines 467-471 and 484-488 set OBF/clear INTR but 'mode 1 with port A an output' is in lines 454-456 (write_mode1, if OUTPUT) not quoted; (true around: i8255.cpp:454-471, 477-488)
+i8255	i8255:register:0x00:write	104	vs	official row 2 (datasheet:82C55A.raw.txt 58) speaks of a write of port A, so a write that does nothing when the port is an input is an absent naming row 2, not an extra
+i8255	i8255:register:0x00:write	agrees mame 2	agrees-no	440-450 and 456-465 write only if port_mode==OUTPUT; for an input-configured port the lines do nothing (the row has no such condition and the writer's own note 104 says so), so they do only part
+i8255	i8255:register:0x01:read	1	ok	lines 72-73 match
+i8255	i8255:register:0x01:read	2	ok	line 54 matches
+i8255	i8255:register:0x01:read	103	over	lines 304-313 hold the clears but not 'mode 1 with port B an input' (branch at 294-300, read_mode1 at 291); (true around: i8255.cpp:291-313)
+i8255	i8255:register:0x01:read	agrees mame 2	ok	720-721 dispatch, 275-286/294-302 read port or latch, 317 returns
+i8255	i8255:register:0x01:write	1	ok	line 59 matches
+i8255	i8255:register:0x01:write	2	ok	line 59 matches
+i8255	i8255:register:0x01:write	103	over	lines 467-471 set OBF/clear INTR but 'mode 1 with port B an output' is not in them; (true around: i8255.cpp:454-471)
+i8255	i8255:register:0x01:write	104	vs	official row 2 (datasheet:82C55A.raw.txt 59) speaks of a write of port B; a write that does nothing for an input port is an absent naming row 2, not an extra
+i8255	i8255:register:0x01:write	agrees mame 2	agrees-no	440-450/456-465 write only if port_mode==OUTPUT; input-configured port does nothing, so only part of the row (see note 104)
+i8255	i8255:register:0x02:read	1	ok	lines 65-70 match, generalised from upper-nibble line to port C
+i8255	i8255:register:0x02:read	2	ok	line 71 matches
+i8255	i8255:register:0x02:read	3	ok	line 55 matches
+i8255	i8255:register:0x02:read	4	ok	lines 443-448 match
+i8255	i8255:register:0x02:read	5	ok	lines 474-485 match
+i8255	i8255:register:0x02:read	6	ok	lines 486-489 match
+i8255	i8255:register:0x02:read	7	ok	lines 490-493 match
+i8255	i8255:register:0x02:read	8	ok	lines 495-498 match
+i8255	i8255:register:0x02:read	agrees mame 3	ok	727 read_pc; 352-361, 380-385, 402-411 latch or pin per nibble; 428-434 reads pins and returns
+i8255	i8255:register:0x02:read	agrees mame 4	agrees-no	cited 370,376,391,393,415 are only the INTE flag bits (PC6/PC4/PC2); the first half (the state of all other port C lines placed on the bus: 355, 383, 405, 428-432) is not in them
+i8255	i8255:register:0x02:read	agrees mame 6	agrees-no	365,375-376,415-416,424 give D5..D0; 'D7 and D6 are I/O' is not shown: line 377 'mask |= 0xc0' (and 428-432 pin read) is missing
+i8255	i8255:register:0x02:read	agrees mame 7	agrees-no	365,369-370,415-416,420 give D7,D6,D3..D0; 'D5 and D4 are I/O' is not shown: line 371 'mask |= 0x30' (and 428-432) is missing
+i8255	i8255:register:0x02:read	agrees mame 8	ok	390-394 give D3..D7, 402-411 and 415-416 group B mode 0 / mode 1
+i8255	i8255:register:0x02:write	1	ok	line 60 matches
+i8255	i8255:register:0x02:write	2	ok	lines 449-453 match
+i8255	i8255:register:0x02:write	3	ok	lines 453-456 match
+i8255	i8255:register:0x02:write	104	over	lines 516-525 only set mask for group A in mode 1; 'drives ... from the data written' needs 564-566 and 769; (true around: i8255.cpp:564-566, 769)
+i8255	i8255:register:0x02:write	agrees mame 1	ok	769 stores data in m_output[PORT_C], 564-566 outputs it through m_out_pc_cb
+i8255	i8255:register:0x03:read	1	ok	line 56 matches
+i8255	i8255:register:0x03:read	2	ok	lines 123-128 match
+i8255	i8255:register:0x03:read	agrees mame 1	ok	732 data = m_control returned to the read
+i8255	i8255:register:0x03:write	1	ok	lines 110-115 match
+i8255	i8255:register:0x03:write	2	ok	line 61 matches
+i8255	i8255:register:0x03:write	unfollowed mame 2	ok	778 set_mode(data) and 787 set_pc_bit(bit,state) are calls the table leaves to other entries; no cited line stores the control register by itself
+i8255-commands	i8255:command:0x80..0xFF	1	ok	lines 158-163 match
+i8255-commands	i8255:command:0x80..0xFF	2	ok	lines 176-178, 181-182 match
+i8255-commands	i8255:command:0x80..0xFF	3	ok	lines 178-180 match
+i8255-commands	i8255:command:0x80..0xFF	4	ok	lines 231-232 match
+i8255-commands	i8255:command:0x80..0xFF	5	ok	table lines 252-273 give D4 D3 D1 D0 per port with INPUT/OUTPUT
+i8255-commands	i8255:command:0x80..0xFF	6	ok	lines 437-442 match
+i8255-commands	i8255:command:0x80..0xFF	107	ok	584-588, 612-616, 629-631 clear latches unless m_dont_clear_output_latches, clear ibf/input, set obf=1; 593-596 sets m_ibf[PORT_A]=1 when port A is output
+i8255-commands	i8255:command:0x80..0xFF	108	over	'applies the directions' is not in the lines: 572 and 574-581 only store and alter m_control; the use is port_mode/group_mode (true around: i8255.cpp:161-200 port_mode, port_c_lower_mode)
+i8255-commands	i8255:command:0x80..0xFF	agrees mame 4	ok	589-591 and 617 zero m_inte flags; 267 is the reset's set_mode(0x9b) call into that body
+i8255-commands	i8255:command:0x00..0x7F	1	ok	lines 203-207 match
+i8255-commands	i8255:command:0x00..0x7F	2	ok	lines 208-211 match
+i8255-commands	i8255:command:0x00..0x7F	3	ok	lines 215-222 match
+i8255-commands	i8255:command:0x00..0x7F	4	ok	lines 223-226 match
+i8255-commands	i8255:command:0x00..0x7F	5	ok	lines 227-229 match
+i8255-commands	i8255:command:0x00..0x7F	6	ok	lines 457-460 match
+i8255-commands	i8255:command:0x00..0x7F	7	ok	lines 460-467 match
+i8255-commands	i8255:command:0x00..0x7F	8	ok	lines 501-503 match
+i8255-commands	i8255:command:0x00..0x7F	agrees mame 1	ok	640-641 clear and set bit `bit` of m_output[PORT_C], 787 is the single write-path call
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 2	ok	cited cases only call set_intr/set_inte/set_ibf/set_obf, left to the device entry
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 3	ok	cited cases call set_inte*, whose effect on interrupt request lies in set_inte/check_interrupt of another entry
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 5	ok	set_inte(PORT_A, state) etc. pass state on; the store of the flag is in the callee body elsewhere
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 6	ok	cases call set_intr/set_ibf/set_obf with state; effect in callee bodies elsewhere
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 7	ok	only calls shown; 'inputs not affected' lies in output_pc, not cited
+i8255-commands	i8255:command:0x00..0x7F	unfollowed mame 8	unfollowed-no	cases 2, 4, 6 of 650-693 show the bit-to-flag mapping by themselves (bit 2 -> set_inte(PORT_B), bit 4 -> set_inte(PORT_A)/set_inte2, bit 6 -> set_inte(PORT_A)/set_inte1); only the store inside the callee is elsewhere, so a note or agrees can say the mapping
+i8251-device	chip:device:i8251	1	ok	lines 161-165 match
+i8251-device	chip:device:i8251	2	ok	lines 272-275 match
+i8251-device	chip:device:i8251	3	ok	lines 272-275 match
+i8251-device	chip:device:i8251	4	over	line 272 starts mid-sentence and reads 'eTS = O' (OCR); 'The transmitter begins' and CTS = 0 are not in 272-275; (true around: 8251A.raw.txt:271-272)
+i8251-device	chip:device:i8251	5	ok	lines 294-302 match
+i8251-device	chip:device:i8251	6	ok	lines 303-308 match
+i8251-device	chip:device:i8251	7	over	'SYNDET/BRKDET pin' names the pin from the heading at 450-451, not in 452-455; (true around: 8251A.raw.txt:450-455)
+i8251-device	chip:device:i8251	8	ok	lines 594-598 match
+i8251-device	chip:device:i8251	9	ok	lines 598-603 match ('B bits' is OCR for 8)
+i8251-device	chip:device:i8251	10	unreadable	line 648 '~ 1)(' (6)(1 (64)(,' is too damaged to carry 1x and 16x; only SYNC and (64) are legible
+i8251-device	chip:device:i8251	11	ok	lines 650-654 give 5 6 7 8 bits over the 0 1 0 1 / 0 0 1 1 code rows
+i8251-device	chip:device:i8251	12	unreadable	lines 657-659 '1 ~ EVEN 0 0 / 000' carry no legible ODD; the row itself admits the glyphs are garbled
+i8251-device	chip:device:i8251	13	unreadable	line 663 'INVALID 1 1'1, 2' garbles 1.5 bits; 1.5 is not legible in the lines
+i8251-device	chip:device:i8251	14	ok	lines 665-667 match
+i8251-device	chip:device:i8251	15	ok	lines 777-787 give character length and parity fields
+i8251-device	chip:device:i8251	16	ok	lines 788-790 match
+i8251-device	chip:device:i8251	17	ok	lines 791-793 match
+i8251-device	chip:device:i8251	18	ok	line 794 matches
+i8251-device	chip:device:i8251	119	ok	513-515 rts_handler(1) and dtr_handler(1) under '/* assumption */'; official region has no line on RTS/DTR
+i8251-device	chip:device:i8251	120	wrong	line 531 'm_br_factor = 1' sets the baud factor to 1, it does not clear it; 524 and 526-530 are right
+i8251-device	chip:device:i8251	121	over	line 464 alone shows !BIT(m_command, 3) into m_txd_handler; 'send-break' and 'idle transmitter path' come from lines 445-463; (true around: i8251.cpp:445-466)
+i8251-device	chip:device:i8251	122	over	459 clears I8251_STATUS_TX_EMPTY in the status word; 'so TxEMPTY drops' is the pin update at line 468, not cited; (true around: i8251.cpp:468)
+i8251-device	chip:device:i8251	123	vs	'sets 1x baud' (668) is the baud-factor subject official row 10 speaks of (datasheet:8251A.raw.txt 644-649) and agrees row 10 already cites line 668; the rest (mode byte, receive reset, txc count, sync count, syndet pin) is extra
+i8251-device	chip:device:i8251	124	wrong	line 724 'm_tx_sync_shift = 8' sets the SYNC shift to 8, it does not clear it; 722-723, 725-726 clear sync8, sync16, rxd_bits, sync1
+i8251-device	chip:device:i8251	agrees mame 1	ok	520 m_flags = I8251_NEXT_MODE makes the reset wait for a mode byte
+i8251-device	chip:device:i8251	agrees mame 2	ok	511 m_txd_handler(1)
+i8251-device	chip:device:i8251	agrees mame 3	ok	462-464 drive TxD to marking (high) when empty and not sending break (break is note 121); 534 update_tx_empty call
+i8251-device	chip:device:i8251	agrees mame 11	ok	647 stores ((data>>2)&3)+5 bits
+i8251-device	chip:device:i8251	agrees mame 12	ok	651-661 case 0x10 odd, 0x30 even
+i8251-device	chip:device:i8251	agrees mame 13	ok	678-697 0x40 1 bit, 0x80 1.5, 0xc0 2, default inhibit
+i8251-device	chip:device:i8251	agrees mame 10	ok	668 default 1, 702-710 16 and 64, 714-725 synchronous branch; the extra it does is notes 123 and 124
+i8251-device	chip:device:i8251	agrees mame 16	ok	721 stores BIT(data,6) in m_syndet_pin
+i8251-device	chip:device:i8251	agrees mame 17	ok	718-719 pick one or two SYNC bytes from bit 7
+i8251	i8251:register:0x00:read	1	ok	lines 152-154 match
+i8251	i8251:register:0x00:read	2	ok	lines 145-151 match
+i8251	i8251:register:0x00:read	3	ok	lines 221-226 match
+i8251	i8251:register:0x00:read	4	ok	line 215 matches
+i8251	i8251:register:0x00:read	5	ok	lines 511-515 match
+i8251	i8251:register:0x00:read	6	ok	lines 515-516 match
+i8251	i8251:register:0x00:read	agrees mame 4	ok	858 returns data_r(), 849 returns m_rx_data
+i8251	i8251:register:0x00:read	agrees mame 6	ok	845-847 clear I8251_STATUS_RX_READY and update the pin; 843 guard closed as structure
+i8251	i8251:register:0x00:write	1	ok	lines 505-508 match
+i8251	i8251:register:0x00:write	2	ok	line 216 matches
+i8251	i8251:register:0x00:write	3	ok	lines 508-510 match
+i8251	i8251:register:0x00:write	104	over	line 379 transmit_register_setup(m_tx_data) is the 'loads the transmit register' and is not cited (357, 367-368, 380-381 only); the lines also set TX_READY (381); (true around: i8251.cpp:376-382)
+i8251	i8251:register:0x00:write	agrees mame 2	ok	787 m_tx_data = data
+i8251	i8251:register:0x00:write	agrees mame 3	agrees-no	792 clears the TX_READY status bit only; the row speaks of the TxRDY output, whose update is the call at 794 update_tx_ready(), not cited
+i8251	i8251:register:0x01:read	1	ok	lines 919-925 match
+i8251	i8251:register:0x01:read	2	ok	line 217 matches
+i8251	i8251:register:0x01:read	3	ok	lines 926-927 match
+i8251	i8251:register:0x01:read	4	ok	lines 930-931 match
+i8251	i8251:register:0x01:read	5	ok	lines 932-936 match
+i8251	i8251:register:0x01:read	6	ok	lines 953-956 match (OCR noise)
+i8251	i8251:register:0x01:read	7	ok	lines 957-958 match; 'It' is the OE flag of 954
+i8251	i8251:register:0x01:read	8	ok	lines 958-961 match
+i8251	i8251:register:0x01:read	9	ok	lines 969-970 match
+i8251	i8251:register:0x01:read	10	ok	lines 973-977 match
+i8251	i8251:register:0x01:read	111	ok	768-777 body has no inhibit of updates; 769 builds status, 774 update_syndet(false), 776 returns the value built before
+i8251	i8251:register:0x01:read	112	ok	487-490 set/clear 0x40 in m_status; 774 clears after the read; region 919-978 has no line on the SYNDET bit (only a figure label at 941)
+i8251	i8251:register:0x01:read	agrees mame 2	ok	856 status_r, 769-776 returns status
+i8251	i8251:register:0x01:read	agrees mame 4	ok	856 and 776
+i8251	i8251:register:0x01:read	agrees mame 6	ok	820-822 sets OVERRUN_ERROR when RX_READY is still set
+i8251	i8251:register:0x01:read	agrees mame 8	ok	816 overwrites m_rx_data (previous character lost), 822 sets overrun, 827-830 still sets RX_READY and updates, so operation goes on
+i8251	i8251:register:0x01:read	agrees mame 9	ok	769 puts m_dsr<<7 in status, 891 m_dsr = !state
+i8251	i8251:register:0x01:read	agrees mame 10	ok	769 returns raw m_status bits, 937 the pin is is_tx_enabled() && TX_READY
+i8251	i8251:register:0x01:write	1	ok	lines 549-555 match
+i8251	i8251:register:0x01:write	2	ok	lines 556-558 match
+i8251	i8251:register:0x01:write	3	ok	line 218 matches
+i8251	i8251:register:0x01:write	4	ok	lines 563-565 say SYNC characters or command instructions may be written once the mode instruction is written
+i8251	i8251:register:0x01:write	5	over	'command instructions may be written after it' is at 563-565; the quoted 559-563 end at 'Once the Mode In-struction has been written into the 8251A by the'; (true around: 8251A.raw.txt:563-565)
+i8251	i8251:register:0x01:write	6	ok	lines 566-568 match
+i8251	i8251:register:0x01:write	7	ok	lines 569-575 match
+i8251	i8251:register:0x01:write	8	ok	lines 576-583 match
+i8251	i8251:register:0x01:write	9	ok	lines 584-592 match
+i8251	i8251:register:0x01:write	10	ok	lines 825-834 match
+i8251	i8251:register:0x01:write	11	ok	lines 835-840 match
+i8251	i8251:register:0x01:write	12	ok	lines 841-853 match (OCR 'OOH' read as 00H)
+i8251	i8251:register:0x01:write	agrees mame 4	agrees-no	752/754 dispatch to sync1_w/sync2_w by m_flags and 735-746 store the SYNC bytes, but 'once the mode instruction has been written' needs the flag set by the mode instruction (i8251.cpp:718), not cited, so only part
+i8251	i8251:register:0x01:write	unfollowed mame 3	ok	756 mode_w and 758 command_w are calls into other entries; nothing cited stores the control word itself
+i8251	i8251:register:0x01:write	unfollowed mame 5	ok	756/758 are calls left to other entries; the reset-to-mode flag is in device_reset elsewhere
+i8251	i8251:register:0x01:write	unfollowed mame 7	ok	758 command_w is the call all later control words take; its body is another entry
+i8251	i8251:register:0x01:write	unfollowed mame 8	ok	758 command_w call; the master-reset handling (576) is in another entry
+i8251	i8251:register:0x01:write	unfollowed mame 11	ok	758 command_w call; body elsewhere
+i8251-commands	i8251:command:0x00..0x1F	1	unreadable	line 883 'IEH IR RTS ER SBRK( RKE OTR IT.EN' garbles EH, RxE, DTR and TxEN; the row admits the garble
+i8251-commands	i8251:command:0x00..0x1F	2	ok	lines 887-889 match
+i8251-commands	i8251:command:0x00..0x1F	3	ok	lines 890-894 match ('lerO' is OCR for zero in context)
+i8251-commands	i8251:command:0x00..0x1F	4	ok	lines 895-897 match
+i8251-commands	i8251:command:0x00..0x1F	5	ok	lines 898-901 match (OCR 'TKO', 'noonal')
+i8251-commands	i8251:command:0x00..0x1F	6	ok	lines 902-904 match
+i8251-commands	i8251:command:0x00..0x1F	7	ok	line 917 matches
+i8251-commands	i8251:command:0x00..0x1F	agrees mame 2	ok	550 stores the command byte; the bit's use is outside the entry
+i8251-commands	i8251:command:0x00..0x1F	agrees mame 4	ok	550 stores the command byte
+i8251-commands	i8251:command:0x00..0x1F	agrees mame 3	ok	563 m_dtr_handler(!BIT(data,1))
+i8251-commands	i8251:command:0x00..0x1F	agrees mame 6	ok	565-568 clear parity, overrun and framing error flags
+i8251-commands	i8251:command:0x00..0x1F	agrees mame 5	ok	587-588 if BIT(data,3) m_txd_handler(0)
+i8251-commands	i8251:command:0x20..0x3F	1	ok	lines 250-255 match
+i8251-commands	i8251:command:0x20..0x3F	2	unreadable	line 906-907 '"high" Will 'orce ATS output to ll1FO': RTS and zero are both damaged, no legible 'zero' or 'low' in the row's lines
+i8251-commands	i8251:command:0x20..0x3F	agrees mame 2	ok	562 m_rts_handler(!BIT(data,5))
+i8251-commands	i8251:command:0x40..0x5F	1	ok	lines 908-910 match
+i8251-commands	i8251:command:0x40..0x5F	2	ok	lines 908-910 match
+i8251-commands	i8251:command:0x40..0x5F	agrees mame 2	ok	576 m_flags = I8251_NEXT_MODE
+i8251-commands	i8251:command:0x60..0x7F	1	ok	lines 167-168 match
+i8251-commands	i8251:command:0x60..0x7F	2	ok	lines 167-168 match
+i8251-commands	i8251:command:0x60..0x7F	103	ok	573-575 comment and 576 m_flags = I8251_NEXT_MODE
+i8251-commands	i8251:command:0x80..0x9F	1	ok	lines 911-915 match
+i8251-commands	i8251:command:0x80..0x9F	2	ok	lines 911-915 match
+i8251-commands	i8251:command:0x80..0x9F	3	ok	lines 804-805 match
+i8251-commands	i8251:command:0x80..0x9F	4	ok	lines 805-809 match
+i8251-commands	i8251:command:0x80..0x9F	5	over	'return to HUNT' is on the next line: 812 ends at 'return to the'; (true around: 8251A.raw.txt:812-813)
+i8251-commands	i8251:command:0x80..0x9F	106	over	584-585 is only the hunt-on branch; 'it only clears the external sync flag' ignores 580-583 (m_hunt_on set, update_syndet(false)) which also run on entering hunt; (true around: i8251.cpp:580-585)
+i8251-commands	i8251:command:0x80..0x9F	agrees mame 2	agrees-no	580-585 do more than the row: 581 update_syndet(false) runs on every command write and 585 clears m_ext_syn_set, with no extra note for them
+i8251-commands	i8251:command:0x80..0x9F	agrees mame 3	agrees-no	same lines do more than the row says: 581 update_syndet(false), 585 m_ext_syn_set = false, no extra note
+i8251-commands	i8251:command:0xA0..0xBF	1	ok	lines 773-774 say an ENTER HUNT command exists and has no effect in async mode
+i8251-commands	i8251:command:0xA0..0xBF	2	ok	lines 773-774 match
+i8251-commands	i8251:command:0xA0..0xBF	agrees mame 2	agrees-no	581 update_syndet(false) runs in asynchronous mode too (582 only guards m_hunt_on), so the lines do not show 'no effect'; no note for it

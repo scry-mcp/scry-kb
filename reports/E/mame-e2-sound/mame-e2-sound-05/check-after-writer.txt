@@ -1,0 +1,2 @@
+nes_apu rc=0 TOTAL entries 23, items 136, open 0, faults 0
+writer-check rc=0

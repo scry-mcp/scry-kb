@@ -1,0 +1,133 @@
+nes_apu	nes_apu:register:0x4000:write	1	ok	512 takes square BIT(offset,2); 517 case WRA0; 519 stores regs[0]
+nes_apu	nes_apu:register:0x4000:write	2	ok	248 indexes sync_times1 by the low nibble; 251-254 add that delay to env_phase each step
+nes_apu	nes_apu:register:0x4000:write	3	over	301-302 show only the set branch; the decayed level it replaces is 303-304, not quoted (true around: mame:src/devices/sound/nes_apu.cpp:303-304)
+nes_apu	nes_apu:register:0x4000:write	4	ok	255-256 add one and wrap &15; 262 skips the length decrement while bit 5 is set
+nes_apu	nes_apu:register:0x4000:write	5	ok	306 picks duty_lut[regs[0]>>6] by BIT(adder,1,3) and multiplies; nes_defs.h:242-248 give four patterns
+nes_apu	nes_apu:register:0x4000:write	6	ok	257-258 raise env_vol to 15; 538-543 zero it when 0x4003 is written on an enabled channel
+nes_apu	nes_apu:register:0x4000:write	7	ok	262-268 decrement with bit 5 clear and output 0 at zero
+nes_apu	nes_apu:register:0x4000:write	8	over	rp2a03.cpp:22 maps the range to write; the offset-0 arrival is the handler's base subtraction at emumem_hedp.cpp:15 (true around: mame:src/emu/emumem_hedp.cpp:15)
+nes_apu	nes_apu:register:0x4000:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4000:write	closed structure 518	ok	518 is the case label apu_t::WRB0
+nes_apu	nes_apu:register:0x4001:write	1	ok	512 takes square BIT(offset,2); 522 case WRA1; 524 stores regs[1]
+nes_apu	nes_apu:register:0x4001:write	2	ok	524 stores regs[1]
+nes_apu	nes_apu:register:0x4001:write	3	ok	272 gates the whole sweep block on bit 7 set and the low three bits nonzero
+nes_apu	nes_apu:register:0x4001:write	4	over	279-282 show the add and the subtract on freq; that the value is a period, so larger is longer, is 295-299 and 531 (true around: mame:src/devices/sound/nes_apu.cpp:531)
+nes_apu	nes_apu:register:0x4001:write	5	ok	274 indexes sync_times1 by bits 4-6; 275-278 add the delay to sweep_phase
+nes_apu	nes_apu:register:0x4001:write	6	ok	280,282 shift freq by the low three bits
+nes_apu	nes_apu:register:0x4001:write	7	ok	286-290 zero output below 4 or over freq_limit with bit 3 clear; nes_defs.h:219-222 give the limits
+nes_apu	nes_apu:register:0x4001:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4001:write	closed structure 523	ok	523 is the case label apu_t::WRB1
+nes_apu	nes_apu:register:0x4002:write	1	ok	527 case WRA2; 529 stores regs[2]; 531 combines (regs[3]&7)<<8 with this byte plus one
+nes_apu	nes_apu:register:0x4002:write	2	ok	530-531 rebuild freq from the high bits, this byte and one, shifted 16, when enabled
+nes_apu	nes_apu:register:0x4002:write	3	ok	528-532 store then rebuild only if enabled; 542 is the recomputation on a 0x4003 write
+nes_apu	nes_apu:register:0x4002:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4003:write	1	ok	534 case WRA3; 536 stores regs[3]; 540 gives the length index; 542 the high period bits
+nes_apu	nes_apu:register:0x4003:write	2	ok	538-543 load length, zero env_vol and rebuild freq when enabled
+nes_apu	nes_apu:register:0x4003:write	3	ok	540 value>>3 indexes 32 entries (nes_defs.h:212-216); 542 value&7 are the high bits
+nes_apu	nes_apu:register:0x4003:write	4	ok	92 multiplies the table by samples-per-sync/2; 540 loads it
+nes_apu	nes_apu:register:0x4003:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4003:write	closed structure 535	ok	535 is the case label apu_t::WRB3
+nes_apu	nes_apu:register:0x4004:write	1	ok	512 gives square 1 for offset 4; 518 case WRB0; 519 stores regs[0]
+nes_apu	nes_apu:register:0x4004:write	2	ok	248 indexes sync_times1 by the low nibble; 251-254 add that delay to env_phase each step
+nes_apu	nes_apu:register:0x4004:write	3	over	301-302 show only the set branch; the decayed level it replaces is 303-304, not quoted (true around: mame:src/devices/sound/nes_apu.cpp:303-304)
+nes_apu	nes_apu:register:0x4004:write	4	ok	255-256 add one and wrap &15; 262 skips the length decrement while bit 5 is set
+nes_apu	nes_apu:register:0x4004:write	5	ok	306 picks duty_lut[regs[0]>>6] by BIT(adder,1,3) and multiplies; nes_defs.h:242-248 give four patterns
+nes_apu	nes_apu:register:0x4004:write	6	ok	257-258 raise env_vol to 15; 538-543 zero it when the length register is written on an enabled channel
+nes_apu	nes_apu:register:0x4004:write	7	ok	262-268 decrement with bit 5 clear and output 0 at zero
+nes_apu	nes_apu:register:0x4004:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4005:write	1	ok	512 takes square BIT(offset,2); 523 case WRB1; 524 stores regs[1]
+nes_apu	nes_apu:register:0x4005:write	2	ok	524 stores regs[1]
+nes_apu	nes_apu:register:0x4005:write	3	ok	272 gates the whole sweep block on bit 7 set and the low three bits nonzero
+nes_apu	nes_apu:register:0x4005:write	4	over	279-282 show the add and the subtract on freq; that the value is a period, so larger is longer, is 295-299 and 531 (true around: mame:src/devices/sound/nes_apu.cpp:531)
+nes_apu	nes_apu:register:0x4005:write	5	ok	274 indexes sync_times1 by bits 4-6; 275-278 add the delay to sweep_phase
+nes_apu	nes_apu:register:0x4005:write	6	ok	280,282 shift freq by the low three bits
+nes_apu	nes_apu:register:0x4005:write	7	ok	286-290 zero output below 4 or over freq_limit with bit 3 clear; nes_defs.h:219-222 give the limits
+nes_apu	nes_apu:register:0x4005:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4006:write	1	ok	528 case WRB2; 529 stores regs[2]; 531 combines (regs[3]&7)<<8 with this byte plus one
+nes_apu	nes_apu:register:0x4006:write	2	ok	530-531 rebuild freq from the high bits, this byte and one, shifted 16, when enabled
+nes_apu	nes_apu:register:0x4006:write	3	ok	528-532 store then rebuild only if enabled; 542 is the recomputation on a 0x4003 write
+nes_apu	nes_apu:register:0x4006:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4007:write	1	ok	535 case WRB3; 536 stores regs[3]; 540 gives the length index; 542 the high period bits
+nes_apu	nes_apu:register:0x4007:write	2	ok	538-543 load length, zero env_vol and rebuild freq when enabled
+nes_apu	nes_apu:register:0x4007:write	3	ok	540 value>>3 indexes 32 entries (nes_defs.h:212-216); 542 value&7 are the high bits
+nes_apu	nes_apu:register:0x4007:write	4	ok	92 multiplies the table by samples-per-sync/2; 540 loads it
+nes_apu	nes_apu:register:0x4007:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4008:write	1	ok	548 case WRC0; 549 stores regs[0]
+nes_apu	nes_apu:register:0x4008:write	2	ok	551-555 load linear_length from the low seven bits when enabled and not started
+nes_apu	nes_apu:register:0x4008:write	3	over	330-338 keep the reload while bit 7 is set; the hold on the length counter is 340-341 and the renderer's call site is 770-780, neither quoted (true around: mame:src/devices/sound/nes_apu.cpp:340-341,770-780)
+nes_apu	nes_apu:register:0x4008:write	4	ok	554 and 332-333 index sync_times2 by regs[0]&0x7f
+nes_apu	nes_apu:register:0x4008:write	5	over	320-328 give the start gate and 587 the latency; the renderer's call site is 770-780 and that 587 sits in the WRC3 case of 0x400B is nes_defs.h:127, neither quoted (true around: mame:src/devices/sound/nes_apu.cpp:770-780, mame:src/devices/sound/nes_defs.h:127)
+nes_apu	nes_apu:register:0x4008:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4009:write	1	ok	559 compares the offset with 0x4009; 514 switches on offset; rp2a03.cpp:22 and emumem_hedp.cpp:15 pass the port as offset 9
+nes_apu	nes_apu:register:0x4009:write	2	over	559-562 and 722-727 are quoted, but that offset 9 never equals 0x4009 needs the map and the base subtraction (true around: mame:src/devices/cpu/m6502/rp2a03.cpp:22, mame:src/emu/emumem_hedp.cpp:15)
+nes_apu	nes_apu:register:0x4009:write	3	ok	561 would store regs[1]; nes_defs.h:63 marks regs[1] unused
+nes_apu	nes_apu:register:0x4009:write	closed structure 514	ok	514 is the enclosing switch, already quoted by row 1
+nes_apu	nes_apu:register:0x400A:write	1	ok	564 case WRC2; 565 stores regs[2]; 347 combines it with regs[3]&7 plus one
+nes_apu	nes_apu:register:0x400A:write	2	over	564-566 store and break; 347 rebuilds from both bytes, but that this is the renderer and runs each sample is the call at 770-780 (true around: mame:src/devices/sound/nes_apu.cpp:770-780)
+nes_apu	nes_apu:register:0x400A:write	3	ok	347 gives the eleven bits plus one; 350-351 return below two
+nes_apu	nes_apu:register:0x400A:write	4	ok	350-351 return before the phase moves; 353-359 show the phase and output it skips
+nes_apu	nes_apu:register:0x400A:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x400B:write	1	ok	568 case WRC3; 569 stores regs[3]; 592 gives the length index; 347 the high period bits
+nes_apu	nes_apu:register:0x400B:write	2	over	587 sets the latency and 322-328 gates the start, but a 240th of a frame is 87 and 114 and the renderer's calls are 770-780, neither quoted (true around: mame:src/devices/sound/nes_apu.cpp:87,114,770-780)
+nes_apu	nes_apu:register:0x400B:write	3	ok	589-595 clear the start flag, load the length, reload linear_length and set linear_reload
+nes_apu	nes_apu:register:0x400B:write	4	ok	592 value>>3 indexes the table; 347 value&7 are the high period bits
+nes_apu	nes_apu:register:0x400B:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x400C:write	1	ok	600 case WRD0; 601 stores regs[0]
+nes_apu	nes_apu:register:0x400C:write	2	ok	601 stores regs[0]
+nes_apu	nes_apu:register:0x400C:write	3	ok	382 indexes sync_times1 by the low nibble
+nes_apu	nes_apu:register:0x400C:write	4	ok	422-425 give the low nibble when bit 4 is set, else 0x0f-env_vol
+nes_apu	nes_apu:register:0x400C:write	5	ok	389-392 loop the envelope; 396-399 skip the decrement while bit 5 is set
+nes_apu	nes_apu:register:0x400C:write	6	ok	396-405 decrement then output 0 at zero
+nes_apu	nes_apu:register:0x400C:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x400D:write	1	ok	604 compares the offset with 0x400D; 514 switches on offset; rp2a03.cpp:22 and emumem_hedp.cpp:15 pass the port as offset 13
+nes_apu	nes_apu:register:0x400D:write	2	over	604-607 and 722-727 are quoted, but that offset 13 never equals 0x400D needs the map and the base subtraction (true around: mame:src/devices/cpu/m6502/rp2a03.cpp:22, mame:src/emu/emumem_hedp.cpp:15)
+nes_apu	nes_apu:register:0x400D:write	3	ok	606 would store regs[1]; nes_defs.h:84 marks regs[1] unused
+nes_apu	nes_apu:register:0x400D:write	closed structure 514	ok	514 is the enclosing switch, already quoted by row 1
+nes_apu	nes_apu:register:0x400E:write	1	ok	609 case WRD2; 610 stores regs[2]; 408 the period index; 430 bit 7 picks the tap
+nes_apu	nes_apu:register:0x400E:write	2	ok	610 stores regs[2]
+nes_apu	nes_apu:register:0x400E:write	3	ok	408 indexes noise_freq by the low nibble; nes_defs.h:226-230 give NTSC and PAL; 82 picks PAL by clock
+nes_apu	nes_apu:register:0x400E:write	4	ok	430 shifts with tap 6 or 1 by bit 7; 371 names the 93-byte sample
+nes_apu	nes_apu:register:0x400E:write	5	over	434-438 are the subclass's body; that this override is the one the device runs is 413 and nes_apu.h:63,104, not quoted (true around: mame:src/devices/sound/nes_apu.h:63,104, mame:src/devices/sound/nes_apu.cpp:413)
+nes_apu	nes_apu:register:0x400E:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x400F:write	1	ok	613 case WRD3; 614 stores regs[3]; 618 gives the length index
+nes_apu	nes_apu:register:0x400F:write	2	ok	616-620 load the length and zero env_vol when enabled
+nes_apu	nes_apu:register:0x400F:write	3	ok	618 value>>3 indexes the 32 entries of nes_defs.h:212-216
+nes_apu	nes_apu:register:0x400F:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4010:write	1	ok	624 case WRE0; 625 stores regs[0]
+nes_apu	nes_apu:register:0x4010:write	2	ok	625 stores regs[0]
+nes_apu	nes_apu:register:0x4010:write	3	ok	477-481 raise the interrupt at the end of the length with bit 7; 626-631 clear it when bit 7 is clear
+nes_apu	nes_apu:register:0x4010:write	4	ok	470-475 reload through apu_dpcmreset when bit 6 is set; 441-447 give the reload
+nes_apu	nes_apu:register:0x4010:write	5	ok	463 indexes dpcm_clocks by the low nibble; nes_defs.h:234-238 give NTSC and PAL
+nes_apu	nes_apu:register:0x4010:write	6	ok	626-631 clear the DMC flag and lower the line when no frame interrupt
+nes_apu	nes_apu:register:0x4010:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4011:write	1	ok	634-635 store value & 0x7f
+nes_apu	nes_apu:register:0x4011:write	2	ok	636 loads vol from regs[1]; 495-500 move it by two per bit; 504 outputs it
+nes_apu	nes_apu:register:0x4011:write	3	ok	495-500 raise by two at 125 or less, fall by two at 2 or more, staying in 0-127
+nes_apu	nes_apu:register:0x4011:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4012:write	1	ok	639 case WRE2; 443 gives address = 0xc000 + (regs[2]<<6)
+nes_apu	nes_apu:register:0x4012:write	2	ok	640 stores the byte; 443 rebuilds the address; 708-712 and 470-474 call apu_dpcmreset at start and loop
+nes_apu	nes_apu:register:0x4012:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4013:write	1	ok	644 case WRE3; 444 gives length = (regs[3]<<4)+1
+nes_apu	nes_apu:register:0x4013:write	2	ok	645 stores the byte; 444-445 rebuild length and bits_left; 708-712 and 470-474 reset at start and loop
+nes_apu	nes_apu:register:0x4013:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4015:write	1	over	670-698 set the four tone channels; 705-706 show only bit 4's test, the DMC enable is 708-712 (true around: mame:src/devices/sound/nes_apu.cpp:705-713)
+nes_apu	nes_apu:register:0x4015:write	2	over	672-684 show two squares' clear branches; that the whole case stores no regs[] needs 669-721 (true around: mame:src/devices/sound/nes_apu.cpp:669-721)
+nes_apu	nes_apu:register:0x4015:write	3	ok	670-703 enable, and on a clear bit disable and zero the length counters of all four channels
+nes_apu	nes_apu:register:0x4015:write	4	ok	705-713 enable the DMC and call apu_dpcmreset; 443-446 reload address, length and bits
+nes_apu	nes_apu:register:0x4015:write	5	ok	714-715 the else body clears enabled only, leaving address and length
+nes_apu	nes_apu:register:0x4015:write	6	ok	717-719 clear the DMC flag and lower the line when no frame interrupt
+nes_apu	nes_apu:register:0x4015:write	7	ok	rp2a03.cpp:23 maps 0x4015's write to write(0x15)
+nes_apu	nes_apu:register:0x4015:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under
+nes_apu	nes_apu:register:0x4015:read	1	over	731 names $4015 and 736-737, 749-756, 762 build and return the byte; the tests of bits 1-3 are 740-747, not quoted (true around: mame:src/devices/sound/nes_apu.cpp:740-747)
+nes_apu	nes_apu:register:0x4015:read	2	ok	737-750 set bits 0-4 from vbl_length and dpcm.enabled
+nes_apu	nes_apu:register:0x4015:read	3	ok	752-758 set bits 6-7 and clear the frame flag
+nes_apu	nes_apu:register:0x4015:read	4	ok	759-760 lower the line when no DMC interrupt
+nes_apu	nes_apu:register:0x4015:read	5	ok	rp2a03.cpp:23,25 map the write lambda and the status read
+nes_apu	nes_apu:register:0x4017:write	1	ok	648 case IRQCTRL; 649-654 set step_mode and frame_irq_enabled
+nes_apu	nes_apu:register:0x4017:write	2	over	649-654 assign step_mode and frame_irq_enabled; that the whole case stores no regs[] needs 648-667 (true around: mame:src/devices/sound/nes_apu.cpp:648-667)
+nes_apu	nes_apu:register:0x4017:write	3	ok	649-652 bit 7 picks 5 steps, else 4
+nes_apu	nes_apu:register:0x4017:write	4	ok	654-665 rearm the timer when bit 6 is clear; stop it and clear the flag when set
+nes_apu	nes_apu:register:0x4017:write	5	ok	219-224 raise the interrupt only in 4-step mode with the enable
+nes_apu	nes_apu:register:0x4017:write	6	ok	114-115 set 29830/33254 clocks and convert; nes_apu.h:69-70 give the APU clocks
+nes_apu	nes_apu:register:0x4017:write	7	ok	rp2a03.cpp:24 maps 0x4017's write to write(0x17)
+nes_apu	nes_apu:register:0x4017:write	closed key 514	ok	514 switch (offset) is the dispatch key the cases sit under

@@ -1,0 +1,103 @@
+Compatible
+'
+with THE
+SOUND
+SOURCE
+Bring your
+software to life
+with speech, musicy
+and sound effects.Programmer's Guide to the Disney Sound Source
+10 modules; the D/A Converter Module and the
+.
+_ ; . ,..„,„ Convener Module contains a custom.iC containing
+crnuits for a timing generator, 16-level FIFO, and D/A converter. The Speaker Bo.
+Module contains the speaker, amplifier, batteries, and voltage regulation, me two
+modules are connected with a 4-conductor cable.
+ta from the FIFO to the D/A converter at a
+As shown in diagram 1, the signal line SELECT from the D/A Module controls the
+power supply in the Speaker Box Module. If the SELECT line can source current
+(appro*. 1 ma), the Speaker Box will turn on. When the speaker box » turned on it
+wili supply +5 volts back to the D/A Module. Pulsing the SELECT line low for brief
+periods (1 to 10 usee) to strobe the D/A chip will not affect the power control circuits.
+When the Sound Source is turned on, you will hear a pop on the speaker. This is due
+to the power being applied to the amplifier in the Speaker Box.
+The SELECT line is connected to pin 17 of the printer interface. Pin 17 is normally
+set low by the BIOS at power-on and reset, turning off the Sound Source.
+The Sound Source user should return pin 17 low before reluming to DOS.
+Sending Data to the D/A Converter
+Eight bit data sent to the D/A convener is loaded into a 16 level FIFO. Dau is
+clocked from this FIFO at the fixed rate of 7 kHz +/- 5ft. The rising edges
+of the
+pulse on Pin 17 from the printer interface is used to clock data into the FIFO. Note
+from diagram 1 that the SELECT and -1N1T inputs to the D/A chip are isolated from
+pin 17 by an RC lime constant.8-bii unsigned data is converted to an analog voltage as follows:
+2S5 Maximum voltage
+128 Mid level
+Minimum voltage
+Checking FIFO Status
+As shown in diagram 1, pin 16 provides current to the collector re si stor of a;transistor
+inverter. Pin 10 will be high when the FIFO within the DIA clup is full. Thus when
+pin 10 is low, more samples can be sent 10 the D/A chip.
+Using Interrupts lo Send Data to the Sound Source
+To send data lo the Sound Source under interrupt control, the program can -steal "the
+system timer interrupt and reset the rate to 582 Hz by changing the timer divider from
+its normal setting ofO to a setting of 2048. This corresponds to about 12 samples of
+sound data per interrupt (at the rate of 7000 samples/second). The interrupt handier
+would need to acknowledge the timer interrupt 31 out of 32 times. The last erne
+control would be passed to the normal BIOS interrupt handler to maintain the system
+A good practice is to write the interrupt handler so that it always sends 8 samples
+without checking the status of the FIFO of the sound source, and it then K"* "Example Routine
+j Send up to 8 samples t
+PR POWER_UP=
+PR POWER DOWN=
+PR_STROBE~=
+i Sound Source, checlong slatus
+04H code for power-up of Sound Source
+OCH J
+code for power-down of Sound Source
+OCH ; code for strobe of Sound Source
+JNZ
+DEC
+LODSB
+OUT
+ADD
+MOV
+OUT
+PUSH
+POP
+MOV
+OUT
+PUSH
+POP
+PUSH
+POP
+DEC
+LOOP
+AL.DX
+AL,40H
+Exrr_SLOOP
+DX.AL
+DL.2
+AL,PR_STROBE
+DX.AL
+; read status
+; check pin 10
+; jump if FIFO is full
+;
+points to data port
+; eel next sample
+; send to FIFO
+;
+points to control port
+; address of status again
+Note for Tandy Computers with Special Adapter
+Due to small differences in the printer interface on Tandy OwpBTOttati"&**.
+special adapter to operate with the Sound Source, the following changes to the above
+routine are necessary:
+04H ; code for power-up of Sound Source
+OEH ;
+code for power-down of Sound Source
+OEH ; code for strobe of Sound Sourcei > i
+-AW^-pHI
+—
+b

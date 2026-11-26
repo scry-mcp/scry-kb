@@ -1,0 +1,20 @@
+ym2203:register:0x00..0x05: rows 5, quotes 6, items 36, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x06: rows 5, quotes 5, items 19, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x07: rows 6, quotes 7, items 25, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x08..0x0A: rows 5, quotes 6, items 27, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x0B: rows 5, quotes 6, items 19, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x0C: rows 4, quotes 4, items 19, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x0D: rows 6, quotes 7, items 25, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x0E..0x0F: rows 6, quotes 12, items 35, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x21: rows 2, quotes 5, items 14, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x24: rows 4, quotes 6, items 16, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x25: rows 3, quotes 5, items 17, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x26: rows 3, quotes 4, items 12, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x27: rows 8, quotes 12, items 52, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x28: rows 3, quotes 4, items 29, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x2D: rows 4, quotes 7, items 18, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x2E: rows 3, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x2F: rows 3, quotes 7, items 15, open 0, owed elsewhere 0, faults 0
+ym2203:register:0x30..0x3F: rows 5, quotes 6, items 16, open 0, owed elsewhere 0, faults 0
+official: official lines 193, owned by an entry 104, closed in the dictionary 20, owned by an entry of another file 0, owned by none 69
+TOTAL entries 18, items 409, open 0, faults 0

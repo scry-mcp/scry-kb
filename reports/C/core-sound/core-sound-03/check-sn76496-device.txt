@@ -1,0 +1,3 @@
+chip:device:sn76496: rows 9, quotes 19, items 153, open 0, owed elsewhere 3, faults 0
+official: official lines 50, owned by an entry 50, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 153, open 0, faults 0

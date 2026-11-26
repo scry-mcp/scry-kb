@@ -1,0 +1,20 @@
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	1	ok	8852-8856 say AX=B10Ch, BH bus, BL device/function (bits 7-3/2-0), DI multiple of 2 less than 0100h, CX word; the sentence adds nothing
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	2	ok	8857-8858 say CF clear if successful, CF set on error
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	3	over	8859 gives status (00h,87h) and a table reference only; "of which 00h is successful" is not in the line (true around: rbil61:INTERRUP.E 24-30)
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	4	ok	8860-8861 say EAX EBX ECX EDX and all other flags except IF may be modified
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	5	ok	8862-8863 say up to 1024 byte of stack and interrupts not enabled if disabled
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	6	ok	8864-8865 say the BL and BH meanings were exchanged between the drafts and the implementation
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	7	ok	3104 switch(reg_ah), 3184 case 0xb1, 3187 switch(reg_al), 3284 case 0x0c; the nested cases are on those registers
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	8	ok	3285 writes 0xcf8 with reg_di&0xfc (bits 2-7), 3286 writes 0xcfc+(reg_di&2) with reg_cx; no line of the official region speaks of the ports
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	9	ok	3284-3289 are the whole case: 3287 CALLBACK_SCF(false) and 3288 reg_ah=0x00, with no comparison anywhere; the masking backs the negation
+int1a	ibm-pc:call:0x1A/0xB1/0x0C	10	over	3284-3289 show CALLBACK_SCF(false) and reg_ah=0x00 only; "the 87h the document gives for a bad register" is the table's text, not the cited lines (true around: rbil61:INTERRUP.E 24-30)
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	1	ok	8869-8873 say AX=B10Dh, BH bus, BL device/function (bits 7-3/2-0), DI multiple of 4 less than 0100h, ECX dword
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	2	ok	8874-8875 say CF clear if successful, CF set on error
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	3	over	8876 gives status (00h,87h) and a table reference only; "of which 00h is successful" is not in the line (true around: rbil61:INTERRUP.E 24-30)
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	4	ok	8877-8878 say EAX EBX ECX EDX and all other flags except IF may be modified
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	5	ok	8879-8880 say up to 1024 byte of stack and interrupts not enabled if disabled
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	6	ok	8881-8882 say the BL and BH meanings were exchanged between the drafts and the implementation
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	7	ok	3104 switch(reg_ah), 3184 case 0xb1, 3187 switch(reg_al), 3290 case 0x0d; the nested cases are on those registers
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	8	ok	3291 writes 0xcf8 with reg_di&0xfc (bits 2-7), 3292 writes 0xcfc+(reg_di&3) with reg_ecx; no line of the official region speaks of the ports
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	9	ok	3290-3295 are the whole case: 3293 CALLBACK_SCF(false) and 3294 reg_ah=0x00, with no comparison anywhere; the masking backs the negation
+int1a	ibm-pc:call:0x1A/0xB1/0x0D	10	over	3290-3295 show CALLBACK_SCF(false) and reg_ah=0x00 only; "the 87h the document gives for a bad register" is the table's text, not the cited lines (true around: rbil61:INTERRUP.E 24-30)

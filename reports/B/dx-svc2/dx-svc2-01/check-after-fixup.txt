@@ -1,0 +1,1 @@
+int33 rc=0 TOTAL entries 28, items 689, open 0, faults 0

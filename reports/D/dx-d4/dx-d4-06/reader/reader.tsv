@@ -1,0 +1,146 @@
+ports	ibm-pc:port:0x200..0x2FF	1	ok	1120-1121: uPW48 programmer for 8748/8749; 4-bit DIP switch in range 20x-2Fx inside PORT 0200-02FF.
+ports	ibm-pc:port:0x200..0x2FF	2	ok	1123-1124: 0200-0203 the 8255, 0208-020B "???" "all showing zeros".
+ports	ibm-pc:port:0x200..0x2FF	P	ok	183-184: iolen 1 picks IO_ReadBlocked; 58-60 returns ~0ul; 239 calls it on match==0.
+ports	ibm-pc:port:0x200..0x2FF	Q	ok	62-66 shows the whole body, the DEBUG call under #if C_DEBUG && 0; 245-246 and 298 reach it.
+ports	ibm-pc:port:0x200..0x2FF	E	ok	211-215 installs 0x201 read; 793-794 sbbase 220; 1767-1774 OPL at base+0..3 and base+8; 4119-4126 installs 224-227 and 22A-22F for sb16.
+ports	ibm-pc:port:0x200..0x2FF	F	ok	183-184 with iolen 1, 239 match==0, 58-60 ~0ul, 533 the uint8_t truncation: 0xFF.
+ports	ibm-pc:port:0x200..0x2FF	G	ok	245-246 with iolen 1, 298 match==0, 62-66 empty body: nothing stored.
+ports	ibm-pc:port:0x2B0..0x2DF	1	ok	1587: "PORT 02B0-02DF - alternate EGA, primary EGA at 03C0".
+ports	ibm-pc:port:0x2B0..0x2DF	P	ok	183-184 iolen 1 picks IO_ReadBlocked, 58-60 returns ~0ul, 239 calls it on match==0.
+ports	ibm-pc:port:0x2B0..0x2DF	Q	ok	62-66 whole empty body (DEBUG call under #if C_DEBUG && 0), 245-246 and 298 reach it.
+ports	ibm-pc:port:0x2B0..0x2DF	R	ok	the conditional read of 02B0-02DF reaching IO_ReadBlocked (~0ul, 533 truncates) is exactly what 183-184, 58-60, 239, 533 show.
+ports	ibm-pc:port:0x2B0..0x2DF	S	ok	298 sends an unmatched write to IO_WriteBlocked, whose whole body 62-66 stores nothing.
+ports	ibm-pc:port:0x2C0..0x2DF	1	ok	1593-1594: PORT 02C0-02DF "XT-Real Time Clock 2 (default jumpered address)".
+ports	ibm-pc:port:0x2C0..0x2DF	R	ok	conditional read of 02C0-02DF: 183-184, 58-60, 239, 533 give IO_ReadBlocked and the uint8_t truncation.
+ports	ibm-pc:port:0x2C0..0x2DF	S	ok	298 sends an unmatched write to IO_WriteBlocked; 62-66 whole empty body.
+ports	ibm-pc:port:0x2C0..0x2DF	P	ok	183-184 iolen 1 picks IO_ReadBlocked, 58-60 ~0ul, 239 match==0.
+ports	ibm-pc:port:0x2C0..0x2DF	Q	ok	62-66 empty body, 245-246 and 298 reach it.
+ports	ibm-pc:port:0x2C0..0x2CF	1	ok	1595-1596: PORT 02C0-02CF "EGA (2nd adapter)".
+ports	ibm-pc:port:0x2C0..0x2CF	R	ok	conditional read of 02C0-02CF: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2C0..0x2CF	S	ok	298 to IO_WriteBlocked, 62-66 empty body: nothing stored.
+ports	ibm-pc:port:0x2C0..0x2CF	P	ok	183-184, 58-60, 239: a no-match byte read reaches IO_ReadBlocked and gets all ones.
+ports	ibm-pc:port:0x2C0..0x2CF	Q	ok	62-66, 245-246, 298: an unmatched byte write reaches the empty body.
+ports	ibm-pc:port:0x2C0..0x2CF	closed 1597	ok	"SeeAlso: PORT 03C0h", closed see-also.
+ports	ibm-pc:port:0x2C6..0x2C9	1	ok	1598-1600: PORT 02C6-02C9 DAC REGISTERS (alternate address), Range 03C6h or 02C6h (alternate).
+ports	ibm-pc:port:0x2C6..0x2C9	R	ok	conditional read of 02C6-02C9: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2C6..0x2C9	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2C6..0x2C9	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2C6..0x2C9	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2C6..0x2C9	closed 1601	ok	"SeeAlso: PORT 03C6h", closed see-also.
+ports	ibm-pc:port:0x2D0..0x2DA	1	ok	1602-1603: PORT 02D0-02DA "C&T 82C570 CHIPSlink '3270' Protocol Controller".
+ports	ibm-pc:port:0x2D0..0x2DA	R	ok	conditional read of 02D0-02DA: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2D0..0x2DA	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2D0..0x2DA	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2D0..0x2DA	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2D0..0x2DA	closed 1604	ok	"!!!chips\82c570.pdf p.12", a pointer carrying no claim.
+ports	ibm-pc:port:0x2E0..0x2E8	1	ok	1606: PORT 02E0-02E8 "LPT port address on the UniRAM card by German magazine c't".
+ports	ibm-pc:port:0x2E0..0x2E8	2	over	1607 gives "Range: base address selectable from 0260, ..." with no owner; "The card's" is not in the quote (true around: rbil61:PORTS.B:1606-1607).
+ports	ibm-pc:port:0x2E0..0x2E8	3	ok	383 parses "base:" into parallel_baseaddr; 239-246 installs PARALLEL_Read at i=0..2 and PARALLEL_Write where i!=1.
+ports	ibm-pc:port:0x2E0..0x2E8	R	ok	conditional read of 02E0-02E8: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2E0..0x2E8	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2E0..0x2E8	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2E0..0x2E8	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2E0..0x2EF	1	ok	1608-1610: GPIB (IEEE 488 interface), "(GAB 0 on XT)".
+ports	ibm-pc:port:0x2E0..0x2EF	2	ok	1611-1613: "02E1 ?? GPIB (adapter 0)", then bare 02E2 and 02E3.
+ports	ibm-pc:port:0x2E0..0x2EF	R	ok	conditional read of 02E0-02EF: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2E0..0x2EF	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2E0..0x2EF	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2E0..0x2EF	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2E8..0x2E9	1	ok	1621-1622: PORT 02E8-02E9 Intel 82C212B "Neat" EMS emulation control.
+ports	ibm-pc:port:0x2E8..0x2E9	2	ok	1623: base address may be set to 0208, 0218, 0258, 0268, 02A8, 02B8, 02E8.
+ports	ibm-pc:port:0x2E8..0x2E9	R	ok	conditional read of 02E8-02E9: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2E8..0x2E9	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2E8..0x2E9	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2E8..0x2E9	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2E8..0x2EF	1	ok	1624-1625: PORT 02E8-02EF serial port, same as 02F8, 03E8 and 03F8 (COM4).
+ports	ibm-pc:port:0x2E8..0x2EF	2	ok	1130-1133 read "base:" into serial_baseaddr; 1188-1191 install SERIAL_Write and SERIAL_Read at i=0..7.
+ports	ibm-pc:port:0x2F0..0x2F8	1	ok	1647-1648: PORT 02F0-02F8 LPT port address on the UniRAM card by German magazine c't.
+ports	ibm-pc:port:0x2F0..0x2F8	2	over	1649 is only "selectable from 260, 2E0, ..."; "The card's base address" is not shown (true around: rbil61:PORTS.B:1648-1649).
+ports	ibm-pc:port:0x2F0..0x2F8	3	ok	383 parses "base:"; 239-246 installs PARALLEL_Read at i=0..2 and PARALLEL_Write where i!=1.
+ports	ibm-pc:port:0x2F0..0x2F8	R	ok	conditional read of 02F0-02F8: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x2F0..0x2F8	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x2F0..0x2F8	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x2F0..0x2F8	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x2F8..0x2FF	1	ok	1650-1651: PORT 02F8-02FF serial port, same as 02E8, 03E8 and 03F8 (COM2).
+ports	ibm-pc:port:0x2F8..0x2FF	2	ok	1653-1655: -W THR, R- RBR, RW divisor latch low byte when DLAB=1.
+ports	ibm-pc:port:0x2F8..0x2FF	3	ok	1656-1657: 02F9 divisor latch high byte DLAB=1, interrupt enable DLAB=0.
+ports	ibm-pc:port:0x2F8..0x2FF	4	ok	1658-1662: 02FA, 02FB, 02FC, 02FD, 02FF as named.
+ports	ibm-pc:port:0x2F8..0x2FF	5	ok	1130-1133 base from "base:"; 1188-1191 eight ports, SERIAL_Read and SERIAL_Write.
+ports	ibm-pc:port:0x2F8..0x2FF	6	ok	1138-1139 serial2=dummy; 1387-1390 CSerialDummy; 441 serial_defaultaddr {0x3f8,0x2f8,...}; 1130 and 1188-1191 install at that base.
+ports	ibm-pc:port:0x300..0x301	1	ok	1669-1672: PORT 0300-0301 MPU-401 MIDI UART, Range alternate at 0330h, occasionally 0310h or 0320h.
+ports	ibm-pc:port:0x300..0x301	2	ok	676-682 default baseio 0x330, Get_hex("mpubase"); 718-721 WriteData/ReadData at baseio, WriteCommand/ReadStatus at baseio+1.
+ports	ibm-pc:port:0x300..0x303	1	ok	1677-1678: PORT 0300-0303 Panasonic 52x CD-ROM SCSI Miniport.
+ports	ibm-pc:port:0x300..0x303	2	ok	1679-1680: the five ranges 0300, 0320, 0340, 0360, 0380.
+ports	ibm-pc:port:0x300..0x303	R	ok	conditional read of 0300-0303: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x300..0x303	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x300..0x303	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x300..0x303	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x300..0x30F	1	ok	1681-1682: PORT 0300-030F Philips CD-ROM player CM50.
+ports	ibm-pc:port:0x300..0x30F	R	ok	conditional read of 0300-030F: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x300..0x30F	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x300..0x30F	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x300..0x30F	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x300..0x31F	1	ok	1685-1686: PORT 0300-031F 3com Ethernet adapters (default address).
+ports	ibm-pc:port:0x300..0x31F	2	over	1643-1645 gives base from nicbase, 1682-1686 installs at s.base_address; the link "base_address=(uint32_t)base" is not quoted (true around: dosbox-x:src/hardware/ne2000.cpp:1676).
+ports	ibm-pc:port:0x300..0x31F	R	ok	conditional read of 0300-031F: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x300..0x31F	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x300..0x31F	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x300..0x31F	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x30C..0x30F	1	ok	2117-2119: PORT 030C-030F AIMS LAB PC Radio, Range configurable to PORT 020Ch or PORT 030Ch.
+ports	ibm-pc:port:0x30C..0x30F	2	ok	2120-2121: bit 3 set turns the radio on, bit 3 clear turns it off.
+ports	ibm-pc:port:0x30C..0x30F	3	ok	2122: "PORT 020Eh bits 1 indicates status of some kind".
+ports	ibm-pc:port:0x30C..0x30F	R	vs	the note is a differs on row 3, but its subject is a read of 030C-030F while row 3 is bit 1 of 020Eh; the cited lines show no difference at 020E.
+ports	ibm-pc:port:0x30C..0x30F	S	ok	62-66 whole body where an unmatched write lands, and nothing in it stores or acts.
+ports	ibm-pc:port:0x30C..0x30F	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x30C..0x30F	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x310..0x311	1	ok	2123-2126: PORT 0310-0311 MPU-401 MIDI UART, Range alternate at 0300h or 0330h, occasionally 0320h.
+ports	ibm-pc:port:0x310..0x311	2	ok	676-682, 718-721: mpubase baseio, handlers at baseio and baseio+1.
+ports	ibm-pc:port:0x310..0x31F	1	ok	2127-2128: PORT 0310-031F Philips CD-ROM player CM50.
+ports	ibm-pc:port:0x310..0x31F	R	ok	conditional read of 0310-031F: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x310..0x31F	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x310..0x31F	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x310..0x31F	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x320..0x321	1	ok	2129-2132: PORT 0320-0321 MPU-401 MIDI UART, Range alternate at 0300h or 0330h, occasionally 0310h.
+ports	ibm-pc:port:0x320..0x321	2	ok	676-682, 718-721: mpubase baseio, handlers at baseio and baseio+1.
+ports	ibm-pc:port:0x320..0x323	1	over	2134-2135 say "XT HDC 1" and "SeeAlso: PORT 01F0h-01F7h"; "the fixed disk's" is not in them (true around: rbil61:PORTS.B:421, "HDC 1 (1st Fixed Disk Controller)").
+ports	ibm-pc:port:0x320..0x323	2	ok	2137-2139: 0320 RW data register, 0321 -W reset controller and R- read hardware status.
+ports	ibm-pc:port:0x320..0x323	3	ok	2140-2142: 0322 R- DIPswitch and -W controller-select pulse; 0323 -W DMA and INT mask.
+ports	ibm-pc:port:0x320..0x323	4	over	2144-2150 give the bitfields of the controller hardware status but not "at 0321h" (true around: rbil61:PORTS.B:2139, "read controller hardware status (see #P0574)").
+ports	ibm-pc:port:0x320..0x323	R	ok	0xFF read at 0321 differs from row 4: bit 5 and bit 1 set and the "always 0" bits set (183-184, 58-60, 239, 533).
+ports	ibm-pc:port:0x320..0x323	S	vs	extra whose subject rows 2 and 3 speak of: writes at 0321 reset, at 0322 pulse select, at 0323 write the mask; nothing observable in an empty body is absent/differs, not extra.
+ports	ibm-pc:port:0x320..0x323	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x320..0x323	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x324..0x327	1	ok	2151-2152: PORT 0324-0327 XT HDC 2 (Hard Disk Controller).
+ports	ibm-pc:port:0x324..0x327	R	ok	conditional read of 0324-0327: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x324..0x327	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x324..0x327	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x324..0x327	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x328..0x32B	1	ok	2153-2154: PORT 0328-032B XT HDC 3 (Hard Disk Controller).
+ports	ibm-pc:port:0x328..0x32B	R	ok	conditional read of 0328-032B: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x328..0x32B	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x328..0x32B	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x328..0x32B	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x32C..0x32F	1	ok	2165-2166: PORT 032C-032F XT HDC 4 (Hard Disk Controller).
+ports	ibm-pc:port:0x32C..0x32F	R	ok	conditional read of 032C-032F: 183-184, 58-60, 239, 533.
+ports	ibm-pc:port:0x32C..0x32F	S	ok	298 to IO_WriteBlocked, 62-66 empty body.
+ports	ibm-pc:port:0x32C..0x32F	P	ok	183-184, 58-60, 239.
+ports	ibm-pc:port:0x32C..0x32F	Q	ok	62-66, 245-246, 298.
+ports	ibm-pc:port:0x330..0x331	1	ok	2169-2172: PORT 0330-0331 MPU-401 MIDI UART; Range alternate at 0300h, occasionally 0310h or 0320h.
+ports	ibm-pc:port:0x330..0x331	2	ok	2174-2176: 0330 RW data register; 0331 R- status, -W command.
+ports	ibm-pc:port:0x330..0x331	3	ok	2177-2178: interrupt when MIDI code is ready, cleared by reading it from the data register.
+ports	ibm-pc:port:0x330..0x331	4	over	2181-2188 give the bits but not that the table is the status register; that name is on 2180, outside the quote (true around: rbil61:PORTS.B:2180).
+ports	ibm-pc:port:0x330..0x331	5	ok	2189: "pending input seems to block the output", hedge kept.
+ports	ibm-pc:port:0x330..0x331	6	ok	2193-2199: 01h stop, 02h start, 03h continue, 15h stop all recording, playback and MIDI.
+ports	ibm-pc:port:0x330..0x331	7	ok	2200-2209: 34h in stop mode, 35h/38h/39h enable mode, common and real-time messages, 3Ch/3Dh CLS or SMPTE.
+ports	ibm-pc:port:0x330..0x331	8	ok	2210-2221: 3Fh UART, 80h-84h sync and metronome, 87h pitch and controller, 8Ah-8Ch stop-mode data and measure end.
+ports	ibm-pc:port:0x330..0x331	9	ok	2222-2227: 91h ext MIDI control, 94h/95h clock to host, 97h system exclusive.
+ports	ibm-pc:port:0x330..0x331	10	ok	2228-2233: ACh version, ADh revision, Cxh timebase, D0h and DFh "???".
+ports	ibm-pc:port:0x330..0x331	11	ok	2234-2238: E0h tempo, E4h clocks per click, E6h beats per measure, E7h all clocks to host.
+ports	ibm-pc:port:0x330..0x331	12	ok	2239-2243: FFh reset; acknowledge byte FEh in the data register after a command byte.
+ports	ibm-pc:port:0x330..0x331	13	ok	2244-2245: no commands except reset in UART mode, and a reset to leave it.
+ports	ibm-pc:port:0x330..0x331	14	ok	2246-2255: ACK FEh, VER, REV, BPS 8..250, CPC, BPM.
+ports	ibm-pc:port:0x330..0x331	15	ok	676-682 default baseio 0x330; 718-721 handlers at baseio and baseio+1.
+ports	ibm-pc:port:0x330..0x331	agrees dosbox-x 4	ok	123-130: bit 7 set when queue empty (no data), bit 6 set when cmd_pending (not ready), bits 5-0 left 1 and reserved.
+ports	ibm-pc:port:0x330..0x331	closed 2179-2180	ok	blank plus "Bitfields for MPU-401 status register:", layout.
+ports	ibm-pc:port:0x330..0x331	closed 2190	ok	"SeeAlso: #P0576", see-also.
+ports	ibm-pc:port:0x330..0x331	closed 2192	ok	"(Table P0576)", layout.

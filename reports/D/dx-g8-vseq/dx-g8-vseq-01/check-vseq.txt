@@ -1,0 +1,9 @@
+vseq:register:0x3C5: rows 6, quotes 7, items 38, open 0, owed elsewhere 0, faults 0
+vseq:register:0x3C4: rows 5, quotes 11, items 46, open 0, owed elsewhere 0, faults 0
+vseq:register:0x00: rows 5, quotes 5, items 30, open 0, owed elsewhere 1, faults 0
+vseq:register:0x01: rows 11, quotes 11, items 77, open 0, owed elsewhere 2, faults 0
+vseq:register:0x02: rows 6, quotes 6, items 41, open 0, owed elsewhere 2, faults 0
+vseq:register:0x03: rows 9, quotes 11, items 97, open 0, owed elsewhere 1, faults 0
+vseq:register:0x04: rows 6, quotes 6, items 60, open 0, owed elsewhere 5, faults 0
+official: official lines 257, owned by an entry 257, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 7, items 389, open 0, faults 0

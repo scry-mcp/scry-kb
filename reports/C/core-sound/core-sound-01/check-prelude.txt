@@ -1,0 +1,3 @@
+ymopl-device rc=3 
+ym3812 rc=3 
+ymf262 rc=3 

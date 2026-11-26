@@ -1,0 +1,1392 @@
+intel.
+8255A/8255A-5
+PROGRAMMABLE PERIPHERAL INTERFACE
+m MCS-85TTM Compatible 8255A-5 = Direct Bit Set/Reset Capability Easing
+m 24 Programmable I/O Pins Control Application interface
+m Completely TTL Compatibie . m Reduces System Package Count
+m Fully Compatible with Intel m@ Improved DC Driving Capability
+Microprocessor Families @ Available in EXPRESS
+Improved Timing Characteristics — Standard Temperature Range
+~—- Extended Temperature Range
+@ 40 Pin DIP Package
+(See Intel Packaging: Order Number: 240800-001,
+Package Type P)
+The Intel 8255A is a general purpose programmable I/O device designed for use with Intel microprocessors. It
+has 24 {/O pins which may be individually programmed in 2 groups of 12 and used in 3 major modes of
+operation. In the first mode (MODE 0), each group of 12 1/0 pins may be programmed in sets of 4 to be input
+or output. In MODE 1, the second mode, each group may be programmed to have8 lines of input or output. Of
+the remaining 4 pins, 3 are used for handshaking and interrupt control signals. The third mode of operation
+(MODE 2) is a bidirectional bus mode which uses 8 lines for a bidirectional bus, and 5 lines, borrowing one
+from the other group, for handshaking.
+nana _—_—_——e +8 qeour
+” | oer bk} K—> von KS 8, TS TThh«
+m conto, ” an a Rod . TMS
+ms (}> oo jee
+l aa [“] 4 3a a ma?
+| ws CPs as [7] wm
+onour es (Je 38 a] reset
+SL-OIREC TIONAL DATA BUS
+= ag Cl e a2 [jo oata ra »
+B7-00 <> mnrer K, | pcr [} 0 8255A aE] 0;
+er —| = md: “5: Tk BUS 1 res W s Os
+ia)
+eco a “ a7 7) 87
+f C8 C 6 ss a Yeo
+J ec2 7 6 as [") we
+" nc} q " a6 [7] ous
+Wt —————w Ware eed Grou veo [J aa [_} ves
+Site Louie ConTROL —_ a, rant nm rayon |: eo ” az a] ~~
+sn | RE ie a2 'e 20 rs] a rea
+es — 231308-2
+Figure 2. Pin
+Configuration
+s {
+231308—1
+Figure 1. 8255A Block Diagram
+August 1991
+3-100 Order Number: 231308-003
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+intel: 8255A/8255A-5
+8255A FUNCTIONAL DESCRIPTION
+General
+The 8255A is a programmable peripheral interface
+(PPI) device designed for use in Intel microcomputer
+systems. Its function is that of a general purpose |/O
+component to interface peripheral equipment to the
+microcomputer system bus. The functional configu-
+ration of the 8255A is programmed by the system
+software so that normally no external logic is neces-
+sary to interface peripheral devices or structures.
+Data Bus Buffer
+This 3-state bidirectional 8-bit buffer is used to inter-
+face the 8255A to the system data bus. Data is
+transmitted or received by the buffer upon execution
+of input or output instructions by the CPU. Control
+words and status information are also transferred
+through the data bus buffer.
+Read/Write and Control Logic
+The function of this block is to manage all of the
+internal and external transfers of both Data and
+Control or Status words. It accepts inputs from the
+CPU Address and Control busses and in turn, issues
+commands to both of the Control Groups.
+(CS)
+Chip Select. A “low” on this input pin enables the
+communication between the 8255A and the CPU.
+(RD)
+Read. A “low” on this input pin enables the 8255A
+to send the data or status information to the CPU on
+the data bus. In essence, it allows the CPU to “read
+from’ the 8255A.
+(WR)
+Write. A “low” on this input pin enables the CPU to
+write data or control words into the 8255A.
+(Ag and A)
+Port Select 0 and Port Select 1. These input sig-
+nals, in conjunction with the RD and WR inputs, con-
+trol the selection of one of the three ports or the
+control word registers. They are normally connected
+to the least significant bits of the address bus (Ao
+and Aj).
+sro 4 BA
+POWER
+SUPPLIES.
+wont GAO
+GROVE
+A
+&
+LO
+CONTROL
+it
+SI DIRECTIONAL DATA BUS
+GROUP
+a
+Krone UPPER
+(ay
+o
+PC, PC,
+{it
+Gata
+00s KE BUFFER 7,
+8 aIT
+INTERNAL GROUP
+8 DATS BUS to
+K YY eorre K )
+LOWER — PCy PCy
+ry ee,
+READ:
+WRITE
+CONTROL
+Ayn Ie
+GROUF
+Co al a
+mo
+PORT eee) as Ge ae CONTROL
+is;
+i
+231308~3
+Figure 3. 8255A Block Diagram Showing Data Bus Buffer and Read/Write Control Logic Functions
+3-101
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+intel. 8255A/8255A-5
+8255A BASIC OPERATION
+Ai} Ag| RD| WR | CS| Input Operation (READ)
+0 1 0 |PortA — Data Bus
+1} 0 1 0 | PortB —» Data Bus
+0 1 | 0 | PortC — Data Bus
+Output Operation
+(WRITE)
+0; 0] 1 0 | 0 | DataBus — PortA
+Oo] 1 1 0 0 |DataBus — PortB
+1; 0/1 0 } 0 ; DataBus — PortC
++717 1:5 °0 ] 0 {| DataBus — Control
+Disable Function
+xX |X x 1 |DataBus — 3-State
+41/110 1 0 { Ikegal Condition
+X1X{] 1 1 Q |DataBus — 3-State
+(RESET)
+Reset. A “high” on this input clears the control reg-
+ister and all ports (A, B, C) are set to the input mode.
+Group A and Group B Controls
+The functional configuration of each port is pro-
+grammed by the systems software. In essence, the
+CPU “outputs” a contro! word to the 8255A. The
+control word contains information such as “mode”,
+“bit set’, “bit reset’, etc., that initializes the func-
+tional configuration of the 8255A.
+Each of the Control blocks (Group A and Group B)
+accepts ‘‘commands” from the Read/Write Control
+Logic, receives “control words” from the internal
+data bus and issues the proper commandsto its as-
+sociated ports.
+Control Group A—Port A and Port C upper (C7-C4)
+Control Group B—Port 8 and Port C lower (C3-CO0)
+The Controi Word Register can Only be written into.
+No Read operation of the Control Word Register is
+allowed.
+Ports A, B, and C
+The 8255A contains three 8-bit ports (A, B, and C).
+All can be configured in a wide variety of functional
+characteristics by the system software but each has
+its own special features or “personality” to further
+enhance the power and flexibility of the 8255A.
+Port A. One 8-bit data output latch/buffer and one
+8-bit data input latch.
+Port B. One 8-bit data input/output latch/buffer and
+one 8-bit data input buffer.
+Port C. One 8-bit data output latch/buffer and one
+8-bit data input buffer (no iatch for input). This port
+can be divided into two 4-bit ports under the mode
+control. Each 4-bit port contains a 4-bit latch and it
+can be used for the control signal outputs and status
+signal inputs in conjunction with ports A and B.
+3-102
+Be sure to visit ChipDocs web site for more information.*
+intel. 8255A/8255A-5
+_ f
+eerie: 6 ¢ SY
+POWER GRouP
+SUPPLIES a
+te GHD Vo
+con non eon a
+Grou
+a vo
+PORT C PCy-POa
+UPPER
+1%} —
+B-CAREC TIONAL DATA BUS .
+DATA
+or-po Cts » BuFFEA ¥
+8-BIT
+. INTERNAL GROUP
+f LOWER Pea-PCO
+(a) ath
+BE ____----nontand 9
+READ nena.
+CONTROL oO anti CONTROL ¥
+La! | omental (6)
+RESEY
+hasorad 1
+;
+231908—-4
+Figure 4. 8225A Block Diagram Showing Group A and Group B Control Functions
+Pin Configuration
+ras ]1 dl aot) wae
+#a2(] 2 30[7] Pas
+par (}3 mt] fac
+rao [ia ar[l) ear
+ROC] s 3s [_) wR
+ass 36 [) RESET
+GND {]7 “flo,
+aiCie 317 0,
+aoe 2[]} oe,
+ec? C]10 af) o,
+pce (]st S255A wl) 0,
+pcs (] 12 236} bo,
+pca 113 zl")
+pcol | 4s 71) bo
+po [115 260) Moe
+ec2 C116 75). OB?
+pca (jt7 aa] vos
+poo (jis 23] ) Pes
+Perc jis 227) Pee
+a2 / | 20 21] ) P83
+231306-5
+www.chipdocs.com
+Pin Names
+D7-Do Data Bus (Bi-Directional)
+RESET Reset Input
+cs Chip Select
+RD Read Input
+WA Write Input
+AO, Al Port Address
+PA7-—PAO Port A (BIT)
+PB7-PBO Port B (BIT)
+PC7-PCO Port C (BIT)
+Voc + 5 Volts
+GND 0 Volts
+8255A OPERATIONAL DESCRIPTION
+Mode Selection
+There are three basic modes of operation that can
+be selected by the system software:
+3-103
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+intel. 8255A/8255A-5
+Mode 0—Basic input/Output
+Mode 1—Strobed Input/Output
+Mode 2—Bi-Directional Bus
+When the reset input goes “high” all ports will be set
+to the input mode (i.e., all 24 lines will be in the high
+impedance state). After the reset is removed the
+8255A can remain in the input mode with no addi-
+tional initialization required. During the execution of
+the system program any of the other modes may be
+selected using a single output instruction. This al-
+lows a single 8255A to service a variety of peripheral
+devices with a simple software maintenance routine.
+The modes for Port A and Port B can be separately
+defined, while Port C is divided into two portions as
+required by the Port A and Port B definitions. All of
+the output registers, including the status flip-flops,
+will be reset whenever the mode is changed. Modes
+may be combined so that their functional definition
+can be “tailored” to almost any |/O structure. For
+instance; Group B can be programmed in Mode 0 to
+monitor simple switch closings or display computa-
+tional results, Group A could be programmed in
+Mode 1 to monitor a keyboard or tape reader on an
+interrupt-criven basis.
+{ ADDAESS BUS
+i|
+f CONTROL BUS
+Li il
+DATA BUS
+Rb, B,D, ASA,
+os
+MODE1—-] 8 F n + A
+eT OL CONTROL CONTROL Pa, -PAy
+OR 1/0 OR 1/0
+c
+62 —»f_8 i i , A
+i TTT 1) Sebo PB, PB YO b—~———4 PAP
+_ CONTROL 7PRa
+CONTROL WORD
+0, | Dg] Oo, | Oo | Oo, | D, | oO, | Oo
+GROUP 68
+PORT C (LOWER)
+1 = INPUT
+0 = OUTPUT
+PORTS
+y= INPUT
+0 = OUTPUT
+MOOE SELECTION
+§ = MODE 6
+1» MOOE 1
+GROUP A
+PORT C (UPPER)
+al T«< INPUT
+O* OUTPUT
+PORT A
+41 = INPUT
+d= OUTPUT
+MODE SELECTION
+66 = MODE 0
+01 * MODE 1
+1X = MODE 2
+MODE SET FLAG
+1 = ACTIVE
+231308-7
+231308~-6
+Figure 5. Basic Mode Definitions and Bus
+interface
+Figure 6. Mode Definition Format
+The mode definitions and possible mode combina-
+tions may seem confusing at first but after a cursory
+review of the complete device operation a simple,
+logical |/O approach will surface. The design of the
+8255A has taken into account things such as effi-
+cient PC board layout, control signal definition vs PC
+layout and complete functional flexibility to support
+almost any peripheral device with no external logic.
+Such design represenis the maximum use of the
+available pins.
+Single Bit Set/Reset Feature
+Any of the eight bits of Port C can be Set or Reset
+using a single OUT put instruction. This feature re-
+duces software requirements in Control-based appli-
+cations.
+3-104
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+8255A/8255A-5
+id
+intel.
+CONTAOL WORD
+Oy | Dg | Dy | O | OZ | OB | By | DY
+BIT SEY/RESET
+x x x 1=SET
+La 6 = RESET
+DON’T
+CARE
+GIT SELECT
+0'1;2/3/4|/Si617
+OO 1G/1/G/ 1/011
+DODROORIC
+~m i1O/6)0)/0)4/111/4
+BIT SET/RESET FLAG
+“I @« ACTIVE
+231308-8
+Figure 7. Bit Set/Reset Format
+When Port C is being used as status/control for Port
+Aor B, these bits can be set or reset by using the Bit
+Set/Reset operation just as if they were data output
+ports.
+Interrupt Control Functions
+When the 8255A is programmed to operate in mode
+1 or mode 2, control signais are provided that can be
+used as interrupt request inputs to the CPU. The in-
+terrupt request signals, generated from port C, can
+be inhibited or enabled by setting or resetting the
+associated INTE flip-flop, using the bit set/reset
+function of port C.
+MODE 0 (BASIC INPUT)
+This function allows the Programmer to disallow or
+allow a specific 1/O device to interrupt the CPU with-
+out affecting any other device in the interrupt struc-
+ture.
+INTE flip-flop definition:
+(BIT-SET)—INTE is set—interrupt enable
+(BIT-RESET)—INTE is RESET—Interrupt disable
+NOTE:
+Alt Mask flip-flops are automatically reset during
+mode selection and device Reset.
+Operating Modes
+MODE0 (Basic Input/Output). This functional con-
+figuration provides simple input and output opera-
+tions for each of the three ports. No “handshaking”
+is required, data is simply written to or read from a
+specified port.
+Mode 0 Basic Functional Definitions:
+* Two 8-bit ports and two 4-bit ports.
+e Any port can be input or output.
+© Outputs are latched.
+e inputs are not latched.
+* 16 different Input/Output configurations are pos-
+sible in this Mode.
+RO \
+{yg ——~
+INPUT
+€5, A1, AG
+-——
+05% ——— — — ——— — 1
+tor |
+231308-9
+3-105
+Be sure to visit ChipDocs web site for more information.intele 8255A/8255A-5
+MODE 0 (BASIC OUTPUT)
+fe ety ee os
+we NO ve
+tow wo-—>
+eta
+twa ~
+&, At, ao x XK
+OUTPUT x
+pe ————— twa.
+231308-10
+MODE 0 PORT DEFINITION
+A B Group A Group B
+D4 Ds | Dy Do PortA Upper # Port B (Lower)
+0 0 0 0 OUTPUT OUTPUT 0 OUTPUT OUTPUT
+0 0 0 1 OUTPUT OUTPUT 1 OUTPUT INPUT
+0 0 1 0 OUTPUT OUTPUT 2 INPUT OUTPUT
+0 0 1 1 OUTPUT OUTPUT 3 INPUT INPUT
+0 1 0 0 OUTPUT INPUT 4 OUTPUT OUTPUT
+0 1 0 1 OUTPUT INPUT 5 OUTPUT INPUT
+0 1 1 0 OUTPUT INPUT 6 INPUT OUTPUT
+0 1 1 1 OUTPUT INPUT 7 INPUT INPUT
+1 0 0 0 INPUT OUTPUT 8 OUTPUT OUTPUT
+1 0 9) 1 INPUT OUTPUT ) OUTPUT INPUT
+1 0 1 0 INPUT OUTPUT 10 INPUT OUTPUT
+1 0 1 1 INPUT OUTPUT 11 INPUT INPUT
+1 1 0 0 INPUT | INPUT 12 OUTPUT OUTPUT
+1 1 0 1 INPUT INPUT 13 OUTPUT INPUT
+1 1 1 0 INPUT INPUT 14 INPUT OUTPUT
+1 1 1 1 INPUT INPUT 15 INPUT INPUT
+www.chipdocs.com
+3-106
+Be sure to visit ChipDocs web site for more information.s
+intel. 8255A/8255A-5
+MODE CONFIGURATIONS
+CONTROL WORD #0 CONTROL WORD #2
+D, Dg Dy O% Dy D, D, dD, Dy De Os Dy Dy, D, 0, Dy
+t1lo!}oflojoaofojolo 1} of/oj;jo];o}oj1]o
+8 8
+a ;-—__/4__~ pa,-pa, A ;-——_7+-—> Pa, PA,
+8255A S255A
+4
+44. ec, pc, +} ®C,.PC,
+D,-D, «<——_____-—+ c 0,Dy ++] c
+4 4
+} 4» PC,-PC, 1——/+-——>Pc, PCy
+8 8
+B L-——_~-—> Pa, PB, B+. P8, PB,
+231308 —11 231308-12
+CONTROL WORD #1 CONTROL WORD #3
+D, Dg Dg DB, DB, D, OB, D, D, Dg Dy O& 0, DB, 9, Dy
+1;/o};o0;o]o;o0]o] 4 tloloj;jojol;ata1]4
+8 a
+AL——+——> PA, PA, Ar ——+——— PA, PA,
+8255A B2S5A
+4 4
+}———_f# —— PC,-PC, pA} PCP
+D,-0, co. D,0, _—_—___+} c
+4 4
++f PCP j~—_+——. Pc Pc,
+8
+8
+8; ——> PB, PB, 8 |= Pt, Pa,
+231308-13 231308~-14
+CONTROL WORD #4 CONTROL WORD #8
+D, Dg D, OD, Dz DBD, D, OD, 0, Dg DB, DO, Ds BD, D,
++t} o!lototitr]}o]o]o 1/9}; 0), 1] 0) 0] 0] 0
+A }__4® _. papa, A a PA,-PAy
+B255A 82554
+4 4
+4 ‘
+4» rc, Pc, fA 002,
+8 8
+8 }-——7+——> PB, PB, 8 >——---——> P68, Pa,
+231908-15 233308-16
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.a
+intel. 8255A/8255A-5
+CONTROL WORD #5 CONTROL WORD #9
+D, Dg Dy O& OD, D, DB, Dy D, Og Ds DO Dy DB, DO, dy
+tT) o}o};fo}rjoa}]oj]1 1}/o;o;1t}]o]o] oj] 4
+8
+A |-——_+~—— PA, Pay a |+—_~* — pa, ra,
+8255A 82554
+4 4 jw 7/4... pope,
+fe PCP
+d,-D, +— > c D,-0, «—-____+ c -
+_—__y4 ‘ PC,-PC, ef —____ PC, PC,
+8 a
+3-4 > P8,-PB, 8 PB, PB,
+231308~-17 231308-18
+CONTROL WORD #6 CONTROL WORD =10
+D, De Dg Dy, Dg DO, D, Dy D, Og De O% Ds D, DB, D,
+1), ea}, oO), Oy 47 oy ay a 17 O; O74 [Of of 1tto
+78 Pp
+8
+A 7 PA; -PAg A be —__/-___ pa, Pra,
+8255A ‘
+B255A
+L
+7 PC, PC, p44 PC,-PC,
+A rc rll
+D,-Dy ¢ 4 B,D, <-> ¢c
+Z 4
+7 PC,-PCy SS PC, -PC,
+8
+8 8 }<+-—-4-——__ PB, PB,
+8 | -—__/—___ P,P,
+23130B-19 231308-20
+CONTROL WORD #7 CONTROL WORD #11
+D, De O, DO, Dy, D, 0, Dy D, Dg O; Dy 2, Dy, 1, dD,
+tiofofotrf{oiay.t tr} o};o;rtoj;yojyurda
+A 7 ~ PA, PA, A PA, PA,
+B255A 8255
+‘
+je 44... PC,PC, prem PCD -PC,
+D;-D, + ~ c Db, 0, = c
+4
+j~e—_y4 PLPC, +f PC, PC,
+8
+8
+& |}+—__/——_- Psp, 8 [+--+ P8, Pa,
+231308-21 231308-22
+3-108
+www.chipdocs.com Be sure to visit ChipDocs web site for more information..
+;
+intel. 8255A/8255A-5
+CONTROL WORD #12 CONTROL WORD #14
+DB, De Dy Dy Dy DB, D, Dy DB, Dg OF D DBD, 0, Dy Dy
+Tyoftolr}rfto}foalo riolojrlirlolafo
+8 8 A b-—_f——_ PA, Pa, A e——_ PA,PA,
+B285A 8255A
+4 4
+sf — PrP, -+—__+-——- Pc, PC,
+G,-D, + - c 0,-D)y -————-____+ c
+; 30 PC, -PC,
+8
+8
+& [-—_4+_>P 8, PB, B+ f-——— PB, PB,
+231308-23 231308-24
+CONTROL WORD #13 CONTROL WORD #15
+Dy De By Dy Dy 0, 0, Dy D, Dg OF DB, Ds D, 1, D
+ti o}lo;r1ftr}ol]o)4 1}/ofo;aryrtotads
+8 8 A jo——4-—_ 8A, -PA, A fo —_ 4 —— PA, PA,
+8255A 8255A
+4
+tf PC, PC, }-—__/* PCy PC,
+4 4
+p++ PC, PC, Hef PC,PC,
+B
+8 & |}—4-——> PB, PB, 8 }«—__/—— PB, PB,
+231308-25 231308 -26
+Operating Modes Input Control Signal Definition
+MODE 1 (Strobed Input/Output). This functional
+configuration provides a means for transferring 1/O
+data to or from a specified port in conjunction with
+strobes or “handshaking” signals. In mode 1, port A
+and port B use the lines on port C to generate or
+accept these “handshaking” signals.
+STB (Strobe Input). A “low” on this input loads
+data into the input latch.
+IBF (Input Buffer Full F/F)
+A “high” on this output indicates that the data has
+been loaded into the input latch; in essence, an ac-
+knowledgement. IBF is set by STB input being low
+and is reset by the rising edge of the RD input.
+Mode 1 Basic Functional Definitions:
+¢ Two Groups (Group A and Group B)
+¢ Each group contains one 8-bit data port and one
+4-bit control/data port.
+e The 8-bit data port can be either input or output.
+Both inputs and outputs are latched.
+© The 4-bit port is used for control and status of the
+8-bit data port.
+INTR (interrupt Request)
+A “high” on this output can be used to interrupt the
+CPU when an input device is requesting service.
+INTR is set by the STB is a “one”, IBF is a “one”
+and INTE is a “one”’. It is reset by the falling edge of
+RD. This procedure allows an input device to re-
+quest service from the CPU by simply strobing its
+data into the port.
+3-109
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+INTE A
+Controlled by bit set/reset of PC4.
+INTE B
+Controlled by bit set/reset of PCo.
+CONTROL WORD
+D, Dg Dg Dy Dy D, DO, OD
+MODE 1 (PORT A)
+Le epd opg
+r-- 4
+t !
+INTE PC
+4 toa | le 575,
+a|
+PC,
+MODE 1 (PORT 8)
+CONTROL WORD
+D, De Dz Dy 0, D, 0, Dy
+1 4,4
++--—- STB,
+}-———» IBF,
+Ploy -—— IBF,
+1 = INPUT
+@= QUTPUT
+-| PC, * INTR, pte INT Ry
+AD —_—_+o AB ——__+o
+2
+PCy a — 7H —w 1/0
+231308 -27 931308-28
+Figure 8. MODE 1 Input
+= Ssr-
+sT6 /
+pe Seg ee
+BF
+‘sit bal ; | --—— t gig ——>
+INTR SJ ' \
+vate ET
+fo \Z f-——_
+ae Tagg —or -
+eases —— —o ae oes fee ee on eee ne ene te oe ne ——
+PERIPHERAL
+* ‘rs ~
+231308 -29
+www.chipdocs.com
+Figure 9. MODE 1 (Strobed Input)
+3-110
+Be sure to visit ChipDocs web site for more information.intl. 8255A/8255A-5
+Output Control Signal Definition
+OBF (Output Buffer Full F/F). The OBF output will
+go “low” to indicate that the CPU has written data
+out to the specified port. The OBF F/F will be set b
+the rising edge of the WR input and reset by ACK
+input being low.
+ACK (Acknowledge Input). A “low” on this input
+informs the 8255A that the data from port A or port
+B has been accepted. In essence, a response from
+the peripheral device indicating that it has received
+the data output by the CPU.
+INTR (Interrupt Request). A “high” on this output
+can de used to interrupt the CPU when an output
+device has accepted data transmitted by the CPU.
+INTR is set when ACK is a “one”, OBF is a “one”,
+and INTE is a “one”. It is reset by the falling edge of
+WR.
+INTE A
+Controlled by bit set/reset of PCg.
+INTE B
+Controlled by bit set/reset of PCo.
+MODE 1 (PORT A)
+PA,-PAy <>
+MODE 1 (PORT B)
+CONTROL WORD CONTROL WORD
+D, Dg Dg Dy Dy Dy D, Dy Dy Dg Ds Dy O, Dz Dy Dy
+= — om DDE 1])a};1ajpoim a 1 Ti 6 BORO 0 i | Lofx]
+PCy s Inte PCs ACK,
+1 = INPUT ~-4
+O=OUTPUT fF 4
+PC, }-——» INTR,
+PCy -———TM INTR,
+Wh +o We ——+o
+2
+PC,s tte
+231308-30 231308-31
+Figure 10. MODE 1 Output
+ah \
+pe Caper
+Lp WA
+2313086~-32
+www.chipdocs.com
+Figure 11. MODE 1 (Strobed Output)
+3-111
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+8255A/8255A-5
+PA,-PAy
+RO ——wo PC, [+ STB,
+PCs }———> IBF,
+CONTROL WORD
+D, O, D, Dy Dy 0, D, Dy PC, +} InTR,
+BOGOR reef Ze wo
+Pez
+WR ——e-o PC|}-——> OBF,
+PC, |+—— ACK,
+PCy }-——_—-» INTRA,
+231308-—33
+PORT A—(STROBED INPUT)
+PORT B--{STROBED OUTPUT)
+wa —+o PC, |» GBF,
+CONTROL WORD
+D, Dg Ds D, 0, 0, D, Dy PC, }-———» INTR,
+Pt fo}a]ojvors | 1X] 2
+PCy st 0
+Plas
+Le 1 = INPUT
+O= OUTPUT PB, PB,
+RD 0 PC, (+. STB,
+PCy bp INTR,
+231308-34
+PORT A—(STROBED OUTPUT)
+PORT B—(STROBED INPUT)
+Figure 12. Combinations of MODE 1
+Combinations of MODE 1
+Port A and Port B can be individually defined as in-
+put or output in MODE 1 to support a wide variety of
+strobed |/O applications.
+Operating Modes
+MODE 2 (Strobed Bidirectional Bus 1/0). This
+functional configuration provides a means for com-
+municating with a peripheral device or structure on a
+single 8-bdit bus for both transmitting and receiving
+data (bidirectional bus !/O). “‘Handshaking” signals
+are provided to maintain proper bus flow discipline in
+a similar manner to MODE 1. Interrupt generation
+and enable/disable functions are also available.
+MODE 2 Basic Functional Definitions:
+* Used in Group A only.
+* One 8-bit, bi-directional bus Port (Port A) and a 5-
+bit control Port (Port C).
+¢ Both inputs and outputs are latched.
+e The 5-bit control port (Port C) is used for control
+and status for the 8-bit, bi-directional bus port
+(Port A).
+Bidirectional Bus I/O Control Signal
+Definition
+INTR (Interrupt Request). A high on this output can
+be used to interrupt the CPU for both input or output
+operations.
+Output Operations
+OBF (Output Buffer Full). The OBF output will go
+“low” to indicate that the CPU has written data out
+to port A.
+ACK (Acknowledge). A “low” on this input enables
+the tri-state output buffer of port A to send out the
+data. Otherwise, the output buffer will be in the high
+impedance state.
+INTE 1 (The INTE Flip-Flop Associated with
+OBF). Controlled by bit set/reset of PCg.
+input Operations
+STB (Strobe Input). A “low” on this input loads
+data into the input latch.
+3-112
+Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+ISF (input Buffer Full F/F). A “high” on this output INTE 2 (The INTE Flip-Flop Associated with IBF).
+indicates that data has been loaded into the input Controlled by bit set/reset of PC4.
+latch.
+CONTROL woro
+Dy Os OO; % 0, 2, DB, Dy
+1 1 1/0 | 1/0 | 1/0
+te Pog
+1 = INPUT
+@« OUTPUT
+r--
+Ht PORT B INTE
+1 = INPUT Ly
+0 = OUTPUT 77
+WA >
+~~ GROUP B MODE
+O= MODE 6 .
+1= MODE 1 3
+231308-35 sie 4 2 [7 v0
+Figure 13. MODE Contro! Word 231308-36
+Figure 14. MODE 2
+DATA FROM
+/ PU TO 82558
+wh /
+Ve —_
+tein q
+IGF . ON
+od
+~~
+e
+a
+°
+pg —————— |
+ated tg ge — — tng
+PERIPHERAL smn mer een mmm mmm mee wee uum
+\
+BUS
+a me Fatt iam sl ‘cdikenatssill ad
+/ mt te / ja tre
+f
+DATA FROM DATA FROM
+PERIPHERAL TO 8255A 8255A TO PERIPHERAL
+DATA FROM
+82554 TO 90800
+231308~37
+NOTE:
+Any sequence where WR occurs before ACK and STB occurs before AD is permissibie.
+(INTR = IBF e MASK e STB ¢ RD + OBF « MASK « ACK © Wh)
+Figure 15. MODE2 (Bidirectional)
+3-113
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+MODE 2 AND MODE 0 {INPUT)
+CONTROL WORD
+DO, 0, D, 2, Dy BD, BD, By
+111 Of 11
+Pll |
+T= INPUT
+0» OUTPUT
+“= INTR,
+Jp nnnneneencnnenennnmanine: STB,
+IBF,
+3
+jo+— 4+ 1/0
+231308-38
+MODE 2 AND MODE 1 (OUTPUT)
+CONTROL WORD
+D, Dg Dy Dy Dz Dy D, Dy
+Lb xpd] abd
+PC,
+PA,-PA,
+PB, PB,
+PC,
+Py
+INTRA,
+tm INT Ry
+231308-40
+MODE 2 AND MODE 0 (OUTPUT)
+CONTROL WORD
+D, Dg Dy D, Dy Dy D, Dy
+CE REEL LT]
+Per, +—
+t= INPUT
+0 OUTPUT
+PC, + INTR,
+PC, OBF,
+PC. j- ACK,
+Keo STB,
+Po, pe IBF
+3
+Pog f+ =—0
+PB,PB, [>
+231308~39
+MODE 2 AND MODE1 (INPUT)
+CONTROL WORD
+D, Dg Dg D, DO, D, O Dy
+1],1 ry} 1
+RO
+WR +g
+Pc, -—___—_-+ INTR,
+PC, --—_—> O8F,
+PC, }+———- ACK,
+PC, }-—~—-—- STB,
+PC, |} —-——> IBF,
+PB Py
+Pc, |«—__—. 3,
+PC, --——--—> 18F,
+PCy --——— INTRA,
+231308-41
+www.chipdocs.com
+Figure 16. MODE 1, Combinations
+3-114
+Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+Mode Definition Summary
+MODE 0 MODE 1 MODE 2
+IN OUT IN OUT GROUP A ONLY
+PAo IN OUT IN OUT —_—
+PA, IN OUT IN OUT _—
+PA: IN OUT IN OUT <_—-
+PA3 IN OUT IN OUT —_
+PA, IN OUT IN OUT —_—
+PAs IN OUT IN OUT >
+PAg IN OUT IN OUT _
+PAz IN OUT iN OUT —
+PBo IN OUT IN OUT ___ )
+PB, IN- OUT IN OUT —
+PBo IN OUT IN ~ OUT —_—_
+PBs IN OUT iN OUT _—— MODE 0
+PB, IN OUT IN OUT a OR MODE 1
+PBs IN OUT IN OUT _— ONLY
+PBs IN OUT IN OUT —
+PB; IN OUT IN OUT __ J
+PCo IN OUT INTRe INTRe 1/O
+PC, IN OUT IBFp OBF, i/O
+PCo iN OUT STBg ACK 1/0
+PCy IN OUT INTRA INTRA INTRA
+PC, 'N OUT STBa 1/O STBa
+PCs IN OUT IBFa 1/O IBF a
+PC5 (N OUT 1/0 ACKa ACKa
+PC? IN OUT /O OBF a OBFa
+www.chipdocs.com
+Special Mode Combination
+Considerations
+There are several combinations of modes when not
+ail of the bits in Port C are used for control or status.
+The remaining bits can be used as foltows:
+lf Programmed as Inputs—
+All input lines can be accessed during a normal Port
+C read.
+H Programmed as Outputs—
+Bits in C upper (PC7—PC,) must be individually ac-
+cessed using the bit set/reset function.
+Bits in C lower (PC3-PCo) can be accessed using
+the bit set/reset function or accessed as a three-
+some by writing into Port C.
+Source Current Capability on Port B
+and Port C
+Any set of eight output buffers, selected randomly
+from Ports B and C can source 1 mA at 1.5 voits.
+This feature allows the 8255 to directly drive Darling-
+ton type drivers and high-voltage displays that re-
+quire such source current.
+Reading Port C Status
+in Mode 0, Port C transfers data to or from the pe-
+ripheral device. When the 8255 is programmed to
+function in Modes 1 or 2, Port C generates or ac-
+cepts ‘“hand-shaking” signals with the peripheral de-
+vice. Reading the contents of Port C allows the pro-
+grammer to test or verify the “status” of each pe-
+ripheral device and change the program flow ac-
+cordingly.
+There is no special instruction to read the status in-
+formation from Port C. A normal read operation of
+Port C is executed to perform this function.
+3-115
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+8255A/8255A-5
+INPUT CONFIGURATION
+DB, Dg D5 Do, dD; 0, D, O%
+vO | VO | (BF, | INTE, [INTR,|INTE, | IBF, (NTR,
+LH...
+GROUP A
+:
+GROUP 8
+OUTPUT CONFIGURATION
+D, Ds DB, DR, 86D, DB; BD, De
+GBF, |INTE,; 1/0 | VO JINTR,| INTE,| OBF, NTR,
+4 r fi T J
+GROUP A GROUP B
+231308-59
+Figure 17. MODE 1 Status Word Format
+D, Og Pf O& OO, DB, 0, By
+SBF, | INTE, | IBF, |INTE, |INTA,
+L ~ ah |
+GROUP A ee GROUP 6
+{DEFINED BY MODE 0 OR MODE 1 SELECTION)
+231308~42
+Figure 18. MODE 2 Status Word Format
+APPLICATIONS OF THE 8255A
+The 8255A is a very powerful tool for interfacing pe-
+ripheral equipment to the microcomputer system. /t
+represents the optimum use of avaiiable pins and is
+flexible enough to interface almost any §/O device
+without the need for additional external logic.
+Each peripheral device in a microcomputer system
+usually has a “service routine” associated with it.
+The routine manages the software interface be-
+tween the device and the CPU. The functional defini-
+tion of the 8255A is programmed by the |/O service
+routine and becomes an extension of the system
+software. By examining the I/O devices interface
+characteristics for both data transfer and timing, and
+matching this information to the examples and ta-
+bies in the detailed operational description, a control
+word can easily be developed to initialize the 8255A
+to exactly “fit” the application. Figures 19 through
+25 represent a few examples of typical applications
+of the 8255A.
+3-146
+INTERRUPT
+REQUEST |
+La od
+Pay
+PA, - -
+PA, — HIGH-SPEED
+PA, od PRINTER
+PA, —_-
+Pa, -——
+MODE 1
+roureuTs —] PAs ~
+PA, “| | HAMMER
+ie RELAYS
+PC, | DATA READY
+PC, ack ~
+PC, be] PAPER FEEO
+| PCy | ——»| FORWARD/REV
+a28ea -
+ea, p—e
+°8,
+re, -
+Ps, | DATA READY
+Pa, ACK
+MODE1 | Pa, awl PAPER FEED
+(OUTPUT) ~ pg
+is -— FORWARD/REV
+"8; RIBBON
+CARRIAGE SEN.
+Pc, DATA READY
+PC, ACK
+PC,
+CONTROL LOGIC AND DRIVERS
+INTERRUPT |
+REQUEST
+231308—43
+Figure 19. Printer interface
+INTERRUPT
+REQuEsT ~*
+Pes |Pag | Ro
+B255A | PAL Ry
+PA; Rp FULLY
+pA. | R DECODED
+3 3 KEYBOARD
+PA, Rg
+PA, |* Rs
+MODE 1 | .
+unpuT) | PAs SHIFT
+PA, | CONTROL
+Pc, |= STROBE
+PC, ACK
+Py By
+PB, B,
+BURROUGHS
+PB, By /SELF-SCAN
+PB, B, _—OOISPLAY
+PB, 8,
+MODE 1 PBs iy ‘ouTpuT) 7 PBs BACKSPACE
+PB, CLEAR
+PC, DATA READY
+Pc, [+ ACK
+PC, BLANKING
+Pc, LPC, CANCEL WORD
+INTERRUPT
+REQUEST
+231308-44
+Figure 20. Keyboard and Display Interface
+Be sure to visit ChipDocs web site for more information.www.chipdocs.com
+intel. 8255A/8255A-5
+INTERRUPT
+REQUEST
+PA,
+PA,
+mope 1 | PAs
+tENPUT) PA,
+ba eee ee
+MODE O | PB;
+INPUT! | pg,
+Ry
+Ry
+As
+Ry DECODED
+R, XEYBOARD
+FULLY
+SHIFT
+CONTROL
+STROBE
+ACKNOWLEDGE
+BUSY LT
+pn] TEST LT
+~
+a © TERMINAL
+eon ADORESS
+a
+a)
+cf}
+as
+oe
+=
+231308~45
+INTERRUPT
+REQUEST
+MODE 2
+Pe
+PA,
+Pag
+PA
+Pay
+PAg
+PA,
+MODE 6 |
+(OUTELT
+2323333
+Dy FLOPPY DISK
+o CONTROLLER
+s AND DRIVE
+OATA STB
+ACK {IN}
+DATA READY
+ACK (OUT)
+TRACK "6" SENSOR
+SYNC READY
+INDEX
+ENGAGE HEAD
+FORWARD/REY.
+READ ENAGLE
+WRITE ENABLE
+muse SELECT
+ENABLE CRE
+TEST
+BUSY LT
+231308-47
+Figure 21. Keyboard and
+Terminal Address interface
+Figure 23. Basic Floppy Disk Interface
+Pay
+PA,
+PA,
+PA, [ti
+Pay
+MODE O | PAs
+Pa,
+couTPuT) | pag} —______-
+Pl,
+Pls
+Ps
+PCy he
+PCy
+my
+BIT]
+SET/AESET
+12-817
+B.A
+CONVERTER
+(DAC}
+MSB
+$TS DATA
+OUTPUT EN
+pe ANALOG OUTPUT
+Py
+PC,
+[ es,
+Pa,
+PB,
+MODE O ] PB, }+
+UINPUT) Pa,
+PS, [e-
+Pa, [+
+Pa,
+SAMPLE EN
+STB
+LSB
+8-BiT
+aD
+CONVERTER
+(ADC}
+o—— ANALOG INPUT
+231308-46
+INTERRUPT
+REQUEST
+MODE 1 _
+(QUTPUT)
+MODE 0
+(OUTPUT)
+ne
+PA,
+33 SF FIAZ3F 3B
+Ry
+Ry CRT CONTROLLER
+a, # CHARACTER GEN.
+ft, @ REFRESH BUFFER
+A, ® CURSOR CONTROL
+Ay
+SHIFT
+CONTROL
+DATA READY
+ACK
+BLANKED
+BLACK (WHITE
+Row ST6
+COLUMN STS
+CURSOR H/V ST8
+CURSOR/ROW/COL UMN
+~ ADORESS
+Hav
+231308-48 .
+Figure 22. Digital to Analog, Analog to Digital
+3-117
+Figure 24. Basic CRT Controller Interface
+Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+INTERRUPT
+REQUEST |
+a cs — Ry
+PA, a,
+PA —R BS LEVEL
+2 2 PAPER
+PA, R TAPE
+PA, R, READER
+PAS R,
+MODE +
+uneut) | PAs Re
+PA, f+ R,
+PC, sT6
+PC, #E ACK
+Pc, STOP/GO
+Kasha MACHINE TOOL
+Pc, ~— STARTISTOP
+WNeuty —j PC, LIMIT SENSOR {H/¥}
+PC, OUT OF FLUID
+Be...
+PB, te |CHANGE TOOL
+PB, LEFT/AIGHT
+S, UP/DOWN
+MODE 0 _} P8, HOR. STEP STROBE
+cOUTeUTT | PB, VERT. STEP STROBE
+Pe, SLEW/STEP
+Pe, FLUID ENABLE
+| PB, -—— ———>] EMERGENCY STOP
+231308~—49
+Figure 25. Machine Tool Controller Interface
+* “4 . <
+ABSOLUTE MAXIMUM RATINGS NOTICE: This is a production data sheet. The specifi-
+cations are subject to change without notice.
+Ambient Temperature Under Bias ...... O°C to 70°C *WARNING: Siressing the device beyond the “Absolute
+Storage Temperature .......... — 65°C to + 150°C Maximum HFatings” may cause permanent damage.
+Voltage on Any Pin These are stress ratings only. Operation beyond the
+with Respect to Ground.......... —O0.5Vto+7V “Operating Conditions” is not recommended and ex-
+a fended exposure beyond the “Operating Conditions”
+Power Dissipation ................-...05- 1 Watt may affect device reliability.
+D.C. CHARACTERISTICS T, = 0°C to 70°C, Voc = +5V +10%, GND = OV"
+Symbol Parameter Min Max | Unit Test Conditions
+VIL Input Low Voltage -05 |] 0.8 Vv
+ViP Input High Voltage 2.0 Vec Vv
+Vor (DB) Output Low Voltage (Data Bus) 0.45* Vv lo. = 2.4mA
+Vor (PER) | Output Low Voltage (Peripheral Port) 0.45* V lop = 1.7mA
+Vou (DB) Output High Voltage (Data Bus) 2.4 V lon = ~400 pA
+Vou (PER) | Output High Voltage (Peripheral Port) 2.4 V lon = —200 pA
+IparnTM Dartington Drive Current —1.0 | —40 |] mA | Rext = 7509; Vext = 1.5V
+loc Power Supply Current 120 mA
+lie input Load Current +10 | pA | Vin = Voc to OV
+loge Output Float Leakage +10 | pA | Vout = Voc to 0.45V
+NOTE:
+1. Available on any 8 pins from Port B and C.
+3-118
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+CAPACITANCE Ta = 25°C, Vcc = GND = ov
+Symbol Parameter Min | Typ Max | Unit Test Conditions
+Cin Input Capacitance 10 pF fo = 1 MHz(4)
+Cio i/O Capacitance 20 pF Unmeasured pins returned to GND(4)
+A.C. CHARACTERISTICS T, = 0°C to 70°C, Vog = +5V +10%, GND = OV*
+Bus Parameters
+READ
+Symbol , Parameter B255A S255A-5 Unit
+Min Max Min Max
+tar Address Stable before READ 0 0 ns
+tra Address Stable after READ 0 0 ns
+tar READ Pulse Width 300 300 ns
+tap Data Valid from READ() 250 200 ns
+tor Data Float after READ 10 150 10 100 ns
+trv Time between READs and/or WRITEs 850 850 ns
+WRITE
+Symbol Parameter G255A 6255A-5 Unit
+Min Max Min Max
+taw Address Stable before WRITE 0 0 ns
+twa Address Stable after WRITE 20 20 ns
+tww WRITE Pulse Width 400 300 ns
+tow Data Valid to WRITE (T.E.) 100 100 ns
+two Data Valid after WRITE 30 30 ns
+OTHER TIMINGS
+Symbol Parameter 8255A 8255A°5 Unit
+Min Max Min Max
+twe WR = 1 to Output(1) 350 350 ns
+tin Peripheral Data before RD 0 0 ns
+tur Peripheral Data after RD 0 0 ns
+tak ACK Pulse Width 300 300 ns
+tst STB Pulse Width 500 500 ns
+tps Per. Data before T.E. of STB 0 0 ns
+tpH Per. Data after T.E. of STB 180 180 ns
+tap ACK = 0 to Output(1) 300 300 ns
+tkD ACK = 1 to Output Float 20 250 20 250 ns
+3-119
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+A.C. CHARACTERISTICS (Continued)
+OTHER TIMINGS (Continued)
+Symbol Parameter B255A 8255A°5 Unit
+Min Max Min Max
+twos WR = 1 to OBF = 0(1) 650 650 ns
+taos ACK = 0to OBF = 101) 350 350 ns
+tsip STB = Oto IBF = 1(1) 300 300 ns
+tRiB RD = 1to IBF = 0) 300 300 ns
+trait RD = Oto INTR = OC) 400 400 ns
+tsit STB = 1 to INTR = 1(1) 300 300 ns
+tait ACK = 1 to INTR = 1(1) 350 350 ns
+twit WR = Oto INTR = 0(1. 3) 850 850 ns
+NOTES:
+1. Test Conditions: CL = 150 pF.
+2. Period of Reset pulse must be at least 50 ys during or after power on. Subsequent Reset pulse can be 500 ns min.
+3. INTR T may occur as early as WR I.
+4, Sampled, not 100% tested.
+*For Extended Temperature EXPRESS, use M8255A electrical parameters.
+A.C. TESTING INPUT, OUTPUT WAVEFORM A.C. TESTING LOAD CIRCUIT
+Input/Output
+DEVICE
+2.4
+20 2.0 UNOwE Yer’
+> TESTPOINTS < C, = 180 pF TEST on
+Cy = 180 pF
+0.8 a8
+0.45
+231308 -50 -
+A.C. Testing: Inputs are driven at 2.4V for a Logic "1" and 0.45V 234308-51
+for a Logic “0”. Timing measurements are made at 2.0V for a ‘Vext is set at various voltages during testing to guarantee the
+Logic “1” and 0.6V for a Logic “0”. specification. C, includes jig capacitance.
+3-120
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/8255A-5
+WAVEFORMS
+MODE 0 (BASIC INPUT)
+iq —e fe ty ——o
+INPUT —s (
+y,
+Bm eet pA —— bg
+_ y
+GS, At, AO .
+,
+‘oe
+231308~-52
+MODE 0 (BASIC OUTPUT)
+\ - a
+a
+—_ v,
+Saw -
+twa
+GS, At, Ao x
+\
+OuTeuT
++ ————--—— won
+234308~53
+3-121
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel. 8255A/6255A-5
+WAVEFORMS (Continued)
+MODE 1 (STROBED INPUT)
+‘3 -———
+a tig
+igF
+tard ———— Pe
+INTR
+‘rey
+/ y 7
+Ha Lag ae
+INPUT FROM Oo <> Ae ee Se asst PERIPHERAL 0 FEE ER EY LY AY ei eR mY OY NS Se
+}* tpg .
+231308-54
+MODE 1 (STROBED OUTPUT)
+WR \
+e—-—-— tagg-———-
+pi l wor
+INTR
+i
++ twit \ \\ f
+WA
+Jotlh—————m Bg ag st ——————— Fog
+231308-55
+3-122
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.INTel.
+e
+e
+WAVEFORMS (Continued)
+8255A/8255A-5
+ee
+n
+MODE 2 (BIDIRECTIONAL)
+DATA From
+8080 TO 8255
+e
+e
+ORF
+Twos dome
+INTR
+ACK
+iar
+PERIPHERAL
+BUS
+sara oy
+A
+ATA F
+DATA FROM
+PERIPHERAL TO 8255
+8255 To PERIPHERAL
+NOTE:
+Any sequence where WR occurs before ACK and STB occurs before RD is permissible.
+[ (NTR = IBF * MASK ¢ STH 8 AD + OBF ¢ MASK © ACK » Why
+DATA FROM
+8255 TO soe0
+231308-56
+WRITE TIMING
+a
+Ag_5. C& ¥
+READ TIMING
+~—__
+DATA BUS
+HIGH IMPEDANCE ‘Wateatettein
+| DATA BUS
+i VALIO jmiGee IMPEDANCE
+231308~57
+e
+a ee
+3-123
+V.chipdocs.com Be sure to visit ChipDocs web site for more information.
+I i
+231308-58

@@ -1,0 +1,226 @@
+m68000-vectors	m68000:vector:38	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:38	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:39	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:39	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:40	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:40	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:41	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:41	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:42	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:42	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:43	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:43	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:44	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:44	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:45	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:45	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:46	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:46	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+m68000-vectors	m68000:vector:47	101	ok	trap_imm4_df stores m_ftu = 0x80 | ((m_ird & 0xf) << 2) at sdf.cpp 93963; .lst 751 gives 4e40 fff0; the hex result checked by arithmetic
+m68000-vectors	m68000:vector:47	102	ok	decode.cpp 758 has { 0x4e40, 0xfff0, 759 } and the header comment at sdf.cpp 93922 reads 4e40 fff0; the opcode matches by arithmetic; official side says no document found so extra stands
+v30-vectors	v30:vector:1	1	ok	V20V30UM 2060-2062 says single-step interrupt function for debugging, Break Flag of PSW controls it
+v30-vectors	v30:vector:1	2	ok	2062-2067 says no instruction sets/resets BRK; PSW restored from stack, OR and AND on the PSW in the stack
+v30-vectors	v30:vector:1	3	ok	2068-2070 quoted verbatim
+v30-vectors	v30:vector:1	4	ok	2070-2071 quoted verbatim
+v30-vectors	v30:vector:1	101	ok	necinstr.hxx 541 popf calls nec_trap if m_TF; 648 iret calls i_popf; nec.cpp 349-350 runs next op then nec_interrupt(NEC_TRAP_VECTOR); necpriv.ipp 17 =1
+v30-vectors	v30:vector:1	102	over	nec.cpp 330 and necpriv.ipp 119 show m_TF = m_IF = 0 and (m_TF << 8)|(m_IF << 9), but neither line names nec_interrupt, CompressFlags or the PSW (true around: nec.cpp:325-331 inside nec_interrupt; necpriv.ipp:118-121 the CompressFlags macro)
+v30-vectors	v30:vector:1	agrees mame 3	ok	popf/iret -> nec_trap -> next op then vector 1 read at int_num*4 (nec.cpp 337-338) and PS:IP loaded (342-343); grep of m_TF in the nec dir shows no other trap source
+v30-vectors	v30:vector:1	agrees mame 4	ok	nec.cpp 330 m_TF = m_IF = 0 clears the two flags the row names (nec_interrupt also sets m_MF at 331, outside the cited line)
+v30-vectors	v30:vector:0	1	ok	1915,1940-1941 quoted
+v30-vectors	v30:vector:0	2	ok	1942-1944 quoted
+v30-vectors	v30:vector:0	3	ok	1945-1948 give the SP-1..SP-6 stores
+v30-vectors	v30:vector:0	4	ok	1949 IE-0,BRK-0,MO-1; capture noise noted in the row
+v30-vectors	v30:vector:0	5	ok	1950-1951
+v30-vectors	v30:vector:0	6	ok	1952-1953
+v30-vectors	v30:vector:0	7	ok	1953-1954
+v30-vectors	v30:vector:0	8	ok	6608-6612
+v30-vectors	v30:vector:0	9	ok	6610-6612: undefined quotient/remainder, rounding
+v30-vectors	v30:vector:0	10	ok	6711-6714
+v30-vectors	v30:vector:0	11	ok	6713-6715
+v30-vectors	v30:vector:0	12	ok	6825-6831 (+127/7FH, -127/81H)
+v30-vectors	v30:vector:0	13	ok	6828-6833
+v30-vectors	v30:vector:0	14	ok	6933-6939 (+32,767/7FFFH, -32,767/8001H)
+v30-vectors	v30:vector:0	15	ok	6937-6941
+v30-vectors	v30:vector:0	101	over	the quoted lines are only the bare nec_interrupt(NEC_DIVIDE_VECTOR, BRK) calls at necinstr.hxx 756 and necmacro.h 182,197,212,227; 'zero-divisor branch' and 'overflow tests' are not in them (true around: necinstr.hxx:750-756; necmacro.h:181-182,196-197,211-212,226-227)
+v30-vectors	v30:vector:0	102	over	nec.cpp 330-331 and necpriv.ipp 119-120 show m_TF=m_IF=0, m_MF=1 and the <<8,<<9,<<15 shifts, but no line names nec_interrupt, CompressFlags or the PSW (true around: nec.cpp:325-331; necpriv.ipp:118-120)
+v30-vectors	v30:vector:0	103	ok	necinstr.hxx 750-756: case 0x30, if(tmp) DIVUB else {m_CarryVal=m_OverVal=0; nec_interrupt}; official region whole has no line on flags set by a divide fault
+v30-vectors	v30:vector:0	104	ok	necinstr.hxx 761-767 same shape with DIVB
+v30-vectors	v30:vector:0	105	ok	necinstr.hxx 784-790 same shape with DIVUW
+v30-vectors	v30:vector:0	106	ok	necinstr.hxx 795-801 same shape with DIVW
+v30-vectors	v30:vector:0	agrees mame 1	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 3	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 4	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 5	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 6	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 8	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 10	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 12	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:0	agrees mame 14	ok	cited lines do what the row says (checked read around in nec.cpp 325-345 and necmacro.h 170-230); extra flag stores covered by notes 103-106
+v30-vectors	v30:vector:2	1	ok	891-892
+v30-vectors	v30:vector:2	2	ok	892-893
+v30-vectors	v30:vector:2	3	ok	894-895
+v30-vectors	v30:vector:2	4	ok	895-897
+v30-vectors	v30:vector:2	5	ok	898-899
+v30-vectors	v30:vector:2	6	ok	899-900
+v30-vectors	v30:vector:2	7	ok	900-902
+v30-vectors	v30:vector:2	8	ok	893-894
+v30-vectors	v30:vector:2	101	ok	nec.cpp 430-431 case INPUT_LINE_NMI calls set_nmi_line; 413 sets NMI_IRQ; 649-650 external_int; 372 nec_interrupt(NEC_NMI_VECTOR); necpriv.ipp 18 =2; function names are those of the quoted regions
+v30-vectors	v30:vector:2	102	ok	nec.cpp 647-648 and 656-657 read around in 635-670: dispatch gated by m_no_interrupt==0, decremented each pass when nonzero; no official line of the entry speaks of it
+v30-vectors	v30:vector:2	agrees mame 2	ok	set_nmi_line latches NMI_IRQ only when m_nmi_state changes to a non-CLEAR_LINE state
+v30-vectors	v30:vector:2	agrees mame 4	ok	dispatch check at 647-650 precedes the instruction at 666-669 inside the loop, external_int branch at 370-374; gating by m_no_interrupt is covered by note 102
+v30-vectors	v30:vector:2	agrees mame 5	ok	NEC_NMI_VECTOR=2 -> nec_interrupt -> vector read at int*4 and PS:IP loaded
+v30-vectors	v30:vector:2	agrees mame 7	ok	nec.cpp 414 m_halted = 0 in the NMI assert branch; that m_halted is the HLT state lies outside the lines (true around: necinstr.hxx:739, nec.cpp:635-640) but a store is what the closure needs
+v30-vectors	v30:vector:4	1	ok	12195-12196
+v30-vectors	v30:vector:4	2	ok	12199, 12211-12212, 12215
+v30-vectors	v30:vector:4	3	ok	12201-12204
+v30-vectors	v30:vector:4	4	ok	12205-12206, 12212
+v30-vectors	v30:vector:4	5	ok	12207-12208, 12212-12214
+v30-vectors	v30:vector:4	101	ok	necinstr.hxx 647 OP(0xce, i_into) if (OF) nec_interrupt(NEC_BRKV_VECTOR); necpriv.ipp 19 = 4
+v30-vectors	v30:vector:4	agrees mame 2	ok	647: if (OF) interrupt else CLK(3) (falls to next instruction); 342-343 jump
+v30-vectors	v30:vector:4	agrees mame 3	ok	i_pushf (CompressFlags pushed), PUSH(PS), PUSH(m_ip), PUSH does SP-=2 each
+v30-vectors	v30:vector:4	agrees mame 4	ok	nec.cpp 330 m_TF = m_IF = 0
+v30-vectors	v30:vector:4	agrees mame 5	ok	NEC_BRKV_VECTOR=4 read at int_num*4 (0x10) and PS:IP loaded
+v30-vectors	v30:vector:5	1	ok	12312-12313
+v30-vectors	v30:vector:5	2	ok	12327
+v30-vectors	v30:vector:5	3	ok	12328-12331
+v30-vectors	v30:vector:5	4	ok	12332-12333
+v30-vectors	v30:vector:5	5	ok	12334-12335
+v30-vectors	v30:vector:5	6	ok	12338-12339
+v30-vectors	v30:vector:5	7	ok	12339-12340
+v30-vectors	v30:vector:5	8	ok	12340-12343
+v30-vectors	v30:vector:5	101	ok	necinstr.hxx 401 OP(0x62, i_chkind); 404-408 tmp<low || tmp>high -> nec_interrupt(NEC_CHKIND_VECTOR); necpriv.ipp 20 = 5
+v30-vectors	v30:vector:5	agrees mame 2	ok	low=word at EA, high=GetnextRMWord (necmodrm.h:26 reads EA+2), tmp<low is (mem32)>reg16, tmp>high is (mem32+2)<reg16
+v30-vectors	v30:vector:5	agrees mame 3	ok	i_pushf, PUSH(PS), PUSH(m_ip)
+v30-vectors	v30:vector:5	agrees mame 4	ok	nec.cpp 330
+v30-vectors	v30:vector:5	agrees mame 5	ok	NEC_CHKIND_VECTOR=5 -> int_num*4 = 20..23, PS:IP loaded
+v30-vectors	v30:vector:5	agrees mame 7	ok	407-408 + 342-343
+m6809-vectors	m6809:vector:0xFFF2	1	ok	887
+m6809-vectors	m6809:vector:0xFFF2	2	ok	2679 Set E (entire state will be saved)
+m6809-vectors	m6809:vector:0xFFF2	3	ok	2680-2691 order PCl..CCR
+m6809-vectors	m6809:vector:0xFFF2	4	ok	2692, 2697
+m6809-vectors	m6809:vector:0xFFF2	5	ok	2695-2696
+m6809-vectors	m6809:vector:0xFFF2	6	ok	2697-2698
+m6809-vectors	m6809:vector:0xFFF2	7	ok	2693
+m6809-vectors	m6809:vector:0xFFF2	8	ok	2699
+m6809-vectors	m6809:vector:0xFFF2	101	ok	m6809.lst 360 DISPATCH11 / 368 case 0x3F %SWI3 (read around: 360-368 same block); base6x09.lst 671 set_ea(VECTOR_SWI3); m6809.h 123 =0xFFF2, 227 set_ea stores m_ea.w
+m6809-vectors	m6809:vector:0xFFF2	102	ok	base6x09.lst 53-54 and m6809inl.h 98-104 show memory read at m_ea.w+ordinal unless m_vector_read_func is set; differs from row 4 stands (observable callback)
+m6809-vectors	m6809:vector:0xFFF2	103	ok	base6x09.lst 672; no official line speaks of a debugger hook
+m6809-vectors	m6809:vector:0xFFF2	104	ok	base6x09.lst 680-681, 52, 55; no official line speaks of dummy bus cycles
+m6809-vectors	m6809:vector:0xFFF2	agrees mame 2	ok	677 m_cc |= CC_E
+m6809-vectors	m6809:vector:0xFFF2	agrees mame 3	ok	SOFTWARE_INTERRUPT sets regop=S, temp=0xFF (m6809.h 279), PUSH_REGISTERS m6809.lst 392-436 pushes PCl,PCh,Ul,Uh,Yl,Yh,Xl,Xh,DP,B,A,CC in that order
+m6809-vectors	m6809:vector:0xFFF2	agrees mame 5	ok	same push, S excluded by the S/U swap at 400-401 (S pushed never)
+m6809-vectors	m6809:vector:0xFFF2	agrees mame 6	ok	whole path SWI3 670-673, SOFTWARE_INTERRUPT 675-683, INTERRUPT_VECTOR 51-56 (PUSH_REGISTERS read around 640-646/392-436) stores only CC_E in m_cc; the same path for SWI at base6x09.lst ~654 stores CC_I|CC_F, so the contrast is real
+m6809-vectors	m6809:vector:0xFFF4	1	ok	886
+m6809-vectors	m6809:vector:0xFFF4	2	ok	2654 Set E (entire state saved)
+m6809-vectors	m6809:vector:0xFFF4	3	ok	2655-2666
+m6809-vectors	m6809:vector:0xFFF4	4	ok	2667, 2672
+m6809-vectors	m6809:vector:0xFFF4	5	ok	2670-2671
+m6809-vectors	m6809:vector:0xFFF4	6	ok	2674-2675
+m6809-vectors	m6809:vector:0xFFF4	7	ok	2672-2674 advice row
+m6809-vectors	m6809:vector:0xFFF4	8	ok	2668
+m6809-vectors	m6809:vector:0xFFF4	9	ok	2676
+m6809-vectors	m6809:vector:0xFFF4	101	ok	m6809.lst 291 DISPATCH10, 316 case 0x3F %SWI2 (read around 289-316); base6x09.lst 666; m6809.h 124 =0xFFF4
+m6809-vectors	m6809:vector:0xFFF4	102	ok	same lines as SWI3 note 102
+m6809-vectors	m6809:vector:0xFFF4	103	ok	base6x09.lst 667
+m6809-vectors	m6809:vector:0xFFF4	104	ok	base6x09.lst 680-681, 52, 55
+m6809-vectors	m6809:vector:0xFFF4	105	ok	m6809.lst 315 case 0x3E %XSWI2; 725-733 XSWI2 body: set_ea(VECTOR_SWI2), hook, set_regop16(m_s), entire_state_registers, PUSH_REGISTERS, goto INTERRUPT_VECTOR; no official line speaks of this encoding
+m6809-vectors	m6809:vector:0xFFF4	agrees mame 2	ok	677
+m6809-vectors	m6809:vector:0xFFF4	agrees mame 3	ok	same as SWI3
+m6809-vectors	m6809:vector:0xFFF4	agrees mame 5	ok	same as SWI3
+m6809-vectors	m6809:vector:0xFFF4	agrees mame 6	ok	same as SWI3 (665-668 SWI2 label)
+m6809-vectors	m6809:vector:0xFFFA	1	ok	883 (capture garbled 'Interrupt' but vector FFFA FFFB legible)
+m6809-vectors	m6809:vector:0xFFFA	2	ok	2629
+m6809-vectors	m6809:vector:0xFFFA	3	ok	2630-2641
+m6809-vectors	m6809:vector:0xFFFA	4	ok	2643, 2647-2648
+m6809-vectors	m6809:vector:0xFFFA	5	ok	2646-2647
+m6809-vectors	m6809:vector:0xFFFA	6	ok	2642, 2648-2649
+m6809-vectors	m6809:vector:0xFFFA	7	ok	2644
+m6809-vectors	m6809:vector:0xFFFA	8	ok	2650
+m6809-vectors	m6809:vector:0xFFFA	101	ok	m6809.lst 16 DISPATCH01, 90 case 0x3F %SWI; base6x09.lst 654; m6809.h 127 =0xFFFA, 227
+m6809-vectors	m6809:vector:0xFFFA	102	ok	663 goto INTERRUPT_VECTOR, 53-54, m6809inl.h 98-104 callback or memory; differs row 4
+m6809-vectors	m6809:vector:0xFFFA	103	ok	655
+m6809-vectors	m6809:vector:0xFFFA	104	ok	659-660, 52, 55
+m6809-vectors	m6809:vector:0xFFFA	agrees mame 2	ok	656 m_cc |= CC_E
+m6809-vectors	m6809:vector:0xFFFA	agrees mame 3	ok	657-661 + 392-436 same push order as SWI3
+m6809-vectors	m6809:vector:0xFFFA	agrees mame 5	ok	same lines as row 3
+m6809-vectors	m6809:vector:0xFFFA	agrees mame 6	ok	662 m_cc |= CC_I | CC_F
+m6809-vectors	m6809:vector:0xFFF6	1	ok	885
+m6809-vectors	m6809:vector:0xFFF6	2	ok	2779, 2787-2789
+m6809-vectors	m6809:vector:0xFFF6	3	ok	2779-2780, 2782, 2789-2790
+m6809-vectors	m6809:vector:0xFFF6	4	ok	2781
+m6809-vectors	m6809:vector:0xFFF6	5	ok	2783, 2795-2798
+m6809-vectors	m6809:vector:0xFFF6	6	ok	2784, 2790-2791
+m6809-vectors	m6809:vector:0xFFF6	7	ok	2785
+m6809-vectors	m6809:vector:0xFFF6	8	ok	2791-2792
+m6809-vectors	m6809:vector:0xFFF6	9	ok	2793-2795
+m6809-vectors	m6809:vector:0xFFF6	10	ok	2798-2799
+m6809-vectors	m6809:vector:0xFFF6	11	ok	2799-2802
+m6809-vectors	m6809:vector:0xFFF6	12	ok	2803
+m6809-vectors	m6809:vector:0xFFF6	101	ok	m6809.lst 5-8 (MAIN label at 3), m6809inl.h 273, base6x09.lst 34, m6809.h 125,227
+m6809-vectors	m6809:vector:0xFFF6	102	ok	base6x09.lst 36, 53-54, m6809inl.h 98-104; differs row 6 stands
+m6809-vectors	m6809:vector:0xFFF6	103	ok	base6x09.lst 35
+m6809-vectors	m6809:vector:0xFFF6	104	ok	base6x09.lst 18-20, 52, 55
+m6809-vectors	m6809:vector:0xFFF6	105	vs	sentence is right (base6x09.lst 21-25, m6809.h 277 returns false) but extra is the wrong class: official lines 2781 (Clear E, subset state saved) and 2793-2795 (FIRQ routine entered with entire state saved) speak of whether FIRQ saves the entire state; low confidence because the hook is dead in this device
+m6809-vectors	m6809:vector:0xFFF6	agrees mame 2	ok	m6809.cpp 469-472 latches line; inl.h 272-273 F clear and line -> VECTOR_FIRQ; m6809.lst 5-8 check is at MAIN before the next opcode fetch (line 19 / DISPATCH01)
+m6809-vectors	m6809:vector:0xFFF6	agrees mame 3	ok	partial_state_registers 0x81 (m6809.h 278) with the hook false: PC pushed first (lst 392-397, PCl then PCh) then CC (431-436); S selected at 31
+m6809-vectors	m6809:vector:0xFFF6	agrees mame 4	ok	base6x09.lst 28 m_cc &= ~CC_E in the branch taken (hook false); dead branch set-E covered by note 105
+m6809-vectors	m6809:vector:0xFFF6	agrees mame 5	ok	base6x09.lst 33 sets I and F; inl.h 274-275 IRQ needs I clear
+m6809-vectors	m6809:vector:0xFFF6	agrees mame 9	ok	CWAI 572-580 sets E and pushes entire state, 582-592 waits on get_pending_interrupt, 603 goes to INTERRUPT_VECTOR with m_ea = VECTOR_FIRQ (read around 568-606)
+m6809-vectors	m6809:vector:0xFFF8	1	ok	884
+m6809-vectors	m6809:vector:0xFFF8	2	ok	2807, 2824-2826
+m6809-vectors	m6809:vector:0xFFF8	3	ok	2807-2817, 2819
+m6809-vectors	m6809:vector:0xFFF8	4	ok	2818
+m6809-vectors	m6809:vector:0xFFF8	5	ok	2820
+m6809-vectors	m6809:vector:0xFFF8	6	ok	2821
+m6809-vectors	m6809:vector:0xFFF8	7	ok	2822
+m6809-vectors	m6809:vector:0xFFF8	8	ok	2826-2827
+m6809-vectors	m6809:vector:0xFFF8	9	ok	2827-2829
+m6809-vectors	m6809:vector:0xFFF8	10	ok	2830
+m6809-vectors	m6809:vector:0xFFF8	101	ok	m6809.lst 5-9, inl.h 275, base6x09.lst 47, m6809.h 126,227
+m6809-vectors	m6809:vector:0xFFF8	102	ok	base6x09.lst 49, 53-54, inl.h 98-104; differs row 6 stands
+m6809-vectors	m6809:vector:0xFFF8	103	ok	base6x09.lst 48
+m6809-vectors	m6809:vector:0xFFF8	104	ok	base6x09.lst 39-41, 52, 55
+m6809-vectors	m6809:vector:0xFFF8	agrees mame 2	ok	m6809.cpp 474-477 level latch (asserted state = low level by the core's convention), inl.h 274-275 gated by I clear, check at MAIN before next opcode
+m6809-vectors	m6809:vector:0xFFF8	agrees mame 3	ok	43-45 S selected, entire state 0xFF, PUSH_REGISTERS 392-436 same order as SWI
+m6809-vectors	m6809:vector:0xFFF8	agrees mame 4	ok	42 m_cc |= CC_E, 44 entire_state_registers()
+m6809-vectors	m6809:vector:0xFFF8	agrees mame 5	ok	46 m_cc |= CC_I
+m6809-vectors	m6809:vector:0xFFF8	agrees mame 9	ok	IRQ sets only I (46); FIRQ gate depends on F only (inl.h 272-273), checked at MAIN (5-10) before the next opcode fetch (19)
+m6809-vectors	m6809:vector:0xFFFE	1	ok	881
+m6809-vectors	m6809:vector:0xFFFE	2	ok	2861 CCR'-X1X1XXXX
+m6809-vectors	m6809:vector:0xFFFE	3	ok	2862 shows 0016; the row labels the hex-00 reading as a reading, consistent with m_dp = 0x00
+m6809-vectors	m6809:vector:0xFFFE	4	ok	2863, 2867-2868
+m6809-vectors	m6809:vector:0xFFFE	5	ok	2866-2867
+m6809-vectors	m6809:vector:0xFFFE	6	ok	2864
+m6809-vectors	m6809:vector:0xFFFE	7	ok	2869
+m6809-vectors	m6809:vector:0xFFFE	101	ok	m6809.cpp 261, 264; m6809.h 129, 222, 227; m6809make.py 11 dispatch_to_states INTERRUPT_VECTOR=1
+m6809-vectors	m6809:vector:0xFFFE	102	ok	base6x09.lst 53-54, inl.h 98-104; differs row 4 stands
+m6809-vectors	m6809:vector:0xFFFE	103	ok	base6x09.lst 52, 55
+m6809-vectors	m6809:vector:0xFFFE	104	ok	m6809.cpp 254 m_free_run = false; no official line speaks of it
+m6809-vectors	m6809:vector:0xFFFE	agrees mame 2	ok	m6809.cpp 258-259 set I (0x10, bit 4) and F (0x40, bit 6) = the 2nd and 4th characters of X1X1XXXX, other bits untouched (read around 250-265)
+m6809-vectors	m6809:vector:0xFFFE	agrees mame 3	ok	m6809.cpp 256 m_dp = 0x00
+m6809-vectors	m6809:vector:0xFFFC	1	ok	882
+m6809-vectors	m6809:vector:0xFFFC	2	ok	2843
+m6809-vectors	m6809:vector:0xFFFC	3	ok	2832-2842, 2844 (capture OPR noted)
+m6809-vectors	m6809:vector:0xFFFC	4	ok	2845
+m6809-vectors	m6809:vector:0xFFFC	5	ok	2846, 2852-2853
+m6809-vectors	m6809:vector:0xFFFC	6	ok	2849-2852
+m6809-vectors	m6809:vector:0xFFFC	7	ok	2849-2851
+m6809-vectors	m6809:vector:0xFFFC	8	ok	2853-2854
+m6809-vectors	m6809:vector:0xFFFC	9	ok	2854-2855
+m6809-vectors	m6809:vector:0xFFFC	10	ok	2856-2858
+m6809-vectors	m6809:vector:0xFFFC	11	ok	2855-2856
+m6809-vectors	m6809:vector:0xFFFC	12	ok	2847
+m6809-vectors	m6809:vector:0xFFFC	13	ok	2859
+m6809-vectors	m6809:vector:0xFFFC	101	ok	m6809.lst 5-7, inl.h 271, base6x09.lst 13, m6809.h 128,227
+m6809-vectors	m6809:vector:0xFFFC	102	ok	base6x09.lst 15, 53-54, inl.h 98-104; differs row 5 stands
+m6809-vectors	m6809:vector:0xFFFC	103	ok	base6x09.lst 14
+m6809-vectors	m6809:vector:0xFFFC	104	ok	base6x09.lst 5-7, 52, 55
+m6809-vectors	m6809:vector:0xFFFC	105	ok	LD16 base6x09.lst 413-418 and LEA_us 610-612 test &regop16()==&m_s; TFR m6809.lst 641-643 (param&0x0F)==4 with m6809.cpp 560 case 4 = S; EXG 614-634 whole has no store (grep of m_lds_encountered finds only 418, 612, 643 as stores outside reset/start)
+m6809-vectors	m6809:vector:0xFFFC	106	ok	m6809.cpp 253 and 465-466 as stated; differs row 11 stands (an edge before an LDS is not latched)
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 2	ok	base6x09.lst 8
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 3	ok	9-11 + 392-436 same push as IRQ
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 4	ok	12
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 6	ok	edge detect m6809.cpp 463-467, inl.h 270-271, MAIN 5-10 before opcode fetch 19; the m_lds_encountered gating is the subject of notes 105/106
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 7	ok	9-10 + PUSH_REGISTERS with S excluded
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 8	ok	463-467 re-arms on each new edge, base6x09.lst 4 clears m_nmi_asserted on service
+m6809-vectors	m6809:vector:0xFFFC	agrees mame 9	ok	m6809.cpp 252-253 clear m_nmi_asserted and m_lds_encountered; 465 needs m_lds_encountered to latch an edge; also holds the lines the reset entry's parent closure names (252-253)

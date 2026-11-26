@@ -1,0 +1,14 @@
+mc146818:register:0x00: rows 8, quotes 9, items 28, open 0, owed elsewhere 1, faults 0
+mc146818:register:0x01: rows 4, quotes 4, items 16, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x02: rows 5, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x03: rows 4, quotes 4, items 16, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x04: rows 8, quotes 10, items 42, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x05: rows 8, quotes 8, items 52, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x06: rows 5, quotes 6, items 22, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x07: rows 6, quotes 7, items 18, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x08: rows 6, quotes 7, items 18, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x09: rows 5, quotes 6, items 20, open 0, owed elsewhere 0, faults 0
+mc146818:register:0x0A: rows 12, quotes 16, items 67, open 0, owed elsewhere 4, faults 0
+mc146818:register:0x0B: rows 33, quotes 43, items 176, open 0, owed elsewhere 3, faults 0
+official: official lines 143, owned by an entry 142, closed in the dictionary 0, owned by an entry of another file 1, owned by none 0
+TOTAL entries 12, items 493, open 0, faults 0

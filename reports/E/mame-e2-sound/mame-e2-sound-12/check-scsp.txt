@@ -1,0 +1,24 @@
+scsp:register:0x00..0x01:write: rows 4, quotes 5, items 22, open 0, owed elsewhere 0, faults 0
+scsp:register:0x10..0x11:write: rows 4, quotes 6, items 14, open 0, owed elsewhere 0, faults 0
+scsp:register:0x0A..0x0B:write: rows 4, quotes 6, items 19, open 0, owed elsewhere 0, faults 0
+scsp:register:0x12..0x13:write: rows 7, quotes 15, items 28, open 0, owed elsewhere 0, faults 0
+scsp:register:0x400:write: rows 3, quotes 3, items 13, open 0, owed elsewhere 2, faults 0
+scsp:register:0x402..0x403:write: rows 5, quotes 8, items 26, open 0, owed elsewhere 0, faults 0
+scsp:register:0x406..0x407:write: rows 2, quotes 2, items 10, open 0, owed elsewhere 1, faults 0
+scsp:register:0x408..0x409:write: rows 2, quotes 2, items 7, open 0, owed elsewhere 0, faults 0
+scsp:register:0x414..0x415:write: rows 3, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+scsp:register:0x416..0x417:write: rows 4, quotes 4, items 32, open 0, owed elsewhere 0, faults 0
+scsp:register:0x418..0x419:write: rows 4, quotes 5, items 22, open 0, owed elsewhere 2, faults 0
+scsp:register:0x41A..0x41B:write: rows 4, quotes 6, items 16, open 0, owed elsewhere 2, faults 0
+scsp:register:0x41C..0x41D:write: rows 4, quotes 6, items 16, open 0, owed elsewhere 2, faults 0
+scsp:register:0x41E..0x41F:write: rows 2, quotes 2, items 13, open 0, owed elsewhere 0, faults 0
+scsp:register:0x420..0x421:write: rows 3, quotes 3, items 18, open 0, owed elsewhere 0, faults 0
+scsp:register:0x422..0x423:write: rows 3, quotes 4, items 18, open 0, owed elsewhere 0, faults 0
+scsp:register:0x424..0x429:write: rows 3, quotes 3, items 44, open 0, owed elsewhere 0, faults 0
+scsp:register:0x42A..0x42B:write: rows 2, quotes 2, items 12, open 0, owed elsewhere 0, faults 0
+scsp:register:0x42C..0x42D:write: rows 2, quotes 2, items 16, open 0, owed elsewhere 0, faults 0
+scsp:register:0x42E..0x42F:write: rows 2, quotes 2, items 10, open 0, owed elsewhere 0, faults 0
+scsp:register:0x404..0x405:read: rows 4, quotes 7, items 37, open 0, owed elsewhere 1, faults 0
+scsp:register:0xBF0:write: rows 3, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+official: official lines 241, owned by an entry 241, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 22, items 410, open 0, faults 0

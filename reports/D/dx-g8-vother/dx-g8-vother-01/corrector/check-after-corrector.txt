@@ -1,0 +1,30 @@
+vother:register:0x3B4: rows 4, quotes 5, items 14, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B5: rows 34, quotes 38, items 212, open 0, owed elsewhere 9, faults 0
+vother:register:0x3B0: rows 3, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B2: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B6: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B1: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B3: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B7: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3B8: rows 5, quotes 10, items 32, open 0, owed elsewhere 3, faults 0
+vother:register:0x3BA: rows 3, quotes 7, items 16, open 0, owed elsewhere 0, faults 0
+vother:register:0x3BF: rows 2, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+vother:register:0x3DB: rows 2, quotes 4, items 6, open 0, owed elsewhere 0, faults 0
+vother:register:0x3DC: rows 4, quotes 7, items 12, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D0: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D1: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D2: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D3: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D4: rows 4, quotes 7, items 24, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D5: rows 4, quotes 7, items 24, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D6: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D7: rows 3, quotes 6, items 18, open 0, owed elsewhere 0, faults 0
+vother:register:0x3D8: rows 10, quotes 25, items 91, open 0, owed elsewhere 9, faults 0
+vother:register:0x3D9: rows 7, quotes 7, items 45, open 0, owed elsewhere 5, faults 0
+vother:register:0x3DD: rows 2, quotes 3, items 3, open 0, owed elsewhere 0, faults 0
+vother:register:0x3DE: rows 3, quotes 7, items 12, open 0, owed elsewhere 0, faults 0
+vother:register:0x3DF: rows 2, quotes 3, items 3, open 0, owed elsewhere 0, faults 0
+vother:register:0x188: rows 2, quotes 3, items 1, open 0, owed elsewhere 0, faults 0
+vother:register:0x3DA: rows 3, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+official: official lines 47, owned by an entry 47, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 28, items 666, open 0, faults 0

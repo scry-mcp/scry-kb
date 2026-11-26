@@ -1,0 +1,103 @@
+lpt	lpt:register:0x278	row 1	ok	PORTS.B:1455 reads "PORT 0278-027A - PARALLEL PRINTER PORT (usually LPT1, sometimes LPT2)"; the sentence repeats it.
+lpt	lpt:register:0x278	row 2	ok	PORTS.B:1456 "Range: usually PORT 03BCh, PORT 0278h, or PORT 0378h" names the same three bases.
+lpt	lpt:register:0x278	row 3	ok	PORTS.B:1459 "0278  -W  data port" is the sentence.
+lpt	lpt:register:0x278	row 4	ok	PORTS.B:1459 "-W" is write-only; "sets the data byte the port holds" unpacks "data port" and asserts nothing the line lacks.
+lpt	lpt:register:0x278	row P	ok	dosbox.cpp:4709 parallel2 defaults to "disabled", parport.cpp:45 puts 0x278 at index 1, and 450-451 leaves no object when disabled, so the port is reached only through parallel2.
+lpt	lpt:register:0x278	row Q	ok	printer.cpp:2571 stores dataregister and :2564 returns it through Write_PR/Read_PR (parport.cpp:166/128, printer_redir.cpp:57-59/48-50): a read gives the byte back.
+lpt	lpt:register:0x278	row R	ok	iohandler.cpp:58-60 IO_ReadBlocked returns ~0ul (0xff on a byte read) and 62-66 IO_WriteBlocked stores nothing; 71-73 gives the same 0xff from the default path.
+lpt	lpt:register:0x278	closed rbil61:PORTS.B 1457	ok	1457 is a SeeAlso line, closed as see-also.
+lpt	lpt:register:0x279	row 1	ok	PORTS.B:1460 "0279  R-  status port (see #P0658 at PORT 03BCh)".
+lpt	lpt:register:0x279	row 2	ok	PORTS.B:1460 R- status port naming table P0658; the sentence says the same.
+lpt	lpt:register:0x279	row 3	ok	PORTS.B:1460 "R-" means read-only.
+lpt	lpt:register:0x279	row P	ok	dosbox.cpp:4709 parallel2 default disabled, parport.cpp:45 base 0x278, 450-451 no object when disabled.
+lpt	lpt:register:0x279	row Q	ok	parport.cpp:131 hands the read to Read_SR, printer_redir.cpp:54-56 hands it to PRINTER_readstatus.
+lpt	lpt:register:0x279	row T	ok	printer.cpp:2582-2583 returns 0xdf while !defaultPrinter; no official line of PORTS.B:1460 speaks of it.
+lpt	lpt:register:0x279	agrees dosbox-x row 2	ok	printer.cpp:2586-2597 composes the status byte and returns it; a read of the status port gives that status.
+lpt	lpt:register:0x279	agrees dosbox-x row 3	ok	parport.cpp:244 skips the write handler for i==1 and iohandler.cpp:62-66 IO_WriteBlocked stores nothing, so the port is write-dead.
+lpt	lpt:register:0x27A	row 1	ok	PORTS.B:1461 "027A  RW  control port"; RW is readable and writable.
+lpt	lpt:register:0x27A	row 2	ok	PORTS.B:1461 RW control port: a read gives the control byte.
+lpt	lpt:register:0x27A	row 3	ok	PORTS.B:1461 RW control port: a write sets it.
+lpt	lpt:register:0x27A	row P	ok	dosbox.cpp:4709 parallel2 default disabled, parport.cpp:45 base 0x278, 450-451 no object when disabled.
+lpt	lpt:register:0x27A	row Q	ok	printer.cpp:2686 returns 0xe0|controlreg and :2688 returns 0xe0|autofeed|(controlreg&0xfd), so bits 7-5 read 1 and bit 1 is the autofeed once a printer exists.
+lpt	lpt:register:0x27A	agrees dosbox-x row 3	ok	printer.cpp:2674 "controlreg = (uint8_t)val" stores the written control byte.
+lpt	lpt:register:0x378	row 1	ok	PORTS.B:3799 "PORT 0378-037A - PARALLEL PRINTER PORT (usually LPT2, sometimes LPT3)"; the sentence repeats the line.
+lpt	lpt:register:0x378	row 2	ok	PORTS.B:3800 names the same three bases.
+lpt	lpt:register:0x378	row 3	ok	PORTS.B:3803 "0378  -W  data port".
+lpt	lpt:register:0x378	row 4	ok	PORTS.B:3803 "-W" is write-only; the rest unpacks "data port".
+lpt	lpt:register:0x378	row P	ok	dosbox.cpp:4651 makes parallel1 "printer", parport.cpp:45 puts 0x378 first and 240-246 installs that port's handlers.
+lpt	lpt:register:0x378	row Q	ok	dosbox.cpp:4651 parallel1 with parport.cpp:45 base 0x378 makes 0378h LPT1, while PORTS.B:3799 calls it usually LPT2.
+lpt	lpt:register:0x378	row R	ok	printer.cpp:2571 stores dataregister and :2564 returns it via Write_PR/Read_PR, so reads give the byte written.
+lpt	lpt:register:0x378	closed rbil61:PORTS.B 3801	ok	3801 is a SeeAlso line, closed as see-also.
+lpt	lpt:register:0x379	row 1	ok	PORTS.B:3804 "0379  R-  status port (see #P0658 at PORT 03BCh)".
+lpt	lpt:register:0x379	row 2	ok	PORTS.B:3804 R- status port naming table P0658.
+lpt	lpt:register:0x379	row 3	ok	PORTS.B:3804 "R-" means read-only.
+lpt	lpt:register:0x379	row P	ok	dosbox.cpp:4651 parallel1 "printer" plus parport.cpp:240-246 installs LPT1's handlers by default.
+lpt	lpt:register:0x379	row Q	ok	parport.cpp:131 hands the read to Read_SR, printer_redir.cpp:54-56 to PRINTER_readstatus.
+lpt	lpt:register:0x379	row T	ok	printer.cpp:2582-2583 returns 0xdf while !defaultPrinter; PORTS.B:3804 says nothing of it.
+lpt	lpt:register:0x379	agrees dosbox-x row 2	ok	printer.cpp:2586-2597 composes and returns the status byte.
+lpt	lpt:register:0x379	agrees dosbox-x row 3	ok	parport.cpp:244 skips the status port's write handler and iohandler.cpp:62-66 shows a write does nothing.
+lpt	lpt:register:0x37A	row 1	ok	PORTS.B:3805 "037A  RW  control port".
+lpt	lpt:register:0x37A	row 2	ok	PORTS.B:3805 RW control port: a read gives the control byte.
+lpt	lpt:register:0x37A	row 3	ok	PORTS.B:3805 RW control port: a write sets it.
+lpt	lpt:register:0x37A	row P	ok	dosbox.cpp:4651 parallel1 "printer" plus parport.cpp:240-246.
+lpt	lpt:register:0x37A	row Q	ok	parport.cpp:134 hands the read to Read_COM and :172 the write to Write_CON; printer_redir.cpp:51-53/60-62 pass them on.
+lpt	lpt:register:0x37A	row R	ok	printer.cpp:2686/2688 return 0xe0 with bits 7-5 forced to 1 and bit 1 the autofeed.
+lpt	lpt:register:0x37A	agrees dosbox-x row 3	ok	printer.cpp:2674 stores the written control byte in controlreg.
+lpt	lpt:register:0x3BC	row 1	ok	PORTS.B:4594 "PORT 03BC-03BF - PARALLEL PRINTER PORT (MDA's LPT1)".
+lpt	lpt:register:0x3BC	row 2	ok	PORTS.B:4595 "Range: PORT 0278h, PORT 0378h, or PORT 03BCh".
+lpt	lpt:register:0x3BC	row 3	ok	PORTS.B:4598 "03BC  -W  data port".
+lpt	lpt:register:0x3BC	row 4	ok	PORTS.B:4600 "unidirectional port: last value written to port".
+lpt	lpt:register:0x3BC	row 5	ok	PORTS.B:4599 "03BC  R-  bidirectional port: input from connector".
+lpt	lpt:register:0x3BC	row 6	ok	PORTS.B:4598 "-W data port"; the write sets the byte the port holds.
+lpt	lpt:register:0x3BC	row P	ok	dosbox.cpp:4712 parallel3 defaults "disabled", parport.cpp:45 base 0x3bc, 450-451 no object when disabled.
+lpt	lpt:register:0x3BC	row Q	ok	parport.cpp:128/166 reach Read_PR/Write_PR; printer_redir.cpp:48-50/57-59 forward them.
+lpt	lpt:register:0x3BC	row S	ok	printer.cpp:2564 returns dataregister, which :2571 set from the written value: no connector input path exists.
+lpt	lpt:register:0x3BC	row R	ok	iohandler.cpp:58-60/71-73 give 0xff on an unclaimed read and 62-66 stores nothing on a write.
+lpt	lpt:register:0x3BC	agrees dosbox-x row 4	ok	printer.cpp:2564 returns dataregister, the byte the write stored at :2571: the last value written.
+lpt	lpt:register:0x3BC	agrees dosbox-x row 6	ok	printer.cpp:2571 "dataregister = (uint8_t)val" stores the written data byte.
+lpt	lpt:register:0x3BC	closed rbil61:PORTS.B 4596	ok	4596 is a SeeAlso line, closed as see-also.
+lpt	lpt:register:0x3BD	row 1	ok	PORTS.B:4601 "03BD  R-  status port (see #P0658)".
+lpt	lpt:register:0x3BD	row 2	ok	PORTS.B:4601 R- status port; a read gives the status.
+lpt	lpt:register:0x3BD	row 3	ok	PORTS.B:4606 "7\tbusy".
+lpt	lpt:register:0x3BD	row 4	ok	PORTS.B:4607 "6\tNOT acknowledge (approx. 5us low pulse)".
+lpt	lpt:register:0x3BD	row 5	ok	PORTS.B:4608 "5\tout of paper".
+lpt	lpt:register:0x3BD	row 6	ok	PORTS.B:4609 "4\tprinter is selected".
+lpt	lpt:register:0x3BD	row 7	ok	PORTS.B:4610 "3\t*no* error".
+lpt	lpt:register:0x3BD	row 8	ok	PORTS.B:4611-4612 "2 IRQ has *not* occurred" and "(PS/2) printer returned -ACK".
+lpt	lpt:register:0x3BD	row 9	ok	PORTS.B:4613 "1-0\treserved".
+lpt	lpt:register:0x3BD	row 10	ok	PORTS.B:4614-4615 "if bit 2 is clear ... it is set again on reading the status register".
+lpt	lpt:register:0x3BD	row P	ok	dosbox.cpp:4712 parallel3 default disabled, parport.cpp:45 base 0x3bc, 450-451 no object when disabled.
+lpt	lpt:register:0x3BD	row Q	ok	parport.cpp:245 installs the read handler at base+1 and :244 skips only i==1, so no write handler; :131 Read_SR and printer_redir.cpp:54-56.
+lpt	lpt:register:0x3BD	row R	ok	printer.cpp:2582-2583 return 0xdf while !defaultPrinter; the bit table speaks of no factory value.
+lpt	lpt:register:0x3BD	row S	ok	printer.cpp:2591-2592 sets 0x80 when !isBusy and :1764-1768 isBusy always false, the opposite of PORTS.B:4606.
+lpt	lpt:register:0x3BD	row T	ok	printer.cpp:2586 starts the status at 0x1f, so bits 1-0 are set, where PORTS.B:4613 reserves them.
+lpt	lpt:register:0x3BD	row V	ok	printer.cpp:2594-2595 sets 0x40 when ack() is false and :1770-1779 clears it once per charRead, which :1557 sets on a print: not a 5us pulse.
+lpt	lpt:register:0x3BD	row U	ok	printer.cpp:2582-2597 is the whole read body and no line sets bit 2 on the read; nothing observable replaces the set-again.
+lpt	lpt:register:0x3BD	agrees dosbox-x row 2	ok	printer.cpp:2586-2597 composes the status byte and returns it.
+lpt	lpt:register:0x3BD	agrees dosbox-x row 5	ok	printer.cpp:2586 starts at 0x1f, leaving bit 5 clear, consistent with PORTS.B:4608 and a printer never out of paper.
+lpt	lpt:register:0x3BD	agrees dosbox-x row 6	ok	printer.cpp:2586 sets bit 4 in the status it returns, matching PORTS.B:4609.
+lpt	lpt:register:0x3BD	agrees dosbox-x row 7	ok	printer.cpp:2586 sets bit 3 (no error) and the body never clears it.
+lpt	lpt:register:0x3BD	agrees dosbox-x row 8	ok	printer.cpp:2586 sets bit 2 (no IRQ) and the body never changes it; the doc's table holds.
+lpt	lpt:register:0x3BD	closed rbil61:PORTS.B 4604-4605	ok	4604-4605 are the table header lines, closed as layout.
+lpt	lpt:register:0x3BD	closed rbil61:PORTS.B 4616	ok	4616 is a SeeAlso line, closed as see-also.
+lpt	lpt:register:0x3BE	row 1	ok	PORTS.B:4602 "03BE  RW  control port".
+lpt	lpt:register:0x3BE	row 2	ok	PORTS.B:4602 RW control port: a read gives the control byte.
+lpt	lpt:register:0x3BE	row 3	ok	PORTS.B:4620-4621 "7-6 reserved" and "7 (see PORT 037Bh bit 7)"; the store is the entry's own row convention.
+lpt	lpt:register:0x3BE	row 4	ok	PORTS.B:4622-4623 "(PS/2) enable bidirectional port" and "also requires enabling via PORT 0102h".
+lpt	lpt:register:0x3BE	row 5	ok	PORTS.B:4624 "4\tenable IRQ (via -ACK)".
+lpt	lpt:register:0x3BE	row 6	ok	PORTS.B:4625 "3\tselect printer (SLCT IN line)".
+lpt	lpt:register:0x3BE	row 7	ok	PORTS.B:4626 "2\t=0 initialize printer (-RESET line)".
+lpt	lpt:register:0x3BE	row 8	ok	PORTS.B:4627 "1\tautomatic line feed".
+lpt	lpt:register:0x3BE	row 9	ok	PORTS.B:4628 "0\tstrobe (must be set for minimum of 5 microseconds)".
+lpt	lpt:register:0x3BE	row P	ok	dosbox.cpp:4712 parallel3 default disabled, parport.cpp:45 base 0x3bc, 450-451 no object when disabled.
+lpt	lpt:register:0x3BE	row Q	ok	parport.cpp:240-246 installs base+2 and :134/:172 hand it to Read_COM/Write_CON; printer_redir.cpp:51-53/60-62.
+lpt	lpt:register:0x3BE	row R	ok	printer.cpp:2686/2688 return 0xe0 with bits 7-5 forced to 1 and bit 1 the autofeed.
+lpt	lpt:register:0x3BE	row S	ok	printer.cpp:2659-2660 reset the printer only on a 0-to-1 rise of bit 2, while PORTS.B:4626 puts the reset at 0.
+lpt	lpt:register:0x3BE	row T	ok	printer.cpp:2663-2666 print dataregister on the falling edge of bit 0; the control table says nothing of a print.
+lpt	lpt:register:0x3BE	row U	ok	printer.cpp:2674 stores bit 4 and printer_redir.cpp:67-69 is an empty event handler, so no IRQ is raised.
+lpt	lpt:register:0x3BE	agrees dosbox-x row 3	ok	printer.cpp:2674 stores the whole control byte, bits 7-6 included.
+lpt	lpt:register:0x3BE	agrees dosbox-x row 4	ok	printer.cpp:2674 stores bit 5, which is what the row says of it.
+lpt	lpt:register:0x3BE	agrees dosbox-x row 6	ok	printer.cpp:2674 stores bit 3, which is what the row says of it.
+lpt	lpt:register:0x3BE	agrees dosbox-x row 8	ok	printer.cpp:2674 stores bit 1 and :2676 hands val&2 to setAutofeed.
+lpt	lpt:register:0x3BE	closed rbil61:PORTS.B 4618-4619	ok	4618-4619 are the table header lines, closed as layout.
+lpt	lpt:register:0x3BE	closed rbil61:PORTS.B 4629	ok	4629 is a SeeAlso line, closed as see-also.

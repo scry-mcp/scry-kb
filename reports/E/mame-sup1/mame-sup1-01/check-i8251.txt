@@ -1,0 +1,6 @@
+i8251:register:0x00:read: rows 6, quotes 6, items 40, open 0, owed elsewhere 1, faults 0
+i8251:register:0x00:write: rows 5, quotes 8, items 32, open 0, owed elsewhere 3, faults 0
+i8251:register:0x01:read: rows 15, quotes 20, items 77, open 0, owed elsewhere 2, faults 0
+i8251:register:0x01:write: rows 12, quotes 13, items 92, open 0, owed elsewhere 0, faults 0
+official: official lines 145, owned by an entry 145, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 241, open 0, faults 0

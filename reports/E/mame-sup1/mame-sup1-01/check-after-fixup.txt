@@ -1,0 +1,6 @@
+i8255-device rc=0 TOTAL entries 1, items 113, open 0, faults 0
+i8255 rc=0 TOTAL entries 8, items 324, open 0, faults 0
+i8255-commands rc=0 TOTAL entries 2, items 236, open 0, faults 0
+i8251-device rc=0 TOTAL entries 1, items 174, open 0, faults 0
+i8251 rc=0 TOTAL entries 4, items 241, open 0, faults 0
+i8251-commands rc=0 TOTAL entries 6, items 305, open 0, faults 0

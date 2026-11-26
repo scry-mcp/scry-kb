@@ -1,0 +1,1171 @@
+Cyber
+3D Controller
+an
+~~
+-. ~' lOliiHCH
+The most
+advanced way to
+master 3D games
+For IBM Compatibles
+CyberMan is arevolutionary inputdevice
+that's builtspecificallyfor hard-core gamers.
+Itallows you to move quickly and freely
+in 30 space, instead of enduring the
+limitations of 2dimensional motion.
+CyberMan makes you the master ofspace
+with acomfortable shape and high precision
+thatquickly puts you where you wantto be.
+The new pulsating tactile feedback feature
+even lets you feel30.Now you'll feel the
+impactof your enemy's weaponsasthey
+bounce off your armor. Nothing else makes
+your 30 games soreal.
+Extra directional control enhances the game
+by giving you more freedom to move through
+the environment. It provides true proportional
+control in Xand Y, and discrete control for Z,
+pitch, yaw and roll. Because CyberMan pro-
+vides full 30motion and includes supportfor
+virtual reality games and applications,it's an
+investment in high-quality entertainmentthat
+you won'toutgrow.
+Awhole new way to play games
+With all-in-one control,CyberMan significantly
+reduces the number oftimes you'll stop in the
+middle of 30 adventure to give akeyboard
+command.Absolute mapping to your screen
+and high resolution give you more motion and
+more precision with less movement.
+C yberMan is easy to use, and it's designed
+to be comfortable, no matter how many
+passages you navigate, galaxies you conquer,
+or villains you destroy.Feel the action with pulsating tactile
+feedback CyberMan is the first entertain-
+mentdevice that lets you feel the action as
+well as see and hear it. When you turn on the
+pulsating tactile feedback, you'll get areac-
+tion from as simple athing as bumping into a
+wall. This exclusive CyberMan feature makes
+the latestgames more realistic because you'll
+feel everything that happens to your character.
+Depending on the game, you'll know when
+you've run into alocked door in ablind tun-
+nel, feel bruised as the Amazon you're
+wrestling throws you to the ground, and feel
+the full impact of taking ashot in the back.
+Works with the games you play
+CyberMan works with all the games you play
+with amouse - now and in the future. To get
+the full benefitof CyberMan's 30 motion and
+pulsating feedback, use itwith games that
+fully supportit. CyberMan is compatible with
+ordinary mice, ensuring compatibility with
+existing games that rely on conventional 2D
+mouse control. And, italso provides all the 30
+control you'll need for the virtual reality
+games and applications that lie in yourfuture.
+Take advantage of full 30 motion The
+three-button head of CyberMan sits on apost
+setinto the base. To change Xand Ymotion,
+slide the postfrom side to side orforward and
+backward. For up and down molion, simply
+pull up or push down on the CyberMan head.
+Pivotthe head forward or backward to change
+pitch. Twistthe head leftor rightto manipu-
+late yaw.Tiltthe head from side to side for
+roll. CyberMan makes it easy to getthe power
+and freedom oftrue 3Dcontrol.
+C yberMon giv es
+you full30 m otion Top view
+Side view
+Compatibility Guaranteed CyberMan is
+guaranteed to be compatible with all Logitech
+and Microsoft mice.
+Includes extra value 30 games Try
+outthe latestin 30 games.The CyberMan
+package includes fast action interactive games
+so you can immediately experience the excite-
+ment of 3Dmotion and tactile feedback.
+Built with Logitech quality
+C yberMan is builtto last. It is rugged and
+durable to endure the rigors of high speed,
+hard driving games. CyberMan comes with a
+limited lifetime warranty and is backed by
+Logitech's productsupport hotline 7days a
+week. Logitech is the world's pointing device
+leader, combining value and quality with
+advanced technology.
+Specifications
+Height: 3.Sin (89mm)
+Length: 7.Sin (19Dmml
+Width: 6.7Sin (17lmml
+Cable length: 6ft (LBml
+Connector: 9-pin serial (9·to 25·pin odoptorinclu_dedl
+System Requirements
+IBMPC or compatible system w ith 386 processor or higher
+PC or MS·DOS3.3 or higher
+CyberMan w orks w ithout batteries, butthe pulsating tactile
+feedback feature requires 2AA batteries or an AC
+adaptor (not included).
+Product Support
+Call Logitech 7days aweek for technical support, or
+use our 24·hour electronic bulletin board. Take
+advantage of the FaxBack line to receive product
+information by return fax. There is also aLogitech
+Forum on CompuServe.
+ProductSupportHotline:
+Electronic Bulletin Board:
+FaxBack Line:
+(510) 795-8100
+(510) 795-0408
+(800) 245-0000
+x
+Frontview
+Satisfaction Guaranteed
+Logitech wants you to be pe~ectly happy with your
+CyberMan.Ifyou ore not completely satisfied with your
+investment, return CyberMan to your reseller within 60
+days with the complete contents of the package and
+proof of purchase for afull refund. (Full details inside
+the package.)
+Sales Information and Support
+Call us for the dealer nearest you or product information
+during normal business hours.
+In the U.S. and Canada: (800) 231-7717
+~~
+a. ~~
+lOGiHCH
+The Sensewore"Company
+Logitech Inc.
+6505 Kaiser Dr.
+Fremont CA 94555
+(510) 795-8500
+©l993 logitech. Allrightsreserved.logitechandC yberM onore trademarks of
+logitech Inc. All othertrademarksorethe property oftheirrespective ow ners.
+OSR89A0893
+0 Printed on recycledpaper-
+- lOOITlCH
+-
+CyberMan 3D
+SWIFT Supplement
+Version 1.0
+(Final - 12/07/93)Logitech Inc.
+6505 Kaiser Drive, Fremont, CA 94555
+© 1993 Logitech, Inc. All Rights Reserved.
+Published 1993
+Printed in the United States ofAmerica
+Logitech, Inc. ("Logitech") has made eveiy effort to ensure the accuracy ofthis manual. However, Logitech makes no warranties with respect to this
+documentation and disclauns any implied warranties ofmerchantability and fitness for a particular purpose The mfonnat10n in this document is subject to
+change without notice Log1tech assumes no responsibility for any errors that may appear m this document
+Tlus edition applies to Logitech mouse dnverversion 6.31 and later.
+Document·
+Released
+Copy Protection
+December 1993
+The CyberMan Toolkit and accompanying disk, available only from Logitech. is not copy protected. Tlus doesn't mean that you can make unluruted copies of
+it The CyberMan Toolkit and accompanying disk are protected by the copynght laws that portain to computer software It is illegal to make copies ofthe
+contents ofthe disk, except for your own backup, without wntten permiss10n from Logitech In particular, it is illegal to give a copy to another person
+Trad1111111rks
+Logitech, the Logitech logo, and CyberMan are trademarks and CatchWord, MouseMan, ScanMan, and TrackMan are registered trademarks ofLogitech, Inc.
+IBM PC, XT, AT, andPS/2 are registered trademarks ofintemat10nal Business Machme Corp
+Intel is a registered trademark and 80286, 80386, 286, 386, and 486 are trademarks ofIntel Corp
+Microsoft, MS, and MS-DOS are registered trademarks and Wmdows and Wmdows/386 are trademarks ofMicrosoft Corp
+WATCOM is a trademark ofWATCOM Systems, Inc
+DOS/4G is a trademark ofRat10nal Systems, Inc
+High C is a trademark ofMetaWare, Inc
+Phar Lap and 386IDOS-Extender are trademarks ofPharLap Software, Inc.
+Other products mentioned are the sole property oftheir respective manufacturers
+U.S Government Restricted Rights
+Use, duplicat10n, or disclosure by the Government is subject to restrict10ns as setforth in subarticle (c) (1) (11) ofThe Rights 111 Techrucal Data and Computer
+Software clause at DFARS 252 227-7013 orsubparagraphs (c) (1) and (2) ofthe Commercial Computer Software-Restricted Rights at 48 CFR 52.227-19, as
+applicable. Contractor/manufacturer is Logitech. Inc., 6505 Kaiser Drive, Fremont, CA 94555
+Logitech Software LicenseAgr88111811t
+This is a legal agreement between you (eitheran indiV!dual or enllty), the end user licensee ('Licensee"), and Logitech Inc. ('Logitech"). Ifyou do not agree to
+the terms ofthis Agreement, promptly return the disk package and other items that are a part ofthis product in their original package, withyour payment receipt
+to your pomt ofpurchase for afull refund
+No part ofthis software and all accompanymg documentation, including manuals, binders and contamers (the 'Software") may be copied or reproduced in any
+form or by any means without the pnor written consent ofLogitech Inc, with the one except10n that the Licensee may copy the software solely for backup
+purposes
+License Grant Logitech grants to the Licensee a nonexclusive right, without nght to subhcense, to use this copy oftlus software on a smgle computer at a tlDle.
+You may not rent or lease the Software, but you may transfer the Software on a permanent basis provided you retain no copies and the recipient agrees to the
+terms ofthis Agreement You may not reverse engineer, decompile or disassemble the Software. Further, you may not network the Software or otherwise use it
+on more than one computer or computer termmal at the same time. The Software is owned by Logitech or its suppliers and is protected by Uruted States
+copyright laws and 111temat10nal treaty provisions
+Limited Warranty. Logitech warrants that (a) the software will perform substantially in accordance with the accompanymg wntten matenals for a period ofninety
+(90) days from the date ofreceipt, and (b) any hardware accompanymg the Software will be free from defects in materials and workmanship undernonnal use
+and service for a period ofone year from the date ofreceipt Any implied warranties on the Software and hardware are limited to 90 days and one (1) year,
+respectively. Some states do not allow limitations on duration ofan llllplied warranty, so the above lurutation may not apply to you.
+End User Remedies. Logitech's entire liability andyour exclusive remedy shall be, for any breach ofwarranty, at Logitech's option, either (a) return ofthe price
+paid or (b) repair or replacement ofthe Software orhardware that does not meet Logitech's Limited Warranty; provided that the Software and hardware must be
+returned either to Logitech or to the point ofpurchase with a copy ofyour receipt Tilis Limited Warranty is v01d iffailure ofthe Software or hardware has
+resulted from accident, abuse or misapplication. Any replacement Software or hardware will be warranted for the remainder ofthe onginal warranty penod or
+30 days, whichever is longer.
+No Other Warranties.LOGITECH DOES NOT WARRANT THAT THE SOFTWARE IS ERROR-FREE LOGITECH DISCLAIMS ALL OTHER
+WARRANTIES, EITHER EXPRESS OR IMPLIED. INCLUDING BUT NOT LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY.
+FITNESS FOR APARTICULAR PURPOSE. AND NONINFRINGEMENT OF TIIIRD-PARTY RlGHTS WITH RESPECT TO THE SOFTWARE OR
+HARDWARE LOGITECHS LIMITED WARRANTY GIVES YOU SPECIFIC LEGAL RlGHTS YOU MAY HAVE OTHERS, WHICH VARY FROM
+STATE TO STATE .
+Limitation of Liabilities. IN NO EVENT SHALL LOGITECH OR ITS SUPPLIERS BE LIABLE FOR ANY CONSEQUENTIAL, INCIDENTAL OR
+INDIRECT DAMAGES OF ANY KIND WHATSOEVER (INCLUDING, WITHOUT LIMITATION, DAMAGES FOR LOSS OF BUSINESS PROFITS,BUSINESS INTERRUPTION. LOSS OF BUSINESS INFORMATJON. OR OTHER PECUNIARY LOSS) ARISING OUT OF THE USE OF OR
+INABILITY TO USE TI!JS LOGJTECH PRODUCT, EVEN IF LOGITECH HAS BEEN ADVISED OF THE POSSIBILITY OF SUCHDAMAGES. IN
+NO EVENT SHALL LOGITECHS LIABILITY FOR ANY CLAIMS WHETHER IN CONrRACT, TORT OR OTHER THEORY OF LIABILITY
+EXCEED THE LICENSE FEE PAID. BECAUSE SOME STATES DO NOT ALLOW THE EXCLUSION OR LIMITATION OF LIABILITY FOR
+CONSEQUENTIAL OR INCIDENTAL DAMAGES. THE ABOVE LIMITATIONS MAY NOT APPLY TO YOU.
+T..-m. Tius license ts effecttve unttl temunated You may temunate it at anytime by destroyingthe Software. It will also terminate upon conditions setforth
+elsewhere m this Agreement or ifyou fail to comply with any term or condition ofthis Agreement You agree upon such termination to destroy the Software
+together with all copies. modllicat10ns and merged portions in any form.
+6111..-al. This is the entire agreement between.you and Logrtech which supersedes any prior agreement whether written or oral relatingto the subject matter of
+this Agreement Jn the event ofmvaltdity ofany provtsion ofthis Agreement, the parties agree that such invalidity shall not effect the vahchty ofthe remaming
+port10ns ofthe Agreement Tius Agreement will be governed by the laws ofthe State ofCalifornia The United Nat10ns Conventionon Contracts for the
+International Sale ofGoods is specifically chscla1Illed Should you have any questions concerning this Agreement, you may contact Logitech by wntmg to
+Logrtech Customer Service. 6505 Kaiser Dnve. Fremont. CA 94555Table ofContents
+Introduction .............................................................................. 1
+Purpose................................................................................................... l
+Scope...................................................................................................... I
+Document Organization..........................................................................1
+Contents ofToolkit .................................................................................2
+Theory ofOperation..................................................................3
+What is SWIFT? .....................................................................................3
+Device Model..........................................................................................4
+SWIFT Functions....................................................................................5
+Function Referenee ...................................................................7
+Function OCh - Install Event Handler......................................................7
+Function 14h - Exchange Event Handlers................................................ 10
+Function 530lh - Get Position, Orientation, and Button Data.................. 11
+Function 5330h - Program Tactile Feedback ...........................................12
+Function 53COh - Install SWIFT Event Handler...................................... 13
+Function 53Clh - Get Static Device Data and Driver Support Status.......16
+Function 53C2h - Get SWIFT Dynamic Device Data ..............................18
+CyberMan RS-232 Interface..................................................... 19
+Mechanical/Electrical .............................................................................19
+Initialization ...........................................................................................19
+Commands and Reports ..........................................................................20
+Technical Notes .........................................................................25
+User Interface Notes................................................................................25
+Loading the driver HIGH........................................................................25
+Protected Mode.......................................................................................26
+Artwork..................................................................................................26
+Logitech Developer Support.....................................................27
+Customer Service, Technical Support or Developer Relations?................27
+InternetE-mail to Logitech Support Services ..........................................27
+Sending a Fax to Logitech Developer Relations.......................................28
+Logitech FaxBack Service.......................................................................28
+Logitech On-Line....................................................................................28
+Support Phone Numbers and Addresses Worldwide ................................29
+iii1
+Introduction
+Purpose
+Scope
+This document is a supplement to the Logitech Pointing Device Toolkit or earlier Logitech
+Mouse Technical Reference &Programming Guide. Used in conjunction with that toolkit,
+this document should provide developers with all ofthe information they need to fully
+support the Logitech CyberMan 3D™ Controlkr in their products.
+This document describes the SWIFT 3D extensions to the conventional IBM PC mouse
+driver API, the features and SWIFT programming specifics ofthe CyberMan 3D Controller,
+and the complete RS-232 interface to the CyberMan controller. This document does not
+describe in detail conventional mouse API functions, and protocol specifications ofLogitech
+serial pointing devices, even though they apply to the CyberMan controller. Those
+descriptions can be found in the Logitech Pointing Device Toolkit.
+DocumentOrganization
+1/11/94
+This document is composed ofthe following sections:
+Section 1: Introduction
+Section 2: Theory ofOperation
+Section 3: Function Reference
+Section 4: CyberMan RS-232 Interface
+Section 5: Technical Notes
+Appendix A: Logitech Developer Support
+Section 1 is this Introduction. Section 2 describes the general operation and programming
+model ofthe CyberMan controller, while section 3 is a complete reference to the relevant
+API functions. Section 4 describes the RS-232 level interface to the CyberMan controller, .
+and Section 5 covers the odd technical detail and some common questions. Appendix A
+tells you how to get technical assistance.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 1.S'ection 1
+Contents ofToolkit
+Revision: 1.0
+Page 2
+The SWIFT Programmer's Toolkit consists ofthis document, and a diskette containing the
+following files:
+README.TXT
+MOUSE.COM
+SWIFT.H
+SWIFT.C
+SWIFTCFG.H
+DEMO.C
+WATCOM.MAK
+BCC.MAK
+MSC.MAK
+specific information about the files on the diskette
+device driver version 6.31, with SWIFT/CyberMan support
+'C' include file, SWIFT functions
+'C' code for SWIFT functions
+include file to configure SWIFT module
+demo program using SWIFT module
+wmake file for WATCOM C/386
+make file for Borland C++ 3.10
+nmake file for Microsoft C 6.00A or 7.00
+Logitech CyberMan SWIFT Supplement 1/11/942
+Theory ofOperation
+This section describes the CyberMan peripheral as it appears to a programmer.
+CyberMan is an interactive 3D controllerfor IBM PC compatible computers. It provides:
+• Position information in three dimensions
+• Orientation information on three axes
+• Three buttons
+• Tactile feedback to the user's hand, controlled by the application.
+As seen through the driver API, CyberMan is a Logitech 3-button mouse, with additional
+features and functions. The additional functions are called SWIFT functions, and CyberMan is
+Logitech's first SWIFT device.
+Whatis SWIFT?
+1/11/94
+SWIFT: Senseware Interface Technology.
+SWIFT devices are devices that give senses to the computer or output sensory feedback to
+the user via computer control. Currently the only SWIFT device is the Logitech CyberMan.
+In the future, other SWIFT devices may include different input devices (joysticks, 2D mice,
+3D mice), tactile feedback units, visual display systems, temperature sensing devices,
+external robots, etc.
+SWIFT Functions are functions provided by Logitech's mouse driver, starting with version
+6.31. These are additional functions beyond the standard mouse functions - they are
+supported only ifthe driver recognizes an attached SWIFT device, such as CyberMan,
+during initial loading ofthe driver. All standard mouse driver functions are also supported.
+Note: SWIFT is a growing specification. Ifany individual or company would like to add
+additional devices or commands to the SWIFT specification, please contact Logitech
+Developer Relations - contact information is in Appendix A.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 3Section 2
+DeviceModel
+Revision: 1.0
+Page4
+-8128
++8064
++8191 ~/~-8192
+Top
+0
+·8128 +8084
+x
+PITCH
++8191 ---------------
+-8192 -...
+z
+-8192
+CyberMan
+Logitech CyberMan SWIFT Supplement 1/11/94Theory ofOperation
+The data ranges for SWIFT position and orientation values are -8192 to +8191. This does
+not imply that CyberMan will generate all possible values in this range. Any version of
+CyberMan, and any other SWIFT device, will map the full range ofphysical device motion
+into approximately this range, with varying resolution. The following notes give specific
+mappings for CyberMan. The SWIFT Get Static Device Data function returns information
+about each ofthe six coordinates: Whether a coordinate is relative or absolute, whether the
+controller returns to center on that coordinate, and how many bits ofresolution the
+controller has for that coordinate.
+For CyberMan, the coordinates have the following properties:
+All CyberMan coordinates are absolute.
+Z, Pitch, Roll, and Yaw return to center, X and Y do not.
+X and Y have 8 bits ofresolution - to be precise, there are 254 distinct X and Y values,
+from -8128 to +8064, in increments of64.
+Z position, and the Pitch, Roll, and Yaw orientation coordinates have 2 bits ofresolution,
+but only 3 values: -8192, 0, and +8191
+SWIFTFunctions
+1/11/94
+The following table shows the SWIFT functions that apply to CyberMan. All functions are
+typically invoked by placing the function number in register AX, other arguments as needed
+in the other processor registers, and executing an INT 33h.
+Ifan application attempts to call a SWIFT Function in a Logitech mouse driver prior to
+version 6.31, or a Microsoft or other mouse driver that does not support the SWIFT
+extensions, the driver will ignore the call and return to the application without altering the
+contents ofthe AX, BX, CX, or DX registers.
+Alternatively, the diskette that accompanies this manual contains a small module,
+SWIFT.C, that defines C-callable routines for most ofthe SWIFT functions. By compiling
+and linking this module into your program, and including the SWIFT.H header file into
+your calling modules, you can employ this more convenient interface to the CyberMan
+controller. See the comments in SWIFT.Hfor the latest information about the services
+provided by SWIFT.C.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 5Section 2
+Revision: 1.0
+Page 6
+CyberMan SWIFTFunctions
+AX Function Number Descri_p_tion
+530lh _g_et SWIFT 3D_Q_osition, orientation, and button status
+5330h generate SWIFT tactile feedback
+53C0h exchan_g_e SWIFT event handlers
+53Clh _g_et SWIFT Static Device Data and Driver Support Status
+53C2h _g_et SWIFT D_.Y!!_amic Device Data
+Logitech CyberMan SWIFT Supplement 1/11/943
+Function Reference
+Function OCh ·InstallEventHandler
+1/11/94
+Note: This is a standard mouse driver function - but the standard behavior ofthis function
+is extended for SWIFT devices. The following applies only ifa SWIFT-extended driver is
+loaded, has detected a CyberMan or equivalent SWIFT device, and the application has
+invokedSWIFI'Function 53CJh. These restrictions ensure that existing applications that
+use Function OCh and Function 14h are not affected - until all these conditions are met, this
+function acts in the conventional way. See also Function 14h, below.
+This function sets the address ofa user subroutine, called an 'event handler', that the mouse
+driver calls when specified events occur. When one ofthe specified events occurs, the
+driver temporarily stops execution ofthe main program (as with any interrupt) and calls the
+event handler. The SWIFT.C module included in this toolkit contains an example ofan
+event handler.
+Input:
+AX =OOOCh
+CX = event mask (see below)
+ES:DX =address ofevent handler subroutine
+Output
+none.
+Setting the event mask to 0 disables the event handler. Your program should disable·the ...:.
+event handler before terminating.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page7.Section 3
+Revision: 1.0
+Page 8
+EventMask
+Mask Bit Condition
+0 mouse cursor~osition chan__g_ed
+1 left button~ressed
+2 left button released
+3 ri__g_ht buttonJ!!essed
+4 ri__g_ht button released
+5 middle button_E!'essed
+6 middle button released
+7 other buttonJ!!essed
+8 other button released
+9 X coordinate chan~d
+10 Y coordinate chan~d
+11 Z coordinate changed
+12 Pitch value chan__g_ed
+13 Roll value chan_g_ed
+14 Yaw value chan_g_ed
+15 'other' condition - includin__g_device status chal!Ked.
+When the event handler is called (via a far call), the following information is available in
+the processor registers:
+AX =event bits (same format as event mask above)
+BX =button status (bit O: left, bit 1: right, bit 2: middle)
+CX =horizontal (X) cursor position (not device X coordinate!)
+DX =vertical (Y) cursor position (not device Y coordinate)
+SI ifany ofAX bits 7 through 15 are set:
+DI
+SS:SP
+DS
+=paragraph address ofEvent Handler Extended Information (below)
+else
+undefined.
+undefined.
+= the stack ofthe mouse driver, or ofanother application. Ifyour event
+handler needs much stack, it should switch to its own larger stack.
+= data segment ofthe mouse driver - your event handler should save and load
+it appropriately, and restore it before returning.
+Logitech CyberMan SWIFT Supplement 1/11/941/11/94
+Function Reference
+Event Handler ExtendedInformation
+WordO X coordinate value
+Word 1 Y coordinate value
+Word2 Z coordinate value
+Word3 Pitch value
+Word4 Roll value
+Word5 Yaw value
+Word6 Button Status Word
+Word7 device-~ecific~Device Data Word
+See Function 530lh for a description ofthe coordinates and button status word, and see
+Function 53C2h for a description ofthe dynamic device data word. Note that the
+interpretation ofthe dynamic device data word is device-specific: It has the meaning
+described in this document only ifa CyberMan or compatible device is active.
+When Programming an Event Handler:
+Don't call DOS from the event handler.
+Don't take long in the event handler: Queue events for later processing.
+Don't allow stack checking in the event handler (see your compiler documentation.)
+Don't assume the stack is your stack, or that it has much room on it.
+Don't assume your DS is loaded: See the example in SWIFf.C.
+Do make the event handler afar procedure, but not an interruptprocedure.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page9Section 3
+Function 14h ·ExchangeEventHandlers
+Note: This is a conventional mouse driver function - but the standard behavior ofthis
+function is extended for SWIFT devices. The following applies only ifa SWIFT-extended
+driver is loaded, has detected a CyberMan or equivalent SWIFT device, and the application
+has invokedSWIFTFunction 53Clh. These restrictions ensure that existing applications
+that use Function OCh and Function 14h are not affected - until all these conditions are met,
+this function acts in the conventional way.
+This function temporarily substitutes a new event handler for the currently active one, if
+any. See Function OCh above for a description ofevent handlers.
+Recommended practice is to use Function 14h during initialization ofyour program, saving
+the previous event mask and handler. At termination ofyour program, use Function 14h or
+Function OCh to restore the previous event mask and handler.
+Input:
+AX = 0014h
+CX = new event mask (same as Function OCh)
+ES:DX =address ofnew event handler
+Output
+CX =previous event mask (set by previous Function OCh or Function 14h)
+ES:DX =address ofprevious event handler
+Setting the event mask to 0 disables the event handler.
+Revision: 1.0
+Page 10
+Logitech CyberMan SWIFT Supplement 1/11/94Function Reference
+Function 5301b·GetPosition, Orientation, andButtonData
+1/11/94
+This function returns the SWIFT device's current 3D position data, orientation data, and
+button status.
+Input:
+Output
+AX = 530lh
+ES:DX =Address ofstatus buffer
+ES:DX is unchanged.
+Position, Orientation, andButton Data Structure Format
+WordO X_l)_osition
+Word 1 Y_l)_osition
+Word2 Z_Rosition
+Word3 Pitch value
+Word4 Roll value
+Word5 Yaw value
+Word6 Button Status Word
+Button Status Word
+BitO R!gJlt button (1 = Pressed)
+Bit 1 Middle button (1 = Pressed)
+Bit2 Left button (1 =Pressed)
+Bit 3 Button 4
+Bit4 Button 5
+Bit 5 Button 6
+Bit 6 Button 7
+Bit 7-15 Reserved
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 11Section 3
+Function 6330h ·Program Tactile Feedback
+This function activates the tactile feedback feature ofthe SWIFT device.
+Input
+AX
+BH
+BL
+CL
+= 5330h
+= motor on time, in units of5 ms
+= motor offtime, in units of5 ms
+= tactileburst duration, in units of40 ms
+Output
+None
+This function begins or ends a 'burst' oftactile feedback. Any tactileburst in progress from
+a previous call to this function is cancelled. Ifduration (CL) > 0, the new burst begins
+immediately and lasts for CL*40 milliseconds. IfCL is 0, any priortactile burst is
+terminated, and no new burst is started.
+Atactile burst consists ofrepeated On/Offcycles - the tactile feedback motor is turned on
+for BH*5 ms, then turned offfor BL*5 ms, repeating for the duration ofthe burst.
+Avalue of0 in BL or BH is interpreted to mean '5 ms'.
+Maximum tactileburst duration:
+Maximum 'on' time per cycle:
+Maximum 'off' time per cycle:
+Minimum on or offtime per cycle:
+10.2 s (255 *40 ms)
+1.275 s (255 * 5 ms)
+1.275 s (255 * 5 ms)
+5ms
+NOTES:
+Revision: 1.0
+Page 12
+Use tactile sparingly - ifit is used too much. users may become desensitized (or annoyed).
+We suggest that you allow tactile feedback to be disabled, for those users who find it
+objectionable.
+The tactile motor is the only reason the CyberMan controller needs external power or
+batteries. The unit is functional in every other respectwithout them. This means that
+tactile feedback is the sole cause ofbattery drain, when batteries are the active power source.
+Logitech CyberMan SWIFT Supplement 1/11/94Function Reference
+Function 53COh ·InstallSWIFTEventHandler
+1/11/94
+This function sets the address ofa user subroutine to be called by the SWIFT driver
+whenever any ofa set ofevents occurs. The subroutine is called an Event Handler. The
+events ofinterest are represented by a 'l' in the Call Mask. When one or more ofthe events
+defined by the call mask occur, the driver temporarily stops execution ofyour main program
+(as with any interrupt) and calls the event handler.
+This function is a superset ofthe standard mouse driver functions Install Event Handler
+(Function OCh) and Exchange Event Handlers (Function 14h). Calling any ofthese
+functions will supercede any previous call to any ofthem. In other words, there is only one
+current Event Handler known to the driver.
+Note: The standard mouse Function OCh and Function 14h services can be used with
+SWIFT devices - developers with existing code that uses these functions, and developers
+working in protected mode, may find it preferable to use Mouse Function OCh or Function
+14h for event handling - see the preceding sections on these functions.
+Please see the comments under Function OCh on guidelines for progranuning event
+handlers.
+Input
+AX = 53COh
+ES:DX =Address ofEvent Handler Setup Data
+Output
+ES:DX =Address ofPrevious Event Handler's Setup Data
+Setting both call mask words to 0 disables the SWIFT event handler.
+Mask words ofprevious event handler being both O's indicate that no previous event handler
+routine is installed.
+WordO
+Word I
+Word2
+Word3
+Word4
+Word 5
+Event Handler Setup Data
+Call Mask Word 1
+Call Mask Word 2
+Address Offset ofEvent Handler subroutine
+Address Segment ofEvent Handler subroutine
+Address Offset ofEvent Data Structure
+Address Segment ofEvent Data Structure
+Logitech CyberMan SWIFT Supplement Revision: l.O
+Page 13Section 3
+Revision: 1.0
+Page 14
+Event Handler CallMask
+Word Identifier Word Mask Bit Event
+Call Mask Word 1 BitO cursor_p_osition chan_g_ed
+Bit I leftbutton_.P!essed
+Bit2 left button released
+Bit 3 ri_g_ht button_.P!essed
+Bit4 right button released
+Bit 5 middle buttonJ!.fessed
+Bit6 middle button released
+Bit 7 button #4_.P!essed
+Bit8 button #4 released
+Bit 9 button #5~essed
+Bit 10 button #5 released
+Bit 11 button #6_E!"essed
+Bit 12 button #6 released
+Bit 13 button #7_E!essed
+Bit 14 button #7 released
+Bit 15 Reserved
+Call Mask Word 2 Bit 0 XPosition chan_g_ed
+Bit 1 Y Position chan_g_ed
+Bit2 Z Position chan__g_ed
+Bit 3 Pitch chan~d
+Bit4 Roll chan_g_ed
+Bit5 Yaw chan__g_ed
+Bit6 Dinamic Data chan_g_ed
+Bits 7 - 15 Reserved
+Logitech CyberMan SWIFT Supplement 1/11/941111/94
+Function Reference
+When the event handler is called (via a far call), the Event Data Structure is filled in as
+follows:
+SWIFTEvent Data Structure
+WordO X_.£.osition
+Word 1 Y_.£.osition
+Word2 Z_.£.osition
+Word3 Pitch value
+Word4 Roll value
+Word5 Yaw value
+Word6 Button Status Word (see Function 1)
+Word7 DJ'.!!_amic Device Data (see Function C2h)
+Word8 Event bits (same format as Call Mask Word 1)
+Word9 Event bits (same format as Call Mask Word 2)
+Word 10 Horizontal (X) cursor_E_Osition
+Word 11 Vertical (Y) cursor_E_osition
+See Function 530lh (above) for position, orientation, and button status data explanation.
+See Function 53C2h (below) for interpretation ofthe Dynamic Device Data word.
+Because the event handler is called from the driver interrupt code, special care must be
+taken with the stack and data segments. The current stack segment may not be that ofyour
+application upon entry to the event handler, so it is important to keep stack usage (e.g. .
+procedure calls) to a minimum inside the handler. With most compilers, stack checking
+should be disabled for the event handler, as it can produce spurious failures.
+Upon entry to the event handler, the data segment is that ofthe mouse driver. This may be
+a problem in some high level languages, ifthe compiler makes assumptions about the
+contents ofDS - consult your compiler's documentation. Some compilers have a 'loadds' or
+similar modifier that takes care ofthis. Assembly language programmers should either
+reference variables using CS (ifCS=DS) or set DS to the correct value and restore DS on
+leaving the handler.
+Logitech CyberMan SWIFT Supplement Revision: LO
+Page 15Section 3
+Function 53C1h·GetStatic Device Data andDriverSupport Status
+This function returns the device type and version number ofthe connected SWIFT device
+and also informs the application ifthe installed mouse driver supports SWIFT Function
+calls.
+Input
+AX = 53Clh
+ES:DX = Address ofStatic Device Data buffer
+Output
+AX = Return Status,
+l = Driver supports SWIFT functions
+Any other value = SWIFT functions not supported
+ES:DX =Buffer address, same as Input
+Static Device Data
+BJ:!.e 0 Device T..1'.P_e
+BJ:!.e l Maj_or Version Number
+BJ:!.e 2 Minor Version Number
+B_Y!_e 3 X Coordinate Descri~or
+B_yt_e 4 Y Coordinate Descri~or
+Byte5 Z Coordinate Descri~or
+BJ:!.e 6 Pitch Coordinate Descri2_tor
+BJ:!.e 7 Roll Coordinate Desc~tor
+B_Y!_e 8 Yaw Coordinate Descri~or
+BJ:!.e 9 Reserved
+Device Type Encoding:
+0 =No SWIFT device connected
+l = Logitech CyberMan connected
+2 - 255 Reserved for Logitech SWIFT devices
+Device major version number (e.g. l for version 1.50)
+Device minor version number (e.g. 50 for version 1.50 or 3 for version 1.03)
+Revision: 1.0
+Page 16
+Logitech CyberMan SWIFT Supplement 1/11/941/11/94
+Function Reference
+Coordinate Descriptor
+Bit 0-3 Bits ofresolution (0..15)
+Bit 4 Reserved
+Bit 5 Return to Center (1 = return to center)
+Bit 6 Absolute/Relative (1 =absolute, 0 =relative)
+Bit 7 Reserved
+Bits ofresolution tells you the number ofbits used by the device to encode the coordinate. The
+actual number ofvalues or positions that the SWIFT device generates may be somewhat less than
+the bit resolution would suggest. For example, the CyberMan controller uses 2 bits ofresolution
+for Z, Pitch, Roll, and Yaw - but only generates 3 distinct values for these coordinates.
+Return to Center means that the SWIFT device returns to the center or neutral (absolute 0)
+position in this coordinate when the user releases the device or stops applying force in this
+coordinate.
+Logitech CyberMan SWIFT Supplement Revision: l.0
+Page 17Section 3
+Function 53C2h -GetSWIFTDynamic DeviceData
+This function returns the dynamic device data ofthe connected SWIFT device.
+Input
+AX =53C2h
+Output
+Revision: 1.0
+Page 18
+AX = Dynamic Device Data Word
+Format ofDynamic Device Data Word
+Bit 0 External Power Connected (I=_yes)
+Bit 1 External Power Level (I= Too H!g_h, 0 =OK)
+Bits 2 - 15 Reserved (0)
+For CyberMan, ifthe External Power Level is too high the tactile motor will not be allowed
+to function in order to prevent possible damage to the motor. Nominal external power level
+is +3V - we don't choose to specify the exact voltage that is considered 'Too High'.
+The External Power Level is only checked when a tactile burst is initiated, ifexternal power
+is connected. Therefore, recommended practice is to install an event handler ofsome kind,
+with the mask set to include 'dynamic data changed' - see the specific event handling
+functions for details. When an event occurs, check for this condition using the information
+passed to the event handling function. You might want to 'hit' the tactile feedback once
+during your program's initialization phase, just to force the over-voltage test.
+What should you do ifExternal Power Level Too High is reported? Issue a message to the
+user saying that the power supply they have connected to their CyberMan (assuming it is a
+CyberMan) is providing too high a voltage. While they may have connected 'the wrong'
+power supply to the unit, it's also possible they have a switchable power supply that is
+simply set inappropriately.
+The External Power Level Too High condition is reset by disconnecting the external power,
+or by issuing a tactile burst after the input voltage has been corrected.
+Logitech CyberMan SWIFT Supplement 1/11/943
+CyberMan RS-232Interface
+This section describes the serial RS-232 interface to the CyberMan 3D Controller, including
+the mechanical and electrical connection, as well as the character-level protocol between the
+host system and the CyberMan controller.
+IAechanicaUE/ectrical
+CyberMan is shipped with a standard RS-232 subminiature DB-9S female connector,
+compatible with the serial ports on an IBM AT. The package also includes a DB-9 to DB-
+25 adapter.
+Pin Assignments
+9Pin 25 Pin Wire Name Comments
+shell 1 _E!Otective_@:_Ound
+3 2 RXD (Receive Data) data from host to device
+2 3 TXD (Transmit Data) data from device to host
+7 4 RTS (Re_g_uest To Send) used for_1>_ower, reset
+8 5 CTS (Clear To Send)
+6 6 DSR (Data Set Rea<!l'.)
+5 7 signal_@:_Ound
+4 20 DTR (Data Terminal Rea<!l'.) used for_1>_ower
+CyberMan conforms to the hardware interface specifications ofa Logitech Type M, V, or W
+serial mouse. Note that RTS+DTR together should be able to source about 10 mA.
+Initialization
+1111/94
+As with other Logitech serial mice, the CyberMan controller is reset when DTR and RTS go
+high after having both been low, or when DTR is high and RTS is dropped for at least 100
+ms. The first case is typically a host system power-on or hard reset. The second case is
+generated for example by mouse driver function 0.
+Depending on the specific serial device, sometime between 10 ms and 110 ms after RTS
+goes high, the device will send an identification sequence to the host. For CyberMan, this
+identification sequence is "M3" - the same as any Logitech Type M, V, or W 3-button
+mouse. The '3' will follow the 'M' by not more than 100 ms.
+After a reset, the CyberMan controller emulates a 3-button, M+ Logitech mouse. This
+means that it selects the M+ protocol, at 1200 baud, 7 data bits, 1 stop bit, no parity. Full
+details ofthe M+ protocol are given in the Logitech Pointing Device Toolkit.
+Logitech CyberMan SWIFT Supplement Revision: LO
+Page 19Section 3
+Commands andReports
+The CyberMan controller has two protocol modes: M+ mode, and SWIFT mode. In M+
+mode the CyberMan acts like a normal 'A-device', sending 2-D status reports and so on. In
+SWIFT mode the CyberMan responds to additional special commands, and sends special
+3D status reports and dynamic device status reports instead ofnormal X-Y mouse reports.
+In M+ mode the CyberMan controller will respond to these commands:
+*#
+*c
+*S
+Send device identification
+Send copyright and version number in ASCII
+Enter SWIFT mode.
+In SWIFT mode, communication parameters are set to 9600 baud, 8 data bits, 1 stop bit, no
+parity. In this mode, the CyberMan controller responds to two special commands:
+!T
+!S
+Initiate Tactile Feedback
+Send Static Device Status
+In SWIFT mode, the controller does not generate M+ mouse reports. Instead itgenerates
+3D input reports, and dynamic status reports, both described below. The only way to
+change the controllerfrom SWIFT mode back to M+ mode is by doing a reset.
+SWIFT Dynamic Status Report
+Revision: 1.0
+Page 20
+This report is transmitted in two cases:
+1) Ifthe user plugs or unplugs the external power, typically an AC adapter, changing the
+External Power Connected status.
+2) At the start ofa tactile feedback burst, ifExternal Power Level is found to be too high.
+This is the only time the externalpower level is tested.
+Dynamic StatusReport
+bit 7 bit 6 bit 5 bit 4 bit 3 bit 2 bit 1 bit 0
+b~l 1 l 0 res. res. res. EPL EPC
+~e2 0 res. res. res. res. res. res. res.
+byt~ 3 0 res. res. res. res. res. res. res.
+~4 0 res. res. res. res. res. res. res.
+res. reserved, set to 0.
+EPL External Power Level (0 = OK or not connected, 1 =Too High).
+EPC External Power Connected (1 =Yes, 0 =No).
+Logitech CyberMan SWIFT Supplement 1111/94CYBERMAN 30 SWIFT SUPPLEMENT 1.0
+ERRATA
+Section 3, "CyberMan RS-232 Interface", subsection "Commands and Reports",
+paragraph 3, page 20:
+"In SWIFT mode, communication parameters are set to 9600 baud..."
+This is incorrect; it should be "4800" baud.
+Caution! When your program issues the"*$" command, it must wait until
+the sequence has actually been transmitted before reprogramming the
+baud rate. In many environments, characters are queued for output in
+memory or in the UART itself. If the baud rate is changed before the *S
+has been transmitted, it will be sent at the new baud rate, and will not be
+correctly received by the CyberMan controller.
+2/28/941111/94
+Function Reference
+SWIFT Static Device Status Command
+In SWIFT mode, upon receipt ofthe Static Device Status command "!S", the CyberMan
+controller sends the following Static Device Status Report.
+b:vte
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+res.
+VMJ
+VMN
+bit 7
+1
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+0
+X, Y,ZAIR
+XR, YR, ZR AIR
+X, Y,ZRTC
+XR, YR, ZR RTC
+X, Y, ZB3-BO
+Static Device Status Report
+bit 6 bit 5 bit 4
+0 1 res.
+VMJ6 VMJ5 VMJ4
+VMN6 VMN5 VMN4
+XAIR XRTC res.
+y AIR YRTC res.
+ZAIR ZRTC res.
+XRAIR XRRTC res.
+YRAIR YRRTC res.
+ZRAIR ZRRTC res.
+res. res. res.
+res. res. res.
+res. res. res.
+reserved, set too:
+Version number, Major - 7 bits.
+Version number, Minor - 7 bits.
+bit 3
+res.
+VMJ3
+VMN3
+XB3
+YB3
+ZB3
+XRB3
+YRB3
+ZRB3
+res.
+res.
+res.
+bit 2
+res.
+VMJ2
+VMN2
+XB2
+YB2
+ZB2
+XRB2
+YRB2
+ZRB2
+res.
+res.
+res.
+X, Y, and Z position data is absolute (1) or relative (0).
+X, Y, and Z rotation data is absolute (1) or relative (0).
+X, Y, and Z position return to center (1 =yes, 0 =no).
+bit 1
+res.
+VMJl
+VMNl
+XBl
+YBl
+ZBl
+XRBl
+YR Bl
+ZR Bl
+res.
+res.
+res.
+X, Y, and Z rotation axes return to center (l =yes, 0 =no).
+X, Y, and Z position data, bits ofprecision (0..15).
+XR, YR, ZR B3-BO X, Y, and Z rotation data, bits ofprecision (0..15).
+bit 0
+res.
+VMJO
+VMNO
+XBO
+YBO
+ZBO
+XRBO
+YRBO
+ZRBO
+res.
+res.
+res.
+An Absolute coordinate represents the position or orientation ofthe device - The value ofan
+absolute coordinate in any given report is more or less proportional to displacement ofthe
+device in some dimension from a 'O' position. It does not change value when the device is
+not moving in that dimension.
+A Relative coordinate represents the latest change in position or orientation ofthe device in
+some dimension. The value ofa relative coordinate in any given report is more or less
+proportional to the amount ofchange in some dimension, since the last report. It goes to 0
+when the device is not moving in that dimension.
+Return to Center means that when the user releases the device, or exerts no pressure on a
+given coordinate,,the device automatically returns to the 'center' position.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page21Section 3
+SWIFT 30 Position, Rotation, and Button Data Report
+In SWIFT mode, the CyberMan transmits the following 3D Position, Rotation, and Button
+Data Report whenever there is a change in button status or a change in any coordinate ince
+the last report was generated.
+3D Position, Rotation, andButton Data Report
+bit 7 bit 6 bit 5 bit 4 bit 3 bit 2
+~I I 0 0 res. res. L
+~e2 0 x7 x6 x5 x4 x3
+~3 0 xO y_7 _y_6 .1? _y_4
+~4 0 _y_l y_O zl zO xrl
+~5 0 _J'.!Q_ zrl zrO res. res.
+General notes: All coordinates are represented in 2's complement format.
+res.
+x7-x0
+y7-y0
+zl-zO
+xrl-xrO
+yrl-yrO
+zrl-zrO
+L,M,R
+reserved (currently set to 0)
+absolute X position: -128 to +127
+absolute Y position: -128 to+127
+absolute Z position: -2, 0, or+I
+X-axis rotation (pitch): -2, 0, +I
+Y-axis (roll): -2, 0, +1
+Z-axis (yaw): -2, 0, +1
+Middle, left, and right button status: 0, I (l =pressed)
+bit 1 bit 0
+M R
+x2 xl
+y_3 _y_2
+xrO _yrl
+res. res.
+SWIFT Tactile Feedback Command
+Revision: 1.0
+Page 22
+On receiving the !T command sequence, the CyberMan controllerbegins producing tactile
+feedback - a mechanical pulse or vibration the user can feel, under the palm ofhis or her
+hand. The vibration is produced by a small DC motor with an eccentric weight on the shaft.
+Tactile Feedback Command Sequence
+~el '!'ASCII code (21h)
+~e2 'T' ASCII code (54h)
+Qyt_e 3 on-time, in units of5 ms
+byte 4 off-time, in units of5 ms
+~e5 total duration, in units of40 ms
+Logitech CyberMan SWIFT Supplement 1/11/941/11/94
+Function Reference
+Kickstart: There is a ramp-up or 'kickstart' time of25 ms at the beginning ofevery tactile
+feedback burst.
+Example: A tactile burst with on-time =5 ms, off-time =5 ms, total duration =40 ms.
+This corresponds to the command sequence (in hex): 215401 01 01. This will generate the
+following pattern:
+ON
+OFF
+ON
+OFF
+30 ms
+5 ms
+5 ms
+25 ms kickstart + 5 ms on-time, 1st cycle
+5 ms off-time, 1st cycle
+5 ms on-time, 2nd cycle
+shut offafter 40 ms total
+Logitech CyberMan SWIFT Supplement Revision: l.O
+Page 234
+TechnicalNotes
+This section contains miscellaneous technical notes that don't fit into the preceding sections,
+as well as answers to common questions about programming and supporting the CyberMan
+controller.
+UserInterface Notes
+• There are several different ways to employ CyberMan as an input device - whichever way
+you choose, please test it carefully for usability and user acceptance - this is in your interest
+as well as Logitech's. Also, because there is no standard way ofusing CyberMan, document
+the specific use ofCyberMan with your software.
+•Ifyou use X-Y position to control motion or some other continuous program action, please
+leave a 'dead zone' around the center position - it is almost impossible for a user to position
+the controller at exactly (0, 0). Try having a dead zone that is 10%-20% offull range, but
+you will have to experiment. Outside the dead zone, make response (e.g. speed)
+approximately proportional to distance beyond the dead zone.
+• Ifa software function, particularly in a game, is controlled by both X-Y and Pitch-Roll-
+Yaw, have the Pitch-Roll-Yaw input take precedence, or at least have the control inputs be
+additive.
+•Ifyou use the digital inputs (Pitch, Roll, Yaw, and Z-axis) to control motion, try giving
+them more 'analog' feel by using acceleration. For example, initial Pitch might cause slow
+foIWard motion, but as it is held, the rate ofmotion increases up to some maximum. This
+allows short bursts to be used for fine movement.
+• Logitech would be happy to review and give constructive suggestions and feedback on the
+use ofthe CyberMan controller in your software product - contact Logitech Developer
+Relations as described in Appendix A.
+loading the driverHIGH
+1111/94
+Logitech mouse drivers can in general be loaded HIGH under DOS 5.0 and later, but there
+is one complication.
+The version 6.31 driver needs a contiguous block ofat least 44KB to load, even though it
+only occupies about 2lKB ofmemory after loading. This is a fairly large UMB, so it is not
+uncommon to see the mouse driver failing to load high because there is not a large enough
+free block. Usually, the order ofloading can be changed so that the mouse driver is loaded
+earlier, and this resolves the problem.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 25Section 4
+ProtectedMode
+Artwork
+Revision: 1.0
+Page 26
+The mouse driver is a real mode driver. Ifyour program is executing in protected mode,
+you must ensure that any buffers passed into the driver are allocated entirely in DOS
+memory. This restriction applies to the following pointers in the SWIFf API:
+•The address ofthe status buffer passed to Function 530lh
+•The address ofthe Event Handler Setup Data block passed to Function 53COh
+• The address ofthe Event Handler subroutine, passed in the Event Handler Setup Data block
+• The address ofthe Event Data Structure, passed in the Event Handler Setup Data block
+•The address ofthe Static Device Data structure passed to Function 53Clh
+The sample C code included in the CyberMan Programming Toolkit, includes code that
+works in protected mode with the Watcom C/386 compiler, and the Rational Systems
+DOS/4GW DOS Extender. See the file SWIFT.C.
+Note: Using the Rational Systems DOS/4GW DOS Extender provided with Watcom C/386,
+it is not possible to use the function 53COh Event Handler service - use standard mouse
+driver functions OCh or 14h, as shown in the sample code.
+Logitech can provide you and your company with CyberMan-related artwork, in either
+mechanical or electronic form, for use in your packaging, advertisements, manuals, and
+other literature - contact Logitech Developer Relations for further information.
+Logitech CyberMan SWIFT Supplement 1/11/94AppendixA
+logitech DeveloperSupport
+Logitech aids its developers with an automated fax service, electronic bulletin board
+services, and developer support.
+Ifyou need supportfor your Logitech toolkit, we recommendthatyou read this appendix
+first, so you 'II know how andwhere to get it.
+The following sections describe the available Logitech developer support services.
+CustomerService, TechnicalSupportorDeveloperRelations?
+This section tells you who to contact for appropriate support.
+Customer Service. Logitech Customer Service provides non-technical product support,
+such as product pricing, product replacement, upgrade and update information, product
+warranty, and order status.
+Technical Support. Logitech Technical Support provides technical product support, such
+as software or hardware questions.
+Developer Support. Logitech Developer Relations provides developer support, such as
+toolkit questions or how to register as a developer.
+Internet E-mailto logitech Support Services
+1/11/94
+Both Developer Relations and Technical Support can be reachedvia Internet E-mail: This
+is a very effective way to communicate with us.
+Subscribers to CompuServe, America On-Line, and most other on-line services can send
+and receive Internet e-mail, as can users ofmany academic and corporate computer systems.
+Consult the printed or on-line documentation, or local system administrator for your on-line
+service or host computer system.
+When contacting Logitech via e-mail, please state the nature ofyour request, and what
+product or products you are refering to. Also please include your real name, address, phone
+number, and fax number ifyou have one.
+Logitech Developer Relations: developer_support@logitech.com
+Logitech Technical Support: tech_support@logitech.com
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 27AppendixA
+SendingaFax to logitech DeveloperRelations
+The fax number for Logitech Developer Relations is
+(510) 713-5038
+IPlease address all communication to: Attn. Developer Relatiuns.
+logitech FaxBack Service
+FaxBack™ is a toll-free, automated fax response service. Using your touch-tone telephone
+and fax machine, you can request many types ofdocuments: most commonly-asked
+questions, available toolkits, technical notes, and developer services. FaxBack sends the
+documents to your fax machine in minutes.
+First, call FaxBack and order the Logitech Developer FaxBack catalog that lists the latest
+available developer support documents. For the catalog, request document number 4700. To
+reach FaxBack, call:
+(800) 245-0000 (in the US)
+logitech On-line
+Revision: 1.0
+Page 28
+Ifyou have a modem, you can communicate with Logitech on the following electronic
+bulletin boards.
+LBBS(logitech Bulletin BoardService)
+With a 300, 1200 or 2400 baud modem, call LBBS 24 hours a day, 7 days a week. Set the
+communication parameters on your modem to either: 7 bits, 1 stop bit, and even parity; or 8
+bits, I stop bit, and no parity.
+In the United States, call:
+In Europe, call:
+CompuServe
+(510) 795-0408
+++41(0)21-869-98-17
+Ifyou are a member ofCompuServe Information Service, you can get the latest Logitech
+Product Support information.
+From the CompuServe system prompt, type:
+GO LOGITECH
+Logitech CyberMan SWIFT Supplement 1111194Logitech Developer Support
+SupportPhone Numbers andAddresses Worldwide
+1/11/94
+This section includes support addresses and telephone numbers. The Logitech Developer
+Support phone line connects you to an automated attendant, which is monitored throughout
+the day in order to provide timely response from Logitech.
+You can also write for support. Address your letter to the appropriate Logitech address and
+to the attention ofDeveloper Relations and your toolkit (i.e. Attn: Developer Relations,
+CyberMan Toolkit). Please include your daytime phone number and the best time to reach
+you.
+U.S.A. andCanada
+Product Support: (510) 795-8100
+(510) 505-0978 (fax)
+Developer Support: (510) 713-5338
+(510) 713-5038 (fax)
+Logitech Inc.
+6505 Kaiser Drive
+Fremont, CA 94555
+Switzerland, Europe, Africa, & Middle East
+Product Support and Developer Support
+(Switzerland): ++41 (0) 21-869-98-51
+For the rest of Europe: ++41 (0) 21-869-98-55
+Logitech SA
+CH-1122 ROMANEL/MORGES
+logitech FarEastLtd.
+Product and Developer Support: ++886 (0) 2 746-6601
+No. 2 Creation Road 4, Science - Based Industrial Park
+Hsinchi Taiwan R.O.C.
+Logitech CyberMan SWIFT Supplement Revision: 1.0
+Page 29

@@ -1,0 +1,64 @@
+ppu2c0x	ppu2c0x:register:0x2000	1	ok	mame:src/devices/video/ppu2c0x.cpp:1249 stores PPU_CONTROL0 and ppu2c0x.h:126-132 names INC, SPR_SELECT, CHR_SELECT, SPRITE_SIZE and NMI.
+ppu2c0x	ppu2c0x:register:0x2000	2	ok	nes.cpp:387 maps 0x2000-0x3fff to the chip's read/write and ppu2c0x.cpp:1144,1246 switch on offset&7.
+ppu2c0x	ppu2c0x:register:0x2000	3	ok	ppu2c0x.cpp:1249 stores the byte in m_regs[PPU_CONTROL0].
+ppu2c0x	ppu2c0x:register:0x2000	4	ok	1259 picks m_line_write_increment_large (32 at line 99) or 1 and 1331 adds it to the data-write address.
+ppu2c0x	ppu2c0x:register:0x2000	5	ok	1252-1253 clear bits 10-11 of m_refresh_latch and store data&3 there.
+ppu2c0x	ppu2c0x:register:0x2000	6	ok	1256-1257 take bits 4 and 3 into tile/sprite pages; 688 and 839 turn them into the 0x1000 page.
+ppu2c0x	ppu2c0x:register:0x2000	7	ok	849 gives 16 or 8 pixels from PPU_CONTROL0_SPRITE_SIZE.
+ppu2c0x	ppu2c0x:register:0x2000	8	ok	550-560 set the vblank status bit, then arm the 4-cycle NMI timer only when PPU_CONTROL0_NMI is set.
+ppu2c0x	ppu2c0x:register:0x2000	9	ok	the read's default arm returns m_data_latch (1185-1189); 1340 stores a write and 1152/1163/1178 set it on the 0x2002/0x2004/0x2007 reads.
+ppu2c0x	ppu2c0x:register:0x2000	closed mame:src/devices/video/ppu2c0x.cpp 1248-1261	ok	whole PPU_CONTROL0 write case, stores at 1249, 1252-1253, 1256-1257 and 1259.
+ppu2c0x	ppu2c0x:register:0x2001	1	ok	1265 stores PPU_CONTROL1; the header names its bits and 508 (blanking) and 326 (palette value) read them.
+ppu2c0x	ppu2c0x:register:0x2001	2	ok	1263-1266 store the byte and 1340 leaves it in m_data_latch.
+ppu2c0x	ppu2c0x:register:0x2001	3	ok	326 masks the palette value with 0x30 when PPU_CONTROL1_DISPLAY_MONO is set.
+ppu2c0x	ppu2c0x:register:0x2001	4	ok	708-717 blank the first eight background pixels when BACKGROUND_L8 is clear; 851 starts sprites at 8 when SPRITES_L8 is clear.
+ppu2c0x	ppu2c0x:register:0x2001	5	ok	508 computes blanked with both BACKGROUND and SPRITES clear, 997 draws the background only when bit 3 is set.
+ppu2c0x	ppu2c0x:register:0x2001	6	ok	327 shifts the 0xe0 emphasis bits left one and ORs them into the palette value.
+ppu2c0x	ppu2c0x:register:0x2001	7	ok	default arm returns m_data_latch (1185-1189); 1340 stores a write and 1152/1163/1178 set it on the 0x2002/0x2004/0x2007 reads.
+ppu2c0x	ppu2c0x:register:0x2001	closed mame:src/devices/video/ppu2c0x.cpp 1263-1266	ok	whole PPU_CONTROL1 write case, store at 1265.
+ppu2c0x	ppu2c0x:register:0x2002	1	ok	550, 812 and 919 set PPU_STATUS_VBLANK, PPU_STATUS_SPRITE0_HIT and PPU_STATUS_8SPRITES.
+ppu2c0x	ppu2c0x:register:0x2002	2	ok	1152 builds the latch from PPU_STATUS and the low five bits of the old one.
+ppu2c0x	ppu2c0x:register:0x2002	3	ok	1149-1150 OR m_security_value into the top two status bits.
+ppu2c0x	ppu2c0x:register:0x2002	4	over	cites only 1155; "the next scroll or address write is a first write" needs 1277 and 1309 (true around: mame:src/devices/video/ppu2c0x.cpp:1276-1318)
+ppu2c0x	ppu2c0x:register:0x2002	5	ok	1158-1159 reduce the status to 0x60 (the two sprite flags) when the read latch had the vblank bit.
+ppu2c0x	ppu2c0x:register:0x2002	6	ok	1189 returns m_data_latch.
+ppu2c0x	ppu2c0x:register:0x2002	7	ok	1340 stores the byte in m_data_latch at the end of every write, 0x2002 included (its case is the default at 1335-1337).
+ppu2c0x	ppu2c0x:register:0x2002	closed mame:src/devices/video/ppu2c0x.cpp 1146-1160	ok	whole PPU_STATUS read case.
+ppu2c0x	ppu2c0x:register:0x2003	1	ok	1163 and 1220-1223 read and write m_spriteram at m_regs[PPU_SPRITE_ADDRESS].
+ppu2c0x	ppu2c0x:register:0x2003	2	ok	1269 stores the byte as PPU_SPRITE_ADDRESS.
+ppu2c0x	ppu2c0x:register:0x2003	3	ok	1220-1223 advance (address+1)&0xff only past BOTTOM_VISIBLE_SCANLINE or with both render bits clear.
+ppu2c0x	ppu2c0x:register:0x2003	4	ok	default arm returns m_data_latch (1185-1189); 1340 stores a write and 1152/1163/1178 set it on the 0x2002/0x2004/0x2007 reads.
+ppu2c0x	ppu2c0x:register:0x2003	closed mame:src/devices/video/ppu2c0x.cpp 1268-1270	ok	whole PPU_SPRITE_ADDRESS write case, store at 1269.
+ppu2c0x	ppu2c0x:register:0x2004	1	ok	1163 returns the spriteram byte at the sprite address; 1220-1223 store under the scanline/blanking condition.
+ppu2c0x	ppu2c0x:register:0x2004	2	ok	1163 puts m_spriteram[address] in the latch and 1189 returns it.
+ppu2c0x	ppu2c0x:register:0x2004	3	ok	1220-1223 store the byte and advance the address by one under that condition.
+ppu2c0x	ppu2c0x:register:0x2004	4	ok	1216-1225 hold no else for the rendering case and the TODO at 1219 records the unmodelled glitchy increment.
+ppu2c0x	ppu2c0x:register:0x2004	5	ok	1273 calls write_to_spriteram_with_increment.
+ppu2c0x	ppu2c0x:register:0x2004	closed mame:src/devices/video/ppu2c0x.cpp 1162-1164	ok	whole PPU_SPRITE_DATA read case.
+ppu2c0x	ppu2c0x:register:0x2004	closed mame:src/devices/video/ppu2c0x.cpp 1272-1274	ok	whole PPU_SPRITE_DATA write case.
+ppu2c0x	ppu2c0x:register:0x2005	1	over	quotes show the first/second write toggle; no cited line shows the other handler is 0x2006's address register (true around: mame:src/devices/video/ppu2c0x.cpp:1298-1299)
+ppu2c0x	ppu2c0x:register:0x2005	2	ok	1288-1291 put data bits 3-7 in latch bits 0-4 and data bits 0-2 in m_x_fine.
+ppu2c0x	ppu2c0x:register:0x2005	3	ok	1280-1282 put data bits 3-7 in latch bits 5-9 and bits 0-2 in bits 12-14.
+ppu2c0x	ppu2c0x:register:0x2005	4	ok	1295 flips the toggle and 1155 clears it on a status read.
+ppu2c0x	ppu2c0x:register:0x2005	5	ok	default arm returns m_data_latch (1185-1189); 1340 stores a write and 1152/1163/1178 set it on the 0x2002/0x2004/0x2007 reads.
+ppu2c0x	ppu2c0x:register:0x2005	closed mame:src/devices/video/ppu2c0x.cpp 1276-1296	ok	whole PPU_SCROLL write case.
+ppu2c0x	ppu2c0x:register:0x2006	1	over	quotes show the two writes and the flip; no cited line shows the other handler is 0x2005's scroll register (true around: mame:src/devices/video/ppu2c0x.cpp:1276-1277)
+ppu2c0x	ppu2c0x:register:0x2006	2	ok	1312-1313 clear the low byte and put data bits 0-5 (mask 0x3fff>>8) into latch bits 8-13.
+ppu2c0x	ppu2c0x:register:0x2006	3	ok	1302-1306 set the low byte, copy the latch to m_refresh_data and to m_videomem_addr.
+ppu2c0x	ppu2c0x:register:0x2006	4	ok	1317 flips the toggle and 1155 clears it on a status read.
+ppu2c0x	ppu2c0x:register:0x2006	5	ok	default arm returns m_data_latch (1185-1189); 1340 stores a write and 1152/1163/1178 set it on the 0x2002/0x2004/0x2007 reads.
+ppu2c0x	ppu2c0x:register:0x2006	closed mame:src/devices/video/ppu2c0x.cpp 1298-1318	ok	whole PPU_ADDRESS write case.
+ppu2c0x	ppu2c0x:register:0x2007	1	over	1322 computes the write address and 1331/1182 add the increment; no cited line reads or writes the video memory (true around: mame:src/devices/video/ppu2c0x.cpp:1166-1183, 1320-1333)
+ppu2c0x	ppu2c0x:register:0x2007	2	ok	1176-1179 return m_buffered_data and buffer readbyte(m_videomem_addr).
+ppu2c0x	ppu2c0x:register:0x2007	3	ok	1170-1174 return readbyte(m_videomem_addr) directly and buffer readbyte(addr&0x2fff).
+ppu2c0x	ppu2c0x:register:0x2007	4	ok	1182 adds m_add in the read case, before the return at 1189.
+ppu2c0x	ppu2c0x:register:0x2007	5	ok	1322 masks with 0x3fff, 1328 stores and 1331 adds m_add.
+ppu2c0x	ppu2c0x:register:0x2007	6	ok	1324-1325 call m_latch(tempAddr) before the store at 1328.
+ppu2c0x	ppu2c0x:register:0x2007	7	ok	1167-1168 call m_latch(m_videomem_addr & 0x3fff) before the read.
+ppu2c0x	ppu2c0x:register:0x2007	closed mame:src/devices/video/ppu2c0x.cpp 1166-1183	ok	whole PPU_DATA read case.
+ppu2c0x	ppu2c0x:register:0x2007	closed mame:src/devices/video/ppu2c0x.cpp 1320-1333	ok	whole PPU_DATA write case.
+ppu2c0x	ppu2c0x:register:0x4014	1	ok	nes.cpp:388 maps 0x4014 to spriteram_dma, 1409 forms page<<8 and 1411 loops 0x100.
+ppu2c0x	ppu2c0x:register:0x4014	2	ok	1411-1415 read space[address+i] and write each byte to 0x2004.
+ppu2c0x	ppu2c0x:register:0x4014	3	ok	1417-1418 adjust_icount(-513) after the loop, the comment naming 513 CPU cycles.
+ppu2c0x	ppu2c0x:register:0x4014	4	ok	nes.cpp:384-394 shows the whole map with 0x4014 mapped .w only.
+ppu2c0x	ppu2c0x:register:0x4014	closed mame:src/devices/video/ppu2c0x.cpp 1407-1419	ok	whole spriteram_dma body.

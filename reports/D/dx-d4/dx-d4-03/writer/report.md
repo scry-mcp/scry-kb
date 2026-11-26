@@ -1,0 +1,1 @@
+Solo terminó el vigilante que esperaba al auditor; no cambia nada: la rebanada sigue cerrada con `check --partial` en exit 0 y los archivos de cierre en su carpeta.

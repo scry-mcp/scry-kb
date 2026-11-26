@@ -1,0 +1,529 @@
+int21	ibm-pc:call:0x21/0x44	0	over	"DOS 2+" and "BX gives the handle" are in no cited line (626 selects the branch, 627 holds handle=RealHandle(reg_bx)); true around: src/dos/dos_ioctl.cpp 627; no line gives the version
+int21	ibm-pc:call:0x21/0x44	P	ok	case 0x44 at dos.cpp 2361 and DOS_IOCTL() at 2383 are the reach the sentence names
+int21	ibm-pc:call:0x21/0x44	1	over	626 selects a branch, it does not say the answer comes from a handle; true around: src/dos/dos_ioctl.cpp 627 (handle=RealHandle(reg_bx))
+int21	ibm-pc:call:0x21/0x44	2	over	646-649 log and DOS_SetError(FUNCTION_NUMBER_INVALID); the return of that code in AX is dos.cpp 2386, true around: src/dos/dos.cpp 2386
+int21	ibm-pc:call:0x21/0x44	3	ok	2383-2387 show CF clear on success, AX=dos.errorcode and CF set on failure
+int21	ibm-pc:call:0x21/0x4D	1	over	6180 says GET RETURN CODE only; no line of the region 6179-6203 says "of the last process that terminated"
+int21	ibm-pc:call:0x21/0x4D	2	ok	6182-6186 give AH = termination type with the four values the sentence lists
+int21	ibm-pc:call:0x21/0x4D	3	ok	6187 "AL = return code"
+int21	ibm-pc:call:0x21/0x4D	4	ok	6188 "CF clear"
+int21	ibm-pc:call:0x21/0x4D	5	ok	6189-6190 say cleared after being read and retrievable only once
+int21	ibm-pc:call:0x21/0x4D	6	ok	6191-6192 say COMMAND.COM stores it as ERRORLEVEL
+int21	ibm-pc:call:0x21/0x4D	7	ok	6193-6194 say not to use it after AX=4B04h and to use AH=8Ah
+int21	ibm-pc:call:0x21/0x4D	8	ok	2518-2522 are the whole case and store dos.return_code and dos.return_mode into AL and AH, nothing clears them
+int21	ibm-pc:call:0x21/0x4D	9	ok	same whole body 2518-2522 stores nothing for ERRORLEVEL, only reads
+int21	ibm-pc:call:0x21/0x4D	P	ok	case 0x4d at dos.cpp 2518
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 2	ok	2520 reg_ah=dos.return_mode is the store the row names
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 3	ok	2519 reg_al=dos.return_code
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 4	ok	2521 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x4F	1	ok	6289 "DOS 2+ - FINDNEXT - FIND NEXT MATCHING FILE"
+int21	ibm-pc:call:0x21/0x4F	2	ok	6291-6292 "Disk Transfer Area contains data block from previous FindFirst or FindNext call"
+int21	ibm-pc:call:0x21/0x4F	3	ok	6293 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x4F	4	ok	6294 "Disk Transfer Area updated" under Return after 6293's success
+int21	ibm-pc:call:0x21/0x4F	5	ok	6295 "CF set on error"
+int21	ibm-pc:call:0x21/0x4F	6	ok	6296 "AX = error code (12h)"
+int21	ibm-pc:call:0x21/0x4F	7	ok	6299-6302 say the state is in the DTA block and other operations cause inaccurate searches such as the same file twice
+int21	ibm-pc:call:0x21/0x4F	8	over	2544 "on success" is not in the line (it sits in the if at 2541); true around: src/dos/dos.cpp 2541-2544
+int21	ibm-pc:call:0x21/0x4F	P	ok	case 0x4f at dos.cpp 2540
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 2	ok	DOS_FindNext is engine in the table and 2541 shows nothing of the DTA state by itself
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 3	ok	2542 CALLBACK_SCF(false) in the success branch
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 4	ok	the DTA update is DOS_FindNext's (engine); 2541 shows nothing of it
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 5	ok	2547 CALLBACK_SCF(true) in the else branch
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 6	ok	2546 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 7	ok	the search state is DOS_FindNext's (engine); 2541 shows nothing of the stale-state effect
+int21	ibm-pc:call:0x21/0x45	1	wrong	line 5010 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x45	2	ok	5012 "BX = file handle"
+int21	ibm-pc:call:0x21/0x45	3	ok	5013 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x45	4	ok	5014 "AX = new handle"
+int21	ibm-pc:call:0x21/0x45	5	ok	5015 "CF set on error"
+int21	ibm-pc:call:0x21/0x45	6	ok	5016 "AX = error code (04h,06h)"
+int21	ibm-pc:call:0x21/0x45	7	ok	5017-5018 say moving the pointer of either moves the other, both share the system file table
+int21	ibm-pc:call:0x21/0x45	8	ok	5019-5020 "prior to 3.3 ... writes may be forced to disk by duplicating the file handle and closing the duplicate"
+int21	ibm-pc:call:0x21/0x45	P	ok	case 0x45 at dos.cpp 2390
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 2	ok	2391 hands reg_bx to DOS_DuplicateEntry, the input the row names
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 3	ok	2392 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 4	ok	DOS_DuplicateEntry is engine; &reg_ax is its output to write
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 5	ok	2395 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 6	ok	2394 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 7	ok	the shared file table is DOS_DuplicateEntry's (engine)
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 8	ok	the duplicate is DOS_DuplicateEntry's (engine); 2391 shows nothing of the forcing
+int21	ibm-pc:call:0x21/0x46	1	wrong	line 5023 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x46	2	ok	5025 "BX = file handle"
+int21	ibm-pc:call:0x21/0x46	3	ok	5026 "CX = file handle to become duplicate of first handle"
+int21	ibm-pc:call:0x21/0x46	4	ok	5027 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x46	5	ok	5028 "CF set on error"
+int21	ibm-pc:call:0x21/0x46	6	ok	5029 "AX = error code (04h,06h)"
+int21	ibm-pc:call:0x21/0x46	7	ok	5030 "closes file with handle CX if it is still open"
+int21	ibm-pc:call:0x21/0x46	8	ok	5031 "DOS 3.30 hangs if BX=CX on entry"
+int21	ibm-pc:call:0x21/0x46	9	ok	5032-5033 as row 7 of 0x45
+int21	ibm-pc:call:0x21/0x46	P	ok	case 0x46 at dos.cpp 2398
+int21	ibm-pc:call:0x21/0x46	10	over	2400 alone does not show "on success" (it is the if at 2399); true around: src/dos/dos.cpp 2399-2400
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 2	ok	2399 hands reg_bx to DOS_ForceDuplicateEntry
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 3	ok	2399 hands reg_cx to DOS_ForceDuplicateEntry
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 4	ok	2401 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 5	ok	2404 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 6	ok	2403 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 7	ok	the close of CX is DOS_ForceDuplicateEntry's (engine)
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 8	ok	a DOS 3.30 hang is not established at 2399, and the engine is not followed
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 9	ok	the shared file table is DOS_ForceDuplicateEntry's (engine)
+int21	ibm-pc:call:0x21/0x47	1	wrong	line 5036 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x47	2	ok	5038 "DL = drive number (00h = default, 01h = A:, etc)"
+int21	ibm-pc:call:0x21/0x47	3	ok	5039 "DS:SI -> 64-byte buffer for ASCIZ pathname"
+int21	ibm-pc:call:0x21/0x47	4	ok	5040 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x47	5	ok	5041 "AX = 0100h (undocumented)" and 5045 "rely on AX being 0100h on success"
+int21	ibm-pc:call:0x21/0x47	6	ok	5042 "CF set on error"
+int21	ibm-pc:call:0x21/0x47	7	ok	5043 "AX = error code (0Fh)"
+int21	ibm-pc:call:0x21/0x47	8	ok	5044 "the returned path does not include a drive or the initial backslash"
+int21	ibm-pc:call:0x21/0x47	P	ok	case 0x47 at dos.cpp 2407
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 2	ok	2408 hands reg_dl to DOS_GetCurrentDir
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 3	ok	2409 MEM_BlockWrite to SegPhys(ds)+reg_si with the pathname
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 4	ok	2411 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 5	ok	2410 reg_ax=0x0100
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 6	ok	2414 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 7	ok	2413 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x47	unfollowed dosbox-x 8	ok	the path's content is DOS_GetCurrentDir's (engine)
+int21	ibm-pc:call:0x21/0x48	1	wrong	line 5049 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x48	2	ok	5051 "BX = number of paragraphs to allocate"
+int21	ibm-pc:call:0x21/0x48	3	ok	5052 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x48	4	ok	5053 "AX = segment of allocated block"
+int21	ibm-pc:call:0x21/0x48	5	ok	5054 "CF set on error"
+int21	ibm-pc:call:0x21/0x48	6	ok	5055 "AX = error code (07h,08h)"
+int21	ibm-pc:call:0x21/0x48	7	ok	5056 "BX = size of largest available block"
+int21	ibm-pc:call:0x21/0x48	8	ok	5057-5058 "DOS 2.1-6.0 coalesces free blocks while scanning for a block to allocate"
+int21	ibm-pc:call:0x21/0x48	9	ok	5059-5061 ".COM programs are initially allocated the largest available memory block, and should free some memory with AH=49h"
+int21	ibm-pc:call:0x21/0x48	P	ok	case 0x48 at dos.cpp 2417
+int21	ibm-pc:call:0x21/0x48	unfollowed dosbox-x 2	ok	DOS_AllocateMemory is engine; the BX-to-size local is 2419 and the call takes &size
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 3	ok	2422 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 4	ok	2421 reg_ax=seg
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 5	ok	2426 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 6	ok	2424 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 7	ok	2425 reg_bx=size, a store of the engine's returned size
+int21	ibm-pc:call:0x21/0x48	unfollowed dosbox-x 8	ok	the coalescing is DOS_AllocateMemory's (engine)
+int21	ibm-pc:call:0x21/0x49	1	wrong	line 5066 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x49	2	ok	5068 "ES = segment of block to free"
+int21	ibm-pc:call:0x21/0x49	3	ok	5069 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x49	4	ok	5070 "CF set on error"
+int21	ibm-pc:call:0x21/0x49	5	ok	5071 "AX = error code (07h,09h)"
+int21	ibm-pc:call:0x21/0x49	6	ok	5072-5073 "apparently never returns an error 07h ... DOS 2.1+ code contains only an error 09h exit"
+int21	ibm-pc:call:0x21/0x49	7	ok	5074-5075 "does not coalesce adjacent free blocks when a block is freed, only when a block is allocated or resized"
+int21	ibm-pc:call:0x21/0x49	8	ok	5076-5077 "identical in DOS 2.1-6.0 except for calls to start/end a critical section in DOS 3.0+"
+int21	ibm-pc:call:0x21/0x49	P	ok	case 0x49 at dos.cpp 2430
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 2	ok	DOS_FreeMemory is engine and 2431 hands it SegValue(es)
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 3	ok	2432 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 4	ok	2435 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 5	ok	2434 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 6	ok	which error the engine returns is inside DOS_FreeMemory (engine)
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 7	ok	the coalescing is DOS_FreeMemory's (engine)
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 8	ok	the code identity is DOS_FreeMemory's (engine)
+int21	ibm-pc:call:0x21/0x4A	1	wrong	line 5080 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x4A	2	ok	5082 "BX = new size in paragraphs"
+int21	ibm-pc:call:0x21/0x4A	3	ok	5083 "ES = segment of block to resize"
+int21	ibm-pc:call:0x21/0x4A	4	ok	5084 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x4A	5	ok	5085 "CF set on error"
+int21	ibm-pc:call:0x21/0x4A	6	ok	5086 "AX = error code (07h,08h,09h)"
+int21	ibm-pc:call:0x21/0x4A	7	ok	5087 "BX = maximum paragraphs available for specified memory block"
+int21	ibm-pc:call:0x21/0x4A	8	ok	5088-5089 "if there is insufficient memory to expand the block as much as requested, the block will be made as large as possible"
+int21	ibm-pc:call:0x21/0x4A	9	ok	5090-5091 "coalesces any free blocks immediately following the block to be resized"
+int21	ibm-pc:call:0x21/0x4A	P	ok	case 0x4a at dos.cpp 2438
+int21	ibm-pc:call:0x21/0x4A	10	over	2446 stores `size`, "the returned size" is the &size of the call at 2441; true around: src/dos/dos.cpp 2441-2446
+int21	ibm-pc:call:0x21/0x4A	11	over	2442 alone does not show "on success" (it is the if at 2441); true around: src/dos/dos.cpp 2441-2442
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 2	ok	DOS_ResizeMemory is engine; the BX-to-size local is 2440
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 3	ok	2441 hands SegValue(es) to the engine
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 4	ok	2443 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 5	ok	2447 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 6	ok	2445 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 8	ok	the partial resize is DOS_ResizeMemory's (engine)
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 9	ok	the coalescing is DOS_ResizeMemory's (engine)
+int21	ibm-pc:call:0x21/0x4C	1	wrong	line 6163 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x4C	2	ok	6165 "AL = return code"
+int21	ibm-pc:call:0x21/0x4C	3	ok	6166 "Return: never returns"
+int21	ibm-pc:call:0x21/0x4C	5	ok	6167-6168 "unless the process is its own parent ... all open files are closed"
+int21	ibm-pc:call:0x21/0x4C	6	over	the "unless the process is its own parent" clause is 6167, absent from the quote 6168-6169; true around: rbil61:INTERRUP.G 6167-6169
+int21	ibm-pc:call:0x21/0x4C	4	over	"before closing anything" (the return at 118 precedes CloseFiles at 124) and "ends normally" (break at 2517) are outside the cited lines; true around: src/dos/dos_execute.cpp 118-124 and src/dos/dos.cpp 2516-2517
+int21	ibm-pc:call:0x21/0x4C	7	ok	case 0x4c at dos.cpp 2495
+int21	ibm-pc:call:0x21/0x4C	8	ok	114-115 store dos.return_code and dos.return_mode (RETURN_TSR/RETURN_EXIT)
+int21	ibm-pc:call:0x21/0x4C	9	ok	119-121 comment and the two DOS_UTF8*_ProcessEnded calls
+int21	ibm-pc:call:0x21/0x4C	10	over	125 alone does not say "with its files" (same if block at 123-126); true around: src/dos/dos_execute.cpp 123-126
+int21	ibm-pc:call:0x21/0x4C	11	ok	129-155 set the parent PSP, restore SS:SP and the registers, and write INT 22 on the stack
+int21	ibm-pc:call:0x21/0x4C	12	ok	158 DOS_UpdatePSPName() and 160 dos.errorcode=0
+int21	ibm-pc:call:0x21/0x4C	13	over	the lines show CPU_AutoDetermineMode, which the config sets (cpu.cpp 4144, 4235); "by the program" is in no cited line and not around the region
+int21	ibm-pc:call:0x21/0x4C	14	over	2501 throws int(9000); "an internal exit" is not in the line, its meaning is the catch at dos.cpp 744-756; true around: src/dos/dos.cpp 744-756
+int21	ibm-pc:call:0x21/0x4C	agrees dosbox-x 2	ok	2496 hands reg_al to DOS_Terminate, the input the row names
+int21	ibm-pc:call:0x21/0x4C	unfollowed dosbox-x 5	ok	curpsp.CloseFiles is engine; the own-parent return is 118
+int21	ibm-pc:call:0x21/0x4C	unfollowed dosbox-x 6	ok	DOS_FreeProcessMemory is engine; the own-parent return is 118
+int21	ibm-pc:call:0x21/0x4E	1	wrong	line 6205 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x4E	2	ok	6208 "CX = file attribute mask ..."
+int21	ibm-pc:call:0x21/0x4E	3	ok	6208 "(bits 0 and 5 ignored)"
+int21	ibm-pc:call:0x21/0x4E	4	ok	6210 "DS:DX -> ASCIZ file specification"
+int21	ibm-pc:call:0x21/0x4E	5	ok	6211 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x4E	6	ok	6212 "Disk Transfer Area filled with FindFirst data block"
+int21	ibm-pc:call:0x21/0x4E	7	ok	6213 "CF set on error"
+int21	ibm-pc:call:0x21/0x4E	8	ok	6214 "AX = error code (02h,03h,12h)"
+int21	ibm-pc:call:0x21/0x4E	9	ok	6215-6217 "for search attributes other than 08h, all files with at MOST the specified combination ... will be returned"
+int21	ibm-pc:call:0x21/0x4E	10	ok	6217-6218 "Under DOS 2.x, searching for attribute 08h (volume label) will also return normal files"
+int21	ibm-pc:call:0x21/0x4E	11	ok	6218-6219 "under DOS 3.0+ only the volume label (if any) will be returned"
+int21	ibm-pc:call:0x21/0x4E	12	over	6220-6221 qualify it "without wildcards"; the sentence drops the condition
+int21	ibm-pc:call:0x21/0x4E	13	ok	6221-6222 "DOS 2.x returns attribute 00h, size 0, and the current date and time"
+int21	ibm-pc:call:0x21/0x4E	14	ok	6222-6223 "DOS 3.0+ returns attribute 40h and the current date and time"
+int21	ibm-pc:call:0x21/0x4E	15	ok	6232-6238 second and subsequent calls fail unless an intervening directory search without the volume-label bit
+int21	ibm-pc:call:0x21/0x4E	16	ok	6245-6248 the PC-DOS 3.10 layout: drive 00h, 11-byte template 01h, attributes 0Ch
+int21	ibm-pc:call:0x21/0x4E	17	ok	6249-6252 the DOS 2.x layout: attributes 00h, drive 01h, 11-byte template 02h
+int21	ibm-pc:call:0x21/0x4E	18	over	6258 says "pointer to DTA???"; the sentence drops the source's hedge and states it as fact
+int21	ibm-pc:call:0x21/0x4E	19	ok	6260-6263 entry count 0Dh, cluster 0Fh, 4 reserved 11h
+int21	ibm-pc:call:0x21/0x4E	20	ok	6275-6280 the all-versions fields: attr 15h, time 16h, date 18h, size 1Ah, name 1Eh
+int21	ibm-pc:call:0x21/0x4E	21	ok	case 0x4e at dos.cpp 2523
+int21	ibm-pc:call:0x21/0x4E	22	over	"whatever the version" is no cited line's claim; true around: src/dos/dos_files.cpp 940-983 (the branch holds no version test)
+int21	ibm-pc:call:0x21/0x4E	23	over	"comes before the device check" needs the check at dos_files.cpp 990; true around: src/dos/dos_files.cpp 940-990
+int21	ibm-pc:call:0x21/0x4E	24	ok	1042 the TODO names date and time, 1043 passes them zero
+int21	ibm-pc:call:0x21/0x4E	25	over	1043 alone does not say which of its zeros is size, date or time; the signature is include/dos_inc.h 693; true around: include/dos_inc.h 693
+int21	ibm-pc:call:0x21/0x4E	26	ok	708-712 the one sDTA struct: sdrive, spname[8], spext[3], sattr, with no version condition
+int21	ibm-pc:call:0x21/0x4E	27	ok	713-714 dirID and 32-bit dirCluster, offsets asserted at 722-723
+int21	ibm-pc:call:0x21/0x4E	28	ok	713-715 and the fill[2] asserted at 0x13 by 724
+int21	ibm-pc:call:0x21/0x4E	29	over	"when long names are off" is dos.cpp 2526 and 0x03/0x12 are include/dos_inc.h 448 and 464, none cited; true around: src/dos/dos.cpp 2526 and include/dos_inc.h 448-464
+int21	ibm-pc:call:0x21/0x4E	30	ok	944-950 optional drive, 957-958 "The label is the root's", 973-975 and 979-981 the two failures
+int21	ibm-pc:call:0x21/0x4E	31	over	"fails with 0x12" rests on DOSERR_NO_MORE_FILES whose value is include/dos_inc.h 464, not cited; true around: include/dos_inc.h 464
+int21	ibm-pc:call:0x21/0x4E	32	ok	1028-1032 CHKDSK drops DOS_ATTR_DIRECTORY, 1035-1036 the drive and SetupSearch
+int21	ibm-pc:call:0x21/0x4E	33	ok	927 ReplaceCurrentFindSnapshot and 1054 RememberCurrentFindSnapshot(drive, dta, wildcard flag)
+int21	ibm-pc:call:0x21/0x4E	34	over	503-511 set the long-name arrays; "before the DTA fields" is the clear at 512; true around: src/dos/dos_classes.cpp 503-512
+int21	ibm-pc:call:0x21/0x4E	35	over	2533 alone does not show "on success" (the if is 2531); true around: src/dos/dos.cpp 2531-2533
+int21	ibm-pc:call:0x21/0x4E	36	over	2526-2527 show only the error found and tested; the set and return are 2528-2529; true around: src/dos/dos.cpp 2526-2529
+int21	ibm-pc:call:0x21/0x4E	37	over	2525 is the clear; "first" is an order the line does not show; true around: src/dos/dos.cpp 2525-2531
+int21	ibm-pc:call:0x21/0x4E	38	over	531-542 show the copies and the comment; the padding write is 543-544; true around: src/dos/dos_classes.cpp 543-544
+int21	ibm-pc:call:0x21/0x4E	39	over	512 clears the 11 bytes; "before the pattern is written" is 522-526; true around: src/dos/dos_classes.cpp 512-526
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 4	ok	2524 MEM_StrCopy(SegPhys(ds)+reg_dx, name1, DOSNAMEBUF) hands DS:DX to the copy
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 2	ok	2531 hands reg_cx to DOS_FindFirst
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 3	ok	FindFirst is engine in the table; the mask bits are not shown at 1053
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 5	ok	2532 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 6	ok	the DTA fill is FindFirst's (engine)
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 7	ok	2530 and 2536 CALLBACK_SCF(true), one in each error branch
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 8	ok	2528-2529 and 2535 store the error code in AX, one in each error branch
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 9	ok	the attribute filtering is FindFirst's (engine)
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 11	ok	985 calls FindFirst (engine) on the volume-label path; the label rule is inside
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 12	ok	1039-1045 the device branch returns true
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 20	agrees-no	543-548 write name, size, date, time and attr but show none of the offsets the row names; they are include/dos_inc.h 716-725
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 16	agrees-no	515-526 write sdrive, sattr, spname and spext but show none of 00h/01h/0Ch; the struct is include/dos_inc.h 708-712
+int21	ibm-pc:call:0x21/0x43	0	over	"of a named file" (true around: src/dos/dos.cpp 2335) and "a DOS 2 call" (no line gives the version) are not in 2328/2331
+int21	ibm-pc:call:0x21/0x43	P	ok	case 0x43 at 2328 and switch (reg_al) at 2331
+int21	ibm-pc:call:0x21/0x43	1	over	"other than 0 or 1" needs the cases at 2332 and 2345; true around: src/dos/dos.cpp 2331-2357
+int21	ibm-pc:call:0x21/0x43/0x00	1	wrong	line 7206 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x43/0x00	2	ok	7208 "DS:DX -> ASCIZ filename"
+int21	ibm-pc:call:0x21/0x43/0x00	3	ok	7209 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x43/0x00	4	ok	7210 "CX = file attributes"
+int21	ibm-pc:call:0x21/0x43/0x00	5	ok	7212 "CF set on error"
+int21	ibm-pc:call:0x21/0x43/0x00	6	ok	7213 "AX = error code (01h,02h,03h,05h)"
+int21	ibm-pc:call:0x21/0x43/0x00	7	over	2337 alone does not show "on success" (the if is 2335); true around: src/dos/dos.cpp 2335-2337; the list's own line 7211 is in the region shown
+int21	ibm-pc:call:0x21/0x43/0x00	P	ok	case 0x00 at dos.cpp 2332
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 2	ok	2330 MEM_StrCopy(SegPhys(ds)+reg_dx, name1, DOSNAMEBUF)
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 3	ok	2338 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 4	ok	2336 reg_cx=attr_val
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 5	ok	2340 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 6	ok	2341 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x43/0x01	1	wrong	line 7223 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x43/0x01	2	ok	7225 "CX = new file attributes"
+int21	ibm-pc:call:0x21/0x43/0x01	3	ok	7226 "DS:DX -> ASCIZ filename"
+int21	ibm-pc:call:0x21/0x43/0x01	4	ok	7227 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x43/0x01	5	ok	7228 "AX destroyed"
+int21	ibm-pc:call:0x21/0x43/0x01	6	ok	7229 "CF set on error"
+int21	ibm-pc:call:0x21/0x43/0x01	7	ok	7230 "AX = error code (01h,02h,03h,05h)"
+int21	ibm-pc:call:0x21/0x43/0x01	8	ok	7231-7235 "will not change volume label or directory attribute bits ... the directory bit must be cleared to successfully change the other attributes"
+int21	ibm-pc:call:0x21/0x43/0x01	9	ok	7236 the same sentence with its "reportedly" hedge kept
+int21	ibm-pc:call:0x21/0x43/0x01	10	ok	7240-7242 close in sharing-compatibility mode, otherwise a sharing violation critical error
+int21	ibm-pc:call:0x21/0x43/0x01	P	ok	case 0x01 at dos.cpp 2345
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 3	ok	2330 MEM_StrCopy(SegPhys(ds)+reg_dx, name1, DOSNAMEBUF)
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 2	ok	2346 hands reg_cx to DOS_SetFileAttr
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 4	ok	2348 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 5	ok	2347 reg_ax=0x202 /* ax destroyed */
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 6	ok	2350 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 7	ok	2351 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 8	ok	DOS_SetFileAttr is engine; the bit rules are inside it
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 9	ok	DOS_SetFileAttr is engine; closing an open file is inside it
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 10	ok	DOS_SetFileAttr is engine; the sharing error is inside it
+int21	ibm-pc:call:0x21/0x44/0x00	1	wrong	line 4 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x44/0x00	2	ok	6 "BX = handle"
+int21	ibm-pc:call:0x21/0x44/0x00	3	ok	7 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x00	4	ok	8 "DX = device information word"
+int21	ibm-pc:call:0x21/0x44/0x00	5	ok	9 "AX destroyed"
+int21	ibm-pc:call:0x21/0x44/0x00	6	ok	10 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x00	7	ok	11 "AX = error code (01h,05h,06h)"
+int21	ibm-pc:call:0x21/0x44/0x00	8	ok	12-13 "value in DH corresponds to high byte of device driver's attribute word if handle refers to a character device"
+int21	ibm-pc:call:0x21/0x44/0x00	9	ok	22-24 and 26-29 give each bit the sentence lists
+int21	ibm-pc:call:0x21/0x44/0x00	10	ok	30-33 give bits 3, 2, 1 and 0
+int21	ibm-pc:call:0x21/0x44/0x00	11	ok	25 "8 ??? (set by MS-DOS 6.2x KEYB)"
+int21	ibm-pc:call:0x21/0x44/0x00	12	ok	35-37 give bits 15, 14 and 11
+int21	ibm-pc:call:0x21/0x44/0x00	13	ok	38-39 give bit 8, DOS 4 only, INT 24
+int21	ibm-pc:call:0x21/0x44/0x00	14	ok	40-42 give bit 7 clear, bit 6, bits 5-0
+int21	ibm-pc:call:0x21/0x44/0x00	15	ok	case 0x44 at dos.cpp 2361, case 0x00 at dos_ioctl.cpp 652
+int21	ibm-pc:call:0x21/0x44/0x00	16	ok	658-662 hdrive==0xff gives hdrive=2 "defaulting to C:"
+int21	ibm-pc:call:0x21/0x44/0x00	17	over	"answered first" is an order the quotes 2362-2382 do not show; true around: src/dos/dos.cpp 2361-2383
+int21	ibm-pc:call:0x21/0x44/0x00	18	ok	653 tests GetInformation() & Device
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 3	ok	2383-2384 DOS_IOCTL true then CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 4	ok	654-656 the device branch and 664 the block branch, one place of each, both store reg_dx
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 5	ok	666 reg_ax=reg_dx /*Destroyed officially*/
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 6	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 7	ok	2385-2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 9	ok	GetInformation is engine; 654 shows none of the bits
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 10	ok	GetInformation is engine
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 11	ok	GetInformation is engine
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 12	ok	GetInformation is engine
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 13	ok	GetInformation is engine
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 14	ok	GetInformation is engine; the drive bits are ORed in at 664
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 8	ok	654-656 mask the info word and OR in CharacterDevice, so DH is its high byte
+int21	ibm-pc:call:0x21/0x44/0x01	1	wrong	line 45 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x44/0x01	2	ok	47 "BX = handle (must refer to character device)"
+int21	ibm-pc:call:0x21/0x44/0x01	3	ok	47 "must refer to character device"
+int21	ibm-pc:call:0x21/0x44/0x01	4	ok	48 "DX = device information word"
+int21	ibm-pc:call:0x21/0x44/0x01	5	ok	49 "(DH must be zero for DOS version prior to 6.x)"
+int21	ibm-pc:call:0x21/0x44/0x01	6	ok	50 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x01	7	ok	51 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x01	8	ok	52 "AX = error code (01h,05h,06h,0Dh)"
+int21	ibm-pc:call:0x21/0x44/0x01	9	ok	case 0x44 at dos.cpp 2361, case 0x01 at dos_ioctl.cpp 668
+int21	ibm-pc:call:0x21/0x44/0x01	10	over	669-671 show DOSERR_DATA_INVALID, not its value 0x0D (include/dos_inc.h 458); "every" is carried by the whole body 669-671
+int21	ibm-pc:call:0x21/0x44/0x01	11	ok	675 reg_al=(uint8_t)(GetInformation() & 0xff)
+int21	ibm-pc:call:0x21/0x44/0x01	86	over	676-678 show DOSERR_FUNCTION_NUMBER_INVALID, not its value 0x01 (include/dos_inc.h 446)
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 4	ok	674 hands reg_dx to SetInformation
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 6	ok	2383-2384 DOS_IOCTL true then CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 7	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 8	ok	2385-2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x01	unfollowed dosbox-x 3	ok	GetInformation is engine; 673 shows the test but not the device bit
+int21	ibm-pc:call:0x21/0x44/0x06	1	wrong	line 3523 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x44/0x06	2	ok	3525 "BX = file handle"
+int21	ibm-pc:call:0x21/0x44/0x06	3	ok	3526-3529 give AL 00h not ready and FFh ready for a device
+int21	ibm-pc:call:0x21/0x44/0x06	4	ok	3528-3529 give 00h at EOF for a file and FFh ready
+int21	ibm-pc:call:0x21/0x44/0x06	5	ok	3530 "AH may be destroyed"
+int21	ibm-pc:call:0x21/0x44/0x06	6	ok	3531 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x06	7	ok	3532 "AX = error code (01h,05h,06h,0Dh)"
+int21	ibm-pc:call:0x21/0x44/0x06	8	ok	3533 "files may not register as being at EOF if positioned there by AH=42h"
+int21	ibm-pc:call:0x21/0x44/0x06	9	ok	3534-3535 "on a successful return, AH contains either the next character which will be read or 1Ah if at EOF"
+int21	ibm-pc:call:0x21/0x44/0x06	10	ok	case 0x44 at dos.cpp 2361, case 0x06 at dos_ioctl.cpp 706
+int21	ibm-pc:call:0x21/0x44/0x06	12	ok	706-722 is the whole case and no line stores reg_ah; 708, 715 and 717 store AL
+int21	ibm-pc:call:0x21/0x44/0x06	13	vs	the note's own sentence names what happens instead (a file at its end reports EOF, 717): that is differs, not absent, on row 8
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x06	unfollowed dosbox-x 3	ok	GetStatus is engine; 708 shows none of the returned bits
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 6	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 7	ok	2385-2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 4	ok	714-718 store 0xff when old<end and 0x00 otherwise
+int21	ibm-pc:call:0x21/0x44/0x07	1	wrong	line 3542 says "DOS 2+"; the sentence says "a DOS 2 call"
+int21	ibm-pc:call:0x21/0x44/0x07	2	ok	3544 "BX = file handle"
+int21	ibm-pc:call:0x21/0x44/0x07	3	ok	3545-3548 "FFh ready" under Return
+int21	ibm-pc:call:0x21/0x44/0x07	4	ok	3547 "00h not ready"
+int21	ibm-pc:call:0x21/0x44/0x07	5	ok	3549 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x07	6	ok	3550 "AX = error code (01h,05h,06h,0Dh)"
+int21	ibm-pc:call:0x21/0x44/0x07	7	ok	3551-3552 "for DOS 2+, files are always ready for output, even if the disk is full or no media is in the drive"
+int21	ibm-pc:call:0x21/0x44/0x07	8	ok	case 0x44 at dos.cpp 2361, case 0x07 at dos_ioctl.cpp 723
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 3	ok	728-729 log the fake and reg_al=0xff
+int21	ibm-pc:call:0x21/0x44/0x07	unfollowed dosbox-x 4	ok	GetStatus is engine; 724-725 show the call, not what AL becomes
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 5	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 6	ok	2385-2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 7	ok	728-729 stores 0xff for the non-external handle, the "always ready" the row says
+int21	ibm-pc:call:0x21/0x44/0x08	1	wrong	line 3556 says "DOS 3.0+"; the sentence says "a DOS 3.0 call"
+int21	ibm-pc:call:0x21/0x44/0x08	2	ok	3558 "BL = drive number (00h = default, 01h = A:, etc)"
+int21	ibm-pc:call:0x21/0x44/0x08	3	ok	3559 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x08	4	ok	3560 "AX = media type (0000h removable, 0001h fixed)"
+int21	ibm-pc:call:0x21/0x44/0x08	5	ok	3561 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x08	6	ok	3562 "AX = error code (01h,0Fh)"
+int21	ibm-pc:call:0x21/0x44/0x08	7	ok	case 0x44 at dos.cpp 2361, case 0x08 at dos_ioctl.cpp 731
+int21	ibm-pc:call:0x21/0x44/0x08	8	over	740-743 show DOSERR_FUNCTION_NUMBER_INVALID, not its value 0x01 (include/dos_inc.h 446); the rest is in 732-743
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 2	ok	638-640 take the drive from reg_bl
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 3	ok	2383-2384 DOS_IOCTL true then CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 5	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 6	ok	2385-2386 reg_ax=dos.errorcode, after the SetError at dos_ioctl.cpp 737
+int21	ibm-pc:call:0x21/0x44/0x09	1	ok	3571 "INT 21 - DOS 3.1+ - IOCTL - CHECK IF BLOCK DEVICE REMOTE"
+int21	ibm-pc:call:0x21/0x44/0x09	2	ok	3573 "BL = drive number (00h = default, 01h = A:, etc)"
+int21	ibm-pc:call:0x21/0x44/0x09	3	ok	3574 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x09	4	ok	3575-3576 "DX = device attribute word" and "bit 15: drive is SUBSTituted"
+int21	ibm-pc:call:0x21/0x44/0x09	5	ok	3579 "bit 12: drive is remote"
+int21	ibm-pc:call:0x21/0x44/0x09	6	ok	3580 "bit 9: direct I/O not allowed"
+int21	ibm-pc:call:0x21/0x44/0x09	8	ok	3581 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x09	9	ok	3582 "AX = error code (01h,0Fh,15h)"
+int21	ibm-pc:call:0x21/0x44/0x09	10	ok	3583-3586 "on local drives, DX bits not listed above are the attribute word from the device driver header; for remote drives, the other bits appear to be undefined ... prior to 5.0 (they are all cleared in DOS 5+)"
+int21	ibm-pc:call:0x21/0x44/0x09	11	ok	3587-3592 "DX=0800h ... fairly reliable method for detecting Microsoft's RAMDRIVE, though not for other ramdisks ... for Windows95, RAMDRIVE returns DX=4800h"
+int21	ibm-pc:call:0x21/0x44/0x09	12	ok	3593-3596 "sometimes returns AX=0015h ... instead of AX=000Fh ... on the first call; a subsequent call will return the correct error code"
+int21	ibm-pc:call:0x21/0x44/0x09	7	over	755 alone does not show "on success" (the case reaches it on both paths, 746-756); true around: src/dos/dos_ioctl.cpp 746-756
+int21	ibm-pc:call:0x21/0x44/0x09	13	over	747 qualifies the 0x1000 with "drive >= 2"; the sentence gives it to any remote drive
+int21	ibm-pc:call:0x21/0x44/0x09	14	over	"bit 9 is never set" needs the other assignment 0x1000 at 748, not cited; true around: src/dos/dos_ioctl.cpp 747-751
+int21	ibm-pc:call:0x21/0x44/0x09	15	ok	747-751 assign 0x1000 to (drive >= 2 && isRemote) and 0x0802 otherwise, neither from a header
+int21	ibm-pc:call:0x21/0x44/0x09	16	over	"never 0800h" needs the other assignment 0x1000 at 748, not cited; true around: src/dos/dos_ioctl.cpp 747-751
+int21	ibm-pc:call:0x21/0x44/0x09	17	ok	641-643 fail the preamble drive check with DOSERR_INVALID_DRIVE, no drive-not-ready anywhere
+int21	ibm-pc:call:0x21/0x44/0x09	P	ok	case 0x44 at dos.cpp 2361, case 0x09 at dos_ioctl.cpp 746
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 2	ok	638-639 take the drive from reg_bl
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 3	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 5	ok	748 reg_dx=0x1000 // device is remote, bit 12
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 8	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 9	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0A	1	ok	3600 "INT 21 - DOS 3.1+ - IOCTL - CHECK IF HANDLE IS REMOTE"
+int21	ibm-pc:call:0x21/0x44/0x0A	2	ok	3602 "BX = handle"
+int21	ibm-pc:call:0x21/0x44/0x0A	3	ok	3603 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x0A	4	ok	3604-3605 "DX = attribute word (as stored in SFT)" and "bit 15: set if remote"
+int21	ibm-pc:call:0x21/0x44/0x0A	5	ok	3606 "bit 14: date/time not set on close"
+int21	ibm-pc:call:0x21/0x44/0x0A	6	ok	3607 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x0A	7	ok	3608 "AX = error code (01h,06h)"
+int21	ibm-pc:call:0x21/0x44/0x0A	8	over	"always 8000h" and "not the word stored in the SFT" rest on the whole case; true around: src/dos/dos_ioctl.cpp 757-760
+int21	ibm-pc:call:0x21/0x44/0x0A	9	ok	758 fixes DX at 0x8000, whose bit 14 is clear
+int21	ibm-pc:call:0x21/0x44/0x0A	P	ok	case 0x44 at dos.cpp 2361, case 0x0A at dos_ioctl.cpp 757
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 3	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 6	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 7	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0B	1	ok	3616 "INT 21 - DOS 3.1+ - IOCTL - SET SHARING RETRY COUNT"
+int21	ibm-pc:call:0x21/0x44/0x0B	2	ok	3618 "CX = pause between retries (default 1)"
+int21	ibm-pc:call:0x21/0x44/0x0B	3	ok	3619 "DX = number of retries (default 3)"
+int21	ibm-pc:call:0x21/0x44/0x0B	4	ok	3620 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x0B	5	ok	3621 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x0B	6	ok	3622 "AX = error code (01h)"
+int21	ibm-pc:call:0x21/0x44/0x0B	7	ok	3623-3624 "delay is dependent on processor speed (value in CX specifies number of 64K-iteration empty loops to execute)"
+int21	ibm-pc:call:0x21/0x44/0x0B	8	ok	3625 "if DX=0000h on entry, the retry count is left unchanged"
+int21	ibm-pc:call:0x21/0x44/0x0B	9	ok	761-766 is the whole case, never reads reg_cx, and returns true
+int21	ibm-pc:call:0x21/0x44/0x0B	10	ok	761-766 test DX only for zero and store nothing
+int21	ibm-pc:call:0x21/0x44/0x0B	11	ok	762-764 fail on DX=0 with DOSERR_FUNCTION_NUMBER_INVALID
+int21	ibm-pc:call:0x21/0x44/0x0B	12	ok	761-766 hold no loop and no store of a retry count
+int21	ibm-pc:call:0x21/0x44/0x0B	P	ok	case 0x44 at dos.cpp 2361, case 0x0B at dos_ioctl.cpp 761
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 4	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 5	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 6	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0E	1	ok	4324 "INT 21 - DOS 3.2+ - IOCTL - GET LOGICAL DRIVE MAP"
+int21	ibm-pc:call:0x21/0x44/0x0E	2	ok	4326 "BL = drive number (00h=default,01h=A:,etc)"
+int21	ibm-pc:call:0x21/0x44/0x0E	3	ok	4327 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x0E	4	ok	4328 "AX = error code (01h,0Fh)"
+int21	ibm-pc:call:0x21/0x44/0x0E	5	ok	4329 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x0E	6	ok	4330-4331 "AL = 00h block device has only one logical drive assigned" and "1..26 the last letter used to reference the drive"
+int21	ibm-pc:call:0x21/0x44/0x0E	7	over	the sentence gives AL=0 for a drive with one logical drive, but 795-798 fail a removable drive instead; true around: src/dos/dos_ioctl.cpp 795-798
+int21	ibm-pc:call:0x21/0x44/0x0E	8	ok	799 reg_ah=0x07
+int21	ibm-pc:call:0x21/0x44/0x0E	P	ok	case 0x44 at dos.cpp 2361, case 0x0E at dos_ioctl.cpp 791
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 2	ok	638-639 take the drive from reg_bl
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 3	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 4	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 5	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x11	1	ok	4375 "INT 21 - DOS 5+ - IOCTL - QUERY GENERIC IOCTL CAPABILITY (DRIVE)"
+int21	ibm-pc:call:0x21/0x44/0x11	2	ok	4377 "BL = drive number"
+int21	ibm-pc:call:0x21/0x44/0x11	3	ok	4378 "CH = category code"
+int21	ibm-pc:call:0x21/0x44/0x11	4	ok	4379 "CL = function code"
+int21	ibm-pc:call:0x21/0x44/0x11	5	ok	4380 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x11	6	ok	4381 "AX = 0000h specified IOCTL function is supported"
+int21	ibm-pc:call:0x21/0x44/0x11	7	ok	4382 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x11	8	ok	4383 "AL = 01h IOCTL capability not available"
+int21	ibm-pc:call:0x21/0x44/0x11	9	ok	4384-4386 "a program which wishes to use Generic IOCTL calls beyond those in the standard DOS 3.2 set may use this call first"
+int21	ibm-pc:call:0x21/0x44/0x11	10	over	"comes through AX" is dos.cpp 2386 and the values 1 and 5 are include/dos_inc.h 446 and 450, none cited; true around: src/dos/dos.cpp 2385-2387 and include/dos_inc.h 446-450
+int21	ibm-pc:call:0x21/0x44/0x11	P	ok	case 0x44 at dos.cpp 2361, case 0x11 at dos_ioctl.cpp 768
+int21	ibm-pc:call:0x21/0x44/0x11	agrees dosbox-x 2	ok	638-639 take the drive from reg_bl
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 3	ok	the CH=08h path returns DOS_IOCTL_AX440D_CH08 (engine); 780 shows nothing of the category
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 4	ok	the function code is decided inside DOS_IOCTL_AX440D_CH08 (engine)
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 5	ok	the success path is DOS_IOCTL_AX440D_CH08's return (engine); 780 shows no CF
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 6	ok	AX=0 on success is set inside DOS_IOCTL_AX440D_CH08 (engine)
+int21	ibm-pc:call:0x21/0x44/0x11	agrees dosbox-x 7	ok	2385-2387 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x03	1	ok	2598 "INT 21 - DOS 2+ - IOCTL - WRITE TO CHARACTER DEVICE CONTROL CHANNEL"
+int21	ibm-pc:call:0x21/0x44/0x03	2	ok	2600 "BX = file handle referencing character device"
+int21	ibm-pc:call:0x21/0x44/0x03	3	ok	2601 "CX = number of bytes to write"
+int21	ibm-pc:call:0x21/0x44/0x03	4	ok	2602 "DS:DX -> data to write"
+int21	ibm-pc:call:0x21/0x44/0x03	5	ok	2603 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x03	6	ok	2604 "AX = number of bytes actually written"
+int21	ibm-pc:call:0x21/0x44/0x03	7	ok	2605 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x03	8	ok	2606 "AX = error code (01h,05h,06h,0Dh)"
+int21	ibm-pc:call:0x21/0x44/0x03	9	ok	2607-2608 "format of data is driver-specific (also see separate entries below for some specific cases)"
+int21	ibm-pc:call:0x21/0x44/0x03	10	ok	699 hands reg_cx to WriteToControlChannel and 700 stores the returned retcode in AX
+int21	ibm-pc:call:0x21/0x44/0x03	P	ok	case 0x44 at dos.cpp 2361, case 0x03 at dos_ioctl.cpp 694
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 4	ok	697 PhysMake(SegValue(ds),reg_dx) takes DS:DX
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 5	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 6	ok	700 reg_ax=retcode, the count the call fills
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 7	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 8	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x02	1	ok	56 "INT 21 - DOS 2+ - IOCTL - READ FROM CHARACTER DEVICE CONTROL CHANNEL"
+int21	ibm-pc:call:0x21/0x44/0x02	2	ok	58 "BX = file handle referencing character device"
+int21	ibm-pc:call:0x21/0x44/0x02	3	ok	59 "CX = number of bytes to read"
+int21	ibm-pc:call:0x21/0x44/0x02	4	ok	60 "DS:DX -> buffer"
+int21	ibm-pc:call:0x21/0x44/0x02	5	ok	61 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x02	6	ok	62 "AX = number of bytes actually read"
+int21	ibm-pc:call:0x21/0x44/0x02	7	ok	63 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x02	8	ok	64 "AX = error code (01h,05h,06h,0Dh)"
+int21	ibm-pc:call:0x21/0x44/0x02	9	ok	65-66 "format of data is driver-specific (also see separate entries below for some specific cases)"
+int21	ibm-pc:call:0x21/0x44/0x02	P	ok	case 0x44 at dos.cpp 2361, case 0x02 at dos_ioctl.cpp 682
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 2	ok	627 handle=RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 3	ok	687 hands reg_cx to ReadFromControlChannel
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 4	ok	685 PhysMake(SegValue(ds),reg_dx) takes DS:DX
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 5	ok	2384 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 6	ok	688 reg_ax=retcode, the count the call fills
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 7	ok	2387 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 8	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0D	1	ok	3845 "INT 21 - DOS 3.2+ - IOCTL - GENERIC BLOCK DEVICE REQUEST"
+int21	ibm-pc:call:0x21/0x44/0x0D	2	ok	3847 "BL = drive number (00h=default,01h=A:,etc)"
+int21	ibm-pc:call:0x21/0x44/0x0D	3	ok	3848 "CH = category code"
+int21	ibm-pc:call:0x21/0x44/0x0D	4	ok	3849 "CL = minor code (function)"
+int21	ibm-pc:call:0x21/0x44/0x0D	5	ok	3850 "DS:DX -> (DOS) parameter block"
+int21	ibm-pc:call:0x21/0x44/0x0D	6	ok	3851 "SI:DI -> (OS/2 comp box) parameter block"
+int21	ibm-pc:call:0x21/0x44/0x0D	7	ok	3852 "CF set on error"
+int21	ibm-pc:call:0x21/0x44/0x0D	8	ok	3853 "AX = error code (01h,02h,etc.)"
+int21	ibm-pc:call:0x21/0x44/0x0D	9	ok	3854 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x44/0x0D	10	ok	3855 "DS:DX -> data block if CL=60h or CL=61h"
+int21	ibm-pc:call:0x21/0x44/0x0D	11	ok	3856-3857 "DOS 4.01 seems to ignore the high byte of the number of directory entries in the BPB for diskettes"
+int21	ibm-pc:call:0x21/0x44/0x0D	12	ok	3858 "functions 46h and 66h undocumented in DOS 4.x, documented for DOS 5+"
+int21	ibm-pc:call:0x21/0x44/0x0D	13	ok	3862-3863 the sentence keeps the source's "reportedly appear"
+int21	ibm-pc:call:0x21/0x44/0x0D	14	ok	3864-3865 "minor code 60h normally produces no I/O except with AutoMount=1 for DBLSPACE/DRVSPACE"
+int21	ibm-pc:call:0x21/0x44/0x0D	15	ok	3870-3874 give 08h disk drive, 48h FAT32, 00h-7Fh Microsoft, 80h-FFh OEM
+int21	ibm-pc:call:0x21/0x44/0x0D	16	over	"which reads CL from the register itself" is the handler's 779-783 call, not its body; true around: src/dos/dos_ioctl.cpp 30-32 (switch (reg_cl))
+int21	ibm-pc:call:0x21/0x44/0x0D	17	ok	779-788 show CH 08h and 48h only, the else logs and sets FUNCTION_NUMBER_INVALID
+int21	ibm-pc:call:0x21/0x44/0x0D	P	ok	case 0x44 at dos.cpp 2361, case 0x0D at dos_ioctl.cpp 767
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 2	ok	638-639 take the drive from reg_bl
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 3	ok	DOS_IOCTL_AX440D_CH08 is engine; 780 shows nothing of the category
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 5	ok	the parameter block is read inside DOS_IOCTL_AX440D_CH08 (engine)
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 6	ok	SI:DI would be read inside the engine, which the table does not follow
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 7	ok	2385-2387 reg_ax=dos.errorcode and CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 8	ok	2386 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 9	ok	the success path is the engine's return (780)
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 10	ok	the data block for CL=60h/61h is inside the engine
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 11	ok	the BPB handling is inside the engine
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 12	ok	minor codes 46h/66h are handled inside the engine
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 13	ok	PCMCIA handling is inside the engine
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 14	ok	minor code 60h is handled inside the engine
+int21	ibm-pc:call:0x21/0x4B	1	ok	5115 "INT 21 - DOS 2+ - EXEC - LOAD AND/OR EXECUTE PROGRAM"
+int21	ibm-pc:call:0x21/0x4B	2	ok	5117-5122 give AL = type of load with 00h, 01h, 03h and 04h as the sentence says
+int21	ibm-pc:call:0x21/0x4B	3	ok	5123 "DS:DX -> ASCIZ program name (must include extension)"
+int21	ibm-pc:call:0x21/0x4B	4	ok	5124 "ES:BX -> parameter block"
+int21	ibm-pc:call:0x21/0x4B	29	ok	6478-6479 "file handles which are inherited from a parent also inherit sharing and access restrictions"
+int21	ibm-pc:call:0x21/0x4B	5	ok	5125-5127 "CX = mode (subfunction 04h only)" with 0000h zombie and 0001h return code discarded
+int21	ibm-pc:call:0x21/0x4B	6	ok	5128 "CF clear if successful"
+int21	ibm-pc:call:0x21/0x4B	7	ok	5129 "BX,DX destroyed"
+int21	ibm-pc:call:0x21/0x4B	8	ok	5130-5131 "if subfunction 01h, process ID set to new program's PSP; get with INT 21/AH=62h"
+int21	ibm-pc:call:0x21/0x4B	9	ok	5132 "CF set on error"
+int21	ibm-pc:call:0x21/0x4B	10	ok	5133 "AX = error code (01h,02h,05h,08h,0Ah,0Bh)"
+int21	ibm-pc:call:0x21/0x4B	11	ok	5134 "DOS 2.x destroys all registers, including SS:SP"
+int21	ibm-pc:call:0x21/0x4B	12	ok	5135-5137 "under ROM-based DOS, if no disk path characters ... the name is searched for in the ROM module headers ... before searching on disk"
+int21	ibm-pc:call:0x21/0x4B	13	ok	5138-5140 "the calling process must ensure that there is enough unallocated memory available; if necessary, by releasing memory with AH=49h or AH=4Ah"
+int21	ibm-pc:call:0x21/0x4B	14	ok	5141-5142 "the AX value to be passed to the child program is put on top of the child's stack"
+int21	ibm-pc:call:0x21/0x4B	15	ok	5143-5144 "for function 03h, DOS assumes that the overlay is being loaded into memory allocated by the caller"
+int21	ibm-pc:call:0x21/0x4B	16	ok	5145 "function 01h was undocumented prior to the release of DOS 5.0"
+int21	ibm-pc:call:0x21/0x4B	17	ok	5149-5150 "background programs under European MS-DOS 4.0 must use the new executable format"
+int21	ibm-pc:call:0x21/0x4B	18	ok	5151-5155 "ignores the filename extension ... checking the first two bytes ... .EXE header; if not, the file is assumed to be in .COM format ... several formats which are extensions of the original .EXE format"
+int21	ibm-pc:call:0x21/0x4B	19	ok	5156-5162 give AL/AH from the FCBs, CS,DS,ES,SS = PSP segment and SP at the last word of the first 64K
+int21	ibm-pc:call:0x21/0x4B	20	ok	5163-5169 give AL/AH from the FCBs, DS,ES = PSP segment and SS:SP from the header
+int21	ibm-pc:call:0x21/0x4B	21	ok	5170-5179 give AX environment, BX command tail offset, CX automatic data segment size and DS that segment
+int21	ibm-pc:call:0x21/0x4B	22	ok	5191 "DOS 2.00 assumes that DS points at the current program's PSP"
+int21	ibm-pc:call:0x21/0x4B	23	ok	5192-5193 "loads up to 512 bytes too many if the file contains additional data after the actual overlay"
+int21	ibm-pc:call:0x21/0x4B	24	ok	5194-5196 the sentence keeps "is reported"
+int21	ibm-pc:call:0x21/0x4B	25	over	"CX is never read" needs the whole case; true around: src/dos/dos.cpp 2451-2493
+int21	ibm-pc:call:0x21/0x4B	26	ok	2480-2490 are the whole if/else: the success arm calls no SCF, the else calls CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x4B	27	over	"before" (the load at 2480) is outside the quote 2458-2471; true around: src/dos/dos.cpp 2458-2480
+int21	ibm-pc:call:0x21/0x4B	28	ok	2481-2491 store appname and appargs in the success arm and set dos_program_running
+int21	ibm-pc:call:0x21/0x4B	P	ok	case 0x4b at dos.cpp 2451
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 3	ok	2454 MEM_StrCopy(SegPhys(ds)+reg_dx, name1, DOSNAMEBUF)
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 4	ok	2476 DOS_ParamBlock block(SegPhys(es)+reg_bx)
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 2	ok	2480 hands reg_al to DOS_Execute
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 7	ok	DOS_Execute is engine; 2480 shows nothing of BX or DX
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 8	ok	the PSP change is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 9	ok	2489 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 10	ok	2488 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 11	ok	the register destruction is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 12	ok	the ROM header search is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 14	ok	AX on the child's stack is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 16	ok	the version of a subfunction is not shown at 2480; the behaviour goes through DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 17	ok	the background format is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 18	ok	the header check is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 19	ok	the COM start state is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 20	ok	the EXE start state is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 21	ok	the new-executable start state is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 22	ok	the DS assumption is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 23	ok	the overlay load is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 24	ok	the stack corruption is inside DOS_Execute (engine)
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 29	ok	the inheritance is inside DOS_Execute (engine)

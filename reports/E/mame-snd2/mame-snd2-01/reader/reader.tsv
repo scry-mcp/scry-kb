@@ -1,0 +1,133 @@
+ymopm-device	chip:device:ym2151	1	ok	datasheet 24-27 says the sentence
+ymopm-device	chip:device:ym2151	2	ok	datasheet 28-29 says it
+ymopm-device	chip:device:ym2151	3	ok	line 83 in full: flag reads "1" while the write completes, period garbled ("of om 68 bits"); the review print cuts the line
+ymopm-device	chip:device:ym2151	4	ok	line 83 in full: confirm the flag reads "0" before the next datum
+ymopm-device	chip:device:ym2151	5	ok	346-347 IST read mode, 2 bits; 352-353 Timer A FLAG / Timer B FLAG
+ymopm-device	chip:device:ym2151	6	ok	347-349 say it and the garbled tail
+ymopm-device	chip:device:ym2151	7	ok	666-668 say it
+ymopm-device	chip:device:ym2151	8	ok	666 Open drain; 667-668 reads "O" level on request
+ymopm-device	chip:device:ym2151	9	ok	668-669 say it
+ymopm-device	chip:device:ym2151	10	ok	650-652 say it
+ymopm-device	chip:device:ym2151	11	ok	653-655 say it, with AQ=I garble
+ymopm-device	chip:device:ym2151	12	ok	656-657 say it
+ymopm-device	chip:device:ym2151	13	ok	658-659 say it
+ymopm-device	chip:device:ym2151	14	ok	660-663 say it
+ymopm-device	chip:device:ym2151	15	ok	664-665 say it
+ymopm-device	chip:device:ym2151	16	ok	670-672 say it; "O07 level" is OCR damage read as 0, as the chip section line 86 confirms
+ymopm-device	chip:device:ym2151	17	ok	679-681 say it
+ymopm-device	chip:device:ym2151	18	ok	ymfm_opm.cpp 472-473 address write only sets m_address; 495 ymfm_set_busy_end(32*prescale) in the data write; ymfm_mame.h 108 time-based end; 437-440 status read ORs busy
+ymopm-device	chip:device:ym2151	19	ok	ymopm.cpp 31-32, 38-39, 45-46 return while reset low in write/address_w/data_w; 57-62 m_chip.reset() only when state != 0 on a change
+ymopm-device	chip:device:ym2151	20	ok	ymfm_opm.cpp 505-516 is the whole body of ym2151::write: switch on offset&1 only
+ymopm-device	chip:device:ym2151	21	ok	ymfm_opm.cpp 450 result=0xff, 453-455 case 0 logs unexpected read, 461 returns; no official line speaks of a read at A0=0
+ymopm-device	chip:device:ym2151	22	ok	506 and 451 switch (offset & 1)
+ymopm-device	chip:device:ym2151	23	ok	488-491 data>>6 to ymfm_external_write; ymfm_mame.h 132 m_io_write[address&1](data)
+ymopm-device	chip:device:ym2151	agrees mame 5	agrees-no	lines 440 and fm.ipp 1444 return m_status masked; nothing there names the timer A/B bits or ties the two bits to the timers (the set is at fm.ipp 1510-1513, cited by other rows)
+ymopm-device	chip:device:ym2151	agrees mame 6	ok	fm.ipp 1510-1513 timer flags set on expiry; 1540-1546 irq_state and IRQ status bit derived from them
+ymopm-device	chip:device:ym2151	agrees mame 9	ok	opm.cpp 440 and fm.ipp 1444 return the status holding the timer flags set at 1510-1513
+ymopm-device	chip:device:ym2151	agrees mame 7	ok	fm.ipp 1510-1513 timer flags, 1540-1550 irq state change, ymfm_mame.h 99 m_update_irq(ASSERT_LINE)
+ymopm-device	chip:device:ym2151	agrees mame 11	ok	opm.cpp 508-509 case 0 write_address, 473 m_address=data; 512-513 case 1 write_data, 485 m_fm.write
+ymopm-device	chip:device:ym2151	agrees mame 12	ok	opm.cpp 473 and 485 store the written data
+ymopm-device	chip:device:ym2151	agrees mame 13	ok	opm.cpp 457-458 read_status in case 1, 440 returns it
+ymopm-device	chip:device:ym2151	unfollowed mame 16	unfollowed-no	line 416 is the whole body of ym2151::reset; the call goes to fm_engine reset (fm.ipp 1219-1238), which has no external write; the CT write is only at opm.cpp 491, so the cited call is not where the behaviour would go (this is an absent, true around: ymfm_opm.cpp:413-417)
+ym2151	ym2151:register:0x01	1	ok	datasheet 279-282 say it
+ym2151	ym2151:register:0x01	2	ok	datasheet 283-284 say it
+ym2151	ym2151:register:0x01	agrees mame 1	ok	opm.h 176 lfo_reset = bit 1; opm.cpp 203-204 zeroes m_lfo_counter while set
+ym2151	ym2151:register:0x08	1	ok	line 88 in full: 3-bit channel number and 4-bit slot, "1" turns key on, "0" off (the review print cuts the line)
+ym2151	ym2151:register:0x08	2	ok	line 88 in full: SN bits correspond to M1, C1, M2 and C2
+ym2151	ym2151:register:0x08	agrees mame 1	agrees-no	opm.cpp 159-161 decode and fm.ipp 1423, 844 only hand each slot bit to the operator's keyonoff; the store that turns the slot on or off is not cited (true around: ymfm_fm.ipp:519-522 m_keyon_live)
+ym2151	ym2151:register:0x0F	1	ok	datasheet 226-230 say it
+ym2151	ym2151:register:0x0F	2	ok	datasheet 231-232 say it with the D> bit doubt
+ym2151	ym2151:register:0x0F	3	ok	datasheet 236-241 say it
+ym2151	ym2151:register:0x0F	4	ok	opm.h 177 byte(0x0f,0,5)^0x1f
+ym2151	ym2151:register:0x0F	agrees mame 2	ok	opm.h 178 bit 7 noise_enable; fm.ipp 1055-1056 channel 7 operator 3 takes the noise volume
+ym2151	ym2151:register:0x18	1	ok	datasheet 248-251 say it
+ym2151	ym2151:register:0x18	2	ok	datasheet 252-253 say it, Figure 2.16
+ym2151	ym2151:register:0x18	3	ok	opm.cpp 198-199 say it; the document leaves the 8-bit mapping in a figure
+ym2151	ym2151:register:0x18	agrees mame 2	ok	opm.h 188 lfo_rate = byte(0x18,0,8)
+ym2151	ym2151:register:0x19	1	ok	datasheet 267-269 say it
+ym2151	ym2151:register:0x19	2	ok	datasheet 269-272 say it
+ym2151	ym2151:register:0x19	agrees mame 1	ok	opm.cpp 151-152 bit 7 picks 0x19 or 0x1a; opm.h 189-190 7-bit fields
+ym2151	ym2151:register:0x1A	1	ok	opm.cpp 151-152 say it
+ym2151	ym2151:register:0x1A	2	ok	opm.h 190 byte(0x1a,0,7)
+ym2151	ym2151:register:0x1B	1	ok	datasheet line 86 in full says it
+ym2151	ym2151:register:0x1B	2	ok	datasheet line 86 external control output port
+ym2151	ym2151:register:0x1B	3	ok	datasheet line 86 in full: at initial clear the CT terminals read 0
+ym2151	ym2151:register:0x1B	4	ok	datasheet 256-258 say it
+ym2151	ym2151:register:0x1B	unfollowed mame 3	unfollowed-no	opm.cpp 416 is the whole of ym2151::reset and fm_engine reset (fm.ipp 1219-1238) has no external write; the call is not where CT would be reached (an absent, true around: ymfm_opm.cpp:413-417)
+ym2151	ym2151:register:0x1B	agrees mame 1	ok	opm.cpp 491 passes data>>6 (the two top bits) to ymfm_external_write ACCESS_IO
+ym2151	ym2151:register:0x1B	agrees mame 4	ok	opm.h 192 lfo_waveform = byte(0x1b,0,2), used at opm.cpp 218 to index the four waveforms
+ym2151	ym2151:register:0x10	1	ok	datasheet 288-290 say it
+ym2151	ym2151:register:0x10	2	ok	datasheet 290-292 say it
+ym2151	ym2151:register:0x10	3	ok	datasheet 293-294 say it
+ym2151	ym2151:register:0x10	4	ok	datasheet 294-295 say it
+ym2151	ym2151:register:0x10	5	ok	opm.h 179 word(0x10,0,8,0x11,0,2): first byte shifted left by 2, plus low 2 bits of 0x11 (opm.h 227-230)
+ym2151	ym2151:register:0x10	agrees mame 3	ok	opm.h 179 builds the 10-bit value from 0x10 and 0x11
+ym2151	ym2151:register:0x11	1	ok	datasheet 305-308 say it, divisor garbled
+ym2151	ym2151:register:0x11	2	ok	datasheet 301 shows CLKA?
+ym2151	ym2151:register:0x11	agrees mame 1	ok	fm.ipp 1480, 1486 with OPERATORS=32 and DEFAULT_PRESCALE=2 give 64*(1024-NA) clocks
+ym2151	ym2151:register:0x12	1	ok	datasheet 309-310 and 314-317 say it
+ym2151	ym2151:register:0x12	2	ok	datasheet 309-310 say it
+ym2151	ym2151:register:0x12	agrees mame 1	ok	opm.h 180 8-bit value; fm.ipp 1480, 1486 give 16*(256-B)*32*2 = 1024*(256-CLKB) clocks
+ym2151	ym2151:register:0x14	1	ok	datasheet 319-320, 323-324 say it
+ym2151	ym2151:register:0x14	2	ok	datasheet 326-327, 331-332 say it
+ym2151	ym2151:register:0x14	3	ok	datasheet 334-335, 338 say it (Timer B IRQ EN is at 339, outside the quote)
+ym2151	ym2151:register:0x14	4	ok	datasheet 326-327 say it
+ym2151	ym2151:register:0x14	5	ok	datasheet 340-341, 344-345 say it
+ym2151	ym2151:register:0x14	agrees mame 1	ok	opm.h 186-187 load bits; fm.ipp 1587-1588 call update_timer; 1477-1487 starts, 1491-1494 stops
+ym2151	ym2151:register:0x14	agrees mame 2	ok	opm.h 182-183 reset bits; fm.ipp 1578-1582 builds the mask and set_reset_status(0, mask)
+ym2151	ym2151:register:0x14	agrees mame 3	ok	opm.h 184-185 enable bits; fm.ipp 1510-1513 set the flag only when enabled
+ym2151	ym2151:register:0x14	agrees mame 5	ok	opm.h 181 csm bit 7; fm.ipp 1516-1522 keyonoff(0xf, KEYON_CSM) on timer A expiry, all channels (CSM_TRIGGER_MASK = ALL_CHANNELS, opm.h:119)
+ym2151	ym2151:register:0x20..0x27	1	ok	datasheet 140-143 say it
+ym2151	ym2151:register:0x20..0x27	2	ok	datasheet 145-148 say it
+ym2151	ym2151:register:0x20..0x27	3	over	lines 152-153 say "FL level" and 3 bits, not "self-feedback" nor "of the operator" (true around: datasheet:YM2151.raw.txt 151, 140-142)
+ym2151	ym2151:register:0x20..0x27	4	ok	datasheet 355-358 say it
+ym2151	ym2151:register:0x20..0x27	5	ok	datasheet 361-363 say it
+ym2151	ym2151:register:0x20..0x27	6	ok	opm.cpp 88-92 zero fill, 0x20..0x27 = 0xc0, comment "enable output on both channels"
+ym2151	ym2151:register:0x20..0x27	agrees mame 2	ok	opm.h 201 ch_algorithm = 3 bits at 0x20
+ym2151	ym2151:register:0x20..0x27	agrees mame 3	ok	opm.h 200 ch_feedback = 3 bits
+ym2151	ym2151:register:0x20..0x27	agrees mame 5	ok	opm.h 195-197 two output bits, 6 and 7, per channel
+ym2151	ym2151:register:0x28..0x2F	1	ok	datasheet 96-97 say it
+ym2151	ym2151:register:0x28..0x2F	2	ok	datasheet 97-99 say it
+ym2151	ym2151:register:0x28..0x2F	3	ok	datasheet 99-101 say it
+ym2151	ym2151:register:0x28..0x2F	agrees mame 1	ok	opm.h 202 takes 7 bits of 0x28 (the same line also carries the 0x30 fraction)
+ym2151	ym2151:register:0x30..0x37	1	ok	datasheet 105-106 say it
+ym2151	ym2151:register:0x30..0x37	2	ok	datasheet 106-107 say it
+ym2151	ym2151:register:0x30..0x37	agrees mame 1	ok	opm.h 202 takes 6 bits (2-7) of 0x30 (the same line also carries the key code)
+ym2151	ym2151:register:0x38..0x3F	1	ok	datasheet 131-135 say it
+ym2151	ym2151:register:0x38..0x3F	2	ok	datasheet 132-135 say it
+ym2151	ym2151:register:0x38..0x3F	3	ok	datasheet 216-219 say it
+ym2151	ym2151:register:0x38..0x3F	agrees mame 1	ok	opm.h 203 3 bits at 0x38 bit 4
+ym2151	ym2151:register:0x38..0x3F	agrees mame 3	ok	opm.h 204 2 bits at 0x38 bit 0
+ym2151	ym2151:register:0x40..0x5F	1	over	lines 112-113 say "four data set one note", never "operators" (not found around either; line 88 speaks of a 4-bit slot only)
+ym2151	ym2151:register:0x40..0x5F	2	over	lines 119-121 say "four data set one note", never "operators"
+ym2151	ym2151:register:0x40..0x5F	3	over	lines 112 and 119 say "four data set one note"; "each of a note's four operators has its own" is not in them
+ym2151	ym2151:register:0x40..0x5F	agrees mame 1	ok	opm.h 208 4-bit field per operator offset
+ym2151	ym2151:register:0x40..0x5F	agrees mame 2	ok	opm.h 207 3-bit field
+ym2151	ym2151:register:0x60..0x7F	1	over	lines 211-213 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0x60..0x7F	2	ok	datasheet 213-215 say it
+ym2151	ym2151:register:0x60..0x7F	agrees mame 1	ok	opm.h 209 7-bit field
+ym2151	ym2151:register:0x80..0x9F	1	over	lines 167-170 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0x80..0x9F	2	ok	datasheet 168-169 say it
+ym2151	ym2151:register:0x80..0x9F	3	over	lines 198-200 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0x80..0x9F	4	ok	datasheet 204-205 say it
+ym2151	ym2151:register:0x80..0x9F	agrees mame 1	ok	opm.h 211 5-bit field
+ym2151	ym2151:register:0x80..0x9F	agrees mame 3	ok	opm.h 210 2-bit field
+ym2151	ym2151:register:0xA0..0xBF	1	over	lines 174-177 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0xA0..0xBF	2	ok	datasheet 175-176 say it
+ym2151	ym2151:register:0xA0..0xBF	3	ok	datasheet 223-224 say it
+ym2151	ym2151:register:0xA0..0xBF	4	ok	datasheet 224 says it
+ym2151	ym2151:register:0xA0..0xBF	agrees mame 1	ok	opm.h 213 5-bit field
+ym2151	ym2151:register:0xA0..0xBF	agrees mame 3	ok	opm.h 212 bit 7 lfo_am_enable per operator
+ym2151	ym2151:register:0xC0..0xDF	1	over	lines 123-125 say "four data set one note"; "four operators" is not in them
+ym2151	ym2151:register:0xC0..0xDF	2	ok	datasheet 125-126 say it
+ym2151	ym2151:register:0xC0..0xDF	3	over	lines 181-185 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0xC0..0xDF	4	ok	datasheet 182-183 say it
+ym2151	ym2151:register:0xC0..0xDF	agrees mame 1	ok	opm.h 214 2-bit field
+ym2151	ym2151:register:0xC0..0xDF	agrees mame 3	ok	opm.h 215 5-bit field
+ym2151	ym2151:register:0xE0..0xFF	1	over	lines 189-192 say "four data used to set a note"; "four operators" is not in them
+ym2151	ym2151:register:0xE0..0xFF	2	ok	datasheet 192-193 say it
+ym2151	ym2151:register:0xE0..0xFF	3	ok	datasheet 190-191 say it
+ym2151	ym2151:register:0xE0..0xFF	4	over	lines 207-209 say "four data used to set 4 note"; "four operators" is not in them
+ym2151	ym2151:register:0xE0..0xFF	5	ok	opm.cpp 294-296: 15 | ((15+1)&0x10) = 31, then <<5
+ym2151	ym2151:register:0xE0..0xFF	agrees mame 1	ok	opm.h 217 4-bit field
+ym2151	ym2151:register:0xE0..0xFF	agrees mame 4	ok	opm.h 216 4-bit field at bit 4

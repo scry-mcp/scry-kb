@@ -1,0 +1,16 @@
+c140:register:0x00:write: rows 2, quotes 8, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x01:write: rows 2, quotes 8, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x02:write: rows 3, quotes 9, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x03:write: rows 2, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x04:write: rows 3, quotes 10, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x05:write: rows 6, quotes 12, items 18, open 0, owed elsewhere 0, faults 0
+c140:register:0x06:write: rows 3, quotes 8, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x07:write: rows 2, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x08:write: rows 3, quotes 8, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x09:write: rows 2, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x0A:write: rows 3, quotes 7, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x0B:write: rows 2, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+c140:register:0x1F8:write: rows 3, quotes 7, items 2, open 0, owed elsewhere 0, faults 0
+c140:register:0x1FA:write: rows 4, quotes 6, items 5, open 0, owed elsewhere 0, faults 0
+c140:register:0x1FE:write: rows 4, quotes 6, items 13, open 0, owed elsewhere 0, faults 0
+TOTAL entries 15, items 71, open 0, faults 0

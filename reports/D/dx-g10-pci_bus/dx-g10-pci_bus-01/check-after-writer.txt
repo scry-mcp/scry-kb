@@ -1,0 +1,2 @@
+pci_bus rc=0 TOTAL entries 16, items 339, open 0, faults 0
+writer-check rc=0

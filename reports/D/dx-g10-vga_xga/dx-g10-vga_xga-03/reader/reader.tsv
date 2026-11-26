@@ -1,0 +1,72 @@
+vga_xga	vga_xga:register:0x8EE8	1	ok	9021-9022 name DESTX_DIASTP at 8EE8H and the index in bits 15-12; sentence adds nothing.
+vga_xga	vga_xga:register:0x8EE8	2	ok	8693-8695 give BitBLT/PatBLT left-side X and line-draw step; sentence is a subset.
+vga_xga	vga_xga:register:0x8EE8	3	ok	8696-8697 give bits 11-0 destination X and 15-12 reserved.
+vga_xga	vga_xga:register:0x8EE8	4	ok	8702-8703 give bits 13-0 diagonal step constant and 15-14 reserved.
+vga_xga	vga_xga:register:0x8EE8	5	ok	2802 stores val&0x3fff, keeping bits 13-12 that row 3 reserves.
+vga_xga	vga_xga:register:0x8EE8	agrees dosbox-x 2	ok	2802 stores the written value in xga.destx.
+vga_xga	vga_xga:register:0x8EE8	agrees dosbox-x 4	ok	2802 keeps bits 13-0, the diagonal step constant.
+vga_xga	vga_xga:register:0xB2E8	1	ok	8470-8471 name the Color Compare register at B2E8H.
+vga_xga	vga_xga:register:0xB2E8	2	ok	8473-8475 give the compare value and the bit-8 enable; sentence matches.
+vga_xga	vga_xga:register:0xB2E8	3	over	8481-8486 condition the 32-bit form on bit 9 (programmed I/O) and RSF half selection on 32 bpp; the sentence states both unconditionally.
+vga_xga	vga_xga:register:0xB2E8	4	ok	1459-1470 keep 4/8/16 bits by depth and, in 32 bpp, all or one half by control1 0x200/0x10.
+vga_xga	vga_xga:register:0xB2E8	agrees dosbox-x 2	ok	2805 calls XGA_SetDualReg on xga.color_compare, a callee the table marks writes.
+vga_xga	vga_xga:register:0xB6E8	1	ok	8487-8488 give B6E8 background and BAE8 foreground mix.
+vga_xga	vga_xga:register:0xB6E8	2	ok	8505-8512 list the sixteen mix types, 0011 leave and 0111 new.
+vga_xga	vga_xga:register:0xB6E8	agrees dosbox-x 2	ok	2808 and 2811 store the written value in backmix and foremix.
+vga_xga	vga_xga:register:0xBEE8	1	ok	9021-9022 give the index in bits 15-12.
+vga_xga	vga_xga:register:0xBEE8	2	ok	9026-9032 make index 0 MIN_AXIS_PCNT with bits 11-0 the height minus one.
+vga_xga	vga_xga:register:0xBEE8	3	ok	9033-9058 make indices 1-4 the top/left/bottom/right clip limits in bits 11-0.
+vga_xga	vga_xga:register:0xBEE8	4	ok	9059-9060 and 9070-9074 make index 0Ah PIX_CNTL with bits 7-6 selecting the mix register.
+vga_xga	vga_xga:register:0xBEE8	5	ok	9077-9078 name index 0Dh MULT_MISC2.
+vga_xga	vga_xga:register:0xBEE8	6	ok	9097-9098 name index 0Eh MULT_MISC.
+vga_xga	vga_xga:register:0xBEE8	7	ok	9148-9149 name index 0Fh READ_SEL.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 2	ok	317-318 case 0 stores dataval (val&0xfff at 315) in MIPcount.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 3	ok	320-330 cases 1-4 store dataval in scissors y1/x1/y2/x2.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 4	ok	332-333 case 0xa stores dataval in pix_cntl.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 5	ok	335-336 case 0xd stores dataval in control2.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 6	ok	338-339 case 0xe stores dataval in control1.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 7	ok	341-342 case 0xf stores dataval in read_sel.
+vga_xga	vga_xga:register:0xE2E8	1	ok	8685-8686 name PIX_TRANS, write only, at E2E8H.
+vga_xga	vga_xga:register:0xE2E8	2	ok	8688-8689 say all CPU data passes through this register and bits 15-0 are image write data.
+vga_xga	vga_xga:register:0xE2E8	3	ok	2817-2818 clear waitcmd.newline then call XGA_DrawWait; the subject is absent from the official region.
+vga_xga	vga_xga:register:0xE2E8	4	ok	891-895 call imgxferportfunc(val) on ViRGE when the port and function are non-null.
+vga_xga	vga_xga:register:0xE2E8	agrees dosbox-x 2	agrees-no	2818 is only the call: XGA_DrawWait returns without drawing when waitcmd.wait is false (897) and feeds bits 31-16 on dword transfers (962-966), more than the row's bits 15-0.
+vga_xga	vga_xga:register:0x83D4..0x83D5	1	over	5294 names CRT VGA 3D? at 83D0-83Dx; the Trio64V+ and new-MMIO context is not in the line (true around: datasheet:S3-Trio64VPlus.raw.txt 5285-5299).
+vga_xga	vga_xga:register:0x83D4..0x83D5	2	ok	6574-6576 put the index at 3?4H, data at 3?5H, and a word write carries both.
+vga_xga	vga_xga:register:0x83D4..0x83D5	3	ok	6580-6583 load the index with the binary number of the CRTC register to access.
+vga_xga	vga_xga:register:0x83D4..0x83D5	4	ok	6591-6592 make it the data port for the register the address register indexes.
+vga_xga	vga_xga:register:0x83D4..0x83D5	5	ok	2820-2825 pass bytes 0-1 to p3d4/p3d5 and do nothing with 3D6/3D7; no official line speaks of a longer write.
+vga_xga	vga_xga:register:0x83D4..0x83D5	agrees dosbox-x 2	ok	2823-2824 send val&0xff to p3d4 and, for len>=2, val>>8 to p3d5, both writes callees.
+vga_xga	vga_xga:register:0x83D4..0x83D5	agrees dosbox-x 3	ok	2823 hands val&0xff to vga_write_p3d4, a writes callee, as the index.
+vga_xga	vga_xga:register:0x83D4..0x83D5	agrees dosbox-x 4	ok	2824 and 2827 hand the data byte to vga_write_p3d5, a writes callee.
+vga_xga	vga_xga:register:0xA4D4	1	ok	9067-9068 name SRC_BASE at A4D4/A8D4/ACD4.
+vga_xga	vga_xga:register:0xA4D4	2	ok	9074-9077 and 9082 give bits 2-0 reserved, 21-3 source base quadword aligned, 31-22 reserved.
+vga_xga	vga_xga:register:0xA4D4	3	ok	9078-9081 require it for a video-memory source and make it the 0,0 address of off-screen data.
+vga_xga	vga_xga:register:0xA4D4	agrees dosbox-x 2	ok	2839 calls the setter on ViRGE; 227 stores val&0x003FFFF8, bits 21-3.
+vga_xga	vga_xga:register:0xA4D8	1	ok	9083-9084 name DEST_BASE at A4D8/A8D8/ACD8.
+vga_xga	vga_xga:register:0xA4D8	2	ok	9090-9094 and 9097 give bits 21-3 destination base, 2-0 and 31-22 reserved.
+vga_xga	vga_xga:register:0xA4D8	3	ok	9095-9096 make it the 0,0 pixel address, normally the start of video memory.
+vga_xga	vga_xga:register:0xA4D8	agrees dosbox-x 2	ok	2843 calls the setter on ViRGE; 231 stores val&0x003FFFF8, bits 21-3.
+vga_xga	vga_xga:register:0xA4DC	1	ok	9098-9099 name CLIP_L_R at A4DC/A8DC/ACDC.
+vga_xga	vga_xga:register:0xA4DC	2	ok	9106-9111 give bits 10-0 right limit, 26-16 left limit, 15-11 and 31-27 reserved.
+vga_xga	vga_xga:register:0xA4DC	3	ok	9101 requires bit 1 of the Command Set register for effect.
+vga_xga	vga_xga:register:0xA4DC	agrees dosbox-x 2	ok	2847 calls the setter on ViRGE; 282-283 store val&0x07FF in each half.
+vga_xga	vga_xga:register:0xA4E0	1	ok	9113-9114 name CLIP_T_B at A4E0/A8E0/ACE0.
+vga_xga	vga_xga:register:0xA4E0	2	ok	9121-9126 give bits 10-0 bottom limit, 26-16 top limit, 15-11 and 31-27 reserved.
+vga_xga	vga_xga:register:0xA4E0	3	ok	9116 requires bit 1 of the Command Set register for effect.
+vga_xga	vga_xga:register:0xA4E0	agrees dosbox-x 2	ok	2851 calls the setter on ViRGE; 287-288 store val&0x07FF in each half.
+vga_xga	vga_xga:register:0xA4E4	1	ok	9127-9128 name DEST_SRC_STR at A4E4/A8E4/ACE4.
+vga_xga	vga_xga:register:0xA4E4	2	ok	9134-9140 and 9142 give source 11-0 and destination 27-16 strides with bits 2-0 zero, 15-12 and 31-28 reserved.
+vga_xga	vga_xga:register:0xA4E4	agrees dosbox-x 2	ok	2855 calls the setter on ViRGE; 235-236 store val&0x0FF8 for each stride.
+vga_xga	vga_xga:register:0xA4E8	1	ok	9143-9144 name MONO_PAT_0 at A4E8/ACE8.
+vga_xga	vga_xga:register:0xA4E8	2	ok	9146-9147 use the data when Command Set bit 8 sets a mono pattern and hold the first four lines.
+vga_xga	vga_xga:register:0xA4E8	3	ok	9152-9156 make bits 31-0 the low-order half of a 64-bit 8x8 pattern.
+vga_xga	vga_xga:register:0xA4E8	agrees dosbox-x 3	ok	2859 passes (port>>2)&1 and 243 stores the dword at that index; 0xa4e8 gives index 0.
+vga_xga	vga_xga:register:0xA4EC	1	ok	9157-9158 name MONO_PAT_1 at A4EC/ACEC.
+vga_xga	vga_xga:register:0xA4EC	2	ok	9160-9161 use the data when Command Set bit 8 sets a mono pattern and hold the second four lines.
+vga_xga	vga_xga:register:0xA4EC	3	ok	9166-9170 make bits 31-0 the high-order half of a 64-bit 8x8 pattern.
+vga_xga	vga_xga:register:0xA4EC	agrees dosbox-x 3	ok	2859 passes (port>>2)&1 and 243 stores the dword at that index; 0xa4ec gives index 1.
+vga_xga	vga_xga:register:0xA4F0	1	ok	9172-9173 name PAT_BG_CLR at A4F0/ACF0.
+vga_xga	vga_xga:register:0xA4F0	2	ok	9175-9177 use it for a mono pattern's zero bits when bit 8 is set, depth matching bits 4-2.
+vga_xga	vga_xga:register:0xA4F0	3	ok	9182-9190 give DATA1/2/3 in bits 0-23 and 31-24 reserved.
+vga_xga	vga_xga:register:0xA4F0	agrees dosbox-x 3	ok	2863 calls the setter on ViRGE; 247 stores val&0x00FFFFFF, bits 23-0.

@@ -1,0 +1,280 @@
+ports	ibm-pc:port:0x330..0x33F	1	ok	matches rbil61:PORTS.B 2976-2977
+ports	ibm-pc:port:0x330..0x33F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x330..0x33F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x330..0x33F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x330..0x33F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x334..0x337	1	ok	matches rbil61:PORTS.B 2980
+ports	ibm-pc:port:0x334..0x337	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x334..0x337	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x334..0x337	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x334..0x337	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x338..0x33F	1	ok	matches rbil61:PORTS.B 2985-2987
+ports	ibm-pc:port:0x338..0x33F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x338..0x33F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x338..0x33F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x338..0x33F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x340..0x34F	1	ok	matches rbil61:PORTS.B 2988-2989
+ports	ibm-pc:port:0x340..0x34F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x34F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x340..0x34F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x34F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x348..0x357	1	ok	matches rbil61:PORTS.B 3619-3620
+ports	ibm-pc:port:0x348..0x357	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x348..0x357	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x348..0x357	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x348..0x357	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x34C..0x34F	1	over	PORTS.B 3624-3631 gives eight selectable settings, each a pair of 16-port blocks, not eight blocks
+ports	ibm-pc:port:0x34C..0x34F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x34C..0x34F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x34C..0x34F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x34C..0x34F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x35A..0x35B	1	ok	matches rbil61:PORTS.B 3636-3637
+ports	ibm-pc:port:0x35A..0x35B	2	ok	matches rbil61:PORTS.B 3642-3648
+ports	ibm-pc:port:0x35A..0x35B	3	ok	matches rbil61:PORTS.B 3650-3661
+ports	ibm-pc:port:0x35A..0x35B	4	ok	matches rbil61:PORTS.B 3639-3640
+ports	ibm-pc:port:0x35A..0x35B	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x35A..0x35B	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x35A..0x35B	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x360..0x367	1	ok	matches rbil61:PORTS.B 3665-3666
+ports	ibm-pc:port:0x360..0x367	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x360..0x367	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x360..0x367	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x360..0x367	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x360..0x36F	1	ok	matches rbil61:PORTS.B 3667-3668
+ports	ibm-pc:port:0x360..0x36F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x360..0x36F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x360..0x36F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x360..0x36F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x370..0x377	1	ok	matches rbil61:PORTS.B 3774-3779
+ports	ibm-pc:port:0x370..0x377	2	ok	matches rbil61:PORTS.B 3781-3786
+ports	ibm-pc:port:0x370..0x377	3	ok	matches rbil61:PORTS.B 3787-3791
+ports	ibm-pc:port:0x370..0x377	4	ok	matches rbil61:PORTS.B 3785
+ports	ibm-pc:port:0x370..0x377	5	ok	matches rbil61:PORTS.B 3784
+ports	ibm-pc:port:0x370..0x377	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x370..0x377	S	ok	matches dosbox-x:src/hardware/iohandler.cpp 62-66
+ports	ibm-pc:port:0x370..0x377	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x370..0x377	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x340..0x357	1	ok	matches rbil61:PORTS.B 3239-3243
+ports	ibm-pc:port:0x340..0x357	2	ok	matches rbil61:PORTS.B 3245-3246
+ports	ibm-pc:port:0x340..0x357	3	ok	matches rbil61:PORTS.B 3247-3254
+ports	ibm-pc:port:0x340..0x357	4	wrong	PORTS.B 3257-3260: 034C reserved plus 034D/034E/034F not used are four bytes after 034A-034B, not three
+ports	ibm-pc:port:0x340..0x357	5	ok	matches rbil61:PORTS.B 3261-3268
+ports	ibm-pc:port:0x340..0x357	6	ok	matches rbil61:PORTS.B 3261
+ports	ibm-pc:port:0x340..0x357	7	ok	matches rbil61:PORTS.B 3263
+ports	ibm-pc:port:0x340..0x357	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x357	S	ok	matches dosbox-x:src/hardware/iohandler.cpp 62-66
+ports	ibm-pc:port:0x340..0x357	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x357	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x378..0x37A	1	ok	matches rbil61:PORTS.B 3798-3801
+ports	ibm-pc:port:0x378..0x37A	2	ok	matches rbil61:PORTS.B 3803-3805
+ports	ibm-pc:port:0x378..0x37A	3	ok	matches rbil61:PORTS.B 3807
+ports	ibm-pc:port:0x378..0x37A	5	ok	matches rbil61:PORTS.B 3804
+ports	ibm-pc:port:0x378..0x37A	R	over	the quoted 2582-2583 have the 0df return but not the name; PRINTER_readstatus is at printer.cpp 2575 (true around: dosbox-x:src/hardware/parport/printer.cpp:2575-2583)
+ports	ibm-pc:port:0x378..0x37A	P	ok	matches dosbox-x:src/hardware/parport/parport.cpp 243-246
+ports	ibm-pc:port:0x378..0x37A	Q	ok	matches dosbox-x:src/hardware/parport/parport.cpp 243-246
+ports	ibm-pc:port:0x378..0x37F	1	ok	matches rbil61:PORTS.B 3808-3811
+ports	ibm-pc:port:0x378..0x37F	2	ok	matches rbil61:PORTS.B 3814-3818
+ports	ibm-pc:port:0x378..0x37F	3	ok	matches rbil61:PORTS.B 3814-3818
+ports	ibm-pc:port:0x378..0x37F	S	ok	matches dosbox-x:src/hardware/iohandler.cpp 62-66
+ports	ibm-pc:port:0x378..0x37F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x378..0x37F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x37C..0x37F	1	ok	matches rbil61:PORTS.B 3819-3820
+ports	ibm-pc:port:0x37C..0x37F	2	ok	matches rbil61:PORTS.B 3822-3826
+ports	ibm-pc:port:0x37C..0x37F	3	ok	matches rbil61:PORTS.B 3823
+ports	ibm-pc:port:0x37C..0x37F	4	ok	matches rbil61:PORTS.B 3822
+ports	ibm-pc:port:0x37C..0x37F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x37C..0x37F	S	ok	matches dosbox-x:src/hardware/iohandler.cpp 62-66
+ports	ibm-pc:port:0x37C..0x37F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x37C..0x37F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x380..0x38F	1	ok	matches rbil61:PORTS.B 3827-3829
+ports	ibm-pc:port:0x380..0x38F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x380..0x38F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x380..0x38F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x380..0x38F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x384..0x387	1	ok	matches rbil61:PORTS.B 4056-4059
+ports	ibm-pc:port:0x384..0x387	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x384..0x387	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x384..0x387	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x384..0x387	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x388..0x38B	1	ok	matches rbil61:PORTS.B 4157-4158
+ports	ibm-pc:port:0x388..0x38B	R	over	quoted adlib.cpp 1358-1365 stops at the branch; chip[0].Read() and 0xff are at 1366 and 1368 (true around: dosbox-x:src/hardware/adlib.cpp:1366-1369)
+ports	ibm-pc:port:0x388..0x38B	S	over	the quoted 1320 stores reg.normal but nothing shows the even/odd-port split; port&1 is at 1255 and the else arm at 1297 (true around: dosbox-x:src/hardware/adlib.cpp:1255-1270,1297-1321)
+ports	ibm-pc:port:0x388..0x38B	P	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x388..0x38B	Q	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x388..0x38F	1	ok	matches rbil61:PORTS.B 4163-4167
+ports	ibm-pc:port:0x388..0x38F	2	ok	matches rbil61:PORTS.B 4169-4174
+ports	ibm-pc:port:0x388..0x38F	3	ok	matches rbil61:PORTS.B 4175-4180
+ports	ibm-pc:port:0x388..0x38F	4	ok	matches rbil61:PORTS.B 4181-4182
+ports	ibm-pc:port:0x388..0x38F	5	ok	matches rbil61:PORTS.B 4190-4193
+ports	ibm-pc:port:0x388..0x38F	6	ok	matches rbil61:PORTS.B 4178-4180
+ports	ibm-pc:port:0x388..0x38F	7	ok	matches rbil61:PORTS.B 4169-4170
+ports	ibm-pc:port:0x388..0x38F	R	over	quoted 1358-1365 lacks the MODE_OPL3 returns at 1366/1368, and its own 1358-1359 shows 038Bh returning CtrlRead() in OPL3GOLD, so 0FFh is stated without its mode (true around: dosbox-x:src/hardware/adlib.cpp:1366-1369)
+ports	ibm-pc:port:0x388..0x38F	S	over	the quoted 1320 stores reg.normal but nothing shows the even/odd-port split; port&1 is at 1255 and the else arm at 1297 (true around: dosbox-x:src/hardware/adlib.cpp:1255-1270,1297-1321)
+ports	ibm-pc:port:0x388..0x38F	P	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x388..0x38F	Q	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x388..0x38F	X	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x38C..0x38F	1	ok	matches rbil61:PORTS.B 4194-4197
+ports	ibm-pc:port:0x38C..0x38F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x38C..0x38F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x38C..0x38F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x38C..0x38F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x388..0x389	1	ok	matches rbil61:PORTS.B 4060-4063
+ports	ibm-pc:port:0x388..0x389	2	ok	matches rbil61:PORTS.B 4065-4069
+ports	ibm-pc:port:0x388..0x389	3	ok	matches rbil61:PORTS.B 4070-4071
+ports	ibm-pc:port:0x388..0x389	4	ok	matches rbil61:PORTS.B 4072
+ports	ibm-pc:port:0x388..0x389	5	ok	matches rbil61:PORTS.B 4073-4075
+ports	ibm-pc:port:0x388..0x389	6	ok	matches rbil61:PORTS.B 4077-4085
+ports	ibm-pc:port:0x388..0x389	7	ok	matches rbil61:PORTS.B 4086-4095
+ports	ibm-pc:port:0x388..0x389	8	ok	matches rbil61:PORTS.B 4096-4098
+ports	ibm-pc:port:0x388..0x389	9	ok	matches rbil61:PORTS.B 4099-4102
+ports	ibm-pc:port:0x388..0x389	10	ok	matches rbil61:PORTS.B 4103-4111
+ports	ibm-pc:port:0x388..0x389	11	ok	matches rbil61:PORTS.B 4112-4117
+ports	ibm-pc:port:0x388..0x389	12	ok	matches rbil61:PORTS.B 4118-4124
+ports	ibm-pc:port:0x388..0x389	13	ok	matches rbil61:PORTS.B 4125-4133
+ports	ibm-pc:port:0x388..0x389	14	ok	matches rbil61:PORTS.B 4134-4142
+ports	ibm-pc:port:0x388..0x389	15	ok	matches rbil61:PORTS.B 4143-4154
+ports	ibm-pc:port:0x388..0x389	P	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x388..0x389	Q	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x380..0x38C	1	ok	matches rbil61:PORTS.B 3830-3839
+ports	ibm-pc:port:0x380..0x38C	2	ok	matches rbil61:PORTS.B 3840-3843
+ports	ibm-pc:port:0x380..0x38C	3	ok	matches rbil61:PORTS.B 3844-3847
+ports	ibm-pc:port:0x380..0x38C	4	ok	matches rbil61:PORTS.B 3841-3842
+ports	ibm-pc:port:0x380..0x38C	5	ok	matches rbil61:PORTS.B 3854-3857
+ports	ibm-pc:port:0x380..0x38C	6	ok	matches rbil61:PORTS.B 3858-3865
+ports	ibm-pc:port:0x380..0x38C	7	ok	matches rbil61:PORTS.B 3866-3871
+ports	ibm-pc:port:0x380..0x38C	7b	ok	matches rbil61:PORTS.B 3872-3876
+ports	ibm-pc:port:0x380..0x38C	8	ok	matches rbil61:PORTS.B 3866
+ports	ibm-pc:port:0x380..0x38C	9	ok	matches rbil61:PORTS.B 3872
+ports	ibm-pc:port:0x380..0x38C	10	ok	matches rbil61:PORTS.B 3875-3876
+ports	ibm-pc:port:0x380..0x38C	11	ok	matches rbil61:PORTS.B 3878-3888
+ports	ibm-pc:port:0x380..0x38C	12	ok	matches rbil61:PORTS.B 3890-3900
+ports	ibm-pc:port:0x380..0x38C	13	ok	matches rbil61:PORTS.B 3902-3912
+ports	ibm-pc:port:0x380..0x38C	14	ok	matches rbil61:PORTS.B 3914-3921
+ports	ibm-pc:port:0x380..0x38C	15	ok	matches rbil61:PORTS.B 3922-3928
+ports	ibm-pc:port:0x380..0x38C	16	ok	matches rbil61:PORTS.B 3930-3940
+ports	ibm-pc:port:0x380..0x38C	17	ok	matches rbil61:PORTS.B 3942-3953
+ports	ibm-pc:port:0x380..0x38C	18	ok	matches rbil61:PORTS.B 3953-3959
+ports	ibm-pc:port:0x380..0x38C	19	ok	matches rbil61:PORTS.B 3960-3963
+ports	ibm-pc:port:0x380..0x38C	20	ok	matches rbil61:PORTS.B 3964-3974
+ports	ibm-pc:port:0x380..0x38C	21	ok	matches rbil61:PORTS.B 3976-3984
+ports	ibm-pc:port:0x380..0x38C	22	ok	matches rbil61:PORTS.B 3986-3994
+ports	ibm-pc:port:0x380..0x38C	23	ok	matches rbil61:PORTS.B 3996-4005
+ports	ibm-pc:port:0x380..0x38C	24	ok	matches rbil61:PORTS.B 4007-4013
+ports	ibm-pc:port:0x380..0x38C	25	ok	matches rbil61:PORTS.B 4015-4019
+ports	ibm-pc:port:0x380..0x38C	26	ok	matches rbil61:PORTS.B 4021-4025
+ports	ibm-pc:port:0x380..0x38C	27	ok	matches rbil61:PORTS.B 4027-4035
+ports	ibm-pc:port:0x380..0x38C	28	ok	matches rbil61:PORTS.B 4036-4046
+ports	ibm-pc:port:0x380..0x38C	29	ok	matches rbil61:PORTS.B 4047-4055
+ports	ibm-pc:port:0x380..0x38C	R	over	OPL_Read only calls module->PortRead (1447); the branch returns chip[0].Read()/0xff at 1366/1368 are not quoted (true around: dosbox-x:src/hardware/adlib.cpp:1366-1369)
+ports	ibm-pc:port:0x380..0x38C	T	over	the return 0xff for ports 038Ah/038Bh (port&3 != 0) is at 1368 and is not quoted (true around: dosbox-x:src/hardware/adlib.cpp:1368)
+ports	ibm-pc:port:0x380..0x38C	U	ok	matches dosbox-x:src/hardware/iohandler.cpp 62-66
+ports	ibm-pc:port:0x380..0x38C	P	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x380..0x38C	Q	ok	matches dosbox-x:src/hardware/adlib.cpp 1764-1766
+ports	ibm-pc:port:0x380..0x38C	V	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x340..0x35F	1	ok	matches rbil61:PORTS.B 3269-3274
+ports	ibm-pc:port:0x340..0x35F	2	ok	matches rbil61:PORTS.B 3276-3285
+ports	ibm-pc:port:0x340..0x35F	3	ok	matches rbil61:PORTS.B 3286-3290
+ports	ibm-pc:port:0x340..0x35F	4	ok	matches rbil61:PORTS.B 3291-3297
+ports	ibm-pc:port:0x340..0x35F	5	ok	matches rbil61:PORTS.B 3298-3303
+ports	ibm-pc:port:0x340..0x35F	6	ok	matches rbil61:PORTS.B 3304-3310
+ports	ibm-pc:port:0x340..0x35F	7	ok	matches rbil61:PORTS.B 3311-3314
+ports	ibm-pc:port:0x340..0x35F	8	ok	matches rbil61:PORTS.B 3316-3327
+ports	ibm-pc:port:0x340..0x35F	9	ok	matches rbil61:PORTS.B 3329-3339
+ports	ibm-pc:port:0x340..0x35F	10	ok	matches rbil61:PORTS.B 3341-3350
+ports	ibm-pc:port:0x340..0x35F	11	ok	matches rbil61:PORTS.B 3351-3354
+ports	ibm-pc:port:0x340..0x35F	12	ok	matches rbil61:PORTS.B 3356-3367
+ports	ibm-pc:port:0x340..0x35F	13	ok	matches rbil61:PORTS.B 3369-3378
+ports	ibm-pc:port:0x340..0x35F	14	ok	matches rbil61:PORTS.B 3379-3384
+ports	ibm-pc:port:0x340..0x35F	15	ok	matches rbil61:PORTS.B 3386-3396
+ports	ibm-pc:port:0x340..0x35F	16	ok	matches rbil61:PORTS.B 3398-3406
+ports	ibm-pc:port:0x340..0x35F	17	ok	matches rbil61:PORTS.B 3408-3418
+ports	ibm-pc:port:0x340..0x35F	18	ok	matches rbil61:PORTS.B 3422-3433
+ports	ibm-pc:port:0x340..0x35F	19	ok	matches rbil61:PORTS.B 3436-3447
+ports	ibm-pc:port:0x340..0x35F	20	ok	matches rbil61:PORTS.B 3451-3462
+ports	ibm-pc:port:0x340..0x35F	21	ok	matches rbil61:PORTS.B 3465-3474
+ports	ibm-pc:port:0x340..0x35F	22	ok	matches rbil61:PORTS.B 3476-3480
+ports	ibm-pc:port:0x340..0x35F	23	ok	matches rbil61:PORTS.B 3482-3489
+ports	ibm-pc:port:0x340..0x35F	24	ok	matches rbil61:PORTS.B 3491-3497
+ports	ibm-pc:port:0x340..0x35F	25	ok	matches rbil61:PORTS.B 3499-3505
+ports	ibm-pc:port:0x340..0x35F	26	ok	matches rbil61:PORTS.B 3507-3518
+ports	ibm-pc:port:0x340..0x35F	27	ok	matches rbil61:PORTS.B 3521-3532
+ports	ibm-pc:port:0x340..0x35F	28	ok	matches rbil61:PORTS.B 3535-3546
+ports	ibm-pc:port:0x340..0x35F	29	ok	matches rbil61:PORTS.B 3551-3556
+ports	ibm-pc:port:0x340..0x35F	30	ok	matches rbil61:PORTS.B 3558-3568
+ports	ibm-pc:port:0x340..0x35F	31	ok	matches rbil61:PORTS.B 3570-3575
+ports	ibm-pc:port:0x340..0x35F	32	ok	matches rbil61:PORTS.B 3577-3588
+ports	ibm-pc:port:0x340..0x35F	33	ok	matches rbil61:PORTS.B 3593-3604
+ports	ibm-pc:port:0x340..0x35F	34	ok	matches rbil61:PORTS.B 3608-3618
+ports	ibm-pc:port:0x340..0x35F	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x35F	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x340..0x35F	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x340..0x35F	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x330..0x333	1	ok	matches rbil61:PORTS.B 2256-2258
+ports	ibm-pc:port:0x330..0x333	2	ok	matches rbil61:PORTS.B 2259-2270
+ports	ibm-pc:port:0x330..0x333	3	ok	matches rbil61:PORTS.B 2275-2278
+ports	ibm-pc:port:0x330..0x333	4	ok	matches rbil61:PORTS.B 2279-2281
+ports	ibm-pc:port:0x330..0x333	5	ok	matches rbil61:PORTS.B 2283-2292
+ports	ibm-pc:port:0x330..0x333	6	ok	matches rbil61:PORTS.B 2293-2300
+ports	ibm-pc:port:0x330..0x333	7	ok	matches rbil61:PORTS.B 2301-2311
+ports	ibm-pc:port:0x330..0x333	8	ok	matches rbil61:PORTS.B 2313-2319
+ports	ibm-pc:port:0x330..0x333	9	ok	matches rbil61:PORTS.B 2320-2326
+ports	ibm-pc:port:0x330..0x333	10	ok	matches rbil61:PORTS.B 2327-2334
+ports	ibm-pc:port:0x330..0x333	11	ok	matches rbil61:PORTS.B 2336-2343
+ports	ibm-pc:port:0x330..0x333	12	ok	matches rbil61:PORTS.B 2344-2355
+ports	ibm-pc:port:0x330..0x333	13	ok	matches rbil61:PORTS.B 2364-2372
+ports	ibm-pc:port:0x330..0x333	14	ok	matches rbil61:PORTS.B 2373-2384
+ports	ibm-pc:port:0x330..0x333	15	ok	matches rbil61:PORTS.B 2385-2390
+ports	ibm-pc:port:0x330..0x333	16	ok	matches rbil61:PORTS.B 2391-2397
+ports	ibm-pc:port:0x330..0x333	17	ok	matches rbil61:PORTS.B 2398-2409
+ports	ibm-pc:port:0x330..0x333	18	ok	matches rbil61:PORTS.B 2410-2421
+ports	ibm-pc:port:0x330..0x333	19	ok	matches rbil61:PORTS.B 2422-2427
+ports	ibm-pc:port:0x330..0x333	20	ok	matches rbil61:PORTS.B 2428-2438
+ports	ibm-pc:port:0x330..0x333	21	over	PORTS.B 2449 gives FFh 2.2 Mb/s only; '2.2 or 3.3' belongs to 2594 (true around: rbil61:PORTS.B:2594)
+ports	ibm-pc:port:0x330..0x333	22	ok	matches rbil61:PORTS.B 2450-2459
+ports	ibm-pc:port:0x330..0x333	23	ok	matches rbil61:PORTS.B 2460-2471
+ports	ibm-pc:port:0x330..0x333	24	ok	matches rbil61:PORTS.B 2472-2483
+ports	ibm-pc:port:0x330..0x333	25	ok	matches rbil61:PORTS.B 2484-2495
+ports	ibm-pc:port:0x330..0x333	26	ok	matches rbil61:PORTS.B 2496-2507
+ports	ibm-pc:port:0x330..0x333	27	ok	matches rbil61:PORTS.B 2508-2519
+ports	ibm-pc:port:0x330..0x333	28	ok	matches rbil61:PORTS.B 2520-2531
+ports	ibm-pc:port:0x330..0x333	29	ok	matches rbil61:PORTS.B 2532-2543
+ports	ibm-pc:port:0x330..0x333	30	ok	matches rbil61:PORTS.B 2544-2554
+ports	ibm-pc:port:0x330..0x333	31	ok	matches rbil61:PORTS.B 2555-2564
+ports	ibm-pc:port:0x330..0x333	32	ok	matches rbil61:PORTS.B 2565-2574
+ports	ibm-pc:port:0x330..0x333	33	ok	matches rbil61:PORTS.B 2575-2578
+ports	ibm-pc:port:0x330..0x333	34	ok	matches rbil61:PORTS.B 2580-2591
+ports	ibm-pc:port:0x330..0x333	35	ok	matches rbil61:PORTS.B 2592-2595
+ports	ibm-pc:port:0x330..0x333	36	ok	matches rbil61:PORTS.B 2597-2608
+ports	ibm-pc:port:0x330..0x333	37	ok	matches rbil61:PORTS.B 2609-2620
+ports	ibm-pc:port:0x330..0x333	38	ok	matches rbil61:PORTS.B 2623-2634
+ports	ibm-pc:port:0x330..0x333	39	ok	matches rbil61:PORTS.B 2636-2643
+ports	ibm-pc:port:0x330..0x333	40	ok	matches rbil61:PORTS.B 2648-2659
+ports	ibm-pc:port:0x330..0x333	41	ok	matches rbil61:PORTS.B 2660-2671
+ports	ibm-pc:port:0x330..0x333	42	ok	matches rbil61:PORTS.B 2675-2683
+ports	ibm-pc:port:0x330..0x333	43	ok	matches rbil61:PORTS.B 2685-2691
+ports	ibm-pc:port:0x330..0x333	44	ok	matches rbil61:PORTS.B 2693-2704
+ports	ibm-pc:port:0x330..0x333	45	ok	matches rbil61:PORTS.B 2706-2712
+ports	ibm-pc:port:0x330..0x333	46	ok	matches rbil61:PORTS.B 2714-2725
+ports	ibm-pc:port:0x330..0x333	47	ok	matches rbil61:PORTS.B 2726-2734
+ports	ibm-pc:port:0x330..0x333	48	ok	matches rbil61:PORTS.B 2736-2741
+ports	ibm-pc:port:0x330..0x333	49	ok	matches rbil61:PORTS.B 2743-2748
+ports	ibm-pc:port:0x330..0x333	50	ok	matches rbil61:PORTS.B 2750-2761
+ports	ibm-pc:port:0x330..0x333	51	ok	matches rbil61:PORTS.B 2762-2765
+ports	ibm-pc:port:0x330..0x333	52	ok	matches rbil61:PORTS.B 2767-2774
+ports	ibm-pc:port:0x330..0x333	53	ok	matches rbil61:PORTS.B 2776-2787
+ports	ibm-pc:port:0x330..0x333	54	ok	matches rbil61:PORTS.B 2788-2799
+ports	ibm-pc:port:0x330..0x333	55	ok	matches rbil61:PORTS.B 2800-2811
+ports	ibm-pc:port:0x330..0x333	56	ok	matches rbil61:PORTS.B 2812-2823
+ports	ibm-pc:port:0x330..0x333	57	ok	matches rbil61:PORTS.B 2824-2835
+ports	ibm-pc:port:0x330..0x333	58	ok	matches rbil61:PORTS.B 2872-2883
+ports	ibm-pc:port:0x330..0x333	59	ok	matches rbil61:PORTS.B 2896-2907
+ports	ibm-pc:port:0x330..0x333	60	ok	matches rbil61:PORTS.B 2910-2919
+ports	ibm-pc:port:0x330..0x333	61	ok	matches rbil61:PORTS.B 2921-2931
+ports	ibm-pc:port:0x330..0x333	62	ok	matches rbil61:PORTS.B 2932-2943
+ports	ibm-pc:port:0x330..0x333	63	ok	matches rbil61:PORTS.B 2944-2954
+ports	ibm-pc:port:0x330..0x333	64	ok	matches rbil61:PORTS.B 2957-2965
+ports	ibm-pc:port:0x330..0x333	65	ok	matches rbil61:PORTS.B 2967-2975
+ports	ibm-pc:port:0x330..0x333	R	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x330..0x333	S	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body
+ports	ibm-pc:port:0x330..0x333	P	ok	iohandler.cpp 58-60,239,533: an unanswered one-byte read returns ~0, cut to 0xFF
+ports	ibm-pc:port:0x330..0x333	Q	ok	iohandler.cpp 62-66,298: an unanswered write reaches an empty body

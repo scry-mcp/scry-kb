@@ -1,0 +1,12 @@
+kbc8042	kbc8042:register:0x61	1	ok	7001 and 7003 name 0061 as KB controller port B read and written; 7002/7004 give the 8255 compatibility
+kbc8042	kbc8042:register:0x61	2	ok	7235-7240 give bit 7 IRQ1 reset pulse, 3 channel and 2 RAM parity disable, 1 speaker data enable, 0 timer 2 gate
+kbc8042	kbc8042:register:0x61	3	ok	7245-7252 give the eight read bits exactly as the sentence lists them
+kbc8042	kbc8042:register:0x61	101	ok	whole write_p61 (742-748): bit 0 gates timer 2, bits 0/1 set the speaker, no other bit is read; the !IS_PC98_ARCH guard never fires because 0x61 is only registered when not PC-98 (keyboard.cpp:2928-2934)
+kbc8042	kbc8042:register:0x61	102	over	quote 726-737 shows fmod over 0.030 but neither its unit nor a frequency; "33 kHz" needs the millisecond tick (true around: include/pic.h:72-74 and src/hardware/pic.cpp:921)
+kbc8042	kbc8042:register:0x61	103	over	line 2125 alone gives only port_61_data = latchOutPortC&8 ? 0 : 3; "port C handler" and "inhibits the speaker" come from outPortC at 2123 and the comment at 2126 (true around: src/hardware/keyboard.cpp:2123-2127)
+tandy-palette	tandy:register:0x10..0x1F:write	1	ok	834-838: the Palette mask MUX switches between incoming RGBI data and the palette address register and lets any input RGBI bit be set to zero
+tandy-palette	tandy:register:0x10..0x1F:write	2	ok	835-837: during a CPU write the address register selects one of the 16 Palette locations
+tandy-palette	tandy:register:0x10..0x1F:write	3	ok	839-841: the 16 colors can be remapped in any desired organization and normally map 1:1 for PC compatibility
+tandy-palette	tandy:register:0x10..0x1F:write	4	ok	993-994: under the 0x10-0x1F arm the value is stored as val&0xf at palette[reg_index-0x10]
+tandy-palette	tandy:register:0x10..0x1F:write	5	ok	992-997: an index whose high nibble is not 0x10 takes the else and only logs "Unhandled Write", storing nothing
+tandy-palette	tandy:register:0x10..0x1F:write	agrees dosbox-x 2	ok	993-995: the 0x10..0x1F index picks the palette slot reg_index-0x10 and the written value is stored there

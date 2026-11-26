@@ -1,0 +1,1 @@
+pokey rc=0 TOTAL entries 15, items 580, open 0, faults 0

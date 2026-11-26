@@ -1,0 +1,11 @@
+gameblaster:register:0x00: rows 3, quotes 3, items 15, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x01: rows 3, quotes 3, items 8, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x02: rows 3, quotes 3, items 31, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x03: rows 2, quotes 2, items 16, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x04: rows 2, quotes 5, items 3, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x06: rows 2, quotes 4, items 4, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x07: rows 2, quotes 4, items 3, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x0A: rows 3, quotes 6, items 4, open 0, owed elsewhere 0, faults 0
+gameblaster:register:0x0B: rows 3, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+official: official lines 16, owned by an entry 16, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 9, items 87, open 0, faults 0

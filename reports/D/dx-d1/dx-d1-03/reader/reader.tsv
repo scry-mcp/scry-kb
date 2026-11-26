@@ -1,0 +1,168 @@
+keys	keys:input:0	1	ok	INTERRUP.A:663 reads '0 )' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:0	2	ok	INTERRUP.A:663 gives 0Bh for '0 )'
+keys	keys:input:0	101	ok	keyboard.cpp:1639 sets ret=11 (=0x0B); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:0	agrees dosbox-x 2	ok	keyboard.cpp:1639 ret=11=0x0B, the row's make code
+keys	keys:input:0	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:0	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:1	1	ok	INTERRUP.A:654 reads '1 !' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:1	2	ok	INTERRUP.A:654 gives 02h for '1 !'
+keys	keys:input:1	101	ok	keyboard.cpp:1630 sets ret=2 (=0x02); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:1	agrees dosbox-x 2	ok	keyboard.cpp:1630 ret=2=0x02, the row's make code
+keys	keys:input:1	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:1	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:2	1	ok	INTERRUP.A:655 reads '2 @' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:2	2	ok	INTERRUP.A:655 gives 03h for '2 @'
+keys	keys:input:2	101	ok	keyboard.cpp:1631 sets ret=3 (=0x03); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:2	agrees dosbox-x 2	ok	keyboard.cpp:1631 ret=3=0x03, the row's make code
+keys	keys:input:2	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:2	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:3	1	ok	INTERRUP.A:656 reads '3 #' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:3	2	ok	INTERRUP.A:656 gives 04h for '3 #'
+keys	keys:input:3	101	ok	keyboard.cpp:1632 sets ret=4 (=0x04); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:3	agrees dosbox-x 2	ok	keyboard.cpp:1632 ret=4=0x04, the row's make code
+keys	keys:input:3	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:3	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:4	1	ok	INTERRUP.A:657 reads '4 $' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:4	2	ok	INTERRUP.A:657 gives 05h for '4 $'
+keys	keys:input:4	101	ok	keyboard.cpp:1633 sets ret=5 (=0x05); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:4	agrees dosbox-x 2	ok	keyboard.cpp:1633 ret=5=0x05, the row's make code
+keys	keys:input:4	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:4	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:5	1	ok	INTERRUP.A:658 reads '5 %' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:5	2	ok	INTERRUP.A:658 gives 06h for '5 %'
+keys	keys:input:5	101	ok	keyboard.cpp:1634 sets ret=6 (=0x06); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:5	agrees dosbox-x 2	ok	keyboard.cpp:1634 ret=6=0x06, the row's make code
+keys	keys:input:5	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:5	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:6	1	ok	INTERRUP.A:659 reads '6 ^' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:6	2	ok	INTERRUP.A:659 gives 07h for '6 ^'
+keys	keys:input:6	101	ok	keyboard.cpp:1635 sets ret=7 (=0x07); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:6	agrees dosbox-x 2	ok	keyboard.cpp:1635 ret=7=0x07, the row's make code
+keys	keys:input:6	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:6	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:7	1	ok	INTERRUP.A:660 reads '7 &' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:7	2	ok	INTERRUP.A:660 gives 08h for '7 &'
+keys	keys:input:7	101	ok	keyboard.cpp:1636 sets ret=8 (=0x08); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:7	agrees dosbox-x 2	ok	keyboard.cpp:1636 ret=8=0x08, the row's make code
+keys	keys:input:7	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:7	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:8	1	ok	INTERRUP.A:661 reads '8 *' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:8	2	ok	INTERRUP.A:661 gives 09h for '8 *'
+keys	keys:input:8	101	ok	keyboard.cpp:1637 sets ret=9 (=0x09); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:8	agrees dosbox-x 2	ok	keyboard.cpp:1637 ret=9=0x09, the row's make code
+keys	keys:input:8	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:8	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:9	1	ok	INTERRUP.A:662 reads '9 (' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:9	2	ok	INTERRUP.A:662 gives 0Ah for '9 ('
+keys	keys:input:9	101	ok	keyboard.cpp:1638 sets ret=10 (=0x0A); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:9	agrees dosbox-x 2	ok	keyboard.cpp:1638 ret=10=0x0A, the row's make code
+keys	keys:input:9	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:9	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:a	1	ok	INTERRUP.A:682 reads 'A' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:a	2	ok	INTERRUP.A:682 gives 1Eh for 'A'
+keys	keys:input:a	101	ok	keyboard.cpp:1667 sets ret=30 (=0x1E); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:a	agrees dosbox-x 2	ok	keyboard.cpp:1667 ret=30=0x1E, the row's make code
+keys	keys:input:a	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:a	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:b	1	ok	INTERRUP.A:700 reads 'B' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:b	2	ok	INTERRUP.A:700 gives 30h for 'B'
+keys	keys:input:b	101	ok	keyboard.cpp:1690 sets ret=48 (=0x30); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:b	agrees dosbox-x 2	ok	keyboard.cpp:1690 ret=48=0x30, the row's make code
+keys	keys:input:b	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:b	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:backslash	1	ok	INTERRUP.A:695 reads '\ |' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:backslash	2	ok	INTERRUP.A:695 gives 2Bh for '\ |'
+keys	keys:input:backslash	101	ok	keyboard.cpp:1685 sets ret=43 (=0x2B); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:backslash	agrees dosbox-x 2	ok	keyboard.cpp:1685 ret=43=0x2B, the row's make code
+keys	keys:input:backslash	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:backslash	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:backspace	1	ok	INTERRUP.A:666 reads 'Backspace' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:backspace	2	ok	INTERRUP.A:666 gives 0Eh for 'Backspace'
+keys	keys:input:backspace	101	ok	keyboard.cpp:1645 sets ret=14 (=0x0E); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:backspace	agrees dosbox-x 2	ok	keyboard.cpp:1645 ret=14=0x0E, the row's make code
+keys	keys:input:backspace	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:backspace	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:c	1	ok	INTERRUP.A:698 reads 'C' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:c	2	ok	INTERRUP.A:698 gives 2Eh for 'C'
+keys	keys:input:c	101	ok	keyboard.cpp:1688 sets ret=46 (=0x2E); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:c	agrees dosbox-x 2	ok	keyboard.cpp:1688 ret=46=0x2E, the row's make code
+keys	keys:input:c	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:c	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:capslock	1	ok	INTERRUP.A:662 reads 'CapsLock' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:capslock	2	ok	INTERRUP.A:662 gives 3Ah for 'CapsLock'
+keys	keys:input:capslock	101	ok	keyboard.cpp:1707 sets ret=58 (=0x3A); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:capslock	agrees dosbox-x 2	ok	keyboard.cpp:1707 ret=58=0x3A, the row's make code
+keys	keys:input:capslock	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:capslock	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:comma	1	ok	INTERRUP.A:655 reads ', <' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:comma	2	ok	INTERRUP.A:655 gives 33h for ', <'
+keys	keys:input:comma	101	ok	keyboard.cpp:1694 sets ret=51 (=0x33); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:comma	agrees dosbox-x 2	ok	keyboard.cpp:1694 ret=51=0x33, the row's make code
+keys	keys:input:comma	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:comma	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:d	1	ok	INTERRUP.A:684 reads 'D' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:d	2	ok	INTERRUP.A:684 gives 20h for 'D'
+keys	keys:input:d	101	ok	keyboard.cpp:1669 sets ret=32 (=0x20); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:d	agrees dosbox-x 2	ok	keyboard.cpp:1669 ret=32=0x20, the row's make code
+keys	keys:input:d	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:d	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:delete	1	ok	INTERRUP.A:687 reads 'Del' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:delete	2	ok	INTERRUP.A:687 gives 53h for 'Del'
+keys	keys:input:delete	101	ok	keyboard.cpp:1776 sets extend=true,ret=83 (=0x53); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1; 1879-1880 buffers 0xe0 before ret
+keys	keys:input:delete	agrees dosbox-x 2	ok	keyboard.cpp:1776 ret=83=0x53; the extend flag at the same line is stated in the place note
+keys	keys:input:delete	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:delete	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:down	1	ok	INTERRUP.A:684 reads 'DownArrow' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:down	2	ok	INTERRUP.A:684 gives 50h for 'DownArrow'
+keys	keys:input:down	101	ok	keyboard.cpp:1773 sets extend=true,ret=80 (=0x50); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1; 1879-1880 buffers 0xe0 before ret
+keys	keys:input:down	agrees dosbox-x 2	ok	keyboard.cpp:1773 ret=80=0x50; the extend flag at the same line is stated in the place note
+keys	keys:input:down	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:down	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:e	1	ok	INTERRUP.A:670 reads 'E' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:e	2	ok	INTERRUP.A:670 gives 12h for 'E'
+keys	keys:input:e	101	ok	keyboard.cpp:1650 sets ret=18 (=0x12); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:e	agrees dosbox-x 2	ok	keyboard.cpp:1650 ret=18=0x12, the row's make code
+keys	keys:input:e	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:e	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:end	1	ok	INTERRUP.A:683 reads 'End' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:end	2	ok	INTERRUP.A:683 gives 4Fh for 'End'
+keys	keys:input:end	101	ok	keyboard.cpp:1772 sets extend=true,ret=79 (=0x4F); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1; 1879-1880 buffers 0xe0 before ret
+keys	keys:input:end	agrees dosbox-x 2	ok	keyboard.cpp:1772 ret=79=0x4F; the extend flag at the same line is stated in the place note
+keys	keys:input:end	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:end	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:enter	1	ok	INTERRUP.A:680 reads 'Enter' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:enter	2	ok	INTERRUP.A:680 gives 1Ch for 'Enter'
+keys	keys:input:enter	101	ok	keyboard.cpp:1661 sets ret=28 (=0x1C); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:enter	agrees dosbox-x 2	ok	keyboard.cpp:1661 ret=28=0x1C, the row's make code
+keys	keys:input:enter	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:enter	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:equals	1	ok	INTERRUP.A:665 reads '= +' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:equals	2	ok	INTERRUP.A:665 gives 0Dh for '= +'
+keys	keys:input:equals	101	ok	keyboard.cpp:1642 sets ret=13 (=0x0D); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:equals	agrees dosbox-x 2	ok	keyboard.cpp:1642 ret=13=0x0D, the row's make code
+keys	keys:input:equals	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:equals	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:esc	1	ok	INTERRUP.A:653 reads 'Esc' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:esc	2	ok	INTERRUP.A:653 gives 01h for 'Esc'
+keys	keys:input:esc	101	ok	keyboard.cpp:1629 sets ret=1 (=0x01); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:esc	agrees dosbox-x 2	ok	keyboard.cpp:1629 ret=1=0x01, the row's make code
+keys	keys:input:esc	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:esc	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:escape	1	ok	INTERRUP.A:653 reads 'Esc' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:escape	2	ok	INTERRUP.A:653 gives 01h for 'Esc'
+keys	keys:input:escape	101	ok	keyboard.cpp:1629 sets ret=1 (=0x01); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:escape	agrees dosbox-x 2	ok	keyboard.cpp:1629 ret=1=0x01, the row's make code
+keys	keys:input:escape	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:escape	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:f	1	ok	INTERRUP.A:685 reads 'F' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:f	2	ok	INTERRUP.A:685 gives 21h for 'F'
+keys	keys:input:f	101	ok	keyboard.cpp:1670 sets ret=33 (=0x21); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:f	agrees dosbox-x 2	ok	keyboard.cpp:1670 ret=33=0x21, the row's make code
+keys	keys:input:f	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:f	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour
+keys	keys:input:f1	1	ok	INTERRUP.A:663 reads 'F1' in Table 00006, the make/break scan code table (651-652)
+keys	keys:input:f1	2	ok	INTERRUP.A:663 gives 3Bh for 'F1'
+keys	keys:input:f1	101	ok	keyboard.cpp:1709 sets ret=59 (=0x3B); 1917-1924 calls KEYBOARD_AddKey1 on cb_xlat or scanset 1
+keys	keys:input:f1	agrees dosbox-x 2	ok	keyboard.cpp:1709 ret=59=0x3B, the row's make code
+keys	keys:input:f1	key 1616	ok	switch (keytype) is the key decode of KEYBOARD_AddKey1, holding the entry's case line
+keys	keys:input:f1	structure 1606-1607	ok	the function's early exit on keyb.reset, holding none of the row's behaviour

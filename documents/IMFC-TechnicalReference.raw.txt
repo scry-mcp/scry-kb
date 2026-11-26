@@ -1,0 +1,4341 @@
+o
+=
+=]
+oo
+=
+Cc
+2
+o
+=T1
+= er
+<j
+=
+m
+75X1048
+SA23-1035 84X0917First Edition (March 1987)
+The following paragraph does not apply to the United Kingdom or any
+country where such provisions are inconsistent with local law:
+INTERNATIONAL BUSINESS MACHINES CORPORATION PROVIDES THIS
+PUBLICATION “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER
+EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR
+PURPOSE. Some states do not allow disclaimer of express or implied warranties
+in certain transactions, therefore, this statement may not apply to you.
+This publication could include technical inaccuracies or typographical errors.
+Changes are periodically made to the information herein; these changes will be
+incorporated in new editions of the publication. IBM may make improvements
+and/or changes in the product(s) and/or the program(s) described in this
+publication at any time.
+It is possible that this publication may contain reference to, or information about,
+IBM products (machines and programs), programming, or services that are not
+announced in your country. Such references or information must not be construed
+to mean that IBM intends to announce such IBM products, programming, or
+services in your country.
+Requests for copies of this publication and for technical information about IBM
+products should be made to your IBM Authorized Dealer or your IBM Marketing
+Representative.
+© Copyright International Business Machines Corporation 1987. All rights
+reserved.Preface
+The IBM PC Music Feature Technical Reference
+describes the hardware design and provides
+interface information for the IBM PC Music
+Feature. It also contains information about the
+basic input/output system and programming
+support.
+The information in this manual is both
+descriptive and reference-oriented. It is intended
+for hardware and software designers,
+programmers, engineers, and other people who
+need to understand the design and operation of
+the IBM PC Music Feature. These users should
+be familiar with the following:
+e The IBM system in which the music card is
+installed
+e MIDI data streams and messages
+e The generation of synthesized voices
+e The concepts of computer architecture and
+programming.
+Suggested Reading
+Musical Instrument Digital Interface
+Specification 1.0, International MIDI
+Association, 11857 Hartsook Street, North
+Hollywood, California 91607.
+Preface iliiv Technical ReferenceContents
+Chapter 1. Product and Functional
+DesGription. «seas canes needsace«&s 1-1
+Product Description «iscscaccevanas 1-1
+Product Technical Specifications ..... 1-3
+Functional Description ............ 1-3
+THRE Mege .2ecasnoneees cue’ s 1-8
+MUSIC Mode 2.4.2 .es0wew neces 1-4
+Voice Memory ............-446- 1-6
+Configuration Memory ......... 1-7
+Chapter 2. Input/Output (I/O)
+SpPeciMiCalions 52 cs kv vic vae ane ow a 2-1
+HO Register Map ....0sas2000005 6% 2-1
+Parallel Interface Unit (PIU) ........ 2-2
+Pore @(PIDO) 22 uses es oes a wae'd 2-3
+Perl liPie +6 ks 6se ve ven ee 08 & 2-4
+Pore 2 tPIW2) casckedeeeeéaaeee 2-6
+PIU Command Register ......... 2-8
+Programmable Interval Timer (PIT) ... 2-8
+Counter 0 (CNTRO) ..isssnesvaa 2-9
+Counter 1(CNTRI) ...2..2:4s4% 2-9
+Counter 2 (CNTR2) ........... 2-10
+Timer Control Word Register
+CUGWH) scecescaes seen oews 2-10
+Total Control Register (TCR) ....... 2-12
+Total Status Register (TSR) ........ 2-14
+Interrupt Information .... 4%. 452454 2-15
+Chapter 3. Communication Protocol
+Between the System and Music Card 3-1
+Music Card Messages ............-.- 3-3
+Error Messages ..........-.+55 3-3
+Command Messages ..........-. 3-4
+Status Request Messages ........ 3-5
+MID] Messages .4sseeucaeeeiowo es 3-5
+TAG ¢é einen arose ds arouse tess 3
+Contents VChannel Messages ............. 3-7
+System Messages .............. 3-8
+Undefined Messages .......... 3-10
+Active Sensing Code .......... 3-10
+Processing System Exclusive
+MIGOHURES aie beers ee REGS wo DS 3-11
+CHAIN Mode .2i.c60ssaaaenes 3-12
+First-In, First-Out (FIFO) Buffer .... 3-12
+THRU Modé ..4 6600 dae dy uabewees 3-13
+MUSIC Mode ..¢..006 cece snenaea 3-14
+Chapter 4. Music Card Messages ..... 4-1
+Error Report Messages ............. 4-1
+FIFO Overflow Errors .......... 4-3
+MIDI Berens «cin cuwiccaveuwans 4-3
+Time-Out Errors .............. 4-4
+Command Messages ............... 4-4
+Select Music Card Mode ........ 4-5
+Select Error Reporting Mode .... 4-5
+Det PAU 5 soc ace ae ob twee a ead 4-6
+BONOGG cco shine ce owes hae Saas 4-9
+Set Node Parameters ........... 4-9
+Status Request Message ........... 4-10
+Card Mode Status ............ 4-11
+Error Report Status ........... 4-11
+Path Parameter Status ........ 4-11
+Node Parameter Status ........ 4-13
+Chapter 5. MIDI Messages .......... 5-1
+Channel Voice Messages ........... 5-1
+Note OFF Message ............ 5-1
+Note ON/OFF Message ......... 5-2
+Control Change Message ........ 5-2
+Voice Change Message ......... 5-4
+After-Touch Message ........... 5-4
+Pitchbender Message ........... 5-4
+Channel Mode Messages ........... 5-5
+System Real-Time Messages ......... 5-5
+Active Sensing ............... 5-6
+Real-Time Clock Message ....... 5-6
+Start Message si. eis iicsscccacs 5-6
+Continue Message ............. 5-7
+Stop Message ................ 5-7
+vi Technical ReferenceChapter 6. MIDI System Exclusive
+MGRGARGE ch ct eed ev sense ee eeae en 6-1
+Music Card Operational Controls .... 6-1
+Parameter Change Requests ..... 6-1
+Povey LS nce we ov nen ae ween e 6-10
+Store Request Messages ....... 6-14
+Bulk Data Transfers: . 22. .cviaccns 6-16
+PHOKEUS cc cascade saviae ean 6-16
+Bulk Transfers to the Music Card 6-19
+Bulk Transfers from the Music
+CON. 4eS20408 64S2enen eeners 6-23
+Handshaking Messages ........... 6-26
+Summary of System Exclusive
+Messages ........0 0c eee eee eeee 6-28
+Channel Messages ............ 6-28
+Instrument Messages .......... 6-29
+Node Messages ............4-.- 6-29
+Event List Transfer to Music Card 6-30
+Parameter List Transfer to Music
+CAaTG: ‘x accuse esa sno aoe be 6-30
+Chapter 7. Definitions of Configuration
+VGA. 662 e eet Gaee anes aad ana wae ee 7-
+Node Parameters ............-.26-% 7
+Configuration Name ........... 7
+COMBINE Mode «.sisaizeverss 7
+LFO Control Block Data ........ 7-
+Note Number Reception Mode 7
+INodé NGMDEF cascacuasceans4 7
+Memory Protect Mode .......... 7
+Configuration Number ......... 7SdwW =
+Master Tune ..............--. 7-4
+Master Output Level ........... 7-4
+CHAIN Mode ..........000-6:5 7-4
+Instrument Parameters ............-- 7-5
+Number of Notes ...........4.- 7-5
+MIDI Channel Number ......... 7-6
+Note Number Limit High ....... 7-6
+Note Number Limit Low ........ 7-7
+Voice Bank Number ........... 7-7
+Voite® Number .acsiaacareewaas 7-8
+DetUNe 6. sd acta wun ee doneead 7-8
+Contents viiOctave Transpose ............. 7-9
+Output Level c. cc b0c sce eeedees 7-9
+Pay vik sheets adh Saie aoe 7-10
+LFO Enable Mode ............ 7-10
+Voice Function Parameters ........ 7-11
+Portamento Time ............. 7-11
+Pitchbender Range ........... 7-12
+POLY/MONO Mode .......... 7-12
+PMD Controller ............. 7-13
+Chapter 8. Voice Parameter Functions 8-1
+Overall Parameters ............... 8-1
+Vode Nai 2.456200 ede ane es 8-1
+TRABSPORE ~i snc eneee mangaas 8-2
+Algorithm and Modulator/Carrier
+Co ee see ee ee ere 8-2
+Feedback Level ............... 8-3
+Low-Frequency Oscillator (LFO)
+POPaSters su base w ws ease ceee nd aad 8-4
+LEO Wave Vor <2.2cei0sus0as 8-4
+LEO SOG s2tenddicinawiwees 8-4
+Amplitude Modulation Depth
+(AD) pase hdd ate onegesens x 8-5
+Pitch Modulation Depth (PMD) .. 8-5
+LFO Syne Mode ..:.6.sse20005 8-5
+LEO Load Mode j«sceincusuvas 8-6
+Amplitude Modulation Sensitivity
+(AMS). xs #54 wsetues cece oeiao 8-6
+Pitch Modulation Sensitivity (PMS) 8-7
+Operator Parameters .............. 8-7
+Operator Enable .............. 8-7
+Pitch Parameters .............. 8-8
+Envelope Parameters .......... 8-10
+Velocity Parameters .......... 8-14
+Voce FURCHONS 2. ccc ste scswswees 8-15
+Chapter 9. Multiple Card Usage ...... 9-1
+Multiple Card Configuration ........ 9-1
+Interrupt Level Setting with Multiple
+NWSE COME si ce kaw tesiee dees aes 9-2
+Appendix A. Data Format Tables .... A-1
+Appendix B. Technical Specifications . B-1
+Power Requirement ............... B-1
+viii. Technical ReferencePC Bus Pin Assignment (A-Side) ..... B-2
+PC Bus Pin Assignment (B-Side) ..... B-3
+Card D Shell Connector Pin Assignment B-4
+MIDI Adapter D Shell Connector Pin
+ASTIOMMENE. «6 ig as ance rwiawen dare B-5
+MIDI Adapter MIDI IN Pin Assignment B-6
+MIDI Adapter MIDI OUT Pin
+AsiamMent ...c¢ds20desa daw cavexs B-7
+MIDI Adapter MIDI THRU Pin
+ASSIOMINENE 442 4 eee eee Ki weeds Haws B-8
+Bralow OWRUE ..10 ete s eens aawer B-9
+Audio Output Channels
+(LamyRie) .scecvsseens sea ne B-9
+Stereo Mini Jack s.ccnsawse suns B-9
+Index 6.046 64668 oe MRED SHOTS SSD O X-1
+Contents ixX Technical ReferenceChapter 1. Product and
+Functional Description
+This chapter is an overview of the IBM PC
+Music Feature. It describes music card functions
+and includes illustrations of the data flow.
+Product Description
+The IBM PC Music Feature is an eight-voice
+polyphonic tone generator card for use with the
+IBM Personal Computer family. The music card
+employs the FM tone generation method and has
+240 preset voices. It stores an additional 96
+user-programmed voices. You can freely set the
+individual voice characteristics and number of
+voices to be played, thereby selecting a variety of
+performance configurations.
+The music card provides Musical Instrument
+Digital Interface (MIDI) that allows you to
+connect devices that comply with MIDI
+Specification 1.0. MIDI is a standard for
+transferring control signals between different
+musical instruments or between musical
+instruments and a computer.
+Description 1-1The following figure is a block diagram of the
+data flow on the music card adapter.
+SYSTEM BUS
+IRQ level
+selection
+AiIHl
+Base address
+selection
+Total
+Status
+Register
+Parallel
+Interface
+extension bit (bit 8)
+for 9-bit parallel communication
+Parallel
+Interface
+Unit
+Control
+phone Adapter
+OOO
+THRU OUT IN
+Figure 1-1. Block Diagram of the Music Card
+1-2 Technical ReferenceProduct Technical Specifications
+Power requirements and other technical
+information for the music card is described in
+Appendix B, “Technical Specifications.”
+Functional Description
+This section describes music card modes and
+functions.
+The music card has two primary modes:
+e THRU mode
+e MUSIC mode.
+Following is a description of these modes.
+THRU Mode
+In THRU mode, the music card operates as a
+MIDI interface with a first-in, first-out (FIFO)
+buffer. The musical functions of the card cannot
+be used in this mode. In THRU mode, all 8-bit
+binary numbers can be sent and received. The
+music card sends the data from the MIDI IN
+terminal to the system. It sends data from the
+system to the MIDI OUT terminal. The music
+card does not interpret data. In THRU mode, the
+system uses the music card as a serial
+communication device, which can handle all
+binary numbers from [00] through [FF].
+Description 1-3Music Card r
+FIFO ———> MIDI OUT
+System
+—— FIFO -——— MIDI IN
+—_I
+Figure 1-2. Data Flow in THRU Mode
+MUSIC Mode
+In MUSIC mode, the music card operates as a
+sound generator card. MUSIC mode is used
+when controlling the card from the system or
+from an external MIDI device.
+Music Card
+MIDI OUT
+Sound
+Processor
+MIDI IN
+Figure 1-3. Data Flow in MUSIC Mode
+Sound Processor
+The sound processor provides the musical
+functions.
+The internal microprocessor controls the sound
+generator and parameter blocks based on the
+data sent from the system or MIDI device.
+1-4 Technical ReferenceFollowing is a block diagram of the sound
+processor.
+Current
+_ Configuration Buffer...
+Node Parameter
+LFO Control Data
+Instrument Data 7
+Instrument Data 2
+Instrument Data 1—
+r Instrument Data 0
+Voice Data Instrument
+Configuration Data
+V.F.Data
+GENERATOR i)a
+LFO Data
+Voice Function
+Combine
+Configuration
+Select
+Configuration
+AR ese |
+__| 116 SINGLE|
+46 46 17_ MONO 8
+at ROM:
+47 47 18 DUAL ;
+: [49 SPLIT _
+Figure 1-4. Block Diagram of the Sound Processor
+Description 1-5Instruments
+The music card can play eight voices
+concurrently. Each voice is called an instrument.
+The parameters for an instrument are defined by
+instrument voice data and instrument
+configuration data.
+r Instrument Data 7
+Instrument Data 2
+Instrument Data 1
+Instrument Data 0
+Voice Data Configuration Data
+(piano, trumpet, (volume,
+clarinet...) portamento...)
+Figure 1-5. Instrument Definition
+A MIDI channel can be assigned independently
+to each instrument, enabling a maximum
+eight-part performance using a single music card.
+You can set the number of notes for each
+instrument, but the maximum number is eight
+notes per card.
+COMBINE Mode
+If you select a new voice with COMBINE mode
+on, both voice data and voice function
+parameters within the configuration data are
+updated. When COMBINE mode is off, only the
+voice data is updated.
+Voice Memory
+The music card can have 836 types of voice data.
+Voice data is allocated to banks 0 through 6.
+Each bank has 48 voices. You can program the
+voices in banks 0 and 1. Voices in banks 2
+through 6 contain preset voice data. See
+Figure A-5 on page A-6. When you select a
+voice, the voice data is loaded into the
+instrument data area.
+1-6 Technical ReferenceConfiguration Memory
+Configuration data consists of instrument
+parameters and node parameters.
+The node parameters apply to the entire music
+card. These parameters are configuration name,
+COMBINE mode, LFO speed, AMD, PMD, LFO
+wave form, and note number reception mode.
+The instrument parameters control certain
+aspects of the voice generation and apply only to
+the selected instrument. The configuration
+memory stores up to 20 configurations. You can
+modify the configuration of the music card by
+selecting a new configuration number.
+Configuration Random Access Memory
+(RAM)
+This memory stores the configuration data. Up
+to 16 configurations can be allocated and stored
+in configurations 0 through 15. See Figure A-1
+on page A-2.
+Configuration Read-Only Memory (ROM)
+ROM stores configurations 16 through 19. These
+configurations are preset and cannot be modified.
+See Figure A-6 on page A-7.
+Description 1-7Low-Frequency Oscillator (LFO) Control
+Block
+A low-frequency oscillator (LFO) performs
+vibrato (periodic fluctuations in pitch) and
+tremolo (periodic fluctuations in amplitude)
+effects. Voice data parameters control the LFO.
+When you select a voice, the LFO information is
+loaded into the node parameter area of the
+current configuration. The LFO control block
+contains the LFO information from the most
+recently selected voice, unless LFO load mode of
+voice data is off. The amount of low-frequency
+oscillation (depth of vibrato or tremolo) is
+optimally set for each voice, but can be changed
+under software control.
+-—>{ amo |}——+ =
+Sync
+On/Off
+CONTROLLER
+Jt After Touch
+p— Modulation Wheel
+“Le
+Figure 1-6. Relationship Between LFO Control Block and
+Instruments
+Breath Controller
+Foot Controller
+1-8 Technical ReferenceChapter 2. Input/Output (I/O)
+Specifications
+This chapter describes the interface between the
+system and the music card.
+I/O Register Map
+Up to two music cards can be used at the same
+time. Each card must have a unique address.
+The switch block (SW1) is on the music card so
+that the I/O addresses of the music card can be
+changed. Each music card requires 16 bytes of
+contiguous I/O addresses, starting with the base
+address. The base address of the card is assigned
+as follows:
+Base
+Card Position 1 |Position 2 |Address
+1 OFF ON [2A20]
+2 ON ON [2A30]
+Note: This manual uses decimal, binary
+and hexadecimal methods. Numerals
+within brackets [nn] indicate hexadecimal
+values. Numerals within caret marks
+<bbbbbbbb > indicate binary values.
+1/O Specifications 2-1When the base address is determined, 16
+consecutive addresses, beginning with that base
+address, are allotted to the music card, as
+follows.
+Parallel interface unit port 0
+Parallel interface unit port 1
+Parallel interface unit port 2
+Parallel interface unit
+command register
+Counter register 0 (timer A)
+Counter register 1 (timer B)
+Counter register 2
+(prescaler to timer B)
+Timer control word register
+Total control register
+Not used
+Total status register
+Not used
+Notes:
+1. +[9]~[B]: Image of TCR appears.
+2. +([D]~[F]: Image of TSR appears.
+PIUO
+PIU1
+PIU2
+PCR
+CNTRO
+CNTR1
+CNTR2
+TCWR
+TCR
+(Note 1)
+TSR
+(Note 2)
+Parallel Interface Unit (PIU)
+The parallel interface unit (PIU) transfers data
+between the music card and the system. To allow
+the system to control the card, initialize the PIU
+by writing [BC] to the PCR.
+2-2 Technical ReferencePort 0 (PIU0)
+Data is transferred from the music card to the
+system by reading from Port 0. Port 0 (PIUO) is
+used in conjunction with bit 7 of PIU2 to transfer
+the 9-bit data word from the music card to the
+system. The ninth bit (bit 8) is read from PIU2
+prior to reading PIUO, as it may be overwritten
+when RxRDY is cleared. RxRDY is cleared by
+reading PIUO.
+Base Address + [0]
+Bit
+Data bit 7
+Data bit 6
+Data bit 5
+Data bit 4
+Data bit 3
+Data bit 2
+Data bit 1
+Data bit 0 SOrPrNwWROOD~4
+1/O Specifications 2-3Sample Program
+Following is a sample program for reading data
+from the music card.
+k$read: cli
+in al,PIU2
+test al,00001000b ;RxRDY?
+jne r$yes Yes...
+mov ax,-l ;No....Not ready
+jmp r$rtn
+r$yes: .xor ah,ah
+sal ax,l ;LSB of ah=bit 8 of
+9-bit data
+in al,PIUO ;ax =receive data from
+music card
+r$rtn: sti
+ret
+In this example, music card data is returned in
+the AX register. If there is no music card data,
+the AX register is -1.
+Port 1 (PIU1)
+Data is transferred from the system to the music
+card by writing to Port 1 (PIU1). Port 1 is used
+in conjunction with bit 4 of the TCR to transfer
+the 9-bit word from the system to the music card.
+When data is written to PIU1, TxRDY is cleared.
+2-4 Technical ReferenceBase Address + [1]
+Bit
+Data bit 7
+Data bit 6
+Data bit 5
+Data bit 4
+Data bit 3
+Data bit 2
+Data bit 1
+Data bit 0 OrRrNWHOODNA
+Sample Program
+Following is a sample program for writing data
+to the music card from the BX register:
+k$write: cli
+in al,PIU2
+test al,00000001b ;TxRDY?
+jne wéyes Yes...
+mov ax,-l “NOs:
+Music card is busy
+jmp wértn
+woyes: xor al,al sassume bit 8 = 0
+test bh,1 sbit 8 = 0?
+jz w$write :Yes...
+Good assumption
+mov al,00010000b_ ;else bit 8 = 1
+(IRQ is masked)
+wowrite: out TCR,al
+mov al,bl
+out PIU1,al
+w$rtn: sti
+ret
+1/O Specifications 2-5Port 2 (PIU2)
+Port 2 (PIU2) is a read and write register used to
+transfer information as described below.
+System Write
+Base Address + [2]
+Significance
+Not used
+Read interrupt enable (RIE)
+Not used
+Write interrupt enable (WIE)
+Not used
+Bit 2 — When set to 1, the TxRDY interrupt is
+enabled.
+Bit 4 — When set to 1, the RxRDY interrupt is
+enabled.
+Bits 2 and 4 of PIU2 are interrupt-enable flags
+for interrupts to the system from the music card.
+To enable an interrupt, set the corresponding bit
+to 1. To inhibit an interrupt, set the
+corresponding bit to 0. Set bits 2 and 4 indirectly
+through the Bit Set/Reset command of the PIU
+Control Register (PCR). You cannot set a bit
+directly in this register.
+2-6 Technical ReferenceSystem Read
+Base Address + [2]
+OrRFNwWRhOOD~4
+Bit0 —
+Bit 2 —
+Bit3 —
+Bit4 —
+Bit7 —
+Receive data bit 8 (EXR8)
+Not used
+Not used
+Read IRQ enable (RIE)
+Receiver ready (RxRDY)
+Write IRQ enable (WIE)
+Not used
+Transmitter ready (TxRDY)
+[data]
+[status]
+[status]
+[status]
+[status]
+The power-on default value is 0. When
+WIE is 1 and PIU1 assumes
+Ready-For-Data status, bit 0 is set to 1.
+When set to 0, data cannot be written to
+PIU1. When the system writes data to
+PIU1, bit 0 is set to 0.
+This bit indicates the WIE status. When
+set to 1, the WIE is in Enable status.
+When set to 0, the WIE is in Disable
+status.
+The power-on default value is 0. When
+RIE is 1, this bit indicates that PIUO has
+the data that should be read by the
+system. When the system reads PIUO, it
+sets this bit to 0.
+This bit indicates the RIE status. When
+set to 1, RIE is in Enable status. When
+set to 0, RIE is in Disable status.
+The bit 8 communication data from the
+music card is sent to this bit. When set
+to 1, data from the music card is a
+special message. When set to 0, data
+from the music card is the usual 8-bit
+data.
+1/O Specifications 2-7PIU Command Register
+This register is used to initialize the PIU and for
+Bit Set/Reset operations of PIU2.
+Base Address + [3]
+Bi
+[BC] — Initializes the PIU.
+[05] — Sets bit 2 (Write Interrupt Enable) of
+PIU2.
+[04] — Resets bit 2 (Read Interrupt Enable) of
+PIU2.
+[09] — Sets bit 4 (Read Interrupt Enable) of
+PIU2.
+[08] — Resets bit 4 (Read Interrupt Enable) of
+PIU2.
+Programmable Interval Timer
+(PIT)
+The music card has a Programmable Interval
+Timer (PIT) that is software-compatible with the
+8253 timer. Counter 0 is used as timer A and
+counters 1 and 2 are used together as timer B.
+These two timers can be used by application
+programs.
+2-8 Technical ReferenceCounter 0 (CNTRO)
+This counter is connected to:
+e Bit 0 of the Total Status Register
+e The interrupt level specified by the jumper
+pin on the music card.
+Use this counter in the 8253 mode 2. Its
+countdown resolution is in two-microsecond
+(u sec.) units. The setting range is from
+2 (4 » sec.) through 65,535 (131.07 p sec.).
+Base Address + [4]
+Bit
+Count data for timer A
+Counter 1 (CNTR1)
+This counter is connected to:
+e Bit 1 of the Total Status Register
+e The interrupt level specified by the jumper
+pin on the music card.
+Use this counter in mode 2. Counter 2 acts as
+the prescaler for counter 1. The countdown
+resolution is the product of:
+Counter 1 x counter 2 x 0.5 p sec.
+The setting range is from 2 through 65,535.
+1/O Specifications 2-9Base Address + [5]
+Bi count data for timer B
+Counter 2 (CNTR2)
+Counter 2 drives counter 1 and should be used in
+mode 3. The setting range of counter 2 is from 2
+through 65,535.
+Base Address + [6]
+Bi Prescaler data for timer B
+Timer Control Word Register
+(TCWR)
+This register specifies the operating mode of the
+counters. It is used for counter mode
+specification and for latch operations of the
+current count data.
+Base Address + [7]
+Bi
+The music card uses the following control words.
+2-10 Technical ReferenceMode Set Command
+Before using the timer, issue the following
+commands to set the mode of each counter.
+[34] — Sets counter 0 for mode 2 and the 16-bit
+binary counter.
+[74] — Sets counter 1 for mode 2 and the 16-bit
+binary counter.
+[B6] — Sets counter 2 for mode 3 and the 16-bit
+binary counter.
+Latch Command
+This command reads the current counter data.
+When the following commands are issued,
+contents of the selected counter are latched to
+the counter register.
+[00] — Latches the contents of counter 0 to the
+register.
+[40] — Latches the contents of counter 1 to the
+register.
+[80] — Latches the contents of counter 2 to the
+register.
+If the 16-bit read/write mode is specified, the data
+is sequentially read from the low-order bits to
+high-order bits. Disable interrupts when reading
+counter contents.
+1/O Specifications 2-11Total Control Register (TCR)
+TCR performs interrupt request (IRQ) control.
+Bit 4 is the expansion bit when sending data
+from the system to the music card.
+Base Address + [8]
+7 IRQ enable (IBE) [control]
+6 Total IRQ mask (-TMSK) [control]
+5 Not used
+4 Transmit data bit 8 (EXT8) | [data]
+3 Timer B enable (TBE) [control]
+2 Timer A enable (TAE) [control]
+1 Timer B clear (-TBC) [control]
+0 Timer A clear (-TAC) [control]
+Bit 0 — The power-on default value is 0. This bit
+clears interrupts from timer A. It is
+usually set to 1. When clearing an
+interrupt from timer A, this bit is set to
+0. It is immediately reset to 1.
+Bit 1 — The power-on default value is 0. This bit
+clears interrupts from timer B. It is
+usually set to 1. When clearing an
+interrupt from timer B, this bit is set to
+0. It is immediately reset to 1.
+Bit 2 — The power-on default value is 0. This bit
+is the interrupt-enable flag for timer A.
+To enable an interrupt, this bit is set to
+1. To inhibit an interrupt, it is set to 0.
+Bit 3 — The power-on default value is 0. This bit
+is the interrupt-enable flag for timer B.
+To enable an interrupt, this bit is set to
+1. To inhibit an interrupt, it is set to 0.
+2-12 Technical ReferenceBit4 —
+Bit6 —
+This bit is used as bit 8 when sending
+data to the music card. Data is sent in
+conjunction with PIU1.
+The power-on default value is 0. When
+this bit is set to 0, all interrupt requests
+generated by the music card can be
+masked. When set to 1, interrupt
+requests will not be masked.
+To process overlapping interrupt
+requests, the mask function is used as
+follows for an interrupt service routine:
+1. Write 0 to TMSK to suspend (mask)
+all possible outstanding IRQ sources.
+2. Poll one or more IRQ sources and
+complete the required interrupt
+handling.
+3. Reset the IRQ bits corresponding to
+the sources serviced in step 2.
+4. Issue the EOI command to the
+system’s 8259 (interrupt controller) to
+re-arm its negative edge sensitivity
+latch.
+5. Set TMSK to 1 to unmask for future
+IRQ or possible IRQ that occurred
+during steps 1, 2, and 3.
+Make sure that the systems 8259
+(interrupt controller) gets re-armed
+again for another positive-going edge
+of IRQ without being disturbed (by
+possible outstanding un-reset IRQ)
+during the EOI process.
+1/O Specifications 2-13Bit7 — The power-on default value is 0. When
+this bit is set to 1, the IRQ lines of the
+music card are connected to the IRQ
+lines of the system bus. When set to 0,
+this bit is floated from the system bus by
+a three-state buffer. Set this bit prior to
+setting TMSK.
+Total Status Register (TSR)
+TSR reports whether an IRQ is being generated
+anywhere on the music card.
+Base Address + [C]
+Bit
+Bit0 -
+Bit 1 -
+Bit 7 —
+Significance
+Total card IRQ (TCS)
+Not used
+Timer B status (TBS)
+Timer A status (TAS)
+Reports the IRQ status of timer A.
+When set to 1, timer A is generating an
+IRQ. When the IRQ of timer A is
+cleared, this bit is also cleared.
+Reports the IRQ status of timer B.
+When set to 1, timer B is generating an
+IRQ. When the IRQ of timer B is
+cleared, this bit is also cleared.
+Reports the IRQ status of the entire
+music card. When set to 1, one of the
+IRQ sources on the music card (timer A,
+timer B, TxRDY, or RxRDY) is
+generating an IRQ. When none of the
+sources is generating an IRQ, this bit is
+2-14 Technical ReferenceInterrupt Information
+The music card contains four IRQ sources:
+e Timer A
+e Timer B
+e TxRDY
+e RxRDY.
+These IRQs are supplied to the system over a
+single interrupt line. The interrupt level can be
+specified by connecting the jumper pin on the
+music card to one of levels 2 through 7. To send
+these IRQs to the system, IRQ Bus Enable and
+Total IRQ Mask are set in advance to 1. The
+enable flag of each source is then set to 1. This
+is illustrated schematically in the following
+figure.
+1/O Specifications 2-15a [ Arm 8259's Edge Trigger
+1RQa7——o This edge generates IRQ.
+IRQ6é——o
+IROS
+IRa4——° Three Stat
+IRa3——° Buffer IRQ Mask
+1Ra2z2——° Gate
+J1
+Total Control Register (TCR)
+IRQ Buffer Enable
+(IBE) SYSTEM
+BUS -" Total IRQ Mask
+(TMSK)
+Reserved
+(ExT) Bit (Bit8)
+Timer B IRQ Enable’
+(TBE)
+Timer B IRQ Clear
+(TBC)
+Timer A IRQ Clear
+(TAC)
+Total Status Register (TSR)
+D7 | Total Card Status
+(TCS)
+D Timer B Status
+(TBS)
+Timer A Status
+(TAS)
+Figure 2-1. Music Card Interrupt System
+2-16 Technical ReferenceChapter 3. Communication
+Protocol Between the System and
+Music Card
+This chapter describes the communication
+protocol, including data format, messages, and
+communication in MUSIC and THRU modes.
+Communication between the system and the
+music card is performed using 9-bit data. To
+send data from the system to the music card,
+port 1 (8 bits) of the Parallel Interface Unit
+(PIU) and bit 4 of the Total Control Register
+(TCR) are used. When reading data from the
+music card to the system, port 0 (8 bits) of the
+PIU and bit 7 of port 2 are used. Bit 4 of TCR
+and bit 7 of port 2 correspond to bit 8 of the 9-bit
+data.
+When set to 1, bit 8 indicates that the data is a
+music card message. When set to 0, it indicates
+MIDI (MUSIC mode) or non-MIDI (THRU mode)
+data.
+Communication Protocol 3-1System
+Music Card
+8.7 -—--—— 0 Message Type
+O *¥#*e KE Usual MIDI Message/Non-MIDI Data
+bit
+(Werttiri. 4
+1 eK EEE Switch to Music Card Message
+Data Flow
+= 1 RRR REE
+= O FEE EK Switch to MIDI Message/Non-MIDI Data
+> O ##REKEKE
+Figure 3-1. System to MIDI Device Data Flow
+A status byte at the beginning of the data is used
+for both music card and MIDI messages to
+indicate the contents of the message. The status
+byte (bit 7=1) defines the amount of data that
+follows, or the message meaning. Some messages
+consist of only a single status byte.
+The status byte may be followed by data bytes.
+Bit 7 of the data byte is set to 0 to distinguish it
+from the status byte.
+When the music card detects a status byte that is
+not an error message or a MIDI real-time
+message, the music card discards the previous
+message and begins interpretation of the new
+message. The system should follow the same
+procedure.
+3-2 Technical Referencebit 87 ---- 0
+RdORdor
+OQ RRR
+mh *O RRREEE
+o Doei-') a r)3
+RRO
+Pere es ts
+al * QO KRKKKKK
+Message Type
+Status (Top of Message)
+Data
+Data
+Status
+Status
+Data
+Figure 3-2. Data Flow with Status Byte Control
+Music Card Messages
+A music card message consists of 9 bits of data
+(bits 0 through 8) where bit 8 is 1. The music
+card messages can be grouped into three
+categories:
+e Error report messages
+e Command messages
+e Status request messages.
+Error Messages
+This message reports an error detected by the
+music card. The error report status must be
+enabled for the music card to report an error to
+the system. This error report can be freely
+enabled or disabled.
+Communication Protocol 3-3An error report message consists of a single
+status byte. The data format is:
+Music Card—System
+<1 11lllssss> [1fS] Status byte (command)
+Command Messages
+This message is sent from the system to the
+music card to set the parameters of the music
+card. A command message consists of a status
+byte that indicates the command type, followed
+by data bytes that indicate the contents of the
+instruction. The length of the data varies with
+the command type. The data format is:
+System Music Card
+<1 1110ssss> [1Es] Status byte (command)
+<1 Oaaaaaaa> Data bytes to follow
+When the music card finishes processing the
+command sent from the system, it acknowledges
+the status byte of the processed command
+message by returning it to the system. For
+example, when the [1E0][100] command (which
+sets the music card to MUSIC mode) is sent to
+the music card, the music card processes the
+command and sends back the code [1E0] as
+acknowledgement.
+3-4 Technical ReferenceStatus Request Messages
+This message requests the music card to report
+its current status to the system. A status request
+message consists only of a status byte. The data
+format is:
+System— Music Card
+K1 1101ssss> [10s] Status byte (report)
+The format of the data the music card sends back
+is identical to the command message for setting
+that mode, except for the status byte.
+Music Card—System
+<1 1101ssss> Status byte (report)
+<1 Oaaaaaaa> Data bytes to follow
+MIDI Messages
+MIDI is a standard for transferring control
+signals between different musical instruments or
+between musical instruments and a computer. In
+MUSIC mode, the music card processes 9-bit data
+from the system, where bit 8 equals 0 for a MIDI
+message. The music card also processes 8-bit
+MIDI information received from the MIDI IN
+terminal of the MIDI adapter.
+Communication Protocol 93-5MIDI messages are classified as follows:
+e Channel messages
+— Voice messages
+— Mode messages
+e System messages
+— Common messages
+— Real-time messages
+— Exclusive messages
+Paths
+There are five paths over which MIDI data can
+flow, as illustrated in the following figure:
+Music Card
+System——=MIIDI OUT System
+Write
+MIDI
+MIDI IN OUT
+MIDI OUT
+Sound
+Processor
+| MIDI
+IN MIDI IN-> System
+Figure 3-3. MIDI Data Flow Paths
+Each path can be programmed to pass or block
+specific MIDI messages. The messages are
+categorized in five groups (see “Set Paths” on
+page 4-6).
+3-6 Technical ReferenceChannel Messages
+A channel message is sent to a specific musical
+channel. Channel specifies the message
+destination in reference to a MIDI channel. The
+receiving channel only processes messages that
+are specifically addressed to it. A channel
+message consists of a status byte followed by
+1 or 2 data bytes.
+For channel messages, if the status byte of a
+message is identical to the preceding status byte
+(including the channel number), the status byte
+can be omitted. Data is processed as though it
+were sent with the stored status byte. A new
+status byte (except for a system real-time
+message) replaces the stored status byte. The
+music card in MUSIC mode uses this technique
+to improve performance.
+Channel Voice Messages
+The channel voice message transfers data directly
+related to musical performance. The music card
+can receive, but cannot transmit this type of
+message. The messages include various control
+information, such as ON/OFF of a specific note,
+and change of a voice number.
+Channel Mode Messages
+The channel mode message sets the mode that
+processes the MIDI data. A channel mode
+message includes messages that switch between
+polyphonic and monophonic modes. This
+message consists of a status byte followed by
+2 data bytes.
+Communication Protocol 3-7System Messages
+System messages consist of the following:
+e Common messages
+e Real-time messages
+e Exclusive messages.
+System Common Messages
+The system common message sets up the entire
+system and detects sequence data. A system
+common message cannot be used with the sound
+processor.
+System Real-Time Messages
+In an automatic performance, a system real-time
+message synchronizes the sequencer or rhythm
+box. A system real-time message includes such
+messages as Start/Stop performance or Sync
+Clock. This message consists of a single status
+byte.
+System Exclusive Messages
+The system exclusive message consists of data
+related to playing notes, operation control, and
+so forth. Message contents vary with
+manufacturers and devices. The length of the
+message varies, but its format generally is a
+status byte followed by a data byte describing the
+instruction contents. Following is a description
+of five types of system exclusive messages.
+3-8 Technical ReferenceChannel Messages: These messages specify
+the destination of the system exclusive message
+by the MIDI channel number. This message is
+similar to the general channel messages of MIDI.
+The music card functions only when this
+receiving channel matches a channel assigned to
+an instrument defined on the music card. The
+music card changes the parameters related to the
+voices, instrument functions, voice functions, and
+so forth.
+Instrument Messages: These messages
+specify their destination by instrument number
+and node number. It performs instrument-related
+control, such as changes of voice data,
+instrument function data, voice function data,
+and so forth. This message also allows read out
+of voice data and other data that is set for each
+instrument.
+Node Messages: These messages specify their
+destination by node number. It changes the
+system parameters (node parameter changes).
+This message also allows programming of
+configuration data or voice data corresponding
+to 48 voices.
+Event List: This message specifies its
+destination by MIDI channel number. The music
+card can specify a fine pitch interval in units
+smaller than half-steps. This is not possible
+using the Note ON/OFF message. The music
+card can also specify the note-playing duration
+using the Note ON message. In these respects,
+an event list message differs from conventional
+message systems. Though a system exclusive
+message switches to the new message system,
+once the message system has been initiated, data
+bytes are processed as event lists until another
+status byte (except a real-time message) is
+received.
+Communication Protocol 3-9Parameter List: This message specifies its
+destination by instrument number and node
+number and allows continuous transmission of
+parameter change data. After this mode is
+initiated using a system exclusive message, the
+system can continuously transmit only the data
+required to make parameter changes. This
+eliminates the overhead of transmitting a
+separate system exclusive message for each
+parameter change. The data used in this message
+is called a parameter list. Once the mode has
+been switched, data bytes are processed as
+parameter lists until a new status byte (except a
+real-time message) is received.
+Undefined Messages
+Any status bytes (and successive data bytes) not
+defined by MIDI ([F4], [F5], [F9], [FD], [FF]) are
+always blocked.
+Active Sensing Code
+An active sensing [FE] code received from MIDI
+IN is intercepted by the music card. If data is
+not received by the MIDI IN terminal within 300
+ms after the music card receives a single [FE], an
+off-line error message is generated.
+The music card automatically generates the
+active sensing code every 150 ms and transmits it
+on MIDI OUT.
+3-10 Technical ReferenceProcessing System Exclusive
+Messages
+This section describes processing system
+exclusive messages with multiple paths set and
+with non-terminated messages.
+Multiple Paths: When the two paths,
+System MIDI and MIDI-—System, have been set,
+special attention is required to send system
+exclusive messages over both paths at the same
+time. With the exception of event lists and
+parameter lists, the music card can interpret only
+one system exclusive message at a time. When a
+long system exclusive message, such as a bulk
+data transfer, is sent on both paths at the same
+time, the music card dedicates itself to
+interpreting the data that was sent first. During
+this period, the other system exclusive message
+waits in the FIFO without being processed. As a
+result, the FIFO can assume FULL status and
+may overflow.
+You can send short exclusive messages
+concurrently over both paths. While the first
+message is being interpreted, the other is stored
+in the FIFO. If the FIFO does not overflow, the
+second message is processed immediately after
+the first.
+Non-terminated Messages: If a [F7] code
+(message terminator) or other status byte, except
+a real-time message, is not received within
+approximately two seconds, a time-out error
+message is generated to the system.
+Communication Protocol 3-11CHAIN Mode
+CHAIN mode allows you to connect multiple
+music cards to play more than eight notes
+simultaneously. The additional notes are passed
+to the second card when the first card is in
+CHAIN mode. All other messages are received
+by both cards. To chain the cards together, a
+MIDI cable connects MIDI OUT of card 1 to
+MIDI IN of card 2. CHAIN mode of card 1 is set
+ON and the CHAIN mode for card 2 is set OFF.
+Note: The paths, System—MIDI OUT and
+MIDI IN-MIDI OUT, are automatically
+closed when CHAIN mode is set. When
+CHAIN mode is disabled, the paths return
+to their previous states.
+First-In, First-Out (FIFO) Buffer
+The music card has a FIFO buffer for the MIDI
+and system I/O operations. When a FIFO buffer
+becomes full, the music card responds according
+to the following descriptions.
+System-— Music Card
+While FIFO is full, bit 0 of port 2 of the Parallel
+Interface Unit remains 0.
+Music Card—System
+Unless the system reads data during the 30 ms
+interval following the FIFO buffer FULL status,
+error processing is performed.
+3-12 Technical ReferenceMusic Card—MIDI
+When FIFO becomes empty, data is written.
+MIDI--Music Card
+As soon as the buffer FULL status is achieved,
+error processing is done for messages received
+while the buffer is full.
+For descriptions of error processing, refer to
+“Error Report Messages” on page 4-1.
+THRU Mode
+Music
+In THRU mode, the music card is used as a MIDI
+communication device, and no data is interpreted
+as MIDI commands. Regardless of the contents,
+the data sent from the system is directly output
+to MIDI OUT, and the data received at MIDI IN
+is directly output to the system.
+In THRU mode, switching between MIDI
+messages and music card messages is as follows:
+Card System
+If the music card must send a message while
+non-MIDI data is being sent, it sends the message
+immediately. The non-MIDI data message is
+completed after the music card message has been
+processed. An error report message ([1F0] to
+[1FF]) is sent at the moment it is detected
+without awaiting the completion of other
+messages.
+Communication Protocol 3-13System-— Music Card
+When a music card message with multiple bytes
+of data is being sent, non-MIDI data cannot be
+sent.
+MUSIC Mode
+Music
+In MUSIC mode, the music card functions as a
+sound generator card. Both MIDI messages and
+music card messages can have 1 or more bytes of
+data. When switching between music card and
+MIDI messages, the current message completes
+before the new one begins.
+Card—System
+If the music card must send a message while a
+MIDI message is in progress, it waits for the
+MIDI message to complete. If the music card
+must send a real-time or error report message, it
+sends the message immediately, regardless of the
+type of message currently being sent. Real-time
+messages and error report messages (if enabled)
+can interrupt the flow of MIDI messages or music
+card messages. The system must complete
+processing of interrupted messages.
+System-— Music Card
+When data is sent to the music card from the
+system, message switching must be performed
+after each message has been completed.
+Real-time messages can be sent at any time.
+3-14 Technical ReferenceChapter 4. Music Card Messages
+A music card message is 9-bit data (bits 0 through
+8), where bit 8 is ON (1), and is used only
+between the system and the music card. There
+are three types of music card messages:
+e Error reports from the music card to the
+system
+e Commands to the music card from the system
+e Status requests from the system and reports
+from the music card.
+Error Report Messages
+An error report message is sent immediately to
+the system when the music card detects an error.
+An error report message may interrupt a normal
+data stream. The validity of the data received
+prior to the error report message is determined
+by the type of error detected. The system
+processes the data in accordance with the error
+type. If a serious error occurs, such as an
+overflow of the FIFO buffer from the music card
+to the system, the interrupted message is
+discarded. The card waits for the next valid
+status byte and processing resumes. If the error
+is not directly related to the message being
+processed, the system should discard the error
+report message and continue processing the
+interrupted message.
+Murcia Card Maccacaa 4.1Following is a list of error codes for the music
+card.
+THRU and MUSIC Mode:
+[1F0] FIFO (Music Card—System) overflow error
+[1F1] FIFO (MIDI-Music Card) overflow error
+[1F2] MIDI reception error
+MUSIC Mode Only:
+[1F3] MIDI off-line error
+[1F4] Time-out error (MIDI~>Music Card)
+[1F5] Time-out error (System— Music Card)
+When an error occurs in MUSIC mode, the music
+card:
+e Clears the FIFO where the error occurred
+e Switches OFF any note being sounded
+e Switches OFF sustain
+e Switches OFF sostenuto
+e MIDI OUT suspends active sensing signal
+e Waits for the next valid status byte
+e Stops waiting for real-time clock.
+4-2 Technical ReferenceFIFO Overflow Errors
+FIFO Overflow Error
+(Music Card—System)
+Reports an overflow in the FIFO buffer that
+sends data from the music card to the system.
+FIFO Overflow Error (MIDI--Music Card)
+Reports an overflow in the MIDI reception buffer
+(FIFO).
+MIDI Errors
+MIDI Reception Error
+Reports the occurrence of a MIDI reception
+error. This reception error is either a framing
+error detected by the Serial Control Unit or an
+overrun error.
+MIDI Off-Line Error
+Reports that an off-line error has occurred in
+MUSIC mode. See “Active Sensing Code” on
+page 3-10.
+Matin Qard Mascanse ARTime-Out Errors
+Time-Out Error (MIDI- Music Card)
+Reports that a time-out error has occurred while
+the music card is receiving a system exclusive
+message from MIDI IN in MUSIC mode.
+Time-Out Error (System-—Music Card)
+Reports that a time-out error has occurred while
+the music card is receiving a system exclusive
+message from the system in MUSIC mode.
+Command Messages
+Following are the five commands issued from the
+system to the music card:
+[1E0] Select Music Card Mode
+[1E1] Select Error Report Mode
+[1E2] Set Path
+[1E5] Reboot
+[1E3] Set Node Parameters
+When a path is set to pass a message group, the
+path passes the status byte and the event list for
+that group.
+4-4 Technical ReferenceSelect Music Card Mode
+This command selects the music card function
+mode, either THRU mode or MUSIC mode. The
+default value is MUSIC mode. The format is:
+<1 11100000> [1E0] Status byte
+<1 0000000n> [10n] n=0: MUSIC mode
+n=1: THRU mode
+Select Error Reporting Mode
+This command specifies whether the music card
+should send an error report to the system. The
+default value is error report disabled. The
+format is:
+<1 11100001> [1E1] Status byte
+<1 0000000n> [10n] n=0: Disable error report
+n=l: Enable error report
+Menta Naud Mixanncwnn ALRSet Paths
+This command specifies the music card paths.
+Each path can be specified independently. The
+five bytes of data following the status byte are
+assigned to each path as shown below.
+<1 11100010> [1E2] Status byte
+<1 000edcba> [1##] Pass-thru pattern
+(MIDI IN-System)
+<1 000edcba> [1##] Pass-thru pattern
+(System—>MIDI OUT)
+<1 000edcba> [1##] Accept pattern
+(MIDI INSP)
+SP=sound processor
+<1 000edcba> [1##] Accept pattern
+(System—SP)
+<1 000edcba> [1##] Pass-thru pattern
+(MIDI IN-MIDI OUT)
+There are five groups of MIDI messages. The
+path specification can be set for each group by
+using the low-order five bits of a data byte. The
+bit corresponding to the classifier should be set
+to 1 to enable message passing of that group.
+4-6 Technical ReferenceAffected Status Status Byte
+Bit |Message Byte (Event List)
+la__| Note ON/OFF [80] ~ [9F] [00] ~ [2F]
+bie After Touch [AQ] ~ [AF], | [50] ~ [5F
+and [D0] ~ [DF]
+Pitchbend [EO] ~ [EF] | [60] ~ [6F]
+c Control Change [BO] ~ [BF] [30] ~ [8F]
+and [CO] ~ [CF] [40] ~ [4F]
+Program Change
+System Common [F1], [F2], [70] ~ [7F]
+[F3], [F6]
+System Real-Time | [F8],
+[FA] ~ [FC]
+Note: Undefined MIDI status bytes ([F4],
+[F5], [F9], [FD], [FF]) and the active
+sensing code ([FE]) not listed in the
+preceding table are blocked. Succeeding
+data bytes are also blocked.
+Path Definitions
+MIDI IN-System: This is the path from MIDI
+IN to the system. This path is enabled when the
+data received at MIDI IN is to be processed by
+the system.
+System—MIDI OUT: This is the path from the
+system to MIDI OUT. This path is used when
+sending a message from the system to an external
+MIDI device. If this path is enabled, it is
+automatically closed when CHAIN mode is set.
+When CHAIN mode is cancelled, the path returns
+to its previous state. Even if this path has been
+closed by entry into CHAIN mode, status reports
+from the music card will reflect its programmed
+state.
+Music Card Messages 4-7MIDI IN—Sound Processor: This is the path
+from MIDI IN to the sound processor. This path
+is set so that the music card can be controlled by
+an external MIDI device.
+System—Sound Processor: This is the route
+from the system to the sound processor. This
+path is set so that the music card can be
+controlled by the processor.
+Note: If you try to set both the MIDI
+IN-—Sound Processor and System~Sound
+Processor paths to pass system real-time
+messages, only the MIDI IN-Sound
+Processor path is set. The other path is
+ignored with no error report message.
+MIDI IN-MIDI OUT: This is the path from
+MIDI IN to MIDI OUT. When this path is set,
+the MIDI OUT terminal functions in essentially
+the same manner as the MIDI THRU terminal.
+When the System MIDI OUT path is
+concurrently set, the data from the system and
+the data input to MIDI IN can be merged on
+MIDI OUT. When this path is set, the program
+request from a MIDI line is not valid, and a
+MIDI handshaking message cannot be output to
+a MIDI line.
+This path automatically closes when CHAIN
+mode is set. When CHAIN mode is cancelled,
+this path returns to its previous state. Even if
+this path has been closed by entry into CHAIN
+mode, status reports from the music card reflect
+its programmed state.
+4-8 Technical ReferenceReboot
+This command reboots the music card. When
+this command is issued, the entire music card
+excluding the PIU returns to its default status.
+The PIU mode is not reset. The format is:
+<1 11100101> [1E5] Status byte
+At power-on, the music card is set as follows:
+Card mode setting MUSIC mode 0
+Error reporting No
+Node setting
+Node #
+Memory protection
+Configuration #
+Master tuning
+Master volume level
+0
+Off
+Single
+0
+Maximum
+16
+0
+127
+CHAIN mode Disabled 0
+Path parameters setting
+MIDI IN-System All blocked < 00000000 >
+System MIDI OUT All blocked < 00000000 >
+MIDI IN-SP Accept all MIDI | <00011111>
+messages
+All blocked
+All blocked
+< 00000000 >
+< 00000000 >
+System—-SP
+MIDI IN-MIDI OUT
+Set Node Parameters
+This command sets the most fundamental
+parameters of the music card, beginning with the
+node number. The node number is used to
+identify a music card. This allows selection of a
+particular music card among multiple music
+cards when sending voice data or changing
+parameters.
+Music Card Messages 4-9The format is:
+<1 11100011> [13] Status byte
+<1 0000nnnn> [10n] Node number, n=0~15
+<1 0000000n> [10n] Memory protect
+n=l: protect
+n=0: non-protect
+(power-on default)
+<1 000nnnnn> [10n] Configuration number, n=0~19
+<1 Ovvvvvvv> [1l##] Master tune (-64 through 63 in
+7-bit 2's complement notation)
+<1 01111111> [1##] Master output level
+(0 through 127)
+<1 0000000n> [10n] Chain mode
+n=l: enable CHAIN mode
+n=0: disable CHAIN mode
+<1 00000000> [100] Reserved (always 0)
+<1 00000000> [100] Reserved (always 0)
+Status Request Message
+The status request message consists of the
+following four message types:
+e [1D0] Card mode status
+e [1D1] Error report mode status
+e [1D2] Path setting
+e [1D3] Node parameter setting.
+4-10 Technical ReferenceCard Mode Status
+This message reports whether the music card is
+in MUSIC mode or in THRU mode. The format
+is:
+<1 11010000> [1D0] Status byte
+The response format is:
+<1 11010000> [1D0]
+<1 0000000n> [10n] n=0: MUSIC mode
+n=1: THRU mode
+Error Report Status
+This message confirms that error messages will
+be sent to the system. The format is:
+<1 11010001> [1D1] Status byte
+The response format is:
+<1 11010001> [1D1]
+<1 0000000n> [10n] n=0: disable Error Report
+n=l: enable Error Report
+Path Parameter Status
+This message checks the path settings within the
+music card. The format is:
+<1 11010010> [1D2] Status byte
+Maurata Qavd Maacawaac 4-11The response format is:
+<1 11100010> [1D2]
+<1 000edcba> [1##]
+<1 000edcba> [1##]
+<1 000edcba> [1##]
+<1 000edcba> [1##]
+<1 000edcba> [1##]
+Pass-thru pattern
+(MIDI IN+System)
+Pass-thru pattern
+(System—>MIDI OUT)
+Accept pattern
+(MIDI IN-SP)
+Accept pattern
+(System—SP)
+Pass-thru pattern
+(MIDI IN-MIDI OUT)
+See “Set Paths” on page 4-6 for pattern bit
+definitions.
+4-12 Technical ReferenceNode Parameter Status
+This message reports the status of the
+fundamental parameters of the music card,
+beginning with the node number. The format is:
+<1 11010011> [1D3] Status byte
+The response format is:
+<1 11010011> [1D3]
+<1 0000nnnn> [10n] Node number, n=0~15
+<1 0000000n> [10n] Memory protect
+n=l: protect
+n=0: non-protect
+(power-on default)
+<1 000nnnnn> [10n] Configuration number, n=0~19
+<1 Ovvvvvvv> [1##] Master tune (-64~63 in
+7-bit 2's complement notation)
+<1 01111111> [1##] Master output level (0~127)
+<1 0000000n> [10n] CHAIN mode
+n=1: enable CHAIN mode
+n=0: disable CHAIN mode
+<1 00000000> [100] Reserved (always 0)
+<1 00000000> [100] Reserved (always 0)
+Music Card Messages 4-134-14 Technical ReferenceChapter 5. MIDI Messages
+The Musical Instrument Digital Interface (MIDI)
+is a standard developed to exchange information
+between different musical instruments or between
+musical instruments and a computer. In MUSIC
+mode, data that conforms to the MIDI standard
+controls the music card. The messages described
+in this section, whether sent from the system or
+from an external MIDI device, function in an
+identical manner. However, you must set the
+appropriate paths in advance before you can use
+the MIDI commands.
+Channel Voice Messages
+Channel voice messages transfer data directly
+related to musical performance.
+Note OFF Message
+This message stops the generation of the note
+indicated by the note number. The format is:
+<1000nnnn> [8n] Status byte
+n=channel number (0~15)
+<Okkkkkkk> Note number
+k=0 (C-2)~127 (G8)
+<Ovvvvvvv> Key velocity (ignored)
+MIDI Messages 5-1Note ON/OFF Message
+This message starts the generation of the note
+indicated by the note number. The output level
+of each operator varies with the key velocity
+value at the time of reception. The velocity
+setting specified by each set of voice data
+determines the variance. The attack rate also
+varies for voices that have specified the attack
+rate velocity setting.
+The playing range of the music card is from D#-1
+(KC #15) through D7 (KC #110). The music card
+can accept MIDI key codes outside this range.
+When Multi=1 and the operator is used as a
+carrier (versus modulator), the notes are
+transposed into the music card playing range.
+For example, KC #14 is transposed to KC #26,
+and KC #111 is transposed to KC #99. When the
+key velocity is 0, the Note OFF function is
+invoked. The format is:
+<1001nnnn> [9n] Status byte
+n=channel number (0~15)
+<Okkkkkkk> Note number
+k=0 (C-2)~127 (G8)
+<Ovvvvvvv> Key velocity
+v=1~127:Note ON
+v=0 :Note OFF
+Control Change Message
+Control change is the data sent in response to
+operations performed by various external
+controllers, such as modulation wheels and
+pedals.
+The following codes are received at the music
+card.
+5-2 Technical Reference<101lnnnn> [Bn] Status byte
+n=Channel number (0~15)
+<Occccccc> Control number
+<Ovvvvvvv> Control value
+Following are the control numbers and
+corresponding values for the codes received at
+the music card.
+Control Control
+Number | Control Name Value
+c=1 Modulation wheel v=0~127
+c=2 Breath controller v=0~127
+c=4 Foot controller v=0~127
+c=5 Portamento time v=0~127
+c=7 Volume v=0~127
+c=1 Pan control v=0 (L)
+v=64 (L+R)
+v=127 (R)
+Sustain ON/OFF v=0 (OFF),
+127 (ON)
+Portamento v=0 (OFF),
+ON/OFF 127 (ON)
+Sostenuto ON/OFF | v=0 (OFF),
+127 (ON)
+The default values are as follows:
+Volume = 127
+Sustain ON/OFF =0 (OFF)
+Portamento ON/OFF = 127 (ON)
+Sostenuto ON/OFF=0 (OFF)
+MIDI Messages 5-3Voice Change Message
+This message switches to a voice in the music
+card memory that is defined by a voice number.
+The music card automatically sets Note OFF,
+Sustain OFF, and Sostenuto OFF when a voice
+change is received. The format is:
+<1100nnnn> [Cn] Status byte
+n=Channel number (0~15)
+<Ovvvvvvv> v=Voice number (0~47)
+After-Touch Message
+This message is received when TOUCH is
+specified from the controller used for pitch
+modulation. The format is:
+<1101nnnn> [Dn] Status byte
+n=Channel number (0~15)
+<Ovvvvvvv> Value
+Pitchbender Message
+This message changes the pitch interval by the
+specified value. The value is determined by a
+previously given range. The format is:
+<1110nnnn> [En] Status byte
+n=Channel number (0~15)
+<OQuuuuuuu> Value (LSB)
+<Ovvvvvvv> Value (MSB)
+5-4 Technical ReferenceChannel Mode Messages
+Channel mode messages set the mode used to
+process MIDI data. They include All Notes OFF,
+Mono Mode, and Poly Mode messages. The
+format of Channel Mode messages is:
+<1011nnnn> [Bn] Status byte
+n=Channel number (0~15)
+<Occccccc>
+<Ovvvvvvv>
+Notes:
+1. When c=123 and v=0, all notes are OFF.
+2. When c=126 and v=1, MONO mode is ON.
+(MONO mode operates only when PLAY
+mode is polyphonic.)
+3. When c=127 and v=0, POLY mode is ON.
+(POLY mode operates only when PLAY mode
+is monophonic.)
+System Real-Time Messages
+System real-time messages are single-byte
+messages that convey the immediate status of the
+music card and attached MIDI devices.
+MIDI Messages 5-5Active Sensing
+The active sensing code allows the music card to
+determine if the MIDI interface is operational.
+The MIDI reception buffer is cleared, and the
+note being played is switched off if the following
+error occurs:
+e The active sensing code has been received
+from MIDI IN, and
+e Nothing is received within a period of 300 ms.
+The format is:
+<11111110> [FE] Status byte
+Real-Time Clock Message
+The music card uses the duration count of the
+MIDI real-time clock (syne clock) when
+processing the system exclusive message event
+list. The format is:
+<11111000> [F8] Status byte
+Start Message
+When the music card receives a start message
+(FA), the MIDI real-time clock resets and begins
+to count. The format is:
+<11111010> [FA] Status byte
+5-6 Technical ReferenceContinue Message
+When the music card receives a continue
+message (FB), the MIDI real-time clock resumes
+counting. The format is:
+<11111011> [FB] Status byte
+Stop Message
+When the music card receives a stop message
+(FC), the MIDI real-time clock stops counting
+and stops playing notes started by an event list.
+The format is:
+<11111100> [FC] Status byte
+MIDI Messages 5-75-8 Technical ReferenceChapter 6. MIDI System
+Exclusive Messages
+MDI system exclusive messages control music
+card operation, bulk data transfer, and
+handshaking.
+Music Card Operational Controls
+The music card operation is controlled through
+parameter change requests, event lists, and store
+requests.
+Parameter Change Requests
+Parameter change requests update music card
+voice and configuration data through instrument
+or node parameter changes.
+Instrument Parameter Change
+Two data formats, type A and type B, are used to
+define instrument parameter changes. The
+parameters can be changed individually or in
+groups. Group parameter modification is
+described in the parameter list format. The
+destination of individual parameters can be
+addressed by MIDI channel or node and
+instrument number.
+MIDI System Exclusive Messages 6-1A type A message consists of 1 byte and is used
+to change a 7-bit parameter. A type B message
+consists of 2 bytes and is used to change an 8-bit
+parameter.
+Type A: This message modifies 7-bit parameters
+within the range from [00] through [8F] and is
+the message type most typically used to modify
+these parameters. Parameter numbers [00]
+through [OF] represent instrument configuration
+data. Parameter numbers [10] through [17] are
+used to change instrument voice data contents.
+There are two kinds of type A messages. One
+kind of message specifies its destination by MIDI
+channel. The other specifies its destination by
+instrument and node number. Note that the
+voice (LFO) parameters are loaded directly into
+the LSI control chip without reloading the entire
+set of voice parameters.
+6-2 Technical ReferenceThe format for type A data is shown in the table
+below.
+(1) By MIDI channel number
+<11110000>
+<01000011>
+<0001nnnn>
+<00010101>
+<O0pppppp>
+<Oddddddd>
+<11110111>
+[FO]
+[43]
+[1n]
+[15]
+[F7]
+Status byte
+Mfg ID
+Sub-status
+n=Channel number (0~15)
+Parameter group
+*Parameter number
+p= [00] ~[3F]
+*Data
+End-of-command
+(2) By instrument and node number
+<11110000>
+<01000011>
+<01110101>
+<0000ssss>
+<00011iii>
+<O0pppppp>
+<Oddddddd>
+<11110111>
+[FO]
+[43]
+[75]
+[Os]
+[F7]
+Status byte
+Mfg ID
+Sub-status
+Node number
+s=0~15
+Message number
+ij=Instrument number
+*Parameter number
+p=[00] ~[3F]
+*Data
+End-of-command
+* Defined in Figure 6-1 on page 6-8.
+MIDI System Exclusive Messages 6-3Type B: This message changes an 8-bit
+parameter range. The data section for this
+message contains 2 bytes. The low-order 4 bits
+and the high-order 4 bits of the change data are
+divided into 2 bytes. The bits are then sent ina
+low-to-high sequence. The parameter numbers
+range from [40] to [7F] and are derived by adding
+[40] to the parameter number in the Instrument
+Parameter list. See Figure 6-1 on page 6-8.
+This message type is typically used by voice
+editing programs to update a single byte of data
+and to reduce the traffic on the MIDI channel.
+Note: A byte may contain more than one
+parameter.
+The voice editing program edits an 8-bit byte in
+the system memory and sends that byte directly
+to the music card. The music card updates all 64
+bytes of voice data to the LSI control chip,
+thereby reducing the traffic on the MIDI
+channel. This message type also allows the voice
+editing program to send an 8-bit byte (versus a
+7-bit byte) to the music card.
+There are two kinds of type B messages. One
+kind specifies its destination by MIDI channel.
+The other specifies its destination by instrument
+and node number.
+6-4 Technical ReferenceFollowing is the format for type B data:
+(1) By MIDI channel number
+<11110000>
+<01000011>
+<0001nnnn>
+<00010101>
+<O1lpppppp>
+<0000dddd>
+<0000dddd>
+<1111011
+[FO] Status byte
+[43] Mfg ID
+[1n] Sub-status
+n=Channel number (0~15)
+[15] Parameter group
+*Parameter number
+p=[00] ~[3F]
+*Data low
+*Data high
+[F7] End-of-command
+(2) By instrument and node number
+<11110000>
+<01000011>
+<01110101>
+<0000ssss>
+<00011iii>
+<O1lpppppp>
+<0000dddd>
+<0000dddd>
+<11110111>
+[FO]
+[43]
+[75]
+[Os]
+Status byte
+Mfg ID
+Sub-status
+Node number
+s=0~15
+Message number
+i=Instrument number
+*Parameter number
+p=[00] ~[3F]
+*Data low
+*Data high
+End-of-command [F7]
+* Defined in Figure 6-1 on page 6-8.
+MIDI System Exclusive MessagesParameter List
+Parameter list is one type of system exclusive
+message used to change a group of parameters.
+When the 4-byte data consisting of [FO], [43],
+[75], and [71] is sent, the data required for
+successive parameter changes can be
+continuously sent. The continuously sent data is
+referred to as a parameter list. The use of a
+parameter list results in a more efficient
+transmission of data when a large quantity of
+parameters are to be changed. The parameter
+list messages are continuously received and
+executed until a MIDI status byte (other than a
+real-time message) is received. Note that the
+instrument and node numbers define the
+destination specification. If destination
+specification by MIDI channel number is desired,
+use the commands described in “Bulk Data
+Transfers” on page 6-16.
+The format for a parameter list is shown below.
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<01110001> [71] Message ID
+<Oddddddd> Parameter change
+data list
+<Oddddddd>
+<11110111> [F7] End-of-command
+6-6 Technical ReferenceParameter lists also allow the type A and type B
+data formats shown below.
+<Oiiissss>
+<O0pppppp>
+<Oddddddd>
+<Oiiissss>
+<Oppppppp>
+<0000dddd>
+<0000dddd>
+Type A
+[is] Instrument/Node number
+i=Instrument number (0~7)
+s=Node number (0~15)
+Parameter number
+p=[00] ~[3F]
+Data
+Type B
+[is] Instrument/Node number
+i=Instrument number (0~7)
+s=Node number (0~15)
+Parameter number
+p=[40] ~[7F]
+Data low
+Data high
+MIDI System Exclusive Messages 6-7Parameter |Parameter
+Number Name Value
+[00] Number of notes 0~8
+MIDI channel number | 0~15
+Note number 0*127
+limit high
+Note number
+limit low
+Voice bank number
+Voice number
+Detune
+0~127
+0~6
+0~47
+-64~63
+(2’s complement)
+0~4 (2= Center)
+0~127
+O=L, 644=L+R,
+127=R
+Octave transpose
+Output level
+Pan
+LFO enable 0, 1(0F F)
+Portamento time 0~127
+Pitchbender range 0-12
+MONO/POLY mode 0,1
+(MONO mode)
+PMD controller 0=OFF
+1= Touch
+2= Wheel
+3= Breath
+4= Foot
+[OF] Reserved area
+[10] LFO speed 0~127(Max)
+[11] Amplitude modulation
+depth
+Pitch modulation depth
+LFO Wave form
+LFO load enable
+[12]
+[13]
+[14]
+[15] LFO sync
+[16] Amplitude modulation
+Sensitivity
+[17] Pitch modulation
+Sensitivity
+[18] ~[3F] Reserved area
+Figure 6-1. Instrument Parameter List
+6-8 Technical ReferenceNode Parameter Change Message
+This message changes the configuration data and
+system common parameters (node parameters).
+The format is:
+<11110000>
+<01000011>
+<01110101>
+<0000ssss>
+<00010000>
+<Oppppppp>
+<Oddddddd>
+<11110111>
+[FO]
+[43]
+[75]
+[0s]
+[10]
+[F7]
+Status byte
+Mfg ID
+Sub-status
+Node number
+s=0~15
+Message number
+Parameter number
+Data
+End-of-command
+Parameters that can be changed using the Node
+Parameter command are listed below.
+MIDI System Exclusive Messages 6-9Parameter |Parameter
+Number Name Value
+[00] ~ [07] Name
+[08] COMBINE mode
+[09] LFO speed
+[OA] Amplitude modulation
+depth
+0,1 (ON)
+0~127
+0~127
+[OB] Pitch modulation depth 0~127
+[OC] LFO wave form 0~3
+[OD] Note number reception mode} 0 (ALL)
+1 (EVEN)
+2 (ODD)
+[OK] ~[1F] Reserved area
+[20] Node number 0~15
+[21] Memory protect mode 0,1 (ON)
+[22] Configuration number 0~19
+[23] Master tune -64~63*
+[24] Master output level 0~127
+[25] CHAIN mode 0,1 (Enable)
+[26] ~[7F] Reserved area
+* 2’s Complement (7 Bits) +100 cents range
+Event List
+The music card can specify fine intervals in units
+of 1/64th of a half-step. This resolution using
+standard MIDI Note ON/OFF messages is not
+possible. When the music card receives the 4
+bytes, [FO], [48], [75], and [70], the following
+occur:
+e Fraction data can be appended to the Note
+ON messages
+e The music card can receive the event list
+messages.
+Event list messages are continuously received
+until a MIDI status byte, excluding an [F7]
+6-10 Technical Reference(end-of-command) or a real-time message is
+received. The format is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<01110000> [70] Node number
+<Oeeeeeee> Event list
+<Oeeeeeee>
+<11110111> [F7] End-of-command
+Each event begins with an event status byte and
+has a length that ranges from 2 to 6 bytes,
+determined by the event type. The event status
+byte indicates the status section within the event
+list. The event status byte is referred to
+hereafter as a status byte, although the event
+status byte differs from the MIDI status byte.
+Following is a summary of event status bytes.
+Event Status
+Note OFF
+Note ON/OFF
+Note ON/OFF
+with duration
+Control change
+Program change
+After-touch
+Pitchbender range
+Parameter change
+MIDI System Exclusive Messages 6-11Format of Event List
+The following tables show the format for the
+Note OFF and Note ON/OFF event list
+commands.
+Note OFF
+<0000nnnn> [On] Status byte
+n=Channel number (0~15)
+<Okkkkkkk> Note number
+k=0 (C-2)~127 (G8)
+<Of fff ffF>D Fraction
+f=0~127 (+100 cents)
+Note ON/OFF
+<0001nnnn> [ln] Status byte
+n=Channel number (0~15)
+<Okkkkkkk> Note number
+k=0 (C-2)~127 (G8)
+<OffFFIFF> Fraction
+f=0~127 (+100 cents)
+<Ovvvvvvv> Key velocity
+v=1~127: Note ON
+v=0: Note OFF
+Note ON/OFF with Duration
+When a non-zero value is specified for the
+duration, the interval is counted by the MIDI
+clock sent from the receiving instrument. The
+note is played for the specified interval. The
+receiving instrument does not acknowledge a
+Note OFF message. Counting by MIDI clock
+begins when the MIDI start message [FA] or
+continue message [FB] is received. The MIDI
+clock stops when the stop message [FC] is
+received. The format is:
+6-12 Technical Reference<0010nnnn>
+<Okkkkkkk>
+<OFFFFFFF>
+<Ovvvvvvv>
+<Oddddddd>
+<Oddddddd>
+[2n] Status byte
+n=Channel number (0~15)
+Note number
+k=0 (C-2)~127 (G8)
+Fraction
+f=0~127 (+100 cents)
+Key velocity
+v=1~127: Note ON
+v=0: Note OFF
+Duration LSB
+Duration MSB
+d=0: Note ON/OFF Only
+Type A Parameter Change
+This message changes the parameters of the
+various instruments. The format is:
+<011l1nnnn>
+<00pppppp>
+<Oddddddd>
+[7n] Status byte
+n=Channel number (0~15)
+Parameter number [0]~[3F]
+Data
+Type B Parameter Change
+This message changes the parameters of the
+various instruments. Its data section consists of
+2 bytes: a low-order 4-bit byte and a high-order
+4-bit byte. The bytes are sent ina
+lower-to-higher sequence. The format is:
+MIDI System Exclusive Messages 6-13<0111nnnn> [7n] Status byte
+n=Channel number (0~15)
+<0 1lpppppp> Parameter number [0]~[3F]
+<0000dddd> Data low
+<0000dddd> Data high
+Control Change, After-Touch, and
+Pitchbend
+The data ranging from control change to
+pitchbend has the same format as channel
+messages, with the exception of the status byte.
+Store Request Messages
+The store request message stores the current
+configuration data and voice data into the music
+card memory. Immediately after the [F7]
+(End-of-command) code is sent, and the operation
+is complete, the music card sends a handshaking
+message (ACK, NAK, or CANCEL) to the
+requester.
+6-14 Technical Reference4
+Store Voice Data
+The store voice data message stores the voice
+programmed at each instrument into memory.
+The format is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number _-~
+s=0~15 ~
+<00101iii> [2x] Message number ;
+i=Instrument number CAO” *
+<01000000> =< [40] Format number c
+<Oddddddd> Voice number
+d=0~47 (Bank number 0) \/,,-5
+d=48~95 (Bank number 1) —
+€<11110111> [F7] End-of-command
+Store Configuration Data
+The store configuration data message stores the
+currently programmed configuration data into
+memory. The format is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number
+s=0~15
+<00100000> [20] Message number
+<01000000> [40] Format number
+<0000dddd> Configuration number
+d=0~15
+<11110111> [F7] End-of-command
+MIDI System Exclusive Messages 6-15Bulk Data Transfers
+The bulk data transfer commands transfer large
+amounts of data, such as voice or configuration
+data, as quickly as possible.
+The data is transferred in one or more blocks,
+called packets, and can be sent or received by the
+music card.
+Packets
+The data that is transferred by bulk data
+commands is contained in variable-length blocks,
+called packets. Each packet consists of a 2-byte
+data-length count, the data, and a checksum.
+The maximum amount of data that can be
+transferred in one packet is 4,096 bytes.
+However, several packets can be included in one
+bulk data transfer.
+Note: There must be a delay of at least
+10 ms between packets in each bulk data
+transfer operation.
+6-16 Technical ReferenceThere are two types of packets, type A and type
+B. Type A sends 8-bit data. Type B sends 7-bit
+data. The formats for the two packet types are
+shown in the following figures.
+<000hhhhh> Byte count (high)
+<01111110> Byte count (low)
+<0000dddd> First data byte,
+low half
+<0000dddd> First data byte,
+high half
+<0000dddd> Last data byte,
+low half
+<0000dddd> Last data byte,
+high half
+Figure 6-2. Packet Type A (for 8-bit data)
+oa
+cma
+cae
+Ol
+MIDI System Exclusive Messages 6-17<Oddddddd> Last data byte
+Figure 6-3. Packet Type B (for 7-bit data)
+In the formats shown, byte count refers to the
+length of the data section (n-2). Values can
+range from 1 through 4,096 ([001] through [1000)).
+The checksum is the low-order 7 bits of the 2’s
+complement of the arithmetic sum of the data
+section (offset 2 through n-1). The following
+examples illustrate packets for transferring the 4
+bytes, [12], [34], [56], and [78], in two 2-byte
+packets.
+[00] [04] [02] [01] [04] [03] [76] (1st packet)
+[00] [04] [06] [05] [08] [07] [66] (2nd packet)
+Figure 6-4. Type A Packets
+6-18 Technical Reference[00] [02] [12] [34] [3A] (1st packet)
+[00] [02] [56] [78] [32] (2nd packet)
+Figure 6-5. Type B Packets
+The checksum in the first type A packet ([76]) is
+calculated as follows:
+e The sum of the data section is [OA]
+e The 2’s complement of this sum is [F6]
+e The low-order 7 bits of this value is the
+checksum value of [76].
+The checksums in the other packets are
+calculated in the same way.
+Bulk Transfers to the Music Card
+There are two types of data transfers: node and
+instrument. These transfers are described in this
+section. A voice bank data packet is used as an
+example. The detailed format for voice data is
+described in Figure A-3 on page A-4 and
+Figure A-4 on page A-5, but a summary is given
+below.
+The voice bank data consists of a header
+followed by data for all 48 voices contained in
+the bank.
+MIDI System Exclusive Messages 6-19The format of the voice bank data is:
+[000]..[007] |ASCII name parameter (part 1 of header)
+[008]..[01F] |Not used, must be [00] (part 2 of header)
+Voice data (48 voices, 64 bytes/voice):
+Voice 0 data
+Voice 1 data
+[020]..[03F]
+[040]..[04F]
+Voice AT data [C20]..[C3F]
+Node Messages
+This message can transfer and specify the
+destination of five types of data. Data type is
+indicated through the format number command
+byte, and data destination is indicated in the
+destination number command byte. The format
+is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number
+s=0~15
+<00000000> [00] Message number
+<Offfffff> Format number
+<Oddddddd> Destination number
+ode oF .... Packet(s)
+“1IT1IO11I> [F7] End-of-command
+6-20 Technical ReferenceThe meanings of the format and destination
+numbers are:
+Format| Data Destination
+Numbey Type Number ket
+0 Voice bank data |Bank number (0 or 1)
+Configuration-1 |Must be 0
+Configuration Configuration (0~15)
+memory
+Configuration
+RAM
+Configuration-2
+Must be 0
+Must be 0
+Configuration-1, configuration-2, and
+configuration memory are 160-byte data blocks
+described by the Configuration Data Format
+table in Appendix A. The configuration RAM
+refers to all 16 user-programmable configurations
+(16 x 160 bytes each = 2,560 bytes).
+Configuration-1 and configuration-2 differ in that
+configuration-1 updates the configuration data,
+including the voice function data and the LFO,
+while configuration-2 does not affect the voice
+function data if COMBINE mode is off and will
+not affect the LFO if LFO load mode (of voice
+data) is off. Configuration memory refers to the
+content of one of the 16 programmable partitions
+in the configuration RAM.
+Instrument Messages
+Instrument messages allow the replacement of
+voice data or configuration data for one of the
+eight possible instruments. There are three types
+of instrument messages:
+e Instrument voice
+e Instrument configuration-1
+e Instrument configuration-2.
+MIDI System Exclusive Messages 6-21The format of the message is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number
+s=0~15
+<00001iii> [Ox] Message number
+i=Instrument number
+<000000Ff f> [Of] Format number
+f=0~2
+<00000000> [00] Destination number
+.... Packet(s)
+€11110111> [F7] End-of-command
+The meaning of the format number is:
+Format
+Number Data Type Packet
+0 Instrument voice A
+Instrument configuration-1 B
+Instrument configuration-2 B
+Instrument voice refers to the 64 bytes of voice
+data for one of the eight instruments, and
+instrument configuration data refers to the 16
+bytes of configuration data for an instrument.
+Note that format number 1 always updates the
+voice function data of the instrument, while
+format number 2 updates only the voice function
+data if COMBINE mode is ON.
+6-22 Technical ReferenceBulk Transfers from the Music Card
+The content of voice or configuration data may
+be read from the music card using the dump
+request commands. Immediately after receiving
+the dump request, the music card sends the
+requested data in packet format, or returns a
+CANCEL handshake if the dump request
+contained an error. Dump requests can be node
+messages or instrument messages. A special node
+dump request message is provided to return the
+ID of the music card.
+Node Dump Request Message
+This message requests a dump of the data from
+one of six sources. The format of the node dump
+request message is:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number
+s=0~15
+<00100000> [20] Message number
+<00000xxx> [0x] Source number
+x=0~4, 6
+<000yyyyy> [yy] Source ID
+€<11110111> [F7] End-of-command
+The source number can be one of the following
+six sources:
+MIDI System Exclusive Messages 6-23Source 0 (Voice Memory Bank): This is one
+of the on-card voice memory banks. The bank to
+be transferred is selected with the source ID byte
+(0~6). The music card responds with a header
+packet followed by 48 voice data packets in the
+following format (all packets are type A):
+[FO] [43] [75] [Os] [00] [00] [bank number]
+(packet #1)...(packet #49) [F7]
+Sources 1 and 6 (Configuration Buffer):
+These source numbers operate identically, and
+specify the current content of the configuration
+buffer. The source ID byte should be 0.
+The 160 bytes of data are returned in a type B
+packet as follows:
+Source 1:
+[FO] [48] [75] [Os] [00] [01] [00] (packet) [F7]
+Source 6:
+[FO] [48] [75] [0s] [00] [06] [00] (packet) [F7]
+Source 2 (Individual Configuration): This
+source is a particular configuration within the 16
+programmable configurations in card memory.
+The configuration number to be sent is specified
+with the source ID byte (0 through 19). The 160
+bytes of data are returned in a type B packet as
+follows:
+[FO] [43] [75] [Os] [00] [02] [configuration number]
+(packet) [F7]
+Source 3 (Configuration RAM): This source
+is the entire content of the programmable
+configuration RAM. The source ID byte should
+be 0. Sixteen packets of 160 bytes each are
+returned according to the following format:
+[FO] [43] [75] [Os] [00] [03] [00] (packet #1) ...
+(packet #16) [F7]
+6-24 Technical ReferenceSource 4 (Music Card ID): A type B packet
+of 16 bytes is returned, containing an ASCII
+string. The source ID byte should be 0. For the
+music card, the string is "YAMAHA IBM
+MUSIC” and is returned in the following format:
+[FO] [43] [75] [0s] [00] [04] [00] (packet) [F7]
+Instrument Dump Request Messages
+The instrument dump request message causes the
+music card to return the content of voice or
+configuration data for a particular instrument.
+The format of the message is as follows:
+<11110000> [FO] Status byte
+<01000011> [43] Mfg ID
+<01110101> [75] Sub-status
+<0000ssss> [0s] Node number
+s=0~15
+<00101iii> [2x] Message number
+i=instrument (0~7)
+<000000yy> [Oy] Source ID
+<00000000> [00]
+<11110111> [F7] End-of-command
+Source ID 0 is the voice data for one of the
+instruments in the current configuration. Source
+IDs 1 and 2 are equivalent and specify the
+configuration data for one of the instruments in
+the current configuration.
+The 64 bytes of instrument voice data are
+returned in a type A packet in the following
+format:
+[FO] [43] [75] [Os] [Ox] [00] [00] (packet) [F7]
+The 16 bytes of instrument configuration data
+are returned in a type B packet in the following
+formats:
+MIDI System Exclusive Messages 6-25[FO] [43] [75] [Os] [Ox] [01] [00] (packet) [F7]
+[FO] [43] [75] [Os] [Ox] [02] [00] (packet) [F7]
+Handshaking Messages
+If a dump message is received by the music card,
+or if an operation message is sent in (for
+example, a dump request or store command), this
+message is used to inform the requesting side
+whether an error has occurred. The format is:
+<11110000>
+<01000011>
+<0110ssss>
+<00000mmm>
+<19120111>
+[FO]
+[43]
+[6s]
+[F7]
+Status byte
+Mfg ID
+Sub-status
+s=Node number (0~15)
+Message number*
+End-of-command
+* See the following Message Number table.
+6-26 Technical ReferenceMessage
+Number Message a rel
+[Completed
+m=3 During data reception, one
+of the following errors has
+occurred:
+The following table summarizes the possibility of
+talk-back returned from the music card for the
+various system exclusive messages through the
+PC bus or MIDI IN.
+Checksum error
+FIFO overflow error
+MIDI reception error
+MIDI off-line error
+Time-out error.
+Execution not possible due
+to one of the following
+reasons:
+e Specified argument out
+of range
+e Write attempt
+(store/dump) was made to
+ROM area.
+e Write attempt
+(store/dump) was made to
+memory-protected RAM.
+MIDI System Exclusive Messages 6-27Talk Back from the Card
+ACK NAK Cancel Dump
+no no no no Instrument parameter
+change
+Node parameter change
+Event list
+Parameter list
+Bulk dump request
+Store request
+Bulk dump to music
+card
+no no no no
+no no no no
+no no no no
+no no yes yes
+yes yes yes no
+yes no
+(The following are
+illegal conditions)
+Node number mismatch
+Undefined request
+number
+(operation/dump)
+Summary of System Exclusive
+Messages
+Following is a summary of the formats.
+Channel Messages
+Parameter change
+[FO] [43] [1n] [15] ... [F7]
+n = Channel number (0~15).
+6-28 Technical ReferenceInstrument Messages
+Bulk dump to/from music card
+[FO] [48] [75] [Os] [Ox] [Of] [00]...[F7]
+Parameter change
+[FO] [43] [75] [Os] [1x]... [F7]
+Bulk dump or store request to music card
+[FO] [43] [75] [Os] [2x] [Oy] [00]...[F7]
+Notes:
+Li x = Instrument number + 8. (For instrument
+number 0, x = 8; for instrument number 7, x
+= 15.)
+s = Node number (0~15).
+For formats of [Of] and [Oy] bytes, see the
+individual command descriptions.
+Node Messages
+Talk-back (handshaking message) from music
+card
+[FO] [48] [6s]...[F7]
+one dump data (packet) transfer to music
+car
+[FO] [43] [75] [Os] [00] [Of]...[F7]
+Parameter change
+[FO] [48] [75] [Os] [1x]...[F7]
+Bulk dump or store request to music card
+[FO] [43] [75] [Os] [20] [Ox] [Oy]...[F7]
+Note: s = Node number (0~15).
+MIDI System Exclusive Messages 6-29Event List Transfer to Music Card
+[FO] [43] [75] [70]...[F7]
+Parameter List Transfer to Music
+Card
+[FO] [43] [75] [71]...[F7]
+6-30 Technical ReferenceChapter 7. Definitions of
+Configuration Data
+This chapter provides descriptive information
+and hex values for node parameters, instrument
+parameters, and voice function parameters.
+Preset configuration data is summarized in tables
+in Appendix A.
+Node Parameters
+In this chapter, the numbers following the
+parameter names refer to the numbers used to
+change the parameters in the node parameter
+change command. See “Node Parameter Change
+Message” on page 6-9.
+Configuration Name
+[00] through [07]
+A configuration name can be specified using a
+maximum of eight alpha or numeric characters.
+Configuration Data 7-1COMBINE Mode
+[08]
+When switching voices, both the voice function
+data and the voice data that are stored together
+are loaded into the configuration buffer. When
+COMBINE mode is set to OFF (O), however, the
+voice function data is not loaded. Therefore, the
+voice function data, such as the pitchbender
+range, can be constantly fixed for each
+instrument.
+LFO Control Block Data
+[09] Through [0C]
+See “Voice Function Parameters” on page 7-11.
+Note Number Reception Mode
+[0D]
+The note number reception mode selects the
+reception mode of Note ON/OFF messages. The
+three reception modes are as follows:
+0 (All) All note numbers are accepted.
+(Default)
+1 (Even) Only even note numbers are accepted.
+2 (Odd) Only odd note numbers are accepted.
+7-2 Technical ReferenceNode Number
+[20]
+The node number distinguishes multiple music
+cards. When connecting and using multiple
+music cards, you can transmit bulk data to a
+specific music card by giving each music card a
+different node number. The node number is
+specified when sending or receiving either a
+system or an instrument message within a system
+exclusive message. The specified node number
+can range from 0 through 15.
+Memory Protect Mode
+[21]
+The voice RAM and configuration RAM can be
+write-protected by using a memory protect
+function. When memory protect mode is ON, the
+voice RAM or configuration RAM cannot be
+written. When the memory protect mode is OFF,
+memory protection is cancelled. The power-on
+default is Protect OFF. To set memory protect
+mode, set 0 for Protect OFF, or 1 for Protect ON.
+Configuration Number
+[22]
+The configuration to be used is specified with
+respect to the configuration memory by the
+configuration number. The configuration
+number can be within the range from 0 through
+19.
+Configuration Data 7-3Master Tune
+[23]
+The master tune is used to tune the music card to
+another instrument. The pitch can be changed
+within a half-step above or below the center
+value of zero. The setting values range from -64
+through +63. The value -64 executes a half-step
+drop and +63 executes a half-step rise. The
+value is represented in 7-bit 2’s complement.
+Master Output Level
+[24]
+The master output level adjusts the output level
+of the entire music card. The values range from
+a minimum of 0 through a maximum of 127.
+CHAIN Mode
+[25]
+When the music card is set with CHAIN mode
+ON, any Note ON messages that overflow the
+programmed note limit are output to the MIDI
+OUT terminal. Any messages other than a Note
+ON message are subjected to THRU processing.
+To set CHAIN mode, 0 sets CHAIN Mode OFF
+and 1 sets CHAIN Mode ON.
+7-4 Technical ReferenceInstrument Parameters
+Note: The numeric value following the
+parameter names in this section refer to the
+numbers used to change the parameter in
+the instrument parameter change command.
+(See Figure 6-1 on page 6-8.)
+The music card is a sound generator system
+capable of playing eight notes concurrently.
+Each note can be played using a different voice
+by assigning separate voice data to the eight
+sound generators. The unit that produces one
+voice is called an instrument. The sound
+generator produces notes on the basis of data
+programmed for this instrument.
+Number of Notes
+[00]
+The number of notes sets the maximum number
+of notes to be played by each instrument, from 0
+through 8. If the number of notes to be played by
+the entire music card is already set to eight
+notes, an attempt to increase the number of notes
+for another instrument decreases the number of
+notes for the instrument with the largest number.
+Special attention is required, therefore, when
+changing the distribution of the number of notes.
+Note: If the number of notes is 1, the
+monophonic mode is assumed. This differs
+slightly from specifying MONO using the
+POLY/MONO mode parameter. For a
+description of the differences, see “Channel
+Mode Messages” on page 5-5.
+Configuration Data 7-5MIDI Channel Number
+[01]
+MIDI signals, such as Note ON/OFF, also include
+a channel number designed to operate only when
+the channel numbers of the sending and
+receiving sides match. This channel operation
+permits multiple-part performance using a single
+MIDI cable. A channel number can range from 0
+through 15. Usually, a separate channel is
+specified for each instrument and each part is
+performed concurrently, but independently.
+When multiple instruments are set to the same
+channel, it is possible to execute the same
+performance using multiple voices, or to divide
+the scale and produce different voices with the
+treble and bass sections of the keyboard.
+Note: If multiple instruments are set to
+the same MIDI channel number, the music
+card performs sequential processing from
+the smallest instrument number.
+Note Number Limit High
+[02]
+The note number limit high sets the upper limit
+of the scale to be played at each instrument in a
+range from 0 (C-2) through 127 (G8) The note
+number limit high is usually set to 127.
+7-6 Technical ReferenceNote Number Limit Low
+[03]
+The note number limit low sets the lower limit of
+the scale to be played at each instrument in a
+range from 0 (C-2) through 127 (G8). The note
+number limit low is usually set to 0.
+The correspondence between these high and low
+limits and the keyboard positions are illustrated
+in the following figure.
+Middle C
+Figure 7-1. Key-to-Note-Number Relationship
+Voice Bank Number
+[04]
+The music card is capable of storing up to 336
+voices at once. However, only 128 voice types
+can be selected using MIDI. Therefore, the
+music card groups the voice data into seven
+banks of 48 voices each. The voice bank number
+specifies the bank to which the voice is assigned
+and can be set in a range from 0 through 6. The
+voice is determined by this voice bank number
+parameter and the voice number parameter
+described below.
+Configuration Data 7-7Note: Although the programmed voice
+number remains unchanged when the bank
+number is switched, the voice itself changes
+to the corresponding voice within the new
+bank number.
+Voice Number
+[05]
+The voice number selects the voice in the active
+voice bank for each instrument and can be set in
+a range from 0 through 47.
+Detune
+[06]
+The detune performs a minute change in the
+pitch of each instrument. When two instruments
+are set to the same MIDI channel, the
+instruments are played concurrently by one KEY
+ON code. By minutely varying the pitch of the
+two instruments, a richer, more expansive sound
+can be achieved. The pitch can be changed
+within a range of a half-step above or a half-step
+below the center value of 0, using a value
+ranging from -64 through +63.
+7-8 Technical ReferenceOctave Transpose
+[07]
+The octave transpose changes the octave of each
+instrument by one or two octaves. If two
+instruments are set to the same voice and the
+octave of one instrument is transposed, playing
+both instruments simultaneously produces a full,
+thick sound.
+2 octaves down
+1 octave down
+Center
+1 octave up
+2 octaves up
+Output Level
+[08]
+The output level adjusts the output level of each
+instrument. The output level can be set in a
+range from 0 through 127 (127 indicates the
+maximum output). The output level is used to
+balance the volume among multiple instruments.
+Configuration Data 7-9Pan
+[09]
+The music card has two audio output terminals,
+L and R. The output for each instrument can be
+directed to L, R, or L+R. The setting values are
+as follows:
+LFO Enable Mode
+[0A]
+The music card can generate a maximum of eight
+notes at the same time. However, the vibrato
+and tremolo effects are controlled by one LFO.
+Therefore, when a deep pitch modulation is
+applied to an instrument, certain voices can be
+subjected to an extremely undesirable
+modulation. By setting the LFO Enable mode to
+OFF (1), no modulation is applied to that
+instrument. The value 1 sets the LFO Enable
+mode to OFF and 0 sets the mode to ON.
+7-10 Technical ReferenceVoice Function Parameters
+Note: The numeric values following the
+parameter names in this section refer to the
+numbers used to change the parameters in
+the instrument parameter change command.
+(See Chapter 6, “MIDI System Exclusive
+Messages” on page 6-1.)
+The music card can set, in addition to voice data,
+functions such as pitchbender range or
+portamento time independently for each
+instrument. These functions change when the
+voice is changed. By setting the COMBINE
+mode to OFF, the set values remain unchanged,
+despite any voice changes.
+Portamento Time
+[0B]
+Portamento is an effect by which the pitch slides
+smoothly from note to note. The music card
+allows the speed of portamento (the speed of the
+pitch slide) to be set in a range from 0 through
+127 (0 corresponds to Portamento OFF). The
+higher the numeric value, the slower the
+portamento speed.
+Notes:
+1. In POLY mode, portamento is constantly
+applied regardless of the playing method.
+2. In MONO mode, portamento is applied only
+when a note is switched ON while a preceding
+note is ON.
+Configuration Data 7-11Pitchbender Range
+[0C]
+The pitchbender is a type of wheel controller
+built into a device, such as a synthesizer, used to
+modify pitch. The pitchbender range sets the
+width of pitch fluctuation generated by the
+pitchbend wheel. The value range is from 0
+through 12. When the pitchbender range is set to
+0, no pitch fluctuation occurs. Each time the
+pitchbender parameter is incremented by one, the
+variable width expands both a half-step higher
+and lower. When the pitchbender parameter is
+set to 12, the pitchbend is altered plus or minus
+one octave.
+POLY/MONO Mode
+[oD]
+The POLY/MONO mode sets the performance
+mode to polyphonic or monophonic. The value 1
+is the MONO mode and 0 is the POLY mode.
+Note: If the number of notes parameter is
+set to 1, that instrument plays a
+monophonic performance. The differences
+between this example and the MONO mode
+specified by the POLY/ MONO mode
+parameter is described in the following
+sections.
+7-12 Technical ReferencePOLY Mode
+An attack is always applied to the voice
+regardless of the playing method used.
+The last note specified is played first when
+last-note priority is used.
+Portamento is constantly applied when the
+status is Portamento ON.
+MONO Mode
+The attack is not applied when legato style is
+used. (Legato style consists of pressing a
+keyboard key to switch the note ON before
+the key for the previous note is released to
+switch that note OFF.) A slurred sensation
+can be produced when the legato style is
+used.
+Last-note priority applies. However, when
+two preceding notes are memorized and a note
+is pressed and released while another is
+pressed continuously, the second note plays
+as a continuously-pressed note.
+Portamento is applied only when playing in
+legato style.
+PMD Controller
+[OE]
+Vibrato is an effect that creates periodic
+fluctuations in pitch and is effective in enriching
+the sound of a voice. The vibrato effect can be
+produced with the music card by using the pitch
+modulation depth (PMD) function. The depth of
+pitch modulation is set to the optimum value for
+each voice. However, the pitch modulation can
+Confiouration Data 7-13be changed in real-time by using a controller
+attached to such devices as synthesizers. MIDI
+allows the four types of controllers specified, as
+follows.
+Controller Name
+None
+After-touch
+Modulation wheel
+Breath controller
+Foot controller
+The music card applies modulation using one
+LFO. Therefore, if modulation is applied on one
+instrument when multiple instruments are in use,
+modulation may also be applied to other
+instruments, depending on their voices. Switch
+LFO Enable to OFF for the instruments to which
+modulation is not desired.
+7-14 Technical ReferenceChapter 8. Voice Parameter
+Functions
+This chapter presents descriptive information
+and hex values for overall parameters, LFO
+parameters, operator parameters, and envelope
+parameters. In this chapter, the numbers
+following the parameter names are the offsets
+used to change the parameters in the voice
+parameter change command. See Figure A-3 on
+page A-4 and Figure A-4 on page A-5.
+Overall Parameters
+Voice Name
+[00] through [06]
+A voice name can be a maximum of seven alpha
+or numeric characters.
+Voice Parameter Functions 8-1Transpose
+[OF]
+This parameter performs transposition in
+half-step units. With a setting range from -128
+through + 127, it is represented in 8-bit 2’s
+complement. When transpose causes the height
+of a note to exceed the sound generator’s range,
+the music card adjusts the note higher or lower
+in octave units.
+Algorithm and Modulator/Carrier
+Flags
+[0C] (Algorithm)
+[15] (Modulator/Carrier)
+An algorithm refers to a combination of
+operators. With the music card, selection can be
+made from eight types of algorithmic patterns.
+The smaller the number of carriers and the
+greater the number of modulators, the more
+complex the voice changes, and the easier it is to
+produce noise components. With a setting range
+from 0 through 7, the corresponding algorithm
+patterns are as follows:
+8-2 Technical ReferenceFigure 8-1. Algorithm Patterns
+An operator is unconditionally determined by the
+algorithm to be a modulator or carrier, but the
+decision must be set in the Modulator/Carrier
+Flag. The value 0 specifies a modulator and 1
+specifies a carrier. Be careful to avoid
+contradiction between this setting and the
+algorithm being selected.
+Feedback Level
+[0C]
+Feedback is a function for feeding back
+frequency modulation to the input. The higher
+the amount of feedback, the greater the harmonic
+component and the larger the fluctuation in
+timbre. The setting range is from 0 through 7.
+Note that this function only operates with
+operator 1.
+Voice Parameter Functions 8-3Low-Frequency Oscillator (LFO)
+Parameters
+The LFO is used to modulate pitch or amplitude
+of a voice.
+Note: If AMD or AMS is set to 0, LFO is
+not applied to amplitude. If PMD or PMS
+is set to 0, LFO is not applied to pitch.
+LFO Wave Form
+[OE]
+This parameter selects the LFO waveform, which
+affects the way the amplitude or pitch is
+modulated. With a setting range of 0 through 3,
+the corresponding numeric values conform to the
+following figure:
+Figure 8-2. LFO Waveform Values 0 through 3
+LFO Speed
+[08]
+This sets the LFO speed (frequency). The
+frequency can be set from approximately 0.009 Hz
+through 59 Hz. Its programming range is 0
+through 255. The larger the numeric value, the
+8-4 Technical Referencehigher the frequency, and the faster the speed of
+fluctuation.
+Amplitude Modulation Depth (AMD)
+[09]
+This parameter sets the LFO output level with
+respect to the carrier level. The setting range is
+from 0 through 127. The larger the numeric
+value, the deeper the amplitude modulation.
+Pitch Modulation Depth (PMD)
+[0A]
+This parameter sets the LFO output level with
+respect to the pitch. The setting range is from 0
+through 127. The larger the numeric value, the
+deeper the pitch modulation.
+LFO Sync Mode
+[0A]
+During KEY ON (the time a key is being
+pressed), the LFO can be synchronized. When
+LFO sync mode is ON, the leading edge of its
+waveform is synchronized to key on, as shown in
+the following figure. This parameter can be set
+to 1 (LFO sync mode ON) or 0 (LFO sync mode
+OFF).
+Voice Parameter Functions 8-5LFO sync mode ON h ‘
+A
+KEY ON
+LFO sync mode OFF NA
+ry aoa
+KEY ON KEY KEY
+OFF ON
+Figure 8-3. Wave Form Synchronization to KEY ON
+LFO Load Mode
+[09]
+The LFO load mode parameter determines
+whether LFO data stored in a voice will replace
+current LFO data when the voice is selected.
+Setting LFO load mode to 0 (OFF) prevents
+current LFO data from being replaced if this
+voice is selected.
+Amplitude Modulation Sensitivity
+(AMS)
+[0D]
+When generating different voices at the same
+time, the LFO effect can be enabled separately
+for each voice. AMS sets the LFO sensitivity
+with respect to amplitude for each sound
+generator. The values range from 0 through 3 (3
+indicates maximum sensitivity).
+8-6 Technical ReferencePitch Modulation Sensitivity (PMS)
+[0D]
+Similar to AMS, this parameter can be
+programmed for each sound generator. It sets
+the LFO sensitivity with respect to pitch. The
+setting range is from 0 through 7 (7 indicates
+maximum sensitivity).
+Note: If AMD or AMS is set to 0, LFO is
+not applied to amplitude. If PMD or PMS
+is set to 0, LFO is not applied to pitch.
+Operator Parameters
+These parameters are programmable for each of
+the four operators.
+Operator Enable
+[0B]
+Individual operators can be switched off. When
+switched OFF, the operator assumes a status
+identical to that when its output level is set to 0.
+Using the four bits of bits 6 through 3, the
+ON/OFF status of each operator can be set. The
+value of 1 enables the operator and 0 disables the
+operator.
+Voice Parameter Functions 8-7i
+6
+5
+4
+3
+2
+1
+0
+Pitch Parameters
+Pitch parameters affect the frequency of
+individual operators.
+Multiple
+[13]
+This parameter sets the frequency of the operator
+to a ratio of operator pitch to keyboard standard
+pitch. Following is a description of the
+algorithm that is used:
+For a Multiple value of 0, the operator pitch is
+one-half the keyboard standard pitch. For
+Multiple values of 1 through 15, the operator
+pitch is the product of the multiple value and the
+keyboard standard pitch.
+Inharmonic
+[16]
+Similar to the Multiple parameter (described
+above), this parameter affects the frequency of
+each operator. Inharmonic is used, however, to
+allow non-integer multiplication of the frequency
+ratio. The values range from 0 through 3, and
+correspond to the multipliers listed below. For
+8-8 Technical Referenceexample, if Multiple = 2 and Inharmonic = 3,
+the frequency ratio becomes:
+2.%.1.13 = 3.46.
+Set Value Frequency Ratio
+Detune (DT)
+[13]
+This function minutely detunes the pitch of each
+operator and can be performed independently for
+each operator. When the pitch of the carrier and
+modulator are minutely detuned, an effect such
+as phasor can be created. Using an algorithmic
+pattern with multiple carriers, a chorus effect
+can also be created by minutely detuning each
+carrier. The values range from -3 through +3
+and are coded as follows:
+Voice Parameter Functions 8-9Envelope Parameters
+The envelope plays a vital role in the creation of
+sound. For each operator, the music card has a
+built-in Envelope Generator (EG). Each EG is
+applied to its corresponding operator output to
+control temporal fluctuation in amplitude or
+timbre.
+The envelope is programmed with the five
+parameters illustrated below.
+SUSTAIN
+OUTPUT LEVEL
+LEVEL
+= TIME
+|ATTACK 1st-DECAY 2nd-DECAY |! RELEASE
+KEY ON KEY OFF
+Figure 8-4. Parameters Programmed for the Envelope
+The KG of an operator programmed as a carrier
+controls temporal fluctuations of amplitude. The
+EG of an operator programmed as a modulator
+controls temporal fluctuations of timbre.
+Attack Rate (AR)
+[14]
+) This parameter sets the rate of increase from the
+jae moment a key is pressed until the output level of
+EG reaches its maximum value. The values
+range from 0 through 31. (The value 31 indicates
+the maximum fluctuation speed, and 0 indicates
+no fluctuation.)
+8-10 Technical ReferenceDecay 1 Rate (D1R)
+[15]
+This parameter sets the decay rate from the
+moment the EG output level reaches its
+maximum value until it reaches the level set by
+sustain level. The values range from 0 through
+31. (The value 31 indicates the maximum
+fluctuation speed, and 0 indicates no decay 1 is
+applied.)
+Sustain Level (SL)
+[17]
+This parameter sets the attenuation level
+between the first decay rate and the second
+decay rate. The values range from 0 through 15
+(0 indicates no attenuation).
+Decay 2 Rate (D2R)
+\ A)
+[16]
+This sets the decay from the moment the EG
+output level reaches the level set by sustain level
+until it becomes 0. The values range from 0
+through 31. (The value 31 indicates the shortest
+decay, and 0 indicates no decay.)
+Release Rate (RR)
+[17]
+This parameter sets the decay from the moment a
+key is released until the output level becomes 0.
+The envelope set by AR through D2R is produced
+while the key is being pressed. However, when
+the key is released, the output level drops from
+the current output level towards 0. The values
+Voice Parameter Functions 8-11range from 0 through 15 (15 indicates the fastest
+decay).
+Total Level (TL)
+[10]
+This parameter sets the output level of each
+operator. According to this output level, the FM
+sound generator controls not only the amplitude,
+) but also the basic timbre. Changing the carrier
+‘ output level changes the amplitude, and
+changing the modulator output level changes the
+timbre. The values range from 0 through 127 (0
+indicates the maximum output level).
+Keyboard Rate Scaling
+[14]
+This parameter affects the rates (AR, D1R, D2R,
+and RR) of the envelope. The keyboard rate
+scaling is carried out by hardware internal to the
+FM sound generator chip. The purpose of
+keyboard rate scaling is to better simulate
+natural sounds. The envelope of a sound from a
+piano, for example, varies according to its pitch.
+Sharper attack and decay are typical for
+higher-pitched notes. The affect is controlled by
+the keyboard rate scaling depth (KRSD) of each
+operator. The more depth, the faster the rates
+and the sharper the envelope shape as the key
+code number increases.
+Keyboard Level Scaling
+[11] Bit 0
+[13] Bit 1
+[12] Scaling Depth
+The purpose of keyboard level scaling stems from
+the characteristics of most existing sounds,
+where the loudness (level of carrier) and spectra
+8-12 Technical Reference(level of modulator) varies as the pitch of the
+sound varies.
+Keyboard scaling and scaling depth affect the
+level of each operator output according to the
+keycode number (KC#).
+When a scaling value corresponding the KC# is
+taken out of the curve, it is multiplied by the
+keyboard level scaling depth to yield the
+key-scale dependent offset (adjusted by depth of
+effect). Depth serves as a sensitivity adjustment
+for level scaling (up to -24 dB or -48 dB).
+Type of Scaling Curve
+Linear attenuation with
+increasing KC#; maximum
+of -24 dB per 8 ocatves.
+Reverse S-shaped
+attenuation with
+decreasing KC#;
+maximum of -24 dB per 8
+octaves.
+Non-linear attenuation
+with increasing KC#;
+maximum of -48 dB per 8
+octaves.
+Reverse S-shaped
+attenuation with
+decreasing KC#;
+maximum of -48 dB per 8
+octaves.
+Voice Parameter Functions 8-13Velocity Parameters
+The amplitude and timbre of a piano vary
+according to the pressure with which the keys
+are pressed. Certain synthesizers have the
+capability to express this feature through MIDI.
+A touch response function, for example, detects
+the velocity with which the keys are pressed and
+controls the amplitude and timbre in response to
+that velocity data. The music card also controls
+the amplitude and timbre according to velocity
+data. It has an additional function for
+controlling the rise time of notes.
+Velocity Sensitivity to Total Level (VSTL)
+[11]
+This parameter changes the output level of an
+operator with respect to velocity data. Because
+control of individual operators is possible,
+raising the VSTL of a carrier changes the
+amplitude and raising the VSTL of a modulator
+changes the timbre. The values range from 0
+through 7 (7 indicates maximum sensitivity).
+Velocity Sensitivity to Attack Rate
+(VSAR)
+[15]
+This parameter changes the attack rate of an
+envelope generator with respect to velocity data.
+The values range from 0 through 3. At 3, the
+sensitivity to keyboard pressure is maximum.
+8-14 Technical ReferenceVoice Functions
+These functions are defined in “Voice Function
+Parameters” on page 7-11.
+Voice Parameter Functions 8-158-16 Technical ReferenceChapter 9. Multiple Card Usage
+This chapter illustrates a typical configuration
+and usage of multiple music cards in a system.
+Multiple Card Configuration
+The following figure is an example of complex
+connections of multiple music cards and external
+MIDI devices. The connection between the PC
+and the music card is through the PC parallel
+bus. All other connections are made through
+MIDI. It is important to note that logical
+communication is accomplished through MIDI
+protocol.
+Riailiimia: (Nand Tlanicen Q_11st PC
+MIDI IN
+keyboard (typical)
+2nd card
+ings Pa OUT
+1st card
+(node)
+2
+2nd card
+(node) rhythm
+3 machine
+Figure 9-1. Connections of Multiple Cards and External MIDI
+Devices
+2nd PC
+Interrupt Level Setting with
+Multiple Music Cards
+The following figure shows how interrupts are
+used in a multiple music card arrangement.
+9-2 Technical ReferencePC bus
+MIDI IN
+IRQ driven
+1st card
+IN
+2nd card THRU
+Lecll
+Figure 9-2. Interrupt Capability in a Multiple Music Card
+Arrangement
+polling
+Since the music card does not support hardware
+interrupt sharing, the interrupt level must be
+unique to the music card. The first music card
+can be set anywhere between interrupt level 2
+and 7 as long as it does not conflict with another
+adapter card. The second music card can be set
+to any other unused interrupt request level.
+If there are no available Interrupt Request Levels
+(IRQ) left, remove the interrupt jumper on the
+music card. This disconnects the interrupt
+request line.
+Multiple music cards can share the same
+interrupt level if the application or software
+driver assures that the conflicting music cards
+are not enabled simultaneously.
+Multiple Card Usage 9-39-4 Technical ReferenceAppendix A. Data Format Tables
+Data Format Tables A-1[00] ~ [07]
+[08]
+[09]
+[OA]
+[0B]
+[0C]
+[0D]
+[0] ~[1F]
+[20]
+[21]
+[22]
+[23]
+[24]
+[25]
+[26]
+[27]
+[28]
+[29]
+[2A]
+[2B]
+[2C]
+[2D]
+[25]
+[2F]
+[30] ~[3F]
+[90]~[9F
+Figure A-1.
+Configuration name
+Combine mode
+LFO speed
+Amplitude modulation
+depth
+Pitch modulation depth
+LFO wave form
+Note number reception
+mode
+Reserved
+Instrument 0
+Number of notes
+MIDI channel number
+Note number limit/H
+Note number limit/L
+Voice bank number
+Voice number
+Detune
+Octave transpose
+Output level
+Pan
+LFO enable mode
+Portamento time
+Pitchbender range
+MONO/POLY mode
+PMD controller
+Reserved
+Instrument 1
+Thatrument a
+Configuration Data Format
+A-2 Technical Reference
+0,1
+(Combine ON)
+0~127
+0-127
+0-127
+0~3
+0=All, 1= Even,
+-64~63 (2’s
+complement)
+0~4 (2=Center)
+0-127
+O=L, 64=L+R,
+127=R
+0,1 (OFF)
+0~127
+0~12
+0,1
+(MONO mode)
+0=OFF,
+1=Touch,
+2= Wheel,
+3= Breath,
+4= Foot[000]...[007] ASCII name parameter
+[008]...[01F] Not used, must be <0>
+[020]...[03F] Voice 0 data*
+[040]...[05F] Voice 1 data
+[C20]...[C3F] |Voice 47 data
+Figure A-2. Voice Bank Data Format
+* See Figure A-3 on page A-4 and Figure A-4 on
+page A-5.
+Data Format Tables A-3KCHKKKKKKKY
+Lak eeeeeKD
+KQreeeeeey
+<Oabcd000>
+<llaaabbb>
+<Oaaa00bb>
+<0**00000>
+KCRKKKKKKKSY
+Voice name
+Reserved
+LFO speed
+<a>LFO load mode
+<*>Amp1itude
+modulation
+depth (AMD)
+<a>LFO sync mode
+<*>Pitch
+modulation
+depth (PMD)
+<*>0perator
+enable
+a=operator #4
+d=operator #1
+<a>Feedback
+level
+<b>Algorithm
+<a>Pitch
+modulation
+sensitivity
+(PMS)
+<b>AMS
+<*>LFO wave form
+Transpose
+Operator 1
+KORRKKKKKD
+<a***0000>
+Total level
+(TL)
+<a>Keyboard
+level scaling
+type
+(KLS BitO)
+Figure A-3. Voice Data Format (Part 1 of 2)
+A-4 Technical Reference
+ASCII
+0~255
+0,1 (Enable)
+G°127
+0,1 (Sync ON)
+0*127
+0,1 (ON)
+0~3
+0~3
+-128~127
+0 (Max) ~127
+0,1<*>Velocity
+sensitivity
+to total
+level (VSTL)
+<aaaa0000> <a>Keyboard
+level scaling
+depth (KLSD)
+<abbbcccc> <a>KLS bit 1
+<b>Detune (DT)
+<c>Multiple
+<aa0*****> <a>Keyboard rate
+scaling depth
+(KRSD)
+<*>Attack rate
+(AR)
+<abb*****> <a>Modulator/ 0=modulator
+Carrier l=carrier
+<b>Velocity 0~3
+sensitivity
+to attack
+rate (VSAR)
+<*>Decay 1 rate
+(D1R)
+[16] <aa0*****> <a>Inharmonic
+<*>Decay 2 rate
+(D2R)
+[17] <aaaabbbb>
+(SL)
+<b>Release rate
+(RR)
+[18~1F] Operator 2
+[20~27] Operator 3
+[28~2F] Operator 4
+[30~39] Reserved
+Figure A-4. Voice Data Format (Part 2 of 2)
+Data Format Tables A-5ROM1 ROM2 ROM3
+(Bank2) (Bank3) (Bank4)
+00) Brass UpPiano Horn2 FnkSyn2
+01 |Horn Spiano Horn3 FnkSyn3
+02] Trumpet Piano2 Horns SynOrgn
+03 |LoStrig Piano3 Flugelh SynFeed
+04 | Strings Piano4 Trombon SynHarm
+05} Piano Pianod Trumpt2 SynClar
+06 |NewEP PhGrand Brass2 SynLead
+07 |EGrand Grand o| Brass3 | HuffTak
+08 |Jazz Gt DpGrand |S| HardBr1 |S| SoHeavy
+09| EBass LPiano1 o |HardBr2 Hollow
+10 |WodBass LPiano2 HardBr3 Schmooh
+11] EOrgan1 EGrand2 HardBr4 MonoSyn
+12| EOrgan2 Honkey1 HuffBrs Cheeky
+13| POrgan1 Honkey2 PercBr1 SynBell
+14| POrgan2 Pfbell PercBr2 SynPluk
+15| Flute PfVibe String1 EBass3
+16| Picolo NewEP2 String2 RubBass
+17| Oboe NewEP3 String3 SolBass
+18] Clarine NewEP4 String4 PlukBas
+19] Glocken NewEP5 SoloVio UprtBas
+20 | Vibes EPiano1 RichSt1 Fretles
+21 |Xylophn EPiano2 of RichSt2 FlapBs
+22| Koto EPiano3 S| RichSt3 MonoBas
+23 |Zither EPiano4 |G | RichSt4 wo} SynBas1
+24} Clav EPiano5 =|.2] Cello1 ©] SynBas2
+25| Harpsic HighTin Oo] Cello2 e SynBas3
+26| Bells HardTin |S] LoStrg3 SynBas4
+27} Harp PercPf LoStrg4 SynBas5
+28} SmadSyn WoodPf LoStrg5 SynBas6
+29| Harmoni EPStrng Orchest SynBas7
+30| SteelDr EPBrass 5th Str Marimb2
+31 |Timpani Clav2 Pizzic1 Marimb3
+32| LoStrg2 Clav3 Pizzic2 Xyloph2
+33 Horn Lo Clav4 Flute2 Vibe2
+34 |Whistle FuzzClv Flute3 Vibe3
+35] zingPlp MuteClv Flute4 Glockn2
+36 |Metal MuteCl2 |0] Pan Fit TubeBe1
+37| Heavy SynClv1 S| SlowFit TubeBe2
+38} FunkSyn SynClv2 |QJ 5th Fit Ul Bells 2
+39| Voices SynClv3 |2] Oboe2 >] TempleG
+40| Marimba SynClv4 @ |Bassoon ‘| SteelDr
+41 |EBass2 Harpsi2 = Reed $ ElectDr
+42| SnareDr Harpsi3 Harmon2 HandDr
+43| RD Cymb Harpsi4 Harmon3 SynTimp
+44] Tom Tom Harpsi5 Harmon4 clock
+45} Mars to Circust MonoSax Heifer
+46 |Storm Celeste Sax 1 SnareD2
+47 |Windbel Squeeze Sax 2 SnareD3
+Figure A-5. Preset Voices Table
+A-6 Technical Reference
+Synthesizer
+Percussion
+JOrgan1
+JOrgan2
+COrgan1
+COrgan2
+EOrgan3
+EOrgan4
+EOrgan5
+EOrgan6
+EOrgan7
+EOrgan8
+SmiPipe
+MidPipe
+BigPipe
+SftPipe
+Organ
+Guitar
+Folk Gt
+PluckGt
+BriteGt
+Fuzz Gt
+Zither2
+Lute
+Banjo
+SftHarp
+Harp2
+Harp3
+SftKoto
+HitKoto
+Sitar1
+Sitar2
+HuffSyn
+Fantasy
+Synvoic
+M.Voice
+VSAR
+Racing
+Water
+WildWar
+Ghostie
+Wave
+Space 1
+SpChime
+SpTalk
+Winds
+Smash
+Alarm
+Helicop
+SineWav
+ROM4 ROM5
+(Bank5) (Bank6)
+Sound effectCONFIGURATION NUMBER: 16 NAME : Single
+COMBINE MODE: On NOTE NUMBER RECEPTION MODE: AII
+INSTRUMENT NUMBER (@) 1 2 3 4 5 6 ir
+MIDI CHANNEL (0) 1 2 3 4 5 6 7
+NUMBER OF NOTES 8 (e) (0) (0) fe) (0) (e) fe)
+NOTE NUMBER
+LIMIT HIGH G8 G8 G8 G8 G8 G8 G8 G8
+NOTE NUMBER
+LIMIT LOW C-2 C-2 C-2 cC-2 C-2 C2 C2 C-2
+VOICE NUMBER 5 (0) fe) fe) (0) (0) fe) 0
+VOICE BANK NUMBER 2 2 2 2 2 2 2 2
+OUTPUT LEVEL 127 127 127 127 127 127 127 127
+OCTAVE TRANSPOSE (0) (0) (0) fe) (e) (0) (0) (e)
+DETUNE (0) (0) (0) fe) (0) (¢) (0) e)
+PAN L+R L4R L+R L+R L+4R L+R L+R L+R
+2 2 2 2 2 2 rd 2 LFO ENABLE MODE
+VOICE FUNCTION DATA:
+P| TCHBENDER RANGE 5 2 2 2 2 2 2 2
+PORTAMENTO TIME 0) ie) te) 0 ie) ce) ie) 0)
+MONO/POLY MODE POLY POLY POLY POLY POLY POLY POLY POLY
+PMD CONTROLLER WHL ==WHL WHEL WHE WHE WHE WHE WL
+Figure A-6. Preset Configuration Data: Configuration 16
+Data Format Tables A-7CONFIGURATION NUMBER: 17
+COMBINE MODE: On
+INSTRUMENT NUMBER 0
+MIDI CHANNEL fe)
+NUMBER OF NOTES 1
+NOTE NUMBER
+LIMIT HIGH G8
+NOTE NUMBER
+LIMIT LOW C-2
+VOICE NUMBER fe)
+VOICE BANK NUMBER 2
+QUTPUT LEVEL 127
+OCTAVE TRANSPOSE (0)
+DETUNE 0
+PAN L+R
+2 LFO ENABLE MODE
+VOICE FUNCTION DATA:
+P|TCHBENDER RANGE 2
+PORTAMENTO TIME (0)
+MONO/POLY MODE POLY
+PVD CONTROLLER WHL
+= (o) nm | Q
+Doonn-=-h @ =
+9%
+ie)
+POLY
+WHL
+NAME:
+| a — oO
+Os i) | Q
+DoOooOonnnn fo]
+ie)
+POLY
+Mono 8
+NOTE NUMBER RECEPTION MODE: AII
+3 4 5 6 7
+3 4 6 7
+1 1 1 1 4
+G8 G8 G8 G8 G8
+C-2 C-2 C-2 C-2 C-2
+3 4 5 6 7
+2 2 4 2 2
+127 127 127 127 127
+fe) fe) (0) fe) (0)
+fe) ie} (¢) ie} (0)
+L+R L+R L+R L+R L+R
+ON ON ON ON ON
+7 2 5 2 (¢}
+fe) fe) 0 fe) 0
+POLY POLY POLY POLY POLY
+WHEL WHEL WHL WHL WL WHL
+Figure A-7. Preset Configuration Data: Configuration 17
+A-8 Technical ReferenceCONF 1GURATION NUMBER: 18 NAME : Dual
+COMBINE MODE: On NOTE NUMBER RECEPTION MODE:
+INSTRUMENT NUMBER 0 1 2 3 4 5 6
+MIDI CHANNEL 0 ie} 2 3 4 5 6
+NUMBER OF NOTES 4 4 fe) fe) ie} 0 0
+NOTE NUMBER
+LIMIT HIGH G8 G8 G8 G8 G8 G8 G8
+NOTE NUMBER
+LIMIT LOW C-2 C-2 C-2 C-2 C-2 cC-2 C-2
+VOICE NUMBER 0 0 fe) (6) 0 (0) 0
+VOICE BANK NUMBER 2 2 2 2 2 2 2
+OUTPUT LEVEL 127 127 127 127 127 127 127
+OCTAVE TRANSPOSE 0 (0) (0) fe} {0} 0 0
+DETUNE (0) +4 (0) 0 (e) 0 0
+PAN L+R L+R L+R L+R L+R L+R L+R
+2 2 2 2 2 2 2 LFO ENABLE MODE
+VOICE FUNCTION DATA:
+P| TCHBENDER RANGE 2 2 2 2 2 2 2
+PORTAMENTO TIME ie) fe) 0 fe) (e) ie) (0)
+MONO/POLY MODE POLY POLY POLY POLY POLY POLY POLY
+PMD CONTROLLER WHL =WHL WHEL WHEL WHE WHL WL
+Figure A-8. Preset Configuration Data: Configuration 18
+Data Farmat Tahlea
+All
+A-9CONFIGURATION NUMBER: 19 NAME : Split
+COMBINE MODE: On NOTE NUMBER RECEPTION MODE:
+INSTRUMENT NUMBER (¢} 1 2 3 4 5 6
+MIDI CHANNEL ie} 1 2 3 4 5 6
+NUMBER OF NOTES 4 4 10} fe) 0 (¢) 0
+NOTE NUVBER
+LIMIT HIGH G8 B2 G8 G8 G8 G8 G8
+NOTE NUMBER
+LIMIT LOW C3 C-2 C-2 cC-2 C-2 C-2 C-2
+VOICE NUMBER fe) 0 te) fe) 0 0 fe)
+VOICE BANK NUMBER 2 2 2 2 2 2 2
+QUTPUT LEVEL 127 127 127 127 127 127 127
+OCTAVE TRANSPOSE fe) 0 10} (e) 0 0 (¢)
+DETUNE 0 ) 10) fe) ie} 0 0
+PAN L+R L+R L+R L+R L+R L+R L+R
+LFO ENABLE MODE ON ON ON ON ON ON ON
+VOICE FUNCTION DATA:
+P|TCHBENDER RANGE 2 2 2 2 2 2 2
+PORTAMENTO TIME 0 0 0 ie} (e) (¢)
+MONO/POLY MODE POLY POLY POLY POLY POLY POLY POLY
+PVD CONTROLLER WHL WHEL WHE WHEL WHEL WHL WL
+Figure A-9. Preset Configuration Data: Configuration 19
+A-10 Technical Reference
+All
+f —d [@)
+St ine) | [?)
+Dooaonno @
+8-<onAppendix B. Technical
+Specifications
+This chapter contains hardware technical
+specifications for the IBM PC Music Feature.
+Power Requirement
++5 Vde(+/-5%) :450 mA
++12 Vde(+/-5%) :200mA
+Technical Specifications B-1PC Bus Pin Assignment (A-Side)
+bis Symbol BisbalNews!____[Hvnatien
+Not used
+(System data bus)
+(System data bus)
+(System data bus)
+(System data bus)
+(System data bus)
+(System data bus)
+(System data bus)
+(System data bus)
+Not used
+(Address enable)
+Not used
+Not used
+Not used
+Not used
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus)
+(System address bus) Le Be Be eB eB ee ee ee ee ee
+I - Input, O - Output, I/O - Input/Output
+B-2 Technical ReferencePC Bus Pin Assignment (B-Side)
+eis.|Byatt [SignalNome__ | Maxetion
+GND (Ground)
+RES (Reset)
++5 Vde (Power)
+IRQ2(9) (Interrupt level)
+Not used
+Not used
+Not used
+Not used
+(Power)
+(Ground)
+Not used
+Not used
+(I/O Write)
+(I/O Read)
+Not used
+Not used
+Not used
+Not used
+Not used
+Not used
+(Interrupt level)
+(Interrupt level)
+(Interrupt level)
+(Interrupt level)
+(Interrupt level)
+Not used
+Not used
+Not used
+(Power)
+Not used
+(Ground)
+I - Input, O - Output, I/O - Input/Output
+Technical Specifications B-3Card D Shell Connector Pin
+Assignment
+Signal Name GND for MIDI OUT
+(DC coupling)
+9 + Current for MIDI OUT
+3 GND for MIDI THRU
+(DC coupling)
+4 + Current for MIDI IN
+5 GND for MIDI IN
+(AC coupling)
+6 - Current for MIDI OUT
+7 - Current for MIDI THRU
+8 + Current for MIDI THRU
+9 - Current for MIDI IN
+E PC Frame Ground
+Note:
++ Current Current outflow from the music
+card
+-Current Current inflow into the music
+card
+E Connector metal shield
+Signal levels correspond to MIDI
+Specification 1.0.
+B-4 Technical ReferenceMIDI Adapter D Shell Connector
+Pin Assignment
+/Pin | Symbol| Signal Name
+1 GND for MIDI OUT
+2 + Current for MIDI OUT
+3 GND for MIDI THRU
+4 + Current for MIDI IN
+5 GND for MIDI IN
+6 - Current for MIDI OUT
+7 - Current for MIDI THRU
+8 + Current for MIDI THRU
+9 - Current for MIDI IN
+E Cable shield
+Note:
++ Current Current outflow from the music
+card
+-Current Current inflow into the music
+card
+E Connector metal shield
+Signal levels correspond to MIDI
+Specification 1.0.
+Technical Specifications B-5MIDI Adapter MIDI IN Pin
+Assignment
+[Pin[Symbol]Signal Name Not used
+GND
+Not used
+- Current
+for MIDI IN
+for MIDI IN
+(Normally 5mA)
+for MIDI IN
+(Normally 5mA)
++ Current
+Case ground
+Note:
++ Current Current outflow from the music
+card
+- Current Current inflow into the music
+card
+E Connector metal shield
+Signal levels correspond to MIDI
+Specification 1.0.
+B-6 Technical ReferenceMIDI Adapter MIDI OUT Pin
+Assignment
+/Pin | Symbol| Signal Name
+Not used
+GND for MIDI OUT
+Not used
++ Current for MIDI OUT
+(Normally 5mA)
+- Current for MIDI OUT
+(Normally 5mA)
+Case ground
+Note:
++ Current Current outflow from the music
+card
+- Current Current inflow into the music
+card
+E Connector metal shield
+Signal levels correspond to MIDI
+Specification 1.0.
+Tachnieal Snacifieatinns R-7MIDI Adapter MIDI THRU Pin
+Assignment
+Pin [Symbol]Signal Name Not used
+GND
+Not used
++ Current
+for MIDI THRU
+for MIDI THRU
+(Normally 5mA)
+for MIDI THRU
+(Normally 5mA)
+- Current
+Case ground
+Note:
++ Current Current outflow from the music
+card
+- Current Current inflow into the music
+card
+E Connector metal shield
+Signal levels correspond to MIDI
+Specification 1.0.
+B-8 Technical ReferenceAnalog Outputs
+Audio Output Channels (Left/Right)
+The white jack is for audio left channel output.
+The red jack is for the right channel output.
+Characteristics Max output level 1.8 V r.m.s.
+(1KHz, 0.3%, 47KQ)
+Distortion (normal) 0.2%
+(1KHz, +2.0 dBv)
+Output level deviation | +/- 1.2dB (1KHz)
+L/R level deviation +/- 0.5dB (1KHz)
+Frequency deviation + /- 0.8%
+Zout. 1K ohm (1KHz)
+Stereo Mini Jack
+The stereo mini jack is used for stereo headphone
+output. The audio L/R outputs are not shut
+down when a headphone plug is inserted.
+Characteristics
+Zout 56 ohm
+Output power 6.6 mW
+(1KHz, 0.4%, 1250)
+Recommended 125 ohm
+headphone impedence
+Note: Specifications are subject to change
+without notice.
+Technical Specifications B-9B-10 Technical ReferenceIndex
+active sensing 3-10
+active sensing
+message 5-6
+after-touch message 5-4
+algorithm and
+modulator/carrier flag
+parameter 8-2
+amplitude modulation
+depth parameter 8-5
+amplitude modulation
+sensitivity parameter 8-6
+attack rate
+parameter 8-10
+bulk data transfers 6-16,
+6-19
+bulk transfers 6-23
+card mode status
+message 4-11
+CHAIN mode _ 3-12
+CHAIN mode
+parameter 7-4
+channel messages
+description 3-7, 3-9
+mode 3-7
+voice message 3-7
+channel voice
+message 5-1
+channel voice messages
+after-touch 5-4
+control change 5-2
+note OFF 5-1
+note on/off 5-2
+pitchbender 5-4
+voice change 5-4
+CNTRO 2-9
+CNTR1 2-9
+CNTR2 2-10
+COMBINE mode
+description 1-6
+COMBINE mode
+parameter 7-2
+command message 3-4, 4-4
+commands
+Latch 2-11
+Mode Set 2-11
+Reboot 4-9
+Select Error Reporting
+Mode 4-5
+Select Music Card
+Mode 4-5
+Set Node
+Parameters 4-9
+Set Paths 4-6
+common messages 3-8
+communication
+protocol 3-1
+configuration memory 1-7
+configuration number
+parameter 7-3
+configuration RAM 1-7
+continue message 5-7
+Index X-1control change
+message 5-2
+counter 0 (CNTRO) 2-9
+counter 1(CNTR1) 2-9
+counter 2(CNTR2) 2-10
+[D]
+decay 1 rate
+parameter 8-11
+decay 2 rate
+parameter 8-11
+detune parameter 7-8, 8-9
+[E
+envelope parameters
+attack rate [14] 8-10
+decay lrate 8-11
+decay 2 rate [16] 8-11
+description 8-10
+keyboard level scaling
+[14] 8-12
+keyboard rate scaling
+[14] 8-12
+release rate [17] 8-11
+sustain level [17] 8-11
+total level [10] 8-12
+error
+codes 4-2
+FIFO Overflow 4-3
+MIDI 4-3
+time-out 4-4
+error report message 3-3,
+4-1
+error report status
+message 4-11
+X-2 Technical Reference
+event list message 3-9
+feedback level
+parameter 8-3
+FIFO
+buffer 3-12
+overflow error 4-3
+[HT
+handshaking
+message 6-26
+[1]
+1/O register map 2-1
+inharmonic parameter 8-8
+instrument 1-6
+instrument dump request
+message 6-25
+instrument message 3-9,
+6-21
+instrument parameter
+change
+description 6-1
+event list 6-10
+Type A 6-2
+Type B 6-4
+instrument
+parameters 7-5
+interrupt request
+processing
+overlapping 2-13[x]
+keyboard level scaling
+parameter 8-12
+keyboard rate scaling
+parameter 8-12
+Latch command 2-11
+LFO Enable mode
+parameter 7-10
+LFO load mode
+parameter 8-6
+LFO speed parameter 8-4
+LFO Sync mode
+parameter 8-5
+low frequency oscillator
+(LFO) 1-8
+low-frequency oscillator
+wave form parameter 8-4
+[M]
+master output level
+parameter 7-4
+master tune
+parameter 7-4
+memory
+configuration 1-7
+configuration
+RAM 1-7
+voice 1-6
+memory protect mode
+parameter 7-3
+messages
+active sensing 5-6
+after-touch 5-4
+card mode status 4-11
+channel 3-7
+command _ 3-4, 4-4
+continue 5-7
+control change 5-2
+error report 3-3, 4-1
+error report
+status 4-11
+event list 6-10
+handshaking 6-26
+instrument 6-21
+instrument dump
+request 6-25
+MIDI 3-5
+mode 3-7
+music card 3-3, 4-1
+node parameter
+status 4-13
+note OFF 5-1
+note ON/OFF 5-2
+parameter list 6-6
+path parameter
+status 4-11
+pitchbender 5-4
+real-time clock 5-6
+start 5-6
+status request 3-5
+stop 5-7
+summary of system
+exclusive
+messages 6-28
+system common 3-8
+system exclusive 3-8
+system real-time 3-8
+undefined 3-10
+voice 3-7
+voice change 5-4
+MIDI channel number
+parameter 7-6
+MIDI error 4-3
+MIDI messages _ 3-5, 5-1
+mode message 3-9
+mode messages 3-7
+Index X-3Mode Set command 2-11
+MONO mode_ 7-13
+music card messages
+command 3-4, 4-4
+description 3-3, 4-1
+error report 3-3, 4-1
+status request 3-5
+status request
+message 4-10
+music card operational
+controls 6-1
+MUSIC mode
+data
+communication 3-14
+description 1-4
+node number
+parameter 7-3
+node parameter status
+message 4-13
+note number limit high
+parameter 7-6
+note number limit low
+parameter 7-7
+note number reception
+mode parameter 7-2
+note ON/OFF
+message 5-2
+number of notes
+parameter 7-5
+[0]
+octave transpose
+parameter 7-9
+operational controls 6-1
+operator enable
+parameter 8-7
+X-4 Technical Reference
+output level
+parameter 7-9
+overall parameters
+algorithm and
+modulator/carrier flag
+[OC] 8-2
+amplitude modulation
+depth [09] 8-5
+amplitude modulation
+sensitivity 8-6
+feedback level [0C] 8-3
+LFO load mode
+[09] 8-6
+LFO speed [08] 8-4
+LFO sync mode
+[OA] 8-5
+LFO wave form 8-4
+pitch modulation depth
+[OA] 85
+pitch modulation
+sensitivity 8-7
+transpose [OF] 8-2
+voice name [00] 8-1
+[P|
+packets 6-16
+pan parameter 7-10
+parallel interface unit
+(PIU)
+description 2-2
+parameter change
+requests 6-1
+parameter list
+message 3-10, 6-6
+parameters
+CHAIN mode [25] 7-4
+COMBINE mode
+[08] 7-2
+configuration number
+[22] 7-3
+detune [06] 7-8LFO Enable mode
+[OA] 7-10
+master output level
+[24] 7-4
+master tune [23] 7-4
+memory protect mode
+[21] 7-3
+MIDI channel number
+[01] 7-6
+node number [20] 7-3
+note number limit high
+[02] 7-6
+note number limit low
+[02] 7-7
+note number reception
+mode [0D] 7-2
+number of notes
+[00] 7-5
+octave transpose
+[07] 7-9
+output level [08] 7-9
+pan [09] 7-10
+pitchbender range
+[oC] 7-12
+PMD controller
+[OE] 7-13
+POLY/MONO mode
+[OD] 7-12
+portamento time
+[OB] 7-11
+voice bank number
+[04] 7-7
+voice function 7-11
+voice number [05] 7-8
+path definitions 4-7
+path parameter
+status 4-11
+paths 3-6
+pitch modulation depth
+parameter 8-5
+pitch modulation
+sensitivity parameter 8-7
+pitch parameters 8-8
+detune [13] 8-9
+inharmonic [16] 8-8
+multiple [13] 8-8
+pitchbender message 5-4
+pitchbender range
+parameter 7-12
+PIU command
+register 2-8
+PIUO 2-3
+PIU1 2-4
+PIU2 2-6
+PMD controller
+parameter 7-13
+POLY mode_ 7-13
+POLY/MONO mode
+parameter 7-12
+port 0 (PIU0) 2-3
+port 1(PIU1) 2-4
+port 2(PIU2) 2-6
+portamento time
+parameter 7-11
+programmable interval
+timer (PIT)
+counter 0 (CNTRO) 2-9
+counter 1(CNTR1) 2-9
+counter 2
+(CNTR2) 2-10
+description 2-8
+[R]
+real-time clock
+message 5-6
+real-time message 3-8
+Reboot command 4-9
+release rate
+parameter 8-11
+running status 3-7
+Index X-5[s|
+Select Error Reporting
+Mode command 4-5
+Select Music Card Mode
+command 4-5
+sensitivity to total level
+parameter 8-14
+Set Node Parameters
+command 4-9
+Set Paths command 4-6
+sound processor 1-4
+start message 5-6
+status
+channel messages 3-7
+status request
+message 3-5, 4-10
+stop message 5-7
+sustain level
+parameter 8-11
+system common
+messages 3-8
+system exclusive message
+event list 3-9
+parameter list 3-10
+system exclusive messages
+channel 3-9
+description 3-8
+instrument 3-9
+mode 3-9
+multiple paths set 3-11
+summary 6-28
+system messages
+common 3-8
+real-time 3-8
+system exclusive 3-8
+system real-time
+message 3-8
+system real-time messages
+active sensing 5-6
+continue 5-7
+real-time clock 5-6
+start 5-6
+stop 5-7
+X-6 Technical Reference
+THRU mode
+data
+communication 3-13
+description 1-3
+time-out error 4-4
+timer control word register
+(TCWR) 2-10
+total control register
+(TCR) 2-12
+total level parameter 8-12
+total status register
+(TSR) 2-14
+transpose parameter 8-2
+tremolo 1-8
+undefined message 3-10
+velocity parameters
+description 8-14
+operator enable
+[OB] 8-7
+sensitivity to attack
+rate [15] 8-14
+sensitivity to total level
+[11] 8-14
+velocity sensitivity to
+attack rate
+parameter 8-14
+vibrato 1-8
+voice bank number
+parameter 7-7
+voice change message 5-4voice function voice name parameter 8-1
+parameters 7-11 voice number
+voice memory 1-6 parameter 7-8
+voice messages 3-7
+Index X-7Notes:Notes:

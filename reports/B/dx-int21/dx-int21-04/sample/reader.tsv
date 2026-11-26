@@ -1,0 +1,912 @@
+int21	ibm-pc:call:0x21/0x43	0	ok	dosbox-x:src/dos/dos.cpp:2328; dosbox-x:src/dos/dos.cpp:2330; dosbox-x:src/dos/dos.cpp:2331
+int21	ibm-pc:call:0x21/0x43	P	ok	dosbox-x:src/dos/dos.cpp:2328; dosbox-x:src/dos/dos.cpp:2331
+int21	ibm-pc:call:0x21/0x43	1	ok	dosbox-x:src/dos/dos.cpp:2354-2357
+int21	ibm-pc:call:0x21/0x43	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x43	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x43	closed structure dosbox-x:src/dos/dos.cpp:2329	ok	dosbox-x:src/dos/dos.cpp:2329
+int21	ibm-pc:call:0x21/0x43	closed parent dosbox-x:src/dos/dos.cpp:2332-2344	ok	dosbox-x:src/dos/dos.cpp:2332-2344 owner ibm-pc:call:0x21/0x43/0x00
+int21	ibm-pc:call:0x21/0x43	closed parent dosbox-x:src/dos/dos.cpp:2345-2353	ok	dosbox-x:src/dos/dos.cpp:2345-2353 owner ibm-pc:call:0x21/0x43/0x01
+int21	ibm-pc:call:0x21/0x43	closed structure dosbox-x:src/dos/dos.cpp:2358	ok	dosbox-x:src/dos/dos.cpp:2358
+int21	ibm-pc:call:0x21/0x43	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x43	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x43	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x43/0x00	1	ok	rbil61:INTERRUP.F:7206
+int21	ibm-pc:call:0x21/0x43/0x00	2	ok	rbil61:INTERRUP.F:7208
+int21	ibm-pc:call:0x21/0x43/0x00	3	ok	rbil61:INTERRUP.F:7209
+int21	ibm-pc:call:0x21/0x43/0x00	4	ok	rbil61:INTERRUP.F:7210
+int21	ibm-pc:call:0x21/0x43/0x00	5	ok	rbil61:INTERRUP.F:7212
+int21	ibm-pc:call:0x21/0x43/0x00	6	ok	rbil61:INTERRUP.F:7213
+int21	ibm-pc:call:0x21/0x43/0x00	7	vs	extra, but the entry's own official line rbil61:INTERRUP.F:7211 'AX = CX (DR DOS 5.0)' speaks of AX set on success; class must be differs/absent against it
+int21	ibm-pc:call:0x21/0x43/0x00	P	ok	dosbox-x:src/dos/dos.cpp:2332
+int21	ibm-pc:call:0x21/0x43/0x00	closed key rbil61:INTERRUP.F:7205	ok	rbil61:INTERRUP.F:7205
+int21	ibm-pc:call:0x21/0x43/0x00	closed key rbil61:INTERRUP.F:7207	ok	rbil61:INTERRUP.F:7207
+int21	ibm-pc:call:0x21/0x43/0x00	closed version rbil61:INTERRUP.F:7211	ok	rbil61:INTERRUP.F:7211
+int21	ibm-pc:call:0x21/0x43/0x00	closed version rbil61:INTERRUP.F:7214	ok	rbil61:INTERRUP.F:7214
+int21	ibm-pc:call:0x21/0x43/0x00	closed version rbil61:INTERRUP.F:7215-7216	ok	rbil61:INTERRUP.F:7215-7216
+int21	ibm-pc:call:0x21/0x43/0x00	closed version rbil61:INTERRUP.F:7217-7220	ok	rbil61:INTERRUP.F:7217-7220
+int21	ibm-pc:call:0x21/0x43/0x00	closed see-also rbil61:INTERRUP.F:7221	ok	rbil61:INTERRUP.F:7221
+int21	ibm-pc:call:0x21/0x43/0x00	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x43/0x00	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2330
+int21	ibm-pc:call:0x21/0x43/0x00	closed structure dosbox-x:src/dos/dos.cpp:2331	ok	dosbox-x:src/dos/dos.cpp:2331
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2338
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2336
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2340
+int21	ibm-pc:call:0x21/0x43/0x00	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2341
+int21	ibm-pc:call:0x21/0x43/0x00	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x43/0x00	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x43/0x00	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x43/0x00	closed structure dosbox-x:src/dos/dos.cpp:2335	ok	dosbox-x:src/dos/dos.cpp:2335
+int21	ibm-pc:call:0x21/0x43/0x00	closed structure dosbox-x:src/dos/dos.cpp:2339	ok	dosbox-x:src/dos/dos.cpp:2339
+int21	ibm-pc:call:0x21/0x43/0x00	closed build dosbox-x:src/dos/dos.cpp:1358-2275	wrong	the 918 cited lines are the compiled bodies of the other INT 21h cases (e.g. 1361-1425 is case 0x0A), not one build decision; this entry's region ends at 2358
+int21	ibm-pc:call:0x21/0x43/0x01	1	ok	rbil61:INTERRUP.F:7223
+int21	ibm-pc:call:0x21/0x43/0x01	2	ok	rbil61:INTERRUP.F:7225
+int21	ibm-pc:call:0x21/0x43/0x01	3	ok	rbil61:INTERRUP.F:7226
+int21	ibm-pc:call:0x21/0x43/0x01	4	ok	rbil61:INTERRUP.F:7227
+int21	ibm-pc:call:0x21/0x43/0x01	5	ok	rbil61:INTERRUP.F:7228
+int21	ibm-pc:call:0x21/0x43/0x01	6	ok	rbil61:INTERRUP.F:7229
+int21	ibm-pc:call:0x21/0x43/0x01	7	ok	rbil61:INTERRUP.F:7230
+int21	ibm-pc:call:0x21/0x43/0x01	8	ok	rbil61:INTERRUP.F:7231-7235
+int21	ibm-pc:call:0x21/0x43/0x01	9	ok	rbil61:INTERRUP.F:7236
+int21	ibm-pc:call:0x21/0x43/0x01	10	ok	rbil61:INTERRUP.F:7240-7242
+int21	ibm-pc:call:0x21/0x43/0x01	P	ok	dosbox-x:src/dos/dos.cpp:2345
+int21	ibm-pc:call:0x21/0x43/0x01	closed key rbil61:INTERRUP.F:7222	ok	rbil61:INTERRUP.F:7222
+int21	ibm-pc:call:0x21/0x43/0x01	closed key rbil61:INTERRUP.F:7224	ok	rbil61:INTERRUP.F:7224
+int21	ibm-pc:call:0x21/0x43/0x01	closed version rbil61:INTERRUP.F:7237-7238	ok	rbil61:INTERRUP.F:7237-7238
+int21	ibm-pc:call:0x21/0x43/0x01	closed version rbil61:INTERRUP.F:7239	ok	rbil61:INTERRUP.F:7239
+int21	ibm-pc:call:0x21/0x43/0x01	closed version rbil61:INTERRUP.F:7243-7244	ok	rbil61:INTERRUP.F:7243-7244
+int21	ibm-pc:call:0x21/0x43/0x01	closed see-also rbil61:INTERRUP.F:7245	ok	rbil61:INTERRUP.F:7245
+int21	ibm-pc:call:0x21/0x43/0x01	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x43/0x01	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2330
+int21	ibm-pc:call:0x21/0x43/0x01	closed structure dosbox-x:src/dos/dos.cpp:2331	ok	dosbox-x:src/dos/dos.cpp:2331
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2346
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2348
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2347
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2350
+int21	ibm-pc:call:0x21/0x43/0x01	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2351
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2346
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos.cpp:2346
+int21	ibm-pc:call:0x21/0x43/0x01	unfollowed dosbox-x 10	ok	dosbox-x:src/dos/dos.cpp:2346
+int21	ibm-pc:call:0x21/0x43/0x01	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x43/0x01	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x43/0x01	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x43/0x01	closed structure dosbox-x:src/dos/dos.cpp:2349	ok	dosbox-x:src/dos/dos.cpp:2349
+int21	ibm-pc:call:0x21/0x43/0x01	closed build dosbox-x:src/dos/dos.cpp:1358-2275	wrong	the 918 cited lines are the compiled bodies of the other INT 21h cases (e.g. 1361-1425 is case 0x0A), not one build decision; this entry's region ends at 2358
+int21	ibm-pc:call:0x21/0x44	0	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:626; dosbox-x:src/dos/dos_ioctl.cpp:627; dosbox-x:src/dos/dos_ioctl.cpp:636-638
+int21	ibm-pc:call:0x21/0x44	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos.cpp:2383
+int21	ibm-pc:call:0x21/0x44	1	ok	dosbox-x:src/dos/dos_ioctl.cpp:626; dosbox-x:src/dos/dos_ioctl.cpp:627; dosbox-x:src/dos/dos_ioctl.cpp:636-638
+int21	ibm-pc:call:0x21/0x44	2	ok	dosbox-x:src/dos/dos_ioctl.cpp:646-649; dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44	3	ok	dosbox-x:src/dos/dos.cpp:2383-2387
+int21	ibm-pc:call:0x21/0x44	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44	closed structure dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650
+int21	ibm-pc:call:0x21/0x44	closed structure dosbox-x:src/dos/dos.cpp:2383-2389	ok	dosbox-x:src/dos/dos.cpp:2383-2389
+int21	ibm-pc:call:0x21/0x44	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x00	1	ok	rbil61:INTERRUP.G:4
+int21	ibm-pc:call:0x21/0x44/0x00	2	ok	rbil61:INTERRUP.G:6
+int21	ibm-pc:call:0x21/0x44/0x00	3	ok	rbil61:INTERRUP.G:7-9
+int21	ibm-pc:call:0x21/0x44/0x00	4	ok	rbil61:INTERRUP.G:7-9
+int21	ibm-pc:call:0x21/0x44/0x00	5	ok	rbil61:INTERRUP.G:7-9
+int21	ibm-pc:call:0x21/0x44/0x00	6	ok	rbil61:INTERRUP.G:10-11
+int21	ibm-pc:call:0x21/0x44/0x00	7	ok	rbil61:INTERRUP.G:10-11
+int21	ibm-pc:call:0x21/0x44/0x00	8	ok	rbil61:INTERRUP.G:12-13
+int21	ibm-pc:call:0x21/0x44/0x00	9	ok	rbil61:INTERRUP.G:22-24; rbil61:INTERRUP.G:26-29
+int21	ibm-pc:call:0x21/0x44/0x00	10	ok	rbil61:INTERRUP.G:30-33
+int21	ibm-pc:call:0x21/0x44/0x00	11	ok	rbil61:INTERRUP.G:25
+int21	ibm-pc:call:0x21/0x44/0x00	12	ok	rbil61:INTERRUP.G:35-37
+int21	ibm-pc:call:0x21/0x44/0x00	13	ok	rbil61:INTERRUP.G:38-39
+int21	ibm-pc:call:0x21/0x44/0x00	14	ok	rbil61:INTERRUP.G:40-42
+int21	ibm-pc:call:0x21/0x44/0x00	15	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:652
+int21	ibm-pc:call:0x21/0x44/0x00	16	ok	dosbox-x:src/dos/dos_ioctl.cpp:658-662
+int21	ibm-pc:call:0x21/0x44/0x00	17	ok	dosbox-x:src/dos/dos.cpp:2362-2373; dosbox-x:src/dos/dos.cpp:2374-2382; dosbox-x:src/dos/dos.cpp:2383
+int21	ibm-pc:call:0x21/0x44/0x00	18	vs	extra, but the official bitfield lines 26 '7 set (indicates device)' and 40 '7 clear (indicates file)' speak of the device bit
+int21	ibm-pc:call:0x21/0x44/0x00	closed key rbil61:INTERRUP.G:3	ok	rbil61:INTERRUP.G:3
+int21	ibm-pc:call:0x21/0x44/0x00	closed key rbil61:INTERRUP.G:5	ok	rbil61:INTERRUP.G:5
+int21	ibm-pc:call:0x21/0x44/0x00	closed version rbil61:INTERRUP.G:14-16	ok	rbil61:INTERRUP.G:14-16
+int21	ibm-pc:call:0x21/0x44/0x00	closed see-also rbil61:INTERRUP.G:17	ok	rbil61:INTERRUP.G:17
+int21	ibm-pc:call:0x21/0x44/0x00	closed layout rbil61:INTERRUP.G:19-21	ok	rbil61:INTERRUP.G:19-21
+int21	ibm-pc:call:0x21/0x44/0x00	closed layout rbil61:INTERRUP.G:34	ok	rbil61:INTERRUP.G:34
+int21	ibm-pc:call:0x21/0x44/0x00	closed see-also rbil61:INTERRUP.G:43	ok	rbil61:INTERRUP.G:43
+int21	ibm-pc:call:0x21/0x44/0x00	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x00	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x00	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x00	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x00	closed structure dosbox-x:src/dos/dos_ioctl.cpp:657	ok	dosbox-x:src/dos/dos_ioctl.cpp:657
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:654-656
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:664
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos_ioctl.cpp:666-667
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2385-2386
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos_ioctl.cpp:654
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 10	ok	dosbox-x:src/dos/dos_ioctl.cpp:654
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 11	ok	dosbox-x:src/dos/dos_ioctl.cpp:654
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 12	ok	dosbox-x:src/dos/dos_ioctl.cpp:664
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 13	ok	dosbox-x:src/dos/dos_ioctl.cpp:664
+int21	ibm-pc:call:0x21/0x44/0x00	unfollowed dosbox-x 14	ok	dosbox-x:src/dos/dos_ioctl.cpp:664
+int21	ibm-pc:call:0x21/0x44/0x00	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos_ioctl.cpp:654-656
+int21	ibm-pc:call:0x21/0x44/0x00	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x00	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x00	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x01	1	ok	rbil61:INTERRUP.G:45
+int21	ibm-pc:call:0x21/0x44/0x01	2	ok	rbil61:INTERRUP.G:47
+int21	ibm-pc:call:0x21/0x44/0x01	3	ok	rbil61:INTERRUP.G:47
+int21	ibm-pc:call:0x21/0x44/0x01	4	ok	rbil61:INTERRUP.G:48-49
+int21	ibm-pc:call:0x21/0x44/0x01	5	ok	rbil61:INTERRUP.G:48-49
+int21	ibm-pc:call:0x21/0x44/0x01	6	ok	rbil61:INTERRUP.G:50
+int21	ibm-pc:call:0x21/0x44/0x01	7	ok	rbil61:INTERRUP.G:51-52
+int21	ibm-pc:call:0x21/0x44/0x01	8	ok	rbil61:INTERRUP.G:51-52
+int21	ibm-pc:call:0x21/0x44/0x01	9	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:668
+int21	ibm-pc:call:0x21/0x44/0x01	10	ok	dosbox-x:src/dos/dos_ioctl.cpp:669-671; dosbox-x:include/dos_inc.h:458
+int21	ibm-pc:call:0x21/0x44/0x01	11	ok	dosbox-x:src/dos/dos_ioctl.cpp:675
+int21	ibm-pc:call:0x21/0x44/0x01	86	ok	dosbox-x:src/dos/dos_ioctl.cpp:676-678; dosbox-x:include/dos_inc.h:446
+int21	ibm-pc:call:0x21/0x44/0x01	closed key rbil61:INTERRUP.G:44	ok	rbil61:INTERRUP.G:44
+int21	ibm-pc:call:0x21/0x44/0x01	closed key rbil61:INTERRUP.G:46	ok	rbil61:INTERRUP.G:46
+int21	ibm-pc:call:0x21/0x44/0x01	closed version rbil61:INTERRUP.G:53	ok	rbil61:INTERRUP.G:53
+int21	ibm-pc:call:0x21/0x44/0x01	closed see-also rbil61:INTERRUP.G:54	ok	rbil61:INTERRUP.G:54
+int21	ibm-pc:call:0x21/0x44/0x01	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x01	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x01	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x01	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x01	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x01	closed structure dosbox-x:src/dos/dos_ioctl.cpp:672	ok	dosbox-x:src/dos/dos_ioctl.cpp:672
+int21	ibm-pc:call:0x21/0x44/0x01	closed structure dosbox-x:src/dos/dos_ioctl.cpp:681	ok	dosbox-x:src/dos/dos_ioctl.cpp:681
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:674
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x01	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2385-2386
+int21	ibm-pc:call:0x21/0x44/0x01	unfollowed dosbox-x 3	unfollowed-no	dos_ioctl.cpp:673 is the device check itself (if GetInformation() & DeviceInfoFlags::Device), so the cited line shows the row; agrees over 673-680 was available
+int21	ibm-pc:call:0x21/0x44/0x01	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x01	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x01	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x02	1	ok	rbil61:INTERRUP.G:56
+int21	ibm-pc:call:0x21/0x44/0x02	2	ok	rbil61:INTERRUP.G:58
+int21	ibm-pc:call:0x21/0x44/0x02	3	ok	rbil61:INTERRUP.G:59
+int21	ibm-pc:call:0x21/0x44/0x02	4	ok	rbil61:INTERRUP.G:60
+int21	ibm-pc:call:0x21/0x44/0x02	5	ok	rbil61:INTERRUP.G:61
+int21	ibm-pc:call:0x21/0x44/0x02	6	ok	rbil61:INTERRUP.G:62
+int21	ibm-pc:call:0x21/0x44/0x02	7	ok	rbil61:INTERRUP.G:63
+int21	ibm-pc:call:0x21/0x44/0x02	8	ok	rbil61:INTERRUP.G:64
+int21	ibm-pc:call:0x21/0x44/0x02	9	ok	rbil61:INTERRUP.G:65-66
+int21	ibm-pc:call:0x21/0x44/0x02	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:682
+int21	ibm-pc:call:0x21/0x44/0x02	closed key rbil61:INTERRUP.G:55	ok	rbil61:INTERRUP.G:55
+int21	ibm-pc:call:0x21/0x44/0x02	closed key rbil61:INTERRUP.G:57	ok	rbil61:INTERRUP.G:57
+int21	ibm-pc:call:0x21/0x44/0x02	closed version rbil61:INTERRUP.G:67	ok	rbil61:INTERRUP.G:67
+int21	ibm-pc:call:0x21/0x44/0x02	closed see-also rbil61:INTERRUP.G:68	ok	rbil61:INTERRUP.G:68
+int21	ibm-pc:call:0x21/0x44/0x02	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x02	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x02	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x02	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x02	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x02	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x02	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos_ioctl.cpp:687
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:685
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos_ioctl.cpp:688
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x02	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x02	closed structure dosbox-x:src/dos/dos_ioctl.cpp:683	ok	dosbox-x:src/dos/dos_ioctl.cpp:683
+int21	ibm-pc:call:0x21/0x44/0x02	closed structure dosbox-x:src/dos/dos_ioctl.cpp:689	ok	dosbox-x:src/dos/dos_ioctl.cpp:689
+int21	ibm-pc:call:0x21/0x44/0x02	closed structure dosbox-x:src/dos/dos_ioctl.cpp:693	ok	dosbox-x:src/dos/dos_ioctl.cpp:693
+int21	ibm-pc:call:0x21/0x44/0x02	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x02	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x02	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x03	1	ok	rbil61:INTERRUP.G:2598
+int21	ibm-pc:call:0x21/0x44/0x03	2	ok	rbil61:INTERRUP.G:2600
+int21	ibm-pc:call:0x21/0x44/0x03	3	ok	rbil61:INTERRUP.G:2601
+int21	ibm-pc:call:0x21/0x44/0x03	4	ok	rbil61:INTERRUP.G:2602
+int21	ibm-pc:call:0x21/0x44/0x03	5	ok	rbil61:INTERRUP.G:2603
+int21	ibm-pc:call:0x21/0x44/0x03	6	ok	rbil61:INTERRUP.G:2604
+int21	ibm-pc:call:0x21/0x44/0x03	7	ok	rbil61:INTERRUP.G:2605
+int21	ibm-pc:call:0x21/0x44/0x03	8	ok	rbil61:INTERRUP.G:2606
+int21	ibm-pc:call:0x21/0x44/0x03	9	ok	rbil61:INTERRUP.G:2607-2608
+int21	ibm-pc:call:0x21/0x44/0x03	10	vs	dos_ioctl.cpp:699 hands reg_cx to WriteToControlChannel (exactly row 3) and 700 sets AX to the device count (row 6); no difference from row 3 is shown
+int21	ibm-pc:call:0x21/0x44/0x03	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:694
+int21	ibm-pc:call:0x21/0x44/0x03	closed key rbil61:INTERRUP.G:2597	ok	rbil61:INTERRUP.G:2597
+int21	ibm-pc:call:0x21/0x44/0x03	closed key rbil61:INTERRUP.G:2599	ok	rbil61:INTERRUP.G:2599
+int21	ibm-pc:call:0x21/0x44/0x03	closed version rbil61:INTERRUP.G:2609-2612	ok	rbil61:INTERRUP.G:2609-2612
+int21	ibm-pc:call:0x21/0x44/0x03	closed version rbil61:INTERRUP.G:2613	ok	rbil61:INTERRUP.G:2613
+int21	ibm-pc:call:0x21/0x44/0x03	closed see-also rbil61:INTERRUP.G:2614-2615	ok	rbil61:INTERRUP.G:2614-2615
+int21	ibm-pc:call:0x21/0x44/0x03	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x03	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x03	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x03	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x03	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x03	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x03	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:697
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos_ioctl.cpp:700
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x03	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x03	closed structure dosbox-x:src/dos/dos_ioctl.cpp:701	ok	dosbox-x:src/dos/dos_ioctl.cpp:701
+int21	ibm-pc:call:0x21/0x44/0x03	closed structure dosbox-x:src/dos/dos_ioctl.cpp:705	ok	dosbox-x:src/dos/dos_ioctl.cpp:705
+int21	ibm-pc:call:0x21/0x44/0x03	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x03	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x03	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x03	closed structure dosbox-x:src/dos/dos_ioctl.cpp:695	ok	dosbox-x:src/dos/dos_ioctl.cpp:695
+int21	ibm-pc:call:0x21/0x44/0x06	1	ok	rbil61:INTERRUP.G:3523
+int21	ibm-pc:call:0x21/0x44/0x06	2	ok	rbil61:INTERRUP.G:3525
+int21	ibm-pc:call:0x21/0x44/0x06	3	ok	rbil61:INTERRUP.G:3526-3529
+int21	ibm-pc:call:0x21/0x44/0x06	4	ok	rbil61:INTERRUP.G:3526-3529
+int21	ibm-pc:call:0x21/0x44/0x06	5	ok	rbil61:INTERRUP.G:3530
+int21	ibm-pc:call:0x21/0x44/0x06	6	ok	rbil61:INTERRUP.G:3531-3532
+int21	ibm-pc:call:0x21/0x44/0x06	7	ok	rbil61:INTERRUP.G:3531-3532
+int21	ibm-pc:call:0x21/0x44/0x06	8	ok	rbil61:INTERRUP.G:3533
+int21	ibm-pc:call:0x21/0x44/0x06	9	ok	rbil61:INTERRUP.G:3534-3535
+int21	ibm-pc:call:0x21/0x44/0x06	10	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:706
+int21	ibm-pc:call:0x21/0x44/0x06	12	ok	dosbox-x:src/dos/dos_ioctl.cpp:706-717; dosbox-x:src/dos/dos_ioctl.cpp:718-722
+int21	ibm-pc:call:0x21/0x44/0x06	13	ok	dosbox-x:src/dos/dos_ioctl.cpp:714-718
+int21	ibm-pc:call:0x21/0x44/0x06	closed key rbil61:INTERRUP.G:3522	ok	rbil61:INTERRUP.G:3522
+int21	ibm-pc:call:0x21/0x44/0x06	closed key rbil61:INTERRUP.G:3524	ok	rbil61:INTERRUP.G:3524
+int21	ibm-pc:call:0x21/0x44/0x06	closed version rbil61:INTERRUP.G:3536	ok	rbil61:INTERRUP.G:3536
+int21	ibm-pc:call:0x21/0x44/0x06	closed version rbil61:INTERRUP.G:3537-3539	ok	rbil61:INTERRUP.G:3537-3539
+int21	ibm-pc:call:0x21/0x44/0x06	closed see-also rbil61:INTERRUP.G:3540	ok	rbil61:INTERRUP.G:3540
+int21	ibm-pc:call:0x21/0x44/0x06	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x06	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x06	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x06	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x06	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x06	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x06	closed structure dosbox-x:src/dos/dos_ioctl.cpp:709	ok	dosbox-x:src/dos/dos_ioctl.cpp:709
+int21	ibm-pc:call:0x21/0x44/0x06	unfollowed dosbox-x 3	ok	dosbox-x:src/dos/dos_ioctl.cpp:707-708
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2385-2386
+int21	ibm-pc:call:0x21/0x44/0x06	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:714-718
+int21	ibm-pc:call:0x21/0x44/0x06	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x06	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x06	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x07	1	ok	rbil61:INTERRUP.G:3542
+int21	ibm-pc:call:0x21/0x44/0x07	2	ok	rbil61:INTERRUP.G:3544
+int21	ibm-pc:call:0x21/0x44/0x07	3	ok	rbil61:INTERRUP.G:3545-3548
+int21	ibm-pc:call:0x21/0x44/0x07	4	ok	rbil61:INTERRUP.G:3545-3548
+int21	ibm-pc:call:0x21/0x44/0x07	5	ok	rbil61:INTERRUP.G:3549-3550
+int21	ibm-pc:call:0x21/0x44/0x07	6	ok	rbil61:INTERRUP.G:3549-3550
+int21	ibm-pc:call:0x21/0x44/0x07	7	ok	rbil61:INTERRUP.G:3551-3552
+int21	ibm-pc:call:0x21/0x44/0x07	8	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:723
+int21	ibm-pc:call:0x21/0x44/0x07	closed key rbil61:INTERRUP.G:3541	ok	rbil61:INTERRUP.G:3541
+int21	ibm-pc:call:0x21/0x44/0x07	closed key rbil61:INTERRUP.G:3543	ok	rbil61:INTERRUP.G:3543
+int21	ibm-pc:call:0x21/0x44/0x07	closed version rbil61:INTERRUP.G:3553	ok	rbil61:INTERRUP.G:3553
+int21	ibm-pc:call:0x21/0x44/0x07	closed see-also rbil61:INTERRUP.G:3554	ok	rbil61:INTERRUP.G:3554
+int21	ibm-pc:call:0x21/0x44/0x07	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x07	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x07	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x07	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x07	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x07	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x07	closed structure dosbox-x:src/dos/dos_ioctl.cpp:730	ok	dosbox-x:src/dos/dos_ioctl.cpp:730
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos_ioctl.cpp:728-729
+int21	ibm-pc:call:0x21/0x44/0x07	unfollowed dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:724-725
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2385-2386
+int21	ibm-pc:call:0x21/0x44/0x07	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos_ioctl.cpp:728-729
+int21	ibm-pc:call:0x21/0x44/0x07	closed structure dosbox-x:src/dos/dos_ioctl.cpp:726	ok	dosbox-x:src/dos/dos_ioctl.cpp:726
+int21	ibm-pc:call:0x21/0x44/0x07	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x07	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x07	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x08	1	ok	rbil61:INTERRUP.G:3556
+int21	ibm-pc:call:0x21/0x44/0x08	2	ok	rbil61:INTERRUP.G:3558
+int21	ibm-pc:call:0x21/0x44/0x08	3	ok	rbil61:INTERRUP.G:3559-3560
+int21	ibm-pc:call:0x21/0x44/0x08	4	ok	rbil61:INTERRUP.G:3559-3560
+int21	ibm-pc:call:0x21/0x44/0x08	5	ok	rbil61:INTERRUP.G:3561-3562
+int21	ibm-pc:call:0x21/0x44/0x08	6	ok	rbil61:INTERRUP.G:3561-3562
+int21	ibm-pc:call:0x21/0x44/0x08	7	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:731
+int21	ibm-pc:call:0x21/0x44/0x08	8	ok	dosbox-x:src/dos/dos_ioctl.cpp:732-743; dosbox-x:include/dos_inc.h:446
+int21	ibm-pc:call:0x21/0x44/0x08	closed key rbil61:INTERRUP.G:3555	ok	rbil61:INTERRUP.G:3555
+int21	ibm-pc:call:0x21/0x44/0x08	closed key rbil61:INTERRUP.G:3557	ok	rbil61:INTERRUP.G:3557
+int21	ibm-pc:call:0x21/0x44/0x08	closed version rbil61:INTERRUP.G:3563-3568	ok	rbil61:INTERRUP.G:3563-3568
+int21	ibm-pc:call:0x21/0x44/0x08	closed see-also rbil61:INTERRUP.G:3569	ok	rbil61:INTERRUP.G:3569
+int21	ibm-pc:call:0x21/0x44/0x08	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x08	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x08	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x08	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x08	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:638-640
+int21	ibm-pc:call:0x21/0x44/0x08	closed structure dosbox-x:src/dos/dos_ioctl.cpp:744-745	ok	dosbox-x:src/dos/dos_ioctl.cpp:744-745
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2385-2386
+int21	ibm-pc:call:0x21/0x44/0x08	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos_ioctl.cpp:736-739
+int21	ibm-pc:call:0x21/0x44/0x08	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x08	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x08	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x09	1	ok	rbil61:INTERRUP.G:3571
+int21	ibm-pc:call:0x21/0x44/0x09	2	ok	rbil61:INTERRUP.G:3573
+int21	ibm-pc:call:0x21/0x44/0x09	3	ok	rbil61:INTERRUP.G:3574
+int21	ibm-pc:call:0x21/0x44/0x09	4	ok	rbil61:INTERRUP.G:3575-3576
+int21	ibm-pc:call:0x21/0x44/0x09	5	ok	rbil61:INTERRUP.G:3579
+int21	ibm-pc:call:0x21/0x44/0x09	6	ok	rbil61:INTERRUP.G:3580
+int21	ibm-pc:call:0x21/0x44/0x09	7	ok	dosbox-x:src/dos/dos_ioctl.cpp:746-756
+int21	ibm-pc:call:0x21/0x44/0x09	8	ok	rbil61:INTERRUP.G:3581
+int21	ibm-pc:call:0x21/0x44/0x09	9	ok	rbil61:INTERRUP.G:3581-3582
+int21	ibm-pc:call:0x21/0x44/0x09	10	ok	rbil61:INTERRUP.G:3583-3586
+int21	ibm-pc:call:0x21/0x44/0x09	11	ok	rbil61:INTERRUP.G:3587-3592
+int21	ibm-pc:call:0x21/0x44/0x09	12	ok	rbil61:INTERRUP.G:3593-3596
+int21	ibm-pc:call:0x21/0x44/0x09	13	ok	dosbox-x:src/dos/dos_ioctl.cpp:747-751
+int21	ibm-pc:call:0x21/0x44/0x09	14	ok	dosbox-x:src/dos/dos_ioctl.cpp:747-753
+int21	ibm-pc:call:0x21/0x44/0x09	15	ok	dosbox-x:src/dos/dos_ioctl.cpp:747-751
+int21	ibm-pc:call:0x21/0x44/0x09	16	ok	dosbox-x:src/dos/dos_ioctl.cpp:747-751
+int21	ibm-pc:call:0x21/0x44/0x09	17	ok	dosbox-x:src/dos/dos_ioctl.cpp:641-643
+int21	ibm-pc:call:0x21/0x44/0x09	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:746
+int21	ibm-pc:call:0x21/0x44/0x09	closed key rbil61:INTERRUP.G:3570	ok	rbil61:INTERRUP.G:3570
+int21	ibm-pc:call:0x21/0x44/0x09	closed key rbil61:INTERRUP.G:3572	ok	rbil61:INTERRUP.G:3572
+int21	ibm-pc:call:0x21/0x44/0x09	closed version rbil61:INTERRUP.G:3577-3578	ok	rbil61:INTERRUP.G:3577-3578
+int21	ibm-pc:call:0x21/0x44/0x09	closed version rbil61:INTERRUP.G:3597	ok	rbil61:INTERRUP.G:3597
+int21	ibm-pc:call:0x21/0x44/0x09	closed see-also rbil61:INTERRUP.G:3598	ok	rbil61:INTERRUP.G:3598
+int21	ibm-pc:call:0x21/0x44/0x09	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x09	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x09	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x09	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 2	agrees-no	row 2 says 0 = default drive; the cited dos_ioctl.cpp:638-639 omit line 640 'if (!drive) drive = DOS_GetDefaultDrive();else drive--;'
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos_ioctl.cpp:748
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x09	agrees dosbox-x 9	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x09	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x09	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x09	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x09	closed structure dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650
+int21	ibm-pc:call:0x21/0x44/0x09	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x09	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x09	closed structure dosbox-x:src/dos/dos_ioctl.cpp:756	ok	dosbox-x:src/dos/dos_ioctl.cpp:756
+int21	ibm-pc:call:0x21/0x44/0x0A	1	ok	rbil61:INTERRUP.G:3600
+int21	ibm-pc:call:0x21/0x44/0x0A	2	ok	rbil61:INTERRUP.G:3602
+int21	ibm-pc:call:0x21/0x44/0x0A	3	ok	rbil61:INTERRUP.G:3603
+int21	ibm-pc:call:0x21/0x44/0x0A	4	ok	rbil61:INTERRUP.G:3604-3605
+int21	ibm-pc:call:0x21/0x44/0x0A	5	ok	rbil61:INTERRUP.G:3606
+int21	ibm-pc:call:0x21/0x44/0x0A	6	ok	rbil61:INTERRUP.G:3607
+int21	ibm-pc:call:0x21/0x44/0x0A	7	ok	rbil61:INTERRUP.G:3608
+int21	ibm-pc:call:0x21/0x44/0x0A	8	ok	dosbox-x:src/dos/dos_ioctl.cpp:757-760
+int21	ibm-pc:call:0x21/0x44/0x0A	9	ok	dosbox-x:src/dos/dos_ioctl.cpp:757-760
+int21	ibm-pc:call:0x21/0x44/0x0A	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:757
+int21	ibm-pc:call:0x21/0x44/0x0A	closed key rbil61:INTERRUP.G:3599	ok	rbil61:INTERRUP.G:3599
+int21	ibm-pc:call:0x21/0x44/0x0A	closed key rbil61:INTERRUP.G:3601	ok	rbil61:INTERRUP.G:3601
+int21	ibm-pc:call:0x21/0x44/0x0A	closed version rbil61:INTERRUP.G:3609-3610	ok	rbil61:INTERRUP.G:3609-3610
+int21	ibm-pc:call:0x21/0x44/0x0A	closed version rbil61:INTERRUP.G:3611-3612	ok	rbil61:INTERRUP.G:3611-3612
+int21	ibm-pc:call:0x21/0x44/0x0A	closed version rbil61:INTERRUP.G:3613	ok	rbil61:INTERRUP.G:3613
+int21	ibm-pc:call:0x21/0x44/0x0A	closed see-also rbil61:INTERRUP.G:3614	ok	rbil61:INTERRUP.G:3614
+int21	ibm-pc:call:0x21/0x44/0x0A	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x0A	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x0A	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x0A	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x0A	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x0A	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos_ioctl.cpp:627
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x0A	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x0A	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x0A	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0A	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0A	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x0A	closed structure dosbox-x:src/dos/dos_ioctl.cpp:760	ok	dosbox-x:src/dos/dos_ioctl.cpp:760
+int21	ibm-pc:call:0x21/0x44/0x0B	1	ok	rbil61:INTERRUP.G:3616
+int21	ibm-pc:call:0x21/0x44/0x0B	2	ok	rbil61:INTERRUP.G:3618
+int21	ibm-pc:call:0x21/0x44/0x0B	3	ok	rbil61:INTERRUP.G:3619
+int21	ibm-pc:call:0x21/0x44/0x0B	4	ok	rbil61:INTERRUP.G:3620
+int21	ibm-pc:call:0x21/0x44/0x0B	5	ok	rbil61:INTERRUP.G:3621
+int21	ibm-pc:call:0x21/0x44/0x0B	6	ok	rbil61:INTERRUP.G:3622
+int21	ibm-pc:call:0x21/0x44/0x0B	7	ok	rbil61:INTERRUP.G:3623-3624
+int21	ibm-pc:call:0x21/0x44/0x0B	8	ok	rbil61:INTERRUP.G:3625
+int21	ibm-pc:call:0x21/0x44/0x0B	9	ok	dosbox-x:src/dos/dos_ioctl.cpp:761-766
+int21	ibm-pc:call:0x21/0x44/0x0B	10	ok	dosbox-x:src/dos/dos_ioctl.cpp:761-766
+int21	ibm-pc:call:0x21/0x44/0x0B	11	ok	dosbox-x:src/dos/dos_ioctl.cpp:762-764
+int21	ibm-pc:call:0x21/0x44/0x0B	12	ok	dosbox-x:src/dos/dos_ioctl.cpp:761-766
+int21	ibm-pc:call:0x21/0x44/0x0B	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:761
+int21	ibm-pc:call:0x21/0x44/0x0B	closed key rbil61:INTERRUP.G:3615	ok	rbil61:INTERRUP.G:3615
+int21	ibm-pc:call:0x21/0x44/0x0B	closed key rbil61:INTERRUP.G:3617	ok	rbil61:INTERRUP.G:3617
+int21	ibm-pc:call:0x21/0x44/0x0B	closed version rbil61:INTERRUP.G:3626	ok	rbil61:INTERRUP.G:3626
+int21	ibm-pc:call:0x21/0x44/0x0B	closed see-also rbil61:INTERRUP.G:3627	ok	rbil61:INTERRUP.G:3627
+int21	ibm-pc:call:0x21/0x44/0x0B	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x0B	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x0B	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x0B	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x0B	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x0B	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x0B	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x0B	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x0B	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0B	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0B	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x0D	1	ok	rbil61:INTERRUP.G:3845
+int21	ibm-pc:call:0x21/0x44/0x0D	2	ok	rbil61:INTERRUP.G:3847
+int21	ibm-pc:call:0x21/0x44/0x0D	3	ok	rbil61:INTERRUP.G:3848
+int21	ibm-pc:call:0x21/0x44/0x0D	4	ok	rbil61:INTERRUP.G:3849
+int21	ibm-pc:call:0x21/0x44/0x0D	5	ok	rbil61:INTERRUP.G:3850
+int21	ibm-pc:call:0x21/0x44/0x0D	6	ok	rbil61:INTERRUP.G:3851
+int21	ibm-pc:call:0x21/0x44/0x0D	7	ok	rbil61:INTERRUP.G:3852
+int21	ibm-pc:call:0x21/0x44/0x0D	8	ok	rbil61:INTERRUP.G:3853
+int21	ibm-pc:call:0x21/0x44/0x0D	9	ok	rbil61:INTERRUP.G:3854
+int21	ibm-pc:call:0x21/0x44/0x0D	10	ok	rbil61:INTERRUP.G:3855
+int21	ibm-pc:call:0x21/0x44/0x0D	11	ok	rbil61:INTERRUP.G:3856-3857
+int21	ibm-pc:call:0x21/0x44/0x0D	12	ok	rbil61:INTERRUP.G:3858
+int21	ibm-pc:call:0x21/0x44/0x0D	13	ok	rbil61:INTERRUP.G:3862-3863
+int21	ibm-pc:call:0x21/0x44/0x0D	14	ok	rbil61:INTERRUP.G:3864-3865
+int21	ibm-pc:call:0x21/0x44/0x0D	15	ok	rbil61:INTERRUP.G:3870-3874
+int21	ibm-pc:call:0x21/0x44/0x0D	16	ok	dosbox-x:src/dos/dos_ioctl.cpp:779-783; dosbox-x:src/dos/dos_ioctl.cpp:30-32
+int21	ibm-pc:call:0x21/0x44/0x0D	17	ok	dosbox-x:src/dos/dos_ioctl.cpp:779-788
+int21	ibm-pc:call:0x21/0x44/0x0D	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:767
+int21	ibm-pc:call:0x21/0x44/0x0D	closed key rbil61:INTERRUP.G:3844	ok	rbil61:INTERRUP.G:3844
+int21	ibm-pc:call:0x21/0x44/0x0D	closed key rbil61:INTERRUP.G:3846	ok	rbil61:INTERRUP.G:3846
+int21	ibm-pc:call:0x21/0x44/0x0D	closed version rbil61:INTERRUP.G:3859	ok	rbil61:INTERRUP.G:3859
+int21	ibm-pc:call:0x21/0x44/0x0D	closed version rbil61:INTERRUP.G:3860-3861	ok	rbil61:INTERRUP.G:3860-3861
+int21	ibm-pc:call:0x21/0x44/0x0D	closed see-also rbil61:INTERRUP.G:3866-3867	ok	rbil61:INTERRUP.G:3866-3867
+int21	ibm-pc:call:0x21/0x44/0x0D	closed layout rbil61:INTERRUP.G:3869	ok	rbil61:INTERRUP.G:3869
+int21	ibm-pc:call:0x21/0x44/0x0D	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x0D	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x0D	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x0D	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x0D	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 2	agrees-no	row 2 says 0 = default drive; 638-639 omit line 640 (default handling), and 639 takes the drive from BH for CL 0x4B/0x6B, which the row does not say
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 3	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 5	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 6	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2385-2387
+int21	ibm-pc:call:0x21/0x44/0x0D	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 10	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 11	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 12	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 13	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	unfollowed dosbox-x 14	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:772	ok	dosbox-x:src/dos/dos_ioctl.cpp:772
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:777	ok	dosbox-x:src/dos/dos_ioctl.cpp:777
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:788	ok	dosbox-x:src/dos/dos_ioctl.cpp:788
+int21	ibm-pc:call:0x21/0x44/0x0D	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x0D	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0D	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:768	ok	dosbox-x:src/dos/dos_ioctl.cpp:768
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:770	ok	dosbox-x:src/dos/dos_ioctl.cpp:770
+int21	ibm-pc:call:0x21/0x44/0x0D	closed structure dosbox-x:src/dos/dos_ioctl.cpp:774	ok	dosbox-x:src/dos/dos_ioctl.cpp:774
+int21	ibm-pc:call:0x21/0x44/0x0D	closed parent dosbox-x:src/dos/dos_ioctl.cpp:791-800	ok	dosbox-x:src/dos/dos_ioctl.cpp:791-800 owner ibm-pc:call:0x21/0x44/0x0E
+int21	ibm-pc:call:0x21/0x44/0x0E	1	ok	rbil61:INTERRUP.G:4324
+int21	ibm-pc:call:0x21/0x44/0x0E	2	ok	rbil61:INTERRUP.G:4326
+int21	ibm-pc:call:0x21/0x44/0x0E	3	ok	rbil61:INTERRUP.G:4327
+int21	ibm-pc:call:0x21/0x44/0x0E	4	ok	rbil61:INTERRUP.G:4328
+int21	ibm-pc:call:0x21/0x44/0x0E	5	ok	rbil61:INTERRUP.G:4329
+int21	ibm-pc:call:0x21/0x44/0x0E	6	ok	rbil61:INTERRUP.G:4330-4331
+int21	ibm-pc:call:0x21/0x44/0x0E	7	ok	dosbox-x:src/dos/dos_ioctl.cpp:792-798
+int21	ibm-pc:call:0x21/0x44/0x0E	8	ok	dosbox-x:src/dos/dos_ioctl.cpp:799
+int21	ibm-pc:call:0x21/0x44/0x0E	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:791
+int21	ibm-pc:call:0x21/0x44/0x0E	closed key rbil61:INTERRUP.G:4323	ok	rbil61:INTERRUP.G:4323
+int21	ibm-pc:call:0x21/0x44/0x0E	closed key rbil61:INTERRUP.G:4325	ok	rbil61:INTERRUP.G:4325
+int21	ibm-pc:call:0x21/0x44/0x0E	closed version rbil61:INTERRUP.G:4332-4336	ok	rbil61:INTERRUP.G:4332-4336
+int21	ibm-pc:call:0x21/0x44/0x0E	closed see-also rbil61:INTERRUP.G:4337	ok	rbil61:INTERRUP.G:4337
+int21	ibm-pc:call:0x21/0x44/0x0E	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x0E	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x0E	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x0E	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x0E	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x0E	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 2	agrees-no	row 2 says 0 = default drive; the cited dos_ioctl.cpp:638-639 omit line 640 (default handling)
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2387
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2386
+int21	ibm-pc:call:0x21/0x44/0x0E	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2384
+int21	ibm-pc:call:0x21/0x44/0x0E	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x0E	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0E	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x0E	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x0E	closed structure dosbox-x:src/dos/dos_ioctl.cpp:800	ok	dosbox-x:src/dos/dos_ioctl.cpp:800
+int21	ibm-pc:call:0x21/0x44/0x11	1	ok	rbil61:INTERRUP.G:4375
+int21	ibm-pc:call:0x21/0x44/0x11	2	ok	rbil61:INTERRUP.G:4377
+int21	ibm-pc:call:0x21/0x44/0x11	3	ok	rbil61:INTERRUP.G:4378
+int21	ibm-pc:call:0x21/0x44/0x11	4	ok	rbil61:INTERRUP.G:4379
+int21	ibm-pc:call:0x21/0x44/0x11	5	ok	rbil61:INTERRUP.G:4380
+int21	ibm-pc:call:0x21/0x44/0x11	6	ok	rbil61:INTERRUP.G:4381
+int21	ibm-pc:call:0x21/0x44/0x11	7	ok	rbil61:INTERRUP.G:4382
+int21	ibm-pc:call:0x21/0x44/0x11	8	ok	rbil61:INTERRUP.G:4383
+int21	ibm-pc:call:0x21/0x44/0x11	9	ok	rbil61:INTERRUP.G:4384-4386
+int21	ibm-pc:call:0x21/0x44/0x11	10	ok	dosbox-x:src/dos/dos_ioctl.cpp:770-777; dosbox-x:src/dos/dos_ioctl.cpp:785-788; dosbox-x:src/dos/dos.cpp:2386; dosbox-x:include/dos_inc.h:446-450
+int21	ibm-pc:call:0x21/0x44/0x11	P	ok	dosbox-x:src/dos/dos.cpp:2361; dosbox-x:src/dos/dos_ioctl.cpp:768
+int21	ibm-pc:call:0x21/0x44/0x11	closed key rbil61:INTERRUP.G:4374	ok	rbil61:INTERRUP.G:4374
+int21	ibm-pc:call:0x21/0x44/0x11	closed key rbil61:INTERRUP.G:4376	ok	rbil61:INTERRUP.G:4376
+int21	ibm-pc:call:0x21/0x44/0x11	closed see-also rbil61:INTERRUP.G:4387	ok	rbil61:INTERRUP.G:4387
+int21	ibm-pc:call:0x21/0x44/0x11	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x44/0x11	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x44/0x11	closed preamble dosbox-x:src/dos/dos_ioctl.cpp:624-650	ok	dosbox-x:src/dos/dos_ioctl.cpp:624-650 owner ibm-pc:call:0x21/0x44
+int21	ibm-pc:call:0x21/0x44/0x11	closed key dosbox-x:src/dos/dos_ioctl.cpp:651	ok	dosbox-x:src/dos/dos_ioctl.cpp:651
+int21	ibm-pc:call:0x21/0x44/0x11	closed parent dosbox-x:src/dos/dos.cpp:2362-2382	ok	dosbox-x:src/dos/dos.cpp:2362-2382 owner ibm-pc:call:0x21/0x44/0x00
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos.cpp:2383-2384	ok	dosbox-x:src/dos/dos.cpp:2383-2384
+int21	ibm-pc:call:0x21/0x44/0x11	agrees dosbox-x 2	agrees-no	line 639 takes the drive from BH for CL 0x4B/0x6B, an input the row does not name; the agrees does more than the row says
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 3	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 4	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 5	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x11	unfollowed dosbox-x 6	ok	dosbox-x:src/dos/dos_ioctl.cpp:780
+int21	ibm-pc:call:0x21/0x44/0x11	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2385-2387
+int21	ibm-pc:call:0x21/0x44/0x11	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x44/0x11	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x44/0x11	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos.cpp:2385	ok	dosbox-x:src/dos/dos.cpp:2385
+int21	ibm-pc:call:0x21/0x44/0x11	closed parent dosbox-x:src/dos/dos_ioctl.cpp:791-800	ok	dosbox-x:src/dos/dos_ioctl.cpp:791-800 owner ibm-pc:call:0x21/0x44/0x0E
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:772	ok	dosbox-x:src/dos/dos_ioctl.cpp:772
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:777	ok	dosbox-x:src/dos/dos_ioctl.cpp:777
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:782	ok	dosbox-x:src/dos/dos_ioctl.cpp:782
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:785	ok	dosbox-x:src/dos/dos_ioctl.cpp:785
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:788	ok	dosbox-x:src/dos/dos_ioctl.cpp:788
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:779	ok	dosbox-x:src/dos/dos_ioctl.cpp:779
+int21	ibm-pc:call:0x21/0x44/0x11	closed structure dosbox-x:src/dos/dos_ioctl.cpp:783	ok	dosbox-x:src/dos/dos_ioctl.cpp:783
+int21	ibm-pc:call:0x21/0x45	1	ok	rbil61:INTERRUP.G:5010
+int21	ibm-pc:call:0x21/0x45	2	ok	rbil61:INTERRUP.G:5012
+int21	ibm-pc:call:0x21/0x45	3	ok	rbil61:INTERRUP.G:5013
+int21	ibm-pc:call:0x21/0x45	4	ok	rbil61:INTERRUP.G:5014
+int21	ibm-pc:call:0x21/0x45	5	ok	rbil61:INTERRUP.G:5015
+int21	ibm-pc:call:0x21/0x45	6	ok	rbil61:INTERRUP.G:5016
+int21	ibm-pc:call:0x21/0x45	7	ok	rbil61:INTERRUP.G:5017-5018
+int21	ibm-pc:call:0x21/0x45	8	ok	rbil61:INTERRUP.G:5019-5020
+int21	ibm-pc:call:0x21/0x45	P	ok	dosbox-x:src/dos/dos.cpp:2390
+int21	ibm-pc:call:0x21/0x45	closed key rbil61:INTERRUP.G:5009	ok	rbil61:INTERRUP.G:5009
+int21	ibm-pc:call:0x21/0x45	closed key rbil61:INTERRUP.G:5011	ok	rbil61:INTERRUP.G:5011
+int21	ibm-pc:call:0x21/0x45	closed see-also rbil61:INTERRUP.G:5021	ok	rbil61:INTERRUP.G:5021
+int21	ibm-pc:call:0x21/0x45	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x45	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2391
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2392
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2391
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2395
+int21	ibm-pc:call:0x21/0x45	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2394
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2391
+int21	ibm-pc:call:0x21/0x45	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2391
+int21	ibm-pc:call:0x21/0x45	closed structure dosbox-x:src/dos/dos.cpp:2393	ok	dosbox-x:src/dos/dos.cpp:2393
+int21	ibm-pc:call:0x21/0x45	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x45	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x45	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x46	1	ok	rbil61:INTERRUP.G:5023
+int21	ibm-pc:call:0x21/0x46	2	ok	rbil61:INTERRUP.G:5025
+int21	ibm-pc:call:0x21/0x46	3	ok	rbil61:INTERRUP.G:5026
+int21	ibm-pc:call:0x21/0x46	4	ok	rbil61:INTERRUP.G:5027
+int21	ibm-pc:call:0x21/0x46	5	ok	rbil61:INTERRUP.G:5028
+int21	ibm-pc:call:0x21/0x46	6	ok	rbil61:INTERRUP.G:5029
+int21	ibm-pc:call:0x21/0x46	7	ok	rbil61:INTERRUP.G:5030
+int21	ibm-pc:call:0x21/0x46	8	ok	rbil61:INTERRUP.G:5031
+int21	ibm-pc:call:0x21/0x46	9	ok	rbil61:INTERRUP.G:5032-5033
+int21	ibm-pc:call:0x21/0x46	P	ok	dosbox-x:src/dos/dos.cpp:2398
+int21	ibm-pc:call:0x21/0x46	10	ok	dosbox-x:src/dos/dos.cpp:2399-2400
+int21	ibm-pc:call:0x21/0x46	closed key rbil61:INTERRUP.G:5022	ok	rbil61:INTERRUP.G:5022
+int21	ibm-pc:call:0x21/0x46	closed key rbil61:INTERRUP.G:5024	ok	rbil61:INTERRUP.G:5024
+int21	ibm-pc:call:0x21/0x46	closed see-also rbil61:INTERRUP.G:5034	ok	rbil61:INTERRUP.G:5034
+int21	ibm-pc:call:0x21/0x46	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x46	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2399
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2399
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2401
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2404
+int21	ibm-pc:call:0x21/0x46	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2403
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2399
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2399
+int21	ibm-pc:call:0x21/0x46	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos.cpp:2399
+int21	ibm-pc:call:0x21/0x46	closed structure dosbox-x:src/dos/dos.cpp:2402	ok	dosbox-x:src/dos/dos.cpp:2402
+int21	ibm-pc:call:0x21/0x46	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x46	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x46	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x47	1	ok	rbil61:INTERRUP.G:5036
+int21	ibm-pc:call:0x21/0x47	2	ok	rbil61:INTERRUP.G:5038
+int21	ibm-pc:call:0x21/0x47	3	ok	rbil61:INTERRUP.G:5039
+int21	ibm-pc:call:0x21/0x47	4	ok	rbil61:INTERRUP.G:5040
+int21	ibm-pc:call:0x21/0x47	5	ok	rbil61:INTERRUP.G:5041-5045
+int21	ibm-pc:call:0x21/0x47	6	ok	rbil61:INTERRUP.G:5042
+int21	ibm-pc:call:0x21/0x47	7	ok	rbil61:INTERRUP.G:5043
+int21	ibm-pc:call:0x21/0x47	8	ok	rbil61:INTERRUP.G:5044
+int21	ibm-pc:call:0x21/0x47	P	ok	dosbox-x:src/dos/dos.cpp:2407
+int21	ibm-pc:call:0x21/0x47	closed key rbil61:INTERRUP.G:5035	ok	rbil61:INTERRUP.G:5035
+int21	ibm-pc:call:0x21/0x47	closed key rbil61:INTERRUP.G:5037	ok	rbil61:INTERRUP.G:5037
+int21	ibm-pc:call:0x21/0x47	closed version rbil61:INTERRUP.G:5046	ok	rbil61:INTERRUP.G:5046
+int21	ibm-pc:call:0x21/0x47	closed see-also rbil61:INTERRUP.G:5047	ok	rbil61:INTERRUP.G:5047
+int21	ibm-pc:call:0x21/0x47	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x47	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2408
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2409
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2411
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2410
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2414
+int21	ibm-pc:call:0x21/0x47	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2413
+int21	ibm-pc:call:0x21/0x47	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2408
+int21	ibm-pc:call:0x21/0x47	closed structure dosbox-x:src/dos/dos.cpp:2412	ok	dosbox-x:src/dos/dos.cpp:2412
+int21	ibm-pc:call:0x21/0x47	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x47	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x47	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x48	1	ok	rbil61:INTERRUP.G:5049
+int21	ibm-pc:call:0x21/0x48	2	ok	rbil61:INTERRUP.G:5051
+int21	ibm-pc:call:0x21/0x48	3	ok	rbil61:INTERRUP.G:5052
+int21	ibm-pc:call:0x21/0x48	4	ok	rbil61:INTERRUP.G:5053
+int21	ibm-pc:call:0x21/0x48	5	ok	rbil61:INTERRUP.G:5054
+int21	ibm-pc:call:0x21/0x48	6	ok	rbil61:INTERRUP.G:5055
+int21	ibm-pc:call:0x21/0x48	7	ok	rbil61:INTERRUP.G:5056
+int21	ibm-pc:call:0x21/0x48	8	ok	rbil61:INTERRUP.G:5057-5058
+int21	ibm-pc:call:0x21/0x48	9	ok	rbil61:INTERRUP.G:5059-5061
+int21	ibm-pc:call:0x21/0x48	P	ok	dosbox-x:src/dos/dos.cpp:2417
+int21	ibm-pc:call:0x21/0x48	closed key rbil61:INTERRUP.G:5048	ok	rbil61:INTERRUP.G:5048
+int21	ibm-pc:call:0x21/0x48	closed key rbil61:INTERRUP.G:5050	ok	rbil61:INTERRUP.G:5050
+int21	ibm-pc:call:0x21/0x48	closed version rbil61:INTERRUP.G:5062-5063	ok	rbil61:INTERRUP.G:5062-5063
+int21	ibm-pc:call:0x21/0x48	closed see-also rbil61:INTERRUP.G:5064	ok	rbil61:INTERRUP.G:5064
+int21	ibm-pc:call:0x21/0x48	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x48	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x48	unfollowed dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2420
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2422
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2421
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2426
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2424
+int21	ibm-pc:call:0x21/0x48	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2425
+int21	ibm-pc:call:0x21/0x48	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2420
+int21	ibm-pc:call:0x21/0x48	closed structure dosbox-x:src/dos/dos.cpp:2423	ok	dosbox-x:src/dos/dos.cpp:2423
+int21	ibm-pc:call:0x21/0x48	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x48	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x48	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x49	1	ok	rbil61:INTERRUP.G:5066
+int21	ibm-pc:call:0x21/0x49	2	ok	rbil61:INTERRUP.G:5068
+int21	ibm-pc:call:0x21/0x49	3	ok	rbil61:INTERRUP.G:5069
+int21	ibm-pc:call:0x21/0x49	4	ok	rbil61:INTERRUP.G:5070
+int21	ibm-pc:call:0x21/0x49	5	ok	rbil61:INTERRUP.G:5071
+int21	ibm-pc:call:0x21/0x49	6	ok	rbil61:INTERRUP.G:5072-5073
+int21	ibm-pc:call:0x21/0x49	7	ok	rbil61:INTERRUP.G:5074-5075
+int21	ibm-pc:call:0x21/0x49	8	ok	rbil61:INTERRUP.G:5076-5077
+int21	ibm-pc:call:0x21/0x49	P	ok	dosbox-x:src/dos/dos.cpp:2430
+int21	ibm-pc:call:0x21/0x49	closed key rbil61:INTERRUP.G:5065	ok	rbil61:INTERRUP.G:5065
+int21	ibm-pc:call:0x21/0x49	closed key rbil61:INTERRUP.G:5067	ok	rbil61:INTERRUP.G:5067
+int21	ibm-pc:call:0x21/0x49	closed see-also rbil61:INTERRUP.G:5078	ok	rbil61:INTERRUP.G:5078
+int21	ibm-pc:call:0x21/0x49	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x49	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 2	unfollowed-no	dos.cpp:2431 'DOS_FreeMemory(SegValue(es))' hands ES to the call, the input the row names
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2432
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2435
+int21	ibm-pc:call:0x21/0x49	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2434
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2431
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2431
+int21	ibm-pc:call:0x21/0x49	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2431
+int21	ibm-pc:call:0x21/0x49	closed structure dosbox-x:src/dos/dos.cpp:2433	ok	dosbox-x:src/dos/dos.cpp:2433
+int21	ibm-pc:call:0x21/0x49	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x49	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x49	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x4A	1	ok	rbil61:INTERRUP.G:5080
+int21	ibm-pc:call:0x21/0x4A	2	ok	rbil61:INTERRUP.G:5082
+int21	ibm-pc:call:0x21/0x4A	3	ok	rbil61:INTERRUP.G:5083
+int21	ibm-pc:call:0x21/0x4A	4	ok	rbil61:INTERRUP.G:5084
+int21	ibm-pc:call:0x21/0x4A	5	ok	rbil61:INTERRUP.G:5085
+int21	ibm-pc:call:0x21/0x4A	6	ok	rbil61:INTERRUP.G:5086
+int21	ibm-pc:call:0x21/0x4A	7	ok	rbil61:INTERRUP.G:5087
+int21	ibm-pc:call:0x21/0x4A	8	ok	rbil61:INTERRUP.G:5088-5089
+int21	ibm-pc:call:0x21/0x4A	9	ok	rbil61:INTERRUP.G:5090-5091
+int21	ibm-pc:call:0x21/0x4A	P	ok	dosbox-x:src/dos/dos.cpp:2438
+int21	ibm-pc:call:0x21/0x4A	10	ok	dosbox-x:src/dos/dos.cpp:2441-2446
+int21	ibm-pc:call:0x21/0x4A	11	ok	dosbox-x:src/dos/dos.cpp:2441-2442
+int21	ibm-pc:call:0x21/0x4A	closed key rbil61:INTERRUP.G:5079	ok	rbil61:INTERRUP.G:5079
+int21	ibm-pc:call:0x21/0x4A	closed key rbil61:INTERRUP.G:5081	ok	rbil61:INTERRUP.G:5081
+int21	ibm-pc:call:0x21/0x4A	closed see-also rbil61:INTERRUP.G:5092	ok	rbil61:INTERRUP.G:5092
+int21	ibm-pc:call:0x21/0x4A	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4A	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2441
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 3	unfollowed-no	dos.cpp:2441 'DOS_ResizeMemory(SegValue(es),&size)' hands ES, the input the row names
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2443
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2447
+int21	ibm-pc:call:0x21/0x4A	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2445
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2441
+int21	ibm-pc:call:0x21/0x4A	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos.cpp:2441
+int21	ibm-pc:call:0x21/0x4A	closed structure dosbox-x:src/dos/dos.cpp:2444	ok	dosbox-x:src/dos/dos.cpp:2444
+int21	ibm-pc:call:0x21/0x4A	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x4A	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x4A	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x4B	1	ok	rbil61:INTERRUP.G:5115
+int21	ibm-pc:call:0x21/0x4B	2	ok	rbil61:INTERRUP.G:5117-5122
+int21	ibm-pc:call:0x21/0x4B	3	ok	rbil61:INTERRUP.G:5123
+int21	ibm-pc:call:0x21/0x4B	4	ok	rbil61:INTERRUP.G:5124
+int21	ibm-pc:call:0x21/0x4B	29	ok	rbil61:INTERRUP.F:6478-6479
+int21	ibm-pc:call:0x21/0x4B	5	ok	rbil61:INTERRUP.G:5125-5127
+int21	ibm-pc:call:0x21/0x4B	6	ok	rbil61:INTERRUP.G:5128
+int21	ibm-pc:call:0x21/0x4B	7	ok	rbil61:INTERRUP.G:5129
+int21	ibm-pc:call:0x21/0x4B	8	ok	rbil61:INTERRUP.G:5130-5131
+int21	ibm-pc:call:0x21/0x4B	9	ok	rbil61:INTERRUP.G:5132
+int21	ibm-pc:call:0x21/0x4B	10	ok	rbil61:INTERRUP.G:5133
+int21	ibm-pc:call:0x21/0x4B	11	ok	rbil61:INTERRUP.G:5134
+int21	ibm-pc:call:0x21/0x4B	12	ok	rbil61:INTERRUP.G:5135-5137
+int21	ibm-pc:call:0x21/0x4B	13	ok	rbil61:INTERRUP.G:5138-5140
+int21	ibm-pc:call:0x21/0x4B	14	ok	rbil61:INTERRUP.G:5141-5142
+int21	ibm-pc:call:0x21/0x4B	15	ok	rbil61:INTERRUP.G:5143-5144
+int21	ibm-pc:call:0x21/0x4B	16	ok	rbil61:INTERRUP.G:5145
+int21	ibm-pc:call:0x21/0x4B	17	ok	rbil61:INTERRUP.G:5149-5150
+int21	ibm-pc:call:0x21/0x4B	18	ok	rbil61:INTERRUP.G:5151-5155
+int21	ibm-pc:call:0x21/0x4B	19	ok	rbil61:INTERRUP.G:5156-5162
+int21	ibm-pc:call:0x21/0x4B	20	ok	rbil61:INTERRUP.G:5163-5169
+int21	ibm-pc:call:0x21/0x4B	21	ok	rbil61:INTERRUP.G:5170-5179
+int21	ibm-pc:call:0x21/0x4B	22	ok	rbil61:INTERRUP.G:5191
+int21	ibm-pc:call:0x21/0x4B	23	ok	rbil61:INTERRUP.G:5192-5193
+int21	ibm-pc:call:0x21/0x4B	24	ok	rbil61:INTERRUP.G:5194-5196
+int21	ibm-pc:call:0x21/0x4B	25	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	26	ok	dosbox-x:src/dos/dos.cpp:2480-2490
+int21	ibm-pc:call:0x21/0x4B	27	ok	dosbox-x:src/dos/dos.cpp:2458-2464; dosbox-x:src/dos/dos.cpp:2465-2471; dosbox-x:src/dos/dos.cpp:2475-2480
+int21	ibm-pc:call:0x21/0x4B	28	ok	dosbox-x:src/dos/dos.cpp:2481-2491
+int21	ibm-pc:call:0x21/0x4B	P	ok	dosbox-x:src/dos/dos.cpp:2451
+int21	ibm-pc:call:0x21/0x4B	closed key rbil61:INTERRUP.G:5114	ok	rbil61:INTERRUP.G:5114
+int21	ibm-pc:call:0x21/0x4B	closed key rbil61:INTERRUP.G:5116	ok	rbil61:INTERRUP.G:5116
+int21	ibm-pc:call:0x21/0x4B	closed version rbil61:INTERRUP.G:5146-5148	ok	rbil61:INTERRUP.G:5146-5148
+int21	ibm-pc:call:0x21/0x4B	closed version rbil61:INTERRUP.G:5180-5181	ok	rbil61:INTERRUP.G:5180-5181
+int21	ibm-pc:call:0x21/0x4B	closed version rbil61:INTERRUP.G:5182-5186	ok	rbil61:INTERRUP.G:5182-5186
+int21	ibm-pc:call:0x21/0x4B	closed version rbil61:INTERRUP.G:5187-5190	ok	rbil61:INTERRUP.G:5187-5190
+int21	ibm-pc:call:0x21/0x4B	closed see-also rbil61:INTERRUP.G:5197	ok	rbil61:INTERRUP.G:5197
+int21	ibm-pc:call:0x21/0x4B	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4B	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4B	closed structure dosbox-x:src/dos/dos.cpp:2453	ok	dosbox-x:src/dos/dos.cpp:2453
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2454
+int21	ibm-pc:call:0x21/0x4B	closed structure dosbox-x:src/dos/dos.cpp:2456-2473	ok	dosbox-x:src/dos/dos.cpp:2456-2473
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2476
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 9	ok	dosbox-x:src/dos/dos.cpp:2489
+int21	ibm-pc:call:0x21/0x4B	agrees dosbox-x 10	ok	dosbox-x:src/dos/dos.cpp:2488
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 11	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 12	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 14	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 16	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 17	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 18	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 19	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 20	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 21	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 22	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 23	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 24	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4B	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x4B	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x4B	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x4B	unfollowed dosbox-x 29	ok	dosbox-x:src/dos/dos.cpp:2480
+int21	ibm-pc:call:0x21/0x4C	1	ok	rbil61:INTERRUP.G:6163
+int21	ibm-pc:call:0x21/0x4C	2	ok	rbil61:INTERRUP.G:6165
+int21	ibm-pc:call:0x21/0x4C	3	ok	rbil61:INTERRUP.G:6166
+int21	ibm-pc:call:0x21/0x4C	4	ok	dosbox-x:src/dos/dos_execute.cpp:118-124; dosbox-x:src/dos/dos_execute.cpp:150-152; dosbox-x:src/dos/dos.cpp:2507-2517
+int21	ibm-pc:call:0x21/0x4C	5	ok	rbil61:INTERRUP.G:6167-6168
+int21	ibm-pc:call:0x21/0x4C	6	ok	rbil61:INTERRUP.G:6167-6169
+int21	ibm-pc:call:0x21/0x4C	7	ok	dosbox-x:src/dos/dos.cpp:2495
+int21	ibm-pc:call:0x21/0x4C	8	ok	dosbox-x:src/dos/dos_execute.cpp:114-115
+int21	ibm-pc:call:0x21/0x4C	9	ok	dosbox-x:src/dos/dos_execute.cpp:119-121
+int21	ibm-pc:call:0x21/0x4C	10	ok	dosbox-x:src/dos/dos_execute.cpp:123-126
+int21	ibm-pc:call:0x21/0x4C	11	ok	dosbox-x:src/dos/dos_execute.cpp:129-140; dosbox-x:src/dos/dos_execute.cpp:141-152; dosbox-x:src/dos/dos_execute.cpp:153-155
+int21	ibm-pc:call:0x21/0x4C	12	ok	dosbox-x:src/dos/dos_execute.cpp:158; dosbox-x:src/dos/dos_execute.cpp:160
+int21	ibm-pc:call:0x21/0x4C	13	ok	dosbox-x:src/dos/dos_execute.cpp:162-173; dosbox-x:src/dos/dos_execute.cpp:174-175; dosbox-x:src/dos/dos_execute.cpp:176-186
+int21	ibm-pc:call:0x21/0x4C	14	ok	dosbox-x:src/dos/dos.cpp:2497-2501
+int21	ibm-pc:call:0x21/0x4C	closed key rbil61:INTERRUP.G:6162	ok	rbil61:INTERRUP.G:6162
+int21	ibm-pc:call:0x21/0x4C	closed key rbil61:INTERRUP.G:6164	ok	rbil61:INTERRUP.G:6164
+int21	ibm-pc:call:0x21/0x4C	closed see-also rbil61:INTERRUP.G:6171-6172	ok	rbil61:INTERRUP.G:6171-6172
+int21	ibm-pc:call:0x21/0x4C	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4C	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4C	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2496
+int21	ibm-pc:call:0x21/0x4C	closed build dosbox-x:src/dos/dos.cpp:2502-2506	ok	dosbox-x:src/dos/dos.cpp:2502-2506
+int21	ibm-pc:call:0x21/0x4C	closed elsewhere rbil61:INTERRUP.G:6170	ok	rbil61:INTERRUP.G:6170 owner ibm-pc:call:0x21/0x5C
+int21	ibm-pc:call:0x21/0x4C	unfollowed dosbox-x 5	ok	dosbox-x:src/dos/dos_execute.cpp:123-124
+int21	ibm-pc:call:0x21/0x4C	unfollowed dosbox-x 6	ok	dosbox-x:src/dos/dos_execute.cpp:157
+int21	ibm-pc:call:0x21/0x4D	1	ok	rbil61:INTERRUP.G:6180
+int21	ibm-pc:call:0x21/0x4D	2	ok	rbil61:INTERRUP.G:6182-6186
+int21	ibm-pc:call:0x21/0x4D	3	ok	rbil61:INTERRUP.G:6187
+int21	ibm-pc:call:0x21/0x4D	4	ok	rbil61:INTERRUP.G:6188
+int21	ibm-pc:call:0x21/0x4D	5	ok	rbil61:INTERRUP.G:6189-6190
+int21	ibm-pc:call:0x21/0x4D	6	ok	rbil61:INTERRUP.G:6191-6192
+int21	ibm-pc:call:0x21/0x4D	7	ok	rbil61:INTERRUP.G:6193-6194
+int21	ibm-pc:call:0x21/0x4D	8	ok	dosbox-x:src/dos/dos.cpp:2518-2522
+int21	ibm-pc:call:0x21/0x4D	9	vs	row 6 is COMMAND.COM storing ERRORLEVEL; dos.cpp:2518-2522 show only this handler reading dos.return_code, no emulator act that row 6 denies
+int21	ibm-pc:call:0x21/0x4D	P	ok	dosbox-x:src/dos/dos.cpp:2518
+int21	ibm-pc:call:0x21/0x4D	closed key rbil61:INTERRUP.G:6179	ok	rbil61:INTERRUP.G:6179
+int21	ibm-pc:call:0x21/0x4D	closed key rbil61:INTERRUP.G:6181	ok	rbil61:INTERRUP.G:6181
+int21	ibm-pc:call:0x21/0x4D	closed version rbil61:INTERRUP.G:6195-6202	ok	rbil61:INTERRUP.G:6195-6202
+int21	ibm-pc:call:0x21/0x4D	closed see-also rbil61:INTERRUP.G:6203	ok	rbil61:INTERRUP.G:6203
+int21	ibm-pc:call:0x21/0x4D	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4D	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2520
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2519
+int21	ibm-pc:call:0x21/0x4D	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2521
+int21	ibm-pc:call:0x21/0x4D	closed unseen dosbox-x:src/dos/dos.cpp:1052	ok	dosbox-x:src/dos/dos.cpp:1052 — written by the host autorun path, not by this call
+int21	ibm-pc:call:0x21/0x4D	closed unseen dosbox-x:src/dos/dos.cpp:1053	ok	dosbox-x:src/dos/dos.cpp:1053 — written with the return code by the host autorun path, not by this call
+int21	ibm-pc:call:0x21/0x4D	closed unseen dosbox-x:src/dos/dos.cpp:2498	ok	dosbox-x:src/dos/dos.cpp:2498 — stored by the 0x4C case from its own return, not by this call
+int21	ibm-pc:call:0x21/0x4E	1	ok	rbil61:INTERRUP.G:6205
+int21	ibm-pc:call:0x21/0x4E	2	ok	rbil61:INTERRUP.G:6208
+int21	ibm-pc:call:0x21/0x4E	3	ok	rbil61:INTERRUP.G:6208
+int21	ibm-pc:call:0x21/0x4E	4	ok	rbil61:INTERRUP.G:6210
+int21	ibm-pc:call:0x21/0x4E	5	ok	rbil61:INTERRUP.G:6211-6212
+int21	ibm-pc:call:0x21/0x4E	6	ok	rbil61:INTERRUP.G:6211-6212
+int21	ibm-pc:call:0x21/0x4E	7	ok	rbil61:INTERRUP.G:6213-6214
+int21	ibm-pc:call:0x21/0x4E	8	ok	rbil61:INTERRUP.G:6213-6214
+int21	ibm-pc:call:0x21/0x4E	9	ok	rbil61:INTERRUP.G:6215-6217
+int21	ibm-pc:call:0x21/0x4E	10	ok	rbil61:INTERRUP.G:6217-6218
+int21	ibm-pc:call:0x21/0x4E	11	ok	rbil61:INTERRUP.G:6218-6219
+int21	ibm-pc:call:0x21/0x4E	12	ok	rbil61:INTERRUP.G:6220-6221
+int21	ibm-pc:call:0x21/0x4E	13	ok	rbil61:INTERRUP.G:6221-6222
+int21	ibm-pc:call:0x21/0x4E	14	ok	rbil61:INTERRUP.G:6222-6223
+int21	ibm-pc:call:0x21/0x4E	15	ok	rbil61:INTERRUP.G:6232-6238
+int21	ibm-pc:call:0x21/0x4E	16	ok	rbil61:INTERRUP.G:6245-6248
+int21	ibm-pc:call:0x21/0x4E	17	ok	rbil61:INTERRUP.G:6249-6252
+int21	ibm-pc:call:0x21/0x4E	18	ok	rbil61:INTERRUP.G:6256-6259
+int21	ibm-pc:call:0x21/0x4E	19	ok	rbil61:INTERRUP.G:6260-6263
+int21	ibm-pc:call:0x21/0x4E	20	ok	rbil61:INTERRUP.G:6275-6280
+int21	ibm-pc:call:0x21/0x4E	21	ok	dosbox-x:src/dos/dos.cpp:2523
+int21	ibm-pc:call:0x21/0x4E	22	ok	dosbox-x:src/dos/dos_files.cpp:940; dosbox-x:src/dos/dos_files.cpp:983
+int21	ibm-pc:call:0x21/0x4E	23	ok	dosbox-x:src/dos/dos_files.cpp:940; dosbox-x:src/dos/dos_files.cpp:988-990
+int21	ibm-pc:call:0x21/0x4E	24	ok	dosbox-x:src/dos/dos_files.cpp:1042-1043
+int21	ibm-pc:call:0x21/0x4E	25	ok	dosbox-x:src/dos/dos_files.cpp:1043; dosbox-x:include/dos_system.h:53; dosbox-x:include/dos_inc.h:693
+int21	ibm-pc:call:0x21/0x4E	26	ok	dosbox-x:include/dos_inc.h:708-712
+int21	ibm-pc:call:0x21/0x4E	27	ok	dosbox-x:include/dos_inc.h:713-714; dosbox-x:include/dos_inc.h:722-723
+int21	ibm-pc:call:0x21/0x4E	28	ok	dosbox-x:include/dos_inc.h:713-715; dosbox-x:include/dos_inc.h:722-724
+int21	ibm-pc:call:0x21/0x4E	29	ok	dosbox-x:src/dos/dos_files.cpp:860-871; dosbox-x:src/dos/dos_files.cpp:872-883; dosbox-x:src/dos/dos_files.cpp:884-895; dosbox-x:src/dos/dos_files.cpp:896-907; dosbox-x:src/dos/dos_files.cpp:908-919; dosbox-x:src/dos/dos_files.cpp:920-923
+int21	ibm-pc:call:0x21/0x4E	30	ok	dosbox-x:src/dos/dos_files.cpp:941-952; dosbox-x:src/dos/dos_files.cpp:953-964; dosbox-x:src/dos/dos_files.cpp:965-975; dosbox-x:src/dos/dos_files.cpp:976-982
+int21	ibm-pc:call:0x21/0x4E	31	ok	dosbox-x:src/dos/dos_files.cpp:926-937; dosbox-x:src/dos/dos_files.cpp:988-994; dosbox-x:src/dos/dos_files.cpp:1005-1012; dosbox-x:src/dos/dos_files.cpp:1013-1020; dosbox-x:include/dos_inc.h:464
+int21	ibm-pc:call:0x21/0x4E	32	ok	dosbox-x:src/dos/dos_files.cpp:1028-1033; dosbox-x:src/dos/dos_files.cpp:1035-1037
+int21	ibm-pc:call:0x21/0x4E	33	ok	dosbox-x:src/dos/dos_files.cpp:927; dosbox-x:src/dos/dos_files.cpp:1054-1055
+int21	ibm-pc:call:0x21/0x4E	34	ok	dosbox-x:src/dos/dos_classes.cpp:503-512
+int21	ibm-pc:call:0x21/0x4E	35	ok	dosbox-x:src/dos/dos.cpp:2531-2533
+int21	ibm-pc:call:0x21/0x4E	36	ok	dosbox-x:src/dos/dos.cpp:2526-2529
+int21	ibm-pc:call:0x21/0x4E	37	ok	dosbox-x:src/dos/dos.cpp:2525-2531
+int21	ibm-pc:call:0x21/0x4E	38	ok	dosbox-x:src/dos/dos_classes.cpp:531-542; dosbox-x:src/dos/dos_classes.cpp:549; dosbox-x:src/dos/dos_classes.cpp:543-544
+int21	ibm-pc:call:0x21/0x4E	39	ok	dosbox-x:src/dos/dos_classes.cpp:512; dosbox-x:src/dos/dos_classes.cpp:522-526
+int21	ibm-pc:call:0x21/0x4E	closed key rbil61:INTERRUP.G:6204	ok	rbil61:INTERRUP.G:6204
+int21	ibm-pc:call:0x21/0x4E	closed key rbil61:INTERRUP.G:6206	ok	rbil61:INTERRUP.G:6206
+int21	ibm-pc:call:0x21/0x4E	closed version rbil61:INTERRUP.G:6209	ok	rbil61:INTERRUP.G:6209
+int21	ibm-pc:call:0x21/0x4E	closed version rbil61:INTERRUP.G:6228-6231	ok	rbil61:INTERRUP.G:6228-6231
+int21	ibm-pc:call:0x21/0x4E	closed version rbil61:INTERRUP.G:6239	ok	rbil61:INTERRUP.G:6239
+int21	ibm-pc:call:0x21/0x4E	closed see-also rbil61:INTERRUP.G:6240-6241	ok	rbil61:INTERRUP.G:6240-6241
+int21	ibm-pc:call:0x21/0x4E	closed build dosbox-x:src/dos/dos_files.cpp:995-1002	ok	dosbox-x:src/dos/dos_files.cpp:995-1002
+int21	ibm-pc:call:0x21/0x4E	closed build dosbox-x:src/dos/dos_files.cpp:1021-1025	ok	dosbox-x:src/dos/dos_files.cpp:1021-1025
+int21	ibm-pc:call:0x21/0x4E	closed build dosbox-x:src/dos/dos_files.cpp:1048-1052	ok	dosbox-x:src/dos/dos_files.cpp:1048-1052
+int21	ibm-pc:call:0x21/0x4E	closed structure dosbox-x:src/dos/dos_files.cpp:1057	ok	dosbox-x:src/dos/dos_files.cpp:1057
+int21	ibm-pc:call:0x21/0x4E	closed structure dosbox-x:src/dos/dos.cpp:2534	ok	dosbox-x:src/dos/dos.cpp:2534
+int21	ibm-pc:call:0x21/0x4E	closed layout rbil61:INTERRUP.G:6243-6244	ok	rbil61:INTERRUP.G:6243-6244
+int21	ibm-pc:call:0x21/0x4E	closed version rbil61:INTERRUP.G:6253-6255	ok	rbil61:INTERRUP.G:6253-6255
+int21	ibm-pc:call:0x21/0x4E	closed version rbil61:INTERRUP.G:6264-6274	ok	rbil61:INTERRUP.G:6264-6274
+int21	ibm-pc:call:0x21/0x4E	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4E	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2524
+int21	ibm-pc:call:0x21/0x4E	closed elsewhere rbil61:INTERRUP.G:6207	ok	rbil61:INTERRUP.G:6207 owner ibm-pc:call:0x2F/0xB7/0x11
+int21	ibm-pc:call:0x21/0x4E	closed elsewhere rbil61:INTERRUP.G:6224-6227	ok	rbil61:INTERRUP.G:6224-6227 owner ibm-pc:call:0x2F/0xB7/0x11
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2531
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 3	ok	dosbox-x:src/dos/dos_files.cpp:1053
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2532
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 6	ok	dosbox-x:src/dos/dos_files.cpp:1053
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2530
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2536
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2528-2529
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 8	ok	dosbox-x:src/dos/dos.cpp:2535
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 9	ok	dosbox-x:src/dos/dos_files.cpp:1053
+int21	ibm-pc:call:0x21/0x4E	unfollowed dosbox-x 11	ok	dosbox-x:src/dos/dos_files.cpp:985
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 12	ok	dosbox-x:src/dos/dos_files.cpp:1039-1041
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 12	ok	dosbox-x:src/dos/dos_files.cpp:1044-1045
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 20	ok	dosbox-x:src/dos/dos_classes.cpp:543-548
+int21	ibm-pc:call:0x21/0x4E	agrees dosbox-x 16	ok	dosbox-x:src/dos/dos_classes.cpp:515-526
+int21	ibm-pc:call:0x21/0x4E	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x4E	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x4E	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x4F	1	ok	rbil61:INTERRUP.G:6289
+int21	ibm-pc:call:0x21/0x4F	2	ok	rbil61:INTERRUP.G:6291-6292
+int21	ibm-pc:call:0x21/0x4F	3	ok	rbil61:INTERRUP.G:6293
+int21	ibm-pc:call:0x21/0x4F	4	ok	rbil61:INTERRUP.G:6294
+int21	ibm-pc:call:0x21/0x4F	5	ok	rbil61:INTERRUP.G:6295
+int21	ibm-pc:call:0x21/0x4F	6	ok	rbil61:INTERRUP.G:6296
+int21	ibm-pc:call:0x21/0x4F	7	ok	rbil61:INTERRUP.G:6299-6302
+int21	ibm-pc:call:0x21/0x4F	8	ok	dosbox-x:src/dos/dos.cpp:2541-2544
+int21	ibm-pc:call:0x21/0x4F	P	ok	dosbox-x:src/dos/dos.cpp:2540
+int21	ibm-pc:call:0x21/0x4F	closed key rbil61:INTERRUP.G:6288	ok	rbil61:INTERRUP.G:6288
+int21	ibm-pc:call:0x21/0x4F	closed key rbil61:INTERRUP.G:6290	ok	rbil61:INTERRUP.G:6290
+int21	ibm-pc:call:0x21/0x4F	closed version rbil61:INTERRUP.G:6297-6298	ok	rbil61:INTERRUP.G:6297-6298
+int21	ibm-pc:call:0x21/0x4F	closed version rbil61:INTERRUP.G:6303	ok	rbil61:INTERRUP.G:6303
+int21	ibm-pc:call:0x21/0x4F	closed see-also rbil61:INTERRUP.G:6304	ok	rbil61:INTERRUP.G:6304
+int21	ibm-pc:call:0x21/0x4F	closed preamble dosbox-x:src/dos/dos.cpp:1100-1161	ok	dosbox-x:src/dos/dos.cpp:1100-1161 owner ibm-pc:call:0x21
+int21	ibm-pc:call:0x21/0x4F	closed key dosbox-x:src/dos/dos.cpp:1162	ok	dosbox-x:src/dos/dos.cpp:1162
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 2	ok	dosbox-x:src/dos/dos.cpp:2541
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 3	ok	dosbox-x:src/dos/dos.cpp:2542
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 4	ok	dosbox-x:src/dos/dos.cpp:2541
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 5	ok	dosbox-x:src/dos/dos.cpp:2547
+int21	ibm-pc:call:0x21/0x4F	agrees dosbox-x 6	ok	dosbox-x:src/dos/dos.cpp:2546
+int21	ibm-pc:call:0x21/0x4F	unfollowed dosbox-x 7	ok	dosbox-x:src/dos/dos.cpp:2541
+int21	ibm-pc:call:0x21/0x4F	closed unseen dosbox-x:src/dos/dos.cpp:397	ok	dosbox-x:src/dos/dos.cpp:397 — DOS_SetError, the shared store of the error code a failing call reports
+int21	ibm-pc:call:0x21/0x4F	closed unseen dosbox-x:src/dos/dos.cpp:3073	ok	dosbox-x:src/dos/dos.cpp:3073 — stored by another function's case of this handler, not by this call
+int21	ibm-pc:call:0x21/0x4F	closed unseen dosbox-x:src/dos/dos.cpp:5669	ok	dosbox-x:src/dos/dos.cpp:5669 — stored by the long-file-name find function, not by this call
+int21	ibm-pc:call:0x21/0x4F	closed structure dosbox-x:src/dos/dos.cpp:2545	ok	dosbox-x:src/dos/dos.cpp:2545

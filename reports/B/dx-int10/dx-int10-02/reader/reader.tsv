@@ -1,0 +1,317 @@
+int10	ibm-pc:call:0x10/0x10/0x10	1	ok	rbil 2600 title
+int10	ibm-pc:call:0x10/0x10/0x10	2	ok	2602 BX = register number
+int10	ibm-pc:call:0x10/0x10/0x10	3	ok	2603-2605
+int10	ibm-pc:call:0x10/0x10/0x10	4	ok	2606 Return: nothing
+int10	ibm-pc:call:0x10/0x10/0x10	P	ok	int10.cpp 74,219,220-231,233,264 show case 0x10 with breaks before switch(reg_al)
+int10	ibm-pc:call:0x10/0x10/0x10	5	ok	line 265 passes reg_bl as register number
+int10	ibm-pc:call:0x10/0x10/0x10	unfollowed 3	ok	line 265 is only a call into engine; registers passed to callee
+int10	ibm-pc:call:0x10/0x10/0x10	unfollowed 4	ok	line 265 call only, callee not followed
+int10	ibm-pc:call:0x10/0x10/0x12	1	ok	2609
+int10	ibm-pc:call:0x10/0x10/0x12	2	ok	2611
+int10	ibm-pc:call:0x10/0x10/0x12	3	ok	2612
+int10	ibm-pc:call:0x10/0x10/0x12	4	ok	2613-2614
+int10	ibm-pc:call:0x10/0x10/0x12	5	ok	2615
+int10	ibm-pc:call:0x10/0x10/0x12	P	ok	74,219,220-231,233,267 case 0x12
+int10	ibm-pc:call:0x10/0x10/0x12	unfollowed 2	ok	line 268 call INT10_SetDACBlock engine
+int10	ibm-pc:call:0x10/0x10/0x12	unfollowed 3	ok	line 268 call only
+int10	ibm-pc:call:0x10/0x10/0x12	unfollowed 4	ok	line 268 call only (address computed, callee not followed)
+int10	ibm-pc:call:0x10/0x10/0x12	unfollowed 5	ok	line 268 call only
+int10	ibm-pc:call:0x10/0x10/0x13	1	ok	2618
+int10	ibm-pc:call:0x10/0x10/0x13	2	ok	2620-2621,2624
+int10	ibm-pc:call:0x10/0x10/0x13	3	ok	2622-2623,2625
+int10	ibm-pc:call:0x10/0x10/0x13	4	ok	2626
+int10	ibm-pc:call:0x10/0x10/0x13	5	ok	2627
+int10	ibm-pc:call:0x10/0x10/0x13	P	ok	case 0x13 at 270
+int10	ibm-pc:call:0x10/0x10/0x13	unfollowed 2	ok	line 271 call only
+int10	ibm-pc:call:0x10/0x10/0x13	unfollowed 3	ok	line 271 call only
+int10	ibm-pc:call:0x10/0x10/0x13	unfollowed 4	ok	line 271 call only
+int10	ibm-pc:call:0x10/0x10/0x15	1	ok	2630
+int10	ibm-pc:call:0x10/0x10/0x15	2	ok	2632
+int10	ibm-pc:call:0x10/0x10/0x15	3	ok	2633-2635
+int10	ibm-pc:call:0x10/0x10/0x15	4	ok	2636-2637
+int10	ibm-pc:call:0x10/0x10/0x15	P	ok	case 0x15 at 273
+int10	ibm-pc:call:0x10/0x10/0x15	unfollowed 2	ok	line 274 call only
+int10	ibm-pc:call:0x10/0x10/0x15	unfollowed 3	ok	line 274 passes &reg_dh,&reg_ch,&reg_cl to engine callee
+int10	ibm-pc:call:0x10/0x10/0x17	1	ok	2640
+int10	ibm-pc:call:0x10/0x10/0x17	2	ok	2642
+int10	ibm-pc:call:0x10/0x10/0x17	3	ok	2643
+int10	ibm-pc:call:0x10/0x10/0x17	4	ok	2644
+int10	ibm-pc:call:0x10/0x10/0x17	5	ok	2645
+int10	ibm-pc:call:0x10/0x10/0x17	P	ok	case 0x17 at 276
+int10	ibm-pc:call:0x10/0x10/0x17	unfollowed 2	ok	line 277 call only
+int10	ibm-pc:call:0x10/0x10/0x17	unfollowed 3	ok	line 277 call only
+int10	ibm-pc:call:0x10/0x10/0x17	unfollowed 4	ok	line 277 call only
+int10	ibm-pc:call:0x10/0x10/0x17	unfollowed 5	ok	line 277 call only
+int10	ibm-pc:call:0x10/0x10/0x18	1	ok	2648
+int10	ibm-pc:call:0x10/0x10/0x18	2	ok	2650
+int10	ibm-pc:call:0x10/0x10/0x18	3	ok	2651
+int10	ibm-pc:call:0x10/0x10/0x18	P	ok	case 0x18 at 279
+int10	ibm-pc:call:0x10/0x10/0x18	unfollowed 2	ok	line 280 call only
+int10	ibm-pc:call:0x10/0x10/0x18	unfollowed 3	ok	line 280 call only
+int10	ibm-pc:call:0x10/0x10/0x19	1	ok	2654
+int10	ibm-pc:call:0x10/0x10/0x19	2	ok	2656
+int10	ibm-pc:call:0x10/0x10/0x19	P	ok	case 0x19 at 282
+int10	ibm-pc:call:0x10/0x10/0x19	3	ok	extra: 283-284 reg_bh=0; none of 2653-2657 speaks of BH
+int10	ibm-pc:call:0x10/0x10/0x19	unfollowed 2	ok	line 283 call only
+int10	ibm-pc:call:0x10/0x10/0x1A	1	ok	2659
+int10	ibm-pc:call:0x10/0x10/0x1A	2	ok	2661-2663
+int10	ibm-pc:call:0x10/0x10/0x1A	3	ok	2664
+int10	ibm-pc:call:0x10/0x10/0x1A	P	ok	case 0x1A at 286
+int10	ibm-pc:call:0x10/0x10/0x1A	unfollowed 2	ok	line 287 passes &reg_bl,&reg_bh to engine callee
+int10	ibm-pc:call:0x10/0x10/0x1A	unfollowed 3	ok	line 287 same
+int10	ibm-pc:call:0x10/0x10/0x1B	1	ok	2667
+int10	ibm-pc:call:0x10/0x10/0x1B	6	ok	2667 title says (VGA/MCGA)
+int10	ibm-pc:call:0x10/0x10/0x1B	2	ok	2669
+int10	ibm-pc:call:0x10/0x10/0x1B	3	ok	2670
+int10	ibm-pc:call:0x10/0x10/0x1B	4	ok	2671
+int10	ibm-pc:call:0x10/0x10/0x1B	5	ok	2672-2674
+int10	ibm-pc:call:0x10/0x10/0x1B	P	ok	case 0x1B at 289
+int10	ibm-pc:call:0x10/0x10/0x1B	7	ok	differs row 6: 220-223 (line 221 full in source int10.cpp:221 ends at reg_al == 0x19) break for other AL on MCGA
+int10	ibm-pc:call:0x10/0x10/0x1B	unfollowed 2	ok	line 290 call only
+int10	ibm-pc:call:0x10/0x10/0x1B	unfollowed 3	ok	line 290 call only
+int10	ibm-pc:call:0x10/0x10/0x1B	unfollowed 4	ok	line 290 call only
+int10	ibm-pc:call:0x10/0x10/0x1B	unfollowed 5	ok	line 290 call to engine, conversion not shown
+int10	ibm-pc:call:0x10/0x10/0xF0	1	ok	2684
+int10	ibm-pc:call:0x10/0x10/0xF0	2	ok	2686-2691
+int10	ibm-pc:call:0x10/0x10/0xF0	3	ok	2692-2693
+int10	ibm-pc:call:0x10/0x10/0xF0	4	ok	2693-2699
+int10	ibm-pc:call:0x10/0x10/0xF0	5	ok	2700
+int10	ibm-pc:call:0x10/0x10/0xF0	6	ok	2701-2703
+int10	ibm-pc:call:0x10/0x10/0xF0	7	ok	2704
+int10	ibm-pc:call:0x10/0x10/0xF0	P	ok	case 0xF0 at 292
+int10	ibm-pc:call:0x10/0x10/0xF0	D2	ok	292-300 and 220-231 show ET4K+handler gate, else default LOG error
+int10	ibm-pc:call:0x10/0x10/0xF0	D3	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF0	D4	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF0	D5	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF0	D6	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF0	D7	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	1	ok	2714
+int10	ibm-pc:call:0x10/0x10/0xF1	2	ok	2716
+int10	ibm-pc:call:0x10/0x10/0xF1	3	ok	2717
+int10	ibm-pc:call:0x10/0x10/0xF1	4	ok	2718-2719
+int10	ibm-pc:call:0x10/0x10/0xF1	5	ok	2724-2725
+int10	ibm-pc:call:0x10/0x10/0xF1	6	ok	2726-2729
+int10	ibm-pc:call:0x10/0x10/0xF1	7	ok	2730-2731
+int10	ibm-pc:call:0x10/0x10/0xF1	8	ok	2732-2735
+int10	ibm-pc:call:0x10/0x10/0xF1	9	ok	2736-2737
+int10	ibm-pc:call:0x10/0x10/0xF1	P	ok	case 0xF1 shares label at 292
+int10	ibm-pc:call:0x10/0x10/0xF1	D2	ok	220-231 + 292-300 ET4K+handler gate else LOG error
+int10	ibm-pc:call:0x10/0x10/0xF1	D3	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D4	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D5	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D6	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D7	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D8	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF1	D9	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF2	1	ok	2739
+int10	ibm-pc:call:0x10/0x10/0xF2	2	ok	2741-2744
+int10	ibm-pc:call:0x10/0x10/0xF2	3	ok	2745
+int10	ibm-pc:call:0x10/0x10/0xF2	4	ok	2746-2750
+int10	ibm-pc:call:0x10/0x10/0xF2	5	ok	2751-2752
+int10	ibm-pc:call:0x10/0x10/0xF2	6	ok	2753
+int10	ibm-pc:call:0x10/0x10/0xF2	P	ok	case 0xF2 shares label at 292
+int10	ibm-pc:call:0x10/0x10/0xF2	D2	ok	220-231 + 292-300
+int10	ibm-pc:call:0x10/0x10/0xF2	D3	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF2	D4	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF2	D5	ok	same lines
+int10	ibm-pc:call:0x10/0x10/0xF2	D6	ok	same lines
+int10	ibm-pc:call:0x10/0x11/0x00	1	ok	2773
+int10	ibm-pc:call:0x10/0x11/0x00	2	ok	2775
+int10	ibm-pc:call:0x10/0x11/0x00	3	ok	2776
+int10	ibm-pc:call:0x10/0x11/0x00	4	ok	2777
+int10	ibm-pc:call:0x10/0x11/0x00	5	ok	2778
+int10	ibm-pc:call:0x10/0x11/0x00	6	ok	2779
+int10	ibm-pc:call:0x10/0x11/0x00	7	ok	2780
+int10	ibm-pc:call:0x10/0x11/0x00	8	ok	2781-2782
+int10	ibm-pc:call:0x10/0x11/0x00	9	ok	2783-2785
+int10	ibm-pc:call:0x10/0x11/0x00	P	ok	74,302-313,315-316 case 0x00/0x10 after machine check breaks
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 2	ok	line 317 INT10_LoadFont call only
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 3	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 4	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 5	ok	line 317 (passes reg_bl&0x7f, still only a call)
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 6	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 7	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x00	unfollowed 8	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x00	closure build 236-238	ok	true text (#if USE_TTF ... #endif) but those lines sit in the AH=10h palette case 0x00 (int10.cpp:233-238), not on this call's path; same for 245-247 (case 0x02): odd to hold here, reader flags only
+int10	ibm-pc:call:0x10/0x11/0x10	1	ok	2862
+int10	ibm-pc:call:0x10/0x11/0x10	2	ok	2864
+int10	ibm-pc:call:0x10/0x11/0x10	3	ok	2865
+int10	ibm-pc:call:0x10/0x11/0x10	4	ok	2866
+int10	ibm-pc:call:0x10/0x11/0x10	5	ok	2867
+int10	ibm-pc:call:0x10/0x11/0x10	6	ok	2868
+int10	ibm-pc:call:0x10/0x11/0x10	7	ok	2869
+int10	ibm-pc:call:0x10/0x11/0x10	8	ok	2870-2871
+int10	ibm-pc:call:0x10/0x11/0x10	9	ok	2872-2874
+int10	ibm-pc:call:0x10/0x11/0x10	10	ok	2875-2877
+int10	ibm-pc:call:0x10/0x11/0x10	11	ok	2878-2879
+int10	ibm-pc:call:0x10/0x11/0x10	12	ok	2880
+int10	ibm-pc:call:0x10/0x11/0x10	13	ok	2881
+int10	ibm-pc:call:0x10/0x11/0x10	14	ok	2882
+int10	ibm-pc:call:0x10/0x11/0x10	15	ok	2883-2884
+int10	ibm-pc:call:0x10/0x11/0x10	16	ok	2885-2887
+int10	ibm-pc:call:0x10/0x11/0x10	P	ok	302-313,315-316
+int10	ibm-pc:call:0x10/0x11/0x10	17	over	"after it" (the switch on AL): line 462 alone does not show it follows the switch's end (true around: int10.cpp:461-462)
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 2	ok	line 317 call only
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 3	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 4	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 5	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 6	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 7	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 8	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 10	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 11	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 12	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 13	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 14	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	unfollowed 15	ok	line 317
+int10	ibm-pc:call:0x10/0x11/0x10	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x01	1	ok	2790
+int10	ibm-pc:call:0x10/0x11/0x01	2	ok	2792
+int10	ibm-pc:call:0x10/0x11/0x01	3	ok	2793
+int10	ibm-pc:call:0x10/0x11/0x01	4	ok	2795-2796
+int10	ibm-pc:call:0x10/0x11/0x01	5	ok	2797
+int10	ibm-pc:call:0x10/0x11/0x01	P	ok	302-313,319-320
+int10	ibm-pc:call:0x10/0x11/0x01	unfollowed 2	ok	line 321 call only
+int10	ibm-pc:call:0x10/0x11/0x01	unfollowed 3	ok	line 321
+int10	ibm-pc:call:0x10/0x11/0x01	unfollowed 4	ok	line 321
+int10	ibm-pc:call:0x10/0x11/0x01	unfollowed 5	ok	line 321 passes font_14 and 14 to engine; effect not shown
+int10	ibm-pc:call:0x10/0x11/0x01	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x11	1	ok	2906
+int10	ibm-pc:call:0x10/0x11/0x11	2	ok	2908
+int10	ibm-pc:call:0x10/0x11/0x11	3	ok	2909
+int10	ibm-pc:call:0x10/0x11/0x11	4	ok	2911
+int10	ibm-pc:call:0x10/0x11/0x11	P	ok	302-313,319-320
+int10	ibm-pc:call:0x10/0x11/0x11	5	over	same as 0x11/0x10 row 17: "after it" not shown by line 462 alone (true around: int10.cpp:461-462)
+int10	ibm-pc:call:0x10/0x11/0x11	unfollowed 2	ok	line 321 call only
+int10	ibm-pc:call:0x10/0x11/0x11	unfollowed 3	ok	line 321
+int10	ibm-pc:call:0x10/0x11/0x11	unfollowed 4	ok	line 321 passes font_14 and 14, effect not shown
+int10	ibm-pc:call:0x10/0x11/0x11	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x02	1	ok	2802
+int10	ibm-pc:call:0x10/0x11/0x02	2	ok	2804
+int10	ibm-pc:call:0x10/0x11/0x02	3	ok	2805
+int10	ibm-pc:call:0x10/0x11/0x02	P	ok	302-313,323-324
+int10	ibm-pc:call:0x10/0x11/0x02	unfollowed 2	ok	line 335 call only
+int10	ibm-pc:call:0x10/0x11/0x02	unfollowed 3	ok	line 335
+int10	ibm-pc:call:0x10/0x11/0x02	closure build 236-238,245-247,325-334	ok	text is a USE_TTF conditional; 325-334 holds observable TTF-only behaviour for AL=0x12 (rows set to 50, ttf_reset), harmless here since AL=0x02 fails the reg_al==0x12 test
+int10	ibm-pc:call:0x10/0x11/0x12	1	ok	2922
+int10	ibm-pc:call:0x10/0x11/0x12	2	ok	2924
+int10	ibm-pc:call:0x10/0x11/0x12	3	ok	2925
+int10	ibm-pc:call:0x10/0x11/0x12	P	ok	302-313,323-324
+int10	ibm-pc:call:0x10/0x11/0x12	4	over	"after it" not shown by line 462 alone (true around: int10.cpp:461-462)
+int10	ibm-pc:call:0x10/0x11/0x12	unfollowed 2	ok	line 335 call only
+int10	ibm-pc:call:0x10/0x11/0x12	unfollowed 3	ok	line 335
+int10	ibm-pc:call:0x10/0x11/0x12	closure build 325-334	ok	closed as build but for AL=0x12 under USE_TTF the block (326-332) rewrites rows/page size and breaks before the font call; observable, left to the build closure (reader notes only; no row names it)
+int10	ibm-pc:call:0x10/0x11/0x03	1	ok	2810
+int10	ibm-pc:call:0x10/0x11/0x03	2	ok	2812
+int10	ibm-pc:call:0x10/0x11/0x03	3	ok	2813
+int10	ibm-pc:call:0x10/0x11/0x03	4	ok	2815-2816
+int10	ibm-pc:call:0x10/0x11/0x03	5	ok	2823-2825
+int10	ibm-pc:call:0x10/0x11/0x03	6	ok	2826-2828
+int10	ibm-pc:call:0x10/0x11/0x03	P	ok	302-313,337
+int10	ibm-pc:call:0x10/0x11/0x03	unfollowed 2	ok	line 345 IO_Write(0x3c4,3);IO_Write(0x3c5,reg_bl): lines do not say what port 3C4 index 3 is
+int10	ibm-pc:call:0x10/0x11/0x03	unfollowed 3	ok	line 345 call only
+int10	ibm-pc:call:0x10/0x11/0x03	unfollowed 4	ok	line 345 call only
+int10	ibm-pc:call:0x10/0x11/0x03	unfollowed 5	ok	line 345 writes whole BL, bit meaning not in the lines
+int10	ibm-pc:call:0x10/0x11/0x03	unfollowed 6	ok	line 345 same
+int10	ibm-pc:call:0x10/0x11/0x03	closure build 338-344	ok	USE_TTF block sets wpExtChar from reg_bl for a WP program; build-closed
+int10	ibm-pc:call:0x10/0x11/0x04	1	ok	2830
+int10	ibm-pc:call:0x10/0x11/0x04	2	ok	2832
+int10	ibm-pc:call:0x10/0x11/0x04	3	ok	2833
+int10	ibm-pc:call:0x10/0x11/0x04	P	ok	302-313,347-349 (case 0x04/0x14, if (!IS_VGA_ARCH) break)
+int10	ibm-pc:call:0x10/0x11/0x04	unfollowed 2	ok	line 350 call only
+int10	ibm-pc:call:0x10/0x11/0x04	unfollowed 3	ok	line 350 call only
+int10	ibm-pc:call:0x10/0x11/0x04	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x14	1	ok	2937
+int10	ibm-pc:call:0x10/0x11/0x14	2	ok	2939
+int10	ibm-pc:call:0x10/0x11/0x14	3	ok	2940
+int10	ibm-pc:call:0x10/0x11/0x14	P	ok	302-313,347-349
+int10	ibm-pc:call:0x10/0x11/0x14	4	over	"after it" not shown by line 462 alone (true around: int10.cpp:461-462)
+int10	ibm-pc:call:0x10/0x11/0x14	unfollowed 2	ok	line 350 call only
+int10	ibm-pc:call:0x10/0x11/0x14	unfollowed 3	ok	line 350
+int10	ibm-pc:call:0x10/0x11/0x14	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x20	1	ok	2947
+int10	ibm-pc:call:0x10/0x11/0x20	2	ok	2949
+int10	ibm-pc:call:0x10/0x11/0x20	3	ok	2950
+int10	ibm-pc:call:0x10/0x11/0x20	4	ok	2951-2952
+int10	ibm-pc:call:0x10/0x11/0x20	P	ok	302-313,353
+int10	ibm-pc:call:0x10/0x11/0x20	agrees doc 2	ok	354 RealSetVec(0x1f,RealMake(SegValue(es),reg_bp)) sets vector 1F to ES:BP
+int10	ibm-pc:call:0x10/0x11/0x20	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x21	1	ok	2956
+int10	ibm-pc:call:0x10/0x11/0x21	2	ok	2958
+int10	ibm-pc:call:0x10/0x11/0x21	3	ok	2959
+int10	ibm-pc:call:0x10/0x11/0x21	4	ok	2960-2965
+int10	ibm-pc:call:0x10/0x11/0x21	5	ok	2961-2962
+int10	ibm-pc:call:0x10/0x11/0x21	6	ok	2967-2968
+int10	ibm-pc:call:0x10/0x11/0x21	P	ok	302-313,356
+int10	ibm-pc:call:0x10/0x11/0x21	Q	over	cites 359 goto, 373 label, 381 break only; "sets the row count from BL" is not in those lines (true around: int10.cpp:374-380)
+int10	ibm-pc:call:0x10/0x11/0x21	agrees doc 2	ok	357 RealSetVec(0x43,ES:BP)
+int10	ibm-pc:call:0x10/0x11/0x21	agrees doc 3	ok	358 real_writew(BIOSMEM_CHAR_HEIGHT,reg_cx)
+int10	ibm-pc:call:0x10/0x11/0x21	agrees doc 4	agrees-no	374-380 map BL 0/1/3/2 to rows but line 379 default: also sends every other BL value to 24 (25 rows): does more than the row's four values, no extra note
+int10	ibm-pc:call:0x10/0x11/0x21	agrees doc 5	ok	375 case 0x00 stores reg_dl-1 to NB_ROWS
+int10	ibm-pc:call:0x10/0x11/0x21	closure version 2966	ok	line says AL returned on Diamond Stealth64, version closure fits
+int10	ibm-pc:call:0x10/0x11/0x21	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x22	1	ok	2972
+int10	ibm-pc:call:0x10/0x11/0x22	2	ok	2974
+int10	ibm-pc:call:0x10/0x11/0x22	3	ok	2975
+int10	ibm-pc:call:0x10/0x11/0x22	4	ok	2976-2977
+int10	ibm-pc:call:0x10/0x11/0x22	P	ok	302-313,360
+int10	ibm-pc:call:0x10/0x11/0x22	Q	over	same as 0x11/0x21 Q (true around: int10.cpp:374-380)
+int10	ibm-pc:call:0x10/0x11/0x22	agrees doc 1	ok	361-362 RealSetVec(0x43,font_14) and CHAR_HEIGHT=14
+int10	ibm-pc:call:0x10/0x11/0x22	agrees doc 2	ok	374-380 reads BL as row specifier (row cites AX=1121h for values)
+int10	ibm-pc:call:0x10/0x11/0x22	closure version 2978	ok	UltraVision v2+ line is another product
+int10	ibm-pc:call:0x10/0x11/0x22	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x23	1	ok	2982
+int10	ibm-pc:call:0x10/0x11/0x23	2	ok	2984
+int10	ibm-pc:call:0x10/0x11/0x23	3	ok	2985
+int10	ibm-pc:call:0x10/0x11/0x23	4	ok	2986-2987
+int10	ibm-pc:call:0x10/0x11/0x23	P	ok	302-313,364
+int10	ibm-pc:call:0x10/0x11/0x23	Q	over	same as 0x11/0x21 Q (true around: int10.cpp:374-380)
+int10	ibm-pc:call:0x10/0x11/0x23	agrees doc 1	ok	365-366 RealSetVec(0x43,font_8_first), CHAR_HEIGHT=8
+int10	ibm-pc:call:0x10/0x11/0x23	agrees doc 2	ok	374-380 reads BL as row specifier
+int10	ibm-pc:call:0x10/0x11/0x23	closure version 2988	ok	UltraVision line is another product
+int10	ibm-pc:call:0x10/0x11/0x23	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x24	1	ok	2992
+int10	ibm-pc:call:0x10/0x11/0x24	2	ok	2994
+int10	ibm-pc:call:0x10/0x11/0x24	3	ok	2995
+int10	ibm-pc:call:0x10/0x11/0x24	4	ok	2996-2997
+int10	ibm-pc:call:0x10/0x11/0x24	5	ok	2992 title (VGA,MCGA)
+int10	ibm-pc:call:0x10/0x11/0x24	P	ok	302-313,368-369
+int10	ibm-pc:call:0x10/0x11/0x24	Q	over	same as 0x11/0x21 Q (true around: int10.cpp:374-380)
+int10	ibm-pc:call:0x10/0x11/0x24	6	ok	differs row 5: 304-305 let 0x24 through on MCGA, 369 breaks unless IS_VGA_ARCH, dosbox.h:241 macro quoted
+int10	ibm-pc:call:0x10/0x11/0x24	agrees doc 1	ok	369-372 RealSetVec(0x43,font_16), CHAR_HEIGHT=16
+int10	ibm-pc:call:0x10/0x11/0x24	agrees doc 2	ok	374-380 reads BL as row specifier
+int10	ibm-pc:call:0x10/0x11/0x24	closure version 2998	ok	UltraVision line is another product
+int10	ibm-pc:call:0x10/0x11/0x24	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11/0x30	1	ok	3028
+int10	ibm-pc:call:0x10/0x11/0x30	2	ok	3030-3032
+int10	ibm-pc:call:0x10/0x11/0x30	3	ok	3033
+int10	ibm-pc:call:0x10/0x11/0x30	4	ok	3034-3035
+int10	ibm-pc:call:0x10/0x11/0x30	5	ok	3036
+int10	ibm-pc:call:0x10/0x11/0x30	6	ok	3037
+int10	ibm-pc:call:0x10/0x11/0x30	7	ok	3038
+int10	ibm-pc:call:0x10/0x11/0x30	8	ok	3041
+int10	ibm-pc:call:0x10/0x11/0x30	9	ok	3042
+int10	ibm-pc:call:0x10/0x11/0x30	10	ok	3043
+int10	ibm-pc:call:0x10/0x11/0x30	11	ok	3050,3052-3053
+int10	ibm-pc:call:0x10/0x11/0x30	P	ok	302-313,382-389
+int10	ibm-pc:call:0x10/0x11/0x30	12	ok	differs row 3: 404-414 MCGA arm returns font_16, else font_14
+int10	ibm-pc:call:0x10/0x11/0x30	13	ok	differs row 6: 427-437 VGA/MCGA font_16, EGA C000:FB80
+int10	ibm-pc:call:0x10/0x11/0x30	14	ok	differs row 7: 438-448 VGA alt font, EGA C000:7210
+int10	ibm-pc:call:0x10/0x11/0x30	15	ok	extra: 449-451 default arm is LOG plus break, whole body shown, no 3027-3053 line speaks of an unmatched BH
+int10	ibm-pc:call:0x10/0x11/0x30	16	vs	subject is CX/DL output, which official 3042-3043 speak of; the Tseng BH>7 condition (453-456) is a part of that output, so it should be a note naming row 9 or 10, not extra
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 2	ok	390-403 case 0x00 RealGetVec(0x1f), case 0x01 RealGetVec(0x43) into ES:BP
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 4	ok	415-422 font_8_first and font_8_second (comments first/second 128)
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 5	ok	423-426 font_14_alternate
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 8	ok	6 places each store ES and BP from a pointer; BH 02 and 07 are covered by the differs notes
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 9	ok	454 reg_cx = BIOSMEM_CHAR_HEIGHT (on-screen); Tseng condition in 453 is covered by row 16
+int10	ibm-pc:call:0x10/0x11/0x30	agrees doc 10	ok	455 reg_dl = BIOSMEM_NB_ROWS
+int10	ibm-pc:call:0x10/0x11/0x30	closure version 3039-3040	ok	UltraVision BH 11h/12h is another product
+int10	ibm-pc:call:0x10/0x11/0x30	closure version 3044-3047	vs	lines 3046-3047 are a BUG note on IBM EGA and other EGA cards about DL, the same output as row 10, on a machine type the emulator models (IS_EGA_ARCH at 432,443): hardware variant, not another product; only 3044-3045 (UltraVision) fit version
+int10	ibm-pc:call:0x10/0x11/0x30	closure build 236-238,245-247	ok	same as 0x11/0x00
+int10	ibm-pc:call:0x10/0x11	searched index	ok	checked rbil61 INTERRUP.A 2755,2763,2838: the three AH=11h sections are BIOS Window Extension, Tandy 2000, Realtek RTVGA
+int10	ibm-pc:call:0x10/0x11	P	ok	74,302,313 case 0x11 switching on reg_al
+int10	ibm-pc:call:0x10/0x11	1	ok	303-310 (IS_EGAVGA_ARCH is EGA or VGA by name; true at dosbox.h:238)
+int10	ibm-pc:call:0x10/0x11	2	over	"after it": line 462 alone does not show it follows the end of the switch (true around: int10.cpp:461-462)
+int10	ibm-pc:call:0x10/0x11	3	ok	458-460 default is LOG plus break
+int10	ibm-pc:call:0x10/0x11	closure parent 315-381	ok	case bodies held by owners 0x00,0x01,0x02,0x03,0x04,0x20-0x24 and graphics_chars by 0x21 (rows Q and agrees 4 there)
+int10	ibm-pc:call:0x10/0x11	closure parent 382-457	ok	owner 0x30

@@ -1,0 +1,5 @@
+sega315_5313-device rc=0 TOTAL entries 1, items 109, open 0, faults 0
+sega315_5313 rc=0 TOTAL entries 9, items 289, open 0, faults 0
+sega315_5313-regs rc=0 TOTAL entries 28, items 104, open 0, faults 0
+sega315_5313-commands rc=0 TOTAL entries 3, items 122, open 0, faults 0
+writer-check rc=0

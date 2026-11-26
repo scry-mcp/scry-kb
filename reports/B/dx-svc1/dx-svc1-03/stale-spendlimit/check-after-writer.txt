@@ -1,0 +1,3 @@
+int2f rc=1 TOTAL entries 57, items 1885, open 72, faults 118
+int31 not written (carried to the next slice)
+writer-check rc=1

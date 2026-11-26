@@ -1,0 +1,128 @@
+imfc	imfc:register:0x00	1	ok	datasheet 508-517 give Base Address + [0] and Data bits 7-0; 500-503 give the 9-bit transfer by reading PIU0
+imfc	imfc:register:0x00	2	ok	502-507 say bit 8 is read from PIU2 before reading PIUO and that RxRDY is cleared by reading PIUO
+imfc	imfc:register:0x00	3	ok	13037-13038 install readPortPIU0 and writePortPIU0 at port + IMFC_PORT_PIU0
+imfc	imfc:register:0x00	4	over	"port 0's stored value" is not in 2472-2477, which show readPort0() and the mode-1 acknowledge only (true around: src/hardware/imfc.cpp:2467-2471)
+imfc	imfc:register:0x00	5	ok	2481-2492 is the whole handler: stores only when OUTPUT, else logs the dropped write
+imfc	imfc:register:0x01	1	ok	537-552 give base +1, the transfer from the system to the card and Data bits 7-0
+imfc	imfc:register:0x01	2	ok	542 says data written to PIU1 clears TxRDY
+imfc	imfc:register:0x01	3	ok	13039-13040 install readPortPIU1 and writePortPIU1 at port + IMFC_PORT_PIU1
+imfc	imfc:register:0x01	4	over	"no TxRDY flag is cleared" needs the whole handler; 2508-2514 stop inside the output branch and leave the else (2515-2519) out (true around: src/hardware/imfc.cpp:2506-2520)
+imfc	imfc:register:0x01	5	ok	2515-2519 is the whole else branch: the write is logged and dropped
+imfc	imfc:register:0x01	6	over	"the stored output byte" is not in 2499-2504, which call readPort1() without its body (true around: src/hardware/imfc.cpp:2494-2498)
+imfc	imfc:register:0x02	1	over	base address +2 is not in 574-576; it is at 577-578 (true around: datasheet:IMFC-TechnicalReference.raw.txt:577-578)
+imfc	imfc:register:0x02	2	ok	585-596 give bits 2 and 4 as the TxRDY and RxRDY enables and that only the PCR's Bit Set/Reset can set them
+imfc	imfc:register:0x02	3	ok	13041-13042 install readPortPIU2 and writePortPIU2 at port + IMFC_PORT_PIU2
+imfc	imfc:register:0x02	4	ok	2544-2559 set the pins directly under each group's mode 0, bits 2 and 4 included
+imfc	imfc:register:0x02	5	over	"returns port 2's pins" needs readPort2's body (true around: src/hardware/imfc.cpp:2232-2241); bit 4 takes group 1's flags under group 0's mode at 2532, which the sentence's "it" reads
+imfc	imfc:register:0x02	6	ok	2249-2257 write the two group 1 flags false and 2639-2640 the bit 2 command sets them
+imfc	imfc:register:0x03	1	over	base address +3 and the register's name are not in 496-498; 642-645 name the PIU Command Register at Base Address + [3] (true around: datasheet:IMFC-TechnicalReference.raw.txt:642-645)
+imfc	imfc:register:0x03	2	ok	642-646: the register initializes the PIU and does the Bit Set/Reset of PIU2 at base +3
+imfc	imfc:register:0x03	3	ok	647-655 give each command with its set or reset
+imfc	imfc:register:0x03	4	ok	13043-13044 install readPortPCR and writePortPCR at port + IMFC_PORT_PCR
+imfc	imfc:register:0x03	5	over	"clears every port's bits" rests on the clearAllData() call at 2625; its body is at 2249-2257 (true around: src/hardware/imfc.cpp:2249-2257)
+imfc	imfc:register:0x03	6	vs	rows 2-3 and 647-655 are the Bit Set/Reset operations of PIU2, so this command's pins are their subject: a differs or agrees note naming row 3, not an extra
+imfc	imfc:register:0x03	9	vs	same subject as row 6: the mode 0 write of a pin is the doc's Bit Set/Reset command (row 3), so a differs naming row 3, not an extra
+imfc	imfc:register:0x03	7	ok	2561-2569 is readPortPCR whole: returns 0
+imfc	imfc:register:0x03	agrees dosbox-x 3	ok	2587-2597 and 2599-2609 set the modes and directions, 2625 clears, 2633-2657 set and reset the bit 2 and bit 4 enables
+imfc	imfc:register:0x04	1	over	base address +4 and the count data are not in 664-668; 673-675 give both (true around: datasheet:IMFC-TechnicalReference.raw.txt:673-675)
+imfc	imfc:register:0x04	2	ok	669-672 give the 8253 mode 2, the two-microsecond unit and the 2 through 65,535 range
+imfc	imfc:register:0x04	3	ok	673-675: Base Address + [4] and Count data for timer A
+imfc	imfc:register:0x04	4	ok	669-675 give the setting range and the base +4 count data
+imfc	imfc:register:0x04	5	ok	13045-13046 install readPortCNTR0 and writePortCNTR0 at port + IMFC_PORT_CNTR0
+imfc	imfc:register:0x04	6	ok	1922-1938 is writeCounterByte whole: the first byte is the high half, the second the low, with no range test
+imfc	imfc:register:0x04	7	ok	1939-1956 return 0 on the live path and the latched low then high byte; 1999-2003 hand them out
+imfc	imfc:register:0x04	8	vs	doc row 3 speaks of what a read of base +4 returns, so the read's way through readCounterByte is its subject: a differs naming row 3, not an extra
+imfc	imfc:register:0x04	9	vs	entry 0x07's rows 3 and 8 document the latch command and its low then high read, so the latch is official there: a note naming those rows, not an extra
+imfc	imfc:register:0x05	1	over	base address +5 is not in 676-680; 686-687 give it with the count data (true around: datasheet:IMFC-TechnicalReference.raw.txt:686-687)
+imfc	imfc:register:0x05	2	ok	681-685 give mode 2, counter 2 as prescaler, the product and the 2 through 65,535 range
+imfc	imfc:register:0x05	3	ok	686-687: Base Address + [5] and count data for timer B
+imfc	imfc:register:0x05	4	ok	681-687 give the setting range and the base +5 count data
+imfc	imfc:register:0x05	5	ok	13047-13048 install readPortCNTR1 and writePortCNTR1 at port + IMFC_PORT_CNTR1
+imfc	imfc:register:0x05	6	ok	1922-1938 is writeCounterByte whole: high half then low half, no range test
+imfc	imfc:register:0x05	7	ok	1939-1956 and 2012-2016: 0 unless latched, else the latched low then high byte
+imfc	imfc:register:0x05	8	vs	the doc's read row 3 speaks of what reading +5 returns: a differs naming row 3, not an extra
+imfc	imfc:register:0x06	1	ok	688-693: Counter 2 drives counter 1, Base Address + [6], Prescaler data for timer B
+imfc	imfc:register:0x06	2	ok	692-693: Base Address + [6] and Prescaler data for timer B
+imfc	imfc:register:0x06	3	ok	688-693 give the setting range and the base +6 prescaler data
+imfc	imfc:register:0x06	4	ok	13049-13050 install readPortCNTR2 and writePortCNTR2 at port + IMFC_PORT_CNTR2
+imfc	imfc:register:0x06	5	ok	1922-1938 is writeCounterByte whole, no range test
+imfc	imfc:register:0x06	6	ok	1939-1956 and 2025-2029: 0 unless latched, else the latched low then high byte
+imfc	imfc:register:0x06	7	vs	the doc's read row 2 speaks of what reading +6 returns: a differs naming row 2, not an extra
+imfc	imfc:register:0x07	1	ok	658-663: the PIT is software-compatible with the 8253, counter 0 timer A, counters 1 and 2 timer B
+imfc	imfc:register:0x07	2	ok	694-702: the TCWR specifies the operating modes and the latch operations at base +7
+imfc	imfc:register:0x07	3	ok	703-722: [34], [74], [B6] set the modes and [00], [40], [80] latch
+imfc	imfc:register:0x07	8	over	"After a latch command" is not in 723-726; the latch commands are at 712-722 (true around: datasheet:IMFC-TechnicalReference.raw.txt:712-722)
+imfc	imfc:register:0x07	4	ok	13051-13052 install readPortTCWR and writePortTCWR at port + IMFC_PORT_TCWR
+imfc	imfc:register:0x07	5	ok	2057-2089: the six values and an else that logs Unsupported and stores nothing
+imfc	imfc:register:0x07	6	ok	2038-2043 is readPortTCWR whole: returns 0
+imfc	imfc:register:0x07	9	ok	1939-1956: the live path returns 0 for both bytes and goes back to LIVE_1
+imfc	imfc:register:0x07	7	ok	2092-2128: timerEvent moves only m_timerA and 2126 marks the other timers TODO
+imfc	imfc:register:0x07	agrees dosbox-x 3	ok	2057-2086 store each of the six commands' mode or latch
+imfc	imfc:register:0x07	agrees dosbox-x 8	ok	1948-1954 return the latched low byte and then the high byte
+imfc	imfc:register:0x08..0x0B	1	ok	480 and 727-731 give the TCR image at +9..+B and Base Address + [8]
+imfc	imfc:register:0x08..0x0B	2	ok	740-744: bit 0 clears timer A's interrupt, is usually 1 and resets to 1 at once
+imfc	imfc:register:0x08..0x0B	3	ok	745-749: the same for timer B
+imfc	imfc:register:0x08..0x0B	4	ok	750-753: bit 2 is the interrupt-enable flag for timer A
+imfc	imfc:register:0x08..0x0B	5	ok	754-757: bit 3 is the interrupt-enable flag for timer B
+imfc	imfc:register:0x08..0x0B	6	over	758-762 print both "Bit4 —" and "Bit6 —" and attach the text to neither; the layout at 729-735 names bit 4 the transmit data bit (true around: datasheet:IMFC-TechnicalReference.raw.txt:729-735)
+imfc	imfc:register:0x08..0x0B	7	over	763-767 name no bit; bit 6 is the Total IRQ mask at 733 (true around: datasheet:IMFC-TechnicalReference.raw.txt:733)
+imfc	imfc:register:0x08..0x0B	8	ok	791-797: set to 1 connects the IRQ lines, 0 floats them, and it is set before TMSK
+imfc	imfc:register:0x08..0x0B	9	ok	768-790 give the five steps of the overlapping-request routine
+imfc	imfc:register:0x08..0x0B	13	ok	731-739 list the eight bit positions with bit 5 Not used
+imfc	imfc:register:0x08..0x0B	10	ok	13053-13057 install readPortTCR and writePortTCR for ports +8..+B
+imfc	imfc:register:0x08..0x0B	12	vs	doc rows 2-8 already give each stored bit and the immediate reset of bits 0 and 1, so a write's storage is their subject: not an extra
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 2	ok	1876 stores bit 0 and 1892-1895 reset it to 1 when 0
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 3	ok	1877 stores bit 1 and 1896-1899 reset it to 1 when 0
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 4	ok	1878 stores the timer A enable flag
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 5	ok	1879 stores the timer B enable flag
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 6	ok	1880 stores the eighth data bit
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 7	ok	1883 stores the Total IRQ mask
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 8	ok	1884 stores the IRQ bus enable
+imfc	imfc:register:0x08..0x0B	agrees dosbox-x 13	ok	1864-1872 compose bits 0, 1, 2, 3, 4, 6 and 7 on a read and leave bit 5 clear
+imfc	imfc:register:0x0C..0x0F	1	ok	481 and 798-801 give the TSR image at +D..+F and Base Address + [C]
+imfc	imfc:register:0x0C..0x0F	2	ok	803 and 810-814: bit 0 is the timer A status, set with its IRQ and cleared with it
+imfc	imfc:register:0x0C..0x0F	3	ok	804 and 815-818: the same for timer B
+imfc	imfc:register:0x0C..0x0F	4	ok	805 and 819-825: bit 7 reports the card's IRQ from timer A, timer B, TxRDY or RxRDY
+imfc	imfc:register:0x0C..0x0F	8	over	801-810 list bits 0, 1, 7 and one "Not used" row; that every other bit is unused is not shown, and the table's labels and values are scrambled by the capture
+imfc	imfc:register:0x0C..0x0F	5	ok	13058-13062 install readPortTSR and writePortTSR for ports +C..+F
+imfc	imfc:register:0x0C..0x0F	7	ok	2170-2176 is writePort whole: it takes val and does nothing
+imfc	imfc:register:0x0C..0x0F	agrees dosbox-x 2	agrees-no	2164-2168 give bit 0 = m_timerAStatus only; the IRQ status and its clearing are the flip-flop at 12604-12609, wired to the status at 12614, not cited
+imfc	imfc:register:0x0C..0x0F	agrees dosbox-x 3	agrees-no	2164-2168 give bit 1 = m_timerBStatus only; timer B's flip-flop is 12610-12612, wired at 12615, not cited
+imfc	imfc:register:0x0C..0x0F	agrees dosbox-x 4	agrees-no	2164-2168 give bit 7 = m_totalCardStatus only; its four sources are the OR gate's inputs at 12618-12621, not cited
+imfc	imfc:register:0x0C..0x0F	agrees dosbox-x 8	ok	2164-2168 compose bits 0, 1 and 7 and set no other bit
+imfc	imfc:register:0x10	1	ok	3762 puts the value's eight bits into index bits 9-2 and keeps the low two
+imfc	imfc:register:0x10	2	ok	3762 stores the high byte into timer A's index
+imfc	imfc:register:0x10	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x11	1	ok	3766 puts the value's low two bits into index bits 1-0 and keeps the rest
+imfc	imfc:register:0x11	2	ok	3766 stores the low part into timer A's index
+imfc	imfc:register:0x11	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x12	1	ok	3769 assigns the whole value to timer_B_index
+imfc	imfc:register:0x12	2	ok	3769 stores the index of timer B
+imfc	imfc:register:0x12	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x14	1	ok	3773-3774 store the value in irq_enable with the comment naming bits 3, 2 and 7; 3777-3810 are the commented-out timer code
+imfc	imfc:register:0x14	2	ok	3771-3812 is the whole case: the store and no timer start
+imfc	imfc:register:0x14	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x18	1	ok	3816-3817 derive lfo_overflow from the high nibble and lfo_counter_add from the low
+imfc	imfc:register:0x18	2	ok	3816-3817 store both LFO frequency halves
+imfc	imfc:register:0x18	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x19	1	ok	3821-3825 with bit 7 set store v & 0x7f as pmd, else as amd
+imfc	imfc:register:0x19	2	ok	3821-3825 store the depth in one of the two fields
+imfc	imfc:register:0x19	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x1B	1	ok	3829-3830 store v >> 6 as ct and v & 3 as lfo_wsel
+imfc	imfc:register:0x1B	2	ok	3829-3830 store the clock test and the waveform
+imfc	imfc:register:0x1B	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x20..0x27	1	ok	3846-3849 set pan from bits 6 and 7, fb_shift from bits 5-3 and connect from bits 2-0
+imfc	imfc:register:0x20..0x27	2	over	"rebuilds that channel's algorithm" is set_connect's body at 3558-3600, not in 3845-3851 (true around: src/hardware/imfc.cpp:3558-3561)
+imfc	imfc:register:0x20..0x27	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x28..0x2F	1	ok	3854 masks to seven bits, 3863-3870 copy the key code to the four operators and 3874-3896 recompute their frequencies
+imfc	imfc:register:0x28..0x2F	2	ok	3853-3900 store the key code and recompute frequency and dt1 for the four operators
+imfc	imfc:register:0x28..0x2F	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x30..0x37	1	ok	3903 shifts the value two right and 3907-3908 store it into the low six bits of kc_channel
+imfc	imfc:register:0x30..0x37	2	ok	3910-3913 store kc_channel and 3915-3930 recompute the four frequencies
+imfc	imfc:register:0x30..0x37	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x38..0x3F	1	ok	3935-3936 store (v >> 4) & 7 as pms and v & 3 as ams
+imfc	imfc:register:0x38..0x3F	2	ok	3935-3936 store the two modulation sensitivities
+imfc	imfc:register:0x38..0x3F	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)
+imfc	imfc:register:0x40..0x4F	1	ok	3946-3947 store (v & 0x70) << 1 as dt1_i and (v & 0x0f) as mul; 3950-3955 recompute dt1 and freq
+imfc	imfc:register:0x40..0x4F	2	ok	3946-3947 store detune and multiple and 3950-3955 recompute dt1 and frequency
+imfc	imfc:register:0x40..0x4F	3	over	5209 and 5215 are the two calls only; that the caller is the card's ROM routine (ROM Address 0x00AB) is at 5204-5207 (true around: src/hardware/imfc.cpp:5204-5216)

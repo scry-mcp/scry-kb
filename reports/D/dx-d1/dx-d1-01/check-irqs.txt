@@ -1,0 +1,17 @@
+ibm-pc:irq:0: rows 4, quotes 6, items 14, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:1: rows 3, quotes 4, items 19, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:2: rows 4, quotes 5, items 24, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:3: rows 3, quotes 5, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:4: rows 3, quotes 5, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:5: rows 2, quotes 7, items 3, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:6: rows 3, quotes 3, items 9, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:7: rows 4, quotes 9, items 15, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:8: rows 3, quotes 3, items 8, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:9: rows 4, quotes 5, items 17, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:10: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:11: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:12: rows 3, quotes 4, items 11, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:13: rows 3, quotes 3, items 20, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:14: rows 2, quotes 2, items 28, open 0, owed elsewhere 0, faults 0
+ibm-pc:irq:15: rows 3, quotes 3, items 29, open 0, owed elsewhere 0, faults 0
+TOTAL entries 16, items 243, open 0, faults 0

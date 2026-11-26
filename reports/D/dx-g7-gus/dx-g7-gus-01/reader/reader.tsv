@@ -1,0 +1,35 @@
+gus	ibm-pc:register:0x10C..0x10F	1	ok	lines 763-771 name UltraMax at 3XC-3XF and its four ports Addr Select/Data/Status/PIO at Base+0..3.
+gus	ibm-pc:register:0x10C..0x10F	2	ok	lines 755-761 give 530-533/604-607/E80-E83/F40-F43 for the daughter card and 1621 points to the CS4231 register map.
+gus	ibm-pc:register:0x10C..0x10F	3	ok	lines 765-771 mark each of the four codec ports R/W.
+gus	ibm-pc:register:0x10C..0x10F	4	ok	1433-1435 return GUSMAX_OPEN_BUS (0xFF, include/gusmax.h:34) unless present and enabled, else ReadPort's value; region 755-771/1621 is silent on it, so extra holds.
+gus	ibm-pc:register:0x10C..0x10F	P	over	quote 1461-1470 shows only installation at 'addr'; that the base comes from the UltraMax control register is at 1898-1900 (true around: dosbox-x:src/hardware/gus.cpp:1898-1900).
+gus	ibm-pc:register:0x10C..0x10F	agrees dosbox-x 3	agrees-no	1440-1450 also drops writes while the codec is disabled (1440-1441) and retunes the mixer channel on a sample-rate change (1443-1447), more than 'read and written' and covered by no note.
+gus	ibm-pc:register:0x10C..0x10F	agrees dosbox-x 3	ok	1433-1435 return ReadPort's value for the masked offset; the ff-while-disabled path is the extra row 4.
+gus	ibm-pc:register:0x00	1	over	line 1107 is only the heading 'Voice Control Register - (0,80)'; '8-bit' and 'of the selected voice' are not in it (true around: datasheet:GUS-Lowlevel-Toolkit-222.raw.txt:1067-1071).
+gus	ibm-pc:register:0x00	2	ok	1117-1127 and 1133-1141 give bits 0-4 as stopped/stop/16-bit/loop/bi-directional loop.
+gus	ibm-pc:register:0x00	3	ok	1127-1131 and 1143-1147 give bit 5 wavetable IRQ, bit 6 direction and bit 7 IRQ pending.
+gus	ibm-pc:register:0x00	4	ok	1133, 1145 and 1147 carry the asterisked self-set bits: voice stopped, direction shift, IRQ pending.
+gus	ibm-pc:register:0x00	agrees dosbox-x 2	ok	1010-1012 hand the written byte (gRegData>>8) to WriteWaveCtrl for curchan; callee table says WriteWaveCtrl writes.
+gus	ibm-pc:register:0x00	agrees dosbox-x 3	ok	1010-1012 hand the same byte to WriteWaveCtrl, which is classified writes and carries bits 5-7.
+gus	ibm-pc:register:0x01	1	over	line 1149 names only 'Frequency Control Register - (1,81)'; '16-bit' and 'of the voice' are not in it (true around: datasheet:GUS-Lowlevel-Toolkit-222.raw.txt:1067-1073).
+gus	ibm-pc:register:0x01	2	ok	1151-1155 give bits 15-10 integer, 9-1 fraction and bit 0 not used.
+gus	ibm-pc:register:0x01	3	wrong	line 1157 says 'less than 0', not 'below one', and 'amount added to (or subtracted from)', not merely added.
+gus	ibm-pc:register:0x01	agrees dosbox-x 2	ok	1014-1016 pass the whole gRegData to WriteWaveFreq (callee table: writes); its body shifts out bit 0.
+gus	ibm-pc:register:0x02	1	ok	line 1159 names Starting location HIGH for register 2.
+gus	ibm-pc:register:0x02	2	ok	1161-1163 give bits 12-0 as address lines 19-7 and 15-13 unused.
+gus	ibm-pc:register:0x02	agrees dosbox-x 2	ok	1018-1021 mask 0x1fff and shift 16 into WaveStart (address bits sit at 16..28 with WAVE_FRACT 9), so only bits 12-0 are used.
+gus	ibm-pc:register:0x03	1	ok	line 1165 names Starting location LOW for register 3.
+gus	ibm-pc:register:0x03	2	ok	1167-1171 give bits 15-9 as address lines 6-0, 8-5 fractional, 4-0 unused.
+gus	ibm-pc:register:0x03	agrees dosbox-x 2	ok	1024-1027 mask 0xffe0 into WaveStart's low word, dropping bits 4-0 as the row says.
+gus	ibm-pc:register:0x04	1	ok	line 1173 names End Address HIGH for register 4.
+gus	ibm-pc:register:0x04	2	ok	1175-1177 give bits 12-0 as address lines 19-7 and 15-13 unused.
+gus	ibm-pc:register:0x04	agrees dosbox-x 2	ok	1030-1033 mask 0x1fff and shift 16 into WaveEnd, using only bits 12-0.
+gus	ibm-pc:register:0x05	1	ok	line 1179 names End Address LOW for register 5.
+gus	ibm-pc:register:0x05	2	ok	1181-1185 give bits 15-9 as address lines 6-0, 8-5 fractional, 4-0 unused.
+gus	ibm-pc:register:0x05	agrees dosbox-x 2	ok	1036-1039 mask 0xffe0 into WaveEnd's low word; the source comment says MSW but the code writes the low word.
+gus	ibm-pc:register:0x06	1	ok	line 1187 names Register 6 as Volume Ramp Rate.
+gus	ibm-pc:register:0x06	2	ok	1189-1191 give bits 5-0 the step 1..63 and bits 7-6 the rate.
+gus	ibm-pc:register:0x06	agrees dosbox-x 2	ok	1042-1046 pass the high byte to WriteRampRate (callee table: writes), whose body uses val&63 and val>>6.
+gus	ibm-pc:register:0x07	1	ok	line 1195 names Volume Ramp Start for register 7.
+gus	ibm-pc:register:0x07	2	ok	1197-1201 give bits 7-4 exponent and 3-0 mantissa.
+gus	ibm-pc:register:0x07	agrees dosbox-x 2	ok	1049-1052 shift the high byte into RampStart, the EEEEMMMM field the row describes.

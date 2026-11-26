@@ -1,0 +1,24 @@
+ym2608:register:0x00..0x05: rows 6, quotes 10, items 42, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x06: rows 3, quotes 3, items 20, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x07: rows 5, quotes 7, items 31, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x08..0x0A: rows 6, quotes 7, items 51, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x0B: rows 4, quotes 4, items 22, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x0C: rows 2, quotes 2, items 14, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x0D: rows 3, quotes 4, items 23, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x0E..0x0F: rows 9, quotes 10, items 60, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x10: rows 7, quotes 10, items 49, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x11: rows 7, quotes 10, items 31, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x12: rows 3, quotes 3, items 12, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x18..0x1D: rows 10, quotes 12, items 50, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x21: rows 2, quotes 2, items 9, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x22: rows 5, quotes 6, items 23, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x24: rows 6, quotes 6, items 25, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x25: rows 2, quotes 2, items 10, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x26: rows 3, quotes 3, items 16, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x27: rows 15, quotes 18, items 115, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x28: rows 6, quotes 7, items 37, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x29: rows 8, quotes 9, items 41, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x2D: rows 8, quotes 21, items 54, open 0, owed elsewhere 0, faults 0
+ym2608:register:0x2E: rows 3, quotes 9, items 11, open 0, owed elsewhere 0, faults 0
+official: official lines 320, owned by an entry 305, closed in the dictionary 11, owned by an entry of another file 0, owned by none 4
+TOTAL entries 22, items 746, open 0, faults 0

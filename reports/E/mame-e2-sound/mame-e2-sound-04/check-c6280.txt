@@ -1,0 +1,11 @@
+c6280:register:0x00:write: rows 3, quotes 8, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x01:write: rows 2, quotes 7, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x02:write: rows 2, quotes 4, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x03:write: rows 2, quotes 3, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x04:write: rows 6, quotes 18, items 11, open 0, owed elsewhere 0, faults 0
+c6280:register:0x05:write: rows 3, quotes 8, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x06:write: rows 4, quotes 10, items 11, open 0, owed elsewhere 0, faults 0
+c6280:register:0x07:write: rows 3, quotes 7, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x08:write: rows 4, quotes 8, items 2, open 0, owed elsewhere 0, faults 0
+c6280:register:0x09:write: rows 5, quotes 15, items 2, open 0, owed elsewhere 0, faults 0
+TOTAL entries 10, items 38, open 0, faults 0

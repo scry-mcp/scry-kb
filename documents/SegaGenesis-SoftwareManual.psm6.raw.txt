@@ -1,0 +1,4371 @@
+o_. CONFIDENTIAL
+| |
+G ENE S I Ss
+d S OF TT W A RE M A N U A 1
+IY 2 iJ | gE” /& /70 |
+: SRe |
+\
+|
+) |
+|
+EE @ I es rE RN dE, tt rR -EAR Ad Ag A gb A Jb Ab I NDEX EAS Ad Ab A gb gb A IE NS
+|e
+TEM EMORY SEMA 1
+§1 MEGA DRIVE 16BIT MODE 1
+068000 MEMORY MAP 1
+©0Z80 MEMORY MAP 2
+O88000 ACCESS TO Z80 MEMORY 2
+. ©0I1/0 AREA : 3 :
+: . OCONTROL AREA
+3
+OVDP AREA 4 .
+2UHND PIER EIEN 5 NL
+REE U0 Bl Gf RINE vs 33-1 0 Nt G6 GRE TB JR eB Re oh Re
+Q
+OTERMINOLOGY 6 nN
+§1 DISPLAY SPECIFICATION 7
+: §2 VDP STRUCTURE )
+\ OCTRL 9
+OVRAM 9
+OCRAM 9 \
+_ OVSRAM 9
+ODMA : 9 N]
+: §3 INTERRUPTS 10 ~~.
+: OVERTICAL INTERRUPT 10 IT
+OHORIZONTAL INTERRUPT 10
+oo OCEXTERNAL INTERRUPT 11 \U
+§4 VDP INTERFACE 12
+© OS$C00000 (DATA CHANNEL) 13 ~fr
+0$C00004 (CONTROL CHANNEL) 1 4
+©$C00008 (HV COUNTER) 15 Un
+~~
+: §5 VDP REGISTER 16
+Reg. #0 — Reg. #3 16
+Reg. #4 — Reg. #10 17
+Reg. #11 — Reg. #14 18
+Reg. #15 — Reg. #18 19
+Reg. #19 — Reg. #23 20
+§6 ACCESS VDP RAM | 21
+OADDRESS SETTING 21
+OVRAM ACCESS 232
+. OCRAM ACCESS 26
+a OVSRAM ACCESS 27 |
+OCACCESS TIMING 28
+OHV COUNTER 29
+e
+e
+— ——— EE ——————————————————————————————§7 DMA 30
+2 © OMEMORY TO VRAM 30
+OVRAM FILL 32
+OVRAM COPY . 36
+ODMA ABILITY 38
+§8 SCROLL 39
+OSCREEN SIZE 40
+OHORIZONTAL SCROLL 41
+OVERTICAL SCROLL 43
+OSCROLL PATTERN NAME 45
+y . OPATTERN wiz GENERATOR 486
+§S WINDOW 48
+OPOSITION - 49
+OPRIORITY 52
+OPATTERN NAME 52
+§10 SPRIT 54
+OPOSITION 54
+OATTRIBUTE 56
+OS1ZE 57
+OABILITY 57
+OPRIORITY (SPRITES) 58
+OPATTERN GENERATER 80
+} §11 PRIORITY 61
+’
+a §12 COLOR PALLETE 6 7
+§13 INTERLAGE MODE 69
+JIE EB TT ACOMPAT EB TLETY 71
+OMARKI (MS-JAPAN) 71 }
+OMS 71
+ORAM CARD 71
+PE a 72
+§1 VERSION NO. 72
+: §2 I/0R-+ 72
+§3 MEMORY MODE 78
+§4 280 CONTROLS 76
+©Z80 BUSRERQ 76
+07280 RESET 76
+§5 280 AREA 77
+OSOUND RAM 77
+OSOUND CHIP 77
+OBANK REGISTER 77
+i} en )
+. BUHAPTP END }
+I ——————— ee —————1. MEMORY MAP
+§1 MEGA DRIVE 16BIT MODE (AS DISTINCT FROM
+~~ MASTER SYSTEM COMPATIBILITY MODE)
+) O88 KiiME MO RY EMA DRIO
+$000000 = :
+ROM D)
+CARTRIDGE 3
+$200,000
+a
+id -r- 0) tes °
+$400000 |—
+SEGA
+RESERVED
+SA00000
+SA10000
+hei $800000 $SA11000
+SEGA CONTROL .
+. . EE
+J $900000 RESERVED $SA12000
+SEGA
+RESERVED
+SA00000
+: SYSTEM 1/0
+$B000O0O
+SEGA
+RESERVED
+$C00000
+VDP
+$D000O0O
+SE00000O : SE00000
+WORK RAM
+ACCESS
+$F00,000 PROEIBITED
+SFF0000
+Cre a. WORK RAM
+SFFFFFFO HZ BOT EMEMO RY HME PHO
+COOO0OH
+N ~ SOUND RAM 04000H
+: - 04001H
+2000H — DO
+SEGA 04002H
+04003H
+SOUND CHIP 04004H
+( YM2612 ) ACCESS
+3 . PROHIBITED
+6 000H 0OB6000H
+BAXX REGISTER
+MISCELLANEOUS 0B8001H
+ACCESS
+8000H
+68000BANK PROHIBITED
+O7F11H
+PSG 7648¢ ‘
+O7F12H
+ACCESS
+PROHIBITED
+( FFFFH
+©.:i6 80 00ACCE SSO Z 80 MEMORY HO
+SA00000
+SOUND RAM $A04000
+$SA02000 $A04002
+RESERVED $SAQ0400¢4
+$A04000 ACCESS
+SOUND CHIP PROHIBITED
+( YM2612 )
+SA06000 : SA06000
+BANK BANK
+REGISTER $A068002
+$A08000 ACCESS
+ACCESS
+PROHIBITED
+PROHIBITED
+SAQOFFFF
+2
+i a ll, tt Ck ea a —— a —————I . Zz 8 oO M A PP I NG
+Es © 280 MAP
+- We show the memory at right. - : Z80 ADDRESS
+I/0 is contaiped in memory map. 0
+1) PROGRAM AREA : I: 1FFF
+Prigram, data and scratch are in 0 to 1FFFH,
+. is S-RAX. 4000
+2) BANK
+From 8000H - FFFFH is window of 68K memory. A
+2-80 can access all of 68K memory by BANK 6000
+switching. BANK select data create 68K address BANK |
+from Al5 to A23. You must write these 9 bits , SELECT
+one at a time into 6000H serially, byte units, 7FI1
+using the LSB. PSG
+; e800
+| ERERS AREA
+) |
+[eLIIIITI=
+-3-
+a an, tlCZ OER EERD
+0 $A10000
+~ $A10002
+h ¢A10003 DATA (CTRL1)
+$AlQa005 DATA (CTRLZ2)
+SAI10007 DATA (EXP)
+$SA10008
+$A10009 CONTROL (1)
+$A(00C0ODB CONTROL (2)
+$AI000 D CONTROL (E)
+. SA1000E
+; : $A100Q F TxDATA (1)
+$A1000 | RXDATA (1)
+$A10013 S-MODE (QD)
+$SA10014
+$AI00IS | TxDATA (2)
+| $A10017 RiDazs (2)
+-MODE
+SA1001A 3410019 @)
+$A1001B TxDATA (E)
+BIR RxDATA (E)
+100} S-MODE
+$A10020 (E
+ACCESS
+| PROHIBITED
+( SALFFFF
+QC ONTROL AREA O
+$A1TO000
+$A11002
+ACCESS
+ED $A11100
+Z80 BUSRERQ |
+SA11102 |
+ACCESS
+: PROHIBITED
+$A11200
+Z80 RESET |
+$A11202
+ACCESS
+PROHIBITED :
+SALFFFF
+tt ———————————— ee —
+]: OEV ID PATA RE AVIS ;
+4 $C00000
+}
+: | $C00004 ;
+CONTROL
+$C00008
+HV COUNTER |
+SCO000A
+ACCESS
+PROHIBITED
+2 $CO00010
+ACCESS | PSG |
+SCooo1z |PReMIBITED 784890 |
+ACCESS
+PROHIBITED
+SDFFFFF
+——————— 442. vDPr 3 15 —53 13
+(Video Display Processer)
+{ The VDP controls screen display. VDP has
+#S graphic modesV and V, where ModelV is for
+compatibility with the MASTER SYSTEM and V is
+for the new Mege drive functions. There are. no
+advantages tp. using model,b so {it is assumed thet
+all Mega drive development - will use modelV.
+In modeV, the VDP display has 4 planes: SPRITE,
+SCROLLA/WINDOW, SCROLLB, and BACKGROUND
+GRAPHICNVN MODE (COMPATIBILITY MODE)
+> : BACKGROUND
+SCROLL I
+PRIORITY
+CONTROLLER DISPLAY
+|
+GRAPHICV MODE (16BIT MODE)
+— BG — :
+SCROLL B |
+SCROLL A
+PRIORITY DISPLAY |
+NINDOW | |
+i CONTROLLER |
+SPRITE
+5 |
+——————— ooo: OFT ERMIINOL OGY HO }
+s 1. A unit of position on X.Y coodinates is
+: 228 called -a "DOT".
+: 2. A minimum unit of display is called =a
+"PIXEL". .
+8. "CELL" meens an 8 (pixel) x8 (pixel) pattern.
+4. SCROLL indicated a repositioneble
+screen-speaenning pley field.
+5. CPU usually indicetes the 68000.
+6. VDP stands for Video Displey Processor.
+- 7. CTRL stands for Control.
+8. VRAM stands for VDP RAM, the 64K bytes ares
+X of RAM eaeccessible only through the VDP.
+aE 8. CRAM stands for Color RAM, 64 9 bit words
+inside the VDP chip.
+10. VSRAM stands for verticel Scroll RAM, 40
+10bit words inside the VDP chip.
+11. DMA stands for Direct Memory Access, the
+process by which the VDP performs high
+speed fills or memory copies.
+12. PSG stands for Progremmable sound Generator,
+ea class of low-capebility Sound chips. The
+Mega drive conteins & Texas Instruments
+76489 PSG chip.
+13. FM stands for Frequency Modulation, & class
+of high-capeaebility sound chip. The Mega
+drive contains a Yemeaeahae 2612 FM chip.: :
+{§1 DISPLAY SPECIFICATION
+i .
+: DISPLAY SPECIFICATION OUTLINE
+DISPLAY . - THERE ARE TWO MODES;
+SIZE 32*%28CELL (256%224PIXEL)
+140%*28CELL (320%224PIXEL)
+| CHARACTER GENARATER | 8#8CELLS 1300-1800 depending on gemeral systea
+configuration.
+> ) SCROLL Two scrolling play fields, whose size in cells is |
+PLAYFIELDS selectable fron;
+32%32, 32%64, 32%128
+64%32, 64%64 |
+128x332 |
+SPRITE Sprite size is programable on a sprite by sprite
+. basis, with the following choices.
+8 x 8, 8% 186, 8 % 2 4, 8 x32
+168, 16%x16, 16x24, 16x32
+24%8, 24%x16, 24x24, 24%x32
+32x%x8, 32%x16, 32x24, 32x%x32
+There are 64 sprites available when the screen is in :
+32 cell wide mode, or 80 when the screen is in 40
+cell wide mode. -
+WINDOW | 1 window associated with the Scroll A play field.
+COLORS | 64 colors/512 possibilities
+For PAL (the European Television 50HZ stendard),
+a vertical size of 30 cells (240 dots) is
+selectable.
+—————————————————————————————————————————————————————————————————————————————————————————————————————————————————— Ee ———The VDP supports both NTSC and PAL television
+2 standards. In both cases, the screen is divided
+: into active scan, where the picture is
+i displayed, and vertical retrace (or vertical
+blanking) where the monitor prepares for the
+next display. ” .
+dre Se }
+VDP FETCHES DISPLAY TYPE _ GENERATE HORIZONTAL INTERRUPT
+v \
+ORIZONTAL ————————— DISPLAY ——————— Z0RIZONTAL
+RETRACE : ; RETRACE
+—_— 328 — 5
+2 "VERTICAL RETRACE ;
+DISPLAY DISPLAY
+SCREEN
+GENERATE
+VERTICAL
+INTERRUPT
+> SR ERD EY SX 2 added bd SLES
+VERTICAL RETRACE ;
+Numbers of rasters in a screen are as follows:
+LINES/SCREEX VCELL XO LINE NO. LIKE XO.
+(DISPLAY) (RETRACE)
+NTSC 262 | 28 | 224 RasTER | 3 8 RASTER
+PAL 312 28 2 2 4 RASTER 9 8 RASTER |
+I ——————————————————————_—_—_—_—G—_—_=_—_——————s: §2 VDP STRUCTURE |
+> The CPU controls the VDP by speciel 1/0 memory |
+locations. . —
+.
+OECHT RIE IE OMA pio EY EEO |
+This controls REGISTER, VRAM, CRAM, VSRAM, DMA |
+DISPLAY, etc. ’
+CHEVRAMEE DRE RAM)ER
+General, purpose storage area for display date.
+OEHCTRAMCO LT ORERAMYHEIQ
+: 64 colors divided into 4 palettes of 16 colors
+3 each.
+OUENS RAMI EFACIE CTO THER EAMYED
+Up to 20 different vertical scroll values each
+for scrolling pley fields A and B.
+CEL DIMAT EDT TER ree EM mS TY HEA Cees IE) AO
+The VDP may move data at high speed from CPU
+memory to VRAM, CRAM, and VSRAM instead of the
+CPU, bytaking the 68000 off the bus end doing
+DMA itself.
+The VDP cen ealso fill the VRAM with ea coecnstent,
+or copy from VRAM to VRAM without disturbing
+the 68000.
+|
+| VDP
+ADDR VRAM |
+|
+| 16 eee 3/18 CHANGE 8 |
+DATA !§3 INTERRUPT
+“ There are three interrupts, Verticel, Horizontel,
+- and Externel. You can control each interrupt by
+ST the IEO IE1l, and IE2 bits in the VDP registers.
+o The interrupts use the AUTO-VECTOR mode of the
+68000 and are at levels 6 4, and 2 respectively,
+the level 6 vertical interrupt having the
+highest priorty.
+IEQO V Interrupt (LEVELS)
+IE1 H Interrupt (LEVEL4)
+IE2 Externel Interrupt (LEVELZ2)
+» * 1 : Eneble
+: O : Disable
+COHN ERTICALFHINTERRUP THROVETNTYSO
+The vertical interrupt occurs just efter
+V retrace.
+DISPLAY PERI0D V RETRACE
+| |
+A
+|
+INTERRUPT POINT |
+OC HHORIZONTAL YW ILNTERRUBTIHETTNTI
+( The horizontel interrupt occurs just before |
+H retrace.
+* DISPLAY PZRIO0D | RB RETRACE |
+AL — 36 CPU CLOCK—————— > a
+: INTERRUPT POINT VDP FETCHES INFORMATION FOR TEY LINE
+The VDP loads the required display informetion,
+including all required register velues, for the
+line In about 36clocks, thus the CPU cancontrol
+the displey of the next line but not
+the line on which the interrupt occurs.
+} i SYNC.
+H i
+| RB DISPLAY | RETRACE | ANXODIFIED | RETRACE | A XODIFIED
+H DISPLAY B DISPLAY
+aN A A A
+INT CHANGE INT CHANGE
+SETTINGS SETTINGS
+The horizontal interrupt is controlled by e
+line counter in register #10.
+If this line counter is changed at each interr
+up t, the desired spacing of interrupts may be
+achieved.
+Thus: If Register #10 equals 00h then the interrupt occurs every line.
+If Register #10 equals OLh then the interrupt occurs every other line.
+If Register #10 equals 02h then the interrupt occurs every third line.
+10
+e
+t ——. OH EXTERNAL NT ER RU PTE XENTYTY Co
+2% The external interrupt is generated by =a
+= peripheral device (gun, modem) and stops the H, V
+counter for later exemination by the CPU.
+EL INPUT PIN .. .. to or
+} "
+INTERRUPT HAPPEN (COUNTER RATCHED)
+x Please see other sections of this manual for |
+information about the H V counter and the |
+initializetion of the external interrupt.
+—————————————— 2 ———————————————————— ———————————————————i §4 VDP PORT
+gd The VDP ports are at location 68000 in the
+py... 68000 memory space.
+| UPPER BYTE LO¥ER BYTE
+$C00004 CONTROL PORT
+12
+a a a — aOHS CIDR 0I0H EF DIAITASE PIO RITA EEO Co
+READ/WRITE: VRAM, VSRAM, CRAM
+$C0O000O0 | DTI5| DTI4 | DTI3| DT12| DTIL| DTIQ DT8 ( DI5~ D8) .
+[8 Ton om [os [os [1m [om [3m] cor ~
+% $C00000 and $C00002 are functionally equiralent.
+2 " READ : STATUS REGISTER
+$C00004 x |x |x * * | * EXPT | FULL ( DI5~ D8)
+EEL c fo | ws HB wa [ea | Cor ~ 00)
+* NO USE
+EMPT---- 1: WRITE FIFQ EMPTY
+0:
+FULL: 1: WRITE FIFO FULL
+0:
+Fee-eeeeee 1: V interrupt happened. :
+SOVR---- 1: Sprites overflow occurred,too many ip one line.
+Over 17 in 32 cell mode. :
+Over 21 in 40 cell =zode.
+Ceeveeeeeee 1: Collision happened between non-zero pixels
+in two sprites.
+. 0:
+ODD=----- 1: 0dd frame in interlace pode.
+O: Even frame in interlace mode.
+VB--++--- 1: During V blanking
+. 0:
+HB------+- 1: During § blanking
+© 0:
+DMA ----- 1: DXA BUSY
+0:
+PAL. «+ 1: PAL KODE ’
+O: NTSC XO0DE
+————————————————————————————————_———— 3 —_——————————————} WRITE! : REGISTER SET
+Cr [ww [www nn] neon
+% TM$C00004 and $C00006 are functionally equivalent.
+RS4~RS0O : Register No.
+D7~DO 2 Date
+¥ You must use word or long word access to the
+2 VDP ports when setting the registers.
+’ Long word access 1s equivalelnet to two word
+accesses, with D31-D16 written first.
+WRITE?2 : ADDRESS SET
+1st i
+sc00004 cor | aw AL3 az [a fan | as A ( DI5~ D3)
+| a7 ss | as A Ar] az a] om ( D7 ~ D0)
+2nd :
+scoo0004| 0 | 0] oo] o]o o | o] ( Dis~ D8)
+CD5 | CD4 | IK] CD2 0 | 0 | ALS | Ald ( D7 ~ DO)
+CD5~CDO : ID CODE
+Al15~A0 : DESTINATION BRAM ADDRESS
+‘ ACCESS MODE | CD35 CD4 | WK] | CD2 | Chi | Cdo |
+VRAM WRITE | 0 | o | 0 0 | 0 | 1
+CRAM WRITE | © | © | o | 0 1]
+i
+VSRAM WRITE 0 0 | o | 1] oo | 1 | .
+VRAM READ | © ool afo]o
+‘ CRAM READ | 0 | 0 | 1 0 0 | ©
+VSRAM READ o | 0 | 0 1 | © | ©
+¥ You must use word or long word when
+performing these operations.
+——————————————————— ——— ———————
+r
+e
+eOHFCOOOOI8 HH VECIOMENTER YES +
+¥ i NON INTERLACE MODE
+sco000s [ver [ve [vs [ve [vw [vara a | commer
+[os Toe [on os [oe [os [oe [or | comme)
+INTERLACE MODE
+: stoo00s [ww [ver [ves [vet [va [ve [ow [vm] Coun me)
+[Toe Ton Toes [om Ja [ow [3m] cor 0
+HC8~HC1 : H COUNTER
+VC8~VCO : V COUNTER
+dh] i”
+|SB LSB
+REG. #4 [0 [0] 0] oo [ws]wu]en
+AS VRAN ADDR %XXX0_0000_0000_0000 only on $2000 bite
+x he ante oo bountiries
+Q_ SPRITE ATTRIBUTE TABLE BASE ADDRESS
+KSB LSB
+E REG. #5 EN ATIS | ATI4 | ATI] ATI2 ATIO
+AT9 should be 0 in B40 cell mode
+| VEAK ADDR XIIX_XXX0_0000.0000 (32cel1) only on £200 byte :
+.
+VRAX ADDR XXXXX_XX00_.0000_0000 (40cell) only on $400 byte
+MSB LS3
+| rec. #s | 0|ojofoJofofo]o]
+| Q BACKGRQUND COLOR
+XS3 LSB
+REG. #7 Co | 0 |cPTi| CPTO coi | cotz | cott | cotg
+CPT1, O : COLOR PALLET
+COL3~0 : COLOR CODE
+> SB oo Ls3
+se. se [oo oo ooo]
+. KSB LS3
+REG. #9. | 0 | 0] o ooo] ol.
+Q HE INTERRUPT REGISTER
+| SB LS3
+REG. #10 |B8IT7 arts| BITS BIT3 | BIT2 | HIT1 | B70
+This register makes H interrupt timing by number of laster.
+RB interrupt is enabled by IE=1
+4
+5 17
+—————————————————————————————————————— FS —————————————————————————Q MODE SET REGISTER No 3
+_—
+HSB LSB
+® sec. #11 [o ooo [w [mlmalun]
+IE2- 1: Enable external interrupt (680 OOLEVEL2)
+O: Disable external interrupt
+LX See INTERRUPT and SYSTEX 1/0 EV Sti ’
+VSCR: V scroll mode HSCR, LSCR: H scroll mode
+VSCR FUNCTION i asca | Lsca FUNCTION
+0 |ruLe SCROLL 0 | 0 | Fur SCROLL
+: 11 EACH 2CELL SCROLL 0 1 | PROHIBITED
+1 | 0 EACH ICELL SCROLL
+1 1 | EACH ILINE SCROLL
+% BOTH SCROLL A end B
+Q MODE SET REGISTER No, 4
+¥S3 LS3
+REG. #12 | RSD 0 | 0 | o [sm] sm RSI
+RSO------ OO: HORIZONTAL 32 CELL XODE
+1: Vi 40 Vi .
+RS1-+ +--+ O: HORIZONTAL 32 CELL XODE hr
+1: ” 40 ”
+% You should set saze No. in RSO,RSI.
+32cell 0000_XXxo0
+40ce ll 1000_Xxx1
+: S/TE---- 1: Enable SHADOW and HILIGHT.
+O: Disable V4
+LSM1, LSMO: Interlase mode setting i
+LSH1 | LSXO FUNCTION
+0 0 NO INTERLASE
+0 | 1 | INTERLASE
+1 | oo | PROHIBITED
+1 1 INTERLASE (DOUBLE RESOLUTION)
+QB SCROLL DATA TABLE BASE ADDRESS
+¥S3 LSB
+REG. #13 oo | 0 RHE AS 14 asia] sie war | wane) 4
+$400 YRAM ADDR XXXXX_XX00_0000_0000 on 9 oh
+4S3 Ls3
+| SN FS KE EEA KE EEE
+——————————————————————————— ¥ ————— ——— — —— — — ————— —————— ee ee]: Q AUTO INCREMENT DATA
+This regoster controls bias number of
+increment date.
+HSB ] LSB
+a REG. #15 twa | ves | acs | INC4 | INC3 | INC2| INCI | IXCO
+INCT7~0: Bias nusber (0~47F) So
+This nuober is added automatically after raz access.
+Q _SCROLI S12E
+. . ¥S3
+LSB
+REG. #1686 0 | 0 VSZ1| VsSZ0| © | 0 BSZ1 | BSZO
+vsZ1l, 0: VSIZE HSZ1, 0: HSI Z
+AYA vs20 | FUNCTION HSZ1 | BSZO FUNCTION
+0 0 V 32cell 0 0 | H 32cell |
+0 1 V 64cell 0 1 | H B64cell
+1 | o | PROHIBITED 1 | oo | PROHIBITED
+1 1 V 128cell 1] H 128cell
+Both of scroll A 2nd B
+Q WINDOW E POSITION
+NSB ‘ LSB
+REG. #17 nie] 0 | 0 wes | ward | wera | wa [ven
+RIGT---- 0: Window is in left side froa base point.
+1: Window is in right side from base point.
+WHPS5~1 Base pointer 0=Left side
+I=lcell right
+2 eee
+Q WINDQW V PQSITIQN
+HSB LS3
+REG. #18 | DOWN 0 | 0 WYP4 | WYP3 | WVP2 | WVYPL | §YFQ
+DOWN=---- O: Window is in upper side from base point.
+1: Window is in lower side from base point.
+WVP4~0 Base pointer O=Upper side
+I=1cell dovz
+see———————meeee ee ee ———— eee ee ————————— ee eee ee ——————————— eeeHe|
+Q DMA LENGTHE COUNTER LOW | |
+X53 ST1Y :
+LG15~0: DMA LENGTH COUNTER
+Q DMA SQUBCE ADDRESS LOW
+: . XS3 153
+¥S3 © 158
+Q DMA SQUBRBCE ADDRESS HIGH
+¥53 LS3
+SA22~1: DMA SOURCE ADDRESS
+DMD1, 0: DMA MODE
+EEE) FUNCTION |
+0 | 5423 MEMORY TO VRAM|
+1 | © | vR AM FILL
+20
+i... tr ki cL: §6 ACCESS VDP RAM
+ORAM EA DDRES SHSETING EO
+You can access VRAM CRAM and VSRAM after
+writing 32bits of control .data to $C00004 or
+$C00006S6. J
+You have to use word or long word when
+eddressing. If you use long word D31~D16 is 1st,
+D15~D0 2nd.
+1st
+. $CO00004 | CDI | CDO | ALS | ALZ | ALL | ALO AS A8 ( D15~ D8 )
+2nd
+$C0000¢4 0 0 | 0 0 0 0} | o | 0 ( DI5~ D8 )
+CDs | CD4 | cos ch? 0 O | Al5 | Al4 ( DT ~ DO)
+CD5~CDO : ID CODE
+Al5~A0 © DESTINATIOX RAM ADDRESS
+FIELIZIT—F WE | cos | og cD2 | CDt | co
+veam WRITE | oo] o| oo]:
+CRAM WRITE 0 | o | o | 0 1 | 1
+VSRAM WRITE| 0 | 0 | o 1 | 0 | 1
+VRAM READ | 0 | 0 | o | 0 | 0 | 0
+"| CRAM READ oo] 1]o o | o |
+VSRAM READ | o | 0 o | 1 | ol o
+———————————3533333 rememOHV R AMER C CESS HD |
+VRAM address range from 0 to OFFFFH 64K bytes |
+total. : ‘ ;
+VRAM access addressing is as follow when |
+writing: : - . .
+Let _ . . . . —
+. $C00004 0] 1 [ALS | AL2 | ALL | AlO-| AS | A8 .( DIS~ D8)
+AT | AB | AS | a4 | a3 | az (37 ~ D0) |
+. 2nd r
+5 $s¢00004 0 0 0 0 | 0 0 0 | 0 ( D15~ D8 )
+0 | o 0 o | o o [ws [au | (or ~m) |
+Al5~AQ : VRAM address
+Date
+|
+$CO0O000O0 |DI3 | D14 | D13 D12 | DIl 010 D3 | D8 ( D15~ D8) |
+| D7 Dd | D5 | D4 | D3 D2 D1 DQ ( D7 ~ DO) |
+D15~DO0 : VRAM dats
+When you use long word D31~D16 is 1st, DI15~DO |
+2nd. When you do byte writing, data is
+D7~D0, and may be written to S$SC00000 or SCO00Q0QO01.
+VRAM eddress is increased by the velue of |
+- REGISTER #15, independent date size. VRAM address |
+AO is used in the calculation of the address
+increment, but 1s ignored during address |
+decdodins. |
+VRAM addressing end decoding are es follcocws; |
+the VRAM edress decode uses A15~A1, end AO |
+specifies the data write formeat. Write date |
+cennot cross a word boundery, high and low bytes |
+ere exchanged 1f AOQ0=1. |
+QTR #13 AO0=0 BYTE / WORD LONG WORD |
+| |
+ADDRESS: EVEN D15~DS8 D31~D24
+00D D7 0 D7~DO0 D23~D16
+EVEN D15~D8 |
+00D D7~DO | |
+AQ=1 BYTE > WORD LONG WORD |
+|
+ADDRESS: EVEN Neo D7~DO D23~D16 |
+0DD D15~D8S8 D31~D24 ’ |
+= | | - EVEN D7~DQ0Q |
+00D D15~DS8 |
+e
+n
+!: (EXAMPLE)
+? START ADDRESS: O REG. #15=2
+: BYTE WORD LONG WORD
+:, GTR #13
+ADDRESS : O 1st -DiI5~D8 1st D3l~D24
+1 ) D7~ D0 D23~D16
+2 2nd DI5~D8 1st DI5~D3
+3 2nd ) D7~ DO D7~D0
+\/
+4 3rd Di5~D8 2nd D3I~D24
+. : 5 3rd /\r~10 D7~ D0 D23~D16
+6 4th DI5~D8 2nd Di5~0D8
+7 D7~ DO D7 ~ D0
+8 Sth Dis~D8 | 3rd Dil~D2t |
+9 D7~ DO D23~D16§
+|
+START ADDRESS: 0 REG. #15=1
+BYTE WORD LONG WORD
+ADDRESS: © 2 n\d 9 2nd D7~ DO | 1st D7~D0
+1 ls ) D15~D§ D15~1D8
+2 DP~ DO Bx D7~ DO | 2nd DT ~D0
+3 7 ~ DO DI5~D8§ | Di5~D8
+: 4 \7~ D0 6th D7~ DO 3rd D7 ~ D0
+5 {~ D0 DI5~ D8 D15~D8
+6 DO leth D7~ D0 4th D7~D0
+7 y 0 DI5~ D3 DI15~D8
+| 8 th D7~DO 10th D7~D0 5th D7~D0 |
+S th D7~D0 D15~ D8 D15~ D3
+\l
+| .
+—————————————————————————————_————————————— YF _————————: START ADDRESS: 1 REG. #15=2
+» BYTE J. WORD LONG WORD
+- GTB +#*I8
+ADDRESS: © 9 41st . p1~10 1st D23~DIS
+: 1 D15~ D8 D31~D24
+2 : 12nd D7~ D0 1st D23~DI6
+3 D15~ D8 D31~D24
+4 3rd D7~D0 3rd D7~ D0 2nd D23~D16
+5 /\ D15~ D8 D31~D24
+: 6 4th DT~D0 2nd D23~D18
+7 DI15~ D8 D31~D24
+8 J 5th DI~D0 3rd D23~DI§
+; 9 D15~ D8 D3l~D24
+BYTE WORD LONG WORD |
+|
+ADDRESS: © 1st D7~D0 | 1st D23~Dis
+1
+D15~ D8 | D3l~D24
+9 A D7 3rd DI~D0 2nd D23~DI1§
+; 3 ~D7 DI5~ D8 D31~D24 |
+: 4 5th X07~0D7 5th DT~D0 3rd D2I~Di6
+5 4th ASL DI5~ D3 D31~D24 |
+6 7th DI~D0 4th D2I~DIB |
+7 D15~ D3 D3l~D24
+8 Jt h D7~DT Sth D7~D0 5th D23~DI6
+3 th DT~DT DI5~ D8 D31~D2¢
+/ | |VRAM READ
+1st
+Cw [www] n]n]n] cnn
+Sra - Co
+2nd
+f8o00s [Too ooo oo] commu
+} 0 0 0 o | o 0 ms [a | core)
+. . AlS5~AD0 : VRAM ADDRESS
+Date
+2855000 [1s [aw [ome [omz [on Jono | 00 | | ¢ mise se
+]
+7 | 1s DS 4 | 0s IEE (DT ~ D0)
+D15~DO 3 VRAM DATA
+The data is always read in word units. AO 1s
+ignored during the read; no swap of bytes occurs
+if AO0=1.
+Subsegvent reeds are from address incremented
+by REGISTER #15. AO is used in calculetion of
+the next address.
+.
+-
+i
+.-=. ._ ei, EEOHICRAMA CCES SHY
+The CRAM conteins 128 bytes, adresses 0 to TF H.
+- For word wide writes to the CRAM, use:
+1st : - g =
+scooo04| 1] 1] o| 0 0 0 0 o | ( Dis5~ D8)
+0 | a8 | as | ae | ma BRIERE
+) 2nd
+$C00004 0 o | © 0 ooo] ( DI5~ D8 )
+: AB6~AO : CRAM ADDRESS |
+DATA
+$C00000O0 0 | 0 0 lo} B2|B1 BO | 0 | ( DI5~ D8)
+D135~D0 ere velid when we use word for dete set. |
+If the writes are byte wide, write the high byte
+to SCO0000 and the low byte to $C0O000O01.
+A long word wide access is ecguivelent to two
+sequential word wide eccesses. Place the first .
+date in D31-D168 and the second data in D15-D0O.
+The deta mey be written sequentially; the
+eddress 1s incremented by the value of REGISTER
+#15 after every write, independent of whether
+the width is byte or word.
+Note that AO is used in the increment but not
+in address decoding, resulting in some
+interesting side-effects if writes are
+attempted at odd addresses.
+For word wide reads from the CRAM use:
+1st
+]
+$C00004 0 0 0 0 o | oo ° | ( D15~ D8)
+’ I
+0 ss | as SEIEIRIEIEE EEE
+2nd
+scoocos| o| oo] 0 0 0 | oo ( Dis5~ D8)
+o [oi] 0 0 | o 0 | (07 ~ 0)
+AB ~AQ : CRAM Address
+Date
+¥* AF
+EE —————— A EeCVS RAMA CC ES 8700
+: The VSRAM contains 80 bytes, addresses O to 4FH.
+For word wide writes to the VSRAM, use:
+1st -
+$C00004 EXEN 0 | 0 0 0 0 0 ( DI5~ D8)
+0 | ao| oa A2 Al AQ ( D7 ~ DO)
+2nd
+; " SGO00004 0 o | o o | o o | o 0 | ( DI5~ D8 )
+' i
+T
+0 oc] o 1 lo 0 0 ( D7 ~ DO)
+AB ~ADQ 3 VSRAM Address
+Detea
+$C00000 | | | | | [so] vss [vss | ( D15~ D8)
+vst vss [vss [vse [vss [vst Jost [so | (0100)
+VS10~VS0 :V quantity of scroll
+If you use word for data and valid in D15-DO.
+D15~D0 ere velid when we use word for date set.
+If the writes are byte wide, write the high byte ’
+to $C00000 and the low byte to S$SCO00001.
+A long word wide access is equivalent to two
+sequential word wide accesses. Place the first
+date in D31-D16 end the second data in D15-DO.
+The date may be written sequentially; the
+address is incremented by the value of REGISTER
+#135 after every write, independent of whether
+the width is byte or word. .
+Note that AO is used in the increment but not |
+in address decoding, resulting in some |
+interesting side-effects if writes are ‘ |
+attempted at odd addresses. |
+For word wide reads from the VSRAM use:
+1st
+scocooe| ooo |ofo]o]o]o ( D15~ D3) |
+o | ms | ms AIEEE
+scoccos| ooo o [of ololo] tms~my
+o Jojo tlojolo]o]tw~m,
+AB ~AQ Co VSRAM Address
+Data
+27 VS10~VSO0 :V quantity of scroll
+—————————————— eee stOTHEATCICE'S SEHTIIMITINGEO
+a) The CPU and VDP access VRAM, CRAM and VSRAM
+; - using timesharing. Because the VDP is very busy
+: during the active scan, the CPU accesses are
+limited. However, during vertical blanking the
+CPU mey accgss the VDP continuously.
+The number of permitted accesses .by the CPU
+additionally depends on whether the screen is
+in 32 cell mode or 40 cell mode. Additionally,
+the access size depends on the RAM type; a VRAM
+access is byte wide, but CRAM and VSRAM are word
+wide.
+ACTIVE SCAN CYCLE
+H RETRACE B RETRACE
+| CYCLE | H DISPLAY CYCLE CYCLE |
+-——— >} —m————— 1SCAN —4m— > —0
+H32CELL 1 6 TIXES
+H40CELL 1 8 TIES
+V BLANKING CYCLE
+H RETRACE B RETRACE
+| CYCLE | H DISPLAY CYCLE CYCLE
+-— >} mF 1SCAN —4m — Ss —
+H32CELL 16 7T7TIXES
+E40CELL 20 5T7TI¥ES
+For example, in 32 cell mode, the CPU may &ccess
+the VRAM 16 times during horizontal scan in ea
+single line. Each access is a byte write, so
+this amounts to 8 words. However CRAM end VSRAM,
+though shearing the 168 time limit, are word
+accesses so thet 16 words mey be written in e
+single line.
+Although there is a four-word FIFO, if writes
+are done in a tight loop during active scan the
+FIFO will fill up and the CPU will eventually
+end up weaeiting to write.
+The meximum weit times are:
+: DISPLAY ¥ODE | HAXINUY WAITING TINE |
+H32cell | APPROXIXATE 5. QB usec |
+As the CPU has unlimited access to the RAMS
+during vertical blanking, the weit cease never
+arises. :
+2%
+I EE A ET A
+—- QRH VIC OUNT.ERIIO
+) Nn The HV counter’'s function is to give ‘the
+horizontal and verticel location of the
+television beam. If the "M3" bit of REGISTER £0
+is set, the HV counter will. then freeze when
+trigger signel HL goes high eas well as
+triggering a level 2 interrupt.
+M3 | COUNTER LATCH MODE
+. . 0 | COUNTER IS NOT LATCHED BY TRIGGER SIGNAL
+1 | COUNTER IS LATCHED BY TRIGGER SIGNAL
+M3: REGISTERZ#O
+NON INTERLACE MODE
+SCO00Q0008 | VCT | ves VCS VC4 VC3 VC2 VCi veo | ( DI5~ D8)
+ics | scr | acs | kes | see | 5e3 | 5e2 ES | ( D7 ~ DO)
+INTERLACE MODE
+$C00008 ver | ves | ves VC4 | ves | vez [ver [vcs | ( Di5~ D8)
+- |
+HC3 HCT HCE RCS | BC HC3 | 4c2 | ac: ( DT ~ DO) :
+|
+V-COUNTER : VC7~VCO H-COUNTER : HC8~EC1!
+DISPLAY MODE COUNTEZR DATA DISPLAY XODE | COUNTER DATA
+V 28 CELL | O~ DFH H 32 CZLL | O~ T7FH
+|
+V 30 CELL | 0O~ ETFH | H 40 CELL | O~ G@SFH
+The counter only has eight bits each for H sand
+V, so interlace mode and 40 cell (320 dot) modes
+present some problems. DUring interlace mode,
+the LSB of the vertical position is repleced by
+the new MSB. And the horizontal resolution
+problem is solved by ALWAYS dropping the LSB.
+CAUTION: |
+As the HV counter’ s value is not valid during
+vertical blanking, check to be sure thet it is
+active scan before using the value.E §7 DMA TRANSFER
+Pan DMA (Direct Memory Access) is a high speed
+technique for memory accesses to the VRAM, CRAM
+§ Pa and VSRAM. During DMA VRAM, CRAM end VSRAM occur
+. at the fastest possible rate (please see the
+section on Access Timing).. There are three
+} modes of DMA eccess, as can be seen below all of
+: which may be done to VRAM or CRAM or VSRAM. The
+: 68K is stopped during memory to VRAM/CRAM/VSRAM
+: DMA, but the Z80 countinues to run as long as it
+: does not attempt access to the 68K memory space.
+The DMA is quite fast during VBLANK, about
+double the tightest possible 88K loop’ s speed,
+RS but during active scan the speed is the seme as
+a 68K loop.
+Please note that after this point, VRAM is used
+as a generic term for VRAM/CRAM/VSRAM. |
+DMDL | DXDO DMA MODE | SIZE
+0 | saa a MEMORY TO V-RAM ORD to BYTE(H)&(L)
+1 | 0 E VRAM FILL | BYTE to BYTE
+1 1 | c. VRAM COPY BYTE to BYTE
+DMD1, DMDO: REG#23 DMDO=SA23 ]
+-
+|
+Source address are S000000-S3FFFFF (ROM) and
+SFFOOOO~SFFFFFF (RAM) for memory to VRAM
+transfers. In the case of ROM to VRAM transfers,
+a herdware feature causes occasional failure of
+DMA"unless the following two conditions are
+observed:
+--The destinetion address write (to address
+$CO00004) must be & word write
+--The finel write must use the work RAM.
+There are two ways to accomplish
+this, by copying the DMA progrem into RAM or by
+doing & final "move. w ram eaddress, $C00004".
+O “MEMORY ~.T.0 ~.VRAM 0 |
+The function transfers data from 68K memory to |
+VRAM, CRAM or VSRAM. During this DMA all 68K |
+processing stops. The source address is
+S000000-3S3FFFFF for ROM or SFFOOOO-SFFFFFF for
+RAM. The DMA reads are word wide, writes are
+byte wide for VRAM and word wide for CRAM and
+V SRAM. The destination is specifed by:
+€J2 Col 0] XZMORY TYPE
+| o | 0 1 VRAM :
+oo | 1 | 1 CRAM
+Ho —————————————————————————————————— —— A reatSetting of DMA
+N (A) M1 (REG. #1) =1 DMA ENABLE
+; (B) Increment No. set to #15 (normally 2)
+(C) Transfer word No. set into #19, #20.
+(D) Source address and DMA mode set into #21,
+#22, #2383. ]
+(E) Set the destinetion address. Co
+(F) "VDP gets the CPU bus. Co :
+(G) ADMA start. :
+(H) "VDP releases the CPU bus.
+(I) M1 have to be 0 after confirmation of DMA
+. . finish : DMA DISENABLE
+DMA starts after (E).
+You must set M1=1 only durilng DMA otherwise we
+cannot quarantee the operetion. Sourace address
+were increased with +2 and destination address
+increased with content of register #15.
+Content ; of register. Register #1 has another
+bits.
+REG. #15 | vor | Ics | vss | vce | tics | vez | INCI | thos
+INCT7~INCO : No. of increment
+REG. #1 0 DISP | IEO mle] 1]o]o
+#19 ur [15s | Les | Lo | Lea LG2 [1a [122 |
+#20 | LGL15| LG14 Lo13 | Le12 LGIL1 | LGLO | LGS | Les
+#21 IES SAS SAS | sue SAJ SA2 SAL
+#2 2 | SAlS S415 | Sa14 sng] sua] sau | sae] sas |
+#23! 0 | SA23 | TM SA21 | 3420 SAIS | sats | SALT
+lst
+$C0O0004 | C01 |CDO | 013 DALO | DAS | bas ( DI5~ D8 )
+: DAS DAS DA4 DA3 DA2 mn | 240 ( D7 ~ DO)
+2nd
+$C00004]| 0 ooo o | oo 0 ( DiS~ D8 )
+1 | 0 0 | co2 0 0 ALS | DATS ( DT ~ DO)
+LG15~LGO0O : No. of move word
+SA23~SA1 : Source address (in 68000)
+. DA15~DAO0 : Destination address (in VDP)
+.Cbh2~CDO : RAM selectionOE RIAMEET ILAETO .
+: FILL mode filles with same date from free even
+BR VRAM address. FILL for only VRAM.
+| How to set FILL (DMA). L; -
+Pa ’
+(A) MI (REG. #1) =1 : DMA ENABLE .
+(B) Increment No. set to #15 (normally 1).
+(C) Fill size set to #19, #20. 2 }
+(D) DMA mode set to #23.
+(E) Distinaeation address and FILL date set.
+(FE) "DMA start
+(G) M1=0 efter confirmation of finishing
+: DMA DISENABLE
+DMA starts at after (E).
+Ml should be 1 in the DMA transfer otherwith we
+cannot qQquarantee the operation.
+Distination address is incremented with
+register #15. VDP dose not asks bus open for
+CPU but CPU cennot access VDP without PSG, HV
+counter and status. You can realize enf of DMA
+by DMA bit in status register.
+Register settings. Register#1l has another bits.
+EE BNE SI NE AE BOE SH
+REG. #15 er | 1ycs | Lad I¥C4 | ives | hid 1st | tics |
+INC7~INCO : Increment No. }
+STATUS [=] * | Xx * | Xx | * ESIEN
+E | son [oo | vs | ws {oun jem |
+DMA : )I DMA BUSY
+ZI Not care
+I —————— EE ——————————————#20 Lots | Late Los L612 | Lett L610 | LGS | Lea
+: $C00004 | © 1 | oan: biz | Dat | Dal DAI | bas ( Di5~ D8 )
+DAT | DAS | 01s DA4 | DAZ | DAZ | DAL | DAO | ( D7 ~ DO)
+: 2nd
+.
+SC00004 olofo]o]o 0 o | o| ( Di5~ D8 )
+1] o]ofo]o 0 2415 | Date | (07 ~ D0)
+$C00000 EAE EEE BI | ( DIS~ D3)
+FD7 | os FDS | Be | #02 Fl1 | 720 ( D7 ~ D0)
+LG15~LGO : FILL byte No. :
+DA15~DAQ Destination address
+FDI5~FDO : FILL data
+When setting 1st and 2nd by long word, 1st will
+be D31-D16 end 2nd, D15-DO.EXAMPLE |
+1 TERM: FILL dete are word:;register #15=1
+a. V-RAM address is even. ]
+(A) Firgt, low side of FILL data are written
+in V-RAM address.
+(B) Second, upper side of FILL deta are
+written in V-RAM+1. :
+(C) And, V-RAM address is added register
+¥165, written upper side FILL date in
+. . V-RAM at next each step.
+b. V-RAM address is odd.
+(D) First, upper side of FILL .data are
+written in V-RAM addresss-1. ;
+(E) Seconf, low side of FIll data are
+written in V-RAM.
+(F) Same as (C).
+-VRAM address is even ; -VRAM address is odd;
+ADD+1 (B) (C) 0dd ADD |) oad .
+ADD+ 2 (C) i ADD+ 1 (F) |
+ADD+ 3 (C) ADD=+2 (F)
+~ ADD+ 4 (C) ADD+ 3 (F)
+ADD+ 5 (C) ADD + 4 (F)
+ADD +7
+¥ You must rewrite date (C) into ADD+1 after
+write data (B).
+Ey: 2 TERM: FILL datas sre word;register #15=2 .
+: . +VRAM address=even *VRAM -address=o0dd
+7 ADD | (Wiover [Even ADD-1| user |Even
+| ADD+1 (B)upper Odd ADD | Gover 0a
+) ADD+2| (O)lover | SIS
+. ADD +4 (C)lover ADD+3 lover
+ADD+ 5 upper ADD +4 | (Flupper |
+. ADD+6 | (Olover | ADD+5 lower
+ADD+7| upper | | Apo] (F)upper |
+ADD lover
+| 3 TERM: FILL dates are byte.
+a. V-RAM eddress is even.
+(A) =(B) =(C)=BYTE-DATA
+- b. V-RAM address is odd.
+(D) =(E) =(F) =BYTE-DATA
+35 |
+EE ———————————————————————————————————————————————————————EE CHEV. RAMECO PX HO
+This function dose copy from source address to
+. h destinetion address by number of COPY byte.
+DMA setting .
+PIR
+(A) M1 (REG. #1) =1 DMA ENABLE
+(B) Number of copy bytes in #19, #20
+(C) Source address and DMA mode in £23.
+(D) Destinetion address set.
+(E) "DAM trensfer
+. (F) After confirming DMA finish: M1=0
+3 * : DMA DISENABLE
+DMA sterts when (D) above is finished. Apply
+Ml=1 only during DMA transfer. In other ceases,
+if Ml1=1 is set, there is no quaranty thet it
+will function correctly. At the time of DMA
+transfer, the destinetion address is incremented
+by the set value of REG. #15. During DMA
+transfer, although the VDP does not require CPU
+to maka & bus evailable, no access is possible
+from CPU to VDP except for PSG, EV counter,
+STATUS READ. DMA transfer finish can be
+recognized by referring to the STATUS
+REGISTER’ s DMA bit.
+Example: ¥ith TRANSFER BYTE=3 at the time of VRAY COPY
+REG#15=1 " REG#15=2
+SOURCE ADDRESS DESTINATION ADRESS DESATINATION ADDRESS
+1] :
+| DATAL | | DATAL | | Datars | | — ! :
+DATAZ | | paTaz | |
+DATAS | | DATAS3 | DATA?Z2
+DATAA4 | |
+DATAS DATA
+DATAG | | B
+DATAT | | |
+| | | |
+% CAUTION
+In the case of VRAM COPY, "read form VRAM" and
+"write ato VRAM" are repeated perbyte. Therefore,
+when the SOURCE AREA and TRANSFER AREA are over
+lapped, the transfer may not be performed
+correctly.
+TE ——————— ——————— ——— — ————————————— —— ——————————————————————: REGISTER are as follows. REGISTER #1 includes
+: bits set for purposes other then DMA. Therefore, |
+} pay cereful attention in this regard.
+". REG. #15 | INC? Ives | 1c vce | Tas ez] ves | rvs |
+! INC7T~INCO : Increment No. |
+» F | san Cc | 00 V3 H3 | oa | oat
+v
+|
+DMA : 1: DMA BUSY
+REG. #1 0 vise | 150 | M1 2 | 1 oo |
+#1910 | Les [15s | £84 {183 12 ENE
+: #20 | vess | vane] anor vane une f nes [13s | |
+#21 |sa7 | sas | sas | sad | sss | saz SAL | sac |
+#22 [suis [sare [ons] SAL3 suiz | sai sata | sas [51s |
+1st
+gC00004 6] | 0 | 5413 DAL2 at | Bato DAS JEN ( DI5~ D8) .
+DAT DAS DAS DA4 DA3 DAZ | oa DAQ ( DT ~ DO)
+2nd
+$C00004 0 o | o 0 | o o| oo] ( DI5~ D8)
+1 1 oo] 0] o [ous] ( D7 ~ D0)
+LG15~LGO : Number of copy byte
+SA15~SA0 : Source address
+DA15~DAOQ : Destination address
+When setting 1st and 2nd by long word, lst will
+be D31~D16 and 2nd, D15~DO. -
+TE ———————————— —————————————OFDMA TRANSTF ERYCAPACTETY NO
+Transfer quantity varies depending on the
+i DISPLAY MODE es follows:
+} DMA MODE , . DISPLAY: . SCREEN SCANNING TRANSFER RITES
+H32CELL | DURING EFFECTIVE SCREEN l16Bytes
+MEMORY DURING V BLANK : 167Bytes
+TO VRAM H40CELL DURING EFFECTIVE SCREEN 18Bytes
+DURING V BLANK 205Bytes
+B32CELL DURING EFFECTIVE SCREEN 15Bytes
+DURING V BLANK 166Bytes
+VRAM FILL
+] H4QCELL DURING EFFECTIVE scazsk | 17Bytes
+DURING V BLANZ | 204Bytes
+H32CELL | DURING EFFECTIVE SCREEN | 8Bytes
+| buaxe v sian | 83Bytes
+VRAM COPY
+H40CELL DURING EFFECTIVE sea | Bytes
+DURING V BLANK | 102Bvtes
+In the MEMORY TO VRAM in the case where CRAM :
+and VSRAM ere the desstinations, number of words
+(not byte) should apply. One line during V BLANK
+allows for data transfer to all the address of
+. CRAM and VSRAM.
+Note that when celculating, hte transfer
+quantity in one screen (1/860 sec)varies
+depending on the number of LINES during V BLANK
+(refer to DISPLAY MODE)in the case of NTSC
+(video signal) and PAL systems.
+DISPLAY MODE | vo.0¢ BORIZONTAL LINE |
+: V28CLL(NTSC) | 3€
+V28CELL (PAL) eT
+V3O0CILL (PAL) | 71
+Where REGISTER #1 DISP=0, i. e., when on-screen
+display is not made, the TRANSFER quantity is
+the same aes TRANSFER BYTES PER LINE during
+BLANKING.
+t
+t
+—: §8 SCROLLING SCREEN
+There are two different scroll screens, i. e., A
+_ and B which seperately can scroll vertically
+and horizontally on & basis of & one a one dot
+unit. In the horizontal direction, scrolling
+overall or based on a one cell unit or one line
+unit cen bewselected, and in the vertical
+. direction , scrolling overall or in a two cell
+unit can be selected. Also, fhe scroll screen
+size can be changed on & basis of a 32 cell
+} unit.
+v SCROLL SCREEN ——
+| EFFECTIVE DISPLAY |
+i]
+For the scrolling screen display, the followings
+REGISTER setting end VRAM are are required.
+Q. SCROLL "A" PATTERN NAME TABLE BASE ADDRESS
+REG. #2 | 0 | 0 ans sure] sans] 0 | 0] | 0 |
+Q.SCRQLL "EB" DPATTERN NAME TABLE BASE ADDRESS
+OQ MODE SET REGISTER Nao. 3
+REG. #11 0 | 0 | 0 0 1E2 VSCR sca | Lsca
+Q MODE SET REGISTER No. «4
+REG. #121850 | o | 0 | 0 [sr usw | La RSI |
+QQ. .H SCROLL DATA TABLE BASE ADDRESS
+REG. #13 o | 0 | #513 HS14 | HS13 | HS12 KST1| BS10
+QQ. SCROLL SIZE
+REG. #1686 0 | 0 VSZ1 | VSZ0 0 0 Jus [eno]
+I Q_VRAM : SCROLLTMA" PATTERN NAME TABLE mex8KByte
+SCROLL"BTM PATTERN NAME TABLE max8KByte :
+H SCROLL DATA TABLE max960Byte
+Q _VSRAM 2 V SCROLL DATA TABLE . max80By¢te
+EE — EE, ——OSCR OLLI NG SCREENS TZ Eid oo
+: The screen size can be set by VSZi1, VSZ0, HSZ1,
+and HSZO (REG. #16). The following 6 kinds can be
+=k set both for SCROLL SCREEN A and B.
+) 32%¥32/32%64/32%¥128 |
+64%32/64%64 : .
+12832 Lo A
+vsz1|Vvsz0| FUNCTION BSZ1 | BSZ0| FUNCTION |
+o | o] V 32cell o | o | H 32cell
+} o | 1 | Vv s4cell | 0 | 1 H 64cell
+. 0 PROHIBITED 1 | OC [PROHIBITED
+1 1 Via2a8cell 1 1 | Hl128cell
+SCROLL SCREEN's PATTERN NAME TABLE ADDRESS
+exits in the VRAM and is designated by REGSTER
+#2 end #4. Depending VRAM and SCROLL screen
+correspond tc eech other differently.
+EXAMPLE
+REG. #1 6=00H : 32x32cell
+0 1 30-31
+3 2cell :
+0 0000 | 0002 | ~ 003¢ | 003e
+|
+1° 0040 0042 007c | 007e
+3 2cell oo
+30 07801 0782 07be
+Jt 07c0f{ 07c2 ~ orc | 07fe
+REG. #1 86=11H : 84%x84cell
+0 1 62 63
+6 4 cell
+0 0000 | 0002 ~ ~ 007 | 007e
+1 0080 | 0082 : .
+6 4cell
+\
+62 1100 | 1102 1f7c | 1L7e
+63 1fcO0 jf 1fc2 ~ ~ irre ute .. REG. #1 6=03K : 32%128cell
+0 1 126 127
+Nn
+12 8cell
+: 1 | 0100] 0102 - oie] ire
+Zta oe
+3 2cell Co |
+30 1e00 | 1e02 rete] tere
+¥ 31 1£00 | 102 | ~ ~
+A Value shown in e& frame indicates an
+offset from the PATTERN NAME TABLE
+BASE ADDRESS.
+C:iwH.ORT ZO NTALS CROLLENG HO
+The DISPLAY SCREEN allows for scrolling
+overall, or based on one cell unit, or on en dot
+by dot besis in one line unit. Either one of th
+e above scrolling cen be selected by HKHSCR and L
+SCR(REGSTER#11). A setting appleis to both
+SCROLL screen A and B.
+isca | sca FUNCTION | PE
+0 | o | OVERALL SCROLLING
+.
+|
+: 0 | 1 | PROKIBITED
+1 | 0 | scaoLL IN ONE CELL UNIT
+1 1 | sceoLt IN 08g LINE UNIT
+HSCR, LSCR: REG. #11
+The effective scroll quantity is equivelent to
+10 bits (OOOH~3FFBH).
+Teking the DISPLAY SCREEN as standard, the
+SCROLL direction will be as follows:
+— DISPLAY SCRZZN
+¥OVING
+< — DIRECTION — >
+- SCROLL +
+QUANTITY :Horizontelly scrolling quentity setting area:
+H Scroll DATA TABLE {is in VRAM. From the base
+i} address which wes set by REG. 1 3,
+set the scrolling quantity of SCREEN A end B
+oe alternately. Also, the scrolling quantity date
+. setting position waries dependning on the
+following mode (OVERALL, 1 cell, or 1 line). .
+Pra Se
+MODE SETTING POSITION '
+OVERALL LINE O .
+1 CELL | EVERY 8TH LINE STARTING FROX LINE OQ
+1 LINE | ALL LINES
+15 14 13 12 11 10 9 8 T 6 5 4 3 2 1 0
+00 | A-SCROLLING QUANTITY OF SCREEN A OVYERALL,CELL,LINZ
+02 | B-SCROLLING QUANTITY OF SCREEN B OVERALL,CELL,LINZ
+04 | A-SCROLLING QUANTITY OF SCREEN A | LINE
+06 3-SCROLLING QUANTITY OF SCREEN 3 | LINE
+08 | A-SCROLLING QUANTITY OF SCRESN A LINZ i
+0A | &-scaotiine QUANTITY OF SCREEN B | LINE
+|
+.
+: |
+|
+1C A-SCROLLING QUANTITY OF SCREEN A LINE
+1E | 5 scaoLLig QUANTITY OF SCREEN 3B LINE
+20 pm QUANTITY OF SCRIZN 4A CELL,LINE
+22 | 5-scasiLivg QUANTITY OF SCREEN 3B CzLL,LINZ
+|
+| |
+3FC A-SCROLLING QUANTITY OF SCRSEY 4A LINE
+1}
+3FE B-SCROLLING QUANTITY OF SCREEN 3B | LINE
+D15~D10 can be greely utilized
+R for program software.
+EE —— ——————————————————) OHV ESIC ROLLEO
+The DISPLAY SCREEN allows for scrolling
+iy ik overell or every 2 CELLs in & dot unit. The
+HH setting can be done by VSCR (REG. #11). A setting
+applies to both SCROLL SCREEN A and B.
+-
+He te
+| VSCR FUNCTION oo
+0 OVERALL SCROLL |
+. | 1 | 2-CELL UNIT SCROLL |
+VSCR: REG. #11
+The scrolling quantity is equivalent to l11bits
+(OOOH~T7FFH). However, it will be 2s shown below
+in the INTERLACE MODE.
+NONINTERLACE: The effective scrolling quantity
+is equivalent to 10 bits.
+INTERLACE 1: -ditto-
+INTERLACE 2: The effective scrolling quantity
+is equivalent to 11 bits.
+Taking the DISPLAY SCREEN as standard, the
+scrolling direction will be as follows:
+——— DISPLAY SCRZEX —
+i A |
+| +
+© KOVING SCROLL |
+oo DIRECTION QUANTITY |
+| —
+.
+\%Set the V SCROLL quantity by VSRAM.
+Alternately set the SCroll queaentity of SCREEN A
+, gg on the SCROLL MODE, the DATA setting
+= positions differ.
+OVERALL ONLY AT TRE BEGINNING |
+3 » 15 14 13 12 11 10 ¢ 8 7 6 5 4 3 2 1 og |
+00 | | A:SCROLL QUANTITY OF SCREEN A 0,1 CELL,OVERALL °°
+02 | | B:SCROLL QUANTITY QF SCREEN B | 0,1 CELL,OVERALL
+04 | | A:SCROLL QUANTITY OF SCREEN A | 2,3 CELL
+086 | | B:SCROLL QUANTITY OF SCREZN B 2,3 CELL
+08 | | | A:SCROLL QUANTITY OF SCREEN 4 | 4,5 CELL
+0A | | 8:SCROLL QUANTITY OF SCREZN 3 4,5 CELL
+0C | | | A:SCROLL QUANTITY OF SCREZN A | 8,7 CELL .
+OE | | B:SCROLL QUANTITY OF SCRESN B | 6,7 CELL
+| |
+|
+| |
+) 4 C | | | A:SCROLL QUANTITY OF SCRZEXN A | 33,39 CELL
+4 E | 8:SCROLL QUANTITY OF SCRIZN B | 33,39 CELL
+D15~D11 is indefinite.
+un
+\ :
+44: OHS CROLLTMWPATTERNNAMETHES
+: The SCROLL SCREEN’'s name table is in VRAM and
+= set by REG. #2 and #4. The PATTERN NAME requires
+; JRE 2 bytes (lword) per CELL the SCROLL screen.
+Depending on the SCROLL screen's size, VRAM and
+SCROLL SCREEN. correspond with each other
+differntly. Refer to SCROLL SCREEN SIZE.
+PATTERN NAME pei | ert cp0 | vf | nt pts | ( di5~ d8 )
+. | pt7 | pth | pts ptd | ptl | pt2 | ptl | pt0 ( dT ~ d0)
+ky . EE ——— SN US SR NA
+pri : Refer to PRIORITY
+cpl Color palette selection bit
+(See COLOR PALETTE)
+cp0 : -ditto- :
+vf : V REVERSE bit 1: REVERSE
+hf : HE REVERSE bit 1: REVERSE
+ptl10~pt0O : PATTERN GENERATOR NUMBER
+REVERSE BIT vf and hf : Allows for B&H and V
+reverse on CELL unit basis.
+IT |
+| &
+Ln
+|
+|
+HE HER .
+| | | | | |
+| | | i | | | |
+ina | ny
+- EEE EE A.
+hf=0 hf=0 hf=1 hf=1
+a —————————— A ———OFPAT TERN FGENERATORED
+PATTERN GENERATOR hes VRAM OOOOH as base
+- address, and a pattern is expressed on a 8x8 dot
+bais. To define & pattern 32 bytes are required.
+Starting from OOOOH it proceeds in the sequence
+of PATTERN GENERATOR 0, 1, 2, =... The relationship
+between the display pettern end memory is as
+follows:
+12345678
+ad000C0OOCo
+pO0000CQAOCOAO
+p . Jujuininlululn]s!
+) d0Q0Q0COoooao
+e000OO0OQOOCOC
+f00000acoao
+g0C0OQQOCOo
+hOQOQQQoaoC
+0 1 2 3
+D7 00 D7 00 D7 D0 D7 bo
+rr ee ——s—————————me—————
+00 el | ez | a3 | as as | as | a7 | es |
+04 b1 | v2 | v3 | ve | vs | ve | v7 | ve
+08 ci | c2 | c3 | ca | cs | cs x | ce
+oC a1 | ez | a3 | d4 | es | as] ar | as
+’ i
+10 ei jez] ea] eeles [en] eres]
+— _————
+|
+14 EERE EERR ELE ECR EEE ETH
+18 gl | g2 | g3 | e+ | 85 EE ET | ee |
+1c pane
+The display colors and memory relationship is
+as follows:
+D7 D6 D5 D4 D3 D2 D1 DO
+|
+COoL3 | col? | COL! | COLO | COQL3 caiz | Coll | COLO |
+|
+EE ————— EH —————— EE —— —, AEE ER Le A DOO sy ee . :-L:In INTERLACE MODE 2, one cell consists of 8x16
+dots and therefore, 64 Bytes (16 long words) are
+: R required.
+LE 12345678 :
+Yslslslsla]s]s{s .
+vp 000Caoog
+> cOoOogoaoaaaq |
+dogogagoaoa
+edOOCOOCQQOQ
+fooooooago
+gdogoooaoaa
+. nogoQoooaa |
+i; : iggoogaooao
+jogooooaa
+xkoogoooaa
+100Ccoacaa
+mO0OoCQQoao
+nQoQoooan
+Yslsls]s]a]s]=]s]
+pOgCQoQoooaa
+0 1 ) 3
+D7 00 D7 D0 D7 D0 D7 DO
+00 | a1| 22 | a3 | a4 | 25 | as| eT | a8 |
+04 v1 | v2 | 53 | be v5 | be | ®7 | bs |
+:
+08 c1 | c2 | cd | ce | cs ct | c7 | cs |
+3 |
+oc a1 | d2 | d3 | as KER a6 | a7 | is | !
+|
+10 e1 | e2 | e3 | es | es | es | e7 | es |
+14 £1 | t2 | £3 | £4 | ts £6 | £7 | £8
+18 gl | 52 | 3 s¢ | es | ss | 67 | eo
+1c hi | h2 h 3 | ns | ns | ns | a7 | ns
+] .
+20 in| i2 i3 | 1a | 15 | ie | £7 | ig |
+|
+24 IR je | 53 1 54] 55 | 56 EL is |
+28 k1 | k2 | k3 | ke | x5 | x6 | k7 | kg |
+2¢C 11 12 | 13 | 14 | 1s 16 17 | 18 |
+34 n1 | n2 | na | ne | ns | ne | nt | ng |
+PYREYE rT]
+38 o1 | 02 02 oa los {os | or] oe]
+3C oi [02 | v5 [vs les ve | 070s
+EE —————————————————— — —————————————————————————————————. §9 WINDOW
+For WINDOW display, the following register
+y. = setting and VRAM areas are required.
+oO_W w
+REG. #12 [a0 | 0 | 0 | 0 [sr12] won uswo [ost |
+s Q WINDQW HH POSITION
+REG. #17 EREEES wars | wie WHP3 | WiP2 | v1
+O_ WINDOW V POSITION
+REG. #18 | oow] 0 | 0 [sure] wves [wea | ver | vino)
+Q _VRAM: WINDOW PATTERN NAME TABLE MAX 4% BYTES
+48
+a AL i i... ———— ——= = —.——————————The WINDOW DISPLAY POSITION is designated by R
+TM EG. #17 and #18.
+Screen display cen be divided on a unit beaesis
+of H 2 cells and V 1 cell. The dividing position
+varies depending on resolution.
+0 1 2 3 4 5 34 33 36 37 38 39
+ol 1 11 TTT
+HR uv *
+i
+| 2 lL] or
+| | |
+| | | | i | |
+2s | | |
+| |
+2s ] a
+zr | |
+H 40 CELLS/V 28 CELLS MOD: )
+REG. #17 er | 0 | 0 | wars | wes | wan | wae | wot |
+[ I | } | en | boo
+REG. "#18 DOWN | 0 0 | WYPp4 ¥YP3 | wV?2 | WV? 1 | 720 |
+RIGT : O Displays WINDOW from the lefted to R dividing position. .
+1 Displays WINDOW from the B dividing position to the right end.
+DOWN : O Displays WINDOW froa the top end to the V dividing position.
+1 Displays WINDOW fron the V dividing position to the botton end.
+WHPS~WHP1 B dividing position
+WVP4~WVPQO V dividing position
+I : - RB RESOLUTION DIVIDING POSITION(WHP) | hy REE0LOTION | DIVIDING POSITION (WV?)
+:
+|
+CELL | 0~16 (0~32C8LL) | | 23 cae | 0~28 |
+CELL | 0~20 (O~40CELL) | a0 cet | O~30
+T
+e
+——————r: SETTING EXAMPLE
+REG..# 1:70 00OH + 0.1.H ~=WINDOWfron ‘the :Ieft end sto -the'sécond cell | REG.IH ITS. IITT0O OH + 10H ET WINDON “roa the "top Bnd 5 tha{3thTMCall | .
+|
+o 1 2 3 4 . 3g
+Sra
+0
+| |
+WINDOW .
+|
+|
+i SCROLL A |
+27 |
+DISPALY SCREEN:40x 28 CELL M03Z |
+REG.T#17 0: .8O0KE+02H WINDOW froa'the left end 4th cell to the Tight ‘end
+REG. #18 .:..80K=* 0 1K: NIN)O¥ froz the 2ad cell to the ‘bottom end
+C 1 2 3 4 ae
+mr mp—————e— |
+ol scroLL a |
+| 1
+|
+| | | WINDOW |
+| |
+. |
+|
+27
+|
+ee eee err ——er—————————————————————
+DISPALY SCREZN:40x 28 CELL MODE |
+|
+EE A —————— § §@& EE — ET ———— AAAS Ee NeREG af 1.757008 0 HF 0 TH LT VINDOV. 2658 Ehe deh ea 11:60 Ee right endo
+RE-Gold nir# 00:0 H+ ‘OH =NINDOW Tron “the top 2nd “to¥the 16th cell
+0 1 2 3 4 39
+- | 0 he
+|
+|
+WINDOW :
+15
+=
+|
+|
+SCRO11 A |
+|
+27
+DISPALY SCREEN:40x 28 CELL MODE
+REG. #17..:3:00H+ 02H -.VINDO¥. to .the 4th cell frog -the. left
+REG. # 118751 TI8 0 H+ OT HU ININDOW Tron thé 208 cel1"t6 the bot ton “end
+0 1 2 3 4 3¢
+0 | | SCROLL a |
+¥ | J
+|
+|
+WINDOW |
+i}
+|
+DISPALY SCREZN:40x 28 CELL MODE
+e
+e
+e
+——————: OHWINDOWHPRITORITYIO
+WINDOW PRIORITY is handled in the same way es
+E - in SCROLL A. SCROLL A is not displayed in the
+3 erea where WINDOW is displayed. Also, only when
+WINDOW is set to the left and SCROLL A 1s moved
+in H direction, the character corresponding to
+2 cells on the right side of the boundary
+between WINDOW end SCROLL A will be disfigured.
+There will be no melfunvtioning when WINDOW is
+set to the left side and SCROLL A is moved only
+in V direction, and also when WINDOW is set to
+the right side.
+SE EL a |
+I
+| | |
+;
+!
+| WINDOW SCROLL A
+| | | | |
+| | | | | |
+|
+ay A
+Display of this portion will be disfigured,therefore,mask SCROLL A by
+using high priiority.
+O WINDOW PATTERN NAME ©
+WINDOW PATTERN NAME TABLE is on VRAM and the
+BASE ADDRESS is designated by REG. 213.
+The PATTERN NAME, the same as in SCROLL SCREEN,
+requires 2 bytes (lword)per cell.
+PATTERN NAME cpl | cpl | vf | ns me pt | ous | ( di5~ d8 )
+| pe7 | pes | pus | ots | ots | pez let p20 | (a7 ~ 0)
+pri Refer to PRIORITY
+cpl : Color Palette Selection bit
+cpO : -ditto-
+v §f : V REVERSE BIT 1: REVERSE
+hf : H REVERSE BIT 1: REVERSE
+ptl1O0O~pt0 PATTERN GENERATOR NO.
+EH ———— EE —— EE TN A EEE: PATTERN NAME and VRAM relation veries depending
+. on H 32 cell/40 cell mode. Pay careful attention
+: ~ to this point.
+‘ H 32 CELL MODE ‘
+0 1 30 31.
+. —+.3 2 cell
+0 [0000 | 000 | ~ 003c | 003e :
+: 1 0040 | 0042 007c | 007e ’
+: |
+]
+. 3 2cell |
+30 | oreo 0782 | 07bc| 07be
+31 070 ore | ~ 07tc | 07fe |
+H 40 CELL MODE
+40~ 83 are not displaved
+0 1 397 40 g2 83
+| |
+0 | 0000 | 0002 ~ oot sos] ~ 007c | 007e |
+| Jenley
+1 aos | 0082 | | o0ce | 00e0 | | 00sec | 00fe | |
+.
+3 2cell } |
+30 | 000 | 0102 | ote | 0250 | or7c 0:7e |
+—T T i
+31 | oreo 0fc2 | ~ | 0fde | 0feg | ~ pov 0 fe |
+Values shown are offset from the BASE ADDRESS
+In the H 40cell mode, there exists the areas for
+H B64cells. However, there will be no display
+from the 41st cell in the H direction.
+Also, in the V 28cell mode, there will be no
+display from V 28th cell; and in the 30th cell
+mode, there will be no display from 31st cell.
+EN ——_ SAE ———--k ¥ A OOS rr Et
+E
+A
+——————.§10 SPRITE
+For sptite display, the following REGISTER
+at setting and VRAM area are required.
+REG. #5 aria | an ATI atic | ary
+Q MODE SETTING BEGISTER No. 4
+) |
+REG. #12 m0 | 0 | 0 | 0 EEE
+: Q VRAM: SPRITE ATTRIBUTE TABLE MAXS640BYTES
+O%HPITSPLAYIPOSTTIONTTO
+|
+SPRITE POSITION and DISPLAY SCREEN are as |
+follows: When sprite H position is 0, this is in
+ea special mode, therefore, pay cereful attention
+to this point.
+RESOLUTION | H POSITION DISPLAY AREX |
+B 32CELL 080~17FH | :
+O01~1FFH !
+[+ wean | | 080~1BFE |
+| RESOLUTION | | V POSITION | DISPLAY AREA |
+NONINTIZLASCE | |
+i O0O0~1FFH | 080~15FH
+Y 28CELL INTERLACE 1 | z
+INTERLACE 2 O0OO0O~3FFH | 100~2BFH
+!
+NONINTERLACE
+O0O0~1FFH 080~16FH
+Vv 30CELL INTERLACE 1 |
+INTERLACE 2 | O0O0O~3FFH | 100~2DFH ;001
+1ft 000 SC SPRITE POSITION ]
+he 080
+10f |
+080 DISPLAY SCREEN TT
+.
+|
+| |
+|
+15f
+|
+R40CELL/V28CELL/NONINTERLACE ¥0D¢E i
+|
+| |
+|
+|
+oo i 0]
+When 0 is set to the SPrite KH POSITION, =a low priority sprite on the Seme line will not be displayed.
+000
+If! 000 ————— §PRITI POSITION
+| f POSITION OF SPRITE A:0
+|
+: 080 | 080 —— DISPLAY SCREEN pi |
+- TT | B | a a ae | -- - - = A | MASK AREA e- :D |
+| MASKED :
+|
+SPRITE PRIORITY : B>A>C>D
+: 1ff
+E
+E
+E
+————————————. SPRITE ATTRIBUTE TABLE is on VRAM end the BASE
+ADDRESS is designated by REG. #5. ATTRIBUTE
+-. requires 8bytes (4words) per SPRITE, and indicates
+DISPLAY POSITION, PRIORITY, SPRITE GENERATOR
+Number and ATTRIBUTE. >
+Sterting from the beginning of the ATTRIBUTE
+TABLE, numbers are given in the sequence of
+SPRITE O, SPRITE 1, SPRITE 2, SPRITE 3, = Priority
+between SPRITEs is not determined by the
+sequence of sprite number, but by each SPRITE’ s
+LINK DATA, end thus becomes programmable.
+1st
+. |
+vp? EI | vp2 vpl | ves ( d7 ~ d0 )
+2nd
+SPRITE SIZE | st | hso | vst vs0 | ( dis~ 8)
+LINK DATA | 168 | 165 | Lag 102 | 122 101 | 1 ( d7 ~ do)
+rd | PRIORITY PALETTE, pri jcpl | cpo | vt | bt | snl0 | snd | sn8 j ( d15~ d8 )
+REVERSE, PATTERN snT | ons snd | sn | s23 | sn2 snl | s=0 ( d7 ~ d0)
+cel + TT TT TT Tes! (ag~asy | HPOSITION |__| — idl
+hp? | hos | bes | bot | 823 hp2 | bot | bss | 4 d7 ~ 40)
+Blank portions can be utilized freely for sofiware.
+. vpS~vpO : V POSITION
+hp8~hpO : H POSITION
+nsl, hsO SPRITE's K SIZE
+) vsil, vsO SPRITE’s V SIZE
+Co 1dé~1d0 LinkData
+pri : PRIORITY BIT(See PRIQRITH)
+|
+cpl, cpO : COLOR PALETTE SSELECTION BIT(See COLOR PALETTE) |
+vf : V REVERSE BIT 1:REVERSE
+|
+hf © FH REVERSE BIT 1:REVERSE
+|
+snlO~snO: SPRITE PATTERN GENZRATOR KO¥I:z ’ |
+By using REVERSE bit vf, hf, V end HE REVERSE Per
+SPRITE is possible.
+|
+| B |
+i | | —_
+.
+t/
+|
+p-| +N | ea)
+; | | | = I BW « | |
+| — | | -— | | | B |
+t/ | Nt | |
+: vf=0 | vi=1 vi=0 vi=1
+hf=0 hf=0 hf=1 hf=1
+man ——— eee S
+e
+eOSPR ITE #S81ZE QO
+Per SPrite dot number can be set on a cell unit
+basis, by using vsl, vsO, hsl, hso.
+vsl | vsd | Number of cell hs! | hsO | Number of cell
+Co] 1 (8dots) 0 0 | 1° (8dots) |
+0 | 1 | 2 (1 6dots) 0 | 1 | 2 (16dots)
+$ . | 0 | 3 (2440) | 0 | 3 (2400s)
+| 1] 4 (32dots) | | | 1] 4 (3240s)
+However, in INTERLACE MODE 2, one cell is
+comprised of 8x16dots, therefore, the number of V
+dots is two times (as compared to INTERLACE
+MODE 1).
+OC SPRITE’:s DISPLAY. CAPACITY Oo
+The number of SPRITE’'s maximum display varies
+depending on E resolution setting.
+!
+| |
+RESOLUTION | NO.OF DISPLAY NO.OF DISPLAY PER LINZ : DISPLAY DOT PER LINZ
+] i HE 32CELL | MAX.64 SPRITES MAX.16 SPRITES | ¥AX.256 DOTS |
+|
+|
+A "40CELL | MAX.80 SPRITES | MAX.20 SPRITES | HAX.220 DOTS
+ES
+SPRITE is displeyed in the secuentiel order of
+PRIORITY.
+Example: :
+OWith H size 1 cell, when 30 SPRITES are intended
+to be displeyed on the same line, up to 1686
+SPRITES counting from the one having highesest
+priority (in the H 32 cell mode) and 20 SPRITES
+in the H 40 cell mode can be displeyed, due to
+the limitetion of display per line.
+Owith H size 4 cells, when 16SPRITES are intended
+to be displalyed on the same line, up to 8
+SPRITEs counting from the one having the
+highest priority (in the H 32 cell mode) and 10
+SPRITEs in the H 40 cell mode can be displayed,
+due to the limitation of DISPLAY dots.
+OWwith H size 3 cells, when 16SPRITEs are intended
+: to be displayed in the same line, 11 SPRITES
+counting from the one having the highest
+priority (as for 11th one, however, only for 16
+dots from the left end) in the H 40 cell mode
+can be displayed, due to the limitation of the
+display dots. 57
+TE
+——— —— ————— ————————————————OFPRIORTTY#BE TWEEN SPRITE SHS SE | . PRIORITY between SPRITEs is designated by each
+SPRITE" s LINK DATA. : co : |
+=: With SPRITE O being PRIORITY No. I, the Sprite
+No. 2 written inthe LINK DATA there of will be |
+PRIORITY No. 2. PRIORITY No.-2 SPRITE's LINK DATA
+: shows PRIORITY No. 3 SPRITE, PRIORITY No. 3 |
+. SPRITE's LINK DATA shows PRIORITY No. 4 SPRITE. |
+In this wey, PRIORITY is sequentially designated
+by each SPRITE's LINK DATA and thus it is in
+LIST form. The value that can be set in the LINK
+DATA is O~ (Number of mex. DISPLAY on one screen
+minus one). Be sure to set 0 to the lowest
+bd priority SPRITE's LINK DATA.
+When O is given to the SPRITE LINK DATA, LIST
+ends at thet SPRITE and the PRIORUTY will become
+the lowest. Even in the case that the number of
+SPRITEs linked to LIST is less then the max.
+displey quantity (64 or 80), the remaining SPRITES
+not linked to SPRITE will not be displayed.
+When value other than those specified is set to
+LINX DATA, or O is not set to the lowest PRIORITY
+SPRITE LINK DATA, ordinary functioning is not
+qQueranteed.
+EE SE ‘ SPRITE w
+SPRITE O |LD a |
+SN
+I
+| SPRITE 8 |
+SPRITE «a LD 8 ier | |
+ER St SPRITE «a | | |
+rr : ne SPRITE © LOWEST
+| sears slip 7 | |
+— |
+| | No.3
+SPRITZ | LD 6 :
+Xo.2 |
+Pripority No.l
+Rereafter,
+continues up to LD 0
+| SPRITE w|LD 0]
+————————————————————————————— EE ————————————————————————————— TT ———SETTING EXAMPLE
+| i. LinkData | ETOREAL |
+| SPRITE I + 10 ’ SPRITE 2 |
+| SPRITE 2 1 SPRITE 1 |
+: SPRITE 3 4 SPRITE 10
+WS
+: . SPRITE 4 | 5 | SPRITE 11 |
+SPRITES | 15 | SPRITE 13 |
+SPRITE 6 | --=- SPRITE 3 |
+| SPRITE 7 | 0 SPRITE 4
+sates |---| | sites |
+| SPRITE 9 | -—--- | | SPRITE 15 |
+| SPRITE 10 | 11 | | SPRITS 7 |
+| SPRITE 11 | 13 |
+$PRITE 12 | -—— om
+| SPRITE 13 | 3 |
+| SPRITE 14 | ---- |
+| SPRITE 13 | 7 |
+| SPRITE 18 | -—-- |
+The 11SPRITEs shown in the DISPLAY PRIORITY are
+displeyed on the screen. SPRITE No. 6, 8 9, 12, 1i4,
+and 18 onward are not displayed becouse they are
+not linked with LINK DATA LIST.
+A a RRd OW SPRITESPATTERNPGENERATOR SD
+The SPRITE PATTERN GENERATOR with VRAM O0O00O0H as
+- BASE ADDRESS, expresses one pattern on a basis of
+8x8 dots. 32 bytes are required to define one
+pattern. Every 32 bytes, one. pettern is expressed
+in the sequepce of PATTERN GENERATOR O, 1, 2. -,
+The reletionship of DISPLAY PATTERN and MEMORY
+is the same as in PATTERN GENERATOR. Also, SPRITE
+SIZE and PATTERN GENERATOR relationship is as |
+follows: |
+V 1cell V 1cell V 1cell V1lcell |
+2 » H1cell H 2 cell EH 3cell H4cell |
+——
+V 2 cell V 2cell V 2cell V 2cell
+H Icell H 2 cell H 3 cell H4cell
+i | | I I i
+ay 13s] tals]
+V 3 cell V Scell V 3cell V 3cell
+H 1cell gH 2cell H 3cell H 4 cell -
+0] BE 0] 3 6 | (ols]s]s|
+" i 1 1] 4 tle) BRN
+| i | rd a 2 | s 258] E sles Sr——————
+V 4 cell V 4 cell V 4 cell V4 cell
+H 1lcell H 2cell H 3 cell H 4 cell
+© ola oles] lo] «le]c]
+|
+1 115 nen 1|s|eln]
+’
+1 | i | - 2 | 2s] Han Bana
+| |
+BE Ss Reel ! ! 1§11 PRIORITY
+PRIORITY between SPRITE, SCROLL A and SCROLL B |
+: =. can be designated. |
+| PRIORITY can be designeted by each PATTERN NAME |
+and ATTRIBUTE PRIORITY bit. It will be set for
+the SCROLL SCREEN on e& cell unit basis and for
+each SPRITE. By combining each priority bit,
+PRIORITY will be as follows:
+} Eowever, the BACKGRAOUND PRIORITY is always the
+lowest.
+gy . Ms pri|A pri|B pri! paioum
+| o | o | o | s>asm>c |
+1 | 0 0 | S>A>B>G |
+= 1 | |
+| 0 | 1 | 0 | A>s>B>¢C |
+: | | |
+JER TIE I 0 | s>a>B>ec |
+o | © = | B>S>A>C |
+| 1+} oo | 1 | s>s>asc |
+: |
+lo | 1 | 1 | a>s>s>e | :
+1 | 1 | 1 S>A>B>G |
+§ : SPRITE
+A SCROLL a
+. Boi SCROLL B
+. GC BACKGROUNTD
+Also, by combining S/TEN (REG. #12) and the ebove
+priority, SHADOW-HIGHLIGE effect function can be
+utilized.
+——————————————————e————————————————_—_——————————————————————S/ZTEN=0
+. _ -
+A A : B
+A=0 A=0 A=0 A=0
+hd B=0 B=0 B=1 B=1
+) S$=0 S=1 S=0 S=1
+| | | | | | | G a cd
+I =
+IY I NE = BR
+| 1 S A S
+AT] A=1 A=1 A=1
+B=20 B=0 B=1 B=1 .
+S=0 S=1 S=0 S=1
+The above shows PRIORITY situation of SPRITE,
+SCROLL A, SCROLL B and BACKGROUND. The dot to
+which COLOR CODE O is designated is transparent,
+therefore, either one of SCROLL SCREEN A, B, or |
+BACKGROUND, the priority of which is one step |
+lower then the transparent one, will appear.
+—————————————— ee ————————S/ZTEN=1
+Co - SPRITE COLOR PALETTE O~3 , COLOR CODE O~15
+COLOR PALETTE 3 , COLOR CODE _O~13
+| 2% FI . a | |
+——c4. —G | — | |
+| 77s | ~77 | | —
+i | 77H nn | all |
+pr LA A ——s . B
+\ | | — | |
+. 1/5] 8 | B | | S |
+A=0 A=0 A=0 A=0
+B=0 B=0 B=1 B=1
+S=0 S=1 S=0 S=1
+1 — r—
+_ | | |
+! ! f [I
+| NE | a 12] I LS =
+Ld El LE | |
+i A S Al | S |
+| LJ | .
+A=1 A=1 A=1 A=1 »
+B=0 B=0 B=1 B=1 :
+E§=0 S=1 S=0 S=1
+| JJ | STATUS OF SEADGH
+Where S/TEN=1, when the PRIORITY bit of both
+SCROLL A and SCROLL B is 0, there will be SHADOW.
+For the color status, refer to the color palette.
+A—————————————e Ae: S/ZTENS=1
+SPRITE COLOR PALETTE 3 , COLOR CODE 15
+LSA . SSS
+— G - G
+YL ey YOV4 SSS
+B B | Gass isa lA
+SSS SSS : : 4
+prey A Ty A — Si Freep B
+: s : Si | | S
+: A=0 A=0 A=0 A=0
+B=20 B=0 B=1 B=1
+S=0 S=1 S=0 S=1
+1/77 22 44] 22 G G |! mien G : G |
+JSS I a J | JS
+eet B | B — S: B |
+| | S| A os
+Az] A=1 A=1 A=1 ,
+B=20 B=20 B=1 B=1
+S=0 S=1 S=0 S=1
+i .
+| =a STATUS OF SHADOW
+The dots for the SPRITE COLOR code 15 Worx as
+a SHADOW operetor on the screen, the PRIORITY of
+which is lower than the SPRITE.
+Since SPRITE dot works as ean operator, this
+will not be displayed.
+AE TTT E
+E
+RS/ATEN=1
+SPRITE COLOR PALETTE 3 : COLOR CODE 14
+| NNN \\] G G - G RN |
+.. NNN — NN
+B! B | treet A Ned
+: NAN
+pT A clr A Si rl
+: oF WR A=0 A=0 A=0
+B=0 B=0 B=1 B=1
+S=0 S=1 S=0 S=1
+NAN NN AS SN
+G G CTT G S— GC |
+RN Td a Wy AN
+ee NN | RS y=
+| | - IA | s
+A=1 A=} A= A=]
+B=20 B=0 B=1 B=}
+S=0 S=1 S=0 S=1
+NN | STATUS OF EIGHRIGAT : |S
+The dots of SPRITE COLOR CODE 15 work as an
+operator on the screen, the priority of which is
+lower than SPRITE.
+Since SPRITE dots work as an operator, this will
+not be displayed.
+E
+E — —————— i —4
+: When SPRITE {is not related to PRIORITY, the following PRIORITY applies. : .
+- - S/ZTEN=0
+B Ay B B
+A=0 A=0 A=1 A=1
+: *B=0 B= B=0 B=1
+S/LZTEN=1
+|BE|
+SSS |
+G G | G G
+4 ft
+B | A B | B SSS
+SSA B A A
+A=0 A=0 A=1 A=1 B=0O B=1 B=0 B=1
+| /7 | STATUS OF SHADOW
+.§12 COLOR PALETTE
+One dot is comprised of 4 bits end can
+- desifgnate the 0~15 colors. Also, 0~3 color
+3 palette can be designated by SCROLL screen on e
+: cell basis and by each SPRITE. CRAM data ere es
+follows. Since each of R, G, and B hes 3 bits,
+colors can be freely selected out of 512 colors.
+DATA 0] oo] 0 |B2]|B1 BO | 0 | ( DI5~ D8 )
+G2 G1 GO 0 |r2 R1 ROI 0 | (07 ~ 00)
+The relationships between CRAM address, palette
+and color code are follows:
+However, in the cease of each palette's color |
+code O, the color for the SCROLL A, SCROLL B,
+WINDOW and SPRITE is SEE THROUGE irrespective
+of RBG designetion.
+ADDRESS |eLuE |erzEN | RED | eaten: {cope | REMARKS | | : H !
+02H | | 1 | i |
+| 04H | | 2 j The 0~15 colors
+[I I | poo | designated by |
+| | | | I rgb will be | |
+| - | A displayed. |
+| 1 AH | 13 | i
+l'1 CH | | 14 | |
+| LE & | i5 | i |
+208 | Co] ) : | 1 | 3 Same as PALETTE 0 ]
+SER | | RA
+cou | | | o | |
+: 2 lo Sade as PALETTE 0 |
+SEH ! Is }
+8 OH | i 0 |
+| 62H | i yas as PALETTE G |
+i : © 3 : b
+| TAH | 13 | % For 14 and 15, |
+| TCH | 14 refer to PRIGRITY |
+TEH 15 |RGB bit and display ere as follows: 4
+- oT } NESE M a xX
+BREN ol
+{OUTPUT LEVEL
+pd : |
+2 R OUTPUT(C4B are the same as R) |
+a |
+222-0 RR. 4 TA Min
+R2~RO 0 1 2 3 4 5 6 7
+;
+J Max
+STATUS OF SHADOW |
+| .
+]
+red
+; R OUTPUT(G43 are the saze as B) — |
+i | 222ans EE RLLLLTTTTT SR URPPPRPRIN SEVIS JY
+R2~RO 0 1 2 3 4 5 8 7
+STATUS OF HIGHRIGHT — |
+|
+— ||
+|
+FO, Fe Po oo lr JO im LE
+.R OUTRUT |
+(G43 are the same as R) i
+|
+eee deed Mn |
+R2~RO 0 1 2 3 4 5 6 7 |
+———————————————_—_———— 3 POA5P552#ee Se ——§13 INTERLACE MODE ;
+= RASTER SCAN MODE can be changed by setting
+LSMO and LSM! (RGB. #12).
+ERIE RASTER SCAN MODE | |
+i
+0 | 0 | NONINTEIRLACE MODE
+| | o | 1 In the NON-INTERLACE mode,the saze | |
+| | | PATTERN is displayed on the rasters i
+» | | of even and odd numbered fields. i
+: : | | (§TERLACE 1)
+p | 1 | In the INTERLACE KODZ, the different | | | | PATERY is displayed on the rasters of i
+even and odd numbered fields. | :
+! (INTERLACE 2) i
+. [a i ————————— ——————— |
+In the INTERLACE MODE and INTERLACE I, one cell
+is defined by 8x8 dots and in INTERLACE 2, 8x1¢
+dot s. For DISPLAY, one cell consists of 8x8 dots
+in the NONINTERLACE MODE and in the INTERLACE
+MODE, 8x16 dots.
+In any case, number of cells in one screen ere i
+the same.
+Depending on the type of DISPLAY, in the case
+of INTERLACE DISPLAY, there may occur a serious
+blur in the verticel direction, therefore, when
+using the DISPLAY, pay careful at:ention in this
+regard.NON-INTERLACE INTERLACE 1
+FSU EE EE 0% SO FECTS
+1 ®—1 n—N 1 -E—n —N
+aT EEEARSNAL HERE o © oo | 4 —@ ——mm——H | 4 —NH | |
+: LT Ty ell Tedd
+HEE HEE |
+7 | | | | EE EE SB |
+INTERLACE 2 |
+SATSTN
+2 -—— a ——=-
+lle i is 3 -—)l gn - HM FIELD NO. 1
+BEEEEEXN 4 Lie Cos ® FIELD NO. 2 }
+Tel [el ||
+"Te | | e111
+i i EE
+|
+| 703. BACKWARD COMPATIBILITY MODE
+In the cease of BACKWARD COMPATIBILITY MODE, the
+: MEGA DRIVE differs from the original Mar kMNM&MASTE
+R SYSTEM in the following points:
+O MARK (MS=JAPAN) IO -
+Ja te
+Q. QS-ROM is not incorooQoreated..
+ROM CARTRIDGE /CARD selections are made by hardw
+are in the same menner &s in the case of MARKIIL
+START UP SLOT number is not written in OCOOQOQOEK.
+. START UP Sega logo is not displayed.
+Q FM sound source is not incoroorated.
+FM sound is incorporated in MS-JAPAN (standard)
+and MARKIM (optional) (OPLL), however, MEGA DRIVE nas
+. no cption for that, although connection is
+possible.
+Cecnsider the MEGA DRIVE's Japanese
+Specifications es that of MARKII with MS-JAPAN' s
+JOYSTICK Port, or as MS-JAPAN without FM sound
+source and OS-ROM.
+O MASTER SYSTEM ©
+Q.QS-ROM is not incorporated.
+OCOOOH~ODFFFH RAM is not clear on POWERS-UP.
+RAM OCO00 hes no meaningful value.
+START UP Sega logo not displayed.
+Q EX sound source ls. notincorvorated,.
+FM sound source is incorporated in MS by option
+(OPLL). However, MEGA DRIVE has no option, although
+. connection is possible.
+Please regard the MEGA DRIVE overseas version
+as a MASTER SYSTEM without an Operating System
+ROM. }
+Oo RAM BOARD ©
+In the MEGA DRIVE's MARKHNM&MASTER SYSTEM
+BACKWARD COMPATIBILITY MODE, the RAM BOARD for
+development (for which D-RAM was used) can not be
+used due tc the problem of REFRESH. The other
+BOARDs for development (which utilizes S-RAM) can
+be used without any problem.
+E
+E
+E ——_—_—_————————E4. SYSTEM 1/0
+: MEGA DRIVE SYSTEM 1/0 ares assignment starts |
+- from $A00000, with the Z80 SUB-CPU's memory &aree.
+§1 VERSION NO. -
+Sia te
+Indicates the Mege Drive's hardware version.
+$A10001 woos | veo DISK | RSV | VER3 | VER2 vert | vemo) .
+. MODE (R ) 0: Domestic Xodel
+3 1: Overseas Nodel
+* VMOD (R ) O: NTSC CPU clock T.87XEZ
+1': PAL CPU clock 7.60452
+DISK (R 1) O: FDD unit connected
+1: FDD unit not connected
+RSV (R ) Currently not used
+VER3~0 (R |) MEGA DRIVE version is indicated by $0~ $F.
+The present hardware version is indicated by $0.
+§2 1/0 PORT
+The MEGA DRIVE hes the three general purpose
+1/0 ports, CTRL, CTRL2 and EXP. Although each
+port differs from the others in physical shape,
+it functions in the same menner. Each port hes :
+the following 5 REGISTERs for CONTROL.
+DATA (PARALLEL DATA) : R/W
+CTRL (PARALLEL CONTROL) : R/W
+S-CTRL (SERIAL CONTROL) : R/W
+"TXDATA (Txd DATA) : R/W
+RxDATA (Rxd DATA) 2 R
+E
+t tt
+————————————— — EEE ——]The relationship between REGISTERs in as
+follows:
+- i OK
+DATA DO —.I1./0 UP
+| | 2 or
+D1 —— 1/0 DOWN
+— | | 3 | $x D2 —— 1/0; LEFT
+. REEL . D3 —— 1/0 | | RICGTH
+© . — — é
+De —— 1/0———————— p/5. TB (A)
+Ds — 1/0 ——————— P/5S fred r= 0st)
+D6 —— 1/0 pret re TE |
+4:3 pt ST I * Sl
+1 : i : i JS CON
+HL Twa ————— INT — 1} © | ( CTRL1 )
+TET TEE ( CTRL2 )
+SR a A Se I Me : | ( EXP )
+j : |
+RADAT A meted 55>p ed Po : Li i
+TXxDATA ———F>S |
+|
+"1/0 1/0 change
+P/S : PARALLEL SERIAL MODE crange
+INT : INTERRUPT CONTROL
+S>P : SERIAL-PARALLEL CONVERSION
+P>S : PARALLEL-SERIAL CONVERSION
+Genesis Controller
+| +S +5
+12 34 8 S 3 2 |
+00 © 0% > © 0 © ©
+0000 © © 909
+6789 H27e
+1 1: Mapping is as follows.
+3’ $A10003 : DATA 1 ( CTRL1 )
+- TM $A10005 : DATA 2 ( CTRL2 )
+= $A10007 : DATA 3 ( EXP )
+J $A10009 : CTRL 1 ~
+- "$A1000B ,:.. CTRL 2
+$A1000D : CTRL 3 )
+) $A1000F : TxDATA 1
+’ $A10011 : RXDATA 1 .
+$A10013 : S-CTRL 1
+$A10015 : TxDATA 2 ’
+- $A10017 : RXDATA 2
+3 $A10019 : S-CTRL 2
+' $A1001B : TxDATA 3
+$A1001D : RxDATA 3
+$A1001F S-CTRL 3
+i Both BYTE and WORD access are possible.
+However, in the cese of WORD access, only the
+lower byte is meaningful.
+DATA shows the stetus of each port.
+The 1/0 directicn of each bit is set by CTRL
+and S-CTRL.
+PD7 (RW)
+PD6 (RW) TH
+PDS (RW) TR
+PD4 (RW) TL
+: PD3 (RW) RIGHT
+PD2 (RW) LEFT
+PD1 (RW) DOWN
+PDO (RW) UP
+J
+LiCTRL designetes the I/0 direction ofeach port
+and the INTERRUPT CONTROL of TH.
+I NT (RW) O: TH-INT PROKIBITED
+Hi / ALLOWED
+PCE®6 (RW) 0: PD6 INPUT MODE
+1: OUTPUT MODE
+PCs (RW) 0: PDS INPUT MODE
+A: OUTPUT MODE
+. PC4 (RW) 0: PD4 INPUT MODE
+3 1: OUTPUT MODE
+* PEC3 (RW) 0: PD3 INPUT MODE
+HE OUTPUT MODE
+pC2 (RW) 0: PD2 INPUT MODE
+i: OUTPUT MODE
+PC1 (RW) 0: PD1 INPUT MODE
+1: OUTPUT MODE
+PCO (RW) 0: PDO INPUT MODE
+HE OUTPUT MOLE
+S-CTRL is for the status, etc. of each port’ s
+mode change, baud rate and SERIAL. .
+: | : | | i S-CTRL 8751 | 3250 | NG | S00T RINT | RERZ | RRDY i TEL |
+SIN (RW) 0: TR-PARALLEL MODE
+ue: SERIAL IN
+SCUT (RW) 0: TL-PARALLEL MODE
+i: SERIAL OUT
+: RINT (RW) O: RxdREADY [INTERRUPT PROHIBITED
+iy: / INTERRUPT ALLOWED
+EZER (R ) 0:
+1: RxdERROR
+RRDY (R ) 0:
+1: RxdREADY
+TFUL (R ) 0:
+1: TXdFULL
+EN bps |
+| 0 lo 4800 |
+| 0 | 1 2400 ;
+bol 0 1200
+| 1 | 1 300
+15
+e
+e
+e eee
+————————————§3 MEMORY MODE
+The MEGA DRIVE is able to generate internally
+i) the REFRESH signel for the D-RAM development
+cartridge. When using the development cartridge
+set to D-RAM MODE. In the case of & production
+cartridge, sgt. to ROM MODE.
+Only D8 of address S$SA11000 is effective and for
+WRITE ONLY. .
+: SA11000 D8 ( W) 0: ROM MODE
+oo
+1: D-RAM MODE
+ACCESS to SA11000 can be based on BYTE,
+§4 Z80C CONTROL
+0.280. BUSREQ IO
+When accessing the Z80 memory from the 68000
+first stop the Z80 by using BUSREQ. At the time
+of POWER ON RESET, the 68000 has access to the
+Z80 bus.
+SA11100 D8 ( WwW) OC: BUSREQ CANCEL
+1: BUSREQ REQUEST
+(R ) O: CPU FUNCTION STCP,ACCZSSIBLE
+1: FUNCTIONING
+Access to Z80 AREA in the following manner.
+(1) Write $0100 in $A11100 by using a WORD
+} : access.
+(2) Check to see that D8 of SA!11100 becomes OC
+(3) Access to Z80 AREA.
+(4) Write $0000 in $A11100 by using a WORD
+access.
+Access to $A11100 can elso be based on BYTE.
+CHEZ BO PRESET QO
+The 688000 may also reset the 280.
+The 280 1s automatically reset during the
+MEGADRIVE hardware’ s POWER ON RESET sequence.
+$A11200 D8 ( WwW) 0: RESET REQUEST
+1: RESET CANCEL
+Access to $A11100 can 21so0o be based on BYTE.
+TE —————————————————————————————————————————§5 Z80 AREA
+Mapping is performed starting from $A00000 for
+i 280, a SUB-CPU.
+As viewed from 68000, the memory map will be as
+follows: .
+ra te
+:
+$A00000O0
+SOUND RAM
+$A02000
+PROHIBITED
+3 $A04000
+SOUND CHIP
+$A04004
+PROHIBITED |
+$A06000
+BANK REGISTER
+SA0B68002
+PROHIBITED
+SA08000
+PROHIBITED
+O “SOUND “RAM FO
+This is for the 280 program.
+Access from 68000 by BYTE.
+OHS OU ND RCH TP
+This is the mapping area for FM sound source
+(YM2612). When eccessing from 68000, use BYTE due
+to timing problem.
+O BANK REGISTER. O )
+Access to the 68000 side MEMORY AREA from 280
+will be based on & 32K BYTE unit. At this time,
+this REGISTER sets which BANK is to be accessed.
+Registering —fremr 68-00 0—eemr—te—s-eoit however do
+not access to Z80 BAnk MEMORY AREA by 68000.
+GTB #I3~Only Z%0 can set this register.. SETTING METHOD
+When accessing to the 68000 side addresses from
+i Z80 side, 2ll the addresses can be classified
+. —_ into BANKSsSs. BANK can be set by writing 9 times
+s in O bit of 6000 (280 address). The 9 bits
+} correspond to 68000 address 15~23 &s shown
+below: pn
+0000
+. 68000 ADDRESS
+A23 Al3
+: SOUND
+OTHERS
+; 8000 |
+1 TINE A223 |
+BANK 2 TIMES A22
+3 TIMES A21
+68000 “Peg | 4 THES | A20
+TFFO I 5 TIMES Al9
+| 8 Ti4Es | A138
+I 7 TIMES | ALT
+| 8 TiM§ | A118 :
+GS TIMES | AlS
+.
+| 3
+135. VRAM MAPPING
+In VRAM, there ere various TABLEs and PATTERN
+GENERATORs as stated below. Among those, the bese
+) eddress of PATTERN GENETRATOR TABLE and SPRITE |
+GENERATOR TABLE are 00Q0OH and fixed. However, the |
+other base addresses can be freely assigned in |
+VRAM by settdng VDP REGISTER. Also, AREA can be |
+overlapped, therefore, TABLE can be commonly used |
+by SCROLL screen and WINDOW, for example.
+© SCROLL A PATTERN NAME TABLE Mex. 8X Byte.
+Base address designated by REGISTER #2.
+Co. © SCRCLL B PATTERN NAME TABLE Max. 8X Byte.
+v Brase address designeted by REGISTER #4.
+O WINDOW PATTERN NAME TABLE Varies by H Resolution
+Base address cesignated by REGISTER #3.
+O H SCROLL DATA TABLE 1K Byte
+Base address designated by REGISTER #1 3.
+CO SPRITE ATTRIBUTE TABLE Varies by H Resolution
+Base address designated by REGISTER #5.
+OC PATTERN GENERATOR TABLE
+Base address is OOOOH (fixed).
+O SPRITE GENERATOR TABLE
+Base address is OOOOH (fixed).
+There are 1K Bytes for H SCROLL TABLE, however,
+as for display 8¢6 Bytes in V28 cell mode end
+60 bytes in V30 cell mode. There are 2K bytes
+for WINDOW PATTERN NAMETABLE ian E32 cell mode,
+and 4K byte eree in H40 cell mode. For details
+refer to WINDOW. There are 512 bytes for SPRITE
+. ATTRIBUTE TABLE in H32 cell and 1X byte area in
+H40 cell mode. Fowever, as for display, there are
+640 ‘bytes in H40 cell mode.
+19: Setting exsample B
+x 1 H32 cell mode EE
+: ” O SCROLL A PATTERN NAME TABLE .
+8K Bytes from OCOOQOOQOH : REG. #2=s830 . oo
+O SCROLL B ‘PATTERN NAME TABLE . DERE
+8K Bytes from OEOOOH : REG. #4=807
+O WINDOW PATTERN NAME TABLE BEE
+2K Bytes from OBOOOH : REG. #3=32¢C Bh
+: O H SCROLL DATA TABLE
+1K Bytes from OB8OQOOH : REG. #13=32E
+Co O SPRITE ATTRIBUTE TABLE
+$h 512 Bytes from OBEOOH : REG. #5=S5F |
+Unoccupied area 1s used as PATTERN GENERATOR |
+and SPRITE GENERATOR.
+. O0O0O0O0H
+|
+OBOOOH
+WINDOW
+0B8OOEK
+: H SCROLL |
+OBEOOH I
+| SPRITE
+2 ATTRIBUTE
+OCOOQOOH
+SCROLL A |
+| | OEOQOOOH SS
+| SCROLL B
+—————— A ————— A ——————————— A ——————————— A ———— A ————————————————————————2 H40 cell mode
+~ O SCROLL A PATTERN NAME TABLE |
+8K Bytes from OCOOQOOQOH : REG. #2=3830
+O SCROLL B PATTERN NAME TABLE
+8K Bytes from OEOOOH : REG. #4=307
+O WINDOW PATTERN NAME TABLE
+4K Bytes from OBOOOH : REG. #3=s2C
+O H SCROLL DATA TABLE
+2K Bytes from OACOOH : REG. #13=§2B
+O SPRITE ATTRIBUTE TABLE
+1K Bytes from OA8O0O0H : REG. #5=854
+# Unoccupied area is used as PATTERN GENERATOR
+and SPRITE GENERATOR.
+OO0OCOH
+|
+| | | |
+|
+| |
+| | | |
+| | 0A800H pm
+| SPRITE
+| ATTRIBUTE | .
+OACOOH
+| H SCROLL |
+© 0BOOOH |
+WINDOW |
+OCOOOH
+SCROLL A
+OEOQO0H —mmm——
+| SCROLL B. PRECAUTIONS FOR M5 SOFTWARE PROGRAMMING
+- When progremming the MS software, pay attention
+: to the following: . : :
+I The progrem.od DMA (RAM: ROM>VRAM, CRAM VSRAM) -
+should be resident in RAM, or it should be ‘as
+in LIST1 for example. However, in either one
+on the above 2 cases, & long word access is
+not possible as regerds the last VRAM address
+set.
+z I IL should be as in the next pecge.
+mM Put LIST2 at your program's start.
+This is the U. S security software.
+LIST!
+DMA_RAX:
+lea vdp_cad, An ; vdp_cad = $c00000
+; An = ADDRESS REGISTER
+; Set source ADDRESS to VDP REGISTER
+; Set DATA LENGTH to VDP REGISTER
+move.l xx,raao0 ; xx: DISTINATION ADDRESS
+; raz0 :¥0RK RAN
+move.% raa0, (An)
+move.w raal+2,(An) ; Pay careful attention to the sequential order of Ist
+. word and 2nd word.
+res ; DESTINATION ADDRESS should be set by WORD and not by ~
+LONG WORD.
+LIST2
+zove.b $210001,d0 ; Get version nuzber
+andi.b 380f,d0
+beq.b 70 ; If not version 20
+move.l #'SEZICA’,$214000 ; Output ASCII
+70:
+a —— ee ————————ROM CARTRIDGE DATA FOR MEGA DRIVE
+Write in ROM" s 100H~1FFH.
+100H: "SEGA MEGA DRIVE °’ 1
+110H: '(C)SEGA 1988.JUL’ 2
+120H: GAME NAMZ (DOMESTIC) - 3
+150H: GAME NAME(OYERSEAS) 4
+180H: POH XXXXXXXX-XX' 5
+18EH: SXXXX 6
+190H: CONTROL DATA 7°
+1AQOH: $000000, $XXXXXX 8
+1A8H: $FFO000,$FFFFFF fe)
+h 1BOH: EXTERNAL RAN DATA 10
+B 1 BCH: HODEX DATA 11
+1C8H: MEXO 12
+1FOH: Country in which the product 13
+can be released.
+1: SEGA,systes naze and TITLE in common with all ROMs.
+25: Copyright notice and year/month of release (Firm name in ASCII 4 character.)
+3: Game name for Dozestic(JIS KANJI CODE 0K)
+4: Gaze nade for overseas market(JIS KANJI CODE 0K)
+Sh Type of CARTRIDGe and Products, NO., Version No.
+T7122 GA¥Z: GM
+EDUCATION: AI
+NC. PRODUCT NO.
+viz. Data varies depending on the type of ROz or software version.
+6: Check suc
+7% 1/0 use suppert data
+JOYSTICK FOR XS . 0
+JOYSTICK +d
+KEZ7304RD Ha ¢
+SEZ2TAL(RS232C) : R
+: PRINTER AL
+TAZLZT SBT
+. CONTROL BALL © B i
+PAJDLE CONTROLLER +H] Co
+FID : fF
+CDROY : C
+8: ROX capacity START ADDRESS,END ADDRESS
+9: RAN capacity START ADDRESS,END ADDRESS
+1 0: When no external RAM is mounted,fill the address by a space code,and when it is
+mounted, follow the following:
+1EOQ0H: dc.b "RA, X1x1yz000,%00100000
+Xx 1 for BACKUP and 0 if not BACKU?
+vz 10 if even address only, 11 if odd address only
+00 if both even and odd address
+1B 4H: de.l RAY start address,RAX end address
+11: If corresponding to XODEM,fill it by space code and if not,follow the following.
+‘ 1ECH: dec.b "MOT, Txxxx','yy.z'
+XXXX Fira name, the saze as in 2
+vy ¥ODEX NO.
+z Version
+1 3: Data of ths countries in which the product can be released.
+JAPAN HN .
+: USA 1 0
+EUROPE : E }
+Be sure to input a space code in the unoccupied 1~7, 9~13 space.
+es ————— —————————————————————————————————————————————————————HOW TO OBTAIN CHECK SUM
+: “ The CHECK SUM obtaining program is shown as
+follows. The program starts wiith OFF8O00O0H RAM
+space. - .
+= First, £fill game capaciity by -1(O0OFFH) ‘and then
+load all of the programs. Next, load the CHECK
+SUM progrem and run the program from OFFS80O0OH.
+After & while, stop running the program.
+: At this time, the lower WORD of DATA REGISTER O
+(do) is the CHECK SUM value. Note that BREAK in
+. MEMORY should be cancelled in advance.
+th Alsd, when burnins to ROM first fill the game
+capacity by -1(0FFH).
+end_addr equ $lad
+org -$8000
+start:
+msove.l (a0),d!
+addq.l #$1,dl
+movea.l #$200,20
+sub.l a0,di .
+asr.l #1,dl ; counter
+move di,d2 ”
+subq.w #§1,d2
+swap dl
+moveq #$0,d0 .
+*712:
+add (a0)+,d0
+dhra dz,?12
+dbra di,?12 )
+nop oo
+nop
+nop
+nop
+nop
+nop
+nep
+?le:
+nop
+nop
+bra.b 71e
+BE ——————————————————————————————— SS ————————————————————————or MAMORY MAPPING FOR EMULATION
+For the. 68000 EMULATION
+All address should be disabled initially : 0to OFFFFFF
+. Required areas should then be enabled as follows;
+1. Program and Data are in 0 to QQ7FFFF
+2. S-RAX is for Z-80 in 0A00000 to OQAQLIFFF
+J. FM sound chip interface is in 0404000 to QAQ4FFF
+4. I/0 and Z-80 control port are in 0A10000 to OALLFFF
+5. VDP and sound control port are in 0C00000 to OCQOFFF
+6. Scratch RAX is in OFFO0000 to OFFFFFF
+RAM CARD (No. 171-5642-02)
+This board has two memory areas;
+MAIN MAMORY (D-RAK) $000000 - $QFFFFF
+BACK UP MEMORY (S-RAX) $200000 - $203FFF
+1.INITIALIZE oo
+Write 0100H into $0A11000
+Write 1 into $0A130F0
+(Green LED light up)
+2.¥YRITE PROTECT
+Write 3 into $0A130F0
+(Red LED light up)
+3.READ/WRITE
+Write 1 into $0A130F0
+(Red LED turns off)
+4 NOTE - Emulator access to these ports should be enabled befare the
+writes, then disabled after words.
+-1-: MEGA DRIVE REGISTER'S FIXED BITS
+(40cell and NTSC mode)’
+IRR
+oe 1 ele]e
+IDEN
+EE EN EEE I
+o| 0 | o 0 0 io | o 0 | o |
+JE EE
+ooo [eee
+slo] oo ol o|o]o]o
+A
+NEE
+-2-el LoL LL
+aefofol | foelol |
+ir] Jodo fl |
+ve) [LL]
+ol | LL ELL
+* DHA A be porformed emulated ROX or RAM on most ICEs.
+xG ENE S I S S O U N D
+S OF TW A RE M A N UU A&A LL
+-1-INDEX :
+| I Z80 MAPPING |
+: ® Z80 MEMORY MAP
+®@ INTERRUPT |
++ : II 68K CONTROL OF Z-80
+® zZ80 START UP
+@ 280 HANDSHAKE
+III FM SOUND CONTROL
+® 68K ACCESS FM CHIP
+| @ Z80 ACCESS FM CEHEIP
+IV PSG CONTROL
+AV D/A CONTROL
+This manual explains memory mapping and way of accessing especially.
+FH sound generation and PSG are explained another manual.
+|
+on |
+pr he3)1/0
+a 40008 FM1 register select (Channel 1-3)
+] 4001F FM1 DATA
+40028 FM2 register select (Channel 4-8)
+4003 FM2 DATA .
+. PSG address is in TFI11H.
+@ INTERRUPT
+Z-80 gets the only VIDEO vertical interrupt.
+This interrupt is generated 16ams period and 84ms length.
+IT . ec 8 K CONTROL OF Z — 8 O
+® 280 START UP
+2-80 OPERATION SEQUENCE.
+(1) BUS REQ OX
+(2) BUS RESET OFF
+(3) 68K copies program into Z-80 S-RAX
+(4) BUS RESET ON
+(5) BUS REQ OFF
+(6) BUS RESET OFF
+BUS REQUEST
+BUS REQ ON |
+DATA 100H (WORD) — $A11100
+-BUS REQ OFF
+DATA 0H (WORD) — $A11100
+-4-RESET Z-80
+: + RESET ON |
+DATA OH (WORD) —= $A11200 .
+RESET OFF Co
+DATA 100H (WORD) — $A11200 Co =
+This period requires 26ms.
+3 Also FX sound source is cleard at the same time.
+CONFIRMATION OF BUS STATUS
+This information is in $A11100 bit OQ.
+0 - 2-80 is using
+1 - 68K can access
+® Z80 HANDSHAKE
+If you access the HANDSHAKE area (A00000 - AQTFFF) you must use
+; BUS REQ. 68K has to access the 2-80 S-RAM by byte.
+ITI FF MM Ss O U N DD C ON TT rR O LL
+QQ 68K &aeaccesses the FM source.
+68K needs BUS REQ when accessing the FX source,
+becouse this memory is controlled by Z-80.
+® 280 accesses t he FM sour ce.
+72-80 norazally controls the FX (4000H - 4003K)
+Iv rs G C O NN T RR O L
+PSG accepts access of 68X and Z-80 anytime, but you have to
+coordinate 68K and Z-80 accesses.
+PSG is in $C0001! from 68K and in T7F11H from Z-80.
+-5-
+——————————————————————————————————————————————————————————————————————Lh : l6/906 CONFIDENTIAL
+; Fay / , Page 1
+| The Yamaha 2612 Frequency Modulation(FM) sound synthesis
+IC resembles the Yamaha 2151(used in Sega's coin-op machines) and |
+a s the chips used in Yamaha's synthesizers.
+It's capabilities include:
+-- 8 channels of FX sound
+: -- An 8-bit Digitized Audio channel(as replacement for one of the
+FM channels)
+-- Stereo output capability
+Kons -- One LFO(low fregency oscillator) to distort the FY sounds
+-- 2 timers, for use by software
+To define these terms more carefully; an FY channel is
+capable of expressing, with a high degree of realism, a single
+note in almost any instrument's voice. Chords are generally
+: created by using multiple FX channels.
+pa! The standard -F¥ channels each have a single overall
+: frequency and data for how to turn this frequency into the
+complex final waveform(the voice). This conversion process
+Legis uses four dedicated channel components called “operators”, each
+possessing a frequency(a variant of the overall frequency), an
+envelope, and the capability to modulate its input using the
+frequency and envelope. The operator frequencies are offsets of
+integral multiples of the overall frequency.
+There are two sets of three FM channels, named channels
+1 to 3 and 4 to 6 respectively. Channels 3 and 6, the last in
+each set, have the capability to use a totally separate frequency
+for each operator rather than offsets of integral multiples.
+This works well(I believe) for percussion instruments, which have
+harmonics at odd oultiples such as 1.4 or 1.7 of the fundamental.
+The 8-bit Digitized Audio exists as a replacement of FY
+channel 6, meaning that turning on the DAC turns off FM channel §.
+Unfortunately, all timing aust be done by software -- meaning that
+unless the software has been very cleverly constructed, it is
+impossible to use any of the FX channels at the same time as the
+DAC.
+57)
+. Ade / AR| Page 2
+Lil Stereo output capability means that any of the sounds,
+aie 2 FM or DAC, -may be directed to the left, the right, or both
+REE outputs. The stereo is output only through the headphone jack.
+8 The LFQ, or Low Frequency Oscillator, allows for amplitude
+Co and/or frequency distortions of the FM sounds. Each channel
+ie elects the degree to which it will be distorted by the LFO, if
+x g at all. This could be used, for example, in a guitar solo.
+Finally, the system has two software timers, which may be
+used as an alternative to the Z80 VBLANX interrupt. Unfortunately,
+these timers do not cause interrupts -- they must be read by the
+software to determine if they have finished counting.
+A LITTLE BIT ABOUT OPERATORS
+Co There are four dedicated operators assigned to every
+channel, with the following properties:
+dus . -- An operator has an input, a frequency and envelope with which
+FEE to modify the input,. and an output.
+Ls -- The operators have two types, those whose outputs feed into
+another operatof, and those that are summed to fora the
+: final waveform. The latter are called "slots". |
+-- The slots may be independently enabled, though Sega's software
+always enables or disables them all simultaneously.
+-- Operator 1 may feed back into itself, resulting in a more
+complex waveform.
+These operators may be arranged in eight different
+configurations, called "algorithans”. A diagram of the
+algorithms follows on the next page.
+s
+s —————
+eePage 3
+| ALGORITHM #(J #1 47 #3
+oy [oD =]
+/:7
+! | |
+bd #4 #5 0 #3
+[a] 1 3
+| AAT
+% auc | 4 %/0 sua WI
+- SLoTrS ARE INDICATED BY SHADING
+Algorithm 0 -- distortion guitar, "high hat chopper” (?) bass
+Algoritha 1 -- harp, PSG(progrannable sound generator) sound
+Algorithn 2 -- bass, electric guitar, brass, piano, woods
+Algorithm 3 -- strings, folk guitar, chimes
+Algorithm 4 -- flute, bells, chorus, bass drum, snare drum, tom-tom
+Algorithms 5 -- brass, organ
+Algorithm 6 -- xvlophone, tom-tom, organ, vibraphone
+-- snare drum, base drum
+Algorithm 7 -- pipe organ
+TE ————————————————————————————————————————————e/
+Page 4
+: REGISTER OVERVIEW To
+The system is controlled by means of a large number of
+a registers. General system registers are:
+-- timer values and status, software use
+p] : -- LF0 enable and frequency, to distort the FM channels
+-- DAC enable and amplitude
+-- output enables for each of the 6 FX channels
+-- number of frequencies to be used in F¥ channels 3 and 6
+Usually, an FM channel has only one overall frequency,
+but if so elected, FX channels 3 and 6 use four
+i separate frequencies, one for each operator.
+The remainder of the registers apply to a single
+FM channel, or to an operator in that channel. Registers that
+refer to the channel as a whole are:
+i -- frequency nuamber(in the standard case)
+-- algorithm number
+-- extent of self-feedback in operator 1
+-- output type, to L, R, or both speakers. This can only be
+heard if headphones are used. (did Tei
+-- the extent to which the channel is distorted by the LPO. (delat) rea
+| Registers that refer to each operator make up the
+remainder. The four operator's connections are determined by
+the algorithm used, but the envelope is always specified
+individually for each operator. In the case of FY channels
+J and 6, the frequency may be specified individually for each
+operator.
+|
+ET ————— tt
+—— Ee —————Page 5
+. ENVELOPE SPECIFICATION ~
+A ~~ DAR
+ot : TL
+4e—D2R
+TIL
+A ] RR 7 =) /D
+| ch
+| KEY ON (DEPRESSED) Ker off (Ree AED)
+.
+The sound starts when the key is depressed, a process
+called "key on”. The sound has an attack, a strong primary
+decay, followed by a slow secondary decay. The sound continues
+this secondary decay until the key is released, a process called
+"key off”. The sound then begins a rapid final decay,
+representing for example a piano note after the kev has been
+released and the damper has come down on the strings.
++The envelope is represented by the above aaplitudes and
+angles, and a few supplementary registers. Used in the above
+diagram are:
+TL -- Total level, the highest amplitude of the waveform |
+AR -- Attack rate, the angle of initial amplitude increase. This
+can be made very steep if desired. The problem with
+slow attack rates is that if the notes are short, the
+release(called "key off") occurs before the note has
+reached a reasonable level. |
+DIR -- The angle of initial amplitude decrease
+TIL -- The amplitude at which the slower amplitude decrease starts
+D2R -- The angle of secondary amplitude decrease. This will
+continue indefinitely unless "key off” occurs.
+RR -- The final angle of aaplitude decrezse, after "key off”.or Page 5/2
+B Additional registers are: oo
+-
+x RS -- Rate scaling, the degree to which envelopes become shorter
+2 as frequencies become higher. For example, high notes on
+= it a piano fade much more quickly than low notes.
+i AM -- Applitude Modulation enable, whether or not this operator
+will allow itself to be modified by the LFO. Changing the
+uy s amplitude of the slots(those colored gray in the diagran
+a on page 3) changes the loudness of the note; changing the
+: amplitude of the other operators changes its flavor.
+. §SG-EG -- a proprietary register whose usage is unknown. It should
+be set to 0.
+. ’
+.
+.
+|
+:
+.
+:= | rh | Pres ©
+a
+pb iz may be actisgad from. 2.074 he
+h 68000 on fe 2-80, Un Fa casey Asweieq eo
+The F-26612 ip acceop ei thaugh da Localicn,
+HOOOH ~ H003H sn +he E80 care, en ACYOCOH ~
+| AOHOOZH in +re 63000 cace. Thus wild Je
+oo refine] W oa HOO ro Y003 - | |
+The onbirel neg tany of +a FM-2.6/7 ans.
+ddd an folio;
+|
+|
+| Farr T Part IC
+\
+21H | 'LFo
+oo | TIMERS
+KEY ON/OFF | \
+2CH| TAC :
+FM : FM
+CHANNELS £ CHAmvnEL §
+I-73 H-6
+by
+|
+Be! G6 H| |
+Pace 7
+= | - To wit To Part i wlG- he 8 bit adie
+flr, to F000 andthe data to 4001. TO wnt +o
+i; Aer ILa sul He 8B bt adelicas 46 4007 and.
+a tha, defy 7 4003,
+| Cror cr)» Jefe anil 7, react foro “ror addrsea
++0 feferme if Ha YMLZ612 T/0 4a owEF
+it F ralivens +o Jal :
+Jos “gomaed Together” 70. Fst 2a Lergih rein fio —
+Fn oxample a 10 6 F Timer A vaboa cl +g.
+| IH - bit fguencivg, Aon ils IAL high reg 1st
+plat.
+ReAD Cran feacling from any of the fon Lotat ond
+DF pg
+| Bosy - 1 if bury 2B if read, bia 120d la
+: Overea on — 1 of the frm hag Cann loz!LY
+ord onstflaned, Soe reel 77H.PART I MEMORY MAP Paced
+a 2H =X * Xen Freq
+2. 24h Tiver A
+i JSH |X XX xX XX |Tmer A
+| 26H TiMER 13 |
+CH 3 RESET|EMNAGLET Tm
+7H TA B|A BALSA
+: 78H OPERATOR x | crannies |
+ZAR | DAC |
+| 30H*| x | DTL MOL |
+HOH | TL
+soHt| RS [#] AR -
+GOH AM] “x DIR. 30H] cH 1, oP 1
+—_Z rr } 3iH|cH Zz .
+TOH*I KX * x | D2R 2alc0 2 El aT a ~~ ~~
+SOHT Dil RR JfHICH 1, OP 2
+Ww = x] sserE snd XX — Sot: |
+93C¢ EG Add
+~ 3Hien 4, 0P 3
+ach of 30H-90H has (Err gi le pf tan Hick 1, oFFort | — | - Free q
+| PART IT MEMORY MAP (cont)
+pe POR+| FRER. NUM |
+Aur x x| Brook [Fred wo
+| ABR* | CH 3 SUPPLEMENTARY FREQ, NOM
+C UPP | SUPP
+ACH | % x | aon | Carn ra
+ROH+ | XX | FEEDBACK |ALGORITHM |
+© BaHr|L [RAMS |x| FMS]
+CANN Al oT
+i ACH cnt - |
+~A2H CHI
+| RCN. | Ne
+ABH | cH 3, OP 2
+AdH| cH 3, OP 3
+AAR | CH Z, OPH
+Sr LL |
+ParTIT 0 a dup bicatiss of 30H - BHH£ | | Pree |1O
+THE REGISTERS: . |
+| 72H [x x x = |&0| oe |
+| LFO EN — ZL Jo erablad §& cloafiloot
+LFO FREQ
+Oo | +t {21314 Fie 3 |
+| Hz 3.98] 5.56) €.02] 633] 6.28] 9.63 45.1172.2]
+5% The LFO ( Low Fregueney Oscillator) 1 nd,
+phate. Jt as Sic ended| oy thane Ao
+| a) o global nal in Asp. 22H
+£) OL Aonaifivi oehly on Ga
+chanel z channel ry
+an regs GIH-G6H
+: 0) an amples enafly en
+an spoiala by gpraten Loads
+an rage. 60H - 6ER
+vi the LFO in cleintd £31nls ot A
+rug 22H. Next fad uibich
+LFO, Fo thot degnes, ard whattun
+thoin amples A Aish women an1 | | Pace 11
+te Penal o/ A chanrady arp tis 2
+Alling Jegiis bOH~ GEH,
+.
+PR . 1" >
+oh EA
+Ji 25H [x x x x x [ra | | a
+bo i NR / Fulony 2HH end 2SH ar amas
+: 1% / | ne ® | FO ged 70 Vid (0 ~bit Timer A, uy its
+CT reget 2SH containing the Lat signin
+Z9H, 250. The Thuy Last oo
+1 # Gezd 4g) odio SCR (IEP L JEa]
+. fu Tim - / , = = - = {9D 1g ]
+a er A oll I 3 => /8 us O.0I8ms 3of 8-Ait Ter B Lot
+7288 x (256- Timer B) miemseconds
+Sid Tim=rb = abl 1% => 0.288 ms
+z TimeBz alfos => Tams
+NEY cH 3 | Reset ENABLE 22s } a
+E Regen 27H contrety Hu Sftama trend
+and he Chommel G (ond 6) mods, Tuyo
+| 27ane Azwale Wma.
+3 ar D7? De
+oara] O_O] Cheomrrd &A He Same me the chen
+Soreini] oO | Eo hon 4 aggarale Jrsgeunca
+Co
+—————| | Paceld
+i Ad nevmal channels GPLLdlon ME
+a RES. AZ amd AG. Oneroden Z 4 aw
+pn 129 AB ond AC, Aq amd AD cr
+nt AA ard AE raspectirely, oo
+Vo od af Sige Kay AH el Sha 7 /in 2]feiPy
+| dtars Jap ande 1arialday)
+: LOAD - 1 STH) ha ate SENT OT
+ENABLE - 1 cawey Fimen Sveyfli tO Af Aa
+| pod ng wie #y. QO wmtary tha Tiny |
+| Retry Cyclery AAT 24 tha Fg.
+| fidget a, apelin a O ha no gift,; | | | Pace 14
+7 RH | OPERATOR |X | chavmer|
+. Th AACN a pa fo Vy om pnd Fe ’ v “Kou, py J . ¢ J oF -
+[on 4 The dentin gf the dynthogen
+af epiralérs Ad, At Paired, Rey on,
+ord Dads +h nagid Aeclirg Apofund
+| b9 "RR" he nclate nab
+: ; 4 p 4 <1)
+dn a Angle i 70 PEGI Z8 FH, ona
+Alp tha a lalig of alt CRenatey fo a.
+fo th Sama vedua, cn (1) on rh (7).
+\ / 4 “ON
+Ahern a gpocil Cherime? J UL yo.
+(
+0. Aepawl peE, po AL 4p pasaidd / 4 7TR | | Face |S
+. | LE | < ChAnVEL] a
+Lo [D2 DL DY
+| oO Oo | 2
+| A 3
+| | IO 3
+| SE RT I gy 6
+|
+fs 2.AH | DAC DATA |
+| Regn 2A H contzing 8 Lit DAC Ada,
+en
+EEL EY
+fi : ) |
+| Jf the DAC snafle 4o 1, +a DAC daa
+AD quia ab A gp lz espen Via charrel A.
+ya only Channel G Lgcole HF 95s
+the DAC. in +e sling cull poi
+ge of ug BIA| | Pace 16
+) Ug. Plinee aap Pc 5 ih hew the
+: Amibire chanrid - Gc1006 Combanafiord arg
+30H +] >| DTL | MOL. |
+Both DTL(Detune amd MUL (mutt)
+Juan fii CPE / 7 Is ey
+| HL bx ap tion That O neds
+ul plication Ly 2. That 2 MOL=0
+a 0 1S ging “R, xi x7, x15
+DT1 gre Ang lbl Vor Ltalisry PAYS rhe
+onena bl regains, x MOL THe MSS
+i &f DTL Ja «a payee Fine ALgn LT,
+and hae Two LSI3s ane m agnelie(s
+Lut, See +a xt Pag pla a . "a
+V42 | ace l?
+0 © | M change | |
+| Oo o | x (/ +€) |
+ao Jo tof x1+2e) |
+: oO 11) «(1+38) | whw € i a
+| IO Oo Mo change amell numrbin |
+OX (/ -&) : |
+| ool x(1-2¢) | | |
+Lo x (7 -3&)
+TL (total Level) Suprema he. onrelopey
+ord 12%, the sanallsr, A charge 7/8
+ord pend aber O.7FSHd.
+To make a net pers, erly charge
+ji Ha TL of the Wl (he autor Splat),
+| Chomgiry the oH Cpa tn vull oidct Hao
+pa Flam of the note,
+EE ———B . | a Troe 16
+| SoH+ | RS AR -
+a Rogust ROH condzira RS (nat sealiiy viel
+! vo , , ¢
+dia! vn Gide Jue, Lhbun en pase 4.
+RS afsetls AR, DIR, DZR ond RR in
++a follong Ally /smite :
+| RS=0 => Final Rare = Zx Rafe + (KC/8)
+RS=| = (Ke 74)
+R32. = ’ RCs)
+a S22 =» : ) < |
+R33 oC |
+clays rounded clown,
+a res ranges Jom 0-31 +h,
+Mego hat the RS aniline ranges fiom
+small (or 0-3) ves Aang (et 0-31)YE | © Freel
+x goH+ [am] == | DIR Bb
+| |
+s > / =
+| AM AO the Gmipiiluds irl get dign pryiiy
+A wr f , £ Ss 4 /
+ud Ao 1&1 referent pn oth the LFO
+dp wadbl ord pug BUD AMS (ompitid
+I fe - f
+mn odidetliGy erat ) AD Apr oli.
+J J
+{ 4 i’| a | | Pace 20
+: SO DIL | RR |
+a o “ 2h 2 pe y . J
++0 Lornpons a i Ago Ao TL
++he Highs He Alri benp ha. le anu le
+at Adans n enyg za whe ry 0)
+Fe ang ge Via ut arailafils in Ae
+© -
+| GOH + | = X << |S5C-E6|
+: Thi Ng AD repuiony ord Shaul
+—— The forad N24. elas meth 70 &
+Hn mg{a Cheviaad, Enh ate Ad Tipe!plese
+0 Leo He grag arm or page 7,
+fo AOH+| FREQ. NUM |
+Lo Choral 3 of AF an An feymat meee
+(pleas Ate page 12) jo wn AZ ond AEHEN FE | Free 22
+| A J 7
+: AH Hon AOR). The Jughat 3 Mi
+coli IN "Aleck gre He ecto
+actare, ond ao fFeosifle [|] --tEere
+ALFA Ad) N
+-653" |
+OCT ge :
+Lie 9 l 9 oo |
+jog N° a
+| ] ~ ah pd! |
+a Thi ALguonly cAanis He tae nid)
+Lach dctand,<i | | 5 | Pace 23
+2 BOH + | x x] FeepBrex|ALeoriThn] | oo
+. FEEDBACK 1 the cegree 0 which cpLaion 1
+The ALGORITHM 3 he Apc ofnln
+Gps Crrlelegr atic, Plipae pen Ke
+.
+gid [LR Tams [x | FMS] vey § RR er
+Reguetin BHH comiary ozo gLclsindlrg
+Grd FO agridutin 4 (ral.
+_ ] ] . —F— z - « 7 .
+NVoTE : Hh 8s i ond fo foodby Abeclp homes
+é: AMS (amplinle modeltion asppitiaty) ond
+:
+FM
+S(
+r
+p
+g
+no
+el
+lat
+ion
+pe
+no
+itraty)
+ora.
+= the dogror 0 urhich the darmd ig
+doodles, thio ntgrales ned net Ao add,
+| Qhlibirally| amplinds omedlitien ia ob
+| prude oN an Griaion = Ley city fe Lal
+Amslo vz}
+ce. halftone=
+Sa
+:
+Face 28
+oT TEST FROGRAM - :
+pid Soumple. PoXE dn 100 Grand Plans”
+ag VEAL (pase 27) a.
+Register | Valve | Comments
+284 1 ©}
+| PR IE |
+| 28H |QO | DAC oth
+mon [em lp
+| 34H OD H DTL/Mul
+33H | 33H
+HOH © 23H
+KE H4H © 2DH | (Total Level
+| © 43H | 2eH |
+: 4eH | oon |” i | | a Face 7.6 /Finac PAGE
+| [Req iste, Valve | Comments Requster Vale | Comments,
+| | 50H SEH | BOH | 22H FEEDRACK/ALGORITHM
+: SHH |94H |(re/mn. ~~ BHH| COR |Both spedkers on
+: 53H 2 78H 00H |Key ofF
+SCH SHR” AH 22H
+60H = 5. POH 69H (rors ey
+OHH § fro 28H | FOH | Kew on
+GSH | S | navy, | |
+HH | 2 or
+Ge, [8H Z / Mores
+TCH Z ii AL Wb albus hen dil
+} JOH | HH a [oop ard road fags thy
+BN STH [1TH ’ D1 LAR DF Latormay of
+RBH VM #3 Follses MSR/LgR
+90H O { |
+iH | © Proprigtary
+asp! 0 | 4
+\Jeng PROGRAMMABLE SOUND GENERATOR (PSG)
+- The PSG contains four sound channels, consisting of three tone
+LE generators and a noise generator. Each of the four channels has y an independent volume control (attenuator). The PSG is
+fon controlled through output—port—S$7F. fuer. - dC “TF (}
+es TONE GENERATOR FREQUENCY
+. The frequency (pitch) of a tone generator is set by a 10-bit * value. This value is counted down until it reaches zero, at
+: which time the tone output toggles and the 10-bit value is
+reloaded into the counter. Thus, higher 10-bit numbers produce : lower frecguencies.
+To load a new frequency value into one of the tons generators,
+a . You write a pair of bytes to I/O location S7F &ccording to the
+; ‘following format:
+First Byte: 1 | ®2 R1 RO a3 | daz dl | ao . x
+Second Byte: 0 | 0 as as | a7 | dé ds | a4
+: The R2:R1:R0O field selects the tone channel as follows:
+. R2 R1 RO Tone Chan.
+0 0 O 71
+. 1 0 © #3
+10-bit data is: (msb) 49 &8 d7 d6 d5 d&4 d3 42 ¢l é0 (1lsb)
+NOISE GENERATOR CONTROL
+} The ncise generator uses three control bits to select the
+"character" of the noise sound. A bit called "Fp" (Feedback)
+produces periodic noise or "white" noise:
+Fz Noise Type
+0 Periodic (like low-frequency tone)
+1 Wnite (hiss)
+The freguency of the noise is selected by two bits NFl: NFO |
+according to the following table. :ie NF1l NFO Noise Generator Clock Source
+re 0. 0 Clock/2 [Higher pitch, "less coarse]
+0 1 Clock/4 TI
+1 0 Clock/8 [Lower pitch, "more coarse” ]
+1 1 Tone Generator 3 -
+Lia
+- |
+NOTE: "Clock" is fixed in frequency. It is a crystal controlled
+oscillator signal connected to the PSG.
+oo Wnen Nrl: NFO is 11, Tone Generator £3 supplies the noise clock
+. source. This allows the noise to be "swept" in frequency. This : effect might be used for a jet engine runup, for example.
+To load these noise generator control bits, write the following
+byte to I/O port S7F:
+ATTENUATORS
+© Four attenuators adjust the volume of the three tone generators
+: and the noise channel. Four bits A3:A2:21:A0 control the
+= attenuation as follows:
+- A3 22 Al AO Attenuation |
+0 0 0 © 0 db (maximum volume)
+0 0 0 1 2 db NOTE: a hicher attenuation results
+0 0 1 © 4 db in a quieter sound.
+: 0 0 1 1 6 db
+c 1 0 O° 8 db
+0 1 0 1 10 db
+LA 0 1 1 0 12 éb
+oO 1 1 1 14 db ;
+1 0 0 © 16 db
+1 0 0 1 18 db
+1 0 1 0 20 db
+1 0 1 1 22 db :
+1 1 0 O° 24 db
+1 1 0 1 26 db
+: 1 1 1 0 28 db
+i SEAT EE TR | -0ff- .
+E
+I
+A: 3 The attenuators are set for the four channels by writing the np following bytes to I/O location $7F:
+= Tone Generator #1: 1 0 0 1 A3 | A2 | Al | AO
+fe Tone Generator &2: 1 | 0 | 1 1) A3 A2 Al | a0
+i) Tone Generator £3: 1 | C1 | 0 1 | A3 | A2 Al 20
+: Noise Generator: 1 | 1 | 1 1 | A3 | A2 Al | A0
+ot ~ EXAMPLE
+: ; . When the MK3 is powered on, the following code is executed:
+LD EL,CLRTB ; clear table
+LD C,PSG_PRT ; Psg port is $7F
+)
+LD B,4 ; load four bytes
+:
+OTIR - ‘ ; write them Lt
+. (etc.)
+oo CLRTB | defb $9F, $BF, $DF, $FF
+i This code turns the four sound channels off. It's a good idea to
+also execute this code when the PAUSE button is pressed, so that
+the sound does not stay on continuously for the pause interval.
+E
+E
+cs, rt EE
+———————————————YM 3438
+YM 2612 |
+APPLICATION MANUAL |
+Yamaha Company, Ltd., Semiconductors Division
+[stamped] December 24, 1988 [stamp illegible]
+1
+e
+e
+——————[page 2]
+Summary
+The Yamaha sound source LSI YM2612 is an FM type LSI sound
+source with a built-in D/A convertor. The sound source is
+compatible with OPN (YM2203), and it is capable of generating 6
+tones at the same time.
+Characteristics
+* Simultaneous generation of 6 tones with 4 operators.
+* The sine wave has a built-in LFO capability
+* Compatible with the YM2203 software. :
+* A built-in 9 bit D/A convertor. Output for 2 ch.
+* Master clock runs at 8 MHz.
+* Nch-Si gate MOS LSI.
+* Runs on a single 5V power source.
+* A 24 pin plastic DIP.
+(page 3]
+1. Construction and Functions
+1-1 Main Functions
+The YM 2612 functions are described below. (They are basically
+identical to OPN (YM2203).
+Sound generating mode JERR Re 4 operators FM type, 6 tones
+generated simultaneously
+Algorithms teva 8 types
+Parameters SEeR-Rele see register address and FM
+sound generating part.
+2LFO function oe ous Sine wave LFO. Pitch (PM) and
+amplitude modulation (AM). LFO
+with variable frequency. PMS and |
+AMS control with a separate
+on/off AM control for each |
+operator.
+Multiple sine wave composition 1 sound can be selected out of |
+6 tones.
+Timer function sins vd two types of timer (type A and
+type B).
+Output control eden 9 bits with a built-in D/A
+converter. L and R with an
+on/off switch.
+PCM function wenn The sampling rate is 55.5 kHz.
+[page 4
+12 Block Diagram
+[see the block diagram on page 4]
+[page 5]
+1-3 Termindl Layout Diagram
+[see the layout diagram on page 5] |
+[page 6]
+1-4
+Functions of Terminals
+n .
+This is the input for the master clock.
+3
+————————————————— ree eee: |
+MOL - MOR
+This is an analog output for 2 channels. Its output is
+provided by the source follower.
+DO © D7
+This is an 8 bit bidirectional databus. It works as a
+processor and it is used to exchange data.
+CS - RD - WR - Al - AO
+This serves as a databus controller of DO ~ D7.
+[table]
+1. Address range
+2. Content
+3. This is used to write the register address of the timer
+and for similar purposes.
+4. This is used to write the register address of channels
+1-13,
+8. This is used to write the register data of the timer and
+for similar purposes.
+6. This is used to write the register data of channels 1 -
+3.
+Zs This is used to writ the register address of channels 4 -
+6.
+8. This is used to write the register data of channels 4 -
+6.
+9. This is used to write the status.
+10. Changes DO ~ D7 to high impedance.
+IRQ
+This is an interrupt signal generated by the output from 2
+timers. When the time period for which the timer is programmed is
+exceeded, low level is assumed. Output is provided by open drain.
+IC
+Initializes internal registers. :
+4
+CE —————————————————————————————— 17 ——TEST
+This terminal is used to test the main LSI. Please do not
+connect it to anything.
+GND - AGND
+This is a grounding terminal.
+Vcc - Avec |
+This is a power source terminal for + 5 V.
+[page 7]
+1-5 The Databus Controller
+The designation of the register address and the control over
+the data bus to read/write data is implemented by signals CS, WR,
+RD, and Al. Depending on the status of these signals, description
+of the content of the controllable addresses range and the content
+of the data is as displayed on Table 1.1, and an explanation of the
+functions of the terminals is provided in chapter 1 - 4.
+The YM261 register consists of 2 sets of register banks that
+use jointly addresses $20 - $B6. The bank designation is
+implemented by the bus controller signal Al. This system makes it
+possible to access every register.
+Register allocation with A 1 is as follows:
+When A 1 = "0" When A 1 = "1"
+[Figure 1.1]
+1. FM common part
+Figure 1.1 Allocation of Register Addresses
+Table 1.2 explains the allocation of register addresses with CS,
+WR, RD, AO, and Al in address control mode. .
+5
+_ . :Table 1.2 Read/Write Selection
+[Table 1.2]
+th Mode
+2. Address write mode
+3. Data write mode
+4. Address read mode
+5. Inactive mode.
+A 1 = "x" designates the bank.
+[page 8]
+1) Address Write Mode
+First of all, the register address is designated in order to
+write register data from CPU or to read the data from the
+registers, and after the designation the data is written an it can
+be read. Address designation when the bus controller signal
+<address write mode> is written with address data from DO - D7.
+Addresses that have been designated are retained until the
+next address is designated. Therefore if the same address is
+accesses continuously, the first writing of the address is valid
+only once, after that it is invalid.
+2) Data Write Mode
+After the address has been specified, the bus control signal |
+is changed to <data write mode>, and the data is written to the |
+data bus.
+[figure]
+1x Address
+2. Data
+3. Address
+4. Data
+5. Address
+6. Data
+7. Data
+8. Data
+9. Wl: Time of retention after address write
+10. W2: Time of retention after data write
+6
+EE——————————————————————————————————————————————————————————————————It is necessary to pay careful attention to the data write
+process and to the address write process. One of the requirements
+is a waiting period before switching to the next stage after the
+writing is finished. This is caused by the method used to process
+the data inside the LSI.
+Consequently, you must set the waiting period as required in
+order to input the data correctly to the register.
+Table 1.3 and Table 1.4 show the waiting periods required
+during writing to the register.
+3) Status Read Mode
+Status information which is generated by the status register
+during the <status read mode> provides output of the bus controller
+signal to the data bus.
+4) Inactive Mode
+When CS equals "1", the databus DO ~ D7 switches to high
+impedance.
+[page 9] i
+<Waiting Period During the Writing Mode>
+Table 1.3 After Address Write
+Address Waiting Cycle
+$21 ~ 8Bs 17
+Table 1.4 After Data Write
+Address Waiting Cycle
+$21 ~ $8E 83 ’
+$A) © $B6 47
+7 ]
+EEE ———————————————————————————————————* The cycle number is the cycle number of the master clock ¢ M.
+(page 10]
+1-6 YM2612 Register Map
+A. When ADDRESS is Al = "QO"
+B. When ADDRESS is Al = "1"
+1. LFO
+Data
+KEY-ON/OFF
+DAC Data
+2. FM Parameter
+Channel 1 ~ 3
+3. FM Parameter
+Channel 4 ~ 6 Fs :
+[page 11]
+ie — 7 Status Flag
+[see the figure on page 11]
+[page 12]
+2. FM Sound Source =- Functions
+The YM2612 is an LSI sound source with 4 FM type operators
+that are capable of generating simultaneously 6 tones/6 tone
+colors. Because it uses a system with 4 operators, the quality of
+the FM sound is greatly enhanced, and since the source also ;
+includes a built-in LFO capability, the capability to generate tone
+colors has been dramatically improved. And since it is also |
+provided with a full software compatibility with the YM2203, it is |
+also possible to use tone colors that were created with the ¥YM2203.
+This chapter explains the construction of the operators and
+of each block, with special emphasis on the register capabilities
+of the ¥YM2612.
+.
+Ce ———————————————————————————————isso . Hoes i ar. DRE ATE A
+2.1 Construction of the Registers
+Parameters controlling the operators are located in $21 ~ B6.
+Control over the creation of FM sound source and sound generation
+is implemented by writing appropriate data to each register.
+2 - 1 - 1 Common Registers: $21 ~ $28
+Functions common for all the channels of the sound output are
+located in this block. It contains LFO, a timer, channel allocation
+capabilities, and other components.
+* Test: $21
+This is the test register for YM2612. It is not used for user
+applications.
+* LFO: $22 (See also 2 - 5 - LFO)
+This sets the oscillating frequency determining the speed of
+the LFO and the on/off control of the LFO.
+[page 13]
+* Timer - A: $24, $25
+The timer is a presettable timer containing a timer controller
+that carries out all timer starting and ending operations as well
+as the flag control. It also sends the timer interrupt operations
+to the CPU when IRQ is generated, when at the same time the timer
+flag allocated to D1 and DO of the status (read mode) is set to
+wan,
+The timer A has a discrimination capability of 9 uS ( M = 8
+MHz) of the timer counter, created with 10 bits of $24 and $25.
+Formula {1} explains setting possibilities of timer intervals.
+[see figure]
+tA = 72 * (1024 - NA) / M .... (1)
+NA =: 0 ~ 1023
+M : master clock
+9
+————————————————————————11 1ARE : pe PURER IR il elit a im a
+(Example)
+when M = 8 MHz
+tA (MAX) = 9216 uS
+tA (MIN) = 9 us
+* Timer - B : $26
+The timer B has a discrimination capability of 144 uS ( M =
+8 MHz) of the timer counter, created with 8 bits of $26. Formula
+{2} explains setting possibilities of timer intervals.
+[see figure]
+tB = 1152 * (256 = NB) / M .... (2)
+NB : 0 ~ 255
+M : master clock
+[page 14]
+* Timer Control: $27
+Control is carried out by $27 of the timer controller of the
+timer A and B.
+[figure]
+* LOAD: Controls the start and stop operations of the
+timer.’
+Setting "1" means start.
+Setting "0" means timer stop.
+* ENABLE: Controls the timer clock of the status (read
+mode) .
+When the setting is "1", the timer counter has an
+overflow and at the same time "1" is generated on the
+timer flag. This timer flag also generates the interrupt
+signal on the IRQ terminal.
+When the setting is "0", the flag will not be changed :
+even if the timer counter has an overflow. :
+* RESET: Resets the timer flag.
+When the setting is "1", the timer flag of the status is
+10reset, and at the same the bit itself is cleared and the
+setting is changed to "0".
+* MODE: Sets the mode of channel 3.
+Channel 3 can set the mode by $ 27, "D7" and "Dé".
+D7 D6 Mode Function
+0 0 normal Normal sound generation, same as other CH.
+0 1 CSM Generates composite CSM sound mode, F-Number
+can be set for 4 separate slots. The key on/off
+uses timer A during the CSM mode.
+1 0] effect Same as CSM. It is possible to set an F-Number
+sound separately for each slot.
+rm
+eeereoeoremreer meee tp — eee eee ———
+[page 15]
+* Key on/off: $28
+Keys are assigned for each channel, depending on which channel
+is specified and whether the slot is on or off.
+[figure] ;
+x. D4 ON/OFF of slot 1
+2%. D5 ON/OFF of slot 2
+3%. D6 ON/OFF of slot 3
+4. D7 ON/OFF of slot 4
+8. 0 0 0 Channel 1
+6. 0 0 1 Channel 2
+7. 0 1 0 Channel 3
+8. 1 0 0 Channel 4
+9. 1 0 1 Channel 5 .
+10 1 1 0 Channel 6
+11
+©—————————————————————————————————————————————————e———————————————* Test: $2C
+This is the test register for YM2612. It is not used for user
+applications.
+2 - 1 - 2 D/A Registers: $2A and $2B
+The YM2612 can feed data written from the CPU directly to the
+D/A converter instead of sending it to the FM sound of channels 6.
+The register can utilize this function.
+* DAC Data: $2A
+Provides data planned for D/A conversion. This data should be
+prepared as off-set binary data.
+Bit 0 is LSB and bit 7 is MSB.
+* DAC Select: $2B
+This register is used either to output FM sound to channel 6
+or to select the output of data that was written to register $2A.
+When bit 7 of this register was set to "0", DAC Data is output
+when FM sound was set to "1".
+[page 16] |
+2 = 1 - 3 Channel Registers $30 - $B6
+This register holds the tone color parameters of 3 channels,
+F-Numbers, and other components. $30 - $9E are parameters set for
+the slot units, and $A0 - $B6 are parameters set for the channel
+units.
+The channel selection is controlled by the bus controller
+signal: Al.
+When A 1 = "0", parameter control of CH 1 ~ CH 3.
+When A 1 = "1", parameter control of CH 4 - CH 6.
+Table 2.1 explains the relationship between register addresses and
+channel slots. -
+12
+J————————————————————————————————————————————————————————— ee —————Table 2. 1 The Relationship between Register Addresses
+And Channel Slots
+1. Parameters |
+*1: SA8 ~ SAA and SAC ~ SAE are set registers for the effect
+sound mode of the channel 3, and for the frequency
+(Block, F-Number) and for the composite CSM sound mode.
+They are not used during the normal sound generating
+mode.
+See also 2 - 1 - 1 for details on how to set channel 3
+mode.
+[page 17] |
+2 - 2 Operators ' :
+2.~ 2.= 1 Operators
+The FM sound source can be used to create various tone colors
+by combining multiple operators. However, 1 operator has only a
+limited function enabling to conduct calculations based on the data
+that is written to the registers.
+Operators generate the sine wave by the sine generator based
+on the frequency ‘information and the output level (envelope).
+The block arrangement of the operators is shown on the block :
+diagram below.
+[diagram]
+x. Frequency information A
+2. Envelope information :
+OP: Sine table
+PG: Phase (generator. This is the frequency (phase)
+information generating circuit. It sets the speed with
+which the data of the sine table is read.
+i3
+——————————————————————————————————————————————————————————————————————————————————————EG: Envelope generator. It controls temporary fluctuations
+of the output level and of the sine table output level.
+Specifically, the operator outputs the sine wave when
+frequency information is furnished to PG and envelope information |
+is furnished to EG. On the other hand, since this method can be
+used only to obtain the sine wave, the result is not very
+interesting. For that reason one can also create tone colors that |
+include multiple sound components by connecting multiple operators.
+EE eee ereses————— |
+An explanation of the FM principle ... it is possible to
+create waveforms having composite harmonic sound constructions by |
+modulating the sine wave with the sine wave.
+EE E—————
+Table 2.1 shows the FM block diagram of 2 operators based on the
+~ FM method.
+[page 18]
+The YM2612 creates FM tone colors by connecting 4 operators.
+This method of connecting is called the algorithm method, and it
+is possible to select 8 algorithms.
+See also 2 - 2 - 2 for an explanation of algorithms.
+ei eerie—————————————————————————————————————————eetet
+An explanation of algorithms ... algorithms describe the mode in
+which the operators are connected (method of combining operators). .
+In FM there are 8 types of such combinations with 4 operators. The
+role of each of the operators in creating tone colors is determined
+by the algorithm, that is to say by the parameters that have been
+initially set.
+;
+Letter B in Figure 2.1 stands for the feedback ratio of the
+feedback modulation. This feedback depends on the feedback: of the
+input to the identical output, which causes self-modulation. Since
+this effect is identical with an unlimited number of connected
+operators, harmonic sound constructions result in integral high
+14
+Ce ———————————————————————————————————————————————————————————————- Cv — - - . > bY - - . - - 7 } . al - ph . a“ * J
+frequencies, which makes it possible to create saw-tooth waves and
+other appropriate wave forms, for instance strings-like tone colors
+and other effects. It is possible to think of the feedback
+capability as if it were one mode. (See also 2 - 2 =~ 2 for an
+explanation of algorithms).
+The operators are classified as modulators on the modulating
+side, and they are called carriers on the side with modulated
+output (irrespectively of whether modulation is present or not).
+However, the interpretation of the actual function of the operators
+has not changed, and they can become both modulators and carriers
+depending on the algorithms.
+These names only reflect the fact that when an algorithm has
+been selected, the role of each operator is either to function as
+a carrier or to function as a modulator.
+on Figure 2.1, OP1l is a modulator and OP2 is a carrier.
+The following list of possible initial settings of sound with
+the FM sound source sums up what was explained above.
+or
+————————————————————————————————————
+A. After selecting an algorithms, the role of each operator
+is determined.
+B. Parameters of the PG (phase generator) are set, and the
+output frequency of each operator is determined.
+Cc. The parameters of the EG (envelope generator) are set,
+and the envelope and output level of each operator is
+determined.
+D. Feedback FM is created with tone colors.
+—————————————————————————————————————————
+[figure]
+1, Frequency information
+2. Envelope information
+3. Frequency information
+4. Envelope information
+5 B: self-feedback
+[page 19]
+2 - 2 - 2 Algorithms
+15
+—————————————————————————_——_————————————————————————_————————————— ee ——————————Combinations of operators (connection modes) are called
+algorithms. With an FM method that uses 4 operators, such as the
+YM2612, it is possible to prepare 4 algorithms, and by selecting
+the algorithms, the operators can function as carriers or as
+modulators.
+However, the function of the fourth slot is not related to |
+algorithms, and it must be always set as a carrier.
+Selection of the algorithms is the most important element of
+sound generating with the FM sound source. The basic procedure for
+sound generating is first of all to begin by selecting the most
+suitable tone color for our purpose. After that parameters are set
+for each slot, and the tone color is determined.
+Figure 2.2 shows the algorithm mode. The characteristics of
+individual algorithms are explained below.
+* Characteristics of Individual Algorithms
+1) Serial 4 Set Mode
+4 slots are connected in series and multiple modulation is
+achieved. Because the multiple modulation method is used, a very
+complex multiple sound construction is achieved with the output of
+the final carrier as a result of repeated and continuous
+modulation.
+S4 and S3 create the basic tone colors, while S2 and S1 are
+used to modulate multiple sound components and to add subtle tone
+coloring.
+2) Double Modulation Serial 3 Set Mode
+S3 is modulated by the composite output of S2 and Sl.
+1) By the same token, S4 and S3 create the basic tone color, and
+a detailed sound composition is created by setting the parameters
+of S2 and S1.
+3) Double Modulation Mode (1)
+S4 is modulated by 2 series of modulators. The basic tone
+color is created by S1 and S4, while S2 and D3 adds a natural
+quality to the tone color.
+4) Double Modulation Mode (2)
+3) The double modulation mode is quite similar to the tone
+described under 3), but since no self-feedback is generated by S3,
+a flute-like sound, suitable for the sound of wind instruments, is
+created. S2 and S1 create a noise component.
+16
+CC ————————————————————————————————————————————Since 1) ~ 4) represent 1 carrier, they create a single tone
+color system, while they also resemble the tone color of solo
+musical instruments with multiple and composite sound components.
+5) Serial 2 Set - 2 Parallel Mode |
+This is an algorithm with 2 serial constructions of 2
+operators. This mode is not particularly suitable for many tone
+colors with multiple components, but since creating the sound is
+relatively simple, it is possible to create 2 types of the tone
+color, which is why this mode can be used to develop a sound that
+will be characterized by a wide range.
+[page 20]
+6) Common Modulation - 3 Parallel Mode
+The common modulator S1 modulates three carriers, namely S2,
+S3, and S4. :
+7) Serial 2 Set + 2 Sine Mode
+This creates a composite output of 2 sine waves with 2
+operators FM.
+8) 4 Parallel - Sine Wave Composite Mode
+A composite output with 4 sine waves. is obtained in this mode.
+However, with S1 it is possible to create distorted sound when S1
+generates a feedback.
+The carriers are used with multiple algorithms as a means to
+determine the sound quality by those parameters of the generated
+sound that relate to the frequency information of each carrier.
+To give an example, when the algorithm is "7", since multiple
+values of each parameter will be different, it is possible to
+achieve a coupler effect, resulting in an organ-like sound quality.
+In addition, it is also possible to set the detune value to shift
+somewhat the pitch in order to create a so called coarse (or
+detuned) effect of the sound quality.
+(page 21]
+i. 0 Serial 4 Set Mode .
+2. 1 Double Modulation Serial 3 Set Mode
+3. 2 Double Modulation Mode (1)
+4. 3 Double Modulation Mode (2)
+17
+—————————————————————————————————————————————————reeeeS ———— ee5. 4 Serial 2 Set - 2 Parallel Mode
+6. 5 Common Modulation 3 Parallel Mode
+7. 6 Serial 2 Set + 2 Sine Mode
+8. 7 4 Parallel Sine Composite Mode
+9. M: Modulator
+10. C: Carrier
+11. Figure 2.2 Algorithms
+[page 22]
+2 - 2 - 3 Feedback
+The first slot of each channel contains the self-feedback
+function. The feedback has a function of self-modulation, since the
+operator can be used to return to the input of the modulated signal
+of its own output. This is expressed as the feedback ratio B, and
+it can be set in 8 steps from 0 - 7.
+The feedback is created in an identical mode by serial
+connection of multiple operators that are set to the same
+frequency. In addition, this effect creates a multiple sound
+construction with integral distribution that is similar to the high
+frequency element, that is to say a high modulation spectrum that
+resembles a saw-tooth wave, which is suitable to generate the tone
+colors that are characteristic for string instruments, a deep level
+of modulation that is suitable for noise components, and for
+similar purposes.
+[figure]
+* FB/Algorithm: $BO - ~ B2
+This is a register that sets the degree of modulation for
+self-feedback and the algorithms.
+[figure]
+Table 2.2 shows the degree of modulation for a feedback.
+Figure 2.2 The Degree of Modulation for Self-Feedback
+1. Degree of modulation
+(page 23]
+2 - 3 PG (Phase Generator)
+The output frequency of the operator, (the speed with which
+18
+CC ——————————————the furnished phase is read according to the OP sine table), is
+determined by the frequency (phase) information generated by the
+PG. In other words, the operator can generate sound by any output
+frequency by increasing or decreasing the phase value.
+2 - 3 - 1 The F-Number and Block
+The tones of the musical scale consist of the tones of one
+octave together with a combination of octaves. Therefore the tones
+within 1 octave are created by the F-Number and when the Block is
+used to set the octave information, it is possible to create in a
+simple manner the musical scale of an 8-octave.
+The value of the F-number within 1 octave, which is determined
+by the master clock and how the frequency required for the sound
+level is set, can be calculated according to the following formula
+below. :
+: 4
+F-Number = (144 x f note x 2% / mM) , 2%
+where F note: the frequency of the generated sound
+¢ M: the master clock
+B: block data
+(Example)
+When M = 8 MHz, A4 (440 Hz) F-Number is required.
+F-Number (A4) = (144 x 440 x 2% sg x 10%) , 2%
+= 1038.1
+* F Number/Block: SAO ~ $A2 / S$SA4 ~ SA6
+This is the register where the F-Number and the block data is
+set. It contains the total of the F-Number for lower 8 bits / upper
+3 bits, which is 11 bits, and 3 bits of the Block. This data
+function as data that is used jointly by 4 operators within the
+channel.
+[figure]
+Setting of the F-Number/Block data must be always done according
+to the following procedure:
+(1) Block/F - Num2 data write: $A4 ~ $A6
+(2) F-Numl data write: SAO ~ A2
+19
+——————————————————————————————————————————————————————— TTT_—
+:
+3
+|
+[page 24] |
+2 - 3 - 2 Examples of Setting the F-Number Table
+¢ M = 8 MHz, octave: 4 (c4® ~ C5), A4 = 440 Hz.
+[figure]
+1. Note
+2. Sound level (Hz)
+3. F-Number
+4. Division
+2 - 3 - 3 Creating Key Codes with the F-Number
+The Key-Scale function is one of the functions of the envelope
+generator parameters. The Key-Scale makes it possible to provide
+scaling that modifies the envelope rate (time) to correspond to the
+sound level at which the sound is generated.
+(See also EG in 2 - 4).
+Divisions within 1 octave that are required during key scaling
+use the F-Number value, and this division data is called the Key
+Code.
+There are 4 divisions in 1 octave which are counted from the
+upper 4 bits (F11 ~ F8) of the F-Number data.
+* Frequency divisions (N4 and N5) within 1 octave.
+N 4 = F1l1
+N3=F11 . (F10 + F9 + F8) + Fl1 . F10 . F9 . F8
+In addition, the Block Data consists of 3 bits, and in the
+entire tone range of 8 octave the Key Code consist of 32 steps.
+The following is an explanation of the concept called Detune,
+which employs frequency divisions using this Key Code.
+[page 25]
+2 - 3 - 4 Multiple
+The term multiple represents a parameter setting the
+multiplying factor of the frequency information formed by the F-
+Number. Table 2.3 shows the setting possibilities of the
+multiplying factor.
+20
+EE ——————————————————————————————————————————————————————————————————————— ee ———* Detune
+Detune is a parameter that assigns the frequency information
+formed by the F-Number as well as a subtle shift of the frequency
+to each slot unit. In addition to that, Detune is also the value
+corresponding to the information about every frequency according
+to the Key Code obtained from the F-Number.
+[figure]
+Table 2.3 Multiplication Factor with Multiple
+1. Multiplication factor
+Table 2.4 Detune
+1. * D6 is the sine bit.
+[page 26] :
+2 - 4 EG (Envelope Generator)
+EG is a circuit generating the volume of sound, which includes
+both increasing and decreasing the sound volume, as well as
+generating momentary changes of the tone color.
+EG contains an output control circuit which determines the
+level of the envelope generator and generates the effect of the
+envelope generator. Envelope information which is required to
+activate EG is set by each operator through EG parameters that are
+located in the registers.
+2 - 4 - 1 Envelope Generator
+The envelope generator generates the envelope that forms
+temporary modifications of the sound. The envelope has four rates,
+namely attack, decay, sustain, and release, and it is also
+displayed through the sustain level.
+21
+a stFigure 2.3 shows an envelope waveform.
+[figure]
+1. Level
+2. Time
+3. * The envelope waveform is modified during the attack time
+when it forms an exponential function. In addition, it changes to
+a straight line during the rate time.
+Figure 2.3 Envelope Waveform and Each Parameter
+* AR (Attack Rate): $50 $5E
+The attack rate is the speed attained from the Key-on position
+to the maximum level, and the parameter that is used to determine
+this rate is called AR. The setting is 5 bits and 32 steps, and the
+bigger the AR the faster is the rising speed. In addition, when "0"
+is selected, the attack rate is infinitely great, and modulation
+of envelope can not be achieved so as not to activate EG.
+[figure]
+1. * See following items for an explanation of KS.
+* DR (Decay Rate): $60 ~ $6E
+The decay rate is the speed of the decrease from the maximum
+level to the sustain level, and the parameter that is used to
+determine this rate is called DR. The setting is 5 bits and 32
+steps, and the bigger the DR the faster is the decrease of the
+speed. In addition, when "0" is selected, the decay rate is
+infinitely great and continuous sound on the maximum level is
+attained.
+[figure]
+1. x See 2 - 5 LFO for an explanation of AMON.
+[page 27] |
+* SL (Sustain Level); $80 - $8E
+The sustain level is the level (decreasing volume) from the
+decay rate to the point of the changeover of the sustain level, and
+the parameter that is used to determine this level is called SL.
+22The setting is 4 bits and 16 steps, and the greater the SL, the
+greater is the amount of the decrease. When "" is selected, the
+amount of the decrease is "0", and it becomes impossible to obtain
+the effect of decreasing through decay. Table 2.5 explains the
+arrangement of the bits.
+[figure]
+1. * When D7 ~ D4 are all "1" (15), 93 dB will be selected.
+* SR (Sustain Rate): $70 ~ $7E
+The sustain rate is the speed of the decrease from the sustain
+level, and the parameter that is used to determine this speed is
+called SR. The setting is 5 bits and 32 steps, and the greater the
+SR the faster the decrease. In addition, when "0" is selected, the
+sustain rate is continuous.
+[figure]
+* RR (Release Rate): $80 ~ $8E
+The release rate is the speed of the decrease after Key-off,
+and the parameter that is used to determine this rate is called RR.
+The setting is 4 bits and 16 steps, and the greater the RR the
+faster the decrease.
+The operator envelope is created by setting aforementioned
+parameters A., D., S., and R. However, through these parameters it
+is only possible to obtain effects which are not connected with the
+output frequency .of the operator, which is usually supplied to the
+operator with the same rate, and the tone is sometime unnatural.
+That is why each rate is modulated to correspond to the sound
+level of each rate by using the F-Number / Block data. This
+function is called key scaling
+* KS (Key-Scale): $50 ~ S$5E
+The key scale is a function that enables modulation through
+the sound level during the envelope period. In other words, the
+higher the tone, the shorter becomes each rate. A possible setting
+is 2 bits and 4 steps, with 0 no effect is obtained, and the time
+difference is greatest when 3 is selected.
+Table 2. 6 shows the key scaling values through KS. |
+23
++ ——————————————————————————————— eee[page 28]
+Each rate of the envelope generator is ultimately determined .
+by the data of A., D., S., and R. parameter settings, and by the
+key-scaling values. The values are shown below.
+Rate = @ R + Rks ; when R = 0, Rate = 0
+* R is the set value for each parameter of D., S., and R.
+However, for RR (Release Rate) R is (set value x 2 + 1)
+* Rks is the key scaling value.
+* As the maximum rate is 63, even if the value of the result of the
+calculations is greater than 63, the rate is always 63.
+Table 2.6 Rate Key Scaling
+[Table 2.6]
+[page 29]
+2 - 4 - 2 SSG-type Envelope Control
+The envelope of the envelope generator can be controlled by
+using a previously reset SSG-type envelope. The SSG-type Envelope
+has the same waveform as the envelope seen in SSG sound source, and
+it is possible to add modulation of the envelope that can not be
+obtained simply by setting the EG parameters. Figure 2.4 explains
+the envelope modes.
+All the EG parameters when this envelope is used are listed
+below.
+(1) The setting of the AR data is should be specified as "$1F".
+(2) Modulation of the envelop in the key-on mode is
+determined by level settings of each rate of DR and SR
+and by SL.
+(3) RR works just like a normal mode, the settings of the
+decrease period after Key-off is selected.
+* SSG - EG : $90 ~ 9E
+[figure] N
+Table 2.4 SSG-type envelope
+24
+———————————————————————————————————————————————————————————————————————————————————————[page 30]
+2-4-3 | |
+The level of the envelope created with the envelope generator
+is set by an output control circuit. It determines the output level
+of the operator, its timing range is 96 dB, and its discrimination
+can be set to 0.75 dB.
+It should be emphasized in this context that the output level
+is shown by the amount of decrease. In other words, the amount of
+the decrease is set when we take as the maximum value of the output
+of the operator at 0 DB.
+* TL (Total Level) : $40 ~ $4E
+The setting of the output level is done with the total level.
+The position of each bit reflected in the amount of decrease.
+Consequently, "00" is selected with 0dB (level max), and "7F" will
+be the amount of decrease of 96 dB (level min).
+However, since the ¥YM2612 has a built-in D/A converter with
+9 bits, the real analog sound output corresponds to 54 dB.
+Consequently, when we compare this output to OPN, the resulting
+analog sound output is ultimately sometime created as an overflow
+or underflow even if totally identical parameters are set.
+[figure]
+[figure]
+Figure 2.8 The Position of Each TL bit
+1 The amount of decrease (dB)
+[page 31]
+2 -.5 LFO: Low Frequency Oscillator
+LFO modifies the operators with the output of the built-in low
+frequency oscillator and thus provides a periodic function with
+respect to the sound. Since the LFO waveform of the YM2612 is a
+sine wave, modulation control is done through 5 types of
+parameters.
+* LFO FREQ.: $22 =
+This sets the oscillation frequency determining the speed of |
+the LFO and the on/off control of the LFO.
+25
+———————————————————————————_——_————————————————[figure]
+~ When D3: "1", LFO is on.
+When D2 ~ DO: Setting of the oscillation frequency.
+[figure]
+* PMS (Phase Modulation Sensitivity): $B4 - $B6
+LFO is added to (modulated by) the frequency (phase)
+information that was set by the F-Number/Block, which is how one
+can periodically modulate the sound level. PMS is a parameter that
+sets the depth of the modulation and the degree of phase modulation
+to the channel units.
+* AMS (Amplitude Modulation Sensitivity)
+:$B4 ~ B6
+The output level of the operator can be periodically modulated
+by adding LFO to the Total Level. AMS is a parameter that sets the
+depth of the modulation and the degree of amplitude modulation to
+the channel units.
+The effect of the amplitude modulation on the sound that is
+caused by the LFO depends on the role of the operators. In other
+words, when the carrier was modulated, the volume of sound is
+modified, and the tone color is modified by the modulator.
+[figure]
+1, The degree of modulation (cent)
+2 The degree of modulation (dB)
+[page 32]
+* AMON: $60 ~ S$6E
+This is a switch the performs the on/off operation for
+amplitude modulation for each slot. The switch is on when "1" is
+selected.
+[figure]
+The parameters described above are used for setting .0of the
+LFO.
+26
+oe ————————————————————————— £———————2 = 7 = 2 Output Selection
+The YM2612 provides analog output of two channels called MOL
+and MOR, and it can distribute the FM sound of 6 channels, or the
+FM sound + 1 PCM of 5 channels both to the MOL and the MOR.
+* L/R: $B4 ~ $ B6 "D7 and Dé" |
+When "1" is selected, this function is ON and the output is
+provided to the appropriate channel.
+on the other hand, some sound will be heard even if "O" has
+been specified, depending on the set tone color parameters and the
+total sound level.
+[page 34]
+3. Electric Characteristics
+3-1 Absolute Maximum Rating
+Item Rated Value Unit
+Terminal voltage - 0.3 ~ 7.0 Vv
+Ambient temperature of
+operational environment 0 - 70 Be
+Storage temperature - 50 ~ 125 °C
+3-2 Conditions Recommended for Operation
+Item Symbol Minimum Standard Maximum Unit
+Voltage of the veo 4.75 5.0 5.25 \%
+power source GND 0 - Vv
+: |
+28
+ee—————— eee[page 35]
+3-3 Direct Current Characteristics
+(Ambient Temperature of the Operational Environment is
+T,=0 ~ 70 °C)
+l. Item
+2. Symbol
+3. Conditions
+4. Minimum
+5 Standard
+6. Maximum
+7. Unit
+3. Input high level voltage
+9. Total input
+10. Input low level voltage
+11. Total input
+:
+12. Clock input high level voltage
+13. Clock input low level voltage ;
+14. Input leak current
+15. Three state input current (off state)
+16. Output high level voltage
+17. Output low level voltage
+18. Output leak current (off state)
+19. Analog output voltage
+20. Maximum sound volume
+21. Power source current
+22. Pull up resistance .
+23. Input capacity
+24. Total input
+25. Output capacity
+26. Total output
+[page 36]
+3-14 Alternating Current Characteristics
+(Ambient Temperature of the Operational Environment is
+T, = 0 ~ 70 °C)
+1. Item :
+20s Symbol
+3. Conditions
+4. Minimum
+5. Standard .
+5, Maximum
+i Unit
+8. Input clock frequency
+29 |
+——————9. Input clock duty
+10. Input clock rising time
+11. Input clock falling time
+12. Address setup time
+13. Address hold time
+14. Chip select write width
+15. Write pulse width
+16. Write data setup time
+17. Write data hold time
+18. Chip select read width
+19. Read pulse width
+20. Read data access time
+21. Read data hold time
+22. (Figure 3 - 1)
+23. (Figure 3 - 1)
+24. (Figure 3 - 1)
+25. (Figure 3 - 2, 3)
+26. (FIgure 3 - 2, 3)
+27. (Figure 3 =- 2)
+28. (Figure 3 - 2)
+29. (Figure 3 - 2)
+30. (Figure 3 =- 2)
+31. (Figure 3 - 3) :
+32. (Figure 3 - 3) |
+33. (Figure 3 - 3) C= 100 pF
+34. * Reset
+35. Item
+36. Symbol .
+37. Conditions
+38. Minimum
+39. Standard
+40. Maximum *
+41... Unit
+42. Reset pulse width
+43. (Figure 3 - 4)
+44. Cycle
+45, 3 - 5 DAC Characteristics
+46. Item
+47. Symbol
+48. Conditions ;
+49. Minimum
+50. Standard
+51. Maximum
+52. Unit . |
+53. Maximum output amplitude
+54. Discrimination
+30
+EE ———————————————————————————ee ee —————————————————————————————————————[page 37]
+:. The standard of the setting on the timing diagram is VH = 2.0
+Vv, VL = 0.8 V.
+2. Figure 3 - 1 Clock timing
+3. (Note)
+4. Tcsw, Tww, Twds, and Twdh have a high level of CS and WR as
+a standard.
+5. Figure 3 - 2 Write Timing
+6. (Note)
+qr Tacc have a LOW level of either CS or RD as a standard. |
+8. Tcsr, Trw, Trdh have a HIGH level of either CS or RD as a
+~ standard.
+9. Figure 3 - 3 Read Timing
+[page 38] :
+1. Figure 3 - 4 Reset - Pulse Width
+31
+I ———| SEGA
+SEGA OF AMERICA, INC.
+Consumer Products Division
+| GENESIS TECHNICAL BULLETIN #11
+TO! Developers and Third Parties
+From: Mac Senour, Technical Support ne
+: Date: 9/9/91 :
+v Re: Problems during sound access
+i; Sound output stops during a game.
+; Problem:
+The busy flag was read in the FM sound generator YM2616
+like this (address 4001h)
+(cs,RD,WR,Al,A0) = (0,0,1,0,1)
+: However, in the case of the YM2612, it's output is not
+regulated according to the conditions set above. This results in
+: the device being read as "not busy" and as a consequence, ends up
+" outputing sound.
+; Piy:
+% : When the FM sound generator's busy flag is read, do not
+oh access anything else other than:
+o (A1,A0) = (0,0) (address 4000h)
+130 Shoreline Drive, Redwood City, CA 94065 + (415) 508-2800 « FAX (415) 802-1448
+| _—eee————— Amer.
+r= TM
+| SEGA
+SEGA OF AMERICA, INC.
+Consumer Products Division
+GENESIS TECHNICAL BULLETIN #12
+To: Developers and Third Parties
+From: Mac Senour, Technical Support Whe ’
+: Date: 9/9/91
+Re: Problems with repeated resets
+° The software seems to go out of control when resets are
+repeated.
+The Problem: -
+When the reset occurs the CPU is reset, however the VDP
+is not. When the reset occurs during at DMA the VDP continues the
+DMA. The VDP is accessed right after the reset. If this is done
+while the VDP is executing a DMA then this access is ineffective.
+The Fix:
+Before accessing the VDP after the initialization program
+(ICD_BLK4), check the DMA BUSY status register. If a DMA is being
+executed, do not attempt to access the VDP.
+If the problem persists, ensure that you are not executing a
+DMA right after a reset.
+130 Shoreline Drive, Redwood City, CA 94065 » (415) 508-2800 » FAX (415) 802-1448i
+= TM
+| SEGA
+SEGA OF AMERICA, INC.
+: Consumer Products Division
+GENESIS TECHNICAL BULLETIN #13
+To: Developers and Third Parties
+: From: Mac Senour, Technical Support Ve
+Date: 9/9/91
+Re: Corrections to the Genesis Software Manual
+When discussing VRAM, CRAM and VSRAM access, the manual states
+; in pages 22-27 that byte access is possible. This is incorrect.
+; Access is limited to word or long word.
+| on page 77 it implies that the 68000 may set the bank
+bi switches. The bank switches MUST be set by the Z80.
+These changes affect version 1.0 of the manual, later versions
+¥; will reflect this correction.
+130 Shoreline Drive, Redwood City, CA 94065 « (415) 508-2800 * FAX (415) 802-1448
+A —eeeme———————————SEGA
+SEGA OF AMERICA, INC.
+Consumer Products Division |
+5 GENESIS TECHNICAL BULLETIN #14
+To: " Developers and Third Parties A
+2 From: Mac Senour, Technical Support he
+. : Date: 9/5/91 -
+1 Re: ROM splitting
+4 As we all know Genesis products must be split into 128k odd &
+ty even pieces. Sega expects the ROM images to be in the following
+“3 format:
+BE 0:Even | 1:0dd
+i 2:Even 3:0d4d
+i For larger products, continue the above pattern. We would
+pr appreciate it if all products would conform to this method of
+A splitting. Please request the utility to split ROMs, M2B or
+* Split4, if your current tool can't output files in this manner.
+: 130 Shoreline Drive, Redwood City, CA 94065 « (415) 508-2800 ¢ FAX (415) 802-1448= w
+gh A
+ga &
+2
+p21 > a
+= oN. 2
+a 8g ©
+| B di 0
+©
+oO
+\4 le
+Y | 2k i
+2d £8
+on <8
+f=
+::
+.
+AN
+= [5
+¢N 0 |
+1) o |
+= 0 |
+LO 0 |
+<5 } = 0 |
+) Q |
+3 ; |
+(= ¢ 0 |
+10 o | |
+PL g 5) |
+T oe |
+[o] = |
+yn
+0
+" 0
+; Po)
+Yop
+0 |

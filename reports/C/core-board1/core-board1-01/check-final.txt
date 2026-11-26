@@ -1,0 +1,6 @@
+pit8253-device rc=0 TOTAL entries 1, items 797, open 0, faults 0
+pit8253 rc=0 TOTAL entries 2, items 905, open 0, faults 0
+pic8259-device rc=0 TOTAL entries 1, items 616, open 0, faults 0
+pic8259 rc=0 TOTAL entries 4, items 362, open 0, faults 0
+pic8259-commands rc=0 TOTAL entries 12, items 405, open 0, faults 0
+final-check rc=0

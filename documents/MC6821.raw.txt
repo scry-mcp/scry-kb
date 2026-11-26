@@ -1,0 +1,812 @@
+PERIPHERAL INTERFACE ADAPTER (PIA)
+The MC6821 Peripheral Interface Adapter provides the universal
+means of interfacing peripheral equipment to the M6800 family of
+microprocessors. This device is capable of interfacing the MPU to
+peripherals through two 8-bit bidirectional peripheral data buses and
+four control lines. No external logic is required for interfacing to most
+peripheral devices.
+The functional configuration of the PIA is programmed by the MPU
+during system initialization. Each of the peripheral data lines can be pro-
+grammed to act as an input or output, and each of the four con-
+trol/interrupt lines may be programmed for one of several control
+modes. This allows a high degree of flexibility in the overall operation of
+the interface.
+• 8-Bit Bidirectional Data Bus for Communication with the
+MPU
+• Two Bidirectional 8-Bit Buses for Interface to Peripherals
+• Two Programmable Control Registers
+• Two Programmable Data Direction Registers
+• Four Individually-Controlled Interrupt Input Lines; Two
+Usable as Peripheral Control Outputs
+• Handshake Control Logic for Input and Output Peripheral
+Operation
+• High-Impedance Three-State and Direct Transistor Drive
+Peripheral Lines
+• Program Controlled Interrupt and Interrupt Disable Capability
+• CMOS Drive Capability on Side A Peripheral Lines
+• Two TTL Drive Capability on All A and B Side Buffers
+• TTL-Compatible
+• Static Operation
+ORDERING INFORMATION
+Frequency
+Package Type {MHz) Temperature Order Number
+Ceramic 1.0 0°C to 70°C MC6821 L
+L Suffix 1.0 - 40°C to 85°C MC6821CL
+1.5 ooc to 70°C MC68A21L
+1.5 - 40°C to 85°C MC68A21CL
+2.0 ooc to 70°C MC68B21 L
+Cerdip 1.0 ooc to 70°C MC6821S
+S Suffix 1.0 - 40°C to 85°C MC6821CS
+1.5 ooc to 70°C MC68A21S
+1.5 -40°C to 85°C MC68A21CS
+2.0 0°C to 70°C MC68B21S
+Plastic 1.0 ooc to 70°C MC6821 P
+P Suffix 1.0 -40°C to85°C MC6821CP
+1.5 0°C to 70°C MC68A21P
+1.5 - 40°C to 85°C MC68A21CP
+2.0 ooc to 70°C MC68B21 P
+MC6821
+MOS
+{N-CHANNEL, SILICON-GATE,
+DEPLETION LOAD)
+PERIPHERAL INTERFACE
+ADAPTER
+L SUFFIX
+CERAMIC PACKAGE
+CASE 715
+P SUFFIX
+PLASTIC PACKAGE
+CASE 711
+PIN ASSIGNMENT
+CA1
+CA2
+PA1 IROA
+IROB
+PA3 RSO
+PA4 RS1
+RESET
+PA6 DO
+PA7 01
+PBO 02
+03
+PB2 04
+PB3 05
+PB4 06
+PB5 07
+PB6 E
+PB7 CS1
+CB1 CS2
+CB2 cso
+Vee R/W
+©MOTOROLA INC., 1983 DS9435-R3MC6821
+MAXIMUM RATINGS
+Characteristics Symbol Value Unit
+Supply Voltage Vee -0.3 to + 7.0 v
+Input Voltage Vin -0.3 to + 7.0 v
+Operating Temperature Range TL to TH
+MC6821 I MC68A21 I MC68821 TA 0 to 70 oc
+MC6821C, MC68A21C -40 to +85
+Storage Temperature Range Tstg -55 to + 150 oc
+THERMAL CHARACTERISTICS
+Characteristic Symbol Value Unit
+Thermal Resistance
+Ceramic
+OJA
+50
+°C/W
+Plastic 100
+Cerdip 60
+POWER CONSIDERATIONS
+The average chip-junction temperature, TJ, in °C can be obtained from:
+TJ=TA+(Po•liJA)
+Where:
+TA= Ambient Temperature, °C
+liJA= Package Thermal Resistance, Junction-to-Ambient, °C/W
+Po= PINT+ PPORT
+PINT= Icc x Vee. Watts - Chip Internal Power
+PpQRT= Port Power Dissipation, Watts - User Determined
+This device contains circuitry to protect the
+inputs against damage due to high static
+voltages or electric fields; however, it is ad-
+vised that normal precautions be taken to
+avoid applications of any voltage higher than
+maximum rated voltages to this high-
+impedance circuit. For proper operation it is
+recommended that Vin and Vout be con-
+strained to the range GNDs(Vin or
+Voutl :S VCC.
+Unused inputs must always be tied to an
+appropriate logic voltage level (e.g., either
+GND or Vccl.
+(1)
+For most applications PpQRT..C PiNT and can be neglected. PPORT may become significant if the device is configured to
+drive Darlington bases or sink LED loads.
+An approximate relationship between Po and TJ (if PpQRT is neglected) is:
+Po= K+ (TJ + 273°C) (2)
+Solving equations 1 and 2 for K gives:
+K= Po•(TA+ 273°C) + 8JA•Po2 (3)
+Where K is a constant pertaining to the particular part. K can be determined from equation 3 by measuring Po (at equilibrium)
+for a known TA. Using this value of K the values of Po and TJ can be obtained by solving equations (1) and (2) iteratively for any
+value ofTA·
+DC ELECTRICAL CHARACTERISTICS 1Vcc=5.0 Vdc ±5%, Vss=O, TA=TL to TH unless otherwise noted).
+I Characteristic ISymbol I Min I Typ Max Unit
+BUS CONTROL INPUTS (R/W, Enable, RESET, RSO, RS1, CSO, CS1, CS2)
+Input High Voltage viH vss + 2.0 - Vee v
+Input Low Voltage viL Vss-0.3 - Vss+o.a v
+Input Leakage Current (Vin = 0 to 5.25 Vl lin - 1.0 2.5 p.A
+Capacitance (Vjn =0, TA = 25°C, f= 1.0 MHz) Cin - - 7.5 pF
+INTERRUPT OUTPUTS (IROA, IRQB)
+Output Low Voltage (ILoad= 1.6 mAl VoL - - Vss+0.4 v
+Hi-Z Output Leakage Current loz - 1.0 10 p.A
+Capacitance (Vin=O, TA=25°C, f=1.0 MHz) Cout - - 5.0 pF
+DATA BUS (00-07)
+Input High Voltage VIH Vss+2.o - Vee v
+Input Low Voltage v,L Vss -0.3 - Vss+o.a v
+Hi-Z Input Leakage Current (Vjn=0.4 to 2.4 Vl 11z - 2.0 10 p.A
+Output High Voltage (!Load=- 205 p.A) I
+VoH Vss + 2.4 - I - v l I
+Output Low Voltage (ILoad= 1.6 mAl VoL - - vss+0.4 v
+Capacitance (Vin=O, TA=25°C, f=1.0 MHz) Cin - - 12.5 pF
+..________@ MOTOROLA Semiconductor Products Inc.
+2
+I
+l
+l
+!
+I
+IDC ELECTRICAL CHARACTERISTICS (Continued)
+I Characteristic ISymbol Min Typ Max Unit
+PERIPHERAL BUS (PAO-PA7, PBO-PB7, CAl, CA2, CB1, CB2)
+Input Leakage Current R/W, RESET, RSO, RS1, CSO, CS1, CS2, CA1,
+lin - 1.0 2.5 p.A
+(Vin = 0 to 5.25 Vl CB1, Enable
+Hi-Z Input Leakage Current (Vin=0.4 to 2.4 Vl PBO-PB7, CB2 11z - 2.0 10 p.A
+Input High Current (VIH = 2.4 Vl PAO-PA7, CA2 IIH -200 -400 - p.A
+Darlington Drive Current (Vo = 1.5 Vl PBO-PB7, CB2 IOH -1.0 - -10 mA
+Input Low Current (VIL= 0.4 Vl PAO-PA7, CA2 IlL - -1.3 -2.4 mA
+Output High Voltage
+(ILoad= -200p.Al PAO-PA7, PBO-PB7, CA2, CB2 VOH Vss + 2.4 - - v
+(ILoad= -10p.Al PAO-PA7, CA2 Vcc-1.0 - -
+Output Low Voltage (1Load=3.2 mAl VoL - - Vss+0.4 v
+Capacitance (Vin=O, TA=25°C, f=1.0 MHzl Cin - - 10 pF
+POWER REQUIREMENTS
+Internal Power Dissipation (Measured at TL = 0°C)
+BUS TIMING CHARACTERISTICS (See Notes 1 and 2l
+Ident.
+Characteristic Symbol
+MC6821 MC68A21 MC68B21
+Unit
+Number Min Max Min Max Min Max
+1 Cycle Time tcyc 1.0 10 0.67 10 0.5 10 JLS
+2 Pulse Width, E Low PWEL 430 - 280 - 210 - ns
+3 Pulse Width, E High PWEH 450 - 280 - 220 - ns
+4 Clock Rise and Fall Time tr, tf - 25 - 25 - 20 ns
+9 Address Hold Time tAH 10 - 10 - 10 - ns
+13 Address Setup Time Before E tAs 80 - 60 - 40 - ns
+14 Chip Select Setup Time Before E tcs 80 - 60 - 40 - ns
+15 Chip Select Hold Time tcH 10 - 10 - 10 - ns
+18 Read Data Hold Time tDHR 20 50" 20 50" 20 50" ns
+21 Write Data Hold Time tDHW 10 - 10 - 10 - ns
+30 Output Data Delay Time tDDR - 290 - 180 - 150 ns
+31 Input Data Setup Time tDsw 165 - 80 - 60 - ns
+"The data bus output buffers are no longer sourcing or sinking qment by tDHRmax (High Impedance).
+FIGURE 1 - BUS TIMING
+E
+R/W,Address--~~~~rT~,-~~--------~T:~~--~~---------------------------------4~~~~
+(Non-Muxed)
+----~~~~~~~~--------~~~----~4----------------------------------+~~~~
+Read Data ---+--L
+Non-Muxed D-----------------------------------------------~~--~1
+~----~~------~~--~
+Write Data ___....;...__"!IlL
+MPU Write Data Non-Muxed
+Non-Muxed D-----------------------------------------------~~--~1
+Notes:
+1. Voltage levels shown are VL;5;0.4 V, VH~2.4 V, unless otherwise specified.
+2. Measurement points shown are 0.8 V and 2.0 V, unless otherwise specified.
+._________@ MOTOROLA Semiconductor Products Inc.
+1*The RESET line must be high a minimum of 1.0 p,s before addressing the PIA.
+FIGURE 2- BUS TIMING TEST LOADS
+(00-07)
+5.0 v
+RL=2.4k0
+Test Point o--..-.---tt"iil..,.t-~ MMD6150
+,.... ~r or Equiv.
+C ;;::::;: • R
+130 pF • 11.7 kO
+-'""
+~t MMD7000
+.,, or Equiv.
+-I-
+*
+FIGURE 4- CMOS EQUIVALENT
+TEST LOAD
+(PAO-PA7, CA21
+FIGURE 3 - TTL EQUIVALENT
+TEST LOAD
+(PAO-PA7, PBO-PB7, CA2, CB2)
+~ 5.0 v
+Test Point o-~-t---+--
+1
+- 1
+-+',.~.....__.. MM06150
+V
+1
+1
+""" ., ' or Equiv.
+'-
+c ;;:f:: R _,,
+-'1- MMD7000
+,, or Equiv.
+1-
+* C=30 pF, R=12 k
+FIGURE 5- NMOS EQUIVALENT
+TEST LOAD
+(IRQ Only)
+5.0 v
+c;>
+~ 1.5 kO
+Test Point o--_.
+100 pF I
+......_______@ MOTOROLA Semiconductor Products Inc.
+4FIGURE 6- PERIPHERAL DATA SETUP AND HOLD TIMES
+(Read Mode)
+PAO-PA7 1 PBQ-PB7
+-----J tpos
+Enable
+FIGURE 8 - CA2 DELAY TIME
+(Read Mode; CRA-5= 1, CRA-3= CRA-4= 0)
+Enable
+CA1-------+------f
+1
+qJ~ CA2 ( I ' )
+FIGURE 10- PERIPHERAL DATA AND CB2 DELAY TIMES
+(Write Mode; CRB-5= CRB-3= 1, CRB-4= 0)
+Enable
+PBO-PB7
+cs2*
+*cs2 goes low as a result of the
+positive transition of Enable.
+FIGURE 12 - CB2 DELAY TIME
+(Write Mode; CRB-5=1, CRB-3=CRB-4=0)
+• Assumes part was deselected during
+any previous E pulse.
+Enable
+CA2
+FIGURE 7 - CA2 DELAY TIME
+(Read Mode; CRA-5= CRA3= 1, CRA-4= 0)
+tcA
+2
+Ji=PWcT~tAst'
+• Assumes part was deselected during
+the previous E pulse.
+FIGURE 9- PERIPHERAL CMOS DATA DELAY TIMES
+(Write Mode; CRA-5= CRA-3= 1, CRA-4= 0)
+Enable
+PAO-PA7,
+CA2
+FIGURE 11 - CB2 DELAY TIME
+(Write Mode; CRB-5= CRB-3= 1, CRB-4=0)
+Enab--.-.Jie ~~ \ A
+~\E'CB2 ~ t-'RS1'
+----~ PWcT=n C82 ~~
+*Assumes part was deselected during the
+previous E pulse.
+FIGURE 13 - INTERRUPT PULSE WIDTH AND IRQ RESPONSE
+*Assumes Interrupt Enable Bits are set.
+Note: Timing measurements are referenced to and from a low voltage of 0.8 volts and a high voltage of 2.0 volts, unless otherwise noted.
+.________@ MOTOROLA Semiconductor Products Inc.
+I=:FIGURE 14 - IRQ RELEASE TIME
+Enable ;t - - - - J I
+I
+r----IIR7
+FIGURE 15 - RESET LOW TIME
+~-----tAL------~
+*The RESET line must be a VIH for a minimum of
+1.0 ,...s before addressing the PIA.
+Note: Timing measuremems are referenced to and from a low voltage of 0.8 volts and a high voltage of 2.0 volts, unless otherwise noted.
+FIGURE 16 - EXPANDED BLOCK DIAGRAM
+IRQA 38 40 CA1
+Interrupt Status
+Control A
+39 CA2
+DO 33
+01 32 Data Direction
+02 31 Register A
+Data Bus
+(DORA)
+03
+Buffers
+04 (088) Output Bus
+05
+06 27 2 PAO
+07 26
+Output 3 PA1
+Register A
+(ORA) 4 PA2
+Peripheral 5 PA3
+Interface
+A
+6 PA4
+"' 7 PAS
+Bus Input
+::l
+CD
+8 PA6 Register ...,
+::l
+(SIR) 0. 9 PA7
+~
+Vee= Pin 20
+10 PBO
+Vss o Pin 1
+Output 11 PB1
+Register B
+12 PB2
+(ORB)
+cso Peripheral 13 PB3
+CS1 24
+Interface
+B
+14 PB4
+CS2 23 Chip 15 PB5
+RSO 36
+Select
+and
+16 PB6
+RS1 35 R/W 17 PB7
+Riw 21 Control
+Enable 25
+RESET 34
+Data Direction
+Register B
+(OORB)
+18 CB1
+Interrupt Status
+I ROB 37
+Control B
+19 CB2
+.._________@ MOTOROLA Semiconductor Products Inc.
+6PIA INTERFACE SIGNALS FOR MPU
+The PIA interfaces to the M6800 bus with an 8-bit bidirec-
+tional data bus, three chip select lines, two register select
+lines, two interrupt request lines, a read/write line, an enable
+line and a reset line. To ensure proper operation with the
+MC6800, MC6802, or MC6808 microprocessors, VMA
+should be used as an active part of the address decoding.
+Bidirectional Data (DO-D7) - The bidirectional data lines
+!DO-D7l allow the transfer of data between the MPU and the
+PIA. The data bus output drivers are three-state devices that
+remain in the high-impedance (off) state except when the
+MPU performs a PIA read operation. The read/write line is in
+the read (high) state when the PIA is selected for a read
+operation.
+Enable (E) - The enable pulse, E, is the only timing
+signal that is supplied to the PIA. Timing of all other signals
+is referenced to the leading and trailing edges of the Epulse.
+Read/Write (R/W) - This signal is generated by the
+MPU to control the direction of data transfers on the data
+bus. A low state on the PIA read/write line enables the input
+buffers and data is transferred from the MPU to the PIA on
+the E signal if the device has been selected. A high on the
+read/write line sets up the PIA for a transfer of data to the
+bus. The PIA output buffers are enabled when the proper ad-
+dress and the enable pulse E are present.
+RESET - The active low RESET line is used to reset all
+register bits in the PIA to a logical zero (low). This line can be
+used as a power-on reset and as a master reset during
+system operation.
+Chip Selects (CSO, CS1, and CS2) - These three input
+signals are used to select the PIA. CSO and CS1 must be
+high and CS2 must be low for selection of the device. Data
+transfers are then performed under the control of the enable
+and read/write signals. The chip select lines must be stable
+for the duration of the E pulse. The device is deselected
+when any of the chip selects are in the inactive state.
+Register Selects (RSO and RS1) - The two register
+select lines are used to select the various registers inside the
+PIA. These two lines are used in conjunction with internal
+Control Registers to select a particular register that is to be
+written or read.
+The register and chip select lines should be stable for the
+duration of the E pulse while in the read or write cycle.
+Interrupt Request (IRQA and IRQB) - The active low In-
+terrupt Request lines (IROA and IRQB) act to interrupt the
+MPU either directly or through interrupt priority circuitry.
+These lines are "open drain" (no load device on the chip).
+This permits all interrupt request lines to be tied together in a
+wire-OR configuration.
+Each Interrupt Request line has two internal interrupt flag
+bits that can cause the Interrupt Request line to go low. Each
+flag bit is associated with a particular peripheral interrupt
+line. Also, four interrupt enable bits are provided in the PIA
+which may be used to inhibit a particular interrupt from a
+peripheral device.
+Servicing an interrupt by the MPU may be accomplished
+by a software routine that, on a prioritized basis, sequentially
+reads and tests the two control registers in each PIA for in-
+terrupt flag bits that are set.
+The interrupt flags are cleared (zeroed) as a result of an
+MPU Read Peripheral Data Operation of the corresponding
+data register. After being cleared, the interrupt flag bit can-
+not be enabled to be set until the PIA is deselected during an
+Epulse. TheE pulse is used to condition the interrupt control
+lines (CA1, CA2, CB1, CB2). When these lines are used as
+interrupt inputs, at least one Epulse must occur from the in-
+active edge to the active edge of the interrupt input signal to
+condition the edge sense network. If the interrupt flag has
+been enabled and the edge sense circuit has been properly
+conditioned, the interrupt flag will be set on the next active
+transition of the interrupt input pin.
+PIA PERIPHERAL INTERFACE LINES
+The PIA provides two 8-bit bidirectional data buses and
+four interrupt/control lines for interfacing to peripheral
+devices.
+Section A Peripheral Data (PAO-PA7) - Each of the
+peripheral data lines can be programmed to act as an input or
+output. This is accomplished by setting a "1" in the cor-
+responding Data Direction Register bit for those lines which
+are to be outputs. A "0" in a bit of the Data Direction
+Register causes the corresponding peripheral data line to act
+as an input. During an MPU Read Peripheral Data Operation,
+the data on peripheral lines programmed to act as inputs ap-
+pears directly on the corresponding MPU Data Bus lines. In
+the input mode, the internal pullup resistor on these lines
+represents a maximum of 1.5 standard TTL loads.
+The data in Output Register A will appear on the data lines
+that are programmed to be outputs. A logical"1" written in-
+to the register will cause a "high" on the corresponding data
+.______® MOTOROLA
+line while a "0" results in a "low." Data in Output Register A
+may be read by an MPU "Read Peripheral Data A" operation
+when the corresponding lines are programmed as outputs.
+This data will be read properly if the voltage on the
+peripheral data lines is greater than 2.0 volts for a logic "1"
+output and less than 0.8 volt for a logic "0" output. Loading
+the output lines such that the voltage on these lines does not
+reach full voltage causes the data transferred into the MPU
+on a Read operation to differ from that contained in the
+respective bit of Output Register A.
+Section B Peripheral Data (PBO-PB7) - The peripheral
+data lines in the B Section of the PIA can be programmed to
+act as either inputs or outputs in a similar manner to PAO-
+PA7. They have three-state capabiity, allowing them to enter
+a high-impedance state when the peripheral data line is used
+as an input. In addition, data on the peripheral data lines
+Semiconductor Products Inc.MC6821 _: ... ,
+PBO-PB7 will be read properly from those lines programmed
+as outputs even if the voltages are below 2.0 volts for a
+"high" or above 0.8 V for a "low". As outputs, these lines
+are compatible with standard TTL and may also be used as a
+source of at least 1 milliampere at 1.5 volts to directly drive
+the base of a transistor switch.
+Interrupt Input (CA1 and CB1) - Peripheral input lines
+CA1 and CB1 are input only lines that set the interrupt flags
+of the control registers. The active transition for these
+signals is also programmed by the two control registers.
+Peripheral Control (CA2) - The peripheral control line
+CA2 can be programmed to act as an interrupt input or as a
+peripheral control output. As an output, this line is compati-
+ble with standard TTL; as an input the internal pullup resistor
+on this line represents 1.5 standard TTL loads. The function
+of this signal line is programmed with Control Register A.
+Peripheral Control (CB2) - Peripheral Control line CB2
+may also be programmed to act as an interrupt input or
+peripheral control output. As an input, this line has high in-
+put impedance and is compatible with standard TTL. As an
+output it is compatible with standard TTL and may also be
+used as a source of up to 1milliampere at 1.5 volts to directly
+drive the base of a transistor switch. This line is programmed
+by Control Register B.
+INTERNAL CONTROLS
+INITIALIZATION
+A RESET has the effect of zeroing all PIA registers. This
+will set PAO-PA7, PBO-PB7, CA2 and CB2 as inputs, and all
+interrupts disabled. The PIA must be configured during the
+restart program which follows the reset.
+There are six locations within the PIA accessible to the
+MPU data bus: two Peripheral Registers, two Data Direction
+Registers, and two Control Registers. Selection of these
+locations is controlled by the RSO and RS1 inputs together
+with bit 2 in the Control Register, as shown in Table 1.
+Details of possible configurations of the Data Direction
+and Control Register are as follows:
+TABLE 1- INTERNAL ADDRESSING
+Control
+Register Bit
+RS1 RSO CRA·2 CRB-2 Location Selected
+0 0 1 X Peripheral Register A
+0 0 0 X Data Direction Register A
+0 1 X X Control Register A
+1 0 X 1 Peripheral Register B
+1 0 X 0 Data Direction Register B
+1 1 X X Control Register B
+X= Don't Care
+PORT A-B HARDWARE CHARACTERISTICS
+As shown in Figure 17, the MC6821 has a pair of 1/0 ports
+whose characteristics differ greatly. The A side is designed
+to drive CMOS logic to normal 30% to 70% levels, and incor-
+porates an internal pullup device that remains connected
+even in the input mode. Because of this, the A side requires
+more drive current in the input mode than Port B. In con-
+trast, the B side uses a normal three-state NMOS buffer
+which cannot pullup to CMOS levels without external
+resistors. The B side can drive extra loads such as Darl-
+ingtons without problem. When the PIA comes out of reset,
+the A port represents inputs with pullup resistors, whereas
+the B side (input mode also) will float high or low, depending
+upon the load connected to it.
+Notice the differences between a Port A and Port B read
+operation when in the output mode. When reading Port A,
+the actual pin is read, whereas the Bside read comes from an
+output latch, ahead of the actual pin.
+CONTROL REGISTERS (CRA and CRB)
+The two Control Registers (CRA and CRB) allow the MPU
+to control the operation of the four peripheral control lines
+CA1, CA2, CB1, and CB2. In addition they allow the MPU to
+enable the interrupt lines and monitor the status of the inter-
+rupt flags. Bits 0 through 5 of the two registers may be writ-
+ten or read by the MPU when the proper chip select and
+register select signals are applied. Bits 6 and 7 of the two
+registers are read only and are modified by external interrupts
+occurring on control lines CA1, CA2, CB1, or CB2. The for-
+mat of the control words is shown in Figure 18.
+DATA DIRECTION ACCESS CONTROL BIT (CRA-2 and
+CRB-2)
+Bit 2, in each Control Register (CRA and CR B), deter-
+mines selection of either a Peripheral Output Register or the
+corresponding Data Direction E Register when the proper
+register select signals are applied to RSO and RS1. A "1" in
+bit 2 allows access of the Peripheral Interface Register, while
+a "0" causes the Data Direction Register to be addressed.
+Interrupt Flags (CRA-6, CRA-7, CRB-6, and CRB-7) -
+The four interrupt flag bits are set by active transitions of
+signals on the four Interrupt and Peripheral Control lines
+when those lines are programmed to be inputs. These bits
+cannot be set directly from the MPU Data Bus and are reset
+indirectly by a Read Peripheral Data Operation on the ap-
+propriate section.
+Control of CA2 and CB2 Peripheral Control Lines (CRA-3,
+CRA-4, CRA-5, CRB-3, CRB-4, and CRB-5) - Bits 3, 4, and
+5 of the two control registers are used to control the CA2 and
+CB2 Peripheral Control lines. These bits determine if the con-
+trol lines will be an interrupt input or an output control
+signal. If bit CRA-5 (CRB-5) is low, CA2 (CB2) is an interrupt
+input line s1m1lar to CA1 \CB1i. When CRA-5 (CRB-5) is
+high, CA2 (CB2) becomes an output signal that may be used
+to control peripheral data transfers. When in the output
+mode, CA2 and CB2 have slightly different loading
+characteristics.
+L..------ @ MOTOROLA Semiconductor Products Inc.
+8l ~ « ~ ~ "" '
+MG682. "
+"- '" ""'
+Control of CA1 and CB1 Interrupt Input Lines (CRA-0,
+CRB-0, CRA-1, and CRB-1) - The two lowest-order bits of
+the control registers are used to control the interrupt input
+lines CA1 and CB1. Bits CRA-0 and CRB-0 are used to
+enable the MPU interrupt signals IROA and IROB, respec-
+tively. Bits CRA-1 and CRB-1 determine the active transition
+of the interrupt input signals CA1 and CB1.
+Port A
+Data
+Direction
+(1-Dutput Pin)
+(0--lnput Pin)
+To External
+FIGURE 17- PORT A AND PORT B EQUIVALENT CIRCUITS
+Vee
+Port B
+in Output
+Mode
+Read A Data
+in Input or
+Output Mode
+Internal PIA Bus
+ORDERING INFORMATION
+MC68A21 CP
+Motorola Integrated Circuit - -----l=rT~ .--
+M6800 Family ----------~
+Blanks= 1.0 MHz
+A=1.5 MHz
+8=2.0 MHz
+Device Designation ---------~
+In M6800 Family
+Temperature Range ----------1
+Blank = 0°- + 70°C
+C= -40°- +85°C
+Package
+P= Plastic
+S= Cerdip
+L= Cerar:~ic
+BETTER PROGRAM
+Better program processing is available on all types listed. Add
+suffix letters to part number.
+Level 1 add "S" Level 2 add "D" Level 3 add "DS"
+Levell "S"=10 Temp Cycles- (-25 to 150°C);
+Hi Temp testing at TA max.
+Level 2 "D" = 168 Hour Burn-in at 125°C
+Level 3 "DS" =Combination of Level 1 and 2.
+Vee
+Read of B
+Data when
+in Input Mode
+.________@ MOTOROLA Semiconductor Products Inc.
+aDetermine Active CAl (CB1) Transition for Setting
+Interrupt Flag IROA(B)1 - (bit 7)
+b1 =0: IRQA(8)1 set by high-to-low transition on CA1
+(C81)
+b1 = 1: IRQA(8)1 set by low-to-high transition on CA1
+(C81).
+I
+1 Interrupt Flag (bit 7) IROA(B)
+Goes high
+tically cle
+May also
+on active transition of CA1 (CB1); Automa-
+ared by MPU Read of Output Register A(B).
+be cleared by hardware Reset.
+I
+b7 b6 b5 I b4
+Control Register IRQA(8)1 IROA(8)2 CA2 (CB2l
+Flag Flag Control
+IRQA(B)2 Interrupt Flag (bit 6)
+When CA2 (C82) is an input, IROA(B) goes high on ac-
+tive transition CA2 (C82); Automatically cleared by
+MPU Read of Output Register A(B). May also be
+cleared by hardware Reset.
+CA2 (C82) Established as Output (b5= 1): IROA(B)
+2=0, not affected by CA2 (C82) transitions.
+CA2 (CB2) Established as Output by b5= 1
+(Note that operation of CA2 and CB2 output
+b5 b4 b3 functions are not identical)
+CA2
+0 b3= 0: Read Strobe with CA1 Restore
+CA2 goes low on first high-to-low
+E transition following an MPU read
+of Output Register A; returned high
+by next active CA1 transition, as
+specified by bit 1.
+b3= 1: Read Strobe with E Restore
+CB2
+CA2 goes low on first high-to-low
+E transition following an MPU read
+of Output Register A; returned high
+by next high-to-low Etransition dur-
+ing a deselect.
+b3= 0: Write Strobe with CB1 Restore
+CB2 goes low on first low-to-high
+E transition following an MPU write
+into Output Register B; returned
+high by the next active CB1 transi-
+tion as specified by bit 1. CR8-b7
+must first be cleared by a read of
+data.
+b3= 1: Write Strobe with E Restore
+CB2 goes low on first low-to-high
+E transition following an MPU write
+into Output Register B; returned
+b5 b4 b3 high by the next low-to-high Etran-
+L
+sition following an E pulse which
+occurred while the part was de-
+selected.
+Set/Reset CA2 (CB2)
+CA2 (C82) goes low as MPU writes
+b3= 0 into Control Register.
+CA2 (C82) goes high as MPU writes
+b3= 1 into Control Register.
+I b3
+FIGURE 18 - CONTROL WORD FORMAT
+CA1 (CB1) Interrupt Request Enable/Disable
+bO=O:
+bO= 1:
+Disables IRQA(B)
+(CB1) active transi
+MPU Interrupt by CA1
+tion.1
+Enable IRQA(B) MPU Interrupt by CA1 (C81)
+active transition.
+1. IROA(B) will occur on next (MPU generated) positive
+(CB1) active transition oc-
+as disabled.
+transition of bO if CA1
+curred while interrupt w
+I
+b2 b1 I bO
+DDR CAl ICB1l
+Access Control
+I
+Determines Whether Data Direction Register Or Output
+Register is Addressed
+b2= 0: Data Direction Register selected.
+b2= 1: Output Register selected.
+CA2 (CB2) Established as Input by b5=0
+b5 b4 b3
+0 L CA2 (CB2) Interrupt Request Enable/Disable
+b3= 0: Disables IROA(B) MPU Interrupt by
+CA2 (C82) active transition.*
+b3= 1: Enables IRQA(B) MPU Interrupt by
+CA2 (C82) active transition.
+*IRQA(B) will occur on next (MPU generat-
+ted) positive transition of b3 if CA2 (C82)
+active transition occurred while interrupt
+was disabled.
+'------t.- Determines Active CA2 (CB2) Transition for
+Setting Interrupt Flag IRQA(8)2 - (Bit b6)
+b4= 0: IROA(8)2 set by high-to-low transi-
+tion on CA2 (C82).
+b4= 1: IRQA(8)2 set by low-to-high transi-
+tion on CA2 (C82).
+'-------® MOTOROLA Semiconductor Products Inc.
+10PACKAGE DIMENSIONS
+E-~-o
+---
+]] L SUFFIX
+CERAMIC PACKAGE
+CASE 715-04
+I A
+.I
+~rLJ
+Jw::-:::
+MILLIMETERS INCHES
+DIM MIN MAX MIN MAX
+:::::::-:fH-~_j~n
+A 50.29 . 51.31 1.980 2.020
+B 14.94 15.34 0.588 0.604 NOTES:
+SEATING PLANEt ; K -k --1
+c 3.05 4.06 0.120 0.160 1. LEADS. TRUE POSITIONED WITHIN 0.25 mm
+D 0.38 0.53 0.015 0.021 (0.010) DIA (AT SEATING PLANE), AT MAX
+G f- J M F 0.76 1.40 0.030 0.055 MAT'L CONDITION.
+G 2.54 BSC 0.100 BSC 2. DIMENSION "L" TO CENTER OF LEADS
+H 0.76 1.78 0.030 0.070 WHEN FORMED PARALLEL.
+J 0.20 0.33 0.008 0.013
+K 2.54 4.19 0.100 0.165
+L 14.99 15.49 0.590 0.610
+M - 100 - 1(10
+N 1.02 1.52 0.040 0.060
+~::::::::::::::JJ
+P SUFFIX
+PLASTIC PACKAGE
+CASE 711-03
+I A IJN c~L~ :MILLIMETERS! INCHES
+J~;jr OIMI MIN MAX I MIN MAX
+A l 51.69 52.45 ~.035 2.065 NOTES:
+8 I 13.72 14.22 0.540 0.560 1. POSITIONAL TOLERANCE OF LEADS (D),
+c i 3.94 5.08 0.155 0.200 SHALL BE WITHIN 0.25 mm (0.010) AT
+H~ __jGL -J -F · 0 K-J M
+D 0.36 0.56 0.014 0.022 MAXIMUM MATERIAL CONDITION, IN
+SEATING
+F 1.02 1.52 0.040 ' 0.060 RELATION TO SEATING PLANE AND
+PLANE
+G 2.54 BSC 0.100 BSC EACH OTHER.
+~ H 1.65 2.16 0.065 0.085 2. DIMENSION L TO CENTER OF LEADS
+J 0.20 0.38 0.008 0.015 WHEN FORMED PARALLEL
+K 292 3.43 0.115 0.135 3. DIMENSION B ODES NOT INCLUDE
+L 15.24 BSC 0.600 BSC MOLD FLASH.
+M oo 15° oo 150
+N 0.51 1.02 0.020 ' 0.040
+[:::::::::::::::::::JJ
+S SUFFIX
+CERDIP PACKAGE
+CASE 734-03
+I A I cr,=L~ NOTES:
+MILLIMETERS INCHES 1. DIMENSION-A-IS DATUM.
+~~Ft
+DIM MIN ] MAX MIN MAX 2. POSITIONAL TOLERANCE
+A 51.31 153.24 2.020 2.096 I
+FOR LEADS:
+B 12.70 [15.49 0.500 0.610
+1 + l•o.25(o.o1olGITIAel c 4.06 5.84 0.160 0.230
+D 0.38 0.56 0.015 0.022
+__j G f-- _j f--F --H-0 \u -1 M F 1.27 1.65 O.OSO 0.06S 3 [[] IS SEATING PLANE.
+G 2.54 BSC 0.100 BSC 4. DIMENSION LTO CENTER
+J 0.20 I 0.30 0.008 I 0.012 OF LEADS WHEN FORMED
+K 3.18 I 4.06 0.125 0.160 PARALLEL.
+l 15.24 BSC 0.600 BSC 5. DIMENSION A AND 8
+M s0 I 1S0 so I 1so INCLUDES MENISCUS.
+N ! O.S1 I 1.27 0.020 0.050
+~--------@ MOTOROLA Semiconductor Products Inc.Motorola reserves the right to make changes to any products herein to rmprove relrabrlrty, function or design. Motorola does not assume any liabiiity arising
+out of the application or use of any product or circuit described herein; neither does it convey any license under its patent rights nor the rights of others.
+-®MOTOROLA Semiconductor Products Inc.
+3501 ED BLUESTEIN BLVD., AUSTIN, TEXAS 78721 • A SUBSiDIARY OF MOTOROLA INC. ___...;
+Al0959-7

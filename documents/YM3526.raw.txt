@@ -1,0 +1,254 @@
+її БЕКЕЙ vussos
+NO.85-05
+ҮМЗБӨВ .
+FM OPERATOR TYPE-L (ОРІ)
+=.
+= OUTLINE
+The OPL (FM Operator Type-L) is a newly developed sound generator designed for CAPTAIN
+(Character and Pattern Telephone Access Information Network) systems and teletext. FM sound
+generators are used by melody part, and various sounds can be generated under software control.
+A sound generator with the features of various musical instruments is provided for rhythm part.
+This sound generator has built-in low frequency oscillators for vibrato and amplitude modulation
+to reduce software workload.
+tion to reduce software workload.
+Because OPL output is digital, а D/A converter (YM3014 or equivalent) is required.
+= FEATURES
+e The FM sound generator is used to produce more realistic sounds.
+e The mode selector enables switching between the sounding of all nine tones at one time, and
+of six melodies and five rhythms. In either case, the tones can varied.
+The vibrato oscillator and amplitude modulation oscillator are built in.
+Two programmable timers are incorporated.
+Composite Sinusoidal Modeling is possible.
+Input and output are TTL compatible.
+Si-gate CMOS LSI.
+5V single power supply.
+NIPPON GAKKI CO, LTD...
+Catalog No. LSI-2135260VAMARA YM3526
+и PIN LAYOUT
+2
+3
+4
+5
+6
+7
+8
+9
+* NC : No Connection
+= BLOCK DIAGRAM
+AOCS RD WR ФМФф5Ү SH IRQ
+Data bus Қ
+control Timer
+DO—D7 Register E Vibrato/
+ақтау РС Amplitude
+modulationҮМЗ526 VAMANA
+= DESCRIPTION OF TERMINAL FUNCTIONS
+1. 9М
+This is the master clock of OPL. The input frequency is 3.58 MHz.
+2. SY, SH
+These are the clock (¢SY) and synchronizing signals (SH) for driving the D/A converter that
+converts digital output of the FM sound generator to analog values.
+3. D0 ~ 07
+This is an 8-bit bidirectional bus that send and receive data between OPL and the processor.
+4. CS, RD, WR, AO
+These control bidirectional bus DO ~ D7:
+The register address is written to OPL.
+The contents of the register are written to OPL.
+The contents of OPL status are read.
+The data on the bus are not guaranteed.
+[1 x x х | Buslines of DO ~ D7 have high impedance.
+5. IRQ
+This interrupt signal output from two timers. It can be masked by the program.
+6. IC
+When set to low levels, the system is reset. The contents of the register array become “0.”
+7. MO
+This is the digital output of the FM sound generator. An external D/A converter is required.
+8. VCC
++5 V power terminal.
+9. GND
+Grounding terminal.
+= DESCRIPTION OF FUNCTIONS
+OPL has two sounding modes: nine melodies, and a combination of six melodies and five
+rhythms. This mode selection can be controlled by the program. For melodies, the same FM
+sound generator as used in the Yamaha DX-7 synthesizer is used for creating excellent sound
+quality.
+For this reason, this LSI is the most suitable for sound generators for new media-related equip-
+ment, including CAPTAIN systems and teletex.
+Frequency modulation for this LSI is obtained by the following expressions. Either sine waves
+synthesis (1) or frequency modulation (2) can be programmed for individual sounds.
+F, =I, sn w t+I sinw;t..... (1)
+F, =L, (wi +1, sin м;і)...... (2)VAMARA YM3526
+A noise generator and synthesizer are provided for rhythmic sounds. Sounding requires no special
+external control. Five rhythmic sounds: bass drum (BD), snare drum (SD), high-hat cymbals
+(HH), top cymbal (TC) and tom-tom (TOM) can be generated.
+The internal parts of OPL are functionally divided into nine blocks to perform the following:
+(a) Register array:
+OPL is controlled by the register array contents and the shape of the envelope and phase
+data are determined. :
+(b) Phase generator (PG):
+A phase of the FM sound generator at each time step is generated. This receives and
+accumulates phases from the register array, thereby calculating a phase at each time step.
+(c) Envelope generator (EG):
+This generates an envelope and modulation index for each sound. This generator receives
+instructions for such items as slope (rate) and offset (total level) from the register array to
+generate an envelope.
+(d) Operator (OP):
+The operator receives phase information (0) from PG and envelope information (E) from
+EG, and calculates Есіп0.
+(e) Accumulator (ACC):
+The accumulator is used to accumulate each sound at each sampling time (50 KHz) in
+order to convert data to match the D/A converter.
+(f) Vibrato oscillator/amplitude modulation oscillator:
+Low frequency oscillators for vibrato and amplitude modulation. The oscillation fre-
+quency is 6.4 Hz for vibrato and 7 Hz for amplitude modulation.
+(g) Timers:
+Threre are two types for general-purpose timers for long and short.
+(h) Data bus control.
+(i) Timing control.YM3526 DIA
+.m CONTENTS OF EACH REGISTER
+ИШЕТТЕ TEST information. Usually set to “0.”
+ЖЛ 70227 | Time setting on timer 1.
+|3) 03 | Time setting оп timer 2.
+N
+w
+ы |4| 04 | Controls the operation of timers 1 and 2 and resets interrupt signals.
+5 CSM is for the CSM speech synthesis mode.
+NOTE SEL is for switching the keyboard split by using the F-Number.
+MULTI controls the relationship between fundamental waves and harmonics.
+ic and is for Non Percussive Tone.
+VIB indicates the ON/OFF of vibrato.
+AM indicates the ON/OFF of modulation.
+40 ~ 55 TL provides a total level for adjustment of each sound level.
+80 — 95 RR provides the decay rate at Release/Sustain time. .
+SL. provides the level for shifting from decay to sustain.
+F-Number provides chords within one octave.
+10 | AO ~ B8 Block represents octave information for each sound.
+KON indicates that the sound being generated when it is “1.”
+Controls rhythmic sounds and the corresponding bits for setting the ON/OFF of each rhythm.
+T When the R bit is 1, the system is in the rhythm mode.
+VIB DEP indicates the depth of vibrato. 0 = 74, 1 = 146
+AM DEP indicates the depth of amplitude modulation. 0 = 1dB, 1 = 4.8dB.
+12 | со—С8 FB indicates FM feedback factor.
+C indicates Sin wave synthesis or FM modulation.
+KSR is key scale of RATE.
+KSL is the level key scale.
+DR Хов
+АВ AR
+вв RR
+EG-TYPE is for the switching of Non Percussive Tone and Percussive Tone. 0 is for Percussive Tone
+60-75 DR sets the decay rate at the decay time.
+АК sets the rate of increase at the attack time.
+Percussive Tone Non Percussive ToneИМ YM3526
+= ELECTRIC CHARACTERISTICS
+1. Absolute maximum rating
+Terminal voltage V
+o
+C
+°G
+Operating ambient temperature
+Storage temperature
+3. DC characteristics
+Item
+Input high-level voltage All input ун | | 20 |
+Input low-level voltage УІ
+Input leak current @M-WR-RD-AO |І
+—
+h ff: аш;
+шеше “2 рәт [на [vmov | 0 | f o [и| pe
+ET
+[E
+теқ | Уоні |loui-204mA| 24 | Output high-level voltage |Output except Гог IRQ ГУон2 | : -
+VoH2 |Іон2-40шА
+г
+L
+Output low-level voltage VOL Ior = 2.0mA [Vo lr-2om | |]
+esee ret | me дов онтон -0 |
+4. АС characteristics
+A
+в
+|
+=D; Fig.A3
+=D; FigАЗ
+|YM3526
+= REGISTER MAP
+ADDRESS
+01
+о2
+оз
+04
+08
+го
+35
+40
+55
+60
+75
+80
+95
+АО
+АВ
+BO
+B8
+BD
+CO
+с8
+D; De Ds Da Оз D2 р, Do
+L— pen
+F — Number (L)
+F-N
+£ | BLOCK ны
+< (H)
+= STATUS REGISTER
+FLAG
+T1 T2
+VAMARA
+COMMENT.
+LSI TEST DATA
+TIMER — 1DATA
+TIMER — 2DATA
+IRQ RESET/TIMER CONTROL
+.CSM speech synthesis mode/Note Select.
+AM/VIB/EG - TYPE/KSR/MULTIPLE
+KSL/TOTAL LEVEL
+ATTACK RATE/DECAY RATE
+SUSTAIN RATE/RELEASE RATE
+KON/BLOCK/F — Number
+DEPTH(AM/VIB) /RHYTHM (BD: SD- TOM- TC: HH)
+FEEDBACK/CONNECTION
+IRQ/FLAG(T1. T2)ШАМЫНА YM3526
+= TIMING CHART (For setting the timing, use УІН = 2.0V, VIL = 0.8V as reference values.)
+Fig. A-1. Clock timing
+(Note)
+Tcsw, Tww and Ту/рн are based оп
+whether CS or WR is set at a high level.
+Fig. A-2. Write timing
+(Note)
+ТАСС is based on either CS or RD,
+depending on which reaches a low
+level next.
+TCSR, TRW and TRDH are based
+whether CS or RD is set at a high level.
+Do~D7
+Fig. A-3. Read timingYM3526 VAMARA
+š š
+Tori Tori Tor2 Тоғ2
+Fig. А-4. ФМ апа ф5Ү Fig. А-5. ФМ and SH - МО
+Fig. А-6. Reset pulse
+= DIMENSIONS
+Plastic DIL packageШИШ) YM3526
+* Specifications subject to change for improvement without notice.
+AGENCY ——— _ NIPPON GAKKI СО. LTD. ——
+Address inquires to:
+Electronic System Division
+в Toyooka Factory 203, Matsunokijima, Toyooka-mura,
+Iwata-gun, Shizuoka-ken, 438-01
+Electronic Equipment business section
+Tel. 053962-3125
+= Tokyo Office 3-4, Surugadai Kanda, Chiyoda-ku,
+Tokyo, 104
+Ryumeikan Bldg. 4F
+Tel. 03-255-4481
+в Osaka Office 1-6 Shin-ashiya shita, Suita-city,
+Osaka-fu, 565
+Tel. 06-877-4481
+0.3K 8605 Printed in Japan
+10

@@ -1,0 +1,10 @@
+hd44780:command:0x01: rows 8, quotes 9, items 25, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x02..0x03: rows 6, quotes 7, items 23, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x04..0x07: rows 8, quotes 11, items 24, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x08..0x0F: rows 9, quotes 9, items 27, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x10..0x1F: rows 10, quotes 14, items 29, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x20..0x3F: rows 11, quotes 12, items 45, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x40..0x7F: rows 3, quotes 3, items 18, open 0, owed elsewhere 0, faults 0
+hd44780:command:0x80..0xFF: rows 5, quotes 6, items 21, open 0, owed elsewhere 0, faults 0
+official: official lines 124, owned by an entry 124, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 212, open 0, faults 0

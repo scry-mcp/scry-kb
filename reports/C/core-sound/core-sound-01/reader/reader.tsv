@@ -1,0 +1,265 @@
+ymopl-device	chip:device:ym3812	1	ok	lines 163-165 name CS, WR, RD, A0 controlling register address and data access
+ymopl-device	chip:device:ym3812	2	ok	lines 180-182 say the address is set and data can be written
+ymopl-device	chip:device:ym3812	3	ok	lines 185-186
+ymopl-device	chip:device:ym3812	4	ok	lines 190-191
+ymopl-device	chip:device:ym3812	5	ok	lines 193-195 inhibit: data meaningless, not controllable
+ymopl-device	chip:device:ym3812	6	ok	lines 276-278 give 777 bits and subaddresses
+ymopl-device	chip:device:ym3812	7	ok	lines 278-281
+ymopl-device	chip:device:ym3812	8	ok	line 282 reads Q (initial clear = O), the sentence flags the OCR
+ymopl-device	chip:device:ym3812	9	ok	lines 731-734
+ymopl-device	chip:device:ym3812	10	ok	line 736 (Ds read as D5, flagged as OCR)
+ymopl-device	chip:device:ym3812	11	ok	line 737
+ymopl-device	chip:device:ym3812	12	ok	line 738
+ymopl-device	chip:device:ym3812	13	ok	line 739
+ymopl-device	chip:device:ym3812	102	ok	adlib.cpp 1349-1350 return chip[0].Read() | 0x6 under the opl2 comment; 0x6 is bits 1 and 2; official region 162-206, 275-282, 730-740 does not speak of it
+ymopl-device	chip:device:ym3812	104	over	lines 1351-1353 show only the else branch returning 0xff; the condition that makes it "a port other than the first" is adlib.cpp 1348 (true around: src/hardware/adlib.cpp:1346-1353)
+ymopl-device	chip:device:ym3812	101	ok	ymfm_opl.cpp 1151 return m_fm.status() | 0x06; official region does not speak of it
+ymopl-device	chip:device:ym3812	103	ok	ymfm_opl.cpp 1161 result = 0xff and 1168-1169 case 1 labelled inhibit with a bare break
+ymopl-device	chip:device:ym3812	agrees mame 2	ok	ymfm_opl.cpp 1187 m_address = data
+ymopl-device	chip:device:ym3812	agrees dosbox-x 2	ok	adlib.cpp 1302 stores WriteAddr result masked & 0xff in OPL2 mode; dbopl 1193-1200 are its return values
+ymopl-device	chip:device:ym3812	agrees mame 3	ok	ymfm_opl.cpp 203 stores data at regdata[index] (the else of a REG_MODE bit-7 special case, which is 0x04 per ymfm_opl.h:129)
+ymopl-device	chip:device:ym3812	agrees mame 4	ok	ymfm_opl.cpp 1151 returns the status, ymfm_fm.ipp 1444 returns m_status
+ymopl-device	chip:device:ym3812	agrees dosbox-x 4	ok	adlib.cpp 1346-1350 returns chip[0].Read() | 6; 1143-1153 builds and returns the status byte
+ymopl-device	chip:device:ym3812	unfollowed dosbox-x 3	ok	adlib.cpp 1267 is a call to chip[0].Write whose body the lines do not show
+ymopl-device	chip:device:ym3812	agrees mame 8	ok	ymfm_opl.cpp 118 fills m_regdata with 0 in reset()
+ymopl-device	chip:device:ym3812	unfollowed dosbox-x 8	ok	dbopl.cpp 1341-1352 are WriteReg calls only; what WriteReg stores is not in the lines
+ymopl-device	chip:device:ym3812	agrees mame 10	agrees-no	lines set STATUS_TIMERB (ipp 1513, h 387) but the row says bit D5; the value 0x20 is at ymfm_opl.h:136, not cited
+ymopl-device	chip:device:ym3812	agrees dosbox-x 10	ok	adlib.cpp 1149-1152 timer1.Update sets 0x20 (D5) and 0x80
+ymopl-device	chip:device:ym3812	agrees mame 12	agrees-no	lines set STATUS_TIMERA (ipp 1511, h 387) but the row says bit D6; the value 0x40 is at ymfm_opl.h:135, not cited
+ymopl-device	chip:device:ym3812	agrees dosbox-x 12	ok	adlib.cpp 1145-1148 timer0.Update sets 0x40 (D6) and 0x80
+ymopl-device	chip:device:ym3812	agrees mame 13	agrees-no	ipp 1540-1546 set STATUS_IRQ from (m_status & m_irq_mask & ~status_mask); the row says D7 when D5 or D6 is 1: D7 (0x80 at ymfm_opl.h:138) and which bits the mask holds are not cited
+ymopl-device	chip:device:ym3812	agrees dosbox-x 13	ok	adlib.cpp 1147 and 1151 set 0x80 beside the 0x40 and 0x20 flags
+ymopl-device	chip:device:ymf262	1	ok	lines 150-153
+ymopl-device	chip:device:ymf262	2	ok	lines 154-160 table
+ymopl-device	chip:device:ymf262	3	ok	line 161
+ymopl-device	chip:device:ymf262	4	ok	lines 164-166
+ymopl-device	chip:device:ymf262	5	ok	lines 166-167
+ymopl-device	chip:device:ymf262	6	ok	lines 169-170
+ymopl-device	chip:device:ymf262	7	ok	lines 170-171
+ymopl-device	chip:device:ymf262	8	ok	lines 172-173
+ymopl-device	chip:device:ymf262	9	ok	line 315
+ymopl-device	chip:device:ymf262	10	ok	lines 645-646
+ymopl-device	chip:device:ymf262	11	ok	lines 647-648
+ymopl-device	chip:device:ymf262	12	ok	line 649
+ymopl-device	chip:device:ymf262	13	ok	lines 650-651
+ymopl-device	chip:device:ymf262	14	ok	line 652
+ymopl-device	chip:device:ymf262	15	ok	lines 653-654
+ymopl-device	chip:device:ymf262	16	ok	line 654
+ymopl-device	chip:device:ymf262	102	ok	dbopl 1192-1198 return val for port 0 and 0x100|val for port 2 under opl3Active or val == 5, else val; adlib 1320 masks & 0x1ff
+ymopl-device	chip:device:ymf262	104	ok	adlib.cpp 1363-1369 MODE_OPL3: !(port & 3) returns the status, else 0xff
+ymopl-device	chip:device:ymf262	101	ok	ymfm_opl.cpp 1331 and 1363-1368; "NEW" is the newflag() of the code
+ymopl-device	chip:device:ymf262	103	ok	ymfm_opl.cpp 1302 0xff, cases 1-3 log and break
+ymopl-device	chip:device:ymf262	agrees mame 6	ok	ymfm_opl.cpp 203
+ymopl-device	chip:device:ymf262	unfollowed dosbox-x 6	ok	adlib.cpp 1267 is a call to chip[0].Write whose body the lines do not show
+ymopl-device	chip:device:ymf262	agrees mame 8	ok	ymfm_opl.cpp 1292 and ipp 1444 return the status
+ymopl-device	chip:device:ymf262	agrees dosbox-x 8	ok	adlib.cpp 1363-1366 returns chip[0].Read(); 1143-1153 builds and returns the byte
+ymopl-device	chip:device:ymf262	agrees mame 9	ok	ymfm_opl.cpp 118
+ymopl-device	chip:device:ymf262	unfollowed dosbox-x 9	ok	dbopl.cpp 1341-1352 WriteReg calls only
+ymopl-device	chip:device:ymf262	agrees mame 11	ok	ipp 1511 sets STATUS_TIMERA; the row names no bit
+ymopl-device	chip:device:ymf262	agrees dosbox-x 11	ok	adlib.cpp 1145-1148 timer0.Update sets 0x40 and 0x80
+ymopl-device	chip:device:ymf262	agrees mame 13	ok	ipp 1513 sets STATUS_TIMERB; the row names no bit
+ymopl-device	chip:device:ymf262	agrees dosbox-x 13	ok	adlib.cpp 1149-1152 timer1.Update sets 0x20 and 0x80
+ymopl-device	chip:device:ymf262	agrees mame 15	agrees-no	ipp 1540-1546 set STATUS_IRQ only from (m_status & m_irq_mask & ~status_mask), so the lines show IRQ gated by a mask and do not show that FT1 or FT2 are the bits it reads (ymfm_opl.h:135-138 and set_irq_mask not cited); only part of the row
+ymopl-device	chip:device:ymf262	agrees dosbox-x 15	ok	adlib.cpp 1147 and 1151 set 0x80 beside each flag
+ymf262	ymf262:register:0x01	1	ok	line 267 lists $01 LSI TEST
+ymf262	ymf262:register:0x01	2	ok	lines 267-268 list LSI TEST twice (array 0 and array 1 columns in the capture); the sentence flags the garbling
+ymf262	ymf262:register:0x01	101	over	dbopl.cpp 1128-1130 show the waveFormMask assignment; "instead of keeping test data" is a negation no cited line shows (the body of the reg 0x01 case is not whole in the lines)
+ymf262	ymf262:register:0x01	agrees mame 2	ok	ymfm_opl.cpp 203 stores the written byte at regdata[index]
+ymf262	ymf262:register:0x02	1	ok	line 269
+ymf262	ymf262:register:0x02	2	ok	lines 470-472 (80 uS read as 80µ.S, sentence flags the unit)
+ymf262	ymf262:register:0x02	3	ok	lines 471-472
+ymf262	ymf262:register:0x02	4	ok	lines 472-473
+ymf262	ymf262:register:0x02	5	ok	lines 473-476 (sum garbled, flagged)
+ymf262	ymf262:register:0x02	102	ok	adlib.h 85 counterInterval = (256 - counter) * clockInterval
+ymf262	ymf262:register:0x02	103	vs	adlib.h 62-73 is the whole Update body and sets overflow = true, a flag a program reads in the status byte; so something observable happens instead of /IRQ and the class is differs, not absent
+ymf262	ymf262:register:0x02	101	over	ipp 1480 and opl.h 204 give 1024 - 4*N1 units; "256-N1 whole timer periods" needs the size of a timer period (4 units), which no cited line gives
+ymf262	ymf262:register:0x02	agrees mame 2	ok	ymfm_opl.cpp 203 stores the byte; the 80 uS unit is the document's
+ymf262	ymf262:register:0x02	agrees dosbox-x 2	ok	adlib.h 83 counter = val
+ymf262	ymf262:register:0x02	agrees mame 3	agrees-no	ipp 1540-1546 derive the IRQ bit from m_status & m_irq_mask & ~status_mask; no cited line ties it to timer 1 overflowing (ipp 1511) nor to the /IRQ output (ymfm_update_irq ipp 1550, closed as structure): only part of the row
+ymf262	ymf262:register:0x02	agrees mame 4	ok	ipp 1525-1526 restart the timer after expiry, 1487 marks it running, 1511 sets the timer flag
+ymf262	ymf262:register:0x02	agrees dosbox-x 4	ok	adlib.h 66-71 start and trigger are set for a new interval at overflow
+ymf262	ymf262:register:0x03	1	ok	line 270
+ymf262	ymf262:register:0x03	2	ok	lines 477-479
+ymf262	ymf262:register:0x03	3	ok	lines 478-479
+ymf262	ymf262:register:0x03	4	ok	lines 479-480
+ymf262	ymf262:register:0x03	5	ok	lines 480-483
+ymf262	ymf262:register:0x03	102	ok	adlib.h 85
+ymf262	ymf262:register:0x03	103	vs	adlib.h 62-73 sets overflow = true, observable in the status byte, instead of /IRQ: differs, not absent
+ymf262	ymf262:register:0x03	101	over	ipp 1480 and opl.h 205 give 16*(256-N2) units; "256-N2 whole timer periods" needs 16 units per period, which no cited line gives
+ymf262	ymf262:register:0x03	agrees mame 2	ok	ymfm_opl.cpp 203
+ymf262	ymf262:register:0x03	agrees dosbox-x 2	ok	adlib.h 83
+ymf262	ymf262:register:0x03	agrees mame 3	agrees-no	same two cited places as timer 1: the IRQ bit from status & irq_mask, nothing tying it to timer 2 overflowing (ipp 1513) or to the /IRQ output (ipp 1550)
+ymf262	ymf262:register:0x03	agrees mame 4	ok	ipp 1525-1526, 1487, 1513
+ymf262	ymf262:register:0x03	agrees dosbox-x 4	ok	adlib.h 66-71
+ymf262	ymf262:register:0x04	1	ok	lines 271-272
+ymf262	ymf262:register:0x04	2	ok	lines 484-485
+ymf262	ymf262:register:0x04	3	ok	lines 486-487
+ymf262	ymf262:register:0x04	4	ok	lines 488-489
+ymf262	ymf262:register:0x04	5	ok	lines 490-491
+ymf262	ymf262:register:0x04	6	ok	lines 492-493
+ymf262	ymf262:register:0x04	101	ok	adlib.cpp 1061-1063 call Reset on both timers and adlib.h 79 (the whole Reset body) sets overflow = false; nothing else in either body
+ymf262	ymf262:register:0x04	agrees mame 2	ok	opl.h 207 irq_reset is bit 7; ipp 1572-1573 clear the status bits 0x78; ipp 1540-1546 recompute the IRQ bit
+ymf262	ymf262:register:0x04	agrees mame 3	agrees-no	ipp 1540 and opl.h 206 (status_mask = reg 0x04 & 0x78) are the same two places cited for MT2; nothing says which register bit is MT1 or that the masked status bit is timer 1's (STATUS_TIMERA = 0x40, ymfm_opl.h:135, not cited)
+ymf262	ymf262:register:0x04	agrees mame 4	agrees-no	identical places to MT1 (ipp 1540, opl.h 206); nothing says which register bit is MT2 or that the masked status bit is timer 2's (STATUS_TIMERB = 0x20, ymfm_opl.h:136, not cited)
+ymf262	ymf262:register:0x04	agrees mame 5	ok	opl.h 213 load_timer_a is bit 0; ipp 1588 update_timer(0,...); 1487 running; 1493-1494 stop
+ymf262	ymf262:register:0x04	agrees mame 6	ok	opl.h 212 load_timer_b is bit 1; ipp 1587 update_timer(1,...); 1487; 1493-1494
+ymf262	ymf262:register:0x04	agrees dosbox-x 5	ok	adlib.cpp 1066-1071 Start on bit 0, Stop otherwise; adlib.h 107 and 112-119 their bodies
+ymf262	ymf262:register:0x04	agrees dosbox-x 6	ok	adlib.cpp 1072-1077 Start on bit 1, Stop otherwise; adlib.h 107, 112-119
+ymf262	ymf262:register:0x04	agrees dosbox-x 4	agrees-no	adlib.cpp 1078/1079 and adlib.h 101-103 set the mask and clear the current overflow; that later overflows set no flag (so no /IRQ) is the !masked test at adlib.h 69-72, not cited
+ymf262	ymf262:register:0x04	agrees dosbox-x 3	agrees-no	adlib.cpp 1078/1079 and adlib.h 101-103 set the mask and clear the current overflow; that later overflows set no flag (so no /IRQ) is the !masked test at adlib.h 69-72, not cited
+ymf262	ymf262:register:0x08	1	ok	lines 281-282 ($08 and a garbled NTS)
+ymf262	ymf262:register:0x08	2	ok	lines 494-495
+ymf262	ymf262:register:0x08	3	ok	lines 496-500
+ymf262	ymf262:register:0x08	4	ok	lines 501-506
+ymf262	ymf262:register:0x08	103	ok	dbopl.cpp 677-681 notesel == 0 takes (data & 0x200) >> 9; 1148 reg08 = val
+ymf262	ymf262:register:0x08	104	ok	dbopl.cpp 677-681 notesel == 1 takes (data & 0x100) >> 8
+ymf262	ymf262:register:0x08	101	ok	ymfm_opl.cpp 300-302 bitfield(block_freq, 9 - note_select(), 1) with the reversal comment; opl.h 215 note_select is bit 6
+ymf262	ymf262:register:0x08	102	ok	same lines, note_select 1 gives bit 8
+ymf262	ymf262:register:0xBD	1	ok	line 305
+ymf262	ymf262:register:0xBD	2	ok	lines 564-565 (ldB flagged as garbled)
+ymf262	ymf262:register:0xBD	3	ok	lines 566-567
+ymf262	ymf262:register:0xBD	4	ok	lines 568-569
+ymf262	ymf262:register:0xBD	5	ok	lines 570-573
+ymf262	ymf262:register:0xBD	6	ok	lines 574-579
+ymf262	ymf262:register:0xBD	101	ok	dbopl.cpp 1089-1099 is the else branch of the rhythm-enable test: UpdateSynth on channel 6 and KeyOff on the six rhythm operators; no official line speaks of turning RYT off
+ymf262	ymf262:register:0xBD	agrees mame 4	ok	ymfm_opl.cpp 203 stores; opl.h 218 rhythm_enable is bit 5
+ymf262	ymf262:register:0xBD	agrees mame 3	ok	opl.h 217 lfo_pm_depth is bit 6 of 0xBD (the percent figures are the document's)
+ymf262	ymf262:register:0xBD	agrees mame 2	ok	opl.h 216 lfo_am_depth is bit 7 of 0xBD
+ymf262	ymf262:register:0xBD	agrees mame 5	ok	ymfm_opl.cpp 208-209 rhythm key-on mask from data bits 0-4; ipp 1428-1430 map the five bits to channels 6-8 operators; 843-845 and 521 set key-on
+ymf262	ymf262:register:0xBD	agrees dosbox-x 4	ok	dbopl.cpp 1043 regBD = val; 1047-1055 percussion synth handler when bit 0x20 set
+ymf262	ymf262:register:0xBD	agrees dosbox-x 3	ok	dbopl.cpp 1045 vibratoStrength from bit 0x40
+ymf262	ymf262:register:0xBD	agrees dosbox-x 2	ok	dbopl.cpp 1046 tremoloStrength from bit 0x80
+ymf262	ymf262:register:0xBD	agrees dosbox-x 5	ok	dbopl.cpp 1057-1087 KeyOn/KeyOff per rhythm bit; 557-565 and 569 the key-on and key-off bodies
+ym3812	ym3812:register:0x01	1	ok	lines 284-285
+ym3812	ym3812:register:0x01	2	ok	lines 285-286
+ym3812	ym3812:register:0x01	agrees mame 2	ok	opl.h 203 waveform_enable is bit 5 of 0x01; opl.h 246 op_waveform is gated by it; cpp 203 stores
+ym3812	ym3812:register:0x01	agrees dosbox-x 2	ok	dbopl.cpp 1130 waveFormMask from val & 0x20; 517-518 apply it to the waveform
+ym3812	ym3812:register:0x02	1	ok	lines 291-292
+ym3812	ym3812:register:0x02	2	ok	lines 292-293
+ym3812	ym3812:register:0x02	3	ok	lines 293-295
+ym3812	ym3812:register:0x02	4	ok	lines 294-296
+ym3812	ym3812:register:0x02	5	ok	line 298 (symbols garbled, flagged)
+ym3812	ym3812:register:0x02	101	ok	adlib.h 62-73 is the whole overflow branch: no key-on in it
+ym3812	ym3812:register:0x02	102	ok	adlib.h 62-73 is the whole overflow branch: no key-off in it
+ym3812	ym3812:register:0x02	agrees mame 1	ok	ymfm_opl.cpp 203
+ym3812	ym3812:register:0x02	agrees dosbox-x 1	ok	adlib.h 83 and 85 store the counter and its interval
+ym3812	ym3812:register:0x02	agrees mame 2	ok	ipp 1511 sets the timer flag; 1525-1526 and 1487 restart the timer
+ym3812	ym3812:register:0x02	agrees dosbox-x 2	ok	adlib.h 66-71 sets overflow and the next trigger
+ym3812	ym3812:register:0x02	agrees mame 3	ok	ipp 1516-1522 key-on of all channels on timer A expiry in CSM mode; 843-845 and 521 set key-on
+ym3812	ym3812:register:0x02	agrees mame 4	ok	ipp 434 clears the CSM key-on bit in prepare() right after the key state is clocked
+ym3812	ym3812:register:0x03	1	ok	lines 300 and 302
+ym3812	ym3812:register:0x03	2	ok	line 301 (unit garbled, flagged)
+ym3812	ym3812:register:0x03	3	ok	lines 303-304
+ym3812	ym3812:register:0x03	agrees mame 1	ok	ymfm_opl.cpp 203
+ym3812	ym3812:register:0x03	agrees dosbox-x 1	ok	adlib.h 83 and 85
+ym3812	ym3812:register:0x04	1	ok	lines 288-289
+ym3812	ym3812:register:0x04	2	ok	lines 306-307
+ym3812	ym3812:register:0x04	3	ok	lines 312-314
+ym3812	ym3812:register:0x04	4	ok	line 315
+ym3812	ym3812:register:0x04	5	ok	lines 316-317
+ym3812	ym3812:register:0x04	6	ok	line 318
+ym3812	ym3812:register:0x04	7	ok	lines 319-320
+ym3812	ym3812:register:0x04	8	ok	lines 320-321
+ym3812	ym3812:register:0x04	102	ok	adlib.cpp 1059-1081 is the whole case 0x04 body and holds no store of val
+ym3812	ym3812:register:0x04	101	ok	ymfm_opl.cpp 200-201 REG_MODE write with bit 7 set does regdata |= 0x80
+ym3812	ym3812:register:0x04	agrees mame 3	ok	opl.h 213 load_timer_a bit 0; ipp 1588, 1487, 1493-1494
+ym3812	ym3812:register:0x04	agrees mame 4	ok	opl.h 212 load_timer_b bit 1; ipp 1587, 1487, 1493-1494
+ym3812	ym3812:register:0x04	agrees mame 5	agrees-no	ipp 1444 and opl.h 206 (status_mask = reg 0x04 & 0x78) are the same places cited for MASK T1 (row 6); nothing says the masked bit 5 is timer 2's flag (STATUS_TIMERB = 0x20, ymfm_opl.h:136, not cited)
+ym3812	ym3812:register:0x04	agrees mame 6	agrees-no	identical places to row 5; nothing says the masked bit 6 is timer 1's flag (STATUS_TIMERA = 0x40, ymfm_opl.h:135, not cited)
+ym3812	ym3812:register:0x04	agrees mame 7	agrees-no	ipp 1572-1573 clear status bits 0x78 on irq_reset (opl.h 207); the other half of the row, D0 to D5 ignored, is the else branch (ipp 1574-1588), not cited
+ym3812	ym3812:register:0x04	agrees dosbox-x 3	ok	adlib.cpp 1066-1071 Start on bit 0, Stop otherwise; adlib.h 107, 112-119
+ym3812	ym3812:register:0x04	agrees dosbox-x 4	ok	adlib.cpp 1072-1077 Start on bit 1, Stop otherwise; adlib.h 107, 112-119
+ym3812	ym3812:register:0x04	agrees dosbox-x 5	agrees-no	adlib.cpp 1079 and adlib.h 101-103 set the mask and clear the current overflow; "always 0" for later overflows is the !masked test at adlib.h 69-72, not cited
+ym3812	ym3812:register:0x04	agrees dosbox-x 6	ok	adlib.cpp 1078 SetMask from bit 0x40 on timer0; adlib.h 101-103
+ym3812	ym3812:register:0x04	agrees dosbox-x 7	agrees-no	adlib.cpp 1061-1063 reset both timers (adlib.h 79); D0 to D5 ignored rests on the else at adlib.cpp 1064, not cited
+ym3812	ym3812:register:0x08	1	ok	lines 322-324
+ym3812	ym3812:register:0x08	2	ok	line 340
+ym3812	ym3812:register:0x08	3	ok	lines 340-341
+ym3812	ym3812:register:0x08	4	ok	lines 326-328 (De read as D6, flagged)
+ym3812	ym3812:register:0x08	102	ok	dbopl.cpp 677-681: reg08 & 0x40 clear takes (data & 0x200) >> 9, set takes (data & 0x100) >> 8
+ym3812	ym3812:register:0x08	103	ok	dbopl.cpp 1147-1149 is the whole branch for reg 0x08: reg08 = val only
+ym3812	ym3812:register:0x08	101	ok	ymfm_opl.cpp 300-302 and opl.h 215 note_select is bit 6
+ym3812	ym3812:register:0x08	agrees mame 2	ok	opl.h 214 csm is bit 7 of 0x08 (not on OPL3); cpp 203 stores
+ym3812	ym3812:register:0x20..0x35	1	over	lines 343-345 speak only of the multiple converting frequency data; "per slot" and "with the AM, VIB, EG-TYP and KSR bits" are not in them (true around: datasheet:YM3812.raw.txt 346-388)
+ym3812	ym3812:register:0x20..0x35	2	ok	lines 347-348
+ym3812	ym3812:register:0x20..0x35	3	ok	line 360
+ym3812	ym3812:register:0x20..0x35	4	ok	lines 361-365
+ym3812	ym3812:register:0x20..0x35	5	ok	lines 366-369
+ym3812	ym3812:register:0x20..0x35	6	over	lines 371-374 read "connecting sound"; the sentence says "continuing" without flagging the correction
+ym3812	ym3812:register:0x20..0x35	7	ok	lines 384-385
+ym3812	ym3812:register:0x20..0x35	8	ok	lines 385-386
+ym3812	ym3812:register:0x20..0x35	9	ok	lines 387-388
+ym3812	ym3812:register:0x20..0x35	10	ok	lines 388-389 (the capture says vibrato where AM-DEPTH is named; the sentence follows the name)
+ym3812	ym3812:register:0x20..0x35	agrees mame 2	ok	opl.h 239 op_multiple bits 0-3; cpp 309-312 turn it into the multiple; 203 stores
+ym3812	ym3812:register:0x20..0x35	agrees dosbox-x 2	ok	dbopl.cpp 476 freqMul from val & 0xf
+ym3812	ym3812:register:0x20..0x35	agrees mame 3	ok	opl.h 238 op_ksr bit 4; cpp 335 uses it on the key code
+ym3812	ym3812:register:0x20..0x35	agrees dosbox-x 3	ok	dbopl.cpp 460 reg20 = val (the byte holding the bit is stored)
+ym3812	ym3812:register:0x20..0x35	agrees mame 6	ok	opl.h 237 op_eg_sustain bit 5; cpp 338 sustain rate 0 when set, else from the release rate
+ym3812	ym3812:register:0x20..0x35	agrees dosbox-x 6	ok	dbopl.cpp 469-473 reg20 & MASK_SUSTAIN selects the sustain rate-zero flag
+ym3812	ym3812:register:0x20..0x35	agrees mame 7	ok	opl.h 236 op_lfo_pm_enable bit 6
+ym3812	ym3812:register:0x20..0x35	agrees dosbox-x 7	ok	dbopl.cpp 460 reg20 = val
+ym3812	ym3812:register:0x20..0x35	agrees mame 9	ok	opl.h 235 op_lfo_am_enable bit 7
+ym3812	ym3812:register:0x20..0x35	agrees dosbox-x 9	ok	dbopl.cpp 462-463 tremoloMask from bit 7 of val
+ym3812	ym3812:register:0x40..0x55	1	ok	lines 391-393
+ym3812	ym3812:register:0x40..0x55	2	ok	lines 395-396
+ym3812	ym3812:register:0x40..0x55	3	ok	lines 406-407
+ym3812	ym3812:register:0x40..0x55	4	ok	lines 407-408
+ym3812	ym3812:register:0x40..0x55	agrees mame 2	ok	opl.h 241 op_total_level bits 0-5; cpp 322 total_level = level << 3; 203
+ym3812	ym3812:register:0x40..0x55	agrees dosbox-x 2	ok	dbopl.cpp 484 reg40 = val
+ym3812	ym3812:register:0x40..0x55	agrees mame 3	ok	opl.h 240 op_ksl from bits 6-7; cpp 325-327 add key-scale attenuation
+ym3812	ym3812:register:0x40..0x55	agrees dosbox-x 3	ok	dbopl.cpp 484 reg40 = val
+ym3812	ym3812:register:0x60..0x75	1	ok	lines 444-445
+ym3812	ym3812:register:0x60..0x75	2	ok	lines 446-447
+ym3812	ym3812:register:0x60..0x75	3	ok	line 554
+ym3812	ym3812:register:0x60..0x75	agrees mame 2	ok	opl.h 242-243 attack bits 4-7, decay bits 0-3; cpp 336-337 use them
+ym3812	ym3812:register:0x60..0x75	agrees dosbox-x 2	ok	dbopl.cpp 490 reg60 = val
+ym3812	ym3812:register:0x80..0x95	1	ok	lines 450-452
+ym3812	ym3812:register:0x80..0x95	2	ok	lines 453-456
+ym3812	ym3812:register:0x80..0x95	3	over	lines 457 and 460 show the bit row and the SL 93 dB note; the release rate RR is not named in them (line 458 reads DR; true around: datasheet:YM3812.raw.txt 453-462)
+ym3812	ym3812:register:0x80..0x95	4	ok	lines 461-462
+ym3812	ym3812:register:0x80..0x95	agrees mame 3	ok	opl.h 244-245 sustain bits 4-7, release bits 0-3; cpp 330-332 0xF becomes 0x1F; 339 release rate
+ym3812	ym3812:register:0x80..0x95	agrees dosbox-x 3	ok	dbopl.cpp 503-507 reg80 = val, sustain = val >> 4 with 0xF turned into 0x1F
+ym3812	ym3812:register:0xA0..0xA8	1	ok	lines 555-556
+ym3812	ym3812:register:0xA0..0xA8	2	ok	lines 561-562
+ym3812	ym3812:register:0xA0..0xA8	3	ok	lines 562-564
+ym3812	ym3812:register:0xA0..0xA8	agrees mame 2	agrees-no	opl.h 225 builds a word from 5 bits of 0xB0 and 8 of 0xA0; the row names ten bits and the lower two bits of $B*: the split of the five B bits into two F-Number bits and three block bits (cpp 327, 300-302 use the word) is not cited
+ym3812	ym3812:register:0xA0..0xA8	agrees dosbox-x 2	agrees-no	dbopl.cpp 695-697 update the low 8 bits of chanData from val; the lower two bits of $B* (707-711 take five bits, 0x1f00) are not cited and nothing splits F-Number from block
+ym3812	ym3812:register:0xB0..0xB8	1	ok	lines 569-571
+ym3812	ym3812:register:0xB0..0xB8	2	ok	line 565 (D4 read from Da4, flagged)
+ym3812	ym3812:register:0xB0..0xB8	3	ok	lines 566-567
+ym3812	ym3812:register:0xB0..0xB8	4	ok	lines 572-576 (2!9 read as 2^19, symbols flagged)
+ym3812	ym3812:register:0xB0..0xB8	5	ok	lines 577-589 (garbled formulas flagged)
+ym3812	ym3812:register:0xB0..0xB8	agrees mame 2	agrees-no	opl.h 225 takes bits 0-4 of 0xB0 into the word; which of them are BLOCK (D2 to D4) is shown only by bitfield(block_freq, 10, 3) at ymfm_opl.cpp 327, not cited
+ym3812	ym3812:register:0xB0..0xB8	agrees dosbox-x 2	agrees-no	dbopl.cpp 707-711 take val bits 0-4 (0x1f00) into chanData and call UpdateFrequency; nothing cited tells which three are BLOCK
+ym3812	ym3812:register:0xB0..0xB8	agrees mame 3	ok	ymfm_opl.cpp 214-222 key-on mask from bit 5 of a 0xB* write; ipp 1420-1423, 843-845, 521 set key-on
+ym3812	ym3812:register:0xB0..0xB8	agrees dosbox-x 3	ok	dbopl.cpp 713-730 KeyOn or KeyOff on bit 0x20; 557-565 and 569-572 their bodies
+ym3812	ym3812:register:0xBD	1	ok	lines 674-676
+ym3812	ym3812:register:0xBD	2	ok	line 678
+ym3812	ym3812:register:0xBD	3	ok	lines 678-680
+ym3812	ym3812:register:0xBD	4	ok	lines 680-681 (D0 to D4 read from Do~Ds, flagged)
+ym3812	ym3812:register:0xBD	5	ok	lines 681-683 (9 read as 0, flagged)
+ym3812	ym3812:register:0xBD	6	ok	line 685
+ym3812	ym3812:register:0xBD	7	ok	line 686
+ym3812	ym3812:register:0xBD	101	ok	dbopl.cpp 1089-1099 else branch: UpdateSynth on channel 6, KeyOff on the six rhythm operators; official region 674-686 does not speak of turning rhythm off
+ym3812	ym3812:register:0xBD	agrees mame 2	ok	opl.h 218 rhythm_enable bit 5; cpp 203
+ym3812	ym3812:register:0xBD	agrees mame 6	ok	opl.h 217 lfo_pm_depth bit 6
+ym3812	ym3812:register:0xBD	agrees mame 7	ok	opl.h 216 lfo_am_depth bit 7
+ym3812	ym3812:register:0xBD	agrees mame 4	ok	ymfm_opl.cpp 208-209 and ipp 1428-1430 map bits 0-4 to rhythm operators; 843-845, 521
+ym3812	ym3812:register:0xBD	agrees dosbox-x 4	ok	dbopl.cpp 1057-1087 KeyOn or KeyOff per bit; 557-565, 569
+ym3812	ym3812:register:0xBD	agrees dosbox-x 2	ok	dbopl.cpp 1043 regBD = val; 1047-1055 percussion synth when 0x20 set
+ym3812	ym3812:register:0xBD	agrees dosbox-x 6	ok	dbopl.cpp 1045 vibratoStrength from bit 0x40
+ym3812	ym3812:register:0xBD	agrees dosbox-x 7	ok	dbopl.cpp 1046 tremoloStrength from bit 0x80
+ym3812	ym3812:register:0xC0..0xC8	1	ok	line 663
+ym3812	ym3812:register:0xC0..0xC8	2	ok	lines 665-667
+ym3812	ym3812:register:0xC0..0xC8	3	ok	line 671
+ym3812	ym3812:register:0xC0..0xC8	agrees mame 3	ok	opl.h 226 ch_feedback bits 1-3; cpp 203
+ym3812	ym3812:register:0xC0..0xC8	agrees mame 2	ok	opl.h 227 ch_algorithm bit 0
+ym3812	ym3812:register:0xC0..0xC8	agrees dosbox-x 2	ok	dbopl.cpp 737 regC0 = val
+ym3812	ym3812:register:0xC0..0xC8	agrees dosbox-x 3	ok	dbopl.cpp 737-745 feedback = (regC0 >> 1) & 7 and its shift
+ym3812	ym3812:register:0xE0..0xF5	1	ok	lines 688-690 (bit, address and value garbled, flagged)
+ym3812	ym3812:register:0xE0..0xF5	2	ok	lines 690-691
+ym3812	ym3812:register:0xE0..0xF5	3	over	line 694 reads "$E0~SF5 Table 3-10 Wave Select"; "of each slot" is not in it
+ym3812	ym3812:register:0xE0..0xF5	agrees mame 3	ok	opl.h 246 op_waveform from bits of 0xE0; cpp 203
+ym3812	ym3812:register:0xE0..0xF5	agrees mame 2	agrees-no	opl.h 246 gates the waveform on waveform_enable(); that this is bit D5 of $01 is at ymfm_opl.h:203, not cited
+ym3812	ym3812:register:0xE0..0xF5	agrees dosbox-x 2	agrees-no	dbopl.cpp 517-524 mask val with waveFormMask; that the mask comes from bit 0x20 of reg 0x01 is dbopl.cpp 1130, not cited
+ym3812	ym3812:register:0xE0..0xF5	agrees dosbox-x 3	ok	dbopl.cpp 518-524 regE0 = val and the wave tables

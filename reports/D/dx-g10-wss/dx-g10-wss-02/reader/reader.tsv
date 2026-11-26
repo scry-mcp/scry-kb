@@ -1,0 +1,51 @@
+dictionary	entry	id	verdict	evidence
+wss.json	wss:register:0x1C	row 1	ok	3115-3117 name I28 Capture Data Format with FMT1 FMT0 C/L S/M and four res bits
+wss.json	wss:register:0x1C	row 2	ok	3088-3095: C/L, FMT1, FMT0 set the capture format in MODE 2, it may differ from playback, the frequency is the same and set in I8
+wss.json	wss:register:0x1C	row 3	ok	3078-3087: S/M stereo alternates left and right samples, mono captures the left channel only
+wss.json	wss:register:0x1C	row 4	ok	3093-3094: MCE (R0) or CMCE (I16) must be set to modify this register
+wss.json	wss:register:0x1C	row 5	vs	differs that shows no difference: row 2 is what the bits are for and 196-197/624-625 show playback's frequency and decode format from 0x08, which row 2 itself puts in I8; no cited line shows I28's bits unused
+wss.json	wss:register:0x1C	row 6	vs	differs that shows no difference: row 3 is what S/M is for, closed on the store; 594 and 487-489 only store the byte and read it back and show no capture departing (the code reading the bit lies outside the entry)
+wss.json	wss:register:0x1C	row 7	ok	593-595 default case stores the byte; the data write has no MCE or CMCE test (502 guards init only)
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1C	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	row 1	ok	3118-3120: RESERVED (I29) with D7-D0 all res
+wss.json	wss:register:0x1D	row 2	ok	3118-3120: all eight bits res, the datasheet defines no value
+wss.json	wss:register:0x1D	row 3	ok	3118-3120 give I29's eight bits as res; a write to an indirect register sets them (the register map at 2027-2031)
+wss.json	wss:register:0x1D	row 4	ok	487-489 ret = regs[index] and 594 stores the byte, so a read returns the last write
+wss.json	wss:register:0x1D	agrees dosbox-x 3	ok	594 regs[index] = val stores the byte a write sets
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1D	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	row 1	ok	3121-3123 name Capture Upper Base (I30) with CUB7-CUB0; 3098-3101 call it the upper byte, the 8 MSBs of the 16-bit capture base
+wss.json	wss:register:0x1E	row 2	ok	3098-3101: CUB7-CUB0 are the eight most significant bits of the 16-bit capture base register
+wss.json	wss:register:0x1E	row 3	ok	3101-3103: reads from this register return the same value that was written
+wss.json	wss:register:0x1E	row 4	vs	differs that shows no difference: row 2 is what the bits are for, closed on the store; 594 and 487-489 store and return the byte and no line shows a capture base left unformed
+wss.json	wss:register:0x1E	agrees dosbox-x 3	ok	594 stores the byte and 487-489 returns it (2 places)
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1E	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	row 1	ok	3124-3126 name Capture Lower Base (I31) with CLB7-CLB0; 3105-3108 call it the lower byte, the 8 LSBs of the 16-bit capture base
+wss.json	wss:register:0x1F	row 2	ok	3105-3108: CLB7-CLB0 are the eight least significant bits of the 16-bit capture base register
+wss.json	wss:register:0x1F	row 3	ok	3108-3110: reads from this register return the same value which was written
+wss.json	wss:register:0x1F	row 4	vs	differs that shows no difference: row 2 is what the bits are for, closed on the store; 594 and 487-489 store and return the byte and no line shows a capture base left unformed
+wss.json	wss:register:0x1F	agrees dosbox-x 3	ok	594 stores the byte and 487-489 returns it (2 places)
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1F	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes

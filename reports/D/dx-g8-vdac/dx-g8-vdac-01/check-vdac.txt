@@ -1,0 +1,6 @@
+ibm-pc:register:0x3C6: rows 6, quotes 7, items 21, open 0, owed elsewhere 2, faults 0
+ibm-pc:register:0x3C7: rows 7, quotes 7, items 22, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x3C8: rows 9, quotes 9, items 23, open 0, owed elsewhere 0, faults 0
+ibm-pc:register:0x3C9: rows 18, quotes 20, items 76, open 0, owed elsewhere 1, faults 0
+official: official lines 46, owned by an entry 44, closed in the dictionary 2, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 142, open 0, faults 0

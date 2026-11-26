@@ -1,0 +1,106 @@
+kbc8042	kbc8042:register:0x60	1	ok	9392-9394: data presented as a byte at port 0060; the interface interrupts when data is available or polls
+kbc8042	kbc8042:register:0x60	2	ok	9492-9496: 8-bit read-only register at 0060 returning scan codes, auxiliary data or command data bytes
+kbc8042	kbc8042:register:0x60	3	ok	9497-9504: write-only at 0060 or 0064; a 0060 write goes to the keyboard unless a data byte is expected
+kbc8042	kbc8042:register:0x60	4	ok	9505-9507: write to the input buffer only while the Input Buffer Full bit is 0
+kbc8042	kbc8042:register:0x60	101	ok	393-403: IRQ12 and IRQ1 deactivated outside a PCjr, both changed flags cleared
+kbc8042	kbc8042:register:0x60	102	ok	635-644 and 585-590: a pending command's data byte is consumed; a command byte is answered with an ACK by the emulated keyboard
+kbc8042	kbc8042:register:0x60	103	ok	574-577: on a PCjr the byte is stored in p60data and the call returns
+kbc8042	kbc8042:register:0x60	104	ok	264 in SetPort60, 157 in PCjr_stuff_scancode, 2944 in OnReset
+kbc8042	kbc8042:register:0x60	agrees dosbox-x 2	ok	404 returns keyb.p60data, the port's byte
+kbc8042	kbc8042:register:0x61	1	ok	7001-7006: KB controller port B, the 8255-compatible system control port, readable and writable
+kbc8042	kbc8042:register:0x61	2	ok	7233-7241: bits 7, 3, 2, 1 and 0 as the sentence lists
+kbc8042	kbc8042:register:0x61	3	ok	7243-7254: bits 7 down to 0 as the sentence lists
+kbc8042	kbc8042:register:0x61	101	ok	740-749: byte stored, bit 0 to TIMER_SetGate2, bits 0-1 to PCSPEAKER_SetType, bits 2, 3 and 7 untouched
+kbc8042	kbc8042:register:0x61	102	ok	726-737: low nibble, bit 5 from timer 2 or an off gate, bit 4 a 33 Hz toggle, bit 6 machine flag, bit 7 never set
+kbc8042	kbc8042:register:0x61	103	ok	2125 in the PC-98 outPortC: port_61_data written from the speaker-inhibit latch bit
+kbc8042	kbc8042:register:0x62	1	ok	7007: PPI (XT only) data port C
+kbc8042	kbc8042:register:0x62	2	ok	7271-7282: the bit meanings as listed
+kbc8042	kbc8042:register:0x62	3	ok	7283-7285: 3-0 a DIL switch S2 nybble selected by port 61h bit 3
+kbc8042	kbc8042:register:0x62	101	ok	751-755: ~0x20 with bit 5 set from TIMER_GetOutput2
+kbc8042	kbc8042:register:0x64	1	ok	9395-9398: a read returns status, a write is taken as a command
+kbc8042	kbc8042:register:0x64	2	ok	9428-9437: the eight status bits as listed
+kbc8042	kbc8042:register:0x64	3	ok	9441-9457: parity and the general time-out the bit table names
+kbc8042	kbc8042:register:0x64	4	over	9458-9459 conditions bit 5 on bit 0 too: 'When this bit and bit O are set to 1, auxiliary device data is in the output buffer'
+kbc8042	kbc8042:register:0x64	5	ok	9476-9490: system flag, input buffer full, output buffer full
+kbc8042	kbc8042:register:0x64	101	ok	869-870: 0x1C with bit 0 from p60changed and bit 5 from auxchanged
+kbc8042	kbc8042:register:0x64	102	ok	869-870: bits 7 and 6 are never set
+kbc8042	kbc8042:register:0x64	103	ok	869-870: bits 4 and 3 constant 1 while bit 5 follows auxchanged
+kbc8042	kbc8042:register:0x64	104	ok	869-870: bit 2 constant 1, bit 1 constant 0, bit 0 from p60changed
+kbc8042	kbc8042:register:0x64	105	vs	9485-9490 already say bit 0 is set when the controller places data and returns to 0 when 0060 is read: that is the subject, so extra is the wrong class
+kbc8042	kbc8042:register:0x20	1	ok	9562-9568: 20-3F read RAM at bits 5-0; 20h reads the command byte to port 0060
+kbc8042	kbc8042:register:0x20	2	ok	9569-9578: the eight command-byte bits as listed
+kbc8042	kbc8042:register:0x20	agrees dosbox-x 2	ok	764-770 composes all eight bits from cb_xlat, auxactive, active, cb_sys, cb_irq12 and cb_irq1, with bits 7 and 3 zero
+kbc8042	kbc8042:register:0x90	1	ok	774-777: the 90-9F case labels hold a TODO and a break only
+kbc8042	kbc8042:register:0x90	2	ok	774-777: the case body holds no store
+kbc8042	kbc8042:register:0xA7	1	ok	9624-9627: A7 sets command-byte bit 5, disabling the interface by driving its clock low
+kbc8042	kbc8042:register:0xA7	2	ok	9627: data is not sent or received
+kbc8042	kbc8042:register:0xA7	101	ok	778-784: the assignments are commented out and the case body is empty
+kbc8042	kbc8042:register:0xA8	1	ok	9628-9630: A8 sets bit 5 to 0, releasing the interface
+kbc8042	kbc8042:register:0xA8	2	ok	9628-9630: bit 5 of the command byte set to 0
+kbc8042	kbc8042:register:0xA8	102	ok	786-792: the body is guarded by keyb.enable_aux
+kbc8042	kbc8042:register:0xA8	agrees dosbox-x 2	ok	787-792 sets auxactive=true, which composes command-byte bit 5 as 0 at 767-768
+kbc8042	kbc8042:register:0xA9	1	ok	9631-9635: tests the auxiliary clock and data lines, result in the output buffer
+kbc8042	kbc8042:register:0xA9	2	ok	9636-9648: 00 no error, 01-02 the clock line, 03-04 the data line
+kbc8042	kbc8042:register:0xA9	101	ok	796-799: Add8042Response(0x00) only
+kbc8042	kbc8042:register:0xAA	1	ok	9650-9652: causes the internal diagnostic tests
+kbc8042	kbc8042:register:0xAA	2	ok	9650-9652: hex 55 in the output buffer if no errors
+kbc8042	kbc8042:register:0xAA	101	ok	800-803: answers 0xaa and sets active=false
+kbc8042	kbc8042:register:0xAB	1	ok	9653-9656: tests the keyboard clock and data lines
+kbc8042	kbc8042:register:0xAB	2	ok	9657-9664: 00 no error, 01-04 a line stuck low or high
+kbc8042	kbc8042:register:0xAB	101	ok	804-807: 0x00 only, and active=false
+kbc8042	kbc8042:register:0xAE	1	ok	9670-9672: clears command-byte bit 4, releasing the interface
+kbc8042	kbc8042:register:0xAE	2	ok	9670-9672: bit 4 cleared to 0
+kbc8042	kbc8042:register:0xAE	agrees dosbox-x 2	ok	808-813 sets active=true, which composes command-byte bit 4 as 0 at 768
+kbc8042	kbc8042:register:0xAD	1	ok	9666-9669: sets bit 4 to 1, disabling the interface by driving its clock low
+kbc8042	kbc8042:register:0xAD	2	ok	9666-9669: data is not sent or received
+kbc8042	kbc8042:register:0xAD	agrees dosbox-x 2	agrees-no	816-818 store keyb.active=false only; write_p60 (579-634) never tests it and KEYBOARD_AddBuffer schedules the transfer, so keyboard commands are still answered while disabled; the send side is gated only at 1891
+kbc8042	kbc8042:register:0xC0	1	ok	9673-9676: reads the input port into the output buffer
+kbc8042	kbc8042:register:0xC0	2	ok	9514-9524: bits 7-2 reserved, 1 the auxiliary data line, 0 the keyboard data line
+kbc8042	kbc8042:register:0xC0	101	ok	820-822: Add8042Response(0x40), a constant
+kbc8042	kbc8042:register:0xD0	1	ok	9683-9686: reads the output port into the output buffer
+kbc8042	kbc8042:register:0xD0	2	ok	9683-9686: the data placed is the controller's output port
+kbc8042	kbc8042:register:0xD0	102	ok	824: bit 0 always set, A20 in bit 1
+kbc8042	kbc8042:register:0xD0	agrees dosbox-x 2	ok	823-825 KEYBOARD_SetPort60 with A20 in bit 1 and bit 0 set
+kbc8042	kbc8042:register:0xD1	1	ok	9687-9695: the next byte written to 0060 is the output port; bit 0 should not be 0
+kbc8042	kbc8042:register:0xD1	2	ok	9525-9557: the eight output-port bits as listed
+kbc8042	kbc8042:register:0xD1	101	over	the reset is conditional on allow_keyb_reset (669), else only a warning is logged; default true at 566 (true around: src/hardware/keyboard.cpp:566)
+kbc8042	kbc8042:register:0xD2	1	ok	9696-9700: the next byte written to 0060 goes to the output buffer as if from the keyboard
+kbc8042	kbc8042:register:0xD2	2	ok	9699-9700: an interrupt occurs if enabled in the command byte
+kbc8042	kbc8042:register:0xD2	agrees dosbox-x 2	ok	660-663 buffers the byte; 262-273 raises IRQ12 or IRQ1 per cb_irq12 and cb_irq1
+kbc8042	kbc8042:register:0xD3	1	ok	9701-9705: written to the output buffer as if initiated by an auxiliary device
+kbc8042	kbc8042:register:0xD3	2	ok	9704-9705: an interrupt occurs if enabled in the command byte
+kbc8042	kbc8042:register:0xD3	102	ok	832-836: guarded by enable_aux, logged only while aux_warning++ == 0
+kbc8042	kbc8042:register:0xD3	agrees dosbox-x 2	ok	664-666 buffers AUX|val; 262-273 raises the IRQ per the command byte
+kbc8042	kbc8042:register:0xD4	1	ok	9706-9708: the next byte written to 0060 is transmitted to the auxiliary device
+kbc8042	kbc8042:register:0xD4	2	ok	9706-9708: same
+kbc8042	kbc8042:register:0xD4	101	ok	838-842: guarded by enable_aux, logged only once
+kbc8042	kbc8042:register:0xD4	unfollowed dosbox-x 2	ok	657 calls KEYBOARD_AUX_Write, which the table leaves to the engine
+kbc8042	kbc8042:register:0xE0	1	ok	9709-9713: keyboard clock in T0 and auxiliary clock in T1 into the output buffer
+kbc8042	kbc8042:register:0xE0	2	ok	9712-9713: bit 0 T0, bit 1 T1
+kbc8042	kbc8042:register:0xE0	101	ok	844-846: Add8042Response(0x00), a constant
+kbc8042	kbc8042:register:0xF0	1	ok	9714-9718: bits 0-3 pulsed low about 6 microseconds, a 0 naming a pulsed bit
+kbc8042	kbc8042:register:0xF0	2	ok	9719-9721: pulsing bit 0 resets the microprocessor
+kbc8042	kbc8042:register:0xF0	101	vs	against row 2 the emulator agrees, since bit 0 clear resets (850-853); the departure, that other bits pulse nothing, is row 1's subject, and row 1 is an is row
+kbc8042	kbc8042:register:0xED	1	ok	16161-16174: ED begins the sequence, bits 2, 1 and 0 naming Caps, Num and Scroll
+kbc8042	kbc8042:register:0xED	2	ok	16175-16179: ACK, indicators set, scanning continues if enabled
+kbc8042	kbc8042:register:0xED	102	wrong	sdlmain.cpp:2629 '(void)led_state;//POSSIBLY UNUSED' and the commented WinSetKeyToggleState calls at 2632-2634: the host shows nothing, so the LED state is not shown on its indicators
+kbc8042	kbc8042:register:0xED	agrees dosbox-x 2	ok	703-704: the ACK is buffered, then KEYBOARD_SetLEDs(val&7); the body never touches scanning
+kbc8042	kbc8042:register:0xEE	1	ok	16069-16071: diagnostic aid, answers EE if enabled, continues scanning
+kbc8042	kbc8042:register:0xEE	2	ok	16264-16265: the code sent in response to Echo
+kbc8042	kbc8042:register:0xEE	agrees dosbox-x 2	ok	592 buffers 0xee
+kbc8042	kbc8042:register:0xF2	1	ok	16080-16085: ACK, stops scanning, two ID bytes
+kbc8042	kbc8042:register:0xF2	2	ok	16266-16270: the ID is 83AB, the low byte sent first
+kbc8042	kbc8042:register:0xF2	agrees dosbox-x 2	ok	599-601 buffer 0xfa, then 0xab, then 0x83
+kbc8042	kbc8042:register:0xF3	1	ok	16187-16192: ACK, stops scanning, waits for the value byte, ACKs it, sets rate and delay, continues
+kbc8042	kbc8042:register:0xF3	2	ok	16193-16199: bits 6-5 delay of 1 plus value times 250 ms, bits 4-0 rate, bit 7 zero
+kbc8042	kbc8042:register:0xF3	102	ok	685-689: delay[] of four and repeat[] of thirty-two entries
+kbc8042	kbc8042:register:0xF3	agrees dosbox-x 2	ok	690-691 index delay by bits 6-5 and repeat by bits 4-0
+kbc8042	kbc8042:register:0xF4	1	ok	16072-16074: ACK, clears the output buffer and the last typematic key, starts scanning
+kbc8042	kbc8042:register:0xF4	2	ok	16072-16074: scanning starts, the ACK first
+kbc8042	kbc8042:register:0xF4	agrees dosbox-x 2	ok	609-610 buffer the ACK before scanning=true
+kbc8042	kbc8042:register:0xF5	1	ok	16063-16068: resets all conditions to the power-on default state
+kbc8042	kbc8042:register:0xF5	2	ok	16063-16068: ACK, clears the output buffer, stops scanning, awaits instructions
+kbc8042	kbc8042:register:0xF5	101	ok	612-616: ACK and scanning=false only; no ClrBuffer and no condition reset
+kbc8042	kbc8042:register:0xF6	1	ok	16137-16141: resets all conditions to the power-on default state
+kbc8042	kbc8042:register:0xF6	2	ok	16137-16141: ACK, clears buffer, default key types and rate, continues scanning
+kbc8042	kbc8042:register:0xF6	101	ok	617-621: ACK and scanning=true only; no ClrBuffer and no defaults set

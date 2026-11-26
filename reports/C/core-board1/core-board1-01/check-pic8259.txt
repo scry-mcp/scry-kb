@@ -1,0 +1,6 @@
+pic8259:register:0x00:read: rows 16, quotes 21, items 92, open 0, owed elsewhere 3, faults 0
+pic8259:register:0x01:read: rows 4, quotes 4, items 13, open 0, owed elsewhere 0, faults 0
+pic8259:register:0x00:write: rows 5, quotes 6, items 129, open 0, owed elsewhere 5, faults 0
+pic8259:register:0x01:write: rows 23, quotes 28, items 152, open 0, owed elsewhere 1, faults 0
+official: official lines 135, owned by an entry 135, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 386, open 0, faults 0

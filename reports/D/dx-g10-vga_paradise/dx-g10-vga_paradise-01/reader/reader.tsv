@@ -1,0 +1,134 @@
+vga_paradise	vga_paradise:register:0x3CF	1	ok	2342 'Other Graphics Reg RW 03CF' gives read/write at port 03CF
+vga_paradise	vga_paradise:register:0x3CF	2	ok	3950-3952 give the XXX.YY notation and the 3CE-then-3CF order exactly
+vga_paradise	vga_paradise:register:0x3CF	3	ok	3932-3939 name PROA/PROB (the capture's printing of PR0A/PR0B), PR1 to PR5 and CNF
+vga_paradise	vga_paradise:register:0x3CF	4	ok	3942-3948 list 3CF.09 to 3CF.OF; the row flags the O-for-0 garble
+vga_paradise	vga_paradise:register:0x3CF	101	ok	vga_gfx.cpp 253-258 register both handlers; the read one only under IS_VGA_ARCH, as the row says
+vga_paradise	vga_paradise:register:0x3CF	102	ok	vga_paradise.cpp 210-212 set the two dispatch pointers the row names
+vga_paradise	vga_paradise:register:0x3CF	103	ok	vga_gfx.cpp 206-207 and 241-242 are the default arm reached only past cases 0-8
+vga_paradise	vga_paradise:register:0x3CF	104	ok	vga_paradise.cpp 112-114 log and break with no store; the entry's doc lines 2342 and 3931-3952 say nothing of an illegal index
+vga_paradise	vga_paradise:register:0x3CF	105	ok	vga_paradise.cpp 138-141 log, 143 returns 0; the doc lines are silent on it
+vga_paradise	vga_paradise:register:0x3CF	agrees dosbox-x 2	ok	vga_gfx.cpp 206-207 hand the selected index and the data byte of the 3CF write to the PVGA1A handler
+vga_paradise	vga_paradise:register:0x3CE	1	ok	2341 'Index Reg RW 03CE' and 3215 'READ/WRITE PORT =03CE'
+vga_paradise	vga_paradise:register:0x3CE	2	ok	3219-3221 give the reserved 7-4 bits and the 3-0 pointer bits
+vga_paradise	vga_paradise:register:0x3CE	3	ok	3234-3235 say the Paradise registers lie beyond the graphics controller index
+vga_paradise	vga_paradise:register:0x3CE	4	ok	3923-3930 give six additional, lock-protected, readable and writable registers
+vga_paradise	vga_paradise:register:0x3CE	101	ok	vga_gfx.cpp 253-258 register the write handler and the read one under IS_VGA_ARCH, as the row says
+vga_paradise	vga_paradise:register:0x3CE	102	ok	vga_gfx.cpp 206-207/241-242 dispatch and vga_paradise.cpp 210-212 install the Paradise pair
+vga_paradise	vga_paradise:register:0x3CE	agrees dosbox-x 1	ok	vga_gfx.cpp 32 stores and 36 returns gfx(index): the index register written and read
+vga_paradise	vga_paradise:register:0x3CE	agrees dosbox-x 2	ok	vga_gfx.cpp 32 masks the written index to 0x0f, the four pointer bits the row gives
+vga_paradise	vga_paradise:register:0x09	1	ok	3998 gives PRO A, address offset register A, read/write at 3CF index 09
+vga_paradise	vga_paradise:register:0x09	2	ok	3985-3991 hold every clause, B enabled only with PR1 bit 3
+vga_paradise	vga_paradise:register:0x09	3	ok	3975-3977 say always enabled when PR1 bit 3 is 0, and 64KB of the address space
+vga_paradise	vga_paradise:register:0x09	4	ok	3991-3996 give the six-bit offset, bits 12-18, the 20-bit address and 4KB segments
+vga_paradise	vga_paradise:register:0x09	5	ok	3999-4005 give reserved and offset bits, the A15 selection and A as default
+vga_paradise	vga_paradise:register:0x09	6	ok	3967-3974 give A0000H to BFFFFH limited to a 64KB partition
+vga_paradise	vga_paradise:register:0x09	101	ok	vga_paradise.cpp 56-64 leave B's branch empty, so the differs on row 2 holds
+vga_paradise	vga_paradise:register:0x09	102	ok	vga_paradise.cpp 56-64 test only PR1 bit 3; A15 selects nothing, as row 5 says
+vga_paradise	vga_paradise:register:0x09	103	vs	the note's subject is spoken of by this entry's own lines 3974 (64KB partition) and 3995-3996 (4KB segments), so it is a differs naming row 6 or 4, not extra
+vga_paradise	vga_paradise:register:0x09	agrees dosbox-x 1	ok	vga_paradise.cpp 76 stores and 125 returns PR0A in the 0x09 case
+vga_paradise	vga_paradise:register:0x09	agrees dosbox-x 3	agrees-no	vga_paradise.cpp 56-62 show PR0A setting the bank when PR1 bit 3 is 0 but no 64KB window; the size is vga.cpp 985-987, cited only by note 103
+vga_paradise	vga_paradise:register:0x09	agrees dosbox-x 4	agrees-no	vga_paradise.cpp 61 casts PR0A to uint8_t, eight offset bits where the row says six; the comment at 51-55 records the assumption, so the code does more than the row
+vga_paradise	vga_paradise:register:0x0A	1	ok	4006 prints PRO B read/write at 3CF index OA
+vga_paradise	vga_paradise:register:0x0A	2	ok	3978-3984 give the two 32KB windows and A8000H-AFFFF; the row flags the garbled PROB end
+vga_paradise	vga_paradise:register:0x0A	3	ok	4007-4011 say selected by the system address only if PR1 bit 3 is 1
+vga_paradise	vga_paradise:register:0x0A	101	ok	vga_paradise.cpp 56-58 leave the dual-bank branch empty and 82-84 store PR0B, so the bank stays A's
+vga_paradise	vga_paradise:register:0x0A	102	ok	vga_paradise.cpp 56-59 are the branch the selection would take and it is empty
+vga_paradise	vga_paradise:register:0x0A	agrees dosbox-x 1	ok	vga_paradise.cpp 82 stores and 127 returns PR0B in the 0x0a case
+vga_paradise	vga_paradise:register:0x0B	1	ok	4141 and 4015 give read/write at 3CF index OB and 8 bits wide
+vga_paradise	vga_paradise:register:0x0B	2	ok	3958-3964, 4016-4020 and 4171 give the power-on values and the pullup
+vga_paradise	vga_paradise:register:0x0B	3	ok	4021-4025 give four 64KB maps of bit planes chained in mode 13
+vga_paradise	vga_paradise:register:0x0B	4	ok	4026-4032 give the configurable start and the segment sizes
+vga_paradise	vga_paradise:register:0x0B	5	ok	4033-4037 say bits 6 and 7 extend the buffer to 512 or 1024KB
+vga_paradise	vga_paradise:register:0x0B	6	ok	4142-4146 list the four memory sizes
+vga_paradise	vga_paradise:register:0x0B	7	ok	4150-4151 give 1 = BIOS ROM mapped out
+vga_paradise	vga_paradise:register:0x0B	8	ok	4155-4157 give the 16 and 8 bit data paths
+vga_paradise	vga_paradise:register:0x0B	9	ok	4158-4159 give the 16 bit wide bus
+vga_paradise	vga_paradise:register:0x0B	10	ok	4160-4163 give B enabled on 1 and A on 0
+vga_paradise	vga_paradise:register:0x0B	11	ok	4164-4169 give the memory map select values
+vga_paradise	vga_paradise:register:0x0B	101	ok	vga_paradise.cpp 47 and 229-240 start PR1 at zero and set bits 6-7 from configured memory; no pin is latched, as row 2 says
+vga_paradise	vga_paradise:register:0x0B	102	ok	vga_paradise.cpp 229-240 and vga.cpp 981-992 configure size and window, not the buffer start, as row 4 says
+vga_paradise	vga_paradise:register:0x0B	103	ok	vga_paradise.cpp 85-89 keep every bit but 3, as row 7 says
+vga_paradise	vga_paradise:register:0x0B	104	ok	vga_paradise.cpp 85-89 never write the data path field, as row 8 says
+vga_paradise	vga_paradise:register:0x0B	105	ok	vga_paradise.cpp 85-89 leave the bus field unchanged, as row 9 says
+vga_paradise	vga_paradise:register:0x0B	106	ok	vga_paradise.cpp 87 stores bit 3 and 56-58 shows the empty branch, as row 10 says
+vga_paradise	vga_paradise:register:0x0B	107	ok	vga_paradise.cpp 85-89 leave the map field unchanged, as row 11 says
+vga_paradise	vga_paradise:register:0x0B	108	ok	vga_paradise.cpp 211-215; this entry's doc region says nothing of handlers or a 2048 by 1024 cap
+vga_paradise	vga_paradise:register:0x0B	109	ok	vga_paradise.cpp 217-226; the region says nothing of the mode functions or the four clock calls
+vga_paradise	vga_paradise:register:0x0B	110	vs	doc row 6 of this entry, 4142-4146, speaks of the size field and its four values, so this is a differs naming row 6, not extra
+vga_paradise	vga_paradise:register:0x0B	111	ok	nothing in this entry's own region (3958-3964, 4013-4037, 4140-4171) speaks of a 05H write; 3953-3957 belongs to entry 0x0F
+vga_paradise	vga_paradise:register:0x0B	112	ok	vga_paradise.cpp 229-240 program 1, 2 and 3 only; 0 is never written, as row 6 says
+vga_paradise	vga_paradise:register:0x0B	agrees dosbox-x 1	ok	vga_paradise.cpp 87 stores and 129 returns PR1
+vga_paradise	vga_paradise:register:0x0B	agrees dosbox-x 5	agrees-no	vga_paradise.cpp 232-240 set bits 6-7 from the configured size (the size sets the bits) and line 87 lets a guest write keep every bit but 3, so no write extends the buffer as the row says
+vga_paradise	vga_paradise:register:0x0C	1	ok	4211 gives read/write at 3CF index OC
+vga_paradise	vga_paradise:register:0x0C	2	ok	4217 and 4241-4243 give 6845 compatibility on 1, VGA on 0, and M24
+vga_paradise	vga_paradise:register:0x0C	3	ok	4232-4233 and 4244-4247 give the map select with PR2(2) and ATT(4)
+vga_paradise	vga_paradise:register:0x0C	4	ok	4239-4240 and 4253-4262 give the four character clock periods
+vga_paradise	vga_paradise:register:0x0C	5	ok	4273-4276 give the underline and its use with PR2(5)
+vga_paradise	vga_paradise:register:0x0C	6	ok	4218-4219 and 4277-4279 give the third clock select line and CNF(3)
+vga_paradise	vga_paradise:register:0x0C	7	ok	4213-4216 and 4280-4281 give 8/9 against 16/18 dots
+vga_paradise	vga_paradise:register:0x0C	101	ok	vga_paradise.cpp 90-94 store PR2 and nothing else, so absent on row 2 holds
+vga_paradise	vga_paradise:register:0x0C	102	ok	vga_paradise.cpp 90-94: no character map chosen, so absent on row 3 holds
+vga_paradise	vga_paradise:register:0x0C	103	ok	vga_paradise.cpp 90-94: no character clock changed, so absent on row 4 holds
+vga_paradise	vga_paradise:register:0x0C	104	ok	vga_paradise.cpp 90-94: no underline and no map, so absent on row 5 holds
+vga_paradise	vga_paradise:register:0x0C	105	ok	vga_paradise.cpp 90-94: no clock select line driven, so absent on row 6 holds
+vga_paradise	vga_paradise:register:0x0C	106	ok	vga_paradise.cpp 90-94: no hsync timing change, so absent on row 7 holds
+vga_paradise	vga_paradise:register:0x0C	agrees dosbox-x 1	ok	vga_paradise.cpp 93 stores and 131 returns PR2
+vga_paradise	vga_paradise:register:0x0D	1	ok	4325 gives read/write at 3CF index OD
+vga_paradise	vga_paradise:register:0x0D	2	ok	4284-4286 give the 3?5.11(7) notation and the 3?4 index step
+vga_paradise	vga_paradise:register:0x0D	3	ok	4287-4291 say the locking is controlled by PR3 (5,1,0) and 3?5.11 (7)
+vga_paradise	vga_paradise:register:0x0D	4	ok	4292-4303 give group 0, registers 00 to 05, locked if PR3(5)=1 OR 11(7)=1
+vga_paradise	vga_paradise:register:0x0D	5	ok	4304-4306 give group 1, register 07 bits 6 and 1, PR3(1)=0 AND 11(7)=1
+vga_paradise	vga_paradise:register:0x0D	6	ok	4307-4313 give group 2, register 06 and 07 parts, PR3(0)=1 OR 11(7)=1
+vga_paradise	vga_paradise:register:0x0D	7	ok	4314-4319 give group 3 and PR3(0)=1
+vga_paradise	vga_paradise:register:0x0D	8	ok	4320-4322 give register 17 bit 2 locked if PR3(5)=1
+vga_paradise	vga_paradise:register:0x0D	9	ok	4364 gives the VSYNC polarity lock at 3C2 bit 7
+vga_paradise	vga_paradise:register:0x0D	10	ok	4365 gives the HSYNC polarity lock at 3C2 bit 6
+vga_paradise	vga_paradise:register:0x0D	11	ok	4366-4369 give the horizontal timing lock and the prevention of the 11(7)=0 unlock
+vga_paradise	vga_paradise:register:0x0D	12	ok	4350-4352 and 4378-4379 give the times-two of the cursor and scan values
+vga_paradise	vga_paradise:register:0x0D	13	ok	4353-4361 and 4370-4375 give bits 8 and 9 and CA(16)/CA(17)
+vga_paradise	vga_paradise:register:0x0D	14	ok	4373-4377 give the palette enable in 6845 mode and always on in the PVGA1A
+vga_paradise	vga_paradise:register:0x0D	15	ok	4380-4381 give the prevention of the group 1 lock
+vga_paradise	vga_paradise:register:0x0D	16	ok	4362-4363 give the BIOS ROM mapped out and the MD(0) pullup
+vga_paradise	vga_paradise:register:0x0D	101	ok	vga_paradise.cpp 95-102 store PR3 and set the start addresses; no CRT lock
+vga_paradise	vga_paradise:register:0x0D	102	ok	vga_paradise.cpp 95-102: group 0 is not locked
+vga_paradise	vga_paradise:register:0x0D	103	ok	vga_paradise.cpp 95-102: group 1 is not locked
+vga_paradise	vga_paradise:register:0x0D	104	ok	vga_paradise.cpp 95-102: group 2 is not locked
+vga_paradise	vga_paradise:register:0x0D	105	ok	vga_paradise.cpp 95-102: group 3 is not locked
+vga_paradise	vga_paradise:register:0x0D	106	ok	vga_paradise.cpp 95-102: register 17 is not locked
+vga_paradise	vga_paradise:register:0x0D	107	ok	vga_paradise.cpp 95-102: VSYNC polarity is not locked
+vga_paradise	vga_paradise:register:0x0D	108	ok	vga_paradise.cpp 95-102: HSYNC polarity is not locked
+vga_paradise	vga_paradise:register:0x0D	109	ok	vga_paradise.cpp 95-102: the horizontal timing registers are not locked
+vga_paradise	vga_paradise:register:0x0D	110	ok	vga_paradise.cpp 95-102: nothing doubles the cursor or scan values
+vga_paradise	vga_paradise:register:0x0D	112	ok	vga_paradise.cpp 95-102: the palette is not switched by the register
+vga_paradise	vga_paradise:register:0x0D	113	ok	vga_paradise.cpp 95-102: nothing prevents a group 1 lock
+vga_paradise	vga_paradise:register:0x0D	114	ok	vga_paradise.cpp 95-102: the BIOS ROM is not mapped out from PR3
+vga_paradise	vga_paradise:register:0x0D	agrees dosbox-x 1	ok	vga_paradise.cpp 99 stores and 133 returns PR3
+vga_paradise	vga_paradise:register:0x0D	agrees dosbox-x 13	ok	vga_paradise.cpp 100-101 set bits 16-17 of the display and cursor start from PR3 bits 3-4
+vga_paradise	vga_paradise:register:0x0E	1	ok	4383-4385 give read/write at 3CF index OE and the tri-stating
+vga_paradise	vga_paradise:register:0x0E	2	ok	4422 and 4431-4435 give BLNKN, 1 display enable and 0 blank
+vga_paradise	vga_paradise:register:0x0E	3	ok	4423 and 4436-4437 give the HSYNC, VSYNC and BLNKN tristate
+vga_paradise	vga_paradise:register:0x0E	4	ok	4424 and 4438-4439 give the VID(7:0) tristate
+vga_paradise	vga_paradise:register:0x0E	5	ok	4425 and 4440-4443 give the memory control output tristate
+vga_paradise	vga_paradise:register:0x0E	6	ok	4426 and 4444-4446 give the CGA enable video disable
+vga_paradise	vga_paradise:register:0x0E	7	ok	4427 and 4447-4448 give the palette and overscan lock
+vga_paradise	vga_paradise:register:0x0E	8	ok	4428 and 4449-4455 give EGA compatible mode and the 3C0/3C1 write only
+vga_paradise	vga_paradise:register:0x0E	9	ok	4429 and 4456-4458 give the shift register control and the garbled 640 by 480
+vga_paradise	vga_paradise:register:0x0E	101	ok	vga_paradise.cpp 103-107 store PR4 and nothing else: BLNKN not driven
+vga_paradise	vga_paradise:register:0x0E	102	ok	vga_paradise.cpp 103-107: no pin tri-stated
+vga_paradise	vga_paradise:register:0x0E	103	ok	vga_paradise.cpp 103-107: the video outputs are not tri-stated
+vga_paradise	vga_paradise:register:0x0E	104	ok	vga_paradise.cpp 103-107: the memory control outputs are not tri-stated
+vga_paradise	vga_paradise:register:0x0E	105	ok	vga_paradise.cpp 103-107: the CGA enable video bit is not disabled
+vga_paradise	vga_paradise:register:0x0E	106	ok	vga_paradise.cpp 103-107: the palette and overscan registers are not locked
+vga_paradise	vga_paradise:register:0x0E	107	ok	vga_paradise.cpp 103-107: EGA compatible mode is not entered
+vga_paradise	vga_paradise:register:0x0E	108	ok	vga_paradise.cpp 103-107: the store selects no mode beyond mode 13
+vga_paradise	vga_paradise:register:0x0E	agrees dosbox-x 1	ok	vga_paradise.cpp 106 stores and 135 returns PR4
+vga_paradise	vga_paradise:register:0x0F	1	ok	4460-4461 give the status and lock/unlock register, read/write at 3CF index OF
+vga_paradise	vga_paradise:register:0x0F	2	ok	4462-4467 and 4473-4474 give the read-only 7-4 bits latched from MD(7:4); 4463 says read only and 4474 is cut as the row says
+vga_paradise	vga_paradise:register:0x0F	3	ok	4471-4472 give the lock/unlock bits (2:0) stored in PR5
+vga_paradise	vga_paradise:register:0x0F	4	ok	4468-4470 give bit 0 locking groups 2 and 3 and overriding the 11(7)=0 unlock
+vga_paradise	vga_paradise:register:0x0F	5	ok	3953-3957 give the power-up lock, the 05H unlock and any other value relocking
+vga_paradise	vga_paradise:register:0x0F	101	ok	vga_paradise.cpp 108-111 store all eight bits, so the differs on row 2 holds
+vga_paradise	vga_paradise:register:0x0F	102	ok	vga_paradise.cpp 108-111 store PR5 and lock no CRT register, so the absent on row 4 holds
+vga_paradise	vga_paradise:register:0x0F	agrees dosbox-x 1	ok	vga_paradise.cpp 110 stores and 137 returns PR5
+vga_paradise	vga_paradise:register:0x0F	agrees dosbox-x 3	ok	vga_paradise.cpp 110 stores PR5 and 41 reads bits 2-0 as the lock
+vga_paradise	vga_paradise:register:0x0F	agrees dosbox-x 5	ok	vga_paradise.cpp 41 makes the low three bits 5 the unlock and any other value the lock, as the row says

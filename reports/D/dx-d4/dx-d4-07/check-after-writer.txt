@@ -1,0 +1,2 @@
+ports rc=0 TOTAL entries 210, items 5218, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,4 @@
+okim6295:command:0x00..0x7F: rows 9, quotes 13, items 117, open 0, owed elsewhere 9, faults 0
+okim6295:command:0x80..0xFF: rows 4, quotes 5, items 67, open 0, owed elsewhere 8, faults 0
+official: official lines 129, owned by an entry 129, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 2, items 184, open 0, faults 0

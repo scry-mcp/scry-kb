@@ -1,0 +1,4 @@
+z80scc-ports rc=0 TOTAL entries 15, items 192, open 0, faults 0
+z80scc-commands rc=0 TOTAL entries 7, items 85, open 0, faults 0
+z80scc rc=0 TOTAL entries 22, items 1636, open 0, faults 0
+writer-check rc=0

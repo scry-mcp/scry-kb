@@ -1,0 +1,9 @@
+ay8910:register:0x00..0x05: rows 14, quotes 27, items 102, open 0, owed elsewhere 3, faults 0
+ay8910:register:0x06: rows 9, quotes 11, items 34, open 0, owed elsewhere 0, faults 0
+ay8910:register:0x07: rows 4, quotes 7, items 50, open 0, owed elsewhere 2, faults 0
+ay8910:register:0x08..0x0A: rows 6, quotes 8, items 79, open 0, owed elsewhere 3, faults 0
+ay8910:register:0x0B..0x0C: rows 9, quotes 10, items 62, open 0, owed elsewhere 1, faults 0
+ay8910:register:0x0D: rows 8, quotes 10, items 102, open 0, owed elsewhere 0, faults 0
+ay8910:register:0x0E..0x0F: rows 6, quotes 9, items 88, open 0, owed elsewhere 4, faults 0
+official: official lines 410, owned by an entry 393, closed in the dictionary 17, owned by an entry of another file 0, owned by none 0
+TOTAL entries 7, items 517, open 0, faults 0

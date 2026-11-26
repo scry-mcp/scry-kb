@@ -1,0 +1,609 @@
+YAMAHKL~I
+IN0.84- 13 1
+YM2203
+FM Operator Type-N(OPN)
+•OUTLINE
+OPN (FM OPERATOR TYPE-N) is a new type synthesizer which can produce all sounds required
+owing to the FM sound source system. It is provided with a built-in register which can store
+sound information and be connected easily with a microprocessor or microcomputer. It also
+comprises a square wave sound source different from the sound source according to the FM
+system and a noise generator.
+I
+•FEATURES
+*The FM system sound source produce three different sounds simultaneously.
+*One of the above three sounds can be set to the mode by which specific sound effects and
+composite sine wave sound are synthesized.
+*Two programmable timers are incorporated.
+*8 bits general purpose input/output ports of two system are incorporated.
+*Three square wave sounds and white noise can be produced in addition to the FM system
+sounds.
+*Clock divider is built in so that wide operating frequency range is obtained.
+*Input and output are compatible with TTL.
+*Nch-Si gate MOS LSI is used.
+*Single phase power source of 5V is used.
+*Thisis compatible with software ofYM2149 and AY-3-8910 and 8912 produced by GI.
+YM2203 1J :)I D '/
+CATALOG NO.: LSl-2122032
+1989 . 11•TERMINAL DIAGRAM
+GND
+DI
+D2
+D3
+D4
+D5
+D6
+D7
+IOA7
+IOA6
+IOA5
+IOA4
+IOA3
+IOA2
+IOAI
+IOAO
+AGND
+ANALOG CHANNEL C
+ANALOG CHANNEL 8
+ANALOG CHANNEL A
+•BLOCK DIAGRAM
+AO CS RD WR
+r-1
+DATA BUS
+CONTROL
+EG ~
+--
+'-+-
+\ REGISTER
+I
+ARRAY
+2
+-40 DO
+2 39 r/>S
+3 38 1,M
+4 37 A O
+5 36 RD
+6 35 WR
+7 34 cs
+8 33 1087
+9 32 1086
+10 31 1085
+I I 30 1084
+12 29 1083
+13 28 1082
+14 27 1081
+15 26 1080
+16 25 IRQ
+17 24 TC
+18 23 OP-0
+19 22 SH
+20 21 Voo
+¢M ¢S SH IRQ
+~
+"
+TIMING
+CONTROL
+TIMER
+J J
+OP ~ ACC
+SQUARE WAVE
+SOUND SOURSE,
+PG
+NOISE GENERA-
+TOR
+I 1
+1
+INPUT/OUTPUT PORT CONTROL
+,,_, ....... ,,_, ........
+YM2203
+OP-0
+ANALOG CHANNEL A
+B
+cYM2203
+• DESCRIPTION OF TERMINAL FUNCTION
+1. <t>M
+This is the master clock of the OPN. The FM sound source and square wave ~und source
+operate, based on this clock. The maximum input frequency up to 4.2MHz can be input by
+using a built-in 1/6 divider.
+2. <t>S ·SH
+These are the clock (</>s) and the synchronous signal (SH). They drive a D/A converter which
+converts digital output of the FM sound source into analog output.
+3. D0 through D1
+These 8-bit bi-directional bus exchange the data and address between the OPN and the micro-
+processor.
+4. CS · RD · WR · A0
+These signals control bi-directional bus of D0 through D7 •
+CS RD WR Ao
+0 1 0 0 Writes address into the register of the OPN.
+0 1 0 1 Writes the resister content into the OPN.
+0 0 1 0 Reads the OPN status.
+0 0 1 1 Reads the content of the OPN register.
+1 x x x D0 through D7 bus line become high impedance.
+* Read enable register addresses 00 througe OF (16 bits).
+5. IRQ
+This is an interrupt signal sent from two timers. It can be masked by the program.
+6. IC
+This signal resets the system at low level. All the content of register array become "O".
+7. OP-0
+This outputs the FM modulated audio signal as 13-bit serial data. Accordingly, an external
+D/A converter is necessary.
+8. Analog channel A, Band C
+They are analog square wave audio signals. They can be mixed by setting resistance because
+of source follower.
+9. IOA0 through IOA7 , IOB0 through 1087
+They are two sets of 8-bit input/output ports. Each terminal incorporates pull up resistance.
+10.AGND
+This is analog ground terminal for the D/A converter which is built in the square wave sound
+source section.
+11. Yoo
+This is a power terminal of+ 5V.
+12. GND
+This is a ground terminal.
+3YM2203
+• DESCRIPTION OF FUNCTIONS
+(!)
+(2)
+(3)
+(4)
+(5)
+(6)
+(7)
+(8)
+(9)
+4
+The OPN is controlled based on the data written into the register. Accordingly, a microprocessor
+is free from the sound control operation except sending the data to the register.
+The FM sound source determines a sound by the combination (modulation) of four sin waves.
+All the modulation systems such as feedback FM, simple FM and multiple FM are possible.
+In respect to the square wave sound source, this is compatible with YM2149 (SSG) and AY-3-
+8910 and 8912 (PSG.GI) in the use of the software. Therefore, function of the OPN can be
+improved by the exchange with the above LSI.
+Each block of the OPN functions as follows.
+*Envelope generator (EG): Determines the modulation index of the envelope and modulatioo
+wave of the FM sound source.
+*Phase generator (PG):
+*Operator (OP):
+*Accumulator (ACC):
+Determines the sin wave phase at each time step of the FM sound
+source.
+Calculates the E sin e value on the basis of the amplitude from the
+envelope generator and the phase from the phase generator.
+Accumulates and adds operator output of each channel to mix
+each sound of the FM sound source and matches with the D/A
+converter.
+*Square wave sound source/noise generator:
+Generates three different frequency square waves and pseudo-
+white noise. It can also mix noise and square wave. As for sound
+volume, it is possible to select either fixed sound volume (program-
+med value) or 10 pattern envelope producing mode. In this block,
+one D/A converter is provided for each sound.
+*Input/output port control: These are the general-purpose input/output ports to gets interface
+with external equipment.
+*Timer: Two types of timers are provided.
+-tt Register content and address map
+The OPN register is provided with the internal address as shown in the address map.
+The content of each register (address) is as follows.
+$ 00 - $ 05 Generates frequency of the square wave sound source.
+$ 06 Generates frequency of noise source.
+$ 07 Controls the input and output of the input and output ports and the output of musical
+sound and noise.
+$ 08 - $ OA Controls sound volume. It is possible to select the fixed sound volume system (program-
+mable) or the variable sound volume system.
+$OB - $ OC Controls the envelope cycle in the variable sound volume sytem.
+$ OD Specifies the envelope shape in the variable sound volume system.
+$OE - $OF 8 bit general-purpose input and output ports.
+$ 21 Test information, always set to "O".
+$ 24 - $ 26 Gives the set time of Timers A and B.YM2203
+(10)
+(11)
+(12)
+(13)
+(14)
+(15)
+(16)
+(17)
+(18)
+(19)
+(20)
+(21)
+$ 27 Controls the operation of Timers A and B, and sets the third channel mode of the FM
+sound source.
+$ 2D - $ 2F Specifies the dividing number of the input clock. The dividing numbers 2 through 6
+are for the FM sound source, and the numbers 1 through 4 are for square wave sound
+source.
+$ 30 - $ 3E Controls Detune and Multiple. This is used to set tones. This controls the relationship
+between the fundamental wave and harmonic.
+$ 40 - $ 4E Gives the total level. This information becomes the modulation index of the sound
+volume and modulation wave of the modulated wave.
+$50-$5E Key -Scale controls the rate of change of A • D · Sand R according to the keyboard
+information. Attack rate gives the rate of change of the envelope at the time of attack.
+$ 60 - $ 6E Decay Rate shows the rate of change of the envelope at the time of decay.
+$70-$7E Sustain Rate shows the rate of change of the envelope at the time of sustain.
+$ 80 - $SE Sustain level shows the level of the shift from decay to sustain. Release rate shows the
+rate of change of the envelope at the time of release.
+$ 90 - $ 9E Generates the envelope including the repeat pattern similar to that of square wave sound
+source.
+$AO - $ A6 Gives key-code (F-number) of each channel.
+$ A8 - $ AE Gives the key-code (F-number) of three channels when set to the special mode.
+$BO - $ 82 Gives the modulation system (connection) of the FM modulation and the modulation
+factor of the feedback FM (self-feedback).
+n FM system
+In the FM system, musical sounds are synthesized by controlling various high harmonic waves
+by use of the frequency modulation.
+The basic equation of the FM system is as follows.
+F =A sin (wCt +I sin wMt) - (1)
+Where A is output amplitude, I is modulation index, and wC and wM are angular frequencies
+of carrier and modulator, respectively.
+This equation can also be expressed as follows.
+F =A [J0 (I) sin wCt + J1 (I) (sin (wC + wM)t - sin (wC - wM)t)
++ J2 (I) (sin (wC + 2wM)t - sin (wC - 2wM)t)
++. . . . . . ] - (2)
+Where, Jn (I) is the first class Bessel function of nth. As shown in the above equation, the FM
+system contains various harmonics and can control them.
+The OPN provides the multiple FM modulation and feedback FM modulation shown in (3)
+and (4) in addition to the above FM modulation to produce every possible sound.
+F =A sin [wCt + 11 sin (wM1 t + 12 sin wM2 t)] - (3)
+F =A sin (wCt + /3F) - (4)
+5* WRITE DATA
+6
+ADDRESS
+21
+24
+2S
+26
+27
+2B
+2D
+2E
+2F
+30
+3E
+40
+4E
+so
+SE
+60
+6E
+70
+7E
+BO
+BE
+90
+9E
+AO
+Al
+A2
+A4
+AS
+A6
+AB
+A9
+AA
+AC
+AD
+AE
+BO
+Bl
+B2
+TEST
+TIMER-A
+-------- rIMER
+-A
+TIMER-B
+MODE RESET
+B A
+ENABLEILOAD
+BA BA
+SLOT CH
+I / DT MULTI
+I / TL
+KS~ AR
+DR
+SR
+SL RR
+0 SSG-EG
+F-Num. 1
+L BLOCK F-Num. 2
+3CH * F-Num. 1
+Vl3CH * 3CH *
+BLOCK F-Num. 2
+L FB CONNECT
+COMMENT
+LSI TEST DATA
+B most significant bits of TIMER-A
+2 least significant bits of TIMER-A
+TIMER-B DATA
+YM2203
+TIMER-A/B control and 3 channel mode
+Key-ON/OFF
+Set pre-scaler.
+Selection of the dividing numbers of 1/3 and 1/6.
+Set a divider to the dividing number of 1/2.
+Detune / Multiple
+(Addresses at 33, 37 and 3B are empty.)
+Total Level
+(Addresses at 43, 47 and 4B are empty.)
+Key Scale / Attack Rate
+(Addresses at 53, S7 and SB are empty.)
+Decay Rate
+(Addresses at 63, 67 and 68 are empty.)
+Sustain Rate
+(Addresses at 73, 77 and 7B are empty.)
+Sustain Level / Release Rate
+(Addresses at B3, B7 and BB are empty.)
+SSG-Type Envelop Control
+(Addresses at 93, 97 and 9B are empty.)
+F-Numbers / BLOCK
+3CH-3slot
+F-Numbers / BLOCK
+Self-Feedback / ConnectionYM2203
+*READ I WRITE DATA
+ADDRESS
+00
+01
+02
+03
+04
+05
+06
+07
+08
+09
+OA
+OB
+oc
+OD
+OE
+OF
+*READ DATA
+ADDRESS
+xx
+Fine Tune
+---------
+Coarse Tune
+Fine Tune
+-------
+Coarse Tune
+f'ine Tune
+-------
+Coarse Tune
+Period Control
+IN/OUT
+/Noise1 /Tone !OB IOA
+~
+M Level
+M Level
+M Level
+f'ine Tune
+Coarse Tune
+~ c ATTTALTTHLD
+1/0 Port-A
+1/0 Port-B
+COMMENT
+Channel-A Tone Period
+Channel-B Tone Period
+Channel-C Tone Deriod
+Noise Period
+/ENABLE
+Channel-A Amplitude
+Channel-B Amplitude
+Channel-C Amplitude
+Envelop Period
+Envelop Shape/Cycle
+1/0 Port Date
+COMMENT
+Status
+7YM2203
+• ELECTRICAL CHARACTERISTICS
+l. Absolute Maximum Rating
+ITEM RATING UNIT
+Terminal voltage - 0.3 - 7.0 v
+Ambient operating temperature 0-70 oc
+Storage temperature - 50 - 125 "c
+2. Recommended Operation Conditions
+ITEM SYMBOL MIN. STD. MAX. UNIT
+Supply voltage
+VDD 4.75 5.0 5.25 v
+Vss 0 0 0 v
+3. DC Characteristics
+ITEM SYMBOL CONDITIONS MIN. STD. MAX. UNIT
+Input high level voltage Total input VIH 2.0 VDD v
+Input low level voltage Total input VIL - 0.3 0.8 v
+Input leakage current <t>M, WR, RD, Ao IL Vin= 0- 5V - 10 10 µA
+Three-State (off) input
+Do - D1 I TSL Vin = 0- 5V - 10 10 µA
+current
+Output higl level voltage Output except IRQ
+VOH1 IOH1 = 0.4mA 2.4 v
+VOH2 IOM2 =40µA 3.3 v
+Output low level voltage Total output VOL IOL = 2mA 0.4 v
+-
+Output leakage current (off) IRQ IOL VOH =0- 5V - 10 10 µA
+Analog output voltage
+ANALOG-CHA,
+VOA
+Max. Sound volume,
+0.95 1.35 Vpp
+B, C no mixing
+Power current IDD 120 mA
+IOA0 - IOA7 ,
+Pull-up resistance IOB0 - IOB1 , RPU 60 600 kn
+IC, CS
+Input capacitance Total input C1 10 pF
+f = lMHz
+Output capacitance Total output Co 10 pF
+• AC CHARACTERISTICS
+4. AC Characteristics
+ITEM SYMBOL CONDITIONS MIN. STD. MAX. UNIT
+Input clock frequency <PM fc
+Pre-scaler function
+(Fig. A-1)
+0.7 4.2 MHz
+Input clock duty <PM 40 50 60 %
+Input clock rise time <t>M TR (Fig. A-1) 50 ns
+Input clock breaking time <t>M TF (Fig. A-1) 50 ns
+8YM2203
+Access to FM sound source
+ITEM SYMBOL CONDITIONS MIN. STD. MAX. UNIT
+Address set-up time Ao TAS (Figs. A-2 and A-3) 10 ns
+Address hold time Ao TAH (Figs. A-2 and A-3) 10 ns
+Chip select write width cs Tcsw (Fig. A-2) 200 ns
+Chip select read width cs TCSR (Fig. A-3) 250 ns
+Write pulse write width WR Tww (Fig. A-2) 200 ns
+Write data set-up time D0 - D1 Twos (Fig. A-2) 100 ns
+Write data hold time Do -D1 TWDH (Fig. A-3) 20 ns
+Read pulse width RD TRW (Fig. A-3) 250 ns
+Read data access time Do - D1 TACC
+CL= lOOpF
+250 ns
+(Fig. A-3)
+Read data hold time Do - D1 TRDH (Fig. A-3) 10 ns
+</>s TOR1
+CL = lOOpF
+200
+(Fig. A-4)
+ns
+Output rise time
+CL = 100 pF
+OP- 0, SH TOR2
+(Fig. A-5)
+300 ns
+</>s TOF1
+CL= lOOpF
+200 ns
+(Fig. A-4)
+Output rise time
+CL = lOOpF
+OP- 0 , SH TOF2
+(Fig. A-5)
+300 ns
+Access to SSG sound sourse
+ITEM SYMBOL CONDITIONS MIN. STD. MAX. UNIT
+Address set-up time Ao TSAS (Figs. A-7 and A-8) 10 ns
+Address hold time Ao TSAH (Figs. A-7 and A-8) 10 ns
+Chip select writh width cs TSCSW (Fig. A-7) 250 ns
+Chip select read width cs TSCSR (Fig. A-8) 400 ns
+Write pulse write width WR TSWW (Fig. A-7) 250 ns
+Write data set-up time Do - D1 TSWDS (Fig. A-7) 0 ns
+Write data hold time Do - D1 TSWDH (Fig. A-7) 20 ns
+Read pulse width RD TSRW (Fig. A-8) 400 ns
+Read data access time Do -D1 TSACC
+CL= lOOpF
+(Fig. A-8)
+400 ns
+Read data hold time D0 -D1 TSRDH (Fig. A-8) 10 ns
+ITEM SYMBOL CONDITIONS MIN. STD. MAX. UNIT
+Reset pulse width lIC TICW (Fig. A-9) 72* cycle
+* Depends on the dividing number of prescaler.
+Pulse width= (dividing number) x 12
+9YM2203
+• TIMING DIAGRAM (Timing is set on the basis of the values: Vrn =2.0V and VIL =0.8V.)
+Fig. A-1 Clock timing
+AO~-T-A_s__ ..,...---------T- cs-w-:_-:_-:_-:_-:_-:-T-A-"~
+WR
+Do~ o 7---------"""<.
+Fig. A-2 FM section write timing
+cs
+0 0~ 07-----------;
+Fig. A-3 FM section read timing
+10
+Note.
+Tcsw , Tww and TWDH are
+determined based on
+the time when either
+CS or WR goes to the
+high level.
+Note.
+TAAC is determined based
+on the time when either
+- -
+CS or RD goes to the low
+level. T CSR' TRW and
+TRDH are determined based
+on the time when either
+CS or RD goes to the
+high level.YM2203
+Fig. A-4-a ¢Mand ¢ s
+(dividing numbers: 2 and 3)
+SH
+OP-0
+Fig. A-5 ¢Mand SH · OP-0
+¢ M
+Dividing
+number 6
+Dividing
+number 3
+Dividing
+number 2
+¢ s
+I \ OP-0
+(SH)
+¢ s
+¢M
+¢ s_ ____.7
+I
+Fig. A-4-b ¢Mand ¢S
+(dividing number: 6)
+\ I
+Fig. A-6 Timing of ¢s and OP-0/CH at each dividing number
+11Ao~-T-s.-s-i.-,..-_-_-_-_-T_s_c_sw---_-_-_---1-~--T-,."~
+w
+-
+--={Tswos Do ~D7 -
+----------~
+Fig. 6-7 SSG section write timing
+Ao
+Do~D7--------------
+Fig. A-8 SSG section read timing
+<t>M
+n ;;;o; (Dividing number) x 12
+Fig. A-9 Reset pulse
+12
+Note.
+TSWDS
+YM2203
+is determined
+based on the time when
+either CS or WR goes to
+the low level.
+Tscw , Tsww and T swoH
+are determined based on
+the time when either CS
+or WR goes to the High
+level.
+Note.
+TSACC is determined based
+on the time when either
+CS or RD goes to the low
+level. TSCSR ' TSRW and
+TSRDH are determined
+based on the time when
+either CS or RD goes
+to the High level.YM2203
+•OUTER DIMENSION DRAWING
+0<2MAX • rh Q
+~ o~~
+J1~~ ~ ~ 0361 I I 4 7 0 5 48 26 2 54 Ill I 5 24
+.. .. l.O .. ..
+MAX TYP C'J I 8 2 I
+13The specifications of this product are subject to improvement changes without prior notice.
+14
+--------AGENCY--------
+-YAMAHA CORPORATION-
+- YAMAHA CORPORATION--
+Address inquiries to:
+Semi-conductor Sales Department
+• Head Office 203, Matsunokijima, Toyooka-mura,
+Iwata-gun, Shizuoka-ken, 438-01
+Electronic Equipment business section
+Tel. 0539-62-4918 Fax. 0539-62-5054
+• Tokyo Office 2-17-11. Takanawa, Minato-ku,
+Tokyo, 108
+Tel. 03-5488-5431 Fax. 03-5488-5088
+• Osaka Office 3-12-9, Minami Senba, Chuo-ku,
+Osaka City, Osaka, 542
+Shinsaibashi Plaza Bldg. 4F
+Tel. 06-252-7980 Fax. 06-252-5615
+• U.S.A. Office YAMAHA Systems Technology.
+100 Century Center Court, San Jose, CA95 l I2
+Tel. 408-467-2300 Fax. 408-437-8791
+Copying prohibited © 1987 YAMAHA CORPORATION 0.3K-ll02 C Printed in Japan 85.11

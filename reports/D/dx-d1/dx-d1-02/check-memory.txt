@@ -1,0 +1,9 @@
+ibm-pc:memory:0x00..0x3FF: rows 2, quotes 2, items 6, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xA0000..0xAFFFF: rows 2, quotes 2, items 3, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xB0000..0xB7FFF: rows 3, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xB8000..0xBFFFF: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xC0000..0xC7FFF: rows 2, quotes 2, items 3, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xC8000..0xCBFFF: rows 2, quotes 3, items 6, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0xF0000..0xFFFFF: rows 6, quotes 10, items 13, open 0, owed elsewhere 0, faults 0
+ibm-pc:memory:0x9FC00..0x9FFFF: rows 4, quotes 4, items 13, open 0, owed elsewhere 0, faults 0
+TOTAL entries 8, items 56, open 0, faults 0

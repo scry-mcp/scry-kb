@@ -1,0 +1,253 @@
+TRANSCRIPTION TEMPLATE
+
+Every field name and every value below is left for the reader: the pages
+are scanned at 400 dpi and cropped in this folder, and the OCR of the
+grids cannot be trusted. Fill each cell from its crop.
+
+Conventions:
+- page: the page of the scanned PDF; the printed page follows in parentheses.
+- crop: the PNG in this folder that holds the grid.
+- Cells are ordered MSB on the left to LSB on the right, as the manual
+  prints MSB and LSB over each grid, and labelled bit 15 to bit 0.
+  A cell the manual names with a bit number (SB15, HS10, ...) belongs
+  under that number; an unnumbered cell of an eight-cell grid sits on
+  the right, at bit 7 to bit 0.
+- row numbers are only placeholders: they carry no meaning of their own.
+
+==============================================================================
+VDP REGISTERS
+==============================================================================
+
+REG. #0
+  page: -
+  crop: p32-reg-0-m3.png (only the M3 bit; the full row is not in the scan)
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #1
+  page: scan p34 (printed 31)
+  crop: p34-reg-1.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #2
+  page: scan p42 (printed 39)
+  crop: p42-reg-2.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #3
+  page: scan p51 (printed 48)
+  crop: p51-reg-3.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #4
+  page: scan p20 (printed 17)
+  crop: p20-reg-4.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #5
+  page: scan p20 (printed 17)
+  crop: p20-reg-5.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #6
+  page: scan p20 (printed 17)
+  crop: p20-reg-6.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #7
+  page: scan p20 (printed 17)
+  crop: p20-reg-7.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #8
+  page: scan p20 (printed 17)
+  crop: p20-reg-8.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #9
+  page: scan p20 (printed 17)
+  crop: p20-reg-9.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #10
+  page: scan p20 (printed 17)
+  crop: p20-reg-10.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #11
+  page: scan p21 (printed 18)
+  crop: p21-reg-11.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #12
+  page: scan p21 (printed 18)
+  crop: p21-reg-12.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #13
+  page: scan p21 (printed 18)
+  crop: p21-reg-13.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #14
+  page: scan p21 (printed 18)
+  crop: p21-reg-14.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #15
+  page: scan p22 (printed 19)
+  crop: p22-reg-15.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #16
+  page: scan p22 (printed 19)
+  crop: p22-reg-16.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #17
+  page: scan p22 (printed 19)
+  crop: p22-reg-17.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #18
+  page: scan p22 (printed 19)
+  crop: p22-reg-18.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #19
+  page: scan p23 (printed 20)
+  crop: p23-reg-19.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #20
+  page: scan p23 (printed 20)
+  crop: p23-reg-20.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #21
+  page: scan p23 (printed 20)
+  crop: p23-reg-21.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #22
+  page: scan p23 (printed 20)
+  crop: p23-reg-22.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+REG. #23
+  page: scan p23 (printed 20)
+  crop: p23-reg-23.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+==============================================================================
+CONTROL PORT WORDS
+==============================================================================
+
+CONTROL PORT. WRITE1: REGISTER SET
+  page: scan p18 (printed 14)
+  crop: p18-write1.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+CONTROL PORT. WRITE2: ADDRESS SET, FIRST WORD
+  page: scan p18 (printed 14)
+  crop: p18-write2-1st.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+CONTROL PORT. WRITE2: ADDRESS SET, SECOND WORD
+  page: scan p18 (printed 14)
+  crop: p18-write2-2nd.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+CONTROL PORT. READ: STATUS REGISTER
+  page: scan p17 (printed 13)
+  crop: p17-status.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+DATA PORT. READ/WRITE WORD
+  page: scan p17 (printed 13)
+  crop: p17-data-port.png
+  |  bit 15 |  bit 14 |  bit 13 |  bit 12 |  bit 11 |  bit 10 |  bit 9  |  bit 8  |  bit 7  |  bit 6  |  bit 5  |  bit 4  |  bit 3  |  bit 2  |  bit 1  |  bit 0  |
+  |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |         |
+
+==============================================================================
+TABLES
+==============================================================================
+
+VDP PORT MAP
+  page: scan p16 (printed 12)
+  crop: p16-vdp-ports.png
+  | address | upper byte | lower byte |
+  |  row 1  |            |            |
+  |  row 2  |            |            |
+  |  row 3  |            |            |
+  |  row 4  |            |            |
+  |  row 5  |            |            |
+  |  row 6  |            |            |
+  |  row 7  |            |            |
+  |  row 8  |            |            |
+  |  row 9  |            |            |
+
+CONTROL PORT. ACCESS MODE CODE
+  page: scan p18 (printed 14)
+  crop: p18-access-mode.png
+  |   CD5   |   CD4   |   CD3   |   CD2   |   CD1   |   CD0   |
+  |  row 1  |         |         |         |         |         |
+  |  row 2  |         |         |         |         |         |
+  |  row 3  |         |         |         |         |         |
+  |  row 4  |         |         |         |         |         |
+  |  row 5  |         |         |         |         |         |
+  |  row 6  |         |         |         |         |         |
+
+DMA MODE
+  page: scan p33 (printed 30)
+  crop: p33-dma-mode.png
+  |   DMD1  |   DMD0  | DMA MODE |   SIZE  |
+  |  row 1  |         |          |         |
+  |  row 2  |         |          |         |
+  |  row 3  |         |          |         |
+
+DMA DESTINATION MEMORY TYPE
+  page: scan p33 (printed 30)
+  crop: p33-dest-ram.png
+  |   CD2   |   CD1   |   CD0   | MEMORY TYPE |
+  |  row 1  |         |         |             |
+  |  row 2  |         |         |             |
+  |  row 3  |         |         |             |
+
+DMA TRANSFER CAPACITY
+  page: scan p41 (printed 38)
+  crop: p41-transfer-bytes.png
+  | DMA MODE | DISPLAY MODE | SCREEN SCANNING | TRANSFER BYTES PER LINE |
+  |  row 1   |              |                 |                         |
+  |  row 2   |              |                 |                         |
+  |  row 3   |              |                 |                         |
+  |  row 4   |              |                 |                         |
+  |  row 5   |              |                 |                         |
+  |  row 6   |              |                 |                         |

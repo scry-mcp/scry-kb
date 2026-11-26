@@ -1,0 +1,783 @@
+This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC 54E ]) .. 7744690 0001945 T99 ..PCH
+ICO(rU®OO T-77-/3
+. l!D 0 /. EK.()13-8811
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!~ PCM Sound Generator IC
+RF5C68A
+• GENERAL DESCRIPTION
+RF5C68A is a sound generator IC that uses pulse code modulation (PCM). It has a digital control
+oscillator (DCO) and digital control amplifier (DCA) built in. You can structure a PCM sound genera-
+tor system by connecting external waveform data memories (pseudo SRAM, SRAM, or mask ROM)
+and D/A converters, controlling them with a microcomputer.
+• FEATURES
+• PCM sound generation method
+• Number of channels.................................. 8
+• Source clock frequency ..... , ........... , ............. 10 MHz max.
+• Sampling frequency ... , ......................... , .... 19,8 kHz (source clock =7.6 MHz)
+• Waveform data width .. , .. , ... , . , ..................... 8 bits
+• Number of waveform words ......... " .......... , .. ,., Any
+• Waveform memory space ...... , .... , . , .......... , . , ... 64 K-bytes max.
+• Envelope data width . , , . , ...... , ... , , , , . , .......... , . 8 bits
+• Left(L) and Right(R) stereo output at arbitrary orientation level
+• Pitch fme adjustment
+• Interface with 8-bit CPUs
+• Interface with waveform memories
+Can be directly coupled with two 256K (32K X 8) pseudo SRAMs.
+Can be directly coupled with two 256K (32K X 8) mask ROMs.
+Can be directly coupled with two 256K (32K X 8) SRAMs.
+• Interface with D/A converters
+Can be directly coupled with IO-bit serial D/A converters.
+Can be directly coupled with 8-bit parallel D/A converters.
+• Silicon gate CMOS process
+• 5V single power supply
+• Package . , .. , ... , .. , .... , ......... , . , .. , ..... , .. , .. 80-pin flat package.
+• APPLICATIONS
+Sound generator for personal computers, electronic instruments, TV games, and toys.
+----------------------------HD@®OO--
+3-53This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+• PIN CONFIGURATION (Top View)
+RAMA1
+RAMA6
+RAMA5
+RAMA4
+vee
+XIN
+XOUT
+GND
+RAMA.,
+RAMA2
+RAMAl
+RAMAO
+CSB
+Al2
+All
+AIO
+• BLOCK DIAGRAM
+DO
+-D7
+54E D .. 7744690 0001946 925 ..PCH
+ADDRESS
+,...-----,
+DACO
+DACI
+DAC2
+DAC3
+SDLH
+SDLL
+DAC4
+DACS
+DAC6
+DAC7
+SHR
+SHL
+DO
+Dl
+D2
+D3
+POINTER J
+1:===:>1 WAVE DATA
+RAMAO
+-RAMA14
+RAMADO
+-RAMAD7
+~~~
+J=:::::::::H~8B
+~ORL
+WRB~
+RnR~
+CSBo---
+~sEIf
+l==========~:Jf;~~~~~~~~~~SDRH r-T-IM .....I .... N-·G ... CO ...... N-·T-'R"-O-L., ~n~
+TESTlo--
+TEST?<>----
+TEST3o--
+L-...--.-_-.-_...
+~Ir< XOU'l "t:sETH
+-11000@001---------------
+3-54This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC 54E D .. 7744690 0001947 861 ..PCH
+RF5C68A
+• PIN DESCRIPTION
+PIN NAME FUNCTION I/O DESCRIPTION
+AO-A12 Address input I Address signals input from a microcomputer .
+00- 017 Data input output 1/0
+Data bus signals between RF5C68A and a microcom-
+puter
+CSB Chip select input I Chip select signals input from a microcomputer
+ROB Read enable input I Read signals input from a microcomputer
+WRB Write enable input I Write signals input from a microcomputer
+When pseudo SRAMs are connected, these are multiplex
+signals of lower addresses/data between RF5C68A and
+RAMADO
+RAM address input output I/O
+SRAMs_ When MROMs are connected, these are data
+- RAMAD7 input signals from MROMs.
+When SRAMs are connected, these are data bus signals
+between RF5C68A and SRAMs.
+RAMA8
+RAM address output 0 Higher address signals of SRAM and MROM
+- RAMA14
+RAMAO
+RAM address output 0 Lower address signals of SRAM and MROM
+- RAMA7
+RAMC2B Memory select outPUt 0 SRAM and MROM select signals of higher 32 K-bytes
+RAMC1B Memory select output 0 SRAM and MROM select signals of lower 32 K-bvtes
+RAMWEB RAM write enable output 0 Write signals of pseudo SRAM and SRAM
+RAMOEB Memory output enable output 0 Read signals of pseudo SRAM, SRAM. and MROM
+SDLH Higher "L" data output 0 Higher "L" data signals output to serial DACs
+SDLL Lower "L" data output 0 Lower "L" data signals output to serial DACs
+SDRH Higher "Ru data output 0 Higher "R" data signals output to serial DACs
+SDRL Lower "Ru data output 0 Lower "R" data signals output to serial DACs
+DACO
+Multiplex signal output 0
+"R" datal"L" data multiplex signals output to parallel
+-DAC7 DACs
+SHL "L" data sample/hold signals output 0 "L" data sample/hold signals of DACOto DAC7
+SHR "RU data sample/hold signals output 0 "R" data sample/hold signals of DACOta DAC7
+RESETB Reset signals input I Reset signals
+XIN Crystal signals input I External terminal of crystal oscillator
+XOUT Crystal signals output 0 Clock can be directly input to XIN.
+TEST 1 These are test inputs usually set to logic "L".
+TEST 2 Test input pin I When MROM or SRAM is used for memory, TEST2 is
+TEST 3 set to logic "H".
+VCC Power supply - Power supply terminal
+GND Ground - Grounding terminal
+---------------ICO~®OO-
+3-55This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+• APPLICATION EXAMPLE
+Key
+Board
+pCOM
+Scanner
+• ABSOLUTE MAXIMUM RATINGS
+Symbol Parameter
+Vee Supply voltage
+VTE Input and Output Voltage
+Pd Maximum Power consumption
+Topr Operating Ambient Temperature
+Tstg Storage Temperature
+54E ]) .. 7744690 0001948 7T8 .. PCH
+RFSC66A
+Wave Form
+Memory
+(RAM or
+ROM)
+Digital
+Sound
+Data
+Condition
+GND=OV
+GND =OV
+DAC
+Limit Unit
+-0.3-7 V·
+-0.3 - Vee + 0.3 V
+200 mW
+0-70 °c
+-40-125 °c
+• RECOMMENDED OPERATING CONDITIONS
+Parameter
+Specified Value
+Unit Symbol
+Min Typ. Max.
+Vee Supply Voltage 4.5 5.5 V
+VIH Input High Voltage 2.2 Vee + 0.3 V
+VIL Input Low Voltage -0.3 0.8 V
+Ta Ambient Temperature 0 70 °c
+-IID©®OO---------------
+3-56This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC 54E ]) .. 7744690 0001949 634 ..PCH
+RF5C68A
+• DC CHARACTERISTICS
+(Ta = 0 - 70°C, Vee = 5V ± 10%)
+Symbol Parameter Test Condition
+Specified Value
+Unit
+Min. Typ. Max.
+VIH1 Input High Voltage (TTL Compatible) 2.0 Vcc+0.3 V
+VIL.1 Input Low Voltage (TTL Compatible) -0.3 0.8 V
+VIH2 Input High Voltage (XIN pin) 3.5 Vcc+0.3 V
+VIL.2 Input Low Voltage (XIN pin) -0.3 1.5 V
+ILl Input Leakage Current OV~V'IJ.I ~Vcc -10 10 p.A
+VOH Output High Voltage IOH =-4.0mA 2.4 V
+VOL. Output Low Voltage 10L. =4.0mA 0.4 V
+loz Output Leakage Current for OFF State Ov ~ VOVT f,: Vee -10 10 p.A
+Icco Standby Supply Cu~rent V'IJ.I = OV, Vcc 300 p.A
+lecl Operating Supply Current fCPR = 10 MHz 30 rnA
+• AC CHARACTERISTICS
+(Ta = 0 - 70°C, Vec = 5V ± 10%)
+Symbol Parameter Test Condition
+Specified Value
+Unit
+Min. Typ. Max.
+fOPR Input Clock Frequency 10 MHz
+Tee RAMCE 1, 2 Pulse Width 200 ns
+TAS Address to RAMCE 1. 2 0 ns
+TRAH RAMCE 1, 2 to Row Address 30 ns
+TOHC RAMCE 1,2 to RAMOEB 0 ns
+TOEA RAMOEB to Read Data Valid 50 ns
+TOHZ RAMOEB to Read Data Float 20 ns
+TQI\/ RAMCE 1,2 to RAMWEB High 200 ns
+Twp RAMWEB Pulse Width 35 ns
+Tow Write·Data Valid to RAMWEB High 30 ns
+TOH Write·Data Hold after RAMWEB High 0 ns
+TAOA Read·Data Valid to ROB High 100 ns
+TAD-! Read-Data Hold after ROB High 10 ns
+TWRH Write-Data Valid to WRB High 30 ns
+TWRH Write-Data Hold after WRD High 30 ns
+---------------ICO@®[[I-
+3-57This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+• TIMING CHART
+1. Psendo SRAM Interface
+tIC Read Cycle
+RAMClB
+RAMC2B
+RAMADO-7
+(AO-7)
+RAMA8-14
+RAMWEB
+RAMOEB
+RAMADO-7
+(DO-7)
+'" Write Cycle
+RAMC1B
+RAMC2B
+RAMADO-7
+(AO-71
+RAMA8--14
+RAMWEB
+RAMOEB
+RAMADO-7
+(DO-71
+54E D .. 7744b90 0001950 35b "PCH
+teE
+VAllO
+tom" tOEA
+teE
+VALID
+tOlH
+-IIO®®[J[J--------------
+3-58This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC
+2. Mask ROM Interface
+* Read Cycle
+RAMClB
+RAMC2B
+RAMADO-7
+RAMA8-14
+RAMOEB
+RAMAOO-7
+(00-7)
+3. CPU Interface
+* Read Cycle
+}.
+)
+~
+~
+~
+54E D .. 7744690 0001951 292 "PCH
+RF5C68A
+n:
+VALID
+VALID
+tOHCJ tou
+/
+0
+_~HZ
+VALID ./l
+::, -----)iiil'-----v-A-L-ID--------~;:r------------
+WRB
+RDB
+00-7
+* Write Cycle
+CSB
+AO-12
+WRB
+RDB
+DO..:7
+t:=l ________________~V~~-tR-"H--------------
+VALID
+---------------IIUOO®OO-
+3-59This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+• FUNCTIONS
+I. PCM Sound Generation
+54E D .. 7744b90 0001952 129 ..PCH
+Waveform data (WAVE DATA) is specified by the internal address pointer of RFSC68A, and is
+read from external waveform memories. RFSC68A mUltiplies it with envelope data (ENV DATA) or
+stereo pan pot data (PAN DATA) that are stored in the internal memory (RAM). The operation above
+is performed for each of the eight channels. RFSC68A outputs the total of the results as single-sample
+PCM sound data (digital data).
+RFSC68A performs the operation even to the channel that is not sounding. Therefore, one sampling
+requires a fixed time (one cycle of source clock X 384).
+However, the operation result of the channel that is not sounding does not affect the output PCM
+sound data.
+The digital control amplifier (DCA) block, which executes the above processing, is described below.
+[DCA block]
+The digital control amplifier block generates musical tones using the data read from internal and
+external memories.
+The figure below shows how each type of data is processed.
+The above processing is performed sequentially for each of the channels I to 8. Every time the R
+and L outputs of the eight channels are totaled, sample/hold signals for Rand L are generated.
+If there is a plus side overflow while totaling the values of the eight channels, the limiter circuit
+sets FFFFH as the result. If there is a minus side overflow, the limiter sets OOOOH as the result.
+ENV DATA I
+I 0
+r-___~""'-_---1'L'··..
+\1TPUT
+6 5 •
+ADD/SUB CONTROL
+X H.
+• 3 Z I 0
+TO SERIAL DAC IfF & OUWUT PIN<DAC7-9)
+-IIO©OOOO---------------
+3-60This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC
+[Example of waveform data format]
+54E D .. 7744690 0001953 065 ..PCH
+RF5C68A
+The figure below shows an example fonnat of wavefonn data to be stored in an external waveform
+memory. In this example, digital sampling is perfonned assuming that the values of the analog wave-
+fonn are 127 at the center, 253 at maximum, and 0 at minimum.
+The 'FFH' wavefonn data is handled as loop stop data (therefore, 'FFH' cannot be used as wave-
+fonn data). If 'FFH' data is read from the wavefonn memory, the wavefonn memory read address is
+reset to the LSH and LSL data (see 2. Wave Fonn Memory Read), and wavefonn data is read again.
+SAMPUNG TIME
+ml:11
+.-; ....\) i 131
+130
+129
+128
+127
+126
+125
+... J; ~ ~ ~ ~ ANALOG WAVE
+::_..C.......LL...~
+i'·· ···;··:·Ji~
+:!iHLd,[::it{_~r ; ; ; « ;;; 8 ~ ~ ~ K ,.. SIGN BIT 0 0 0 0 1
+000 III 000 MSB I 1 1 1 1
+000 1 I 1 000 1 1 1 I 1
+WAVE 0 0 0 1 1 1 0 0 0 I I 1 1 1
+MEMORY 0 0 0 1 1 1 0 0 0 1 1 1 1 1
+001 111 000 1 1 1 1
+000 010 011 0 I 1 0 1
+010 IS eOI II 101 0 0 1 I 1 LSB
+-------------------------------KD®®m--
+3-61This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC
+RF5C68A
+2. Wave Fonn Memory Read
+54E D .. 7744b90 0001954 TTl "PCH
+RFSC68A has an address pointer that specifies addresses of a 64K-byte waveform memory inde-
+pendently for eight channels, according to start address data (ST data), loop start address data (LSH
+data, LSL data), and address count data (FDH data, FDL data) that are stored in the internal memory,
+and loop stop data that is stored in the waveform memory.
+The address pointer IlXes the waveform memory read address of a channel that is not sounding to
+the ST data of that channel. Therefore, in the first sampling cycle after the channel has started sound-
+ing, music tones are always read from the waveform memory specified by the ST data.
+Waveform memories are read after the waveform memory address which has been sampled pre-
+viously by the sounding channel is incremented according to FDH and FDL data of that channel.
+The waveform memory is read after its address which has been smapled previOusly by the sounding
+channel is incremented according to FDH and FDL data of that channel. Therefore, the music tone
+data stored in the waveform memory can be set to any frequency.
+If the loop stop data (FFH) stored in the waveform memory is read, waveform memory read
+address is set to the LSH and LSL data, and the waveform memory is read again. Therefore, any part
+of music tone data stored in the waveform memory can sound repeatedly.
+[Address pointer function]
+The address pointer controls addresses of II digits below the decimal point, for fine-adjusting
+the integer address to specify addresses of the 64K-byte waveform memory and the music tone fre-
+quency. The flow-chart below shows the processing executed independently for each of the eight
+channels.
+Internal Memory
+FDHData
+FDLData
+Internal Memory
+LSHData
+LSLData
+Start
+Internal Memory
+-ICD@@OO--------------~
+3-62This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC 54E D .. 7744690 0001955 938 ..PCH
+RF5C68A
+{Example of music tone data frequency setting]
+Examples of FDH and FDL setting are shown below.
+[
+Number of timbre data words: 256 wordS]
+Source clock frequency: 10 MHz
+Timbre FO set value Frequency responding to FO set value
+Voice name FOH FOL the FD set value (Hz) FDH FOL
+C1 02 92 32.68 c.. 14 93
+C1 02 B9 34.62 c.. 15 D4
+0 1 02 E3 36.71 04 17 18
+0 1 03 OE 38.84 0 4 18 77
+El 03 3D 41.18 E. 19 EC
+Fl 03 6E 43.61 F4 1 B 76
+Fl 03 A3 46.24 F4 1 D 18
+GI 03 OA 48.98 G4 1 E 04
+GI 04 15 51.91 G4 20 A9
+AI 04 53 54.99 ~ 22 9A
+AI 04 95 58.26 ~ 24 A9
+8 1 04 OA 61.69 B4 26 01
+~ 05 24 65.37 Cs 29 26
+~ 05 12 69.24 Cs 28 98
+D. 05 C6 73.36 Ds 2E 30
+D. 06 1 D 71.13 Os 30 EF
+E. 06 7A 82.35 Es 33 08
+F. 06 DO S7.21 Fs 36 ED
+F. 01 46 92.49 Fs 3A 31
+G. 07 B5 9S.00 Gs 3D A7
+G. OS 2A 103.S1 Gs 41 52
+A. OS A6 109.91 As 45 34
+Az 09 2A 116.53 As 49 52
+B. 09 B5 123.43 Bs 40 AE
+C3 OA 49 130.78 C6 52 4C
+C3 OA E6 138.58 C6 57 31
+0 3 OB SC 146.83 D6 5C 61
+0 3 OC 3B 155.52 0 6 61 DF
+E3 OC F6 164.81 E6 67 BO
+F3 00 BB 174.69 F6 60 D3
+F3 OE SC 184.91 F6 14 64
+G3 OF 6A 196.00 G6 18 50
+G3 10 54 201.62 G6 S2 A4
+A3 1 1 40 219.99 A6 SA 69
+A3 12 54 233.05 ~ 92 A5
+83 13 68 246.91 86 98 60
+C, A4 99
+Frequency responding to
+the FD set value (Hz)
+261.61
+271.56
+293.65
+311.09
+329.61
+349.18
+369.95
+392.00
+415.30
+439.98
+466.16
+493.87
+523.23
+554.32
+581.30
+622.22
+659.23
+698.42
+739.94
+783.95
+830.59
+879.96
+932.32
+981.75
+1046.5
+1108.7
+1174.7
+1244.6
+1318.6
+1396.5
+1480.0
+1568.0
+1661.2
+1760.0
+1864.1
+1975.7
+2093.0
+---------------IIO®®OO-
+3-63This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+54E ]) .. 7744690 0001956 874 .. PCH
+3. Internal Data Setting
+(1) Address map
+There is an 8K byte address space inside that can be accessed from a microcomputer. The table
+below shows the address map.
+[ Address] [Content I
+tFFFH Waveform data
+Waveform data memory is accessed via this IC. 4K byte can be directly accessed.
+lOOOH Using the bank function in the control Reg enables access to up to 64K byte.
+OFFFH
+Not used
+0OO9H
+0OO8H Channel ON/OFF Reg
+0OO7H Control Reg
+0OO6H "ST data memory
+0OO5H *LSH data memory
+0OO4H *LSL data memory
+0OO3H *FDH data memory
+0OO2H *FDL data memory
+OOOtH "PAN data memory
+OOOOH *ENV data memory
+* : Items marked with * must be set independently for each channel by the bank function in the
+control Reg.
+(2) Control Reg
+This register sets modes of this IC, waveform memory bank addresses, and internal memory bank
+channels.
+This is a write-only register.
+7 6 5 4 3
+ON *WB3
+MOD - -
+OFF -
+Bit 7: ON/OFF
+2
+WB2
+CB2
+1 0
+WBt WBO
+CBl CBO
+·WB: Wave bank
+Bit
+Address
+0007H
+This IC starts sounding when this bit is set and stops sounding when this bit is reset. External
+waveform memories of a microcomputer can be read only when the IC is not sounding. When the IC
+is sounding, writing to the external waveform memories is restricted as described later.
+Bit 6: MOD
+This bit controls to which register the content of bits 3 to 0 is written.
+The microcomputer writes the content of bits 2 to O' to CBs 2 to 0 when tfris bit is "H", and writes
+the content of bits 3 to 0 to WBs 3 to 0 when this bit is "L"
+--RO@®OO-------------------------------
+3-64This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+When MOD ='H'
+Bits 2 to 0: CBs· 2 to 0
+54E D .. 7744690 0001957 700 ..PCH
+RF5C68A
+These bits control selection of channels when the microcomputer accesses internal memories (ENV,
+PAN, FDL, FDH, LSL, LSH, and ST).
+·CB: Channel Bank
+CB2 CB 1 CBO Channel NO.
+0 0 0 1
+0 0 1 2
+0 1 0 3
+0 1 1 4
+, 0 0 5
+1 0 1 6
+, 1 0 7
+1 1 1 8
+When MOD = 'L'
+Bits 3 to 0: WBs 3 to 0
+These bits control higher addresses when the micro computer accesses external waveform memories.
+The table below shows the relation between set values of WBs 3 to 0 and the addresses for accessing
+external waveform memories.
+WB3 WB2 WB' WBO
+External waveform memory address
+Memory No. Address
+0 0 0 0 , OOOOH-OFfFH
+0 0 0 1 1 1000H-1FfFH
+0 0 1 0 1 2000H-2FffH
+0 0 1 1 1 3000H-3FfFH
+0 1 0 0 1 4000H-4FffH
+0 1 0 1 1 5000H-5FFfH
+0 1 1 0 1 6000H-6FfFH
+0 1 , , 1 7000H-7FfFH
+1 0 0 0 2 OOOOH-OFfFH
+1 0 0 , 2 1000H-1FfFH
+1 0 1 0 2 2000H-2FfFH
+1 0 1 1 2 3000H-3FFfH
+1 1 0 0 2 4000H-4FFfH
+1 1 0 1 2 5000H-5FFFH
+1 1 1 0 2 6000H-6FFfH
+1 1 1 1 2 7000H-7FFfH
+Note: Memory No. I is selected by RAMCIB.
+Memory No.2 is selected by RAMC2B.
+---------------IIO©®OO-
+3-65This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+RF5C68A
+54E D .. 7744b90 0001958 b47 ..PCH
+(3) Internal memory
+This internal memory stores data for sounding, which will be described later, for each of the eight
+channels.
+a. ST data .......................
+(Address = 0006H)
+For the address of the waveform memory read of a channel that starts
+sounding, the higher eight bits are the ST data that responds to the
+channel. 'OOH' is set to the lower address.
+b. LSH data ...................... When the stop data is read from the waveform memory while the IC
+(Address = 0005H) is sounding, its lower address is converted into LSH data, and the wave-
+form memory is read again.
+c. LSL data ...................... When the stop data is read from the waveform memory while the IC
+(Address = 0004H) is sounding, its lower address is converted into LSL data, and the wave-
+form memory is read again.
+d. FDHdata .....................
+(Address = 0003H)
+e. FDLdata ......................
+(Address = 0002H)
+This data controls the address counter that indicates the address to be
+read from the waveform memory while the IC is sounding.
+Setting arbitrary bits of FDH enables address increment of one sampl-
+ing time as shown in the table below.
+FDH bit Address increment
+7 T
+6 23
+5 22
+4 21
+3 Xl
+2 rl
+1 ;£2
+0 r 3
+Example: When only bits 4 and 3 of FDH are set, the address is incremented by
+21 +2° = 3 counts in one sampling.
+This data controls the address counter that indicates the address to be
+read from the waveform memory while the IC is sounding.
+Setting arbitrary bits of FDL enables address increment ofone sampling
+time as shown on the next page.
+---110000000-------------------------------
+3-66This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC 54E ]) .. 7744690 0001959 583 ..PCH
+RF5C68A
+f. PAN data .....................
+(Address = 0001H)
+7 I 6
+1 5
+MSB I
+FDL bit Address increment
+7 z-4
+6 r5
+5 r
+4 r7
+3 r
+2 r'
+1 rIo
+0 Z-U
+EXllmple: When on1y bits 4 and 3 of FDL are set, the address is incremented by
+2-7
++ r 8
+counts in one sampling.
+This data controls the separation of output generated from the sound-
+ing channel into 'L' and 'R' stereo outputs.
+The higher four bits of PAN data are the coefficient of the 'R' output,
+and the lower four bits are that of the 'L' output.
+I 4 3 I 2 I 1 I 0
+I LSB MSB I I LSB
+Coefficient of the 'R' output Coefficient of the 'L' output
+Bit
+Address
+000lH
+g. ENV data .....................
+·(Address = 000IH)
+(4) Channel ON/OFF Reg
+To vary the amplitude of the waveform data read from the waveform
+memory by the sounding channel, this data multiplies it with the ENV
+data.
+Bit 7 is MSB, and bit 0 is LSB.
+This register controls start/stop ofsounding for each channel.
+However, the control by the control register is given priority, and this register is valid when the control
+register sets the sounding state.
+Bit 0 responds to channel I, and bit 7 responds to channel 8.
+------------------------------RU@OOOO--
+3-67This Material Copyrighted By Its Respective Manufacturer
+RICOH CORPI ELECTRONIC
+RF5C68A
+4. Interface with Peripheral Devices
+(I) Microcomputer interface
+54E D .. 7744690 0001960 2TS "PCH
+This IC can be used as a peripheral device ofan' 8-bit CPU.
+The control Reg's setting of sounding/not sounding states changes the conditions of the access from
+the microcomputer to this Ie. See the table below.
+Condition
+External waveform memory Internal memory
+Read Write Read Write
+Access by cycles more
+Sounding Impossible than the 16 cycles of Impossible Possible
+the source clock.
+Stopping Possible Possible Impossil:)le Possible
+(2) Waveform memory interface
+This IC externally connects pseudo SRAMs, SRAMs, or MROMs as waveform memories. Examples
+are shown in the figure below.
+5C&8A 256K P-SRAM
+RAMAD7-0
+8
+1/07-0
+RAMA7-0 r--OPEN L A7-0
+RAMAI4-8
+7 A14-8
+RAMOEB OEB
+RAMWEB \111m
+RAMCIB ANOTHER
+CEB
+RAMC2B
+P-SRAM
+TEST! f--
+TEST2 - TEST3 t--
+.../on
+5CSlA 256K SRAM
+RAMAD7'-'0 8
+1/07-0
+RAMA7-0 8 A7-0
+RAMAH-8 7 A14-8
+RAMOEB OEB
+RAMWEB WEB
+RAMClB CEB
+RAMC2B
+[! 256K MROM
+TEST2 L--- 07-0
+TEST!I--
+TEST3t-- ~ A7-0
+A14-8
+OEB
+CEB
+...."
+--KO@@OO!------------------------------
+3-68This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC 54E D .. 7744690 0001961 131 ..PCH
+RF5C68A
+(3) RFSC68A outputs PCM sounds in digital values, and must have an external D/A converter con-
+nected. The output timing chart is shown below.
+eLK (XIN pin) tPl
+SHL
+SHR
+DACO-7
+SDLH
+SDLL
+SDRH
+SDRL
+,
+1
+~1
+---Jl JUL------JUl
+______~r-l~______
+X rtIJ}. X
+"L" Data Output : "R" Data Output
+1
+~NLHX2<Pl-----;
+____________~(r-----"-H-"-or-"~-"------1_---------------- HiZ /'--______________..J
+"H"or"L"
+r;::==NRM x 291==:j
+----------« "H"or'T' )r----
+\
+(I.--__ "H_"or'_'L"_---J).---j
+1--. >-----NRLX21' 1----1·
+HiZ
+HiZ
+HiZ
+However, NLH, NLL, NRH, and NRL are the number of bits of the absolute value of the difference
+of the previous sound data. If it is larger than the previous data, the output value is "H", and if it is
+smaller, the output value is "L"
+[Example] a9 as a7 a6 as a4 a3 a2 al ao +- Previous sound data
+- b9 bs b7 b6 bs b4 b3 b2 b1 bo
+(10 bits)
+C9 Cs C7 C6 Cs C4 C3 C2 Cl Co +- Absolute value of the sound
+data difference
+NLHor NRH NLLor NRL
+-----------------------------------------HO®®OO--
+3-69This Material Copyrighted By Its Respective Manufacturer
+RICOH CORP/ ELECTRONIC
+HI-!)c68A
+• PACKAGE DIMENSION
+-$ 10
+54E D .. 7744b90 00019b2 078 "PCH
+50 40
+O.80±O.lS
+25.6±OA
+Unit: mm
+-IIO®®OOI---------------
+3-70

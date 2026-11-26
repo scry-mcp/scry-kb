@@ -1,0 +1,80 @@
+ymf278b	ymf278b:register:0x02:write	1	ok	176-179 give memory access mode bit 0, memory type bit 1, wave table header bits 2-4 and device id bits 5-7 of m_regdata[0x02]
+ymf278b	ymf278b:register:0x02:write	2	ok	703 m_regs.write(regnum, data); 0x02 does not take the 0x06 memory path of 693
+ymf278b	ymf278b:register:0x02:write	3	ok	1723-1725 read register 0x02 through the PCM data port and set bit 5 with result |= 0x20
+ymf278b	ymf278b:register:0x02:write	4	ok	404-408: from wavnum 384 up a nonzero header offsets by 512*1024*bank + (wavnum-384)*12
+ymf278b	ymf278b:register:0x02:write	5	ok	1830-1832 return before the PCM write while new2flag() is 0
+ymf278b	ymf278b:register:0x03:write	1	over	180 names memory_address() and its 0x03/0x04/0x05 assembly; nothing in it says the memory is external (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:679-680)
+ymf278b	ymf278b:register:0x03:write	2	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x03:write	3	ok	213-216 the auto-increment stores (newval >> 16) & 0x3f into m_regdata[0x03]
+ymf278b	ymf278b:register:0x04:write	1	over	180 names memory_address() and its 0x03/0x04/0x05 assembly; nothing in it says the memory is external (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:679-680)
+ymf278b	ymf278b:register:0x04:write	2	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x04:write	3	ok	213-216 the auto-increment stores newval >> 8 into m_regdata[0x04]
+ymf278b	ymf278b:register:0x05:write	1	over	180 names memory_address() and its 0x03/0x04/0x05 assembly; nothing in it says the memory is external (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:679-680)
+ymf278b	ymf278b:register:0x05:write	2	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x05:write	3	ok	213-216 the auto-increment stores newval >> 0 into m_regdata[0x05]
+ymf278b	ymf278b:register:0x06:write	1	over	181 memory_data() returns m_regdata[0x06]; the line does not say the register is external memory (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:679-680)
+ymf278b	ymf278b:register:0x06:write	2	ok	693-696 with memory access mode set the write calls ymfm_external_write and returns before 703
+ymf278b	ymf278b:register:0x06:write	3	ok	679-680 the read calls ymfm_external_read at memory_address_autoinc()
+ymf278b	ymf278b:register:0x06:write	4	ok	693-696 the branch is not taken with the mode clear, so 703 stores the byte
+ymf278b	ymf278b:register:0x06:write	5	ok	212-216 the auto-increment writes 0x05, 0x04 and 0x03
+ymf278b	ymf278b:register:0xF8:write	1	ok	182-183 mix_fm_r is bits 3-5 and mix_fm_l bits 0-2 of m_regdata[0xf8]
+ymf278b	ymf278b:register:0xF8:write	2	ok	48-49 fill_n zeroes the register file and then m_regdata[0xf8] = 0x1b
+ymf278b	ymf278b:register:0xF8:write	3	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0xF8:write	4	ok	1897-1901 s_mix_scale has eight entries from 0x7fa to 0, indexed by the four mix getters
+ymf278b	ymf278b:register:0xF8:write	5	ok	1930-1932 the DO2 pair data[4]/data[5] adds fmout scaled by fm_l and fm_r
+ymf278b	ymf278b:register:0xF9:write	1	ok	184-185 mix_pcm_r is bits 3-5 and mix_pcm_l bits 0-2 of m_regdata[0xf9]
+ymf278b	ymf278b:register:0xF9:write	2	ok	48 fill_n zeroes all the register file, so 0xF9 is 0 after reset
+ymf278b	ymf278b:register:0xF9:write	3	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0xF9:write	4	ok	1897-1901 s_mix_scale has eight entries from 0x7fa to 0, indexed by the four mix getters
+ymf278b	ymf278b:register:0xF9:write	5	ok	1931-1932 the DO2 pair adds pcmout scaled by pcm_l and pcm_r
+ymf278b	ymf278b:register:0x08..0x1F:write	1	ok	188 ch_wave_table_num takes m_regdata[choffs+0x08] as its low eight bits
+ymf278b	ymf278b:register:0x08..0x1F:write	2	ok	703 stores the byte, then 710-711 load that channel's wave table
+ymf278b	ymf278b:register:0x08..0x1F:write	3	ok	1842-1843 set m_load_remaining = 13; 1702-1703 add STATUS_LD while it is nonzero
+ymf278b	ymf278b:register:0x08..0x1F:write	4	ok	1938-1940 subtract numsamples from m_load_remaining while it is above 0
+ymf278b	ymf278b:register:0x08..0x1F:write	5	ok	401 12*wavnum gives the header offset; 404-408 move it to the bank from 384 up
+ymf278b	ymf278b:register:0x08..0x1F:write	6	ok	412-414 the first byte gives format bits 6-7 and base address bits 16-21
+ymf278b	ymf278b:register:0x08..0x1F:write	7	ok	415-416 complete the base address; 419-427 read loop and the negative end position
+ymf278b	ymf278b:register:0x08..0x1F:write	8	ok	430-434 the five bytes at +7..+11 are written to 0x80, 0x98, 0xB0, 0xC8 and 0xE0 plus choffs
+ymf278b	ymf278b:register:0x08..0x1F:write	9	ok	436-437 m_env_attenuation = 0x3ff
+ymf278b	ymf278b:register:0x20..0x37:write	1	ok	188 takes bit 0 of m_regdata[choffs+0x20] as bit 8 of the wave table number; 189 takes bits 1-7 as F-number bits 0-6
+ymf278b	ymf278b:register:0x20..0x37:write	2	ok	188 the nine-bit number is m_regdata[choffs+0x08] or the shifted bit 0 of this register
+ymf278b	ymf278b:register:0x20..0x37:write	3	ok	189 F-number bits 0-6 or bits 0-2 of m_regdata[choffs+0x38] shifted by 7
+ymf278b	ymf278b:register:0x20..0x37:write	4	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x38..0x4F:write	1	ok	189-191 bits 0-2 of m_regdata[choffs+0x38] are F-number bits 7-9, bit 3 pseudo-reverb, bits 4-7 octave
+ymf278b	ymf278b:register:0x38..0x4F:write	2	ok	72-74 step = ((0x400 | fnum) << (octave + 7)) >> 2 with octave signed
+ymf278b	ymf278b:register:0x38..0x4F:write	3	ok	117-121 the correction adds the octave to the rate correction
+ymf278b	ymf278b:register:0x38..0x4F:write	4	ok	534-536 at attenuation 0xc0 in a non-attack state with pseudo-reverb set, the state becomes EG_REVERB
+ymf278b	ymf278b:register:0x38..0x4F:write	5	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x50..0x67:write	1	ok	192-193 total level is bits 1-7 and level direct bit 0 of m_regdata[choffs+0x50]
+ymf278b	ymf278b:register:0x50..0x67:write	2	ok	77 cache.total_level = ch_total_level(choffs) << 10
+ymf278b	ymf278b:register:0x50..0x67:write	3	ok	252-253 take the cached level when level direct is set; 292-300 otherwise step toward it
+ymf278b	ymf278b:register:0x50..0x67:write	4	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x68..0x7F:write	1	ok	194-198: key on bit 7, damp bit 6, LFO reset bit 5, output channel bit 4, panpot bits 0-3
+ymf278b	ymf278b:register:0x68..0x7F:write	2	ok	703 stores the byte, then 706-707 pass bitfield(data, 7) to keyonoff
+ymf278b	ymf278b:register:0x68..0x7F:write	3	ok	352-353 set KEY_PENDING with or without KEY_PENDING_ON; 237-249 start attack or release when the KEY_ON bit changes
+ymf278b	ymf278b:register:0x68..0x7F:write	4	ok	463-465 inside start_attack, ch_lfo_reset zeroes m_lfo_counter
+ymf278b	ymf278b:register:0x68..0x7F:write	5	ok	130-138 damp gives decay rate 48, sustain and release 63, and a sustain of 0x80
+ymf278b	ymf278b:register:0x68..0x7F:write	6	ok	79-92 panpot signed: 0..7 attenuates the left, -1..-7 the right, -8 sets both 0x3ff
+ymf278b	ymf278b:register:0x68..0x7F:write	7	over	340-342 take the pair at ch_output_channel*2 but the number of pairs is OUTPUTS = 4, not quoted (true around: mame:3rdparty/ymfm/src/ymfm_pcm.h:154)
+ymf278b	ymf278b:register:0x80..0x97:write	1	ok	199-200 LFO speed bits 3-5 and vibrato bits 0-2 of m_regdata[choffs+0x80]
+ymf278b	ymf278b:register:0x80..0x97:write	2	over	94-98 index s_lfo_steps into cache.lfo_step only; adding it to the LFO counter is 268, not quoted (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:268)
+ymf278b	ymf278b:register:0x80..0x97:write	3	ok	105-109 s_pm_depth has eight values from 0 to 48, indexed by ch_vibrato
+ymf278b	ymf278b:register:0x80..0x97:write	4	ok	266-268 add lfo_step to m_lfo_counter; 273-284 shift the step by the LFO value times pm_depth
+ymf278b	ymf278b:register:0x80..0x97:write	5	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0x98..0xAF:write	1	ok	201-202 attack rate bits 4-7 and decay rate bits 0-3 of m_regdata[choffs+0x98]
+ymf278b	ymf278b:register:0x98..0xAF:write	2	ok	150-153 raw 0 returns 0 and raw 15 returns 63
+ymf278b	ymf278b:register:0x98..0xAF:write	3	ok	155-156 return clamp(raw * 4 + correction, 0, 63)
+ymf278b	ymf278b:register:0x98..0xAF:write	4	ok	124-125 eg_rate[EG_ATTACK] and eg_rate[EG_DECAY] take effective_rate of the two fields
+ymf278b	ymf278b:register:0x98..0xAF:write	5	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0xB0..0xC7:write	1	ok	203-204 sustain level bits 4-7 and sustain rate bits 0-3 of m_regdata[choffs+0xb0]
+ymf278b	ymf278b:register:0xB0..0xC7:write	2	ok	112-114 level 15 becomes 31 by (x+1)&0x10 then the whole is shifted by 5
+ymf278b	ymf278b:register:0xB0..0xC7:write	3	ok	126 eg_rate[EG_SUSTAIN] = effective_rate of ch_sustain_rate
+ymf278b	ymf278b:register:0xB0..0xC7:write	4	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0xC8..0xDF:write	1	ok	205-206 rate correction bits 4-7 and release rate bits 0-3 of m_regdata[choffs+0xc8]
+ymf278b	ymf278b:register:0xC8..0xDF:write	2	ok	118-121 correction 15 becomes 0, else (octave + correction) * 2 + bitfield(fnum, 9)
+ymf278b	ymf278b:register:0xC8..0xDF:write	3	over	149-156 give effective_rate alone; the release rate goes through it at 127, not quoted (true around: mame:3rdparty/ymfm/src/ymfm_pcm.cpp:127)
+ymf278b	ymf278b:register:0xC8..0xDF:write	4	ok	703 m_regs.write(regnum, data) stores the byte
+ymf278b	ymf278b:register:0xE0..0xF7:write	1	ok	207 ch_am_depth is bits 0-2 of m_regdata[choffs+0xe0]
+ymf278b	ymf278b:register:0xE0..0xF7:write	2	ok	100-103 s_am_depth has eight values from 0 to 0x80, indexed by ch_am_depth
+ymf278b	ymf278b:register:0xE0..0xF7:write	3	ok	317-324 output adds (lfo_value * am_depth) >> 7 to the envelope
+ymf278b	ymf278b:register:0xE0..0xF7:write	4	ok	703 m_regs.write(regnum, data) stores the byte

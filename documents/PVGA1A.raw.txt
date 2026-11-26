@@ -1,0 +1,5175 @@
+PVGA1A
+Video Graphics
+Array Device
+aae WESTERN DIGITALSection
+1.0
+2.0
+3.0
+TABLE OF CONTENTS
+Title Page
+INTRODUCTION ••••••.....••••.•••.•.......•.••.....•.••.•.• 19-1
+1.1 Description ...................................... . . . . . . .. 19-1
+1.2 Features ................................................ 19-1
+SCOPE ..••••••.•••...•.......•••..•••••...........•.••.••. 19-4
+2.1 PVGA1A Description ...................................... 19-4
+2.2 PVGA1A Modules.......................................... 19-4
+PVGA1A INTERFACES ....................................... 19-5
+3.1 CPU And BIOS ROM Interfaces . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19-5
+3.2 DRAM Interface... . ................................... : . . . . 19-5
+3.3 Video Interface... ......................................... 19-5
+3.4 Clock Interface............................................. 19-6
+3.5 PVGA1A Power-Up Configuration ............................ 19-6
+4.0 PIN DESCRIPTION............................................ 19-7
+5.0 RATINGS/DC PARAMETERS ................................. 19-15
+5.1 DC Characteristics ....................................... 19-15
+5.2 AC Characteristics ....................................... 19-16
+6.0 TIMING DIAGRAMS.......................................... 19-18
+6.1 ATMode................................................ 19-18
+6.2 Microchannel Mode.. . .................................... 19-24
+6.3 Video Memory .......................................... 19-32
+6.4 CRT Timing ............................................. 19-42
+7.0 VGA REGISTERS ........................................... 19-44
+7.1 General Registers. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19-46
+7.2 Sequencer Registers.. . ................................... 19-50
+7.3 CRT Controller Registers .................................. 19-55
+7.4 Graphics Controller Registers .............................. 19-64
+7.5 Attribute Controller Registers ............................... 19-72
+7.6 Compatibility Registers .................................... 19-77
+8.0 PARADISE REGISTERS ..................................... 19-84
+8.1 PROA, PROB - Address Offset Registers ...................... 19-84
+8.2 PR1 - Memory Size Register ............................... 19-86
+8.3 PR2 - Video Monitor Timing Register ......................... 19-90
+8.4 PR3 - CRT Control And Group Lock Register .................. 19-91
+8.5 PR4 - Video Monitor Output Control Register .................. 19-93
+8.6 PR5 - Status/Paradise Registers Lock/Unlock Register .......... 19-95
+9.0 APPLICATIONS. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19-98
+9.1 I/O Port 3C3H Video Subsystem Enable Register . . . . . . . . . . . . . . . 19-98
+REFERENCES .......................................................19-111
+ADVANCE INFORMATION 10130190
+PVGA1A
+•
+19-;PVGA1A
+LIST OF ILLUSTRATIONS
+Figure Title Page
+System Diagram ..............................................19-1
+2 PVGA1A Block Diagram ........................................19-3
+3 I/O Read - AT Mode ..........................................19-17
+4 I/O Write -AT Mode ..........................................19-19
+5 Memory Read - AT Mode ......................................19-21
+6 Memory Write -AT Mode ......................................19-23
+7 I/O Read - Micro Channel Mode ..................................19-25
+8 I/O Write - Micro Channel Mode .................................19-27
+9 Memory Read - Micro Channel Mode .............................19-29
+10 Memory Write - Micro Channel Mode .............................19-31
+11 Video Memory Read -Alpha Mode ...............................19-33
+12 Video Memory Write - Alpha Mode ...............................19-35
+13 Video Memory Read -Graphics Mode ............................19-37
+14 Video Memory Write - Graphics Mode ............................19-39
+15 Video Memory Page Read Timing -Graphics Mode .................19-41
+16 Clock and Video Signals ........................................19-43
+17 8-Bit PCIXT Interface with 8-Bit BIOS ............................19-98
+18 16-Bit PC/AT Interface with 8-Bit BIOS ...........................19-99
+19 16-Bit PC/AT Interface with 16-Bit BIOS .........................1.9-101
+20 16-Bit Micro Channel Interface .................................19-103
+21 256 Kbyte DRAM Configuration .................................19-104
+22 RAMDAC (INMOS G171) Interface .............................19-105
+23 Digital Monitor Interface ......................................19-105
+24 Clock Interface .............................................19-106
+25 External Multiplexing of the Video Clocks ........................19-106
+26 100 Pin PLCC Package ......................................19-108
+27 100 Pin JEDEC Plastic Flat Package (PFP) ......................19-109
+28 100 Pin JEDEC Plastic Flat Package (PFP) .......... ~ ........... 19-110
+19-ii ADVANCE INFORMATION 10130190INTRODUCTION
+1.0 INTRODUCTION
+1.1 DESCRIPTION
+The Paradise Video Graphics Array (PVGA1A) is
+designed to enhance the VGA subsystem in IBM
+PC AT Bus or Personal System 2 (PS/2) Micro
+Channel compatible applications. The AT or
+Micro Channel Bus interface switch is set through
+the Configuration Register after power up.
+Other improvements, such as an 8/16 bit wide
+CPU data path, a DRAM controller for up to 1 MB
+of video memory space, support for an 8/16 bit
+wide BIOS ROM data path, auto monitor detect
+input, and a CRT controller for fixed or variable
+scan analog monitors, are offered as standard
+features.
+1.2 FEATURES
+• Provides single Chip Video Graphics
+Solution for IBM PC / XT / AT and Personal
+System/2 compatible systems
+• 100% hardware compatible with IBM's VGA
+card in all modes
+• 100% IBM VGA and EGA BIOS compatible
+PVGA1A
+I DRAM
+CONTLR
+AT /MCA
+f-- r-- ADR
+INTERFACE (0-19)
+w
+::i!u
+VID(0-7) w< I-U-
+<ncr:
+BIOS >-w
+ROM
+<nI-
+~
+~
+8/16
+DATA
+(0-15)
+EXT/OSC. CLOCK II CRT
+CONTLR CONTLR
+MUX
+PVGA1A
+• 100% CGA, MDA, Hercules Graphics,
+AT&T Model 6300 compatible
+• Integrated bus interface for PC / XT / AT,
+Micro Channel
+• High performance FIFO memory
+architecture
+• Includes 8- or 16-bit wide CPU data bus
+• 800 by 600 by 16 colors, 640 x 400 x 256
+colors
+• 640 by 480 by 256 colors (512K DRAM)
+• 132 column text modes, with 25, 43, or 50
+rows
+• Support for external Color Lookup Table
+(Palette Chip) with 256 Kbyte available
+colors
+• Up to 40 MHz maximum video clock rate
+• 1.25 Micron CMOS VLSI technology
+• 100 pin Plastic Leadless Chip Carrier
+(PLCC), or 100 pin Plastic Flat Pack (PFP)
+JEDEC package
+• Minimizes circuit board space requirements.
+-1 RAMDAC f
+IMONITOR
+DETECT
+VIDEO
+MEMORY
+ANALOG
+UP TO
+MB 1
+COLOR/MONO MONITOR
+FIXED OR
+I
+VARIABLE
+SCAN
+Figure 1. System Diagram
+ADVANCE INFORMATION 10130190 19-1PVGA1A INTRODUCTION
+ORIENTATION MARK ORIENTATION MARK
+14 88
+88
+84
+19 84
+79
+24
+PVGA1A PVGA1A
+79
+74 74
+29
+69
+69
+34
+64
+38 64
+39 44 49 54 59 63 39 44 49 54 59 63
+Pin Diagram Pin Diagram
+PIN :SYMtJUL PIN ::ITMDUL PIN ::I·fMDUL PIN SYMBOL
+1 GND 26 GND 51 GND 76 MCLK
+2 MD4 27 A18 52 VCC 77 GND
+3 MD3 28 A19 53 VID4 78 VCC
+4 MD2 29 lORN 54 VID3 79 RAS10N
+5 MD1 30 IOWN 55 VID2 80 CAS10N
+6 MDO 31 MRDN 56 VID1 81 OE10N
+7 EBROMN 32 MWRN 57 VIDO 82 RAS32N
+8 DS16N 33 EION 58 WPLTN 83 CAS32N
+9 BHEN 34 RDY 59 PCLK 84 OE32N
+10 SFDBKN 35 IRQ 60 HSYNC 85 WEON
+11 EABUFN 36 RSET 61 VSYNC 86 WE1N
+12 DA8 37 DIR 62 BLNKN 87 WE2N
+13 DA9 38 EDBUFN 63 MA8 88 WE3N
+14 DA10 39 DAO 64 GND 89 MD15
+15 GND 40 DA1 65 MA7 90 MD14
+16 DA11 41 DA2 66 MA6 91 MD13
+17 DA12 42 DA3 67 MA5 92 MD12
+18 DA13 43 DA4 68 MA4 93 MD11
+19 DA14 44 DA5 69 MA3 94 MD10
+20 DA15 45 DA6 70 MA2 95 MD9
+21 EMEM 46 DA7 71 MA1 96 MD8
+22 A15 47 RPLTN 72 MAO 97 MD7
+23 A16 48 VID7 73 VCLK2 98 MD6
+24 A17 49 VID6 74 VCLK1 99 MD5
+25 VCC 50 VID5 75 VCLKO 1 00 VCC
+~vuA1APin Oeserl tions p
+19-2 Ao'VANCE INFORMATION 10/30/90~
+"TI
+l:- ee· 0 c
+);; .."
+CD
+~
+!"
+"U
+~ <
+cg G')
+~
+JJ ...
+~ ~
+ID
+:::! 0'
+~ n ;II:"
+.....
+C
+~ iii·
+~ CD
+.."
+C III
+3
+.....
+~
+PVGA1A BLOCK DIAGRAM
+,------------------------ -,I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+I
+..... rAT-BUS/MICRO CH 1 .... 1 CONVERTER I
+.J, 1,
+Iivo 1?l'"",ROC
+ALL 1/0
+DECODER PARTS I .... CONTROLLER nMEMORY
+DECODER
+t;:U...ADDR./DATAI ADDR.
+........... 1DEMULTIPLEXORL
+"
+r" ./
+DATA ,/
+'-
+VIDEO MEMORY
+...- , ...-SELECT
+yDATA f"\.
+~~
+..... ?
+TRANS
+.., SEQUENCER
+--;i>'
+L..J I SHIF'TILOAD
+J CLOCK .. ... lIo! PIXEL CLOCK
+.... "
+4:
+1SELECTOR
+:I:
+III
+'-1,.1
+lr 1=1
+1 CHARACTER
+z
+4:
+CLOCK , :I: ,
+DISPLAY I 1 ~ -7 GRAPHICS
+.... COUNTER I.::.... ~ CONTROLLER
+'-~
+..
+~
+) CRT GENERATOR
+...-,
+CONTROLLER
+'- ... .. VIDEO DATA,
+ROW SCAN _I F"IrO 1 I
+--;i>'
+COUNTER
+I~
+1 1 ,/
+I ...
+~
+ASCII ~CHAR. DATA ( I ~ 1
+,/
+'-~MACa-D) '- '-
+VIDEO MEMORY
+MD<1S-0)
+BIDS SELECT ...
+~ CH RDY,.....
+DOT CLOCK
+1
+"l/
+ATTRIBUTE
+CONTROLLER
+PIXEL DATA
+"a ......
+BLANI(. SYNC
+.......
+L _______________________ _ VADDRESS
+~ VIDEO MEMORY ~MEMORY
+DATA CONTROL
+-~
+~
+~
+g
+~
+:::!
+~
+"tI
+< C)
+l> ... l>PVGA1A
+2.0 SCOPE
+Many applications require greater graphics
+capability than is available through the IBM
+Monochrome Display Adapter (MDA), Color
+Graphics Adapter (CGA), Enhanced Graphics
+Adapter (EGA), Multicolor Graphics Array
+(MCGA), and the Video Graphics Array (VGA).
+The Paradise PVGA1A is a 1.25 micron, 12,000
+gate CMOS VLSI device that allows the design of
+a very high performance VGA graphics subsys-
+tem able to interface with the PC/XT/AT Bus, as
+well as the IBM Micro Channel Bus, while main-
+taining backwards compatibility with previous
+video standards. A major advantage of the
+PVGA1A is that designs implementing this
+graphics controller will be able to run applications
+requiring MDA, CGA, Hercules, AT&T 6300, and
+VGA hardware and BIOS compatibility, and also
+EGA BIOS compatibility, on analog or multifre-
+quency monitors.
+This data sheet supplies sales order information,
+a functional overview, signal pin details, a block
+diagram, internal register descriptions, AC/DC
+characteristics, timing diagrams, VLSI package
+mechanical information, and a list of associated
+references.
+2.1 PVGA1A DESCRIPTION
+The PVGA1A internally contains four major
+modules. These are the CRT Controller, the Se-
+quencer, the Graphics Controller and the Attribute
+Controller. The PVGA1A has 4 major interfaces:
+the CPU and BIOS ROM interface, the Clock in-
+terface, the DRAM Display Buffer interface, and
+the Video and RAMDAC interface.
+The PVGA1A internally contains four major
+modules. These are the CRT Controller, the Se-
+quencer, the Graphics Controller and the Attribute
+Controller. The PVGA1A has 4 major interfaces:
+the CPU and BIOS ROM interface, the Clock in-
+terface, the DRAM Display Buffer interface, and
+the Video and RAMDAC interface.The PVGA1A
+controls the interfacing between the system
+microprocessor and video memory. Because
+PVGA1A controls arbitration for video memory be-
+tween the system microprocessor and the CRT
+Controller function contained within the PVGA1A,
+all data passes through PVGA1A when the sys-
+SCOPE
+tem microprocessor writes to or reads from video
+memory.
+A FIFO is used internally to achieve the video
+display bandwidth necessary between CPU ac-
+cesses and display refresh cycles, using standard
+DRAMs.
+2.2 PVGA1A MODULES
+The CRT Controller section within the PVGA1A
+maintains screen refresh functions for the various
+display modes defined by the BIOS ROM resident
+firmware. The PVGA1A CRT Controller also
+generates horizontal sync (HSYNC), vertical sync
+(HSYNC), and blank pulses for the display
+monitor.
+The Sequencer functions as a timing generator for
+the AT bus or Micro Channel interface, in I/O or
+memory cycles. It also provides the character
+clock in the alphanumeric mode, and the dot clock
+in the graphics mode, for the CRT, Graphics, and
+Attribute Controllers.
+The Graphics Controller manages data flow be-
+tween video memory and the Attribute Controller
+during active display (non-blanked) periods. It
+also controls system microprocessor reads from
+and writes to the video memory, using the time
+slots defined by the Sequencer.
+The Attribute Controller modifies the CRT display
+data stream in graphics and character modes. It
+controls display attributes such as blinking, under-
+lining, cursor, scrolling, reverse video, and back-
+ground or foreground video, in VGA and en-
+hanced VGA BIOS modes.
+19-4 ADVANCE INFORMATION 10130190PVGA1AINTERFACES
+3.0 PVGA1A INTERFACES
+3.1 CPU AND BIOS ROM INTERFACE
+The PVGA1A is designed to operate in two dif-
+ferent bus architecture configurations. These are
+the PC/XT/AT Bus and the PS/2 Micro Channel
+Bus. The selection of the mode is dependant on
+the setting of a configuration register bit CNF(2),
+which is determined upon power-up/reset, and is
+described in the PVGA1A Paradise Register sec-
+tion of this data sheet.
+The I/O data path is eight bit. The DRAM display
+buffer data path can be 8- or 16-bit. EGA Planar
+modes have an eight bit data path with the CPU.
+Text modes and 256 color extended modes (pack-
+ed pixel modes) can have a 16-bit data path if the
+video subsystem supports a 16-bit bus.
+The PVGA1A will provide the necessary
+waitstates for CPU accesses to the video
+memory. Wait states for I/O accesses and BIOS
+ROM accesses are not generated.
+Special I/O ports, such as 46E8H(AT) for setup,
+and 102H for VGA enable, have been imple-
+mented internally in the PVGA1A.
+When configured for AT or Micro Channel opera-
+tion, the PVGA1A operates functionally in a man-
+ner that is conducive to PC/XT/AT or Micro Chan-
+nel interfacing respectively. The signal pins,
+memory maps and I/O ports all operate to op-
+timize this interface with minimal external circuitry.
+The PVGA1A provides all the signals, and
+decodes all the necessary memory and I/O ad-
+dresses to interface with the AT bus or the Micro
+Channel bus, in 8- or 16-bit data path modes.
+PVGA1A also provides the necessary decoding of
+the adapter video BIOS ROM, and has additional
+signals and registers to help with BIOS ROM
+page mapping as done on the IBM PS/2 display
+adapter. Using the provided signals, the user can
+implement designs able to multiplex the ad-
+dress/data signals to the PVGA1A in 8- or 16-bit
+mode, control an 8- or 16-bit BIOS ROM, and
+generate the desired control/handshake signals
+(such as -MEMCS16 in AT mode).
+PVGA1A
+3.2 DRAM INTERFACE
+The PVGA1A optimizes its interface to the video
+memory display buffer. The video memory
+DRAMs are organized as 4 planes and the
+PVGA1A is designed for 3 configurations of
+DRAMs. Each plane can be configured as 64
+Kbytes (256 Kbyte total), 128 Kbytes (512 Kbyte
+total), or 256 Kbytes (1 Mbyte total). cycles.
+PVGA1A will also refresh the DRAMs with 3 or 5
+refresh cycles (page mode in graphics or RAS
+refresh in alpha) after every horizontal scan line.
+The PVGA1A supports 256 Kbytes of DRAM by
+using eight 64 Kbyte by 4 page mode DRAM
+chips; 512 Kbytes of DRAM by using sixteen 64
+Kbyte by 4 page mode DRAM chips; or 1 Mbyte
+of DRAM using eight 256 Kbyte by 4 page mode
+DRAM chips. Usually a 36 MHz MCLK and
+120ns DRAMs are used. A 640 by 400 by 256
+color mode is supported when 100 ns DRAMs
+and a 42 MHz MCLK .is used. 640 by 480 by 256
+color mode is supported when the 512 Kbyte
+DRAM configuration along with 100ns DRAMs
+and a 42 MHz MCLK are used. The PVGA1A
+Paradise registers provide support for accesses
+of up to 1 Mbyte of video memory.
+The PVGA1A provides the necessary control sig-
+nals and address/data lines to access the video
+memory as two 16-bit data interleaved banks. For
+display refresh cycles, the PVGA1A will perform
+page mode Read operations on the video
+memory in graphics modes, and in alpha modes it
+will generate standard RAS/CAS.
+3.3 VIDEO INTERFACE
+The PVGA1A is optimized to connect to an analog
+CRT monitor through a RAMDAC, but it may also
+be used to drive other types of displays, such as
+TTL monitors. In interfacing to an analog monitor
+through an external RAMDAC, the PVGA1A
+provides all the necessary signals to interface to ....
+the video RAMDAC. . . .
+ADVANCE INFORMATION 10130/90 19-5PVGA1A
+The video interface for a CRT is very dependent
+on the CRT requirements and the resolution and
+depth (bits/pixels) of the image desired. New
+monitors, such as multifrequency monitors, are
+less stringent because of the many sync frequen-
+cies available. The PVGA1A can be programmed
+to directly generate all the CRT signals for up to 8
+bits/pixel (256 color) displays. In addition, exter-
+nal hardware can be added to allow higher dis-
+play resolutions by trading off the number of
+bits/pixel.
+The Micro ChannelAuxiliary Video Connector and
+the AT Feature Connector can be connected to
+PVGA1A. PVGA1A also provides an input for a
+monitor typ"S detection interface as done on the
+IBM VGA using comparators.
+3.4 CLOCK INTERFACE
+The PVGA1A has four clock input signal pins.
+These are: the separate memory clock, MCLK,
+which drives the DRAM timing in graphics modes;
+and the three video clocks, VCLKO, VCLK1, and
+VCLK2, which drive the video timing and DRAM
+timing in alphanumeric modes. PVGA1A also
+provides the option to externally control a mUlti-
+plexer that supplies the video clock.
+3.5 PVGA1A POWER·UP CONFIGURATION
+The PVGA1A uses the memory data pins to con-
+figure an internal configuration register upon
+power-up/reset. CNF(2) will determine whether
+the PVGA1A will operate in AT or Micro Channel
+bus mode.
+Other CNF bits configured by PVGA1A at power-
+up/reset are used as status bits, or for clock
+source control. For more information on PVGA1A
+power-up configuration, refer to the Paradise
+Register section of this data sheet.
+19-6 ADVANCE INFORMATION 10130/90
+PVGA1AINTERFACESPIN DESCRIPTION PVGA1A
+4.0 PIN DESCRIPTION
+The table below provides PVGA1A pin definitions
+for the 100 Pin Plastic Leadless Chip Carrier
+(PLCC)and Plastic Flat Pack (PFP) package. The
+PVGA1A mnemonics are used. For more design
+details in AT or Micro Channel modes refer to the
+application notes and reference section of this
+document.
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+POWER ON
+36 RSET I RESET: This signal input will reset the PVGA1A. MCLK
+and VCLKO should be connected to PVGA1A in order for the
+PVGA1Ato initialize during Reset. Paradise registers PR1,
+and CNF are initialized at power-up reset based on the logic
+level on the MD7-0 bus as determined by pull-up/ pull-down
+resistors. Outputs EABUFN and EDBUFN are 3-stated during
+reset. The reset pulse width should be at least ten MCLK
+clock periods.
+CLOCK SELECTION
+76 MCLK I MEMORY CLOCK: This clock signal determines the VGA
+graphics mode video DRAM readlwrite access timing as well
+as system microprocessor I/O and memory timing. MCLK
+should be approximately 36 MHz for 120 ns DRAMS, and
+42.0 MHz for 100 ns DRAMS.
+75 VCLKO I VIDEO CLOCK 0: This input is the video display clock for
+alphanumeric and graphics display modes. Typically, VCLKO
+is 25.175 MHz to display 640 pixels per horizontal display
+line. MCLK should be greater than or equal to VCLKO. The
+Miscellaneous Output Register bits 2 and 3, both set to 0, will
+select this clock if VCLK1 and VCLK2 are used as inputs.
+74 VCLK1 I/O VIDEO CLOCK 1: This pin can be a second video display
+clock input or an output to external clock selection module.
+Pin direction is determined on Reset by a pull-up/down
+resistor on pin MD3. A VCLK1 input frequency of
+28.322 MHz is used to display 720 pixels per horizontal line.
+When it is an output, VCLK1 is an active low pulse during
+I/O writes to port 3C2H. Refer to the Configuration Register
+description. MCLK should be greater than or equal to
+VCLK1.
+ADVANCE INFORMATION 10130190 19-7PVGA1A PIN DESCRIPTION
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+73 VCLK2 I/O VIDEO CLOCK 2: This pin can be a third video display clock input
+or an output to external clock selection module. Pin direction is
+programmed simultaneously with that of VCLK1. It acts as either a
+user-defined external clock input, or as an output reflecting the content
+of bit PR2(1) if CNF (3) is set to 1. Refer to the Configuration Register
+description. MCLK should be greater than or equal to VCLK2.
+CPU ADDRESS AND DATA BUS
+28 A19 I ADDRESS-ONLY BUS (A15-A19): These active high inputs form
+27 A18 I the high-order five bits of video memory address. These addresses
+24 A17 I are not decoded during I/O accesses in AT or Micro Channel modes.
+23 A16 I These inputs are directly connected to the system bus.
+22 A15 I
+20 DA15(*) I/O DATA/ADDRESS BUS (DAO-DA15): These signals comprise an
+19 DA14 I/O active high multiplexed data/address bus for I/O and memory
+18 DA13 I/O accesses. Only the low eight bits are used for data during I/O read
+17 DA12 I/O and write cycles. During every I/O read and write, the voltage level
+16 DA11 I/O on DA15 is used to help determine the monitor type, and can be read
+14 DA10 I/O at port 3C2H bit 4. A logic 0 or logic 1 on DA15 places a logic 0 or a
+13 DA9 I/O logic 1 into bit 4 of the Input Status Register 0, respectively. Refer
+2 DA8 I/O to the general register description for more information.
+46 DA7 I/O
+45 DA6 I/O
+44 DA5 I/O
+43 DA4 I/O
+42 DA3 I/O
+41 DA2 I/O NOTE: " • "DA15 signal is multiplexed with data bit 15and CRT
+40 DA1 I/O monitor sense input for auto monitor detection. Refer to
+39 DAO I/O technical brief on auto monitor detection circuit.
+CPU CONTROL BUS
+21 EMEM I ENABLE DISPLAY MEMORY: This signal is active high in both
+Micro Channel and AT modes. In AT Mode, EMEM enables video
+memory accesses. BIOS ROM accesses are not controlled by
+EMEM. If the video memory is within the lowest 1MB of the
+processor address space, EMEM signal must be active during
+video memory access. Otherwise, EMEM should be generated
+by external logic when the PVGA1A video memory is accessed.
+During AT Bus refresh time, EMEM can be connected to REFRESH
+to disable the PVGA1A. In Micro Channel mode this signal enables
+I/O and video memory access. External logic is required to
+implement the function EMEM.
+19-8 ADVANCE INFORMATION 10130190PVGA1A
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+10 SFDBKN a 16-BIT WIDE BIOS HOM: In AT mode thiS active lOW
+signal is the inverted value of register PR1 (1), which
+determines BIOS ROM data path width selection. It may be
+used to control data buffers for a 16 bit data path BIOS ROM
+and to generate the BIOS ROM chip enable signal MEMCS16
+in AT mode. In Micro Channel mode, its mnemonic is
+-CD SFDBK. -CD SFDBK is the unlatched decode (active
+low) when a memory, 1/0, or BIOS ROM access is done from
+the system bus and may be considered as adapter or VGA
+feedback. For further details, refer to the reference literature.
+34 RDY a READY: An active high output which signals to the system
+processor that a memory access is completed and is only used
+to add wait states to the MCA or CPU bus cycles during
+video memory accesses. It is pulled inactive by PVGA1A
+to allow additional time to complete a bus operation. This
+signal is not generated on 1/0 cycles and accesses to the
+BIOS ROM. For further details, refer to the reference
+literature.
+35 IRQ a INTERRUPT REQUEST: Programmable processor interrupt
+request. It is enabled via bit 5 in the Vertical Retrace End
+register. It is active high in AT mode and active low in
+Micro Channel mode. When the end of Vertical Display
+occurs, this signal will transition active, causing the interrupt.
+It will stay latched until CRTC11 bit 4 clears it. In an AT
+system IRQ is not connected, but may be connected if desired.
+-IRQ9 is used to generate interrupt in the Micro Channel
+mode. For further details, refer to the reference literature and
+the CPU section in the introduction.
+8 DS16N a DATA SIZE 16: Active low enable for 16-bit video memory
+word transfers. It is a mode dependent signal. In AT mode,
+the signal level is as programmed in bit PR1 (2) and may be
+used to control 16 bit external data buffers. See the Paradise
+Register (PR1) description for further details. This signal is
+used to generate -MEMCS16 using external logic for AT
+mode designs. In Micro Channel mode, the signal is active
+only during BIOS ROM accesses (if enabled) by PR1 (1 ))
+andlor during memory 16-bit data path access (if enabled by
+PR1 (2)). See the section on Paradise Registers or consult the
+reference literature for more information.
+ADVANCE INFORMATION 10130190 19-9PVGA1A
+PIN NO. PIN PIN
+SYMBOL TYPE DESCRIPTION
+33 EION I ENABLE 1/0: In AT mode, this active low signal enables 1/0
+accesses to the PVGA1A. In Micro Channel mode, this signal
+is the set up input pin and is connected to the card set up
+or the VGA setup. The externally designed system 1/0
+(96H for Adapter card or 94H bit 5 for system board design)
+is connected to the EION pin. When this signal is high, the
+PVGA1A is enabled or in the operating state. An active low
+signal on this pin puts the PVGA1Ainto set up mode.
+During the set up mode, write logic 1to PVGA1Ainternal
+port 102H to awaken the PVGA1Aafter power on. Refer
+to application note for more information. When in set up
+mode, the PVGA1Awill only respond to the internal 1/0
+register located at 102H. Accesses to port 3C3H (external)
+and BIOS ROM addresses are not affected by setup mode, so
+they can be accessed.
+9 BHEN I BUS HIGH ENABLE: In both AT and MCA mode, this active
+low signal enables and indicates transfer of data on the high
+byte of the data bus (DA8-D15) when PVGA1A is in 16-bit
+mode. With address AO, it distinguishes between high byte
+(DA15-8) and low byte (DAO-7) data transfers. It is not used
+for 1/0 transfers in either AT mode or Micro Channel mode.
+31 MRDN I MEMORY READ: In AT mode, this signal is called
+-SMEMR and is an active low memory read strobe. It is
+asserted in 8/16 bit memory read cycles. In Micro Channel
+mode, the signal is called M/-IO. It distinguishes between
+memory and 1/0 cycles. When (M/-IO) is high, a memory
+cycle is in process. A low on (M/-IO) shows that an 110
+cycle is in process. For further details, refer to the reference
+literature.
+32 MWRN I MEMORY WRITE: The Active low memory write strobe in
+AT mode for 8/16 bit data transfers. In Micro Channel mode,
+it becomes -SO and is the channel status signal which indicates
+the start and type of a channel cycle. Along with -S1, M/-IO,
+and -CMD signals, it is decoded to interpret 1/0 and memory
+commands. For further details, refer to the reference literature.
+29 lORN I 1/0 READ: Active low 1/0 read strobe in AT mode. It is
+asserted in 8/16 bit 1/0 read bus cycles. -S1 is the alternate
+mnemonic used in Micro Channel mode to indicate the start
+and type of a channel cycle. For further details, refer to the
+reference literature.
+19-10 ADVANCE INFORMATION 10/30190PVGA1A
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+30 10WN I I/O WRITE: Active low strobe. In AT mode, the strobe
+signals an I/O write for S/16 bit I/O write cycles. In Micro
+Channel mode it is synonymous with -CMD; address bus
+validity is signaled by -CMD going low while the rising edge
+of -CMD indicates the end of a Micro Channel bus cycle.
+For further details, refer to the reference literature.
+VIDEO MEMORY DATA
+S9 MD15 I/O DISPLAY MEMORY DATA (00-015): These lines are the
+90 MD14 data bus to the video display DRAMS. Data lines MDO-7 are
+91 MD13 pulled up or down with resistors to provide set up information
+92 MD12 on power-up (reset) as follows:
+93 MD11
+94 MD10
+95 MD9
+96 MDS MD Power-Up Affected
+97 MD7 Function Register (bit)
+9S MD6 ---------------------------------_.._---------------------------------------
+99 MD5 7 General Purpose CNF(7) *
+2 MD4 6 General Purpose CNF(6) *
+3 MD3 5 General Purpose CNF(5) *
+4 MD2 4 General Purpose CNF(4) *
+5 MD1 3 VCLK1,2 InpuVOutput CNF(3) +
+6 MOO 2 AT/Micro Channel Mode CNF(2) +
+1 BIOS ROM Data Path PR1 (1) *
+0 BIOS ROM Mapping PR1 (0) *
+NOTE:" *" Pulldown resistor sets these bits to logic 1.
+" + " Pullup resistor sets these bits to logic 1.
+For more details refer to the section on Paradise Registers.
+VIDEO MEMORY ADDRESS
+63 MASt 0 MEMORY ADDRESS (MAO-MAS): Display memory
+65 MA7t DRAM address.
+66 MA6t
+67 MASt
+68 MA4t
+69 MA3t
+70 MA2t
+71 MA1t
+72 MAOt
+Note: "t" For testing purposes, these pins can be tri-stated by setting Paradise Register PR4(4)=1.
+ADVANCE INFORMATION 10130190 19-11PVGA1A
+PIN NO. PIN PIN
+SYMBOL TYPE DESCRIPTION
+VIDEO MEMORY CONTROL SIGNALS
+80 CAS10N to COLUMN ADDRESS STROBE: Active low Memory Maps
+1 & 0 CAS output signal.
+83 CAS32N to COLUMN ADDRESS STROBE: Active low Memory Maps
+3 & 2 CAS output signal.
+79 RAS10N t 0 ROW ADDRESS STROBE: Active low Memory Maps 1& 0
+RAS output signal.
+82 RAS32N to ROW ADDRESS STROBE: Active low Memory Maps 3 & 2
+RAS output signal.
+81 OE10N t 0 OUTPUT ENABLE: Active low Memory Maps 1 & 0
+DRAM output enable.
+84 OE32N t 0 OUTPUT ENABLE: Active low Memory Maps 3 & 2
+DRAM output enable.
+85 WEONt 0 WRITE ENABLE: Active low Write Enable to DRAM
+bank 0, lower byte (Memory map 0).
+86 WE1Nt 0 WRITE ENABLE: Active low Write Enable for DRAM
+bank 0, upper byte (Memory map 1).
+87 WE2Nt 0 WRITE ENABLE: Active low Write Enable for DRAM
+bank 1, lower byte (Memory map 2).
+88 WE3Nt 0 WRITE ENABLE: Active low Write Enable for DRAM
+bank 1, upper byte (Memory map 3).
+Note: "t" For testing purposes, these pins can be tri-stated by setting Paradise Register PR4(4)=1.
+19-12 ADVANCE INF=ORMATION 10130190PVGA1A
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+RAMDAC INTERFACE
+48 VID7§ 0 VIDEO (VDO-VD7): Pixel video output to DAC and color
+49 VID6§ palette.
+50 VID5§
+53 VID4§
+54 VID3§
+55 VID2§
+56 VID1 §
+57 VIDO§
+47 RPLTN 0 READ PALETTE: Video DAC register and color palette read
+signal. Active low during I/O read to addresses 3C6H, 3C8H,
+and 3C9H.
+58 WPLTN 0 WRITE PALETTE: Video DAC register and color palette
+write signal. Active low during I/O write to addresses
+3C6H-3C9H.
+59 PCLK 0 PIXEL CLOCK: Video pixel clock output used by the DAC
+to latch video signals VIDO-7. Its source is one of the video
+clock inputs: VCLKO, VCLK1, or VCLK2 as determined by
+the Miscellaneous Output register. Note that VCLKO, 1 or 2
+is divided by two in 320/360 pixel display mode to derive PCLK.
+62 BLNKN *0 BLANK: Active low display monitor blank pulse.
+CRT CONTROL
+60 HSYNC *0 HORIZONTAL SYNC: Display monitor horizontal
+synchronization pulse. Active high or low depending on the
+Miscellaneous register programming.
+61 VSYNC *0 VERTICAL SYNC: Active high display monitor vertical
+synchronization pulse. It is active high or low, depending on
+the Miscellaneous Output Register.
+Notes: "§" For testing purposes, these pins can be tri-stated by setting Paradise Register PR4(5)=1~
+":t:" For testing purposes, these pins can be tri-stated by setting Paradise Register PR4(6)=1.
+ADVANCE INFORMATION 10/30190 19-13PVGA1A
+PIN PIN
+PIN NO. SYMBOL TYPE DESCRIPTION
+BIOS ROM CONTROL
+7 EBROMN 0 ENABLE BIOS ROM ACCESS: In both AT and Micro
+Channel modes this signal is active (low) during memory
+reads in the address range (COOOOH-C7FFFH) if enabled by
+bit PR1 (0). It is not active for accesses to addresses in the
+range C6000H-C67FFH. In AT mode only, a write to the
+PVGA1A internal I/O port address 46E8H causes this signal
+to be used as a write strobe for an external register used in
+BIOS ROM page mapping.
+BUFFER CONTROL
+11 EABUFN 0 ENABLE ADDRESS BUFFER: This active low signal
+permits control of an external address buffer for multiplexing
+address and data to PVGA1A. It is 3-stated while Reset is
+active.
+38 EDBUFN 0 ENABLE DATA BUFFER: Allows control of an external
+data buffer for multiplexing address and data to PVGA1A. It
+is 3-stated while Reset is active.
+37 DIR 0 DIRECTION CONTROL: Active high Direction Control for
+reads of the MDO-15 data bus in AT and Micro Channel
+modes. The default state is low until a read/write cycle occurs.
+Then the PVGA1A will drive DIR high to change the
+direction of the data buffers.
+POWER AND GROUND
+25 VCC ----- +5VDC
+52 VCC ----- +5VDC
+78 VCC --.._- +5VDC
+100 VCC ----- +5VDC
+1 GND ----- Ground
+15 GND --...-- Ground
+26 GND ----- Ground
+51 GND ----- Ground
+64 GND ----- Ground
+77 GND ----- Ground
+19-14 ADVANCE INFORMATION 10130190ABSOLUTE MAXIMUM RATlNGS
+5.0 ABSOLUTE MAXIMUM RATINGS
+Ambient temperature under bias
+Storage temperature
+oOC to 70°C
+-40°C to 125°C
+PVGA1A
+Voltage on all inputs and outputs with respect to Vss
+Power dissipation
+-0.3 to 7 Volts
+1.0 Watt
+NOTE: Stresses above those listed under Ab-
+solute Maximum Ratings may cause permanent
+damage to the device. This is a stress rating only
+and functional operation of the device at these or
+any other conditions above those indicated in the
+operational section of the specification is not im-
+plied. Exposure to absolute maximum rating con-
+0° to 70°C
+ditions for extended periods may affect product
+reliability.
+STANDARD TEST CONDITIONS
+The characteristics below apply for the following
+standard test conditions, unless otherwise noted.
+All voltages are referenced to Vss (OV Ground).
+Positive current flows into the referenced pin.
+Operating temperature range
+Power supply voltage 4.75 to 5.25 Volts
+NOTE:
+5.1 D.C. CHARACTERISTICS
+SYMBOL PARAMETER MIN. MAX UNITS CONDITIONS NOTE
+VIL Input Low Voltage -0.3 0.8 V VCC = 5V +/-5%
+VIH Input High Voltage 2.0 VCC+0.3 V VCC = 5V +/-5%
+ilL Input Low Current +/-10 uA VIN =O.OV
+IIH Input High Current +/-10 uA VIN = VCC
+VOL Output Low Voltage 0.4 V IOL+4.0 rnA
+VOH Output High Voltage 2.4 V 10H =4.0 rnA
+10Z High Impedance
+Leakage Current -10.0 10.0 uA OV<VOUT<VCC
+ICC Stand By Current 22 rnA VCC = 5.25 VDC
+(All Inputs at TTL Levels) TA = OoC, Static
+CIN Input Capacitance 10 pF FC = 1MHZ
+COUT Output Capacitance 10 pF FC = 1MHZ
+1. PVGA1A outputs have 4.0 rnA maximum source and sink capability except as follows:
+RDY = 12.0 rnA sink and 4.0 rnA source.
+ADVANCE INFORMATION 10130190 19-15
+•PVGA1A
+5.2 AC CHARACTERISTICS
+1/0 READ - AT MODE TIMING DIAGRAM
+SYMBOL PARAMETER
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+Address, EION Setup to lORN
+Address Hold from lORN Active
+Read Data Valid from lORN Active
+lORN Pulse Width
+Read Data Hold from lORN Inactive
+EABUFN Inactive from lORN Active
+EDBUFN Active from EABUFN Inactive
+EDBUFN Inactive from lORN Inactive
+EABUFN Active from EDBUFN Inactive
+DIR Active to lORN Active
+DIR Inactive from lORN Inactive
+RPLTN Active from lORN Active
+RPLTN Inactive from lORN Inactive
+EION Hold from lORN Inactive
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Tp = 1/MCLK in all modes.
+( See Figure 4 )
+MIN
+13
+4
+2Tp+50
+16
+13
+5
+ABSOLUTE MAXIMUM RATlNGS
+MAX NOTES*+
+2Tp+20
+29
+31
+30
+31
+25
+26
+2Tp+34 1,2
+2
+2. RPLTN signal active only with 110 addresses 03C6H-03C9H, except 03C7H.
+3. For the signals that change between AT and Micro Channel modes, based upon CNF(2), the
+PVGA1A pnemonics ( Refer to equivalence table in the pin description section) are used in
+the AT mode timing diagrams.
+** For reference only. RPLTN is in synchronization with MCLK.
+19-16 ADVANCE INFORMATION 10130190ABSOLUTE MAXIMUM RATINGS
+w
+0
+0
+~
+I-
+<C
+0
+<C
+W
+a:
+0
+It)
+.....
+<C
+o
+Z 0
+o <C
+W 0
+Z
+c:
+o
+Z
+u.
+:::>
+CD
+<C
+w
+Z
+u.
+:::>
+CD
+o
+w
+~
+a:
+o
+Figure 3. 1/0 Read· AT Mode
+ADVANCE INFORMATION 10/30190
+~
+z
+~
+a..
+a:
+PVGA1A
+III
+19-17PVGA1A
+6.0 TIMING DIAGRAMS
+6.1 1/0 WRITE· AT MODE TIMING DIAGRAM (See Figure 5 )
+SYMBOL PARAMETER MIN
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+Address, ElaN Setup to laWN 13
+Address Hold From laWN Active 4
+Write Data Valid from laWN Active
+laWN Pulse Width 3Tp+50
+Write Data Hold from laWN Inactive 16
+EABUFN Inactive from laWN Active
+EDBUFN Active from EABUFN Inactive --
+EDBUFN Inactive from laWN Inactive --
+EABUFN Active from EDBUFN Inactive --
+WPLTN Active from laWN Active
+WPLTN Inactive from laWN Inactive 16
+ElaN Hold from laWN Inactive 5
+EBROMN Active from laWN Active
+EBROMN Inactive from laWN Inactive --
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+TIMING DIAGRAMS
+MAX NOTES*+
+3Tp-8
+29
+31
+30
+31
+3Tp+Tv+15 1,2
+2
+29 3
+27 3
+1. Tp = 1/MCLK in all modes. Tv = 2/VCLKO or 2/VCLK1 or 2NCLK2 depending on selected
+video clock.
+2. WPLTN signal active only with 1/0 addresses 03C6H-03C9H.
+3. EBROMN signal is active only during I/O port 46E8H write operation.
+4. For the signals that change between AT and Micro Channel modes, based upon CNF(2),
+the PVGA1A pnemonics (Refer to equivalence table in the pin description section) are
+used in the AT mode timing diagrams.
+For reference only. WPLTN is in synchronization with PCLK.
+19-18 ADVANCE INFORMATION 10130190TIMING DIAGRAMS
+~
+w
+o
+o
+~
+I-
+«
+W
+l-
+CC
+~
+o
+z
+0
+w
+LO
+..-
+« 0I
+0
+« 0
+Z
+~
+0
+PVGA1A
+L _-.------+_
+/
+- -1-1-'---- ~
+:;::::: z z LL LL Z ~IW :::s:::
+• ::J ::J I- OCOI- ...J
+en en ...J CCw- 0
+« 0
+CC a.. en<e CC a..
+w w 0 ~ w~~ .. ..
+Figure 4. I/O Write - AT Mode
+ADVANCE INFORMATION 10130190 19-19PVGA1A TIMING DIAGRAMS
+MEMORY READ - AT MODE TIMING DIAGRAM ( See Figure 6 )
+SYMBOL PARAMETER MIN MAX NOTES*+
+-------- ---------------------------- -----------
+1 Address, BHEN, EMEM Setup to MRDN 13
+2 Address, BHEN Hold from MRDN Active 4
+3 Data Valid Setup to ROY Tp+25
+4 Data Hold from MRDN Inactive 10
+5 EABUFN Inactive from MRDN Active 29
+6 EDBUFN Active from EABUFN Inactive 31
+7 EDBUFN Inactive from MRDN Inactive 30
+8 EABUFN Active from EDBUFN Inactive 31
+9 DIR Active to MRDN Active 25
+10 DIR Inactive from MRDN Inactive 26
+11 ROY Inactive from MRDN Active 18
+12 ROY Active High from MRDN Active 2000
+13 ROY Inactive (Tri-state) from 180
+MRDN Inactive
+14 EBROMN Active from MRDN Active 29
+15 EBROMN Inactive from MRDN Inactive - 27
+16 EMEM Hold from MRDN Inactive 4
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL =70 pf unless specified otherwise.
+1. Duration of ROY signal inactive is dependent on video memory access contention and
+phase of clock.
+The Clock is MCLK, VCLKO, VCLK1, or VCLK2 depending on clock selection.
+5
+4
+2
+2
+2. EBROMN signal active for addresses COOOO-C7FFFH excluding addresses C6000-C67FFH.
+3. For the signals that change between AT and Micro Channel modes, based upon CNF(2), the
+PVGA1A pnemonics ( Refer to equivalence table in the pin description section) are used in
+the AT mode timing diagrams.
+4. On AT bus, this signal is tri-state and pulled up to +5V externally.
+5. Tp = 1 / MCLK
+** For reference only. WPLTN is in synchronization with PCLK
+19-20 ADVANCE INFORMATION 10isOl90TIMING DIAGRAMS PVGA1A
+LO
+"r"
+Z Z Z 0') <C ::E
+~
+"r"
+0 Z
+u.. u..
+z « I
+0
+::::> ::::> 0
+III w W I
+0 CO CO ~ a: LO a: I ::E "r" « a: <C 0 0 CO
+CO LU « 0 ::E w w 0 II: w
+Figure 5. Memory Read - AT Mode
+ADVANCE INFORMATION 10130190 19-21PVGA1A TIMING DIAGRAMS
+MEMORY WRITE- AT MODE TIMING DIAGRAM ( See Figure 7 )
+SYMBOL PARAMETER MIN MAX NOTES*+
+------_..........
+1 Address, BHEN, EMEM Setup to MWRN
+2 Address, BHEN Hold from MWRN Active
+3 Data Valid from MWRN Active
+4 Data Hold from MWRN Inactive
+5 EABUFN Inactive from MWRN Active
+6 EDBUFN Active from EABUFN Inactive
+7 EDBUFN Inactive from MWRN Inactive
+8 EABUFN Active from EDBLlFN Inactive
+9 RDY Inactive from MWRN Active
+10 RDY Active High from MWRN Active
+11 RDY Inactive (Tri-state) from
+MWRN Inactive
+12 EMEM Hold from MWRN Inactive
+NOTES:
+Units are in nanoseconds (ns)
++ Tested with CL =70 pf unless specified otherwise.
+1. Tp =1/MCLK in all modes.
+13
+4
+3.5Tp-23
+0
+29
+31
+30
+31
+18
+2000
+180
+4
+2. Duration of RDY signal inactive is dependent on video memory access contention and
+phase of clock.
+The Clock is MCLK, VCLKO, VCLK1, or VCLK2 depending on clock selection.
+3. For the signals that change between AT and Micro Channel modes, based upon CNF(2),
+the PVGA1A pnemonics ( Refer to equivalence table in the pin description section) are
+used in the AT mode timing diagrams.
+4. On AT bus, this signal is tri-state and pulled up to +5V externally.
+19-22 ADVANCEINFORMATlON 10130190
+2
+4TIMING DIAGRAMS
+W
+Cl
+0
+::E
+I-
+« I
+W
+I-
+a:
+3:
+~
+a:
+0
+::E
+W
+::E
+Z ::E
+w W
+:r: ::::ii:
+III w
+..:
+~
+0
+LO
+T'"
+en « T'"
+Cl
+« I
+I
+0 LO
+« ,....
+« Cl
+I
+I
+I
+I
+I
+I ;:
+--'-_-'1<-_1 __-----'--- ....._ JJ
+0
+~
+I
+I
+I
+I
+I
+I
+I
+I
+I
+- --I-
+I
+I
+I
+I
+I
+I
+I
+I
+I
+Z Z
+Z LL LL
+a: => ::J
+CD CD
+3: « Cl a:
+a ::::ii: w w
+Figure 6. Memory Write - AT Mode
+ADVANCE INFORMATION 10130190
+PVGA1A
+III ~
+Cl
+a:
+19-23PVGA1A TIMING DIAGRAMS
+6.2 1/0 READ - MICRO CHANNEL MODE TIMING DIAGRAM( See Figure 8 )
+SYMBOL PARAMETER MIN MAX NOTES*+
+------------------------------------ -----------
+1 Address, MIlO Setup to -CMD 13
+2 Address Hold from -CMD 4
+3 EMEM Active to -CMD Active 13
+4 EMEM Hold from -CMD Active 4
+5 -S1 Active to -CMD Active 3
+6 -S1 and MIlO Inactive from -CMD Active 5
+7 Read Data Valid from -CMD Active 2Tp+22
+8 Read Data Hold from -CMD Inactive 18
+9 -CMD Pulsewidth 2Tp+50 1,5
+10 -CMD Inactive to next -CMD Active 80
+11 EABUFN lactive from -CMD Active 30
+12 EDBUFN Active from EABUFN Inactive -- 31
+13 EDBUFN Inactive from -CMD Inactive 31
+14 EABUFN Active from EDBUFN Inactive -- 30
+15 DIR Active to -CMD Active 27
+16 DIR Inactive from -CMD Inactive 26
+17 RPLTN Active from -CMD Active 2Tp+36 1,2
+18 RPLTN Inactive from -CMD Inactive 13 2
+19 SFDBKN Active from Address Valid,
+EMEM, and MIlO 34 4
+20 SFDBKN Inactive from -CMD Inactive 32 4
+21 -CD SETUP Active to -CMD Active 13 3
+22 -CD SETUP Inactive from -CMD Inactive 4 3
+NOTES:
+Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Tp = 1/MCLK in all modes.
+2. RPLTN signal active only with I/O addresses 03C6H-03C9H, except 03C7H.
+3. EION signal active as -CD SETUP for 1/0 access to port 102H only, otherwise its level is high.
+4. If -CD SETUP (EION) signal is low, this output stays inactive.
+5. Read operation is internally delayed by two Tp clocks.
+6 For the signals that change between AT and Micro Channel modes, based upon CNF(2), the Micro
+Channel names and PVGA1A pnemonics ( Refer to equivalence table in the pin description section) are
+used in the Micro Channel mode timing diagrams.
+For reference only. RPLTN is in synchronization with MCLK.
+ADVANCE INFORMATION 10/30190TIMING DIAGRAMS
+w
+o
+o
+~
+....J
+W
+Z
+Z
+«
+:r:
+o
+o II:
+o
+~
+o « w
+II:
+Q
+• i •
+'<t _I-(\J
+l'7-T--- -
+I r
+-
+C')
+1 1
+1\
+X
+X
+X
+X
+x
+X
+It-r 1
+«
+~
+x
+X
+X
+X
+(\J
+II:
+1 0
+0
+«
+!
+'\ IX
+X
+IX
+LO
+T"""
+c:- « => 0
+~ I-
+zw 0
+w o~ 0
+~ « -u W w...!- 0
+'<t
+~
+1 ~
+- --
+~
+\11
+~ <0
+II ~
+!
+a
+(\J
+7
+I
+(\J
+'"
+I ~
+\
+I"-
+:;:: to
+~
+<o\\L ~ - i-
+/
+Lf - -
+_J /
+Z z
+0' 6'
+I.L I.L Z ~
+::::> ::::> ....J
+I-
+~ T""" 0 m m II: ....J 0
+0 C/) -... « 0 a.. ~
+~ ~ ~ w w 0 II: " - "
+Figure 7. I/O Read - Micro Channel Mode
+ADVANCE INFORMATION 10130190
+PVGA1A
+z
+•
+~
+m
+0
+I.L
+C/)
+19-25PVGA1A TIMING DIAGRAMS
+I/O WRITE· MICRO CHANNEL MODE TIMING DIAGRAM( See Figure 9)
+SYMBOL PARAMETER MIN MAX NOTES'+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+Address, MilO Setup to' -CMD
+Address Hold from -CMD
+EMEM Active to -CMD Active
+EMEM Hold from -CMD Inactive
+-SO Active to -CMD Active
+-SO and MilO Inactive from -CMD Active
+Write Data from -CMD Active
+Write Data Hold from -CMD Inactive
+-CMD Pulsewidth
+-CMD Inactiveto next -CMD Active
+EABUFN Inactive from -CMD Active
+EDBUFN Active from EABUFN Inactive
+EDBUFN Inactive from -CMD Inactive
+EABUFN Active from EDBUFN Inactive
+WPLTN Active from -CMD Active
+WPLTN Inactive from -CMD Inactive
+SFDBKN Active from Address Valid,
+EMEM, and MIlO
+SFDBKN Inactive from -CMD Inactive
+-CD SETUP Active to -CMD Active
+-CD SETUP Inactive from -CMD Active
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+13
+4
+13
+4
+3
+5
+18
+3Tp+50
+80
+18
+13
+4
+3Tp-10
+30
+31
+31
+30
+3Tp+Tv+17
+1,5
+2
+34 4
+32 4
+3
+3
+1. ' Tp =1/MCLK in all modes. Tv =2NCLKO or 2NCLK1 or 2NCLK2 depending on
+selected video clock.
+2. WPLTN signal active only with 1/0 addresses 03C6H-03C9H.
+1,2
+,3. EION signal active as -CD SETUP for 1/0 access to port 102H only, otherwise its level is high.
+4. If -CD SETUP (ElaN) signal is low, this output stays inactive.
+5. Write operation is internally delayed three Tp clocks.
+6 For the signals that change between AT and Micro Channel modes, based upon CNF(2),
+the Micro Channel names and PVGA1Apnemonics ( Refer to equivalence table in the pin
+description section) are used in the Micro Channel mode timing diagrams.
+** For reference only. WPLTN is in synchronization with PCLK.
+19-26 ADVANCE INFORMATION 10/30190ase
+EMEM
+EION
+DAO-DA15
+(-CD SETUP)
+~I (-CMD)
+):,.
+... CD
+t:l !XI §
+0::::
+<::
+°1 (-SO) ~
+== ~ ...
+~ ~I (M/-IO)
+::0
+~
+:s:::
+:::! ~·I EABUFN
+~ 0
+..... '::r
+8 ~I EDBUFN
+~ !!.
+0
+II DIR
+WPLTN
+**PCLK
+SFDBKN
+-....
+~ ......
+II
+I/O WRITE - MICROCHANNEL MODE
+~ j4
+± p=------- :=.I.. ............... 7 ........ 7 ....... 7, 7 ........ J.t. I I ""k: .... , 7........ 7...... 7...... 7...... /'
+8
+7 '1
+1<--------- 9 -I I' 10 'I
+I
+I ill I r- 14:::::1
+~ ~11 t12 ~ ~13j __
+I I ~ u _ L ___________m_ J _____l______________________ ~'6~
+u _ u I I. 15 Q I
+L ~18J I, 17==1___
+:::!
+i!;;
+<:: (j)
+t:l
+);;
+(j)
+~
+~
+"tI
+Ci :b
+--.a.
+l::.PVGA1A TIMING DIAGRAMS
+MEMORY READ - MICRO CHANNEL MODE TIMING DIAGRAM (See Figure 10 )
+SYMBOL PARAMETER MIN MAX NOTES*+
+---------------------- ------
+1 Address Setup to -CMD 13
+2 Address, BHEN Hold from
+-CMDActive 4
+3 BHEN, EMEM, MilO Setup
+to -CMD Active 13
+4 DS16N Inactive from EMEM, MilO,
+Address Invalid 30 3
+5 -S1 Active to -CMD Active 3
+6 -S1 Hold from -CMD Active 5
+7 Read Data Valid Setup to RDY Tp+25 5
+8 Read Data Hold from -CMD Inactive 11
+9 -CMD Pulsewidth 2Tp+50 5
+10 -CMD Inactive to next -CMD Active 80
+11 EABUFN Inactive from -CMD Active 30
+12 EDBUFN Active from EABUFN Inactive -- 31
+13 EDBUFN Inactive from -CMD Inactive 31
+14 EABUFN Active from EDBUFN Inactive -- 30
+15 DIR Active to -CMD Active 27
+16 DIR Inactive from -CMD Inactive 26
+17 RDY Inactive from Active Status 27
+18 RDY Active High from -CMD Active 2000
+19 RDY Inactive (Tri-state) from
+-CMD Inactive 180 7
+20 EBROMN Active from -CMD Active 31 2
+21 EBROMN Inactive from -CMD Inactive -- 29 2
+22 DS16N Active from Address Valid,
+EMEM, and MilO 32 3
+23 SFDBKN Active from Address Valid,
+EMEM, and MilO 34
+24 SFDBKN Inactive from Address, MilO,
+EMEM Invalid 32
+25 EMEM and MilO Inactive from -CMD Inactive 5 4
+26 Address, Hold from -CMD Inactive 4
+NOTES: Units are in nanoseconds (ns)
++ Tested with CL =70 pf unless specified otherwise.
+Duration of RDY signal inactive is dependent on video memory access contention and
+phase of clock. The Clock is MCLK, VCLKO, VCLK1, or VCLK2 depending on clock selection.
+2 EBROMN signal active for addresses COOOO-C7FFFH excluding addresses C6000-C67FFH.
+3 DS16N signal active only for 16-bit access to memory and ROM addresses.
+4 M/-IO, EMEM, &A15-A19 have to be latched during the command active period for the
+PVGA1Ain 16 bit interface mode.
+5 Tp =11 MCLK
+6 For the signals that change between AT and Micro Channel modes, based upon CNF(2), the
+Micro Channel names and PVGA1Apnemonics ( Refer to equivalence table in the pin
+description section) are used in the Micro Channel mode timing diagrams.
+7 For Micro Channel mode, this signal is tri-state. It is pulled up externally through a resistor
+to +5V.
+19-28 ADVANCE INFORMATION 10/30190§S
+),.
+I:)
+~
+~
+~
+cg
+:0
+~
+:::!
+.~
+.....
+8 ~
+~
+.....
+~
+EMEM
+BHEN
+A15-A19
+~I DAO-DA15
+c
+;
+!OI (-CMD)
+iii:
+CD
+3
+~ I (-S1)
+'<
+ml (M/-IO)
+Q.
+i:1 EABUFN
+c;'
+a
+91 EDBUFN
+II)
+~I DIR
+iii:
+o
+ftl RDY
+EBROMN
+DS16N
+SFDBKN
+II
+MEMORYREAD-MICROCHANNELMODE
+3 1
+r25
+~ 26
+ADDR
+DATA
+1I L11 I I , r-14-q_
+I ,r 1=12~ I ~rj
+L '+ I r16~
+I I I 15J. b~-19---.J~
+I f-j-17 ---1 . I I
+~ II ~ 18 ~ ~"--i_ __ I !, I_/'f
+I f----20 ~ 1'/1-
+----;--~22~ I A--
+l-23 '1 ~24~
+:::!
+s:
+~
+G)
+I:)
+$;
+G)
+~
+~
+"tI
+~ :tio
+""'" :bPVGA1A TIMiNG DIAGRAMS
+MEMORY WRITE· MICRO CHANNEL MODE TIMING DIAGRAM ( See Figure 11 )
+SYMBOL PARAMETER MIN MAX NOTES'+
+------------------------------------ -----------
+1 Address Setup to -CMD 13
+2 Address, BHEN Hold from
+-CMDActive 4
+3 BHEN,EMEM, MilO Setup
+to -CMD Active 13
+4 DS16N Inactive from EMEM, MilO,
+Address Invalid 30
+5 -SO Active to -CMD Active 3
+6 -SO Hold from -CMD Active 5
+7 Write Data Valid from -CMD Active 3.5Tp-23
+8 Write Data Hold from -CMD Inactive 0
+9 -CMD Pulsewidth 3Tp+50
+10 -CMD Inactive to next -CMD Active 80
+11 EABUFN Inactive from -CMD Active 30
+12 EDBUFN Active from EABUFN Inactive -- 31
+13 EDBUFN Inactive from -CMD Inactive 31
+14 EABUFN Active from EOBUFN Inactive -- 30
+15 RDY Inactive from Active Status 27
+16 RDY Active High from -CMD Active 2000
+17 RDY Inactive (Tri-state) from
+-CMD Inactive 180
+18 DS16N Active from Address Valid,
+EMEM, and MilO 32
+19 SFDBKN Active from Address Valid,
+EMEM, and MilO 34
+20 SFDBKN Inactive from, Address, MilO,
+EMEM Invalid 32
+21 EMEM, and MilO Inactive from -CMD Inactive 5
+22 Address, Hold from -CMD Inactive 4
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Tp = 1/MCLK in all modes.
+2. Duration of RDY signal inactive is dependent on video memory access contention and
+phase of clock.
+The Clock is MCLK, VCLKO, VCLK1, or VCLK2 depending on clock selection.
+3. DS16N signal active only for 16-bit access to memory and ROM addresses.
+4. M/-IO, EMEM, & A15-A19 have to be latched during the command active period for
+the PVGA1A in 16 bit interface mode.
+3
+2
+6
+3
+4
+5 For the signals that change between AT and Micro Channel modes, based upon CNF(2), the
+Micro Channel names and PVGA1A pnemonics (Refer to equivalence table in the pin
+description section) are used in the Micro Channel mode timing diagrams.
+6 For Micro Channel mode, this signal is (tri-state). It is pulled up externally through a
+resistor to +5V.
+19-30 ADVANCE INFORMATION 10/30190TIMING DIAGRAMS PVGA1A
+W «
+0 <
+0
+0
+~
+....J
+W
+Z
+Z
+<C
+J:
+()
+0
+a:
+()
+~
+W
+I-
+a:
+~
+>- a:
+0
+~
+w
+~
+--I---~
+lJ --'k---- - - - -- --
+I.C)
+CJ)
+T""
+Z Z Z <C
+~
+T""
+0 5' 6' LL LL Z ~
+Z <C I
+6'
+::J ::J <.0 III
+W W I
+0 ~ I
+III III >- T"" 0 I.C)
+--- a:
+• ~ J: T"" <C () C/)
+6 .<C 0
+0
+0 C/) LL
+W III <C 0 ...!.- ...!.- W W a: 0 C/)
+Figure 10. Memory Write - Micro Channel Mode
+ADVANCE INFORMATION 10130190 19-31PVGA1A TIMING DIAGRAMS
+6.3 VIDEO MEMORY READ - ALPHA MODE TIMING 'DIAGRAM (See Figure 12) .
+SYMBOL PARAMETER MIN MAX NOTES'+
+---..-------------------------------- -----------
+1 Row Address Valid from Clock Low 34 1
+2 Columri Address Valid from Clock High -- 34 1
+3 .RAS Active from Clock High 39 1
+4 RAS Inactive from Clock high 37 1
+5 CAS Active from Clock Low 41 1
+6 CAS Inactive from Clock Low 37 1
+7 Read Data Setup to CAS 20
+8 Read Data Hold from'CAS 0
+9 Output Enable Active from Clock Low 54 1
+10 Output Enable Inactive from Clock Low -- 39 1
+11 RAS Refresh Cycle Period 7Tp
+NOTES:
+Uhits are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Clock is MCLK in any VGAgraphics mode, and VCLKO, VCLK1, or VCLK2 in
+alphanumeric modes depending on clock selection.
+2. In refresh cycle, RAS period is 4 clocks active and 3 clocks for precharge.
+3. The CAS precharge time is 4 clocks and CAS active time is 3 clocks.
+4. Tp = 1/ CLOCK (See note 1.)
+19-32 ADVANCEINFORMATION 10130190ass
+».
+o
+);:
+~
+~
+~
+::0
+~
+:::!
+~
+- 8 ~
+:g
+......
+~
+"11
+cO"
+c
+CiJ
+.... ....
+<
+a: 11)
+o
+iii: 11)
+~
+<
+if \I)
+Do
+»
+.:c :r \I)
+iii:
+8. 11)
+I
+CLOCK
+MAO-MAS
+MDO-MD15
+RAS10N
+CAS10N
+OE10N
+RAS32N
+CAS32N
+OE32N
+CLOCK
+(elKS)
+MAO-MAS
+RAS10N
+RAS32N
+VIDEO MEMORY READ - ALPHA MODE
+11
+~I ROW ~I COL r-~ ROW>i
+1COL I>
+_l~ ~r:1 ~? I
+-~~:1 II rJ I II~I,,-
+---'--,--~~~ .~ I b~ I! I
+-----'--~~ I I ~A--,--I-
+----_~~ I l,---,--I_
+______~_.~ l,~
+11
+=>¢I ROW I IX~_-
+-'j -=, I ] 'C~S 'J~
+~~3 - - - - - - - - - /
+' - - - - - - -
+~
+Z
+o
+W
+..J
+()
+>- ()
+I
+CJ)
+W
+a: LL
+W
+a:
+:::!
+~ o );:
+G)
+~
+~
+""tJ
+~ )i,
+.....
+:bPVGA1A
+VIDEO MEMORY WRITE - ALPHA MODE TIMING DIAGRAM ( See Figure 13 )
+SYMBOL PARAMETER MIN MAX
+1 Row Address Valid from Clock Low 34
+2 Column Address Valid from Clock High -- 34
+3 RAS Active from Clock High 39
+4 RAS Inactive from Clock High 37
+5 CAS Active from Clock Low 41
+6 CAS Inactive from Clock Low 37
+7 Write Data Setup to Write Enable 1.5Tp-5
+8 Write Data Hold from Write Enable 2Tp
+9 Write Enable Active from Clock Low 54
+10 Write Enable Inactive from Clock Low 57
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Clock is MCLK in any VGA graphics mode, and VCLKO, VCLK1, or VCLK2 in
+alphanumeric modes depending on clock selection.
+2. Tp =1/CLOCK (See Note 1.)
+3. The CAS precharge time is 4 clocks and CAS active time is 3 clocks.
+19-34 ADVANCE INFORMATION 10130190
+TIMING DIAGRAMS
+NOTES*+
+-------_.....-
+1
+1
+1
+1
+1
+1
+1,2
+1,2
+1
+1ass
+):.
+o
+~
+~
+~
+~ l:J
+~
+::!
+~ .....
+8 ~
+:g
+.....
+~
+CLOCK
+MAO-MAS
+~I MDO-MD1S
+t::
+;
+.....
+~I RAS10N
+a: CD
+o
+i:
+~I CAS10N
+o
+~
+~
+~I WEO(1)N
+»
+-6"
+ifl RAS32N
+i:
+8. CD
+CAS32N
+WE2(3)N
+I
+VIDEO MEMORY WRITE - ALPHA MODE
+1 2 3 4 5 6 7 8 9 10 11
+--.... ..k :.L ..k ...
+DATA (0,1) DATA (2,3)
+~3 ~4~ ~'3:
+I ~, ~'
+-~I+!I7~ia- r-1O~ ~il
+~,J~3~ I ~,
+r-'i I J- I ~ ~1O---'
+-f--'=1 _~
+::!
+:s:
+~
+G)
+o );
+G)
+~
+~
+'\:I
+~ l:IO
+.....
+:boPVGA1A TIMING DIAGRAMS
+VIDEO MEMORY READ· GRAPHICS MODE TIMING DIAGRAM ( See Figure 14 )
+SYMBOL PARAMETER MIN
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+NOTES:
+Row Address Valid from Clock Low
+Column Address Valid from Clock High --
+RAS Active from Clock High
+RAS Inactive from Clock Low
+CAS Active from Clock
+CAS Inactive from Clock
+Read Data Setup to CAS 20
+Read Data Hold from CAS 0
+Output Enable Active from Clock
+Output Enable Inactive from Clock
+RAS Refresh Cycle Period
+Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+MAX
+35
+35
+36
+34
+36
+34
+36
+34
+10Tp
+1. Clock is MCLK in any VGA graphics mode, and VCLKO, VCLK1, or VCLK2 in
+alphanumeric modes depending on clock selection.
+2. In refresh cycle, RAS period is 6.5 clocks active and 3.5 clocks for precharge.
+3. CAS10N is referenced to Clock Low and CAS32N to Clock High.
+4. The CAS precharge time is 4 clocks and CAS active time is 3 clocks.
+19-36 ADVANCE INFORMATION 10130190
+NOTES*+
+1
+1
+1
+1
+1,3
+1,3§S
+».
+o
+~
+~
+:2
+(g
+lJ
+§
+:::!
+~ ....
+8 ~
+~
+.....
+~ ..,...
+-n
+lEi
+c:
+;
+... ~
+S
+a.
+CD
+o
+i:
+CD
+3
+o
+-< ::D
+m a.
+C)
+;
+'0
+:::T
+c;"
+III
+i:
+8. CD
+CLOCK
+MAO-MAS
+MDO-MD1S
+RAS10N
+CAS10N
+OE10N
+RAS32N
+CAS32N
+OE32N
+CLOCK
+(elKS)
+MAO-MAS
+RAS10N
+RAS32N
+I
+VIDEO MEMORY READ - GRAPHIC MODE
+~
+~l~ , W 6 9 I "'-
+I ~-11 I,ll II I~
+1 ~~ 11011 ------
+---'-----~~ I I ~I I ~
+----~~ I j-'-- _____~~ J,__
+~ ~ >
+~, I 6.5 eLKS I ,', '.5 eLKS
+----'--lj ~:
+d' ~
+z
+o
+w
+-'
+~
+:::!
+:s:
+:2 G)
+o );
+G)
+~
+~
+'"a
+Ci ~
+-- '~PVGA1A TIMING DIAGRAMS
+VIDEO MEMORY WRITE - GRAPHICS MODE TIMING DIAGRAM (See Figure 15 )
+SYMBOL PARAMETER MIN MAX
+1 Row Address Valid from Clock Low 35
+2 Column Address Valid from Clock High -- 35
+3 RAS Active from Clock High 36
+4 RAS Inactive from Clock Low 34
+5 CAS Active from Clock 36
+6 CAS Inactive from Clock 34
+7 Write Data Setup to Write Enable 1.5Tp-5
+8 Write Data Hold from Write Enable 1.5Tp
+9 Write Enable Active from Clock 50
+10 Write Enable Inactive from Clock 48
+NOTES:
+* Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Clock is MCLK in any VGA graphics mode, and VCLKO, VCLK1, or VCLK2 in
+alphanumeric modes depending on clock selection.
+2. Tp = 1/CLOCK (See Note 1.)
+3. CAS10N is referenced to Clock Low and CAS32N to Clock High.
+19-38 ADVANCEINFORMATlON 10130190
+NOTES*+
+....._--------
+1
+1
+1
+1
+1,3
+1,3
+1,2
+1,2§S
+CLOCK
+MAO-MAS
+~I MDO-MD15
+... CD
+.....
+:to ~
+0 sl RAS10N
+~ Q.
+~ CD
+0
+I'll i:
+~ CD
+(g gl CAS10N
+JJ
+< ~ =e ::::! ~.
+. ~ - ~I WEO(1)N
+- 8 G)
+iii
+~ 'a
+0
+~I RAS32N
+1/1
+i:
+0
+Q.
+CD. CAS32N
+WE2(3)N
+.....
+~
+I
+VIDEO MEMORY WRITE-GRAPHICS MODE
+2 3 4 5 6 7 8 9 10
+&I\-
+~'~ II HJ-
+~~'::} ~6J I I
+~lb_~~8~ I ~101..---:-.~
+_L_,-==1 ~ i /' ~4iJ "-
+----r'1 I'J~
+____L_9~ ~IOJ_
+::!
+i!l;;
+~
+o
+:t;
+G)
+~
+~
+"tI
+Ci l=Io
+.....
+:bPVGA1A TIMING DIAGRAMS
+VIDEO MEMORY PAGE READ· GRAPHICS MODE TIMING DIAGRAM (See Figure 16 )
+SYMBOL PARAMETER MIN MAX NOTES'+
+..--_....-_..----------------------_.._- ......_----_...-
+1 Row Address Valid from'Clock Low 35 1,2
+2 Column Address Valid from Clock High -- 35 1,2
+3 RAS Active from Clock High 36 1,2
+4 RAS Hold from Clock Low 34 1,2
+5 CAS Active from Clock Low 36 2
+6 CAS Holdfrom Clock High 34 2
+7 Output Enable Active from Clock Low 36 2
+8 Data Hold from CAS 0
+9 Data setup from CAS 22
+NOTES:
+Units are in nanoseconds (ns)
++ Tested with CL = 70 pf unless specified otherwise.
+1. Clock is MCLK in any VGA graphics mode.
+2. See Video Memory Read - Graphics Timing Diagram.
+3. The CAS precharge time is 4 clocks and CAS active time is 3 clocks.
+.19-40 ADVANCE INFORMATION 10130190TIMING DIAGRAMS
+~
+~(
+J
+Kl(
+~(
+N(
+~(
+2l-,
+~
+o
+o ....J
+o
+A
+~-IcK t
+-oc ... ~
+i5 0
+0 -
+L---
+LO
+0r-
+O
+:::i:
+6
+o
+:::i:
+'-
+z o .,....
+en
+<C
+a:
+~
+lJ,
+z o .,....
+en
+<C
+o
+I
+~~~ 1
+-............
+'-
+T
+z o .,....
+w
+o
+'-~ '-"
+z (\J
+C')
+en
+<C
+a:
+c.............
+~
+z (\J
+C')
+~
+o
+Figure 15. Video Memory Page Read Timing - Graphics Mode
+ADVANCE INFORMATION 10130190
+I
+~
+"--
+---
+z (\J
+('I)
+w
+o
+PVGA1A
+III
+19-41PVGA1A TIMING DIAGRAMS
+6..4 CLOCK AND VIDEO SIGNALS TIMING DIAGRAM( See Figure 17 )
+SYMBOL PARAMETER MIN MAX NOTES*+
+---------------------...---...-----..._-_...
+1 MCLK Clock Period 23.8
+2 MCLK Clock High lime 10.7
+3 MCLK Clock Low lime 10.7
+4 VCLKO, VLCK1, VCLK2 Clock Period 25
+5 VCLKO, VLCK1, VCLK2 11.2
+Clock Low Time
+6 VCLKO, VLCK1, VCLK2 11.2
+Clock High lime
+7 PCLK Low from VCLK High 30 5
+8 BLNKN Active Delay from VCLK 37
+9 BLNKN Inactive Delay from VCLK 38
+10 VSYNC Active Delay from VCLK 37 2
+11 VSYNC Inactive Delay from VCLK 37 2
+12 HSYNC Active Delay from VCLK 34 2
+13 HSYNC Inactive Delay from VCLK 38 2
+14 VID(7:Q) Data from VCLK 30 5
+NOTES:
+Units are in nanoseconds (ns)
+1. Input clocks require a 50% duty cycle with a tolerance of 10 %.
+2. VSYNC and HSYNC polarity is positive or negative depending on video mode.
+3. PCLK / 2 is for 40 x 25 alpha modes or 320 x 200 x 256 color graphics modes.
+4. CL for VID(0:7) and PCLK is 30 pF.
+5. There is a limit on the maximum skew between video clock and data outputs. With respect
+to the falling edge of PCLK, the delay of VID(0:7) output will not exeed + / - 5ns at 1.4V
+output level.
+6. Duty cycle variations from VCLK to PCLK:
+Values are referenced to a input 50% waveform from 0.8V to 2.0V, 30pF load, and 1.3V
+threshold.
+High pulse width = Input width - 1.5ns Min
+Input width + 3.2ns Max
+Low pulse width =Input width - 3.2ns Min
+Input width + 1.5ns Max
+19-42 ADVANCE INFORMATION 10130190§S CLOCK AND VIDEO SIGNALS
+!=--"4 I )
+X X ~7 7
+7-
+14 L14
+8
+VSYNC
+~10
+L12
+HSYNC
+- 6
+II
+r'J,---- 5)------~
+) ~':},------
+5 LI3J" - - - -
+:::!
+~
+~
+o );
+G)
+~
+~
+"tJ
+~ ~
+.....
+:bPVGA1A
+7.0 PVGA1A REGISTERS
+All the standard IBM registers incorporated inside
+the PVGA1A are functionally equivalent to the
+VGA implementation while additional Paradise
+registers enhance the VGA video subsystem.
+Compatibility registers provide functional
+equivalence for AT&T, Hercules, MDA, and CGA
+standards defined earlier using the 6845 CRT
+PVGA1A REGISTERS
+Controller. This section describes the VGA
+registers in greater detail followed by the Paradise
+register description. For more information, refer to
+the reference literature.
+VGA REGISTERS SUMMARY
+R/W Monochrome Color Either
+General Registers:
+Miscellaneous Output Reg W 03C2
+R 03CC
+Input Status Reg 0 RO 03C2
+Input Status Reg 1 RO 038A 03DA
+Feature Control Reg W 038A 03DA
+R 03CA
+:J:Video Subsystem Enable RW 03C3
+Sequencer Registers:
+Sequencer Index Reg RW 03C4
+Sequencer Data Reg RW 03C5
+CRT Controller Registers:
+Index Reg RW 0384 03D4
+CRT Controller Data Reg RW 0385 03D5
+Graphics Controller Registers:
+Index Reg RW 03CE
+Other Graphics Reg RW 03CF
+Attribute Controller Registers:
+Index Reg RW 03CO
+Attribute Controller Data Reg W 03CO
+R 03C1
+NOTES: 1. RO =Read-Only, RW =ReadlWrite, WO =Write-Only. All Register addresses are in hex.
+2. :J: =Video Subsystem Enable Register 03C3 is to be implemented externally since it is not
+present inside the PVGA1A for Microchannel implementations.
+19-44 ADVANCE INFORMATION 10lS0190PVGA1A REGISTERS
+Paradise Register Index
+PRO(A) Address Offset A
+PRO(8) Address Offset 8
+PR1 Memory Size
+PR2 Video Select
+PR3 CRT Control
+PR4 Video Control
+PR5 Lock/Status
+.*CNF Configuration
+PARADISE REGISTERS SUMMARY
+R/W
+RIW
+RIW
+RIW
+RIW
+RIW
+RIW
+RIW
+RIW
+Monochrome Color
+03CE
+03CF.09
+03CF.OA
+03CF.08
+03CF.OC
+03CF.00
+03CF.OE
+03CF.OF
+COMPATIBILITY REGISTERS SUMMARY
+R/W MDA eGA AT&T
+Mode Control Reg WO 0388 0308 0308
+Color Select Reg WO 0309 0309
+Status Reg RO 038A 030A 030A
+Preset Light Pen Latch WO 0389 030C 030C
+Clear Light Pen Latch WO 0388 0308 0308
+AT&T / M24 Reg WO 030E
+Hercules Reg WO
++CRTC RW 0380-0387 0300-0307 0300-0307
+PVGA1A
+Hercules
+0388
+038A
+038F
+0380-0387
+NOTES: 1. RO = Read-Only, RW = ReadlWrite, WO = Write-Only. All Register addresses are in hex.
+2. + = 6845 Mode Registers
+3. ** = This register is loaded during power on.
+ADVANCE INFORMATION 10130190 19-45
+•PVGA1A PVGA1A REGISTERS
+7.1 GENERAL REGISTERS
+Name Read Port Write Port
+Miscellaneous Output 03CC 03C2
+Input Status Register 0 03C2 ----
+InQut Status Register 1 03?A 03?A
+Feature Control 03CA 03?A
+NOTES:
+1. Reserved bits should be set to zero.
+2. "?" Value is controlled by Bit 0 of the Miscellaneous Output Register and is
+programmed as shown below:
+? =B in Monochrome Emulation Modes
+? =D in Color Emulation Modes
+Miscellaneous Output Register: Read Port =03CC Write Port =03C2
+? 6543210
+Reserved I/O Address
+Select
+Vertical
+Sync
+Polarity
+Select
+Horizontal
+Sync
+Polarity
+Select Enable Video Ram
+Clock Clock
+Select 1 Select 0
+Odd/Even
+Memory
+Page Select
+* Bit? Vertical Sync Polarity Selection.
+o=Positive vertical sync polarity.
+1 =Negative vertical sync polarity.
+* Bit 6 Horizontal Sync Polarity Selection.
+o= Positive horizontal sync polarity
+1 = Negative vertical sync polarity.
+Note: * These bits are determined by the monitor type. Their encoding is shown below:
+Bit? Bit 6 Vertical Frame
+0 0 Reserved
+0 1 400 lines/scan
+1 0 350 lines/scan
+1 1 480 lines/scan
+19-46 ADVANCEINFORMATION 10130/90PVGA1A REGISTERS PVGA1A
+MISCELLANEOUS OUTPUT REGISTER (contd)
+Bit 5 Odd or Even Memory Page Select. When in modes 0 - 5 the page size is 64KB. One
+memory page is selected from the two 64 Kbyte pages. This bit is used for diagnostic
+purposes and has no effect if PR1 (7) = 1 or PR1 (6) = 1.
+0= Lower page is selected.
+1 = Upper page is selected.
+Bit 4 Reserved.
+Bit 3, Bit 2 Clock Select 1, O.
+Bit 3 Bit 2 Function
+0 0 Selects VCLKO for VGA applications. Can be connected to allow
+640 dots/line (25.175MHz).
+0 1 Selects VCLK1 for VGA applications. Can be connected to allow
+720 dots/line (28.322 MHz) if Configuration Register bit 3 = O.
+1 0 Selects VCLK2 (external user defined input) if Configuration
+1 1 Register bit 3 = o.
+Reserved. Also selects VCLK2 (external user defined input) if Con-
+figuration Register bit 3 = o.
+Bit 1 System Processor Video RAM Access Enable..
+o= CPU access disabled.
+1 = CPU access enabled..
+Bit 0 CRT Controller I/O Address Range Selection.
+Selection for MDA (03B4 and 03B5), or CGA (0304 and 0305) mode. Bit 0 also maps
+Input Status Register 1 at MDA (03BA) or CGA (03DA).
+o= CRTC addresses for MDA emulation mode.
+1 = CRTC addresses for CGA emulation mode.
+INPUT STATUS REGISTER 0 : READ ONLY PORT = 03C2
+CRT Interrupt
+Bit 7 CRT Interrupt Pen ding or Cleared.
+Reserved
+Monitor Detect Bit
+for Color/Monochrome
+Display
+0= Vertical retrace interrupt cleared.
+1 = Vertical retrace interrupt pending.
+Bit 6, Bit 5 Reserved.
+Bit 4 Monitor Detection.
+DA15 monitor status (pin 20) is sampled and can be read from this bit.
+Bit 3-Bit 0 Reserved
+ADVANCE INFORMATION 10130190 19-47
+•PVGA1A
+INPUT STATUS REGISTER 1 : READ ONLYPORT =03?A
+Reserved Reserved
+Display Enable
+Vertical Retrace
+Diagnostic 0 Diagnostic 1
+Bit 7, Bit 6 Reserved.
+Bit 5, Bit 4 Color Plane Diagnostics.
+PVGA1A REGISTERS
+These bits allow the processor to set two out of eight colors by activating the
+Attribute Controller'S Color Plane Enable Register bits 4 and 5. Their status
+is defined below:
+Color plane Enable Register Input Status Register 1
+Bit 5 .Bi1A ~
+0 0 P2
+0 1 P5
+1 0 P3
+1 1 P7
+Bit 3 Vertical Retrace Status.
+o= Vertical frame is displayed.
+1 = Vertical retrace is active.
+Bit 2, Bit 1 Reserved.
+Bit 0 Display Enable Status.
+o= CRT screen display in process.
+.Bi1A
+PO
+P4
+P1
+P6
+1 = CRT screen display disabled for horizontal or vertical retrace interval.
+19-48 ADVANCEINFORMATlON 10130190PVGA1A REGISTERS PVGA1A
+FEATURE CONTROL REGISTER READ PORT =03CA WRITE PORT =03?A
+7 6 54 3 2 o
+Reserved ReadlWrite
+Reserved
+Normal Vertical Sync
+Bit 7 - Bit 4 Reserved.
+Bit 3 Normal Vertical Sync.
+This bit should always be zero.
+o=Normal vertical sync enabled.
+1 =Vertical sync output is the logical OR of vertical sync and vertical display enable.
+Bit 2 Reserved.
+Bit1, Bit 0 Read and write bits.
+III
+ADVANCE INFORMATION 10130190 19-49PVGA1A
+7.2 SEQUI;NCER REGISTERS
+Name
+Sequencer Index
+Reset
+Clocking Mode
+Map Mask
+Character Map Select
+Memory Mode
+Port
+(hex)
+03C4
+03C5
+03C5
+03C5
+03C5
+03C5
+NOTE: 1. Reserved bits should be set to zero.
+Index
+(hex)
+00
+01
+02
+03
+04
+SEQUENCER INDEX REGISTER - READIWRITE PORT =03C4
+7 6 5 4 3
+I I I
+Reserved
+Bit 7 - Bit 3 Reserved.
+Bit 2 - Bit 0 Sequencer Address/Index.
+2 1 0
+I I I
+Sequencer
+Address/Index Bits
+PVGA1AREGISTERS
+The Sequencer Address Register is written with the index value (00H-04H) of the
+Seqencer register to be accessed.
+RESET REGISTER - READIWRITE PORT =03C5 AND INDEX REGISTER =00
+7 6 5 4 3 2 o
+Async. Reset
+Sync. Reset
+Bit 7 - Bit 2 Reserved.
+Bit 1 Synchronous Reset.
+19-50
+To prevent loss of data, bit 1 must be set to 0 during active display interval before
+changing clock selection through clocking mode, or Miscellaneous Output Register.
+o= Sequencer is cleared and halted synchronously.
+1 =Operational mode (Bit 0 =1).
+ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+RESET REGISTER (eontd)
+Bit 0 Asynchronous Reset.
+Video data can be lost if Sequencer is reset with this bit.
+o= Sequencer is cleared and halted asynchronously.
+1 = Operational mode (Bit 1 = 1).
+CLOCKING MODE REGISTER • READIWRITE PORT 03C5 AND INDEX REGISTER =01
+7 6 5 432 o
+Reserved
+Screen Off
+Shift 4
+Bit 7, Bit 6 Reserved.
+Bit 5 Screen Off.
+o= Normal screen operation.
+Reserved
+8/9 Dot Clocks
+Shift Load If Bits 4 ,,; 0
+Dot Clock
+1 = Screen turned off. SYNC signals are active and this bit may be used for quick full
+screen updates.
+Bit 4 Video Serial Shift Register Loading.
+o= Serial shift registers loaded every character clock.
+1 = Serial shift registers loaded every 4th character clock (32 bit fetches).
+Bit 3 Dot Clock Selection
+0= Normal dot clock selected by VCLKO input frequency (640 pixels).
+1 = Dot Clock divided by 2 (320/360 pixels).
+Bit 2 Shift Load.
+Bit 1
+Bit 0
+o= If bit 4 of this register also equals 0, then video serializers will be loaded every
+character clock.
+1 = Video serializers are loaded every other character clock.
+Reserved.
+8/9 Dot Clock.
+Commands Sequencer to generate 8 or 9 dot wide character clock.
+o= 9 dot wide character clock.
+1 = 8 dot wide character clock.
+ADVANCE INFORMATION 10130190 19-51
+IIIPVGA1A PVGA1A REGISTERS
+MAP MASK REGISTER - READIWRITE PORT =03C5 AND INDEX REGISTER =02
+Bit 7 - Bit 4 Reserved.
+765432 0
+Reserved Map 1
+Enable
+Map 3 Map 0
+Enable Enable
+Map 2
+Enable
+Bit 3 - Bit 0 Prohibit Access To Memory Maps (O - 3).
+o=Access to maps (O - 3) disallowed.
+1 = Maps (O - 3) accessible.
+CHARACTER MAP SELECT REGISTER
+READ/WRITE PORT 03C5 AND INDEX REGISTER =03
+19-52
+7 654 3 2 0
+Character
+Map
+Select A
+Bit 2
+Character
+Map
+Select B
+Bit 2
+Character
+Map
+Select A
+Bit 1
+Character
+Map
+Select B
+Bit 1
+Character
+Map
+Select A
+Bit 0
+ADVANCE INFORMATION 10130190
+Character
+Map
+Select B
+Bit 0PVGA1A REGISTERS PVGA1A
+CHARACTER MAP SELECT REGISTER (contd)
+Bit 7, Bit 6 Reserved.
+Bit 5 Character Map A MSB Select.
+The Most Significant Bit (MSB) of character map A is defined by bits 3 and 2,
+containing the character font table shown below:
+Bits
+5 :3 2 MapSele~ed Font Iabl~Plane 2or :3 !..o"gtion
+0 0 0 0 1st 8KB
+0 0 1 1 3rd 8KB
+0 1 0 2 5th 8KB
+0 1 1 3 7th 8KB
+1 0 0 4 2nd 8KB
+1 0 1 5 4th 8KB
+1 1 0 6 6th 8KB
+1 1 1 7 8th 8KB
+Bit 4 Character Map B MSB Select.
+Bit 3, Bit 2
+Bit 1, Bit 0
+MSB of character map B is defined by bits 1 and 0, containing the font table described
+below:
+Bits
+4 1 0 Mall Sele~ed Font Ta!;!I~L~lane 2O[ :3 !..o"gtiO!]
+0 0 0 0 1st 8KB
+0 0 1 1 3rd 8KB
+0 1 0 2 5th 8KB
+0 1 1 3 7th 8KB
+1 0 0 4 2nd 8KB
+0 1 5 4th 8KB
+1 0 6 6th 8KB
+1 1 7 8th 8KB
+Characer Map Select A.
+Refer to bit 5 table.
+Character Map Select B.
+Refer to bit 4 table.
+NOTE: 1. Character Map selection from either Plane 2 or Plane 3 is determined by PR2(2),
+PR2(5) and bit 4 of the attribute code.
+ADVANCE INFORMATION 10130190 19-53PVGA1A PVGA1A REGISTERS
+MEMORY MODE REGISTER - READIWRITE PORT =03C5 AND INDEX REGISTER =04
+7 6 5
+Reserved
+4
+Chain 4
+2 o
+Reserved
+Extended Memory
+Odd/Even
+Bit 7 - Bit 4 Reserved.
+Bit 3 Chains 4 Maps.
+o=Processor sequentially accesses data using map mask register.
+1 =Directs the two lower order video memory address pins (MAO, MA1) to select the
+map to be addressed. The map selection table is shown below:
+MAl
+o
+MAn
+o
+Map Enabled
+o
+o 1 1
+1 o 2
+1 1 3
+Bit 2 Odd/Even Map Selection.
+o=Even processor addresses to access maps 0 and 2. Odd processor addresses to
+access maps 1 and 3.
+1 =Sequential processor access as defined by map mask register.
+Bit 1 Extended Video Memory.
+o=64 Kbyte of video memory.
+1 = Greater than 64 Kbyte of memory for VGAlEGA modes.
+Bit 0 Reserved.
+19-54 ADVANCEINFORMATION 10/30/90PVGA1A REGISTERS
+7.3 CRT CONTROLLER REGISTERS
+VGA Register Name
+CRT Controller Address Register
+Horizontal Total
+Horizontal Display Enable End
+Start Horizontal Blanking
+End Horizontal Blanking
+Start Horizontal Retrace Pulse
+End Horizontal Retrace
+Vertical Total
+Overflow
+Preset Row Scan
+Maximum Scan Line/Others
+Cursor Start
+Cursor End
+Start Address High
+Start Address Low
+Cursor Location High
+Cursor Location Low
+Vertical Retrace Start
+Vertical Retrace End
+Vertical Display Enable End
+Offset
+Underline Location
+Start Vertical Blank
+End Vertical Blank
+CRTC Mode Control
+Line Compare
+NOTES:
+*6845 Register Name
+CRT Controller Address Register
+Horizontal Total
+Horizontal Displayed
+t-----
+t-----
+t-----
+t-----
+Vertical Displayed
+t-----
+t-----
+Maximum Scan Line Address
+Cursor Start
+Cursor End
+Start Address High
+Start Address Low
+Cursor Location High
+Cursor Location Low
+Light Pen High
+Light Pen Low
+Port
+(hex)
+0374
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+0375
+PVGA1A
+Index
+(hex)
+00
+01
+02
+03
+04
+05
+06
+07
+08
+09
+OA
+OB
+OC
+OD
+OE
+OF
+10
+11
+12
+13
+14
+15
+16
+17
+18
+1. "7 " Value is controlled by Bit 0 of the Misce"aneous Output Register and is programmed as
+shown below:
+7 = B in Monochrome Emulation Modes and
+7 =D in Color Emulation Modes
+2. "*,, 6845 Mode Registers are defined and explained in greater detail in the reference literature.
+3. "t" This register can be programmed in VGA mode only. It is not applicable in 6845 mode.
+4. Reserved bits should be set to zero.
+ADVANCEINFORMATION 10130190 19-55PVGA1A PVGA1A REGISTERS
+CRT CONTROLLER REGISTERS DESCRIPTION
+CRT Address Register (Port =03?4)
+Bit 7 - Bit 5 Reserved.
+Bit 4 - Bit 0 Index Register Bits.
+CRT Controller index pointer bits to specify the register to be addressed. Its value is
+programmed hex.
+tHorizontal Total Register (Port = 03?5, Index =OOH)
+Bit 7 - Bit 0 CountPlus Retrace Less 5.
+In VGA mode, the total character count is the total number of characters including retrace
+time less 5, per horizontal scan line. In 6845 mode the character count is less 1.
+tHorizontal Display Enable End Register (Port =03?5, Index =01H)
+Bit 7 - Bit 0 Displayed Characters Less 1.
+Program count of the displayed number of characters less 1 in VGA mode. For 6845
+mode, load count of the number of characters to be displayed. Left or right borders and
+blanking time is excluded.
+tStart Horizontal Blanking (Port =03?5, Index =02H)
+Bit 7 - Bit 0 Character Clock Value.
+Horizontal blanking begins when the horizontal character counter reaches this character
+clock value.
+tEnd Horizontal Blanking (Port =03?5, Index =03H)
+Bit 7 Reserved.
+Bit 6, Bit 5 Display Enable Signal Skew Time.
+They define the display enable signal skew time in relation to horizontal or vertical
+synchronization pulses. The skew table is shown below:
+Bit 6 ~ Skew in Character Clocks
+0 0 0
+o
+o 2
+3
+Bit 4 - Bit 0 End Horizontal Blank Signal Width.
+End horizontal blank signal width "W" is determined as the value of start blanking
+register plus "W" in character clocks. The least significant five bits are programmed in
+this register, while the sixth bit is the Retrace Register (index 05H) programmed as bit 7
+of the End Horizontal Register.
+NOTE: t This register is locked if the Paradise Register PR3(5) = 1 OR the Vertical Retrace
+End. Register bit 7 = 1.
+ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+tStart Horizontal Retrace Pulse Register (Port =03?5, Index =04H)
+Bit 7 - Bit 0 Horizontal Retrace Character Count.
+Hex value in character count at which horizontal retrace output pulse becomes active.
+tEnd Horizontal Retrace Register (Port =03?5, Index =05H)
+Bit 7 MSB (Sixth Bit) Of End Horizontal Blanking Register.
+Bit 6, Bit 5 Horizontal Retrace Delay.
+These bits define horizontal retrace signal delay. See the following table for details:
+Bit 6
+o
+o
+1
+1
+Bit 5
+o
+1
+o
+1
+Character Clock Delay
+o
+1
+2
+3
+Bit 4 - Bit 0 End Horizontal Retrace Pulse Width "W".
+Start retrace register value is added to the character count for width "W". The least
+significant five bits are programmed in this register. When the Start Horizontal Retrace
+Register value matches these five bits, the horizontal retrace signal is turned off.
+*Vertical Total Register (Port =03?5, Index =OSH)
+Bit 7 - Bit 0 Raster Scan Line Total Less 2.
+The least significant eight bits of a ten bit count of raster scan lines for a display frame.
+The loaded value includes vertical total scan lines minus 2. Time for vertical retrace, and
+vertical sync is also included. The ninth and tenth bits of this count are loaded into the
+Vertical Overflow Register (index = 07H) bit 0 and bit 5 respectively. In 6845 modes, total
+vertical display time in rows is programmed into bit 6 - bit 0, while bit 7 is reserved.
+Scan count reduction is not necessary. (The number of scan lines in a row is determined
+by the Maximum Scan Line Register (index 09H) bits 0 thru 4}.
+Overflow Vertical Register (Port =03?5, Index =07H)
+*Bit7
+"Bit 6
+*Bit5
+Bit 4
+*Bit3
+*Bit2
+**Bit 1
+*BitO
+NOTES:
+Vertical Retrace Start Bit 9 (index = 10H).
+Vertical Display Enable End Bit 9 (index = 12H).
+Vertical Total Bit 9 (index = 06H).
+Line Compare Bit 8 (index = 18H).
+Start Vertical Blank Bit 8 (index = 15H).
+Vertical Retrace Start Bit 8 (index = 10H).
+Vertical Display Enable End Bit 8 (index = 12H).
+Vertical Total Bit 8 (index = 06H).
+t This register is locked if the Paradise Register PR3(5} = 1 OR the Vertical Retrace End
+Register bit 7 = 1. .
+** This register is locked if the Paradise Register PR3(1} = 0 AND the Vertical Retrace End
+Register bit 7 = 1.
+* This register is locked if the Paradise Register PR3(0} = 1 OR the Vertical Retrace End
+ADVANCE INFORMATION 10130190 19-57
+l1liPVGA1A PVGA1A REGISTERS
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+Preset Row Scan Register (Port =03?5, Index =OSH)
+Bit 7 Reserved.
+Bit 6, Bit 5 Byte Panning Control.
+These bits allow up to 3 bytes to be panned in modes progammed as multiple shift modes.
+Bit9.
+o
+o
+1
+1
+B.i1..5.
+o
+1
+o
+1
+Operation
+Normal
+1 byte left shift
+2 bytes left shift
+3 bytes left shift
+Bit 4 - Bit 0 Preset Row Scan Count.
+These bits preset the vertical row scan count once after each vertical retrace, This counter
+is incremented after each horizontal retrace period, until the maximum row scan count is
+reached. When maximum row scan count is reached, the counter is cleared. This register
+can be used for smooth vertical scroll of text.
+Maximum Scan Line Register! (Port =03?5, Index =09H)
+Bit 7 200 To 400 Line Conversion.
+o= Normal operation.
+1 = Activate line doubling. The row scan counter is clocked at half the horizontal scan rate
+to allow 200 line modes to display 400 scan lines (each line is double scanned).
+Bit 6 Line Compare.
+This is bit 9 of the Line Compare Register (index = 18H).
+§ Bit 5 Start Vertical Blank.
+This is bit 9 of the Start Vertical Blank Register (index = 15H).
+Bit 4 - Bit 0 Maximum Scan Line.
+Maximum number of scanned lines for each row of characters. The value programmed is
+the maximum number of scanned rows per character minus 1. In 6845 mode, bits 5-7 are
+reserved, and bits 4-0 are programmed with the maximum scan line count less 1 for
+non-interlace mode. Interlaced mode is not supported.
+Cursor Start Register (Port =0315, Index =OAH)
+Bit 7, Bit 6 Reserved.
+Bit 5 Cursor Control.
+0= Cursor on.
+1 = Cursor off.
+Bit 4 - Bit 0 These bits specify the row within the character box where the cursor begins.
+These bits contain the value of the character row less 1. If this value, is programmed with a
+value greater than the Cursor End Register (index = OBH), no cursor is generated. For
+6845 modes, bit 7 is reserved. Bit 5 controls the cursor operation and bits 4-0 contain the
+cursor start value. Bit 6 is not used.
+NOTE: § This register is locked if the Paradise Register PR3(0} = 1.
+19-58 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+Cursor End Register (Port =03?5, Index =OBH)
+Bit 7 Reserved.
+Bit 6, Bit 5 Cursor Skew Bits.
+Delays the displayed cursor to the right by the skew value in character clocks e.g., 1
+character clock skew moves the cursor right by 1position on the screen. Refer to the
+table below:
+.6it..Q
+o
+o
+1
+1
+Si1.5
+o
+1
+o
+1
+~
+o
+1
+2
+3
+Bit 4 - Bit 0 These bits specify the row within the character, box where the cursor ends.
+These bits contain the value of character row less 1. Ifthis value is less than the cursor
+start value, no cursor is displayed. In 6845 mode, bits 7-5 are reserved and bits 4-0
+contain row value of the cursor end.
+Start Address High Register (Port 03?5H, Index =OCH)
+Bit 7 - Bit 0 Display Screen Start Address Upper Byte Bits.
+Eight high order bits of the 16 bit video memory address, used for screen refresh. The
+low order eight bit register is at index ODH. The Paradise Register PR3 bits 3 and 4
+extend this video memory start register to 18 bits. In 6845 modes bits 6 and 7 are forced
+to 0 regardless of this register's contents, while the lower order 8 bits are at index
+register ODH.
+Start Address Low Register (Port =03?5H, Index =ODH)
+Bit 7 - Bit 0 Display Screen Start Address Lower Byte Bits.
+The lower order eight bits of the 16 bit video memory address in VGA or 6845 modes.
+Cursor Location High Register (Port =03?5, Index =OEH)
+Bit 7 - Bit 0 Cursor Address Upper Byte Bits.
+The eight higher order bits of 16-bit cursor location in VGA mode. For the lower order
+eight bits, see the Cursor Location Low Register at index OF. In VGA mode, the Paradise
+Register PR3 bits 3 and 4 extend the Cursor Location High Register to 18 bits. For
+6845 modes, bits 6 and 7 are reserved, while bits 5 - 0 are the high order bits of the cursor.
+Cursor Location Low Register (Port = 0315, Index = OFH)
+Bit 7 - Bit 0 Cursor Address Lower Byte Bits.
+The lower order eight bits of the 16-bit video memory address in VGAor 6845 modes.
+ADVANCE INFORMATION 10130190 19-59
+l1liPVGA1A PVGA1A REGISTERS
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+§Vertical Retrace Start Register (Port =03?5, Index =10H)
+Bit 7 - Bit 0 Vertical Retrace Start Pulse Lower Eight Bits.
+The lower eight bits of the ten bit vertical retrace start register. Bits 8 and Qare located in
+the Overflow Register (index = 07H). In 6845 or EGA compatible mode, this register
+shows the high order six bits in positions 5-0 as the light pen read back value, and bits 6
+and 7 are reserved. The lower order eight bits of the light pen read back register are at
+index 11H.
+§Vertical Retrace End Register (Port =03?5, Index =11H)
+Bit 7 CRTC Registers Write Protect.
+o= Enables writes to CRT index registers 00H-07H.
+1 = Write protects CRT Controller index registers in the range of 00H-07H. The line
+compare bit 4 in the Overflow Register (07H) is not protected.
+Bit 6 DRAM Refresh IHorizontal Scan Line.
+Selects 5 DRAM refresh cycles per horizontal scan line.
+o= Generates 3 refresh cycles for each horizontal scan line for normal VGA operation.
+1 = Generates 5 DRAM refresh cycles per horizontal scan lines for 15.75 KHZ display
+monitors.
+Bit 5 Enable Vertical Retrace Interrupt.
+o= Enables vertical retrace interrupt.
+1 = Disable vertical retrace interrupt.
+Bit 4 Clear Vertical Retrace Interrupt.
+0= Clears vertical retrace interrupt by reseting (writing a 0 to) an internal flip-flop.
+1 = Vertical retrace interrupt. Sets (writes a 1 to) an internal flip-flop after clearing
+interrupt, to prepare for next interrupt. The flip-flop must be set or it will hold
+interrupts inactive.
+Bit 3 - Bit 0 Vertical Retrace End.
+They specify scan count at which vertical sync becomes inactive. For retrace signal pulse
+width "W", add scan count for "W" to the value of the Vertical Retrace Start Register.
+The 4 bit result is written in the Vertical Retrace End Register. In 6845 or EGA
+compatible mode, this register allows the read back value of the lower eight bits of the
+Light Pen Register.
+Vertical Display Enable End Register (Port =03?5, Index =12H)
+Bit 7 - Bit 0 Vertical Display Enable End Lower Eight Bits.
+The eight lower bits of ten bit register that defines where the active display frame ends.
+The programmed count is in scan lines minus 1. Bits 8 and 9 are in the Overflow Register
+(index 07H) at positions 1 and 6, respectively.
+NOTE: § This register is locked if the Paradise Register PR3(0) = 1.
+19-60 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+Offset Register (Port =0315, Index =13H)
+Bit 7 - Bit 0 Logical Line Screen Width.
+This register specifies the width of display memory in terms of an offset from the current
+row start address to the next character row. The offset value is a word address adjusted
+for word or double word display memory access. It is calculated as follows:
+Next Row Scan Start Address = Current Row Scan Start Address + (K • value in Offset
+Register), where K = 2 in byte mode and K = 4 in word mode.
+Underline Location Register (Port =0315, Index =14H)
+Bit 7 Reserved.
+Bit 6 Doubleword Mode.
+o= Display memory addressed for byte or word access.
+1 = Display memory addressed for double word access.
+Bit 5 Count By 4 For Doubleword Access.
+o= Memory address counter clocked for byte or word access.
+1 = Memory address counter is clocked at the character clock rate divided by 4.
+Bit 4 - Bit 0 Underline Location.
+These bits specify the scan line within a character matrix where underline is to be
+displayed. Load a value 1 less than the desired scan line number.
+§Start Vertical Blank Register (Port =0315, Index =15H).
+Bit 7 - Bit 0 Start Vertical Blank Lower Eight Bits.
+The lower eight bits of the ten bit Start Vertical Blank Register. Bit a is in the Overflow
+Register (index = 07H) and bit 9 is in the Maximum Scan Line Register (index = 09H).
+The ten bit value is reduced by 1 from the desired scan line count where the vertical
+blanking signal starts.
+§End Vertical Blank Register (Port =0315, Index =16H)
+Bit 7 - Bit 0 Vertical Blank Inactive Count.
+End Vertical Blank is an a bit value calculated as follows:
+a-Bit End Vertical Blank value =
+(value of Start Vertical Blank minus 1) + (value of Vertical Blank signal in scan lines).
+NOTE: § This register is locked if the Paradise Register PR3(O) =1.
+ADVANCE INFORMATION 10130190 19-61
+IIIPVGA1A PVGA1A REGISTERS
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+CRT Mode Control Register (Port =03?5, Index =17H)
+This register is locked if Paradise Register PR3(5) =1.
+Bit 7
+Bit6
+NOTE:
+Bit5
+19-62
+Hardware Reset.
+a=Horizontal and vertical retrace outputs to be inactive.
+1 =Horizontal and vertical retrace outputs enabled.
+Word Or Byte Mode.
+a= Word address mode. All memory address counter bits shift down by 1bit and the
+MSB of the address counter appears-on the LSB. See the table below.
+1 =Byte address mode.
+Byte Word Doubleword
+MfI!DQOl AddrflSS Add[flSS MQdfl Addmss MQdfl Add[f!SS MQdf!
+MAO/RFO MAO * MA15 or MA13 MA12
+MA1/RF1 1 a MA13
+MA2IRF2 2 1 a
+MA3/RF3 3 2 1
+MA4/RF4 4 3 2
+MA5/RF5 5 4 3
+MA6/RF6 6 5 4
+MA7/RF7 7 6 5
+MA8/RF8 8 7 6
+MA9 9 8 7
+MA10 10 9 8
+MA11 11 10 9
+MA12 12 11 10
+MA13 13 12 11
+MA14 14 13 12
+MA15 15 14 13
+* See bit 5, defining address wrap. This table is only applicable when Paradise Register PR1
+bits 7 and 6 are zero.
+The CRT Underline Location Register (index = 14H) bit 6 also controls addressing.
+However, when CRT14H(6) = 0, only the CRT Mode Control Register (index 17H) bit 6
+controls addressing. See the table below:
+CRT14H
+Si1.Q
+a
+a
+1
+Address Wrap.
+CRT17H
+.ail§.
+o
+1
+X
+Address
+M.Qd.e
+Word
+Byte
+Doubleword
+a= In word address mode, this bit enables bit 13 or bit 15 to appear at MAO, otherwise
+bit aappears on MAO.
+1 =Select MA15 for od5i/even mode when 256KB of video memory is used on the system
+board. Bit MA13 is used in applications which do not use system board memory for
+CGA compatibility.
+ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+CRT CONTROLLER REGISTERS DESCRIPTION (contd)
+CRT Mode Control Register (contd)
+Bit 4 Reserved.
+Bit 3 Count By Two
+0= Character clock increments memory address counter.
+1 = Character clock divided by 2 increments address counter. Selects byte or word
+refresh address of the display memory.
+Bit 2 Horizontal Retrace Clock Rate Select For Vertical Timing Counter.
+o= Selects horizontal retrace clock rate.
+1 = Selects horizontal retrace clock rate divided by 2.
+Bit 1 Select Row Scan Counter.
+o= Selects row scan counter bit 1 as output at MA14 address pin.
+1 = Selects bit 14 of the CRTC address counter as output at MA14 pin.
+Bit 0 6845 CRT Controller compatibility mode support for CGA operation.
+o= Row scan address bit 0 is substituted for memory address bit 13 at MA13 output pin
+during active display time.
+1 = Enable memory address pin 13 to be output at MA13 address pin.
+Line Compare Register (Port =03?5, Index =18H)
+Bit 7 - Bit 0 Line Compare Lower Eight Bits.
+Lower eight bits of the ten bit Scan Line Compare Register. Bit 8 is in the Overflow
+Register (index = 07H) and bit 9 is in the Maximum Scan Line Register (index = 09H).
+When the vertical counter reaches this value, the internal start of the line counter is
+cleared.
+ADVANCE INFORMATION 10130190 19-63
+•PVGA1A
+7.4 GRAPHICS CONTROLLER REGISTERS
+NOTE:
+Name
+Graphics Index Register
+Set / Reset
+Enable Set! Reset
+Color Compare
+Data Rotate
+Read Map Select
+Graphics Mode Register
+Miscellaneous Register
+Color Don't Care
+Bit Mask Register
+Port
+(Hex)
+03CE
+03CF
+03CF
+03CF
+03CF
+03CF
+03CF
+03CF
+03CF
+03CF
+1. Reserved bits should be set to zero.
+GRAPHICS INDEX REGISTER - READ/WRITE PORT =03CE
+7 6 5 4 3 2 1 0
+I I
+11/0 11/0 11/0 11/0 I
+I I I I Reserved Graphics Address Bits
+Bit 7 - Bit 4 Reserved.
+Bit 3 -Bit 0 Graphics Controller Register Index Pointer Bits.
+Index
+(Hex)
+00
+01
+02
+03
+04
+05
+06
+07
+08
+PVGA1AREGISTERS
+Note that all the Paradise registers reside with the index pointer extension beyond graphics
+Controller registers.
+19-64 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+SET / RESET REGISTER· READ / WRITE PORT 03CF AND INDEX REGISTER =00
+7 6 5 4 3 2 0
+Set/Reset
+Map 3 Set/Reset
+Map 1
+Set/Reset
+Map2
+Bit 7 - Bit 4 Reserved.
+Bit 3 - Bit 0 Set/Reset Map.
+When the CPU executes display memory write with Write Mode 0* selected and the Enable
+Set/Reset Register (index = 01 H) activated, the eight bits of the bit value in this register,
+which have been operated on by the Bit Mask Register, are then written to the
+corresponding display memory map. It is an eight bit fill operation. The map
+designations are defined below:
+0= Reset.
+1 = Set.
+.Bit Set/Reset
+3 Map3
+2 Map 2
+1 Map 1
+o Map 0
+NOTE: *The selection of Write Mode 0 is determined by the Graphics Mode Register (index = OSH)
+bit 1 and bit o.
+ENABLE SET / RESET REGISTER· READIWRITE PORT = 03CF AND INDEX REGISTER = 01
+7 6 5 4
+Bit 7 - Bit 4 Reserved.
+2
+Set/Reset
+Map 2
+o
+Set/Reset
+Map 0
+Enable Enable
+Set/Reset Set/Reset
+Map 3 Map 1
+Bit 3 - Bit 0 Enable The Set/Reset Register (Index = OOH).
+o=When Write Mode 0 is selected, these bits, set to 0, disable the Set/Reset Register
+(index = OOH) memor~ map access and the map is written with the rotated a-bit data . .
+value of the system microprocessor.
+1 = When Write Mode 0 is selected, these bits enable memory map access defined by the
+Set/Reset Register (index = OOH), and the respective memory map is written with the
+Set/Reset Register value.
+ADVANCE INFORMATION 10130190 19-65PVGA1A PVGA1A REGISTERS
+COLOR COMPARE REGISTER· READIWRITE PORT 03CF AND INDEX REGISTER =02
+Reserved
+Compare
+Map 2
+Color Color
+Compare
+Mapa
+Compare Compare
+Map 3 Map 1
+Bit 7 - Bit 4 Reserved.
+Bit 3 - Bit a Color Compare.
+The color compare bit contains the value to which all 8 bits of the corresponding memory
+map are compared. This comparison also occurs across all four maps, and a 1 is returned
+for the map positions where the bits of all four maps equal their corresponding color
+compare value.
+When read mode bit 3 in the Graphics Mode Register (index = a5H) is set to 1
+and the system does a memory read, a 1 will be returned for each bit where the four maps
+equal the Color Compare Register. If a system read is done lIiIith bit 3 = a for the
+Graphics Mode Register (index = a5H), data is returned without comparison. Color
+compare map coding is shown below:
+J;ill Color Compare
+3 Map 3
+2 Map 2
+1 Map 1
+a Mapa
+DATA ROTATE REGISTER· READIWRITE PORT =03CF AND INDEX REGISTER =03
+7
+Bit 7 - Bit 5 Reserved.
+Bit 4, Bit 3 Function Select.
+6 5 4 3 2
+Rotate
+Count 2
+Bit 2
+a
+Rotate
+Count a
+BitO
+Rotate
+Count 1
+Bit 1
+Function Function
+Select 1 Select a
+Function select for any of the write mode operations defined in the Graphics Mode
+Register (index = a5H) is defined as follows:
+19-66 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+DATA ROTATE REGISTER (contd)
+Bi1.A BiU Function
+o 0 Video memory data unmodified
+o
+o
+1
+Bit 2 - Bit 0 Rotate Count.
+Video memory data ANDed with
+system data in the latches
+Video memory data ORed with
+system data in the latches
+Video memory data XORed with
+system data in the latches
+It specifies number of bit positions of rotation to the right. Data written by the CPU is
+rotated in write mode 0, defined by the Graphics Mode Register (index = OSH).
+READ MAP SELECT REGISTER· READIWRITE PORT =03CF AND INDEX REGISTER =04
+7 6 5 4 3
+Reserved
+Bit 7 - Bit 2 Reserved.
+Bit1, Bit 0 Map Select.
+2 o
+Map
+Select 0
+Map
+Select 1
+These bits select memory map in system read operations. It has no effect on color
+compare read mode. Map read is defined as shown under:
+.Bill Bi1.Q. Read Map
+0 0 0
+0 1 1
+1 0 2
+1 3
+ADVANCE INFORMATION 10130190 19-67
+•PVGA1A PVGA1A REGISTERS
+GRAPHICS MODE REGISTER - READIWRITE PORT =03CF AND INDEX REGISTER =05
+7 6 5 4 3 2 a
+Reserved Reserved
+256 Color Mode Write Mode Write Mode
+Shift Register
+Odd/Even
+(Emulates
+CGA
+Compatible
+Modes)
+Read Type
+Bit 7 Reserved.
+Bit 6 256 Color Mode.
+a=Enables bit 5 of this register to control loading of the shift registers. Four bit pixel is
+expanded to six bits through internal palette and is sent out on the lower six bits
+(VID5 - VIDa) pins every dot clock. The remaining two video outputs (VID6, VID7)
+are determined by bits 2 and 3 of the Color Select Register located at index = 14H
+within the Attribute Controller.
+1 = Load video shift registers to support 256 color mode.
+Bit 5 Shift Register.
+Shift register load controls the way in which memory data is formatted in the four video
+shift registers. MSB is shifted out in all cases.
+a= Map a-Map 3 data is placed into shift registers for normal operations.
+1 =For CGA graphics mode compatibility, even numbered bits from all the maps are
+shifted out of the even numbered shift registers, and odd numbered bits from all the
+maps are shifted out of odd numbered shift registers.
+Bit 4 Odd/Even Mode.
+a = normal
+1 = CGA compatible odd/even system access mode. Sequential addressing as defined
+by bit 2 of the memory mode register (index = a4H) in the Sequencer Register. Even
+system addresses access maps aor 2 and odd system addresses access maps 1 or 3.
+Bit 3 Read Mode.
+a=System reads data from memory maps selected by Read Map Select Register
+(index a4H). This setting will have no effect if bit 3 of the Sequencer Memory Mode
+Register = 1.
+1 = System reads the comparison of the memory maps and the Color Compare Register.
+Bit 2 Reserved.
+19-68 ADVANCE INFORMATION 10130190PVGA1A REGISTERS
+GRAPHICS MODE REGISTER (contd)
+Bit 1, Bit 0 Write Mode.
+The following table defines the four write modes.
+.6i1..Q Bit 1 Write Mode
+o 0 Write Mode O. If the Set/Reset Register function is
+enabled for any of the maps, the eight bits of the
+o
+o
+bit value in the Set/Reset Register, which have been
+operated on by the Bit Mask Register, are then written
+to the corresponding display memory map. If the
+Set/Reset Register function is disabled, the map is
+written with the CPU data which is right rotated by the
+number of bits defined in the Data Rotate Register, with
+the old LSB now the new MSB.
+Write Mode 1. This mode can be used to write the same
+value to many memory locations. The 32 bits of data in
+the system latches are written into each of the four
+memory maps. The system read operation loads the
+latches.
+Write Mode 2. Memory maps (3 : 0) are filled with the
+8-bit value of the corresponding CPU data bits (3 : 0).
+The 32 bit output of the four memory maps is operated on
+by the Bit Mask Register and the resulting data is written
+to the four memory maps.
+Write Mode 3. Eight bits of the value contained in the
+Set/Reset Register (index = OOH) is written into the
+corresponding map, regardless of the Enable Set/Reset
+Register (index = 01 H). The right rotated CPU data
+(see Write Mode 0) is ANDed with Bit Mask Register
+data to form an 8-bit mask value that performs the same
+function as the Bit Mask Register in Write Modes 0 and 2.
+PVGA1A
+MISCELLANEOUS REGISTER - READIWRITE PORT =03CF AND INDEX REGISTER =06
+7
+Bit 7 - Bit 4 Reserved.
+6 5 4 3 2 o
+Graphics Mode
+Odd/Even
+Memory Memory
+Map 1 Map 0
+ADVANCE INFORMATION 10130190 19-69PVGA1A PVGA1AREGISTERS
+MISCELLANEOUS REGISTER (contd)
+Bit3, Bit 2 Memory Map 1, 0
+Display memory map control into the CPU address space is shown below:
+Bit.a .6it.2. ceuAddress Baoge .L.e.ogtl}
+0 0 AOOOO - BFFFFH 128KB
+0 1 AOOOO - AFFFFH 64KB
+1 0 BOOOO - B7FFFH 32KB
+1 1 B8000 - BFFFFH 32KB
+Bit 1 Odd/Even Mode.
+0= CPU address bit AO is output on PVGA1A memory pin MAO.
+1 = CPU address bit AO is replaced by higher order address bit. AO is then used to select
+odd or even maps. AO = 0 selects map 0 or 2, while AO = 1 selects map 1 or 3.
+Bit 0 Graphics/Alphanumeric Mode
+This bit is programmed the same way as bit 0 of the Attribute Mode Control Register.
+o= Alphanumeric mode selected.
+1 = Graphics mode selected.
+COLOR DON'T CARE REGISTER - READ/ WRITE PORT 03CF AND INDEX REGISTER =07
+765432 0
+Reserved
+Map 3
+Map 0
+Map 1
+Map 2
+Bit 7 - Bit 4 Reserved.
+Bit 3 - Bit 0 Memory Map Color Compare Operation.
+19-70
+Map coding is shown below:
+Map #
+Bit.a
+3
+Bi12
+2
+o= Disable color compare operation.
+1 = Enable color compare operation.
+ADVANCEINFORMATION 10130190PVGA1A REGISTERS PVGA1A
+BIT MASK REGISTER - READIWRITE PORT =03CF AND INDEX REGISTER =08
+7
+Bit 7 - Bit 0 Bit mask.
+6 5 4 3 2
+Bit Mask
+1=Unimpeded Writes
+O=lmmune to Change
+o
+Bit mask operation applies simultaneously to all the four maps. In Write Modes 0 and
+2, this register provides selective changes to any bit stored in the system latches during
+processor writes. Data must be first latched by reading the addressed byte. After setting
+the Bit Mask Register, new data is written to the same byte in a subsequent operation. Bit
+mask operation is applicable to any data written by the processor.
+o= Bit position value is masked or is not changeable.
+1 = Bit position value is unmasked and can be changed in the corresponding map.
+ADVANCE INFORMATION 10130190 19-71PVGA1A
+7.5 ATIRIBUTE CONTROLLER REGISTERS
+Name
+Index Register
+Palette Registers
+Attribute Mode Control Register
+Overscan Control Register
+Color Plane Enable Register
+Horizontal PEL Panning Register
+Color Select Register
+Port
+(Hex)
+03CO
+03CO
+03CO
+03CO
+03CO
+03CO
+03CO
+Index
+(Hex)
+OO---OF
+10
+11
+12
+13
+14
+PVGA1A REGISTERS
+NOTES: 1. Each attribute data register is written at 03CO and register data is read from address 03C1.
+2. Reserved bits should be set to zero.
+3. ?" Value is controlled by Bit 0 of the Miscellaneous Output Register and is programmed as
+shown below:
+? = B in Monochrome Emulation Modes and
+? = D in Color Emulation Modes
+ATIRIBUTE INDEX REGISTER - READIWRITE PORT =03CO
+765 4 3 2 o
+Reserved Attribute Address Bits
+Palette Address Source
+1=Normal Operation
+0=To Load Color Palette Registers
+Bit 7 , Bit 6 Reserved.
+Bit 5 Palette Address Source.
+o= Disable internal color palette outputs and video outputs to allow CPU access to color
+palette registers (index 00 - OFH).
+1 = Enable internal color palette and normal video translation.
+Bit 4 - Bit 0 Attribute Controller Index Register Address Bits.
+NOTE: The Attribute Index Register has an internal flip-flop, rather than an input bit, which controls the
+selection of the Address and Data Registers. Reading the Input Status Register 1 (port = 03?A)
+clears the flip-flop and selects the Address Register, which is read thru address 03C1 and written
+at address 03CO. Once the Address Register has been loaded with an index, the next write
+operation to 03CO will load the Data Register. The flip-flop toggles between the Address and
+the Data Registers after every write to address hex 03CO, but does not toggle for reads to address
+03C1.
+19-72 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+PALETTE REGISTERS (OO-OF Hex) - READ PORT 03C1IWRITE PORT 03CO
+7 6 5 4 3 2
+Reserved VID5 VID3 VID1
+VID4 VID2 VIDa
+Bit 7, Bit 6 Reserved.
+Bit 5 - Bit a Palette Pixel Colors.
+They are defined as follows:
+a = Current pixel color deselected.
+1 =Enable corresponding pixel color per the table below:
+Bit 5 VID5
+Bit4 VID4
+Bit 3 VID3
+Bit2 VID2
+Bit 1 VID1
+Bit a VIDa
+ATTRIBUTE MODE CONTROL REGISTER
+READ PORT 03C1/WRITE PORT 03CO AND INDEX REGISTER = 10
+Bit 7
+7 6 3 2 a
+VID5,VID4 Select
+PEL Width
+Reserved Graphics/Alphanumeric Mode
+Mono-Emulation
+Enable Line Graphics Character Code
+Enable Blink/Select Background Intensity
+PEL Panning Campatibility
+VID5, VID4 Select.
+a = VID5 and VID4 palette register outputs are selected.
+1 = Color Select Register (index 14H) bits 1 and a are selected for outputs at VID5 and
+VID4 pins.
+Bit 6 Pixel Width.
+a = Disable 256 color mode pulse width.
+1 = Enable pulse width for 256 color mode.
+ADVANCE INFORMATION 10130190 19-73
+IIIPVGA1A PVGA1A REGISTERS
+ATTRIBUTE MODE CONTROL REGISTER (contd)
+Bit 5 PEL Panning Compatibility.
+Line Compare in the CRT Controller.
+a = A Line compare will have no effect on the PEL Panning Register.
+1 =Allows a successful line compare to disable the PEL Panning Register until VSYNC
+occurs. Allows pixel panning of a selected portion Of the screen.
+Bit 4 Reserved.
+Bit 3 Back Ground Intensity/Blink Selection.
+a = Selects background intensity from the MSB of the attribute byte.
+1 =Selects blink attribute.
+Bit 2 Enable Line Graphics Character Code.
+Set this bit to zero for character fonts that do not utilize line graphics character codes.
+a = Forces ninth dot to be the same color as background in line graphics character codes.
+1 = Used in MDA line graphics modes. The ninth dot character is forced to be
+identical to the eighth character dot.
+Bit 1 Mono/Color Emulation.
+a =Color display attributes.
+1 = MDA attributes.
+Bit a Graphics/Alphanumeric Mode Enable.
+a =Alphanumeric mode.
+1 = Graphics mode.
+OVERSCAN COLOR REGISTER
+READ PORT 03C1IWRITE PORT 03CO AND INDEX REGISTER =11
+7 6 5 4 3 2 o
+VID7 VIDS VID3 VID1
+VID6 VID4 VID2 VIDO
+Bit 7 - Bit a Overscan/Border Color.
+19-74
+They determine the overscan or border color. For monochrome display, this register is set
+to a. Border colors are set as shown below:
+Bit 7 VID7
+Bit 6 VID6
+Bit 5 VID5
+Bit 4 VID4
+Bit 3 VID3
+Bit 2 VID2
+Bit 1 VID1
+Bit a VIDa
+ADVANCE INFORMATION 10130190PVGA1A REGISTERS
+COLOR PLANE ENABLE REGISTER
+READ PORT 03C1IWRlTE PORT 03CO AND INDEX REGISTER =12
+Bit?, Bit 6 Reserved.
+Bit 5, Bit 4 Video Status Control.
+? 654 3 2 0
+Reserved Enable Color Plane
+Video Video
+Status Status
+MUX 1 MUX 0
+PVGA1A
+These bits select 2 out of 8 color outputs which can be read by the Input Status Register 1
+(port = a3?A) bits 4 and 5.
+Color Plane IORut Status Register
+.Eill...5. Bit4 B.i1..5. BitA
+a a VID2 VIDa
+a 1 VID5 VID4
+a VID3 VID1
+VID7 VID6
+Bit 3 - Bit a Color Plane Enable.
+a = Disables respective color planes.
+1 = Enables the respective display memory color plane.
+HORIZONTAL PEL PANING REGISTER
+READ PORT 03C1IWRITE PORT 03CO AND INDEX REGISTER =13
+765 43210
+I I
+R 11/0 11/0 11/0 11/0 1
+I I I I
+Reserved Horizontal PEL Panning
+Bit 7 - Bit 4 Reserved.
+Bit 3 - Bit a Horizontal Pixel Panning.
+It is available in text or graphics modes. These bits select pixel shift to the left •
+horizontally. For 9 dots/character modes, up to 8 pixels can be shifted horizontally to
+the left. Likewise, for 8 dots/character up to 7 pixels can be shifted horizontally to the
+left. For 256 color, up to 3 position pixel shift can occur. The following table defines
+the shift in different modes:
+ADVANCE INFORMATION 10130190 19-75PVGA1A
+HORIZONTAL PEL PANNING REGISTER (contd)
+Left Shift Pixel Value
+Register Value
+o
+1
+2
+3
+4
+5
+6
+7
+8
+COLOR SELECT REGISTER
+9 Pots/Character 8 Pots/Character'
+1 0
+2 1
+3 2
+4 3
+5 4
+6 5
+7 6
+8 7
+o
+READ PORT 03C1IWRITE PORT 03CO AND INDEX REGISTER =14
+765 4 3 2 0
+Reserved
+S_Color 7 S_Color 6
+S_Color 5 S_Color 4
+Bit 7 - Bit 4 Reserved.
+Bit 3, Bit 2 Color Value MSB.
+PVGA1AREGISTERS
+256 color Mode
+o
+2
+3
+Two most significant bits of the eight digit color value for the video PAC. They are
+normally used in all modes except 250 color graphics.
+Bit 3 =Set color bit VIP7.
+Bit 2 =Set color bit VIPS.
+Bit 1, Bit 0 Substituted Color Value Bits.
+19-76
+These bits can be substituted for VIP5 and VIP4 output by the Attribute Controller palette
+registers, to create eight bit color value. They are selected by the Attribute Controller Mode
+Control Register (index = 10H).
+ADVANCEINFORMATION 10130190PVGA1A REGISTERS PVGA1A
+7.6 COMPATIBILITY REGISTERS
+Name Port
+(Hex)
+03?8
+0309
+03?A
+03DE
+03BF
+Mode Control Register
+Color Select Register
+Status Register
+AT&T/M24 Register
+Hercules Register
+Preset Light Pen Latch
+Clear Light Pen Latch
+03B9 (Mono) & 03DC (CGA)
+03?B
+NOTES:
+1. The Compatibility Registers are available only in 6845 mode (non-VGA), which is enabled
+by setting Paradise Register PR2(6) = 1.
+2. The AT&T/M24 Register also requires that M24 mode be enabled. This is done by setting
+Paradise Register PR2(7) = 1.
+3. "?" Value is controlled by Bit 0 of the Miscellaneous Output Register and is programmed
+as shown below:
+? = B in Monochrome Emulation Modes
+? = 0 in Color Emulation Modes
+MODE CONTROL REGISTER
+MONOCHROME (HIGH RESOLUTION) MDA OPERATION - WRITE ONLY PORT =03B8
+765 432 1 0
+Reserved Reserved Reserved
+1=Enable Blink 1=High Resolution Mode
+Bit 7, Bit 6 Reserved.
+Bit 5 Enable Blink.
+o= Disable blink.
+1 = Enable blink.
+Bit 4 Reserved.
+Bit 3 Video Enable.
+o= Video disable.
+1= Video activated.
+Bit 2, Bit 1 Reserved.
+1=Video Enable
+Bit 0 High Resolution Mode.
+o= High resolution disabled. This is not allowed in MDA designs.
+1 = High resolution is enabled.
+ADVANCE INFORMATION 10130190 19-77
+•PVGA1A
+MODE CONTROL REGISTER (contd)
+COLOR CGA OPERATION - WRITE ONLY PORT =0308
+765 4 3 2 0
+Reserved
+Enable Blink
+Alpha Mode
+Graphics/Alpha Mode Select
+BIW/Color Mode Select
+Enable Video
+B/W Graphics Mode
+Bit 7, Bit 6 Reserved.
+Bit 5 Enable Blink Function.
+o= Disables blinking function.
+1 = For normal operation, set this bit to allow blinking.
+Bit 4 BIW Graphics Mode Enable.
+o= Deselect 640 by 200 BIW graphics mode.
+1 = Enable 640 by 200 B/W graphics mode.
+Bit 3 Activate Video Signal.
+o= Deactivates video signal. This is done during mode changes.
+1 = Enable video signal.
+Bit 2 BIW or Color Display Mode.
+0= Color mode selected.
+1 = BIW mode enabled.
+Bit 1 Text or Graphics Mode Selection.
+0= Alpha mode enabled.
+1 = Graphics mode (320 by 200) activated.
+Bit 0 (40 by 25) or (80 by 25) Text Mode Selection.
+0= (40 by 25) alpha mode enabled.
+1 = (80 by 25) alpha mode activated.
+19-78 ADVANCEINFORMATION 10130190
+PVGA1A REGISTERSPVGA1A REGISTERS
+CGA COLOR SELECT REGISTER - WRITE ONLY PORT =0309
+765 4 3 2 0
+Reserved
+Graphics Mode Color Set
+Blue Border
+Green Border
+Red Border
+Border Intensity
+Alternate Color Set
+Bit 7, Bit 6 Reserved.
+Bit 5 320 by 200 Color Set Select.
+o= Disable 320 by 200 color mode.
+1 = Color set selection for 320 by 200 color mode.
+Bit 4 Alternate Color Set Enable.
+o= Background color in alpha mode.
+1 =Enable alternate color set in graphics mode.
+Bit 3 Border Intensity.
+PVGA1A
+Border color select in text modes, and screen background color in (320 by 200) and
+(640 by 400) graphics mode.
+Alphanumeric Mode.
+1 = Selects intensified border color.
+320 by 200 Graphics Mode.
+1 = Selects intensified background and border color (CO-C1).
+640 by 200 Graphics Mode.
+1 = Selects intensified foreground color.
+Bit 2 Red Border/Background.
+Border color select in text modes, and screen background color in (320 by 200) and
+(640 by 400) graphics mode.
+Alphanumeric Mode.
+1 = Selects red border color.
+320 by 200 Graphics Mode.
+1 = Selects red background and border color (CO-C1).
+640 by 200 Graphics Mode.
+1 = Selects red foreground color.
+Bit 1 Green Border/Background.
+Border color select in text modes, and screen background color in (320 by 200) and
+(640 by 400) graphics mode.
+Alphanumeric Mode.
+1 = Selects green border color. •
+320 by 200 Graphics Mode.
+1 =Selects green background and border color (CO-C1).
+640 by 200 Graphics Mode.
+1 =Selects green foreground color.
+i2:e ADVANCE INFORMATION 10130190 19-79PVGA1A PVGA1A REGISTERS
+CGA COLOR SELECT REGISTER CONTD
+Bit 0 Blue Border/Background.
+Border color select in text modes, and screen background color in (320 by 200) and
+(640 by 400) graphics mode.
+Alphanumeric Mode.
+1 =Selects blue border color.
+320 by 200 Graphics Mode.
+1 =Selects blue background and border color (CO-C1).
+640 by 200 Graphics Mode.
+1 = Selects blue foreground color.
+CRT STATUS REGISTER
+MDA OPERATION - READ ONLY PORT =03BA
+7 6 5 4 3 2 o
+Reserved Reserved
+1=BIW Video Enabled 1=Horizontal Sync Enabled
+1=BIW Video Enabled
+Bit 7 BIW Video Status.
+0= BIW Video disabled.
+1 = BIW video enabled.
+Bit 6 - Bit 4 Reserved.
+Bit 3 8IW Video Status.
+0= BIW Video disabled.
+1 =BIW video enabled.
+Bit 2 - Bit 1 Reserved.
+Bit 0 Horizontal Sync Status.
+0= Horizontal sync not active.
+1 = Horizontal sync enabled.
+ADVANCE INFORMATION 10130190PVGA1A REGISTERS
+eGA OPERATION - READ ONLY PORT =D3DA
+7 654 3 2 0
+Reserved 1=Display Buffer
+Access Available
+1=Light Pen Trigger
+Set
+1=Light Pen
+Switch Status
+Verticle Retrace
+Bit 7 - Bit 4 Reserved.
+Bit 3 Video Signal Output Status.
+o= Video signal enabled.
+1 = Video signal disabled.
+Bit 2 Light Pen Switch Status.
+o= Light pen switch closed.
+1 = Light pen switch open.
+Bit 1 Light Pen Trigger Set.
+o= Light pen not triggered.
+2 = Positive going edge from the light pen input has triggered its latch.
+Bit 0 Display Buffer Access Status.
+o= Display buffer access is not allowed.
+1 = Display buffer access is permitted without interfering with the display.
+ADVANCE INFORMATION 10130190
+PVGA1A
+III
+19-81PVGA1A PVGA1A REGISTERS
+AT&T / M24 REGISTER - WRITE ONLY PORT =03DE
+This is a write only, 8-bit register located at address 03DE. It is used to control the 640 by 400 AT&T
+graphics mode. All bits are set to zero by reset. This register is enabled by setting bit 7 in Paradise
+Register 2 (PR2).
+7 6 543 2 a
+Reserved Reserved Reserved
+White/Blue Underline AT&T Mode Enable
+Character Set Select
+Memory Map Display
+Bit 7 Reserved.
+Bit 6 White/Blue Underline.
+Defines underline attribute according to the MDA display requirements.
+a= Underline attribute selects blue foreground in color text modes.
+1 = Underline attribute selects white underlined foreground.
+Bit 5, Bit 4 Reserved.
+Bit 3 Page Select.
+Selects between one or two 16KB RAM page for display in 200 line graphics mode.
+a= Display memory address starts at B8000H (16 Kbyte length).
+1 = Display memory address starts at BCOOOH (16 Kbyte length).
+Bit 2 Character Set Select.
+Selects between two character font planes.
+a= Standard character font from plane 2.
+1 = Alternate character font from plane 3.
+Bit 1 Reserved.
+Bit a M24 or Non-IBM Graphics Mode.
+A 400 line monitor is required for this mode.
+a= 200 line graphics mode active, using paired lines.
+1 = AT&T mode enabled for 400 line graphics.
+19-82 ADVANCE INFORMATION 10130190PVGA1A REGISTERS PVGA1A
+HERCULES REGISTER - WRITE ONLY PORT =03BF
+The Hercules Mode Register is a 2-bit write only register located at I/O port address 03BF hex. Its bits
+only effect device operation in 6845 mode. Both of the bits are set to low (0) by reset, or when the device
+is put into a color mode.
+7 6 5 4 3 2 o
+Bit7 - Bit 2 Reserved.
+Bit 1 Force Display Page.
+Reserved Force Alpha
+Force Display Page
+Enables Mode Register bit 7 of the Hercules Graphics Card to select displayed memory
+page in graphics mode. When reset, bit 1 also prevents access of display of second
+memory page.
+o= Bit 7 of the Mode Register can't be set, and the upper memory page is mapped out.
+1 =Bit 7 of the Mode Register can be set, and the upper memory page is accessible.
+Bit 0 Force Alpha.
+Enables Mode Register Bit 1. This bit forces alpha mode.
+o= Bit 1 of the Mode Register can't be set forcing alpha mode.
+1 =Bit 1 of the Mode Register may be changed. Therefore, text or graphics modes may bE
+displayed.
+ADVANCE INFORMATION 10130190 19-83PVGA1A
+8.0 PVGA1A PARADISE REGISTERS (PR)
+The PVGA1A incorporates six additional I/O
+registers to enhance the functions of the basic
+VGA. The registers are lock protected and lo-
+cated in the graphics controller I/O section at
+register locations which have not been used by
+IBM. All PR registers listed below are read or
+write able.
+NAME DESIGNATION,
+Address Offset A PROA (6:0)
+Address Offset B PROB (6:0)
+Memory Size PR1 (7:0)
+Video Select PR2 (7:0)
+CRT Control PR3 (7:0)
+Video Control PR4 (7:0)
+Lock/Status PR5 (7:0)
+Configuration CNF (7:2)
+PVGA1A PARADISE REGISTERS (PR)
+I/O LOCATION
+3CF.09
+3CF.OA
+3CF.OB
+3CF.OC
+3CF.OO
+3CF.OE
+3CF.OF
+--.._--..._-
+Paradise Register Notation: XXX.YY where XXX is the data port address and YY is the register
+index e.g. 3CF.OF implies OF --> 3CE (select index register)
+followed by (data byte) --> 3CF (data port).
+Registers PRO through PR4 are normally locked
+after power up. In order to access registers (PRO-
+PR4), the PR5 register has to be loaded with the
+value 05H. These registers stay unlocked until the
+PR5 register is loaded with another value.
+All PR registers, except for PR1 (1 :0), are set to 0
+at power on reset. The PR1 (1 :0) bits are latched
+internally at power on reset from the correspond-
+ing video memory data bus pins MO (1 :0), con-
+nected to the pullup or pulldown external resis-
+tors. Pullup resistors on MO(1 :0) causes PR(1 :0)
+to be latched low.
+8.1 PRO A,B Address Offset Registers
+A&B.
+The PVGA1A can control up to one megabyte of
+video RAM. However, the memory map for IBM
+PC and compatible product assigns 128 Kbytes of
+the available 1MB total system space to the video
+controller. Therefore, the video memory space
+starts at AOOOOH and ends at BFFFFH. To allow
+a second video card to co-exist, this space is fur-
+thur limited to a 64 Kbyte video memory partition.
+Primary offset register (PROA), is always enabled
+if. PR1 bit3 is O. PROA is normally used to control
+64KB of the available video address space.
+Alternatively, Paradise address offset register
+(PROA) and address offset register (PROB) may
+be used to access two 32KB.video RAM windows.
+PROA window is mapped from A8000H-AFFFF
+while PROB is mapped from AOOOOH-7FFFFH if
+PR1 bit 3 is set to 1 (Alternate address register
+PROB is enabled).
+These registers contain an offset which gets
+added to the system address when accessing
+1MB of video memory. Address offset register A
+is the primary address offset register and is al-
+ways enabled. On the other hand, alternate ad-
+dress offset register B is enabled only if PR1 bit3
+is set to 1. PROA,B register six bit offset is added
+to address bits (12:18) of the system address bus
+SA(0:19) to form a 20-bit address. It can be
+thought of as being segment registers OS and ES
+of the 8088 architecture. PROA,B will have 4KB
+segments.
+19-84 ADVANCE INFORMATION 10130190PVGA1A PARADISE REGISTERS (PR) PVGA1A
+PRO A - ADDRESS OFFSET REGISTER A - READ/WRITE PORT= 3CF & INDEX REGISTER=09
+765 432 0
+Reserved Primary Address Offset Bits
+Address Offset Register A
+Added to the System Address
+Selected When Address Bit A15=1
+it is the Default Address
+Offset Register
+PRO B - ADDRESS OFFSET REGISTER B - READIWRITE PORT=3CF & INDEX REGISTER=OA
+7 6 5 432
+Reserved Alternate Address Offset Bits
+Address Offset Register B
+Selected by System Address
+only if PR1 (bit 3)=1
+ADVANCE INFORMATION 10130190 19-85
+•PVGA1A
+S.2 PR1 Memory Size
+This register is 8 bits wide. Bits PR1 (1 :0) are
+latched internally at power on reset from the
+co~resp.onding memory data bus pins MD (1 :0),
+uSing either pullup or pulldown external resistors.
+Pullup resistors on MD(1 :0) causes PR1(1 :0) bits
+to be latched low. According to the VGA video
+memory organization, 256 Kbyte of the available
+memory space is divided into four 64 Kbyte maps
+(0-3) each defining bit planes (0-3). In mode 13,
+the four bit planes are chained to form one large
+bit plane.
+The starting address of the 256 Kbyte video
+memory buffer can be configured to match other
+video adapters, and, or, application programs.
+For example, 256 Kbyte video display buffer with
+128 Kbyte or 64 Kbyte segments can start at ad-
+dress AOOOO (Hex) while 32 Kbyte segments start
+at address BOOOO (Hex) or B8000 (Hex).
+P.VGA1A enhances memory size capability when
+bits 6 and 7 are programmed to extend video buff-
+er size to 512 Kbyte or 1024 Kbyte. The DRAM
+organizations supported by the PVGA1A and its
+associated video space table are shown below:
+PVGA1A PARADISE REGISTERS (PR)
+DRAMS MAS Video Memory
+Pin ~ace Planes
+64Kx4 N/U 256KB 4 (64KB
+Iper plane)
+64Kx4 Bank 512KB 4 (128KB
+Select per plane)
+256Kx4 DRAM Pin 1024KB 4 (256KB
+A8 Iper plane)
+When video memory size is 512 Kbyte, and 64
+Kbyte by 4 DRAMS are used, two banks of 64
+Kbyte form 128 Kbyte per plane. MA8 provides
+the bank selection using an external multiplexer to
+access the appropriate bank in a plane. Four
+planes form the desired 512 Kbyte video memory
+space. For 1024 Kbyte video memory size MA8
+is directly connected to the A8 address pin ~f the
+256 Kbyte by 4 DRAMS, and two DRAMS form a
+256 Kbyte per plane. Four planes make the
+desired 1024 Kbyte video memory space. For
+more details, refer to the programming section
+listed on the next page:
+19-86 ADVANCE INFORMATION 10130190PVGA1A PARADISE REGISTERS (PR) PVGA1A
+MEMORY SIZE REGISTER
+GRAPHICS MODE RAM ADDRESSING:
+PR1(7) PR1(6)
+0 0 256 K TOTAL; 64K1PLANE; IBM VGA MEMORY ORGANIZATION
+VIDEO BYTE WORD DBl WORD
+RAM
+ADDR
+BIT CPU CRT CPU CRT CPU CRT
+MA(17) 0 0 0 0 0 0
+MA(16) 0 0 0 0 0 0
+MA(15) A(15) CA(15) A(15) CA(14 A(15) CA(13)
+MA(14) A(14) CA(14) A(14) CA(13) A(14) CA(12)
+MA(2) A(2) CA(2) A(2) CA(1) A(2) CA(O)
+MA(1) A(1 ) CA(1) A(1 ) CA(O) A(15) CA(13)
+MA(O) A(O) CA(O) A(16) CA(15) A(14) CA(12)
+or or
+XRN(5) CA(13)
+PR1(7) PR1(6)
+0 256K TOTAL; 64K1PLANE; PVGA1A MEMORY ORGANIZATION
+VIDEO BYTE WORD DBlWORD
+RAM
+ADDR
+BIT CPU CRT CPU CRT CPU CRT
+MA(17) 0 0 0 0 0 0
+MA(16) 0 0 0 0 0 0
+MA(15) A(15) CA(15) A(15) CA(14) A(15 CA(13)
+MA(14) A(14) CA(14) A(14) CA(13) A(14) CA(12
+MA(2) A(2) CA(2) A(2) CA(1) A(2) CA(O)
+MA(1) A(1) CA(1) A(1) CA(O) A(17) CA(15)
+MA(O) A(O) CA(O) A(16) CA(15) A(16) CA(14)
+--
+ADVANCE INFORMATION 10130190 19-87PVGA1A PVGA 1A PARADISE REGISTERS (PR)
+PR1(7)
+1
+VIDEO
+RAM
+ADDR
+BIT
+MA(17)
+MA(16)*
+MA(15)
+MA(14)
+MA(2)
+MA(1)
+MA(O)
+PR1(6)
+o 512 KBYTE TOTAL IN FOUR PLANES; 128KB / PLANE IN PVGA1A
+MEMORY ORGANIZATION (EACH PLANE IS 2 BANKS OF
+64 KBYTE BY 8)
+BYTE WORD. DBLWORD
+CPU CRT CPU CRT CPU CRT
+A(16)* CA(16)* A(17)* CA(16)* A(18)* CA(16)*
+A(15) CA(15) A(15) CA(14) A(15) CA(13)
+A(14) CA(14) A(14) CA(13) A(14) CA(12)
+A(2) CA(2) A(2) CA(1) A(2) CA(O)
+A(1) CA(1) A(1) CA(O) A(17) CA(15)
+A(O) CA(O) A(16) CA(15) A(16) CA(14)
+NOTE: "*" Controls CAS external to PVGA1A
+PR1(7) PR1(6)
+1 1 1024 KBYTE TOTAL IN FOUR PLANES; 256K1PLANE IN PVGA1A
+MEMORY ORGANIZATION
+VIDEO BYTE WORD DBLWORD
+RAM
+ADDR CPU CRT CPU CRT CPU CRT
+BIT
+MA(17) A(17) CA(17) A(17) CA(16) A(17) CA(15)
+MA(16) A(16) CA(16) A(16) CA(15) A(16) CA(14)
+MA(15) A(15) CA(15) A(15) CA(14) A(15) CA(13)
+MA(14) A(14) CA(14) A(14) CA(13) A(14) CA(12)
+MA(2) A(2) CA(2) A(2) CA(1) A(2) CA(O)
+MA(1) A(1) CA(1) A(1) CA(O) A(19) CA(17)
+MA(O) A(O) CA(O) A(18) CA(17) A(18) CA(16)
+NOTES: 1. A(19)-A(0) are modified System Addresses through PROAor PROB.
+19-88
+2. CA(17)-CA(0) are CRT Controller Character Address Counter bits.
+3. XRN(5) is Miscellaneous Output Register 3C2, inverted bit 5. This bit selects the displayed
+page in chained modes. XRN(5)is selected as MA(O) if GR6(3) OR GR6(2) = 1.
+4. CA(13) is selected as MA(O) if CRTC Mode
+Register R17(5) = O.
+ADVANCE INFORMATION 10130190PVGA1A PARADISE REGISTERS (PRJ
+PR1 • MEMORY SIZE REGISTER· READIWRITE PORT=3CF & INDEX REGISTER=OB
+Memory Size
+256KB VGA
+256 PVGA1
+512 PVGA1
+1024 PVGA1
+765 4 3 2 1 0
+I0/1 I0/1 I0/1 I0/1 I0/1 I0/1 I0/1 I0/1 I
+I I I
+Memory BIOS ROM Mapped
+Size Select 1=BIOS ROM Mapped Out'
+o 0
+o
+o
+BIOS ROM Data Path Width
+1=16 Bit BIOS ROM Data Path'
+0=8 Bit BIOS ROM Data Path
+Enable Video Memory Bus
+1=16 Bit Wide Bus
+Enable Alternate Address Offset Register
+1=Alternate Address Offset Register B (PROB) Enable
+O=Primary Address Offset Register (A) Enable
+(See PRO A & PRO B Description)
+Memory Map Memory Map Select
+VGA Mapping 0 0
+First 256KB in 1MB Space 0 1
+First 512KB in 1MB Space 0
+First 1024KB in Larger
+Space
+PVGA1A
+NOTE: * = A Pull Up Resister On MD(O) Or MD(1) Line Sets These Bits To 0 At Power On Reset
+Bit?
+o
+o
+1
+1
+BitS
+o
+o
+1
+1
+Bit3
+Bit2
+Bit1
+Bit6
+o
+1
+o
+Bit4
+o
+1
+o
+1
+MEMORY SIZE
+256KB VGA
+256KB PVGA
+512KB PVGA
+1024KB PVGA
+MEMORY MAP
+VGAMapping
+1st 256KB in 1MB space
+1st 512KB in 1MB space
+1st 1024KB in larger space
+Enable Alternate Address Offset Register
+(Refer to PROA and PROB descriptions)
+Enable 16 bit bus for Video Memory
+When set to 1, the BIOS ROM has 16 bits data path.
+If set to 0, the BIOS ROM data path is 8 bits wide.
+A pullup on MD (1) sets this bit to 0 at power on reset.
+ADVANCE INFORMATION 10130190 19-89PVGA1A PVGAfA PARADISEREGISTERS (PRJ
+8.3 PR2 - VIDEO SELECT REGISTER - READIWRliE PORT=3CF & INDEX REGISTER::OC
+7 65432 o
+Clock to Horizontal Timing
+VGA/6845 Compatibility
+1=HSYNC Timing for 8/9 Dots/Character
+O=HSYNC Timing for 16/18 Dots/Character
+1=6845 Compatibility Mode
+O=VGA Mode Third Clock Select Line Sent to
+External Clock Chip if CNF(3)=1
+Bit7
+Bit 6
+Bit 5
+Bit4
+o
+o
+1
+1
+Bit 2
+Bit 1
+Bit 0
+19-90
+Character Map Select
+See Bits 5 and 2 See Bits 5 and 2
+Bit3
+o
+1
+o
+1
+Character Clock Period Control
+(SEE BELOW)
+It enables M24 mode.
+0= VGAmode.
+1 = 6845 Compatibility Mode
+Character Map Select. This bit in conjunction with PR2(2) and bit 4 of the
+attribute code, enables character maps from planes 2 or 3 to be selected
+per the table below:
+PR2(5) PR2(2) ATT(4) Plane Select
+o
+o
+1
+1
+1
+Character Clock Period Control
+o
+1
+o
+1
+1
+IBM VGA character clock (8 or 9 dots)
+7 dots (used for 132 character mode)
+9 dots
+10 dots
+x
+X
+X
+o
+1
+2
+2
+3
+2
+3
+Enable special color underline using all odd numbered attributes
+(e.g. Prpgramming 1 gives blue colored underline). In conjunction with
+PR2(5), this bit is also decoded to enable character maps from planes
+2 or 3. See PR2(5) for details.
+This bit is the third clock select line sent to the external clock chip if
+CNF (3) is set to 1. If CNF register(Bit3) is set to 0, the internal clock
+. select multiplexor is locked.
+1 = Set horizontal sync timing for 8/9 dots/character
+o= Set horizontal sync timing for 16/18 dots/character
+ADVANCEINFORMATION 10130190PVGA1A PARADISEREGISTERS (PR) PVGA1A
+8.4 PR3 - CRT CONTROL AND GROUP LOCKING
+The CRT control register description and software notation are summarized. For example,
+3?5.11 (7) refers to bit 7 of the CRTC data register 11 (Hex). To read this bit, first write 11 (Hex) to
+to 3?4, then read 3?5 and test bit 7's value.
+PVGA1A CRT CONTROLLER - REGISTER LOCKING
+Register locking is controlled by 4 bits. They are PR3 (5,1,0) and 3?5.11 (7) (Le. IBM
+Vertical Retrace End Register bit 7 controlled by index register 11). When bit 7 is 1,
+CRT contoller registers (RO-7) are write protected per VGA definition. For more
+information on the five groups, and their locking schemes, refer to the section below:
+GROUPO
+GROUP 1
+GROUP 2
+GROUP 3
+GROUP 4
+These registers are locked if PR3(5}=1 OR 3?5.11 (7)=1
+CRT controller register 00 ------ Horizontal Total characters per scan
+CRT controller register 01 ------- Horizontal Display Enable End
+CRT controller register 02 ------ Start Horizontal Blanking
+CRT controller register 03 ------ End Horizontal Blanking
+CRT controller register 04 ------ Start Horizontal Retrace
+CRT controller register 05 ------ End Horizontal Retrace
+These registers are locked if PR3(1)=0 AND 3?5.11 (7)=1
+CRT controller register 07(Bit6) ------ Vertical Display Enable End bit 9
+CRT controller register 07(Bit1) ------ Vertical Display Enable End bit 8
+These registers are locked if PR3(O)=1 OR 3?5.11 (7)=1
+CRT controller register 06 -------- Vertical Total
+CRT controller register 07(Bit7) ------ Vertical Retrace Start bit 9
+CRT controller register 07(Bit5) ------ Vertical Total bit 9
+CRT controller register 07(Bit3) ------ Start Vertical Blank bit 8
+CRT controller register 07(Bit2) ------ Vertical Retrace Start bit 8
+CRT controller register 07(BitO) ------ Vertical Total bit 8
+These registers are locked if PR3(O)=1
+CRT controller register 09(Bit5) ------ Start Vertical Blank bit 9
+CRT controller register 10 ------ Vertical Retrace Start
+CRT controller register 11 (Bits 3-0) ------ Vertical Retrace End
+CRT controller register 15 ------ Start Vertical Blanking
+CRT controller register 16 ------- End Vertical Blanking
+This register is locked if PR3(5)=1
+CRTC mode control register 17(Bit2) ----- Selects divide by two
+vertical timing
+ADVANCE INFORMATION 10130190 19-91
+..PVGA1A PVGA1A PARADISE REGISTERS (PRJ
+PR3 - CRT LOCK CONTROL REGISTER - READ/WRITE PORT=3CF & INDEX REGISTER=OD
+765432 0
+Lock Vertical Timing
+Lock HSYNC Polarity
+Lock Horizontal Timing
+1=Locks CRTC Registers of Groups
+2 and 3. Prevents Applications
+Software from Unlocking Group 2
+Registers (Sets 3?5.11 (7)=0) 1=Locks CRTC Registers of Groups
+oand 4. Prevents Applications
+Software from Unlocking Group 0
+Registers (Sets 3?5.11(7)=0)
+Lock Prevention
+1=Prevents Applications Software from
+Locking Registers of Group 1
+BitO
+Bit7
+Bit 6
+Bit 5
+Bit4
+Bit 3
+Bit2
+Bit 1
+19-92
+(Sets 3?5.11 (7)=1)
+CRT Control
+1=Controls Cursor Start, Stop, Preset Row Scan
+& Maximum Scan Line Address Register Values Times Two
+Bit 8 Control
+Controls Bit 8 of CRT Controller Start Memory
+Address High Register 3?5.0C & Bit 8 of Cursor
+Location High 3?5.0E. Enable Palette Registers
+in 6845 Mode
+Bit 9 Control
+Controls Bit 9 of CRT Controller Start
+Memory Address High Register 3?5.0C
+& Bit 9 of Cursor Location High 3?5.0E
+If set to 1the BIOS ROM is mapped out. Pullup reisistor latches 0
+after power up. Apullup on MD (0) sets this bit to 0 at power on reset.
+Lock VSYNC polarity, as programmed in 3C2 bit 7
+Lock HSYNC polarity, as programmed in 3C2 bit 6
+Lock horizontal timing.
+Locks CRTC registers of Groups 0 and 4.
+Prevents attempt by applications software to unlock Group 0
+registers by setting 3?5.11 bit 7=0.
+Bit 9 of CRT Controller Start Memory Address High Register
+3?5 .OC, and bit 9 of Cursor Location High 3?5 .OE. This bit
+corresponds to Character Address CA (17).
+Bit 8 of CRT Controller Start Memory Address High Register
+3?5.0C, and bit 8 of Cursor Location High 3?5.0E. This bit
+corresponds to Character Address CA (16). This bit is used
+to enable palette registers in non EGA (6845) mode. In the PVGA1A,
+the palette will be enabled all of the time.
+Cursor start, stop, preset row scan, and maximum scan line address
+registers values multiplied by two.
+1= Prevents attempt by applications software to lock registers of
+Group 1by its setting 3?5 .11 bit 7=1.
+ADVANCE INFORMATION 10130190PVGA 1A PARADISE REGISTERS (PR) PVGA1A
+8.5 PR4 - VIDEO CONTROL REGISTER - READIWRITE PORT=3CF & INDEX REGISTER=OE
+The video monitor output control register (PR4) can be programmed to tri-state the CRT display control
+outputs as well as video data for the RAMDAC, and memory control outputs.
+765 432 1 0
+IMIMIMIMIMIMIMIMI
+BLNKN I Jx~x~x~~~
+Mode Select
+EGA Compatible Mode
+1=BLNKN Output Supplies
+Pre-Display Enable
+O=External Video DAC to
+Generate Blank Signal
+Tristate HSYNC, VSYNC, BLNKN
+1=Tristate Output Pins HSYNC,
+VSYNC & BLNKN
+1=EGA Compatible. Disables Response
+to lOR 3X8-3XA, Except 3XA.
+3CO/3C1 Registers become Write
+Only (Reading Input Status
+Tristate Video
+Register Port 03C2 High=EGA
+Monitor Present)
+1=Tristate Video Outputs VID(7:0)
+O=3CO Register is Write Only, 3C1
+Register is Read Only (per
+Attribute Controller Register
+Definition)
+Tristate Memory Control
+1=Tristates Memory Control
+Outputs
+Lock Palette & Overscan
+1=Locks Palette &Overscan Registers
+Disable CGA Bit
+1=Disable CGA "Enable Video" bit In Mode
+Register 3D8.
+(Power On Reset Causes No Override)
+ADVANCE INFORMATION 10/30190 19-93
+l1liPVGA1A PVGA1A PARADISE REGISTERS (PR)
+PR4 • VIDEO CONTROL REGISTER (contd)
+Bit 7
+Bit 6
+Bit 5
+Bit 4
+Bit 3
+Bit 2
+Bit 1
+Bit 0
+19-94
+This bit controls the output signal BLNKN, which normally in the
+VGA mode, is used by the external video DAC chip to generate
+blanking.
+1 = Display enable.
+0= Blank.
+1 = Tristate the output pins HSYNC, VSYNC, and BLNKN.
+0= Normal operation.
+1 = Tristate the video outputs VID (7:0).
+o= Normal operation.
+1 = Tristates the memory control outputs RAS32N, RAS10N, CAS32N,
+CAS1ON, OE32N, OE10N, WE3N, WE2N, WE1N, WEON, and
+MA (0: 8).
+0= Normal operation.
+1 = Disables the CGA "enable video" bit in mode register 3D8. Power
+on reset causes no override.
+0= Normal operation.
+1 = Lock palette and overscan registers.
+0= Normal operation.
+1 = EGA Compatible Mode. It disables response to lOR 3X8-3XA, to
+turn off 6845 compatible modes except status register 3XA. Reading
+Input Status register port 03C2 high implies the presence of EGA
+monitor in VGA mode.. Also, registers at 3CO/3C1 change to write
+only mode if EGA compatibility bit is set. In VGA mode (PR(4) bit 1
+is zero) 3CO register is write only, while 3C1 register is read only, per
+the Attribute Controller registers definition.
+Paradise shift register control. It selects 640(400 by 480) by 256 color
+mode, in addition to the PVGA1A operation by enhancing IBM
+Mode 13, which has only 320 by 200 dot resolution.
+ADVANCE INFORMATION 10130190PVGA1A PARADISE REGISTERS (PR) PVGA1A
+8.6 PR5 - GENERAL PURPOSE STATUS BITS - READ/WRITE PORT=3CF & INDEX
+REGISTER =OF
+7+ 6+ 5+ 4+ 3 2 o
++General Purpose Read Only Read/Write Bits
+Status Bits From Memory
+Data (MD7:4) Pins
+Reserved
+NOTE: += Pull Oown Resistors Set These Bits To Logic 1
+Bit 0 Lock vertical timing. 1 = Locks CRTC registers of Groups 2 and 3. Overrides
+attempt by applications software to unlock Group 2 registers by its setting
+3?5 .11 bit 7=0.
+General purpose status bits (7:4) and Paradise register lock/unlock bits (2:0) are stored in the Paradise
+Register (PR5)
+Bits (7:4) These are general purpose status bits. They are latched at power on reset from
+the corresponding memory data bus pins MO (7:4) connected to the external
+INTERNAL I/O PORTS
+I/O PORT 46E8H ( AT MODE - WRITE ONLY)
+IBM has implemented a scheme for mapping the BIOS ROM on the PS/2 VGA display adapter card.
+This mapping is not done on Micro Channel based VGA implementations. The mapping is controlled
+through a five bit, write only register located at I/O address 46E8H. The card does not fully decode the
+address and it also appears at addresses 56E8H, 66E8H and 76E8H. The use of bits within the register
+.are as follows:
+07:05
+04
+03
+02:00
+Unused
+Setup
+Enable I/O and memory acceses
+BIOS ROM page select ( External Implementation)
+The external mapping logic affects the three most significant bits of address applied to the BIOS ROM.
+The ROM can, therefore, be thought of as consisting of eight, 4K pages. External circuitry is required to ....
+implement the BIOS ROM page selection using bits 02:00. The I/O port 46E8H bits (4 : 3) are provided ....
+inside the PVGA1A. Bits (2 : 0) are implemented externally. PVGA1A provides EBROMN as the write
+strobe to external circuitry inplementing BIOS ROM page mapping whenever 46E8H is accessed.
+ADVANCE INFORMATION 10130190 19-95PVGA1A PVGA1A PARADISE REGISTERS (PRJ
+I/O PORT 102H - VIDEO ENABLE (AT AND MICRO CHANNEL MODES)
+power On Self Test (POST) sleep bit 0 is used to awaken the PVGA1A after power on in the MCA mode.
+Program the I/O port 102H Option Select Byte #1 to enter the set up mode. Port 102H is internal to the
+PVGA1A. If the port 102H bit 0 is set to 1, the PVGA1A is functional. However, if the bit 0 is
+programmed as 0, the PVGA1A will only respond to setup read and write operations. It will disregard I/O
+or memory read / write operations and cause no interrupts in the set up mode. To enter the set up mode
+in AT bus applications, bit 4 of the partially decoded internal I/O port 46E8H is set to 1 before accessing
+the I/O port 102H. In MCA mode, when the CDSETUP (ElaN) signal pin is active low, the PVGA1A is in
+setup mode and port 102H can be accessed.
+VIDEO RAMDAC PORTS
+Video RAMDAC is implemented external to the PVGA1A. However, the WPLTN and RPLTN signals
+required by the RAMDAC are provided by the PVGA1A. WPLTN and RPLTN signals to the RAMDAC are
+generated when the following 1/ a ports are written to or read from:
+DACADDRESS
+3C8H
+3C7H
+*3C7H
+3C6H
+3C9H
+DAC OPERATION
+PEL address port ( write)
+PEL address port ( read)
+* DAC state (read only)
+PEL mask (readlwrite)
+PEL data register
+(read/write)
+DETAILS
+Readlwrite port
+Write only port
+* If bits 0/1 =1, DAC in read operation
+When bits 0/1 =0, DAC in write
+operation. Bits 2-7 are reserved.
+Not to be written by application code
+or color look up table will be changed.
+Three successive readlwrite bytes.
+* NOTE: This port is internal to PVGA1A.
+19-96 ADVANCE INFORMATION 10130190PVGAtA PARADISE REGISTERS (PR)
+PVGA1A CONFIGURATION BITS CNF (2:3) - NON-READ I NON-WRITE PORT
+Read Back As
+PR5 Bits (4:7)
+Bus Architecture Select
+1=IBM PC AT Bus Architecture Signals
+O=IBM Microchannel Architecture Signals
+Video Clock Source Control
+1=Configures PVGA1A Pins VCLK1 &VCLK2 as Outputs
+O=Configures PVGA1A Pins VCLK1 & VCLK2 as Inputs
+PVGA1A
+Bits CNF (2:3) are latched internally at power on reset from the corresponding memory data bus pins
+MD (2:3), connected to the external pullup or pulldown resistors. Pullup resistor sets MD(2:3) to logic 1.
+Note, that the configuration bits (2:3) are not readable since they are latched after power up. However,
+the configuration register bits (4:7) are readable after power up as PR5 bits (4:7). They appear as
+general purpose read only status bits in the PR5 register.
+CNF Bit(2) Bus Architecture Select
+Pulled low = IBM Microchannel architecture.
+Pulled high = IBM PC AT BUS architecture.
+CNF Bit(3) Video Clock Source Control.
+CNF bit3 configures PVGA1Apins VCLK1 and VCLK2 as inputs or
+outputs. It is reset to 0 for inputs and set to 1 for outputs.When used as
+inputs, these pins supply alternate video dot clocks. The selection of
+dot clocks is done by an internal multiplexer. When used as outputs,
+VCLK1 becomes an active low load pulse for an external Paradise Clock
+chip (the PCLK1), active during 1/0 writes to the port 3C2. VCLK2
+becomes a third clock select input to the external clock chip, which
+supplies multiple dot clock frequencies to the VCLKO input.
+For more details, refer to the PCLK1 data sheet.
+ADVANCE INFORMATION 10130190 19-97
+..PVGA1A
+9.0 APPLICATION
+The PVGA1A applications chapter is divided into
+various interfaces such as processor (AT or Micro
+Channel mode), video memory, RAMDAC
+(INMOS G171), analog monitor, and clock. The
+description and block diagrams are generic. No
+attempt is made to present schematic level
+details. Currently available application notes,
+technical briefs, and referenced literature at the
+end of the data sheet should supplement the in-
+formation provided in this chapter. External video
+subsystem enable 1/0 port at 3C3H is briefly ex-
+plained. The Figures 17 through 25 are shown
+along with their brief description on the sub-
+sequent pages.
+9.1 110 PORT 3C3H - VIDEO SUBSYSTEM
+ENABLE REGISTER
+The Paradise PVGA1A does not internally support
+the 3C3H port in either the AT or Micro Channel
+mode. In the Micro Channel mode, bit DO of this
+port is used to enable the video subsystem per
+APPLICATION
+IBM definition. If DO is 1, the video I I 0 and
+memory address decoding is enabled. When DO
+is 0, the video 1/0 and memory address is dis-
+abled. This port is set to enable ( logic 1 ) after
+power on. It is not affected by the VGA sleep bit (
+II 0 port 102H bit 0 ) of the Programmable Option
+Select (POS). When, PVGA1A is used in the
+Micro Channel bus designs, the read or write 1/0
+port at 3C3H is implemented externally
+The Figure 17 shows a block diagram of the
+PVGA1A with 8-bit PC/XT interface using 8-bit
+BIOS. The system data bus SD(0:7) and address
+bus SA(0:19) are shown along with associated
+buffers and BIOS ROM. Auto monitor sense line
+is also included.
+CONVENTION: "*" = Logic AND function, " I"
+=Inverted function, and" + " =Logic OR function
+27256-20
+SA<12 :14) DR • PA<12:14)---. A<12:14)
+SA(o:m---. A(o:m 0(0:7) .. DE CE
+~ t.=:-
+~ DA(O:?) SDCO:?>
+.D*R ~ EBRDMN
+EDBUFN
+DIR
+~
+SA(O:7) [> ~ PVGAIA
+H EABUFN
+SA(S:14) DA(S:14)
+MONITOR SENSE DAC1S)
+SA<1S:19) SA<15:19)
+RESET DRY RSET
+REFRESH EHEM
+AEN EION
+PULLED UP TO +5Y BHEN
+-SMEMR MRDN
+-SMEMII MIIRN
+-lOR lORN
+-!Oil !OliN
+liD CHRDY RDY
+NC IRQ
+NC DS16N
+NC SFDBKN (RDMI6N)
+Figure 17. 8-Blt PCIXl Interface With 8-Bit BIOS
+19-98 ADVANCE INFORMATION 10/30190APPLICATION
+Figure 18 illustrates 16-bit PC/AT interface with 8
+bit BIOS using PVGA1A. The processor data bus
+SD(0:15), and the system address bus SA(0:19)
+are shown. Associated address and data bus buf-
+fers, BIOSROM, and auto monitor sense are also
+PVGA1A
+shown in it. Note, PA(12:14) to BIOS ROM can
+be derived from the BIOS page mapping logic if
+implemented. Logic equations for upper data bus
+buffer gate EDBF1.
+/EDBF1 = /EDBUFN • EBROMN • /SMEMW· /SBHE * /DS16N
++ /EDBUFN * EBROMN • /SMEMR • /SBHE • /DS16N
+SAC12 :14) OR PAC12:14)-.,
+SAco:m-.,
+'245
+SDCO:7>.... ~ -- G DIR
+EDBUFN
+'245L
+SDCS:15)..~ G DIR
+EDBFl
+•'244
+SACO:7> ~ I>
+G G
+Y Y
+'244
+:14)-., I> SACS
+MONITOR SENSE-" G G
+Y Y
+SAC15:19)
+EDBUFN
+RESET DRV
+REFRESH
+AEN
+-SBHE
+-SMEMR
+-SMEM'"
+-IOR
+-IO'"
+1/0 CHRDY
+DS16N
+27256-20 LA2
+AC12:14)
+LAia LA21
+Aco:m LA20
+) LA1!=c
+LA1S
+DCO:7>
+~
+LA1!~
+DS16
+OE CE
+"'~-MEMCS16
+- -
+DACO:14)
+EBROMN
+DIR
+PVGA1A
+EABUFN
+DA(15)
+SAC15:19)
+... EDBUFN
+RSET
+EMEM
+EION
+~
+BHEN
+MRDN
+M"'RN
+IORN
+. IO"'N
+RDY
+NC IRQ
+DS16N
+NC SFDBKN CROM16N)
+Figure 18. 16·Bit PC/AT Interface With 8·Bit BIOS
+ADVANCE INFORMATION 10130190 19-99
+..PVGA1A
+Figure 19 describes 16-bit PC/AT interface with
+16-bit BIOS ROM implementation using PVGA1A.
+The system data bus SO(0:15), address bus
+SA(0:19), address and data bus buffers, and auto
+monitor sense input is presented. The (16KX8)
+upper and lower byte EPROMS, output enable
+lines (EROMO I EROM1), and EPROM buffer
+(Gated by EOBFX) are shown. Note that
+IEROMO = IEBROMN * ISMEMR * ISAO
+APPLICATlON
+PA(12:14) to BIOS ROM can be derived from the
+BIOS page mapping logic if it is implemented.
+Also, -MEMCS16 implementation limits addition of
+8 bit cards with memory addresses at the loca-
+tions of segment COOOH for 128 Kbyte memory
+space. Boolean equations for some of the impor-
+tant signals are listed:
+IEROM1 =IEBROMN * ISBHE * ISMEMR * IROM16N +IEBROMN * SAO * ISMEMR * ROM16N
+IEOBFX =IEBROMN * SAO * ISMEMR * ROM16N
+IEOBUF1 = IEOBUFN * ISMEMW * ISBHE * IOS16N +IEBROMN * ISMEMR * ISBHE * IROM16N
++ IEOBUFN * ISMEMR * ISBHE * IOS16N * EBROMN
+Figure 19 is illustrated on the subsequent page.
+19-100 ADVANCE INFORMATlON 10/30190APPLICATlON
+, SII(12:14) IJR PA(12:14) 1\(11:13)
+SACCI1) .......- .."'(0:10)
+1!71211-20
+1IA<8:I!1) 1lAC0:n.._ .._____..
+IE CE
+ERIJM1._~I_---1V "'*"
+~ ~1:13)
+11(0:10)
+!7U!8-20
+lIACO:nfo!.......
+1IACO!7)
+DE CE
+E1DIO ...__....... V ?
+Dm~~-----~~---f--~
+D~~----------,
+~
+SD(0:7)", ~ 14"-
+G DIR
+ElIIIUF'N--t:L
+~
+SD<8:m" ~
+DIR
+IlACO:14)
+-----iDRIJII'I
+EDIFl -.;..-4I.....-I~----.....DlR
+..!!!.
+SACQ!7) ---. [> ~ PVGA1A
+H .........--...--_....__..... EIIIUFN
+SACS:l4,... [> I+- DAC15)
+IIINITDR SENSE-. H ..~~-+--..
+SII05:19)
+ElIIIUF'N
+RESET DRV
+REFRESH
+liEN
+-SlI£
+-sMEMR
+-sMEMW
+-IIIR
+-1II\f
+I/IJ CHRDY
+DSI6N
+Ne
+RlJM16N
+SIIC1S:19>
+ElIIIUF'N RSET
+E!£II
+EIItI
+II£N
+It'IDN
+!NRN
+mRN
+IIIWN
+RDY
+IRII
+DS16N
+SFDBKN
+Figure 19. 16-Bit PC/AT Interface With 16-Bit BIOS
+ADVANCE INFORMATION 10/30190
+PVGA1A
+:>-..-MEMCS16
+•
+19-101PVGA1A APPLICATION
+Figure 20 indicates PVGA1A and 16-bit Micro
+Channel interface. The system data bus upper
+byte bits D(8:14) and lower data bus byte D(0:7)
+are sampled and buffered for the PVGA1A input
+pins DA(0:14). Likewise, system address byte
+upper bits A(8:14) and lower address byte A(0:7)
+are buffered and gated to the PVGA1A input pins
+DA(0:14). The most significant system address
+bits A(15:19) are latched and sent to the
+PVGA1A. The monitor sense input buffer and D15
+are gated into the DA15 input of the PVGA1A.
+The Micro Channel bus control signals provide
+the timing and are gated by the appropriate logic
+blocks to the PVGA1A.
+Associated Boolean equations are shown below:
+EMEM=
+NOTE:
+1.0
+2.0
+3.0
+(-CMD) * 3C3.DO * IA23 * IA22 * IA21 * IA20 * (M/-IO) * (MADE24) +
+(-CMD) * 3C3.DO * I(M/-IO) + I(-CMD) * EMEM
+ASYNCHRONOUS EXTENDED CYCLE (300NS) IS REQUIRED IN THIS
+CONFIGURATION. SIGNAL (-CD SFDBK) MAY NEED TO BE TRANSPARENTLY
+LATCHED WITH (-CMD). 3C3 IS AN EXTERNAL 1/0 PORT.
+RPLTN AND WPLTN GO TO THE RAMDAC.
+WPLTN AND RPLTN TO RAMDAC PORTS 3C6H-3C9H WILL NEED
+ADDITION OF TWO EXTERNAL WAIT STATES OR EXTERNAL
+SIGNAL GENERATION AS SHOWN BELOW.
+/wPLTN = I(M/-IO) * I(-SO) * (-S1) *1M * IA3 * A2 * A1 * (-CMD) * I(-CDSFDBK)
++ I(M/-IO) * I(-SO) *(-S1) *1M * A3 * IA2 * IA1 * (-CMD) *I(-CDSFDBK)
++ I(-CMD) * /wPLTN
+IRPLTN = I(M/-IO) * (-SO) * 1(-S1) *1M * A3 * IA2 * IA1 * (-CMD) * I(-CDSFDBK)
++ I(M/-IO) * (-SO) * 1(-S1) *1M * IA3 * A2 * A1 * lAO * (-CMD) * I(-CDSFDBK)
++ I(-CMD) * IRPLTN
+Figure 20 is drawn on the following page.
+19-102 ADVANCE INFORMATION 10130190APPLICATION PVGA1A
+-
+-CMD LE/[JE
+A(lS:19)- [> --. A(1S:19)
+: M/-l[)- ACT373
+- MRDN/MI-l[)
+ALS24S
+D(O:n--.
+~
+G DIR PVGA1A
+EDBUFN ~ t-
+ALS245
+D(8:1S)--.
+~ DA(O:14)
+G DIR
+r--'-r-- ~ , F DIR
+-CD DS 16
+- F244
+A(O:n .. [> ... NC )f- EBR[JMN
+- G G NC )f- EABUFN
+~ 'i 'i
+~
+-F244
+A(8:14) [> ...
+M[JNIT[JR SENSE ... G G
+... DA(15)
+r.J ~
+-:
+EDBUFN ... EDBUFN
+CHRESET .. RSET ;:
+EMEM EMEM
+SETUP : El[)N
+-SBHE
+- BHEN
+-SO MIJRN/-SO
+~
+-CMD 1[)IJN/-CMD
+-S1
+- l[)RN/-Sl
+~
+CD CHRDY
+- RDY
+~
+IRQ
+-CD DS 16 ... DS16N .. """!
+IRQ9
+- -CD SFDBK SFDBKN
+l1li - -
+Figure 1-20. 16-Bit Micro Channellntertace
+ADVANCE INFORMATION 10130/90 19-103PVGA1A APPLICATlON
+Figure 21 presents PVGA1Awith 256 Kbyte video
+memory organization using four 64 Kbyte maps.
+Each 64 Kbyte map is made from two (64KX4)
+DRAMs. The built in DRAM controller provides all
+the memory control signals and refresh cycles.
+The PVGA1A also supports 512 Kbyte, or 1024
+Kbyte video memory organization using (64KX4)
+DRAM modules.
+MA(a) _NC
+MDCO:15)
+MA(O: 7)
+RAS10N
+CAS10N
+oEION
+~D<O:4) ~D<O(4) ~D<O(4) ~ MD(O:3)~
+PVGA1A 64KX4 64KX4 64KX4 64KX4
+A(O:7) A(O:7) A(O:7) A(O:7)
+IRAS IRAS IRAS IRAS
+leAS ICAS ICAS leAS
+IDE IDE' IDE IDE
+T
+/l,/E
+T
+/l,/E
+\rIE1N
+'WEON
+RAS32N
+CAS32N
+oE32N
+~D<O(4) ~D<O(4) ~D<O(4) ~D<O(4)
+64KX4 64KX4 64KX4 64KX4
+A(D;]) Aco:n A<D:?) A(O:7)
+IRAS IRAS IRAS IRAS
+ICAS leAS leAS leAS
+IDE IDE IDE IDE
+T /l,/E
+T
+/l,/E
+I<E3N
+I<E2N
+Figure,21. 256 Kbyte DRAM Configuration
+19-104 ADVANCE INFORMATION 10/30190APPLICATION PVGA1A
+Figure 22 illustrates the PVGA1A and RAMDAC (INMOS G171) interface block diagram for analog
+monitors.
+IREF CURRENT REF
+DA(O: 7) D(O:7)
+LAm RSI
+LA(Q) RSO
+IJPLTN IJRN
+RPLTN RDN
+VID(O:7) PD(O: 7)
+PCLK PCLK
+BLKN BLANK
+R
+}'" G VIDEO
+B T MONITOR
+~ '?150 OhM PVGA1A
+V - HSYNC
+VSYNC
+Figure 22. RAMDAC (INMOS G171) Interface
+NOTE: LA (1), LA(O) are latched addresses.
+Figure 23 shows the PVGA1A and digital monitor connections.
+PVGA1A
+HSYNC
+'244
+VSYNC
+VIDCS)
+VID(4)
+VID(3)
+VID(2)
+VIDCl>
+VIDCO)
+m VIDEIl
+IlNNECTIlR C
+..
+r
+HSYNC
+VSYNC
+SEC RED
+SEC GREEN/INTENS
+SEC BLUE/VIDEIl
+RED
+GREEN
+BLUE
+Figure 23. Digital Monitor Interface
+ADVANCE INFORMATION 10130190 19-105
+IIIPVGA1A APPLICATION
+Figure 24 presents PVGA1A with external oscillators at the clock pins configured as inputs.. The clock
+selection is determined by register 3C2H bit 3 and bit 2. It is described by the table below:
+3C2H
+Bit 3
+o
+o
+1
+3C2H
+Bit2
+o
+1
+X
+CLOCK
+SELECTION
+VCLKO
+VCLK1
+VCLK2
+The Configuration register Bit 3 (MD3) should be tied low to make the PVGA1A signal pins (VCLK1,
+VCLK2) inputs.
+PVGA1A
+2S.17S MHZ.
+MD3
+~
+MClK
+VClKO -
+42 MHZ OR 36 MHZ
+28.322 MHZ VClKl
+36 MHZ DR EXT CLOCK VClK2
+Figure 24. Clock Interface
+Figure 25 illustrates PVGA1A pins VCLK1 and VCLK2 configured as outputs. This is done when the
+Configuration register Bit 3 (MD3) is tied high. The figure also shows how the VCLK1 and VCLK2 signals
+can be used to control external input clock multiplexor to select 1 of 8 possible clock frequencies.
++SV
+PVGA1A
+3 42MHZ MClK MD3
+2S.17SMHZ 1 Y1 VClKO
+2B.322MHZ 2
+36.00MHZ 3 8:1
+ClK4 4 MUX
+YClKI
+elKS S
+ClK6 6
+ClK? 7 .--- VCLK2
+CLK8 8
+A B C
+DA~==: DI
+Ql • • t DA2 D2 Q21-----l
+I
+[>
+Figure 25. External Multiplexing of the Video Clocks
+19-106 ADVANCE INFORMATION 10130190APPLICATION
+PVGA1A POWER UP CONFIGURATION
+The PVGA1A uses the MD(O:7) input pin to con-
+figure itself at power up/reset. These lines will,
+upon power up/reset, latch logic values depend-
+ing on whether there is a pull up or a pull down
+resister on them. PR1(1:0) and CNF(7:2) are the
+internal registers that are configured on power up.
+CNF(3:2) will latch a noninverted value (pull up
+resister = 1) into it and the others will latch an
+inverted value.
+PR1 bit 0 will latch the inverted value of MD(O). A
+value of 1 (pulled down) will map out the decoding
+of the BIOS ROM by the PVGA1A. A value of 0
+will map it in.
+PR1 bit 1 will latch the inverted value of MD(1). A
+value of 1 (pulled down) will signify to the
+PVGA1A that the ROM BIOS data path is 16 bits.
+The PVGA1A will bring SFDBKN active low in AT
+mode (static signal) and SFDBKN can be used to
+externally generate -MEMCS16 (off the AT Bus)
+for 16-bit ROM accesses. In Micro Channel Mode,
+SFDBKN changes function to be the -CD SFDBK
+signal output and DS16N is driven active when
+PR1 (1) is set and a valid ROM BIOS address is
+decoded.
+CNF(2) will latch the noninverted value of MD(2).
+A value of 1 (pulled up) will configure the PVGA1A
+PVGA1A
+for IBM PC/XT/AT architecture. A value of 0 will
+configure the PVGA1A for IBM PS/2 Micro Chan-
+nel Architecture. VGA1A Signal Pins and the inter-
+face will change functions depending on this
+value.
+CNF(3) will latch the noninverted value of MD(3).
+This bit configures the PVGA1A pins VCLK1 and
+VCLK2 as inputs or as outputs. A value of 0 (
+pulled down) will configure these pins as inputs
+and a value of 1 sets them as outputs. When
+used as inputs, these pins when connected to
+clock crystals supply the video dot clock. The
+selection of these clocks, through an internal mUl-
+tiplexer and along with VCLKO, depends on the
+value of 3C2H bits 2 and 3. When used as out-
+puts, VCLK1 becomes an active low load pulse
+when 3C2H is written to with data. VCLK2 be-
+comes the static value determined by the state of
+PR2 bit 1. When these signal pins are selected as
+outputs, the internal multiplexer is locked to select
+the VCLKO input pin as the video dot clock.
+CNF(7:4) will latch the inverted value of MD(7:4).
+These bits can be read through Paradise Register
+PRS bits 7 to 4. These are general purpose bits
+that may be used by the video BIOS. If reserved
+or unused by the BIOS, they are available to the
+application software.
+ADVANCE INFORMATION 10130190 19-107
+..PVGA1A
+PIN NO. 25(R
+PIN NO.1 IDENTIFIER
+I~1.344_ _ _ _
+L:==:=1.3901-------I 0.005 RAD. TYP
+AROUND ALL CORNERS
+( TOP VIEW)
+u.: UJ
+II:
+~
+DETAIL A
+~,------~~-~
+q
+.035
+.035 R
+t
+NOTE: All dimensions are in millimeters
+Figure 26. 100 Pin PLCC Package
+19-108 ADVANCE INFORMATION 10130190
+PACKAGEPACKAGE
+I<E-------- O.9001--------~
+11-E--------O.880----------"""i1
+i<E------- O.750------~
+1~------O.740 -------?oI1
+PIN NO.1 (REF)
+PIN NO. 25 (RE
+TOP VIEW
+Figure 27. 100 Pin JEDEC Plastic Flat Package (PFP)
+ADVANCEINFORMATION 10130190
+PVGA1A
+g
+o
+19-109
+•PVGA1A
+0.067
+«
+..... 0
+0
+ci
+-l
+...X
+0«
+ci~
+....I
+....I
+«0
+<!:lZ
+w::::>
+00
+r--.CI:
+19-110
+ex>
+0
+0
+ci
+DETAIL
+A
+PACKAGE
+0.061
+0.078
+J BUMPER DETAIL 'If
+JL
+ta...
+~
+LO
+C\I
+0
+ci
+0.010 RAD.
+TYP.
+4 DEG
+TYP.
+DETAIL A
+SIDE VIEW
+Figure 28. 100 Pin JEDEC Plastic Flat Package (PFP)
+ADVANCE INFORMATION 10130190REFERENCE PVGA1A
+REFERENCES
+A list of references for generating the PVGA1A data sheet information is shown below:
+IBM Personal Computer Hardware User Guide
+IBM Personal Computer XT Hardware User Guide
+IBM Personal Computer AT Hardware User Guide
+IBM Personal System 2 Model 30 Hardware User Guide
+IBM Personal Computer AT Technical Reference Manual
+IBM Personal System 2 Model 30 Technical Reference Manual
+IBM PC Options & Adapters Technical Reference Manual
+IBM Personal System 2 BIOS Reference Manual
+Personal Computer Reference Manual
+AT &T Video Display Controller VDC 750/ VDC 600 Installation Guide
+Hercules Graphics Card Owner's Manual
+Paradise OEM Technical Publication Manual
+( IBM # 6322510 )
+( IBM # 6322511 )
+( IBM # 6280066 )
+( IBM # 68x2230 )
+( IBM # 6280070 )
+( IBM # 68x2201 )
+( IBM # 6322509)
+( IBM # 68x2260 )
+( IBM # 6025005 )
+The customers are urged to refer to the manuals listed above and supplement their knowledge from
+other books and literature available in the market.
+ADVANCE INFORMATION 10130190 19-111
+•

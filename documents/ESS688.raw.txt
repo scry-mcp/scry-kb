@@ -1,0 +1,318 @@
+S688 AudioDrive®
+The ES688 AudioDrive® is a single, mixed-signal, 16 bit stereo, VLSI
+chip for adding audio to personal computers. The AudioDrive can
+record, compress, and playback voice, sound and music with mixer
+controls. It consists of an embedded microprocessor, [16-bit A/D and
+D/A, DMA control, internal programmable memory and timer as well
+as custom logic and PC bus interface logic. In addition, there is built-
+in circuitry to simplify connections to microphone. It has stereo inputs
+for CD-audio, line-in, and music synthesis chip, as well as connections
+to joystick, MIDI and speakers.
+The AudioDrive has a built in 5 channel mixer for both record and
+playback. It has stereo inputs for CD-audio, line-in, music synthesis, and
+digital audio, and a mono input for a microphone.
+It is available in an industry standard surface mount 100 pin plastic quad
+flat package(PQFP).
+A complete set of reference designs, bundled software and drivers is
+available with the chip.
+BLOCK DIAGRAM |
+a ROG
+' + Gi
+i SWITCHED OUTPUT VOLUME «| Us rs
+' CAPACITOR t '
+a pal taAss MUTE CONTROL |L_—_4}_rou R
+I
+LINER —7— | pevorning RECORDING WONTOR |———}— Four
+uNEL |_| | SOURE pn
+AXA ' wun —tom TI
+| VOLUME STEREO }
+NIKL __1__| | CONTROL | | PROGRAM smo | +——}—10k
+MUSIC R ' MABLE $6 BT ' — WOR DACAIC ——}+—ANT EL
+MUSIC L = ;
+t
+1 i
+{ eee ese}
+i] i)
+1 i)
+CUR} ' Sak
+VREF : ' CLOCK AKL Mind Pi | GeNeFArOR GENERATOR ETO
+Coreen Ros x
+RESET ¥0
+8
+Hd Proce
+Aga CONTROLLER «= F—7] . DATA SUFFER nan
+ROLE) 256 BYTE ARO ,
+OARS,
+MCKARG
+cE
+AS. OD
+0840.1) = |———VOD0
+16401) MICROPROCESSOR
+FSS PROGRAMMABLE
+FEN 0
+ENING CONTROLLER
+Jove
+Jovwre
+cho
+ont} —_ ROM
+“a
+MSO:
+e Single, mixed-signal, high performance VLSI chip
+e 16-bit stereo
+* Record, compress, and playback voice, sound and music
+« 5 channel mixer
+Stereo inputs for line-in, CD-ROM, and music synthesis and a
+mono input for microphone
+¢ Audio mixer controls for inputs and outputs
+« Mixer controlled recording
+* Data transfer via DMA or programmed I/O
+e Address decode outputs for joystick and music synthesis
+« Power management
+e Integrated 16-bit A/D and D/A converters
+« Patented ESPCMTM compression for lower bit rates
+¢ Programmable volume control for both record and playback.
+« Programmable sample rate from 4,000 to 44,100 Hz for record
+and playback
+* Also supports 3.3 volt operation
+* Windows compatible and OLE compliant
+¢ Supports The Microsoft® WindowsTM Sound System
+* Sound BlasterTM compatible and Sound Blaster ProTM
+compatibleTM with FM synthesis chips
+e MIDI support
+APPLICATIONS
+*# PC Audio
+e Business Audio
+* Microsoft's Windows Sound System
+e Multimedia PC
+« PC Games
+IMPLEMENTATION PLATFORMS]
+* Desktop Systems
+e Green PCs
+e Notebooks
+e Motherboards
+« Multifunction Cards
+Sound Cards
+ESS Technology, Inc.
+09/94ES688 AudioDrive®
+DIGITAL PIN DESCRIPTION ASO,ASI | Inputs Inputs with internal pull-down devices. These inputs select
+the address bank:
+ASI ASO Address Bank
+it) 0 22X
+VDDD, | Power Digital Supply and Ground Pins 0 i 23X
+GNDD i 9 24%
+{ { 25%
+FMCLK Output Input Clock divided by 4 (3.58 MHz) for external FM ee os Son Ste ete Se
+synthesis chip such as YM3812 DSO,DSi | inputs Inputs with internal pull-down devices. These inputs select
+the DMA channel:
+FMCSB | Output ‘| Active low address decode output for external FM synthesis DSi DSC DRQx/DACKBx — Recommended
+chip. This output is active low when AEN=0 and A[9:0] 1SAD RQ/IDACK
+ate among the set 388H-389H, 2x8H-2x9H, 2x0H- 23H, 9 0 NONE -
+0 i DRQA, DACKBA = DRQO/DACKO
+: ; 1 0 ORQB, DACKBB =DRQI/DACK]
+JOYWRB | Output | Active low decode for joystick, write to port 201H. i i DROC, DACKBC DRQ3/DACK3
+JOYRDB | Output Active low decode for joystick, read from port 201H. IRQ Outputs | Active high interrupt request to AT bus. Unselected IRQ
+GPOO Output | Output that is set low when the ES688 is powered-up and ; B.C.D 7 _ ouspuns are high Impedance
+set high when the ES688 is powered-down. DRQ Outputs | Active high DMA request to AT bus. Unselected DRQ
+} A,B,C outputs are high impedance. When DMA is not active, the
+GPO! Output MIDI serial data output selected DRQoutput has a weaker pull down device that
+GPIo Input Option input: noigs the DRO ne ynactive unless anather device that
+0: £5688 Emulates Sound Blaster v. 2.1 |: shares the same ; Q ine can source enough current to
+|: £5688 Emulates Sound Blaster PRO v. 3.1 make the ORQ line active,
+GPII Input MIDI serial data input. re Inputs Active low DMA acknowledge inputs from AT bus.
+RESET Input Active high reset from AT bus. _— ee ~ -
+FMRSTB | Outpur | Inverted RESET output for external FM synthesizer. ANALOG PIN DESCRIPTION
+SCLK Input Option input:
+0: Clock from EXTCLK input Noe Power Analog supply and ground.
+|: Clock from crystal connected to pins Xl and XO
+MIC Input Microphone input. MIC has an internal pull-up resistor to
+EXTCLK | Input 14.32 MHz clock input from AT bus. No connection if CMR.
+SCLK=I.
+LINE LR Input Line input left,right. LINE LR have internal pull-up resistors
+xO Output Optional crystal oscillator output. CMR. to CMR
+xl Input Optional crystal oscillator input. No connection if SCLK=0. AUXLR Inpuc Aux{CD) input left, right. AUXL R have internal pull-up
+resistors to CMR.
+IORB Input Active low read strobe from AT bus.
+MUSIC L.R | Inpuc Music input left, right. MUSIC LR have internal pull-up
+lIOWB Input Active low write strobe from AT bus. resistors to CMR
+; FOUT LR | Output | Alter outputs Jefe, right. A.C. coupled externally to CIN LR
+A0-A9 Inputs Address inputs from AT bus. in order to remove DC offsets. These outputs have
+; internal series resistors of about 5K ohms. Capacitors to
+AEN Input Active low address enable from AT bus. analog ground on these pins can be used to create a
+lowpass filter pole that removes switching noise introduced
+D0-D7 vo Bi-directional data bus. These pins have weak pull-up by the switched capacitor filters.
+devices to prevent these inputs from floating when not
+driven.
+CIN LR Input Capactive coupled inputs left, right. These inputs have
+ENB245 | Ourput Active low output when ES688 is being read or written to. internal pull-up resistors to CMR,
+Intended to be connected to the enable control of an
+external 7418245. VREF Output | Reference generator resistor divider output. Should be
+bypassed to analog ground with a .047 uf capacitor.
+FMENB2 | Ourput Similar to ENB245, except also is active for read/writes to
+any FM port such that FMCSB is active low. CMR Output | Buffered reference output. Should be bypassed to analog
+ground with a 10 uf tantalum capacitor.
+ith i - ices. T i | ISO,IS4 Inputs Inputs with internal pull down devices. These inputs select AOUT LR | Output | Line level stereo outputs, left, right.
+the interrupt request pin:
+St $0 IRQx_ Recommended MOUT Output | Mono output of AOUT L and AOUT R summed. MOUT
+ISA/ IRQ can drive an A.C.-coupled 100 ohm load.
+0 0 IRQA IRQI
+9 | IRQB IRQS REFSEL Input Option input,
+| 9 IRQOC IRQ7T Analog GND: normal operation
+| | iRQD IRQIO Analog VDD: reserved.
+ESS Technology, Inc.
+09/947] rad
+ES688 Rapa
+sv vob
+a ne
+GND
+eer + GNOD GNGA _—
+ast
+tT ane if CDR
+eae 1S)
+4 ara] ae df cD mh
+wee UNE i} Lune in
+Isa neser EREL 1} tine in
+BUS REABE
+ie 44 Mie In
+PRO AB
+AEN REE 4}
+Ai 2 REESEL
+PHS MS
+awd
+ct ey
+| Ee FMENGIES cat ae
+a L . route pen}
+7 7 t oy cmt nue mh
+oR
+AGT to Stores Power Amp
+‘ors Msi —
+WE
+m muse +f +
+al FMRSTE
+OSC (14 32 Muzy Extcue FMCSB
+Syntheses Dat Support
+Fa
+6 8 8 eo aaageg 428 ¥VavavOau-¢ aga
+oS SOs ECU SSE Sg aVagoagoo-2sEaK = Sean
+RXESEGSOOLE See LARRABEE SESES55005S
+DOOD OOOOOOR OOOO Oona
+EXTCLK (I CIGNDA
+scx e 1S Mout
+RESET Lo L_IVDDA
+FMRSTB [7] CIAQUTR
+Nc CI [JAQUT L
+Nc PUILINE R
+nc CI CUNE L
+ne (J ES CICMR
+Nc [ tIVREF
+nc CJ LICINR
+ne (3 PICINL
+ne C] : ° LJIVODA
+NOL. AudioDrive JREESEL nce LIGNDA
+nc CJ CImic
+ao [AUX R
+Ai CI PJAUX
+ar IMUSIC R
+A3 [7] ,® ay dmusic
+aa (it LJFOUTR
+DOO
+4G att eS zoaGAoCoOooO sea Ae Bees aoe
+az azZO8 oz2
+> ZG>Z >oo
+a & ire
+=z
+ra
+ESS Technology, Inc.
+09/94ES688 AudioDrive®
+Parameter Pins Min | Typ Max Unit
+(Conditions)
+Reference CMR, VREF 2.25 Volts
+Voltage {(VDDA = 5.0V)
+Input LINE UR, AUX UR, MUSIC UR, | 30K 400K Ohms
+Impedance MIG
+CIN UR 35K | SOK 6K Ohms
+Output FOUT UR 35K | SK 6.5K Ohms
+Impedance
+AOQUT UR max load for full-scale 5K Ohms
+output range
+Input Voltage | MIC 10 428 mVp-p
+Range
+LINE UR, AUX UR, MUSIC UR 05 VODA-0.5 Volts
+Output Voltage |AOUT UR, 05 VDDA-1.0 Volts
+Range full-scale output range
+Gain Mic Preamp 26 dB
+VO Range Input Volume Range 0 22.5 dB
+Output Volume Range 46.5 +10 dB
+MAXIMUM RATINGS |
+Ratings Symbol Value Units
+Analog Supply Voltage VDDA 0.3 to 7.0 Vv
+Digital Supply Voltage VDDD 0.3 to 7.0 v
+Input Voltage VIN -0.3 to 7.0 v
+Operating Temperature Range TA Oto 70 Deg Ct
+Storage Temperature Range TSTG -50 to 125 Deg C
+Chime
+Mixer
+Timer
+BUNDLED SOFTWARE
+Stopwatch
+Talking Calculator
+Talking Clock
+Audio Recorder
+Audio Reminder
+Audio Clip Library
+{P) US Patent 4,254,125 and others
+ESPCM, and AudioDrive are trademarks of ESS Technology, inc.
+Microsoft is a registered trademark and Windows is a trademark of Microsoft Corporation.
+kes of Inter
+T Phere; Machi
+IBM, OS/2 and Operating Systenv2 are registered trad:
+Corporation
+Sound Blaster and Sound Blaster Pro are trademarks of Creative Labs, Inc.
+F
+(®} Compatible with Sound BlasterTM version 2.01 voice i/O functions as documented in the Sound
+Blaster Series Developer Kit (except 44KHz playback)
+{=*) Compatible with Sound Blaster ProTM version 3.01 voice and MIDI I/O functions as documented
+in the Sound Blaster Series Developer Kit.
+Symbol Parameter Min | Max | Unit Conditions
+input High Voltage: Ail oo.
+VIHi except GPIt 2.0 Vv VDDD=min
+VIH2 Input High Voltage: GPI1 3.0 Vv VDDD=min
+Vit input Low Voltage 0.8 Vv VDDD=max
+Output Low Voltage, Alt IOL= 4mA,
+VOLT | exceptD[7-0], DROx, IROx 04 7 ¥ | vppp=min
+Output High Voltage, Al jOH = -3 mA,
+VOHT | except DI7-0], DROxIRax | 24 Vv] vopp=max
+Output Low Voltage,DI7:0}, IOL = 16 mA,
+VOL2 | DROx, IROx 04 1 Vv | Vopp=min
+Output High Voltage, JOH = 12 mA,
+VOH2 | DI7:0], DRQx, IROx 24 V | vopp=max
+Output LowVoltage, Select -
+VOL3 DROx when DMA inactive. 0.4 Vv OL = O.8mA
+VDDD= max,
+D[7:0] high or
+VDDD, VDDA floating, Other
+1CCT | StandbyCurrent 40 | UA | inputs at VODD
+or GND and
+static.
+VDDD= max,
+icc2 VDDD, VDDA Active 50 mA Oscillator rate
+at 14.32 MHz
+SERVICE & SUPPORT |
+Bundled Drivers:
+Microsoft Windows
+Microsoft Windows NT
+Microsoft Windows Sound System
+IBM® OS/2®
+Evaluation Kit
+Manufacturing Kit
+Bundled Audio Application Software
+Reference Design
+eS =. c= cS)
+5 eB wae
+© aro ea erst 9
+ESS Technology, Inc.
+46107 Landing Parkway
+Fremont, CA 94538
+TEL: (510) 226-1088
+FAX: (510)226-8868 AudioDrive’
+ESS Technology, Inc.
+09/94

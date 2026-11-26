@@ -1,0 +1,314 @@
+int33	ibm-pc:call:0x33/0x00/0x1C	1	ok	title line 5648 says set interrupt rate, v6.0+
+int33	ibm-pc:call:0x33/0x00/0x1C	2	ok	5648 title
+int33	ibm-pc:call:0x33/0x00/0x1C	3	ok	5650,5656-5660 give BX rate values as stated
+int33	ibm-pc:call:0x33/0x00/0x1C	4	ok	5651-5652 only on InPort mouse, >4 unpredictable
+int33	ibm-pc:call:0x33/0x00/0x1C	5	ok	5648-5652 hold no Return line
+int33	ibm-pc:call:0x33/0x00/0x1C	6	ok	mouse.cpp:1997 case 0x1c
+int33	ibm-pc:call:0x33/0x00/0x1C	7	ok	1997-1999 whole body is comment and break
+int33	ibm-pc:call:0x33/0x00/0x1C	8	ok	1997-1999 whole body does not read BX
+int33	ibm-pc:call:0x33/0x00/0x1C	agrees dosbox-x 5	ok	1997-1999 empty body, nothing returned
+int33	ibm-pc:call:0x33/0x00/0x1D	1	ok	5662 title
+int33	ibm-pc:call:0x33/0x00/0x1D	2	ok	5662 title
+int33	ibm-pc:call:0x33/0x00/0x1D	3	ok	5664
+int33	ibm-pc:call:0x33/0x00/0x1D	4	ok	5665
+int33	ibm-pc:call:0x33/0x00/0x1D	5	ok	2000 case 0x1d
+int33	ibm-pc:call:0x33/0x00/0x1D	6	ok	2001 mouse.page = reg_bl; BH absent from the whole 2000-2002 body
+int33	ibm-pc:call:0x33/0x00/0x1D	7	over	line 1528 shows only "mouse.page = 0;" not that it is inside Mouse_AfterNewVideoMode (true around: mouse.cpp:1398-1545 at the pin)
+int33	ibm-pc:call:0x33/0x00/0x1D	agrees dosbox-x 2	ok	2001 stores the page value
+int33	ibm-pc:call:0x33/0x00/0x1D	agrees dosbox-x 4	agrees-no	row says the cursor is displayed on the page; line 2001 only stores mouse.page, nothing in the cited line draws or places the cursor (does only part)
+int33	ibm-pc:call:0x33/0x00/0x1E	1	ok	5668
+int33	ibm-pc:call:0x33/0x00/0x1E	2	ok	5670
+int33	ibm-pc:call:0x33/0x00/0x1E	3	ok	2003 case 0x1e
+int33	ibm-pc:call:0x33/0x00/0x1E	agrees dosbox-x 2	ok	2004 reg_bx = mouse.page
+int33	ibm-pc:call:0x33/0x00/0x1F	1	ok	5673
+int33	ibm-pc:call:0x33/0x00/0x1F	2	ok	5675-5678
+int33	ibm-pc:call:0x33/0x00/0x1F	3	ok	5676-5677
+int33	ibm-pc:call:0x33/0x00/0x1F	4	ok	5679
+int33	ibm-pc:call:0x33/0x00/0x1F	5	ok	5680
+int33	ibm-pc:call:0x33/0x00/0x1F	6	ok	5681
+int33	ibm-pc:call:0x33/0x00/0x1F	7	ok	2006 case 0x1f
+int33	ibm-pc:call:0x33/0x00/0x1F	8	over	"keeps the 001Fh it held on entry" is not shown by 2006-2014 (no AX store is, but the entry value comes from the switch on reg_ax) (true around: mouse.cpp:1598,2006)
+int33	ibm-pc:call:0x33/0x00/0x1F	9	ok	2007-2009 reg_bx=0, SegSet16(es,0), TODO comment
+int33	ibm-pc:call:0x33/0x00/0x1F	10	ok	2006-2014 whole body stores enabled false, oldhidden, hidden=1, no vector restore
+int33	ibm-pc:call:0x33/0x00/0x1F	11	vs	2012 shows a store the doc row 4 (restore vectors) does not speak of; it differs from nothing in row 4, so it is an extra not a differs
+int33	ibm-pc:call:0x33/0x00/0x20	1	ok	5684
+int33	ibm-pc:call:0x33/0x00/0x20	2	ok	5686-5688
+int33	ibm-pc:call:0x33/0x00/0x20	3	ok	5689-5690
+int33	ibm-pc:call:0x33/0x00/0x20	4	ok	5691
+int33	ibm-pc:call:0x33/0x00/0x20	5	ok	2015 case 0x20
+int33	ibm-pc:call:0x33/0x00/0x20	6	over	"keeps the 0020h it held on entry" is not shown by 2015-2018 (true around: mouse.cpp:1598,2015)
+int33	ibm-pc:call:0x33/0x00/0x20	7	ok	2015-2018 whole body stores enabled true, hidden=oldhidden, no vector
+int33	ibm-pc:call:0x33/0x00/0x21	1	ok	5694
+int33	ibm-pc:call:0x33/0x00/0x21	2	ok	5696-5697
+int33	ibm-pc:call:0x33/0x00/0x21	3	ok	5699
+int33	ibm-pc:call:0x33/0x00/0x21	4	ok	5698
+int33	ibm-pc:call:0x33/0x00/0x21	5	ok	5700
+int33	ibm-pc:call:0x33/0x00/0x21	6	ok	2019 case 0x21
+int33	ibm-pc:call:0x33/0x00/0x21	7	over	"AX keeps the 0021h it held on entry" is not shown by 2019-2031; the if(Mouse_Drv) skip and BX not set are shown (true around: mouse.cpp:1598,2019)
+int33	ibm-pc:call:0x33/0x00/0x21	8	over	lines 1549,1345-1349 do not show that the call sits in Mouse_Reset (true around: mouse.cpp:1546-1576); the rest is shown
+int33	ibm-pc:call:0x33/0x00/0x21	9	over	lines 1551-1560 do not show they are in Mouse_Reset (true around: mouse.cpp:1546-1576); the stores themselves match
+int33	ibm-pc:call:0x33/0x00/0x21	10	over	lines 1562-1569 do not show they are in Mouse_Reset (true around: mouse.cpp:1546-1576); the loop over MOUSE_BUTTONS matches
+int33	ibm-pc:call:0x33/0x00/0x21	11	over	lines 1572-1575 do not show they are in Mouse_Reset (true around: mouse.cpp:1546-1576); "handler call mask" and "in-handler flag" are readings of sub_mask and in_UIR the lines do not state (true around: mouse.cpp:1907,2289)
+int33	ibm-pc:call:0x33/0x00/0x21	12	ok	2024 reg_bx = MOUSE_BUTTONS, 160 defines 3
+int33	ibm-pc:call:0x33/0x00/0x21	agrees dosbox-x 2	ok	2022-2023 if Mouse_Drv reg_ax=0xffff
+int33	ibm-pc:call:0x33/0x00/0x22	1	ok	5703
+int33	ibm-pc:call:0x33/0x00/0x22	2	ok	5703
+int33	ibm-pc:call:0x33/0x00/0x22	3	ok	5705,5711-5720
+int33	ibm-pc:call:0x33/0x00/0x22	4	ok	5706-5707
+int33	ibm-pc:call:0x33/0x00/0x22	5	ok	2032 case 0x22
+int33	ibm-pc:call:0x33/0x00/0x22	6	ok	2032-2048 whole body, no version test, mouse.language = reg_bx
+int33	ibm-pc:call:0x33/0x00/0x22	agrees dosbox-x 2	ok	2047 stores BX into mouse.language
+int33	ibm-pc:call:0x33/0x00/0x22	agrees dosbox-x 3	ok	2047 stores BX as the language code unchanged
+int33	ibm-pc:call:0x33/0x00/0x23	1	ok	5722
+int33	ibm-pc:call:0x33/0x00/0x23	2	ok	5724
+int33	ibm-pc:call:0x33/0x00/0x23	3	ok	5725
+int33	ibm-pc:call:0x33/0x00/0x23	4	ok	2049 case 0x23
+int33	ibm-pc:call:0x33/0x00/0x23	5	over	lines 2050 and 1527 do not show "what the set language call stored" nor the function Mouse_AfterNewVideoMode (true around: mouse.cpp:2047 and 1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x23	agrees dosbox-x 2	ok	2050 reg_bx = mouse.language
+int33	ibm-pc:call:0x33/0x00/0x24	1	ok	5728
+int33	ibm-pc:call:0x33/0x00/0x24	2	ok	5730
+int33	ibm-pc:call:0x33/0x00/0x24	3	ok	5731
+int33	ibm-pc:call:0x33/0x00/0x24	4	ok	5733
+int33	ibm-pc:call:0x33/0x00/0x24	5	ok	5734
+int33	ibm-pc:call:0x33/0x00/0x24	6	ok	5735
+int33	ibm-pc:call:0x33/0x00/0x24	7	ok	5736
+int33	ibm-pc:call:0x33/0x00/0x24	8	ok	5737-5739
+int33	ibm-pc:call:0x33/0x00/0x24	9	ok	2052 case 0x24
+int33	ibm-pc:call:0x33/0x00/0x24	10	ok	2052-2058 whole body writes BX,CH,CL, reads none
+int33	ibm-pc:call:0x33/0x00/0x24	11	ok	2052-2058 whole body has no AX store
+int33	ibm-pc:call:0x33/0x00/0x24	agrees dosbox-x 4	ok	2055 reg_bx=0x805 gives BH 8
+int33	ibm-pc:call:0x33/0x00/0x24	agrees dosbox-x 5	ok	2055 reg_bx=0x805 gives BL 5
+int33	ibm-pc:call:0x33/0x00/0x24	agrees dosbox-x 6	ok	2056 reg_ch=0x04 PS/2 type
+int33	ibm-pc:call:0x33/0x00/0x24	agrees dosbox-x 7	ok	2057 reg_cl=0 PS/2
+int33	ibm-pc:call:0x33/0x00/0x25	1	ok	5742
+int33	ibm-pc:call:0x33/0x00/0x25	2	ok	5744
+int33	ibm-pc:call:0x33/0x00/0x25	3	ok	5751
+int33	ibm-pc:call:0x33/0x00/0x25	4	ok	5752
+int33	ibm-pc:call:0x33/0x00/0x25	5	ok	5753-5756
+int33	ibm-pc:call:0x33/0x00/0x25	6	ok	5757
+int33	ibm-pc:call:0x33/0x00/0x25	7	ok	5758-5759
+int33	ibm-pc:call:0x33/0x00/0x25	8	ok	5745
+int33	ibm-pc:call:0x33/0x00/0x25	9	ok	5746
+int33	ibm-pc:call:0x33/0x00/0x25	10	ok	5747
+int33	ibm-pc:call:0x33/0x00/0x25	11	ok	2059 case 0x25
+int33	ibm-pc:call:0x33/0x00/0x25	12	ok	2059-2076 whole body, AH is 0x40|(cursorType<<4)|0x01, no constant for bit 7
+int33	ibm-pc:call:0x33/0x00/0x25	13	ok	2072 0x01/*30 reports/sec*/
+int33	ibm-pc:call:0x33/0x00/0x25	14	ok	2071 reg_al = 1 GUESS for MDDs
+int33	ibm-pc:call:0x33/0x00/0x25	15	ok	2073
+int33	ibm-pc:call:0x33/0x00/0x25	16	ok	2074
+int33	ibm-pc:call:0x33/0x00/0x25	17	ok	2075
+int33	ibm-pc:call:0x33/0x00/0x25	18	over	line 1531 shows only "mouse.cursorType = 0;" not that it is in Mouse_AfterNewVideoMode (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x25	agrees dosbox-x 2	ok	2071-2072 store AL and AH
+int33	ibm-pc:call:0x33/0x00/0x25	agrees dosbox-x 4	ok	2072 0x40 integrated sets bit 14 of AX
+int33	ibm-pc:call:0x33/0x00/0x25	agrees dosbox-x 5	ok	2072 cursorType<<4 in AH is bits 13-12 of AX
+int33	ibm-pc:call:0x33/0x00/0x26	1	ok	5761
+int33	ibm-pc:call:0x33/0x00/0x26	2	ok	5763
+int33	ibm-pc:call:0x33/0x00/0x26	3	ok	5764
+int33	ibm-pc:call:0x33/0x00/0x26	4	ok	5765
+int33	ibm-pc:call:0x33/0x00/0x26	5	ok	5766-5767
+int33	ibm-pc:call:0x33/0x00/0x26	6	ok	2077 case 0x26
+int33	ibm-pc:call:0x33/0x00/0x26	7	ok	2077-2081 whole body copies max_x,max_y, no version test
+int33	ibm-pc:call:0x33/0x00/0x26	8	over	line 1532 shows only "mouse.enabled=true;" not that it is in Mouse_AfterNewVideoMode (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x26	9	vs	extra but official line 5764 "maximum virtual X (for current video mode)" and 5765 speak of the subject, the maxima set per video mode; should be differs/place naming row 3 or 4. Also function name not in lines 1412-1417 (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x26	agrees dosbox-x 2	ok	2078 reg_bx = enabled ? 0 : 0xffff
+int33	ibm-pc:call:0x33/0x00/0x26	agrees dosbox-x 3	ok	2079 reg_cx = max_x
+int33	ibm-pc:call:0x33/0x00/0x26	agrees dosbox-x 4	ok	2080 reg_dx = max_y
+int33	ibm-pc:call:0x33/0x00/0x27	1	ok	5774
+int33	ibm-pc:call:0x33/0x00/0x27	2	ok	5776
+int33	ibm-pc:call:0x33/0x00/0x27	3	ok	5777
+int33	ibm-pc:call:0x33/0x00/0x27	4	ok	5778
+int33	ibm-pc:call:0x33/0x00/0x27	5	ok	5779
+int33	ibm-pc:call:0x33/0x00/0x27	6	ok	2082 case 0x27
+int33	ibm-pc:call:0x33/0x00/0x27	7	ok	2083 mouse.polled = true
+int33	ibm-pc:call:0x33/0x00/0x27	8	over	lines 1525-1526 show the two stores, not that they are in Mouse_AfterNewVideoMode (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x27	unfollowed dosbox-x 4	ok	2086 is only the call Mouse_Read_Motion_Data, whose body belongs to entry 0x0B; no cited line shows CX
+int33	ibm-pc:call:0x33/0x00/0x27	unfollowed dosbox-x 5	ok	2086 is only the call Mouse_Read_Motion_Data; no cited line shows DX
+int33	ibm-pc:call:0x33/0x00/0x27	agrees dosbox-x 2	agrees-no	row 2 is "screen-mask value, or hardware cursor scan-line start for v7.02+"; 2084 stores textAndMask only, no version choice and no scan-line start, so it does one half; the other half should be a differs note naming this one
+int33	ibm-pc:call:0x33/0x00/0x27	agrees dosbox-x 3	agrees-no	row 3 is "cursor-mask value, or hardware cursor scan-line stop for v7.02+"; 2085 stores textXorMask only (the xor mask, not named a cursor mask by any line), no scan-line stop, so it does one half
+int33	ibm-pc:call:0x33/0x00/0x28	1	ok	5782
+int33	ibm-pc:call:0x33/0x00/0x28	2	ok	5784
+int33	ibm-pc:call:0x33/0x00/0x28	3	ok	5785
+int33	ibm-pc:call:0x33/0x00/0x28	4	ok	5786
+int33	ibm-pc:call:0x33/0x00/0x28	5	ok	5787
+int33	ibm-pc:call:0x33/0x00/0x28	6	ok	5788
+int33	ibm-pc:call:0x33/0x00/0x28	7	ok	5789-5790
+int33	ibm-pc:call:0x33/0x00/0x28	8	ok	2088 case 0x28
+int33	ibm-pc:call:0x33/0x00/0x28	9	ok	2088-2096 whole body only comments and LOG error, CX not read
+int33	ibm-pc:call:0x33/0x00/0x28	10	ok	2088-2096 DH not read
+int33	ibm-pc:call:0x33/0x00/0x28	11	ok	2088-2096 DL not read
+int33	ibm-pc:call:0x33/0x00/0x28	12	ok	2088-2096 CL not set
+int33	ibm-pc:call:0x33/0x00/0x28	13	ok	2088-2096 only LOG error; the logged refusal makes it differs
+int33	ibm-pc:call:0x33/0x00/0x28	14	ok	2088-2096 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x29	1	ok	5793
+int33	ibm-pc:call:0x33/0x00/0x29	2	ok	5795-5797
+int33	ibm-pc:call:0x33/0x00/0x29	3	ok	5798
+int33	ibm-pc:call:0x33/0x00/0x29	4	ok	5799
+int33	ibm-pc:call:0x33/0x00/0x29	5	ok	5800
+int33	ibm-pc:call:0x33/0x00/0x29	6	ok	5801-5802
+int33	ibm-pc:call:0x33/0x00/0x29	7	ok	2097 case 0x29
+int33	ibm-pc:call:0x33/0x00/0x29	8	ok	2097-2105 whole body comments and LOG error, CX not read
+int33	ibm-pc:call:0x33/0x00/0x29	9	ok	2097-2105 CX not set
+int33	ibm-pc:call:0x33/0x00/0x29	10	ok	2097-2105 DS:DX not set
+int33	ibm-pc:call:0x33/0x00/0x2A	1	ok	5805
+int33	ibm-pc:call:0x33/0x00/0x2A	2	ok	5807
+int33	ibm-pc:call:0x33/0x00/0x2A	3	ok	5808
+int33	ibm-pc:call:0x33/0x00/0x2A	4	ok	5809
+int33	ibm-pc:call:0x33/0x00/0x2A	5	ok	5810,5817-5823
+int33	ibm-pc:call:0x33/0x00/0x2A	6	ok	5811-5813
+int33	ibm-pc:call:0x33/0x00/0x2A	7	ok	2106 case 0x2a
+int33	ibm-pc:call:0x33/0x00/0x2A	8	ok	2111 reg_al = -mouse.hidden; no AH store in whole body 2106-2115
+int33	ibm-pc:call:0x33/0x00/0x2A	9	over	lines 1392 and 2535 show "mouse.hidden = 1;" but not the functions Mouse_BeforeNewVideoMode and MOUSE_Startup (true around: mouse.cpp:1386-1393 and MOUSE_Startup, mouse.cpp:2431-2536)
+int33	ibm-pc:call:0x33/0x00/0x2A	10	over	lines 1517-1518 show the two stores, not that they are in Mouse_AfterNewVideoMode (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x2A	agrees dosbox-x 3	ok	2112 reg_bx = hotx
+int33	ibm-pc:call:0x33/0x00/0x2A	agrees dosbox-x 4	ok	2113 reg_cx = hoty
+int33	ibm-pc:call:0x33/0x00/0x2A	agrees dosbox-x 5	ok	2114 reg_dx = 0x04
+int33	ibm-pc:call:0x33/0x00/0x2B	1	ok	5825
+int33	ibm-pc:call:0x33/0x00/0x2B	2	ok	5827-5828
+int33	ibm-pc:call:0x33/0x00/0x2B	3	ok	5829
+int33	ibm-pc:call:0x33/0x00/0x2B	4	ok	5830
+int33	ibm-pc:call:0x33/0x00/0x2B	5	ok	5835-5838
+int33	ibm-pc:call:0x33/0x00/0x2B	6	ok	5839-5842
+int33	ibm-pc:call:0x33/0x00/0x2B	7	ok	5843-5850
+int33	ibm-pc:call:0x33/0x00/0x2B	8	ok	5851-5854
+int33	ibm-pc:call:0x33/0x00/0x2B	9	ok	5855-5856
+int33	ibm-pc:call:0x33/0x00/0x2B	10	ok	2116 case 0x2b
+int33	ibm-pc:call:0x33/0x00/0x2B	11	ok	2116-2118 whole body only LOG error
+int33	ibm-pc:call:0x33/0x00/0x2B	12	ok	2116-2118
+int33	ibm-pc:call:0x33/0x00/0x2B	13	ok	2116-2118
+int33	ibm-pc:call:0x33/0x00/0x2C	1	ok	5858
+int33	ibm-pc:call:0x33/0x00/0x2C	2	ok	5860
+int33	ibm-pc:call:0x33/0x00/0x2C	3	ok	5861
+int33	ibm-pc:call:0x33/0x00/0x2C	4	ok	5862
+int33	ibm-pc:call:0x33/0x00/0x2C	5	ok	2119 case 0x2c
+int33	ibm-pc:call:0x33/0x00/0x2C	6	ok	2119-2121 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x2C	7	ok	2119-2121
+int33	ibm-pc:call:0x33/0x00/0x2C	8	ok	2119-2121
+int33	ibm-pc:call:0x33/0x00/0x2D	1	ok	5865
+int33	ibm-pc:call:0x33/0x00/0x2D	2	ok	5867-5868
+int33	ibm-pc:call:0x33/0x00/0x2D	3	ok	5869-5872
+int33	ibm-pc:call:0x33/0x00/0x2D	4	ok	5870-5871
+int33	ibm-pc:call:0x33/0x00/0x2D	5	ok	5872-5873
+int33	ibm-pc:call:0x33/0x00/0x2D	6	ok	5874
+int33	ibm-pc:call:0x33/0x00/0x2D	7	ok	2122 case 0x2d
+int33	ibm-pc:call:0x33/0x00/0x2D	8	ok	2122-2124 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x2D	9	ok	2122-2124
+int33	ibm-pc:call:0x33/0x00/0x2D	10	ok	2122-2124
+int33	ibm-pc:call:0x33/0x00/0x2D	11	ok	2122-2124
+int33	ibm-pc:call:0x33/0x00/0x2D	12	ok	2122-2124
+int33	ibm-pc:call:0x33/0x00/0x2E	1	ok	5877
+int33	ibm-pc:call:0x33/0x00/0x2E	2	ok	5879
+int33	ibm-pc:call:0x33/0x00/0x2E	3	ok	5880
+int33	ibm-pc:call:0x33/0x00/0x2E	4	ok	5881
+int33	ibm-pc:call:0x33/0x00/0x2E	5	ok	5883
+int33	ibm-pc:call:0x33/0x00/0x2E	6	ok	2125 case 0x2e
+int33	ibm-pc:call:0x33/0x00/0x2E	7	ok	2125-2127 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x2E	8	ok	2125-2127
+int33	ibm-pc:call:0x33/0x00/0x2E	9	ok	2125-2127
+int33	ibm-pc:call:0x33/0x00/0x2E	10	ok	2125-2127
+int33	ibm-pc:call:0x33/0x00/0x2F	1	ok	5888
+int33	ibm-pc:call:0x33/0x00/0x2F	2	ok	5888
+int33	ibm-pc:call:0x33/0x00/0x2F	3	ok	5890
+int33	ibm-pc:call:0x33/0x00/0x2F	4	ok	5891
+int33	ibm-pc:call:0x33/0x00/0x2F	5	ok	2128 case 0x2f
+int33	ibm-pc:call:0x33/0x00/0x2F	6	ok	2128-2130 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x2F	7	ok	2128-2130
+int33	ibm-pc:call:0x33/0x00/0x30	1	ok	5894
+int33	ibm-pc:call:0x33/0x00/0x30	2	ok	5896-5898
+int33	ibm-pc:call:0x33/0x00/0x30	3	ok	5899
+int33	ibm-pc:call:0x33/0x00/0x30	4	ok	5900
+int33	ibm-pc:call:0x33/0x00/0x30	5	ok	5901
+int33	ibm-pc:call:0x33/0x00/0x30	6	ok	5902,5910-5914
+int33	ibm-pc:call:0x33/0x00/0x30	7	ok	5903
+int33	ibm-pc:call:0x33/0x00/0x30	8	ok	5904
+int33	ibm-pc:call:0x33/0x00/0x30	9	ok	5905
+int33	ibm-pc:call:0x33/0x00/0x30	10	ok	2131 case 0x30
+int33	ibm-pc:call:0x33/0x00/0x30	11	ok	2131-2133 whole body only LOG error
+int33	ibm-pc:call:0x33/0x00/0x30	12	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	13	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	14	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	15	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	16	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	17	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x30	18	ok	2131-2133
+int33	ibm-pc:call:0x33/0x00/0x31	1	ok	5916
+int33	ibm-pc:call:0x33/0x00/0x31	2	ok	5918
+int33	ibm-pc:call:0x33/0x00/0x31	3	ok	5919
+int33	ibm-pc:call:0x33/0x00/0x31	4	ok	5920
+int33	ibm-pc:call:0x33/0x00/0x31	5	ok	5921
+int33	ibm-pc:call:0x33/0x00/0x31	6	ok	5922-5923
+int33	ibm-pc:call:0x33/0x00/0x31	7	ok	5923-5924
+int33	ibm-pc:call:0x33/0x00/0x31	8	ok	2134 case 0x31
+int33	ibm-pc:call:0x33/0x00/0x31	9	vs	differs row 7 (default min 0, max = absolute maximum) but 1412-1417 set min 0 and max 639/479 and no line shows 639/479 differing from "absolute maximum"; the entry's own case 0x26 (2079-2080) returns the same max_x/max_y; so no difference is shown. Also the function name Mouse_AfterNewVideoMode is not in the lines (true around: mouse.cpp:1398-1545)
+int33	ibm-pc:call:0x33/0x00/0x31	agrees dosbox-x 2	ok	2135 reg_ax = min_x
+int33	ibm-pc:call:0x33/0x00/0x31	agrees dosbox-x 3	ok	2136 reg_bx = min_y
+int33	ibm-pc:call:0x33/0x00/0x31	agrees dosbox-x 4	ok	2137 reg_cx = max_x
+int33	ibm-pc:call:0x33/0x00/0x31	agrees dosbox-x 5	ok	2138 reg_dx = max_y
+int33	ibm-pc:call:0x33/0x00/0x31	agrees dosbox-x 6	agrees-no	row says the values are those set by AX=0007h and AX=0008h; 2135-2138 only return mouse.min/max fields and do not show them being set by those calls; missing code is the stores at mouse.cpp:1725-1726 and 1794-1795 (the parent closures), not cited by the verdict
+int33	ibm-pc:call:0x33/0x00/0x32	1	ok	5927
+int33	ibm-pc:call:0x33/0x00/0x32	2	ok	5929-5933
+int33	ibm-pc:call:0x33/0x00/0x32	3	ok	5934
+int33	ibm-pc:call:0x33/0x00/0x32	4	ok	5935
+int33	ibm-pc:call:0x33/0x00/0x32	5	ok	5936
+int33	ibm-pc:call:0x33/0x00/0x32	6	ok	5937-5938 hedge "reportedly" kept
+int33	ibm-pc:call:0x33/0x00/0x32	7	ok	2140 case 0x32
+int33	ibm-pc:call:0x33/0x00/0x32	8	ok	2140-2142 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x32	9	ok	2140-2142
+int33	ibm-pc:call:0x33/0x00/0x32	10	ok	2140-2142
+int33	ibm-pc:call:0x33/0x00/0x32	11	ok	2140-2142
+int33	ibm-pc:call:0x33/0x00/0x33	1	ok	5940
+int33	ibm-pc:call:0x33/0x00/0x33	2	ok	5942-5943
+int33	ibm-pc:call:0x33/0x00/0x33	3	ok	5944,5949
+int33	ibm-pc:call:0x33/0x00/0x33	4	ok	5945-5946
+int33	ibm-pc:call:0x33/0x00/0x33	5	ok	5947-5948
+int33	ibm-pc:call:0x33/0x00/0x33	6	ok	5950
+int33	ibm-pc:call:0x33/0x00/0x33	7	ok	5951
+int33	ibm-pc:call:0x33/0x00/0x33	8	ok	5956-5961
+int33	ibm-pc:call:0x33/0x00/0x33	9	ok	5962-5967
+int33	ibm-pc:call:0x33/0x00/0x33	10	ok	5968-5971
+int33	ibm-pc:call:0x33/0x00/0x33	11	ok	5972-5973
+int33	ibm-pc:call:0x33/0x00/0x33	12	ok	2143 case 0x33
+int33	ibm-pc:call:0x33/0x00/0x33	13	ok	2143-2145 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x33	14	ok	2143-2145
+int33	ibm-pc:call:0x33/0x00/0x33	15	ok	2143-2145
+int33	ibm-pc:call:0x33/0x00/0x33	16	ok	2143-2145
+int33	ibm-pc:call:0x33/0x00/0x33	17	ok	2143-2145
+int33	ibm-pc:call:0x33/0x00/0x33	18	ok	2143-2145
+int33	ibm-pc:call:0x33/0x00/0x34	1	ok	5975
+int33	ibm-pc:call:0x33/0x00/0x34	2	ok	5977
+int33	ibm-pc:call:0x33/0x00/0x34	3	ok	5978
+int33	ibm-pc:call:0x33/0x00/0x34	4	ok	2146 case 0x34
+int33	ibm-pc:call:0x33/0x00/0x34	5	ok	2146-2148 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x34	6	ok	2146-2148
+int33	ibm-pc:call:0x33/0x00/0x35	1	ok	5980
+int33	ibm-pc:call:0x33/0x00/0x35	2	ok	5982,5983,5990
+int33	ibm-pc:call:0x33/0x00/0x35	3	ok	5984,5996
+int33	ibm-pc:call:0x33/0x00/0x35	4	ok	5985-5986,6001-6011
+int33	ibm-pc:call:0x33/0x00/0x35	5	ok	5987-5988
+int33	ibm-pc:call:0x33/0x00/0x35	6	ok	5989
+int33	ibm-pc:call:0x33/0x00/0x35	7	ok	5991-5992
+int33	ibm-pc:call:0x33/0x00/0x35	8	ok	5993-5994
+int33	ibm-pc:call:0x33/0x00/0x35	9	ok	5995
+int33	ibm-pc:call:0x33/0x00/0x35	10	ok	2149 case 0x35
+int33	ibm-pc:call:0x33/0x00/0x35	11	ok	2149-2151 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x35	12	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	13	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	14	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	15	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	16	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	17	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x35	18	ok	2149-2151
+int33	ibm-pc:call:0x33/0x00/0x4D	1	ok	6087
+int33	ibm-pc:call:0x33/0x00/0x4D	2	ok	6089-6090
+int33	ibm-pc:call:0x33/0x00/0x4D	3	ok	2152 case 0x4d
+int33	ibm-pc:call:0x33/0x00/0x4D	4	ok	2152-2154 only LOG error
+int33	ibm-pc:call:0x33/0x00/0x6D	1	ok	6203
+int33	ibm-pc:call:0x33/0x00/0x6D	2	ok	6205
+int33	ibm-pc:call:0x33/0x00/0x6D	3	ok	6232-6233
+int33	ibm-pc:call:0x33/0x00/0x6D	4	ok	6215-6216
+int33	ibm-pc:call:0x33/0x00/0x6D	5	ok	6217-6219
+int33	ibm-pc:call:0x33/0x00/0x6D	6	ok	6220-6221
+int33	ibm-pc:call:0x33/0x00/0x6D	7	ok	6222-6227
+int33	ibm-pc:call:0x33/0x00/0x6D	8	ok	6236-6241
+int33	ibm-pc:call:0x33/0x00/0x6D	9	ok	6242-6243
+int33	ibm-pc:call:0x33/0x00/0x6D	10	ok	2155 case 0x6d
+int33	ibm-pc:call:0x33/0x00/0x6D	11	ok	2155-2157 only LOG error

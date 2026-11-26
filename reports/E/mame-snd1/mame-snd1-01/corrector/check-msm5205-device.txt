@@ -1,0 +1,3 @@
+msm5205:device:msm5205: rows 14, quotes 17, items 114, open 0, owed elsewhere 9, faults 0
+official: official lines 62, owned by an entry 62, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 114, open 0, faults 0

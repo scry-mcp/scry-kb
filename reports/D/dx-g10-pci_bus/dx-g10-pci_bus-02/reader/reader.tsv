@@ -1,0 +1,17 @@
+pci_bus	ibm-pc:register:0x4D..0x4F	1	ok	rbil61:INTERRUP.E 2571 says "40h 48 DWORDs varies by device"; the end 0FFh and the count are the same 48 DWORDs claimed.
+pci_bus	ibm-pc:register:0x4D..0x4F	2	ok	The table "Format of PCI Configuration Data" (2527-2528) with 2571 says the 40h area holds device-dependent data; the row adds only the read.
+pci_bus	ibm-pc:register:0x4D..0x4F	101	ok	pci_bus.cpp 318-322 log "SST ParseReadRegister STATUS %x" with regnum and break, 347 returns config[regnum]; sentence matches.
+pci_bus	ibm-pc:register:0x4D..0x4F	agrees dosbox-x 2	ok	include/pci_bus.h 77-78 and pci_bus.cpp 347 return config[regnum] on a byte read, the read data the row names.
+pci_bus	ibm-pc:register:0x54..0x57	1	ok	rbil61:INTERRUP.E 2571: same 48-DWORD 40h area, same restatement.
+pci_bus	ibm-pc:register:0x54..0x57	2	ok	Table header 2527-2528 plus 2571: device-dependent data in the 40h area; the row only frames the read.
+pci_bus	ibm-pc:register:0x54..0x57	101	ok	pci_bus.cpp 324-342 gate on getDeviceID()>=2 and return byte 0..3 of oscillator_ctr | low 12 bits of pci_ctr<<16; 245-246 declare both as 16-bit.
+pci_bus	ibm-pc:register:0x54..0x57	102	ok	pci_bus.cpp 324-328: on ID>=2, case 0x54 does oscillator_ctr++ then pci_ctr-- before the return.
+pci_bus	ibm-pc:register:0x54..0x57	agrees dosbox-x 2	ok	pci_bus.cpp 328,333,337,341 return the assembled value and 347 returns config[regnum]; reads do return data.
+pci_bus	ibm-pc:register:0xC0	1	ok	rbil61:INTERRUP.E 2571: same 48-DWORD 40h area, same restatement.
+pci_bus	ibm-pc:register:0xC0	2	ok	Table header 2527-2528 plus 2571: device-dependent data in the 40h area; the row only frames the read.
+pci_bus	ibm-pc:register:0xC0	101	ok	pci_bus.cpp 300-302: case 0xc0 in config_write calls VOODOO_PCI_Enable(true) then breaks.
+pci_bus	ibm-pc:register:0xC0	agrees dosbox-x 2	ok	include/pci_bus.h 77-78 and pci_bus.cpp 347 return config[regnum] for a byte read of C0h (default arm), the read data the row names.
+pci_bus	ibm-pc:register:0xE0	1	ok	rbil61:INTERRUP.E 2571: same 48-DWORD 40h area, same restatement.
+pci_bus	ibm-pc:register:0xE0	2	ok	Table header 2527-2528 plus 2571: device-dependent data in the 40h area; the row only frames the read.
+pci_bus	ibm-pc:register:0xE0	101	ok	pci_bus.cpp 303-305: case 0xe0 in config_write calls VOODOO_PCI_Enable(false) then breaks.
+pci_bus	ibm-pc:register:0xE0	agrees dosbox-x 2	ok	include/pci_bus.h 77-78 and pci_bus.cpp 347 return config[regnum] for a byte read of E0h, the read data the row names.

@@ -1,0 +1,21 @@
+qsound	qsound:register:0x00:write	1	ok	153 names command data[h]; 167 packs data<<16 with m_new_data and 391 splits the high half into m_cmd_addr, so offset 0 is the high data byte sent with the address; qsoundhle 207 sends the latch alongside
+qsound	qsound:register:0x00:write	2	ok	155 stores (m_new_data & 0x00ff) | (data << 8); qsoundhle 198 stores (m_data_latch & 0x00ff) | (data << 8): high half replaced, low half kept, in both devices
+qsound	qsound:register:0x00:write	closed mame:src/devices/sound/qsound.cpp 149	ok	149 is the switch (offset) whose case 0 is the entry's region
+qsound	qsound:register:0x00:write	closed mame:src/devices/sound/qsoundhle.cpp 195	ok	195 is the switch (offset) whose case 0 is the entry's region
+qsound	qsound:register:0x01:write	1	ok	159 names command data[l]; 167 packs the word with the offset 2 byte and 391 splits address from data; qsoundhle 207 sends the latch alongside
+qsound	qsound:register:0x01:write	2	ok	161 stores (m_new_data & 0xff00) | data; qsoundhle 202 stores (m_data_latch & 0xff00) | data: low half replaced, high half kept, in both devices
+qsound	qsound:register:0x01:write	closed mame:src/devices/sound/qsound.cpp 149	ok	149 is the switch (offset) whose case 1 is the entry's region
+qsound	qsound:register:0x01:write	closed mame:src/devices/sound/qsoundhle.cpp 195	ok	195 is the switch (offset) whose case 1 is the entry's region
+qsound	qsound:register:0x02:write	1	ok	165-167 schedule set_cmd with (data << 16) | m_new_data; 391-392 take m_cmd_addr from the high half and m_cmd_data from the low half; qsoundhle 207 passes data as write_data's address with m_data_latch
+qsound	qsound:register:0x02:write	2	ok	164 clears m_dsp_ready; 165-167 schedule set_cmd; 391-394 store address and data, set m_cmd_pending = 1 and set_input_line(DSP16_INT_LINE, ASSERT_LINE)
+qsound	qsound:register:0x02:write	3	ok	205-207 update the stream then write_data(data, m_data_latch); 225-231 store into m_register_map[address] when non-null and clear m_ready_flag
+qsound	qsound:register:0x02:write	closed mame:src/devices/sound/qsound.cpp 149	ok	149 is the switch (offset) whose case 2 is the entry's region
+qsound	qsound:register:0x02:write	closed mame:src/devices/sound/qsoundhle.cpp 195	ok	195 is the switch (offset) whose case 2 is the entry's region
+qsound	qsound:register:0x93:write	1	ok	266 assigns m_register_map[0x93] = &m_echo.m_feedback
+qsound	qsound:register:0x93:write	2	ok	266 maps the word to m_feedback; 499-502 average m_delay_line[m_delay_pos] and m_last_sample; 505 adds ((average * m_feedback) << 2) to the input; 506 writes the result into the delay line
+qsound	qsound:register:0xD9:write	1	ok	267 assigns m_register_map[0xd9] = &m_echo.m_end_pos
+qsound	qsound:register:0xD9:write	2	over	267 maps the word and 519-525 subtract DELAY_BASE_OFFSET2 or DELAY_BASE_OFFSET by state and clamp to 0..1024, but "each update" is the enclosing state_normal_update, not cited (true around: mame:src/devices/sound/qsoundhle.cpp:294-308,515)
+qsound	qsound:register:0xE2:write	1	ok	268 assigns m_register_map[0xe2] = &m_delay_update with the comment "non-zero to update delays"
+qsound	qsound:register:0xE2:write	2	over	268 maps the word; 572-576 call m_wet[ch].update() and m_dry[ch].update() under m_delay_update; 579 clears it; 626-633 recompute m_read_pos, but "the next output sample" is the per-sample context of state_normal_update, not cited (true around: mame:src/devices/sound/qsoundhle.cpp:182-189,294-308,515)
+qsound	qsound:register:0xE3:write	1	ok	269 assigns m_register_map[0xe3] = &m_next_state
+qsound	qsound:register:0xE3:write	2	over	269 maps the word; 318-323 set m_state = m_next_state at m_state_counter >= 2 and 582-587 at > 5, but "in init" and "in normal play" are the enclosing state_init and state_normal_update, not cited (true around: mame:src/devices/sound/qsoundhle.cpp:313-323,515,580-587)

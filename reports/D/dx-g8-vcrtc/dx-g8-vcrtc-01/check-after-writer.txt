@@ -1,0 +1,2 @@
+vcrtc rc=0 TOTAL entries 27, items 633, open 0, faults 0
+writer-check rc=0

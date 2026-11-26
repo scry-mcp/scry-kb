@@ -1,0 +1,2 @@
+kbc8042 rc=0 TOTAL entries 28, items 834, open 0, faults 0
+writer-check rc=0

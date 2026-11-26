@@ -1,0 +1,30 @@
+pas:register:0x9A01: rows 11, quotes 13, items 60, open 0, owed elsewhere 0, faults 0
+pas:register:0x801: rows 16, quotes 23, items 110, open 0, owed elsewhere 3, faults 0
+pas:register:0x2401: rows 2, quotes 2, items 2, open 0, owed elsewhere 0, faults 0
+pas:register:0x802: rows 11, quotes 14, items 65, open 0, owed elsewhere 3, faults 0
+pas:register:0xC00: rows 6, quotes 8, items 12, open 0, owed elsewhere 1, faults 0
+pas:register:0xC02: rows 14, quotes 21, items 91, open 0, owed elsewhere 3, faults 0
+pas:register:0x803: rows 11, quotes 15, items 58, open 0, owed elsewhere 2, faults 0
+pas:register:0x1000: rows 9, quotes 11, items 70, open 0, owed elsewhere 6, faults 0
+pas:register:0x1001: rows 6, quotes 7, items 20, open 0, owed elsewhere 2, faults 0
+pas:register:0x1002: rows 5, quotes 7, items 16, open 0, owed elsewhere 2, faults 0
+pas:register:0x1003: rows 9, quotes 11, items 60, open 0, owed elsewhere 4, faults 0
+pas:register:0x1400: rows 11, quotes 16, items 104, open 0, owed elsewhere 1, faults 0
+pas:register:0x1401: rows 8, quotes 10, items 47, open 0, owed elsewhere 2, faults 0
+pas:register:0x1402: rows 7, quotes 10, items 33, open 0, owed elsewhere 2, faults 0
+pas:register:0x1403: rows 13, quotes 15, items 91, open 0, owed elsewhere 2, faults 0
+pas:register:0x1800: rows 14, quotes 18, items 77, open 0, owed elsewhere 1, faults 0
+pas:register:0x1801: rows 7, quotes 9, items 46, open 0, owed elsewhere 2, faults 0
+pas:register:0x403: rows 3, quotes 4, items 4, open 0, owed elsewhere 1, faults 0
+pas:register:0x800: rows 6, quotes 9, items 15, open 0, owed elsewhere 4, faults 0
+pas:register:0xC01: rows 2, quotes 2, items 3, open 0, owed elsewhere 1, faults 0
+pas:register:0x4000: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+pas:register:0x4001: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+pas:register:0x7C01: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+pas:register:0xBC00: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+pas:register:0xBC02: rows 5, quotes 6, items 8, open 0, owed elsewhere 2, faults 0
+pas:register:0xEC03: rows 3, quotes 4, items 4, open 0, owed elsewhere 0, faults 0
+pas:register:0xFC00: rows 3, quotes 4, items 4, open 0, owed elsewhere 0, faults 0
+pas:register:0xFC03: rows 3, quotes 4, items 4, open 0, owed elsewhere 0, faults 0
+official: official lines 598, owned by an entry 598, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 28, items 1024, open 0, faults 0

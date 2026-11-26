@@ -1,0 +1,3 @@
+upd7759:device:upd7759: rows 23, quotes 31, items 134, open 0, owed elsewhere 6, faults 0
+official: official lines 46, owned by an entry 46, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 134, open 0, faults 0

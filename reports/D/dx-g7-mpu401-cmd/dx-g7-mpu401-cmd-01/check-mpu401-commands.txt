@@ -1,0 +1,21 @@
+mpu401:command:0x00..0x2F: rows 6, quotes 13, items 90, open 0, owed elsewhere 0, faults 0
+mpu401:command:0x3F: rows 4, quotes 4, items 19, open 0, owed elsewhere 0, faults 0
+mpu401:command:0x8E: rows 2, quotes 4, items 5, open 0, owed elsewhere 0, faults 0
+mpu401:command:0x8F: rows 3, quotes 4, items 51, open 0, owed elsewhere 0, faults 0
+mpu401:command:0x94: rows 2, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+mpu401:command:0x95: rows 2, quotes 3, items 23, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xA0..0xA7: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xAB: rows 3, quotes 3, items 5, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xAC: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xAD: rows 3, quotes 3, items 8, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xAF: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xB1: rows 2, quotes 2, items 6, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xB8: rows 4, quotes 4, items 28, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xB9: rows 4, quotes 7, items 34, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xC2..0xC8: rows 4, quotes 4, items 31, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xD0..0xD7: rows 4, quotes 4, items 52, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xDF: rows 2, quotes 2, items 35, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xE0..0xEF: rows 14, quotes 21, items 94, open 0, owed elsewhere 0, faults 0
+mpu401:command:0xFF: rows 3, quotes 6, items 25, open 0, owed elsewhere 0, faults 0
+official: official lines 251, owned by an entry 247, closed in the dictionary 4, owned by an entry of another file 0, owned by none 0
+TOTAL entries 19, items 535, open 0, faults 0

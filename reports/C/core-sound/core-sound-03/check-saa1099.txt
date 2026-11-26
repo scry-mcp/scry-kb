@@ -1,0 +1,10 @@
+saa1099:register:0x00..0x05: rows 6, quotes 7, items 39, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x08..0x0D: rows 5, quotes 6, items 28, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x10..0x12: rows 4, quotes 4, items 33, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x14: rows 2, quotes 3, items 16, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x15: rows 4, quotes 5, items 23, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x16: rows 6, quotes 7, items 26, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x18..0x19: rows 12, quotes 14, items 82, open 0, owed elsewhere 0, faults 0
+saa1099:register:0x1C: rows 4, quotes 4, items 37, open 0, owed elsewhere 0, faults 0
+official: official lines 187, owned by an entry 162, closed in the dictionary 25, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 284, open 0, faults 0

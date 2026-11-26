@@ -1,0 +1,29 @@
+vcrtc:register:0x3D4: rows 9, quotes 10, items 24, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x19: rows 4, quotes 4, items 19, open 0, owed elsewhere 2, faults 0
+vcrtc:register:0x00: rows 3, quotes 3, items 19, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x01: rows 3, quotes 3, items 22, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x02: rows 2, quotes 2, items 12, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x03: rows 4, quotes 5, items 44, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x04: rows 3, quotes 3, items 15, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x05: rows 4, quotes 4, items 33, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x06: rows 4, quotes 4, items 18, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x07: rows 3, quotes 3, items 31, open 0, owed elsewhere 2, faults 0
+vcrtc:register:0x08: rows 5, quotes 6, items 29, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x09: rows 6, quotes 8, items 37, open 0, owed elsewhere 2, faults 0
+vcrtc:register:0x0A: rows 4, quotes 4, items 23, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x0B: rows 4, quotes 4, items 20, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x0C: rows 4, quotes 4, items 16, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x0D: rows 3, quotes 3, items 11, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x0E: rows 3, quotes 3, items 12, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x0F: rows 3, quotes 3, items 12, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x10: rows 2, quotes 2, items 10, open 0, owed elsewhere 0, faults 0
+vcrtc:register:0x11: rows 7, quotes 9, items 49, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x12: rows 4, quotes 4, items 23, open 0, owed elsewhere 3, faults 0
+vcrtc:register:0x13: rows 3, quotes 3, items 19, open 0, owed elsewhere 2, faults 0
+vcrtc:register:0x14: rows 5, quotes 5, items 23, open 0, owed elsewhere 3, faults 0
+vcrtc:register:0x15: rows 4, quotes 5, items 15, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x16: rows 4, quotes 4, items 17, open 0, owed elsewhere 1, faults 0
+vcrtc:register:0x17: rows 10, quotes 18, items 79, open 0, owed elsewhere 3, faults 0
+vcrtc:register:0x18: rows 3, quotes 3, items 15, open 0, owed elsewhere 1, faults 0
+official: official lines 405, owned by an entry 376, closed in the dictionary 29, owned by an entry of another file 0, owned by none 0
+TOTAL entries 27, items 647, open 0, faults 0

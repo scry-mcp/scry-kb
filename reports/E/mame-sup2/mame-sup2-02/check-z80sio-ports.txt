@@ -1,0 +1,6 @@
+z80sio:register:0x100..0x103:read: rows 5, quotes 8, items 17, open 0, owed elsewhere 1, faults 0
+z80sio:register:0x100..0x103:write: rows 4, quotes 9, items 14, open 0, owed elsewhere 1, faults 0
+z80sio:register:0x110..0x113:read: rows 3, quotes 7, items 10, open 0, owed elsewhere 1, faults 0
+z80sio:register:0x110..0x113:write: rows 3, quotes 4, items 13, open 0, owed elsewhere 1, faults 0
+official: official lines 28, owned by an entry 28, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 54, open 0, faults 0

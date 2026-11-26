@@ -1,0 +1,3 @@
+ymf278b rc=0 TOTAL entries 17, items 283, open 0, faults 0
+final-check rc=0
+all entries written

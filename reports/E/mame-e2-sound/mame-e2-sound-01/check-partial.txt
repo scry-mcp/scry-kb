@@ -1,0 +1,17 @@
+pokey:register:0x00..0x07:write: rows 11, quotes 17, items 97, open 0, owed elsewhere 0, faults 0
+pokey:register:0x00..0x07:read: rows 8, quotes 9, items 133, open 0, owed elsewhere 0, faults 0
+pokey:register:0x08:write: rows 16, quotes 19, items 39, open 0, owed elsewhere 0, faults 0
+pokey:register:0x08:read: rows 6, quotes 9, items 31, open 0, owed elsewhere 0, faults 0
+pokey:register:0x09:write: rows 5, quotes 6, items 17, open 0, owed elsewhere 0, faults 0
+pokey:register:0x09:read: rows 5, quotes 7, items 12, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0A:write: rows 4, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0A:read: rows 3, quotes 4, items 14, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0B:write: rows 11, quotes 21, items 42, open 0, owed elsewhere 3, faults 0
+pokey:register:0x0D:write: rows 5, quotes 6, items 13, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0D:read: rows 4, quotes 5, items 23, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0E:write: rows 9, quotes 11, items 30, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0E:read: rows 7, quotes 8, items 21, open 0, owed elsewhere 0, faults 0
+pokey:register:0x0F:write: rows 22, quotes 32, items 77, open 0, owed elsewhere 1, faults 0
+pokey:register:0x0F:read: rows 7, quotes 8, items 23, open 0, owed elsewhere 0, faults 0
+official: official lines 249, owned by an entry 249, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 15, items 580, open 0, faults 0

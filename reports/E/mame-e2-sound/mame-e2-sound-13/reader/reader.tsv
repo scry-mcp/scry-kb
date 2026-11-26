@@ -1,0 +1,110 @@
+aica	aica:register:0x00:write	1	ok	55-59 give KEYONEX bit 15, KEYONB bit 14, SSCTL bit 10, LPCTL bit 9, PCMS bits 8-7; 61 takes the address bits 22-16 from bits 6-0.
+aica	aica:register:0x00:write	2	ok	867 stores the word; 559-585 start the slots that hold KEYONB and sit in release, StopSlot the others, and 585 clears bit 15.
+aica	aica:register:0x00:write	closed mame:src/devices/sound/aica.cpp 555	ok	line 555 is the slot-register switch on (r & 0x7f).
+aica	aica:register:0x00:write	closed mame:src/devices/sound/aica.cpp 569	ok	line 569 is the #if 0 that drops the printf block.
+aica	aica:register:0x18:write	1	ok	78-79 give OCT at bits 14-11 and FNS at bits 9-0 of word 0x18.
+aica	aica:register:0x18:write	2	ok	867 stores; 588-591 recompute slot->step, and 349-357 compute it from OCT and FNS.
+aica	aica:register:0x18:write	closed mame:src/devices/sound/aica.cpp 555	ok	line 555 is the slot-register switch.
+aica	aica:register:0x14:write	1	ok	71-74 give RR bits 4-0, DL bits 9-5, KRS bits 13-10 and LPSLNK bit 14.
+aica	aica:register:0x14:write	2	ok	867 stores; 594-595 set EG.RR from RR and EG.DL from DL.
+aica	aica:register:0x14:write	closed mame:src/devices/sound/aica.cpp 555	ok	line 555 is the slot-register switch.
+aica	aica:register:0x1C:write	1	ok	81-86 give LFORE bit 15, LFOF bits 14-10, PLFOWS/PLFOS bits 9-5 and ALFOWS/ALFOS bits 4-0.
+aica	aica:register:0x1C:write	2	ok	867 stores; 599 calls Compute_LFO, whose body at 363-366 skips a depth field of zero.
+aica	aica:register:0x1C:write	closed mame:src/devices/sound/aica.cpp 555	ok	line 555 is the slot-register switch.
+aica	aica:register:0x24:write	1	ok	91-92 give DISDL bits 11-8 and DIPAN bits 4-0, zero under MONO.
+aica	aica:register:0x24:write	2	ok	867 stores; 601-603 is a case with only a comment before break; 1255-1258 read DISDL and DIPAN in the mixing loop.
+aica	aica:register:0x24:write	closed mame:src/devices/sound/aica.cpp 555	ok	line 555 is the slot-register switch.
+aica	aica:register:0x2804:write	1	over	"in kwords" is in neither 123-124, which give only a two-bit size field and a twelve-bit pointer (true around: mame:src/devices/sound/aica.cpp:614).
+aica	aica:register:0x2804:write	2	ok	883 stores; 614-615 set RBL from RBL() and RBP from RBP(), and 614's comment names 8/16/32/64 kwords.
+aica	aica:register:0x2804:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch on (reg & 0xff).
+aica	aica:register:0x2808:write	1	ok	618-621 pass the word's low byte to midi_in.
+aica	aica:register:0x2808:write	2	ok	883 stores; 620 gives the low byte; 1523-1524 push it into m_MidiStack and mask the index to 15.
+aica	aica:register:0x2808:write	3	ok	794-807 return the stack byte in bits 7-0, call m_irq_cb(0) and advance while the read index differs from the write one.
+aica	aica:register:0x2808:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2808:write	closed mame:src/devices/sound/aica.cpp 792	ok	line 792 is the read switch on (reg & 0xff).
+aica	aica:register:0x2812:write	1	ok	628-634 are the six case labels falling into the bare break.
+aica	aica:register:0x2812:write	2	ok	883 stores the word; 884 calls UpdateReg; 628-634 change nothing else.
+aica	aica:register:0x2812:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2880:write	1	over	"offset 0x84 supplies the low bits" is in none of 636-640, which show only the 0x80 handler (true around: mame:src/devices/sound/aica.cpp:642-645).
+aica	aica:register:0x2880:write	2	ok	883 stores; 638 replaces bits 22-16 from bits 9-15 over the old value's 0xfffc.
+aica	aica:register:0x2880:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2884:write	1	ok	644 takes bits 15-2, clears bits 1-0 and keeps 0x7f0000.
+aica	aica:register:0x2884:write	2	ok	883 stores; 644 does the 0x84 replacement and keeps bits 22-16.
+aica	aica:register:0x2884:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2888:write	1	ok	649-650 give drga from bits 14-2 and dgate from bit 15.
+aica	aica:register:0x2888:write	2	ok	883 stores; 649-650 assign the source address and the gate.
+aica	aica:register:0x2888:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x288C:write	1	ok	655-657 give dlg bits 14-2, ddir bit 15 and dexe bit 0.
+aica	aica:register:0x288C:write	2	ok	883 stores; 657-658 call exec_dma when bit 0 is set.
+aica	aica:register:0x288C:write	3	ok	1326-1336 write a zero word per two-address step under ddir and dgate; 1378 clears bit 0 and 1380 sets m_mcipd bit 4.
+aica	aica:register:0x288C:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2890:write	1	ok	667-668 take the prescaler from bits 10-8 as 1<<n and the count from bits 7-0.
+aica	aica:register:0x2890:write	2	ok	883 stores; 663 gates on the callback; 672-675 adjust the timer unless the count is 255.
+aica	aica:register:0x2890:write	3	ok	224 sets the counter to 0xFFFF, 225 sets pending bit 6, 227-228 write the high byte into bits 7-0.
+aica	aica:register:0x2890:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2894:write	1	ok	686-687 take timer B's prescaler from bits 10-8 as 1<<n and its count from bits 7-0.
+aica	aica:register:0x2894:write	2	ok	883 stores; 682 gates on the callback; 691-694 adjust the timer unless the count is 255.
+aica	aica:register:0x2894:write	3	ok	237 sets the counter to 0xFFFF, 238 sets pending bit 7, 240-241 write the high byte into bits 7-0.
+aica	aica:register:0x2894:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2898:write	1	ok	705-706 take timer C's prescaler from bits 10-8 as 1<<n and its count from bits 7-0.
+aica	aica:register:0x2898:write	2	ok	883 stores; 701 gates on the callback; 710-713 adjust the timer unless the count is 255.
+aica	aica:register:0x2898:write	3	ok	249 sets the counter to 0xFFFF, 250 sets pending bit 8, 252-253 write the high byte into bits 7-0.
+aica	aica:register:0x2898:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x289C:write	1	over	"Offset 0x9C is the SCI interrupt enable mask" rests on en, defined at 180, outside the quoted 182-210 (true around: mame:src/devices/sound/aica.cpp:179-180).
+aica	aica:register:0x289C:write	2	ok	883 stores; 721-722 log when the word holds any bit of 0x631.
+aica	aica:register:0x289C:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x28A4:write	1	ok	725 opens case 0xa4; 730 clears from the pending word every bit the 0xa4 word sets.
+aica	aica:register:0x28A4:write	2	ok	883 stores; 730-746 clear the bits, then re-set those of the expired timers, all under the callback gate at 728.
+aica	aica:register:0x28A4:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x28A8:write	1	ok	134-136 define the three words; 156-161 take one bit from each, in order, into the level.
+aica	aica:register:0x28A8:write	2	ok	883 stores; 749-754 take all three offsets; 757-759 recompute the three levels under the gate.
+aica	aica:register:0x28A8:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x28B4:write	1	ok	765-767 store the mask and log when it holds any bit of 0x7df.
+aica	aica:register:0x28B4:write	2	ok	883 stores; 767 sets m_mcieb from the word; 768 recomputes the SH-4 line.
+aica	aica:register:0x28B4:write	3	ok	215-219 raise the line when m_mcipd & m_mcieb and lower it when that is zero.
+aica	aica:register:0x28B4:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x28B8:write	1	ok	771-776 set pending bit 5 from bit 5 and recompute; 852-855 return m_mcipd on the read.
+aica	aica:register:0x28B8:write	2	ok	883 stores; 773-775 test bit 5, set it in m_mcipd and recompute the line.
+aica	aica:register:0x28B8:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x28BC:write	1	ok	778-782 clear from m_mcipd every bit the 0xbc word sets.
+aica	aica:register:0x28BC:write	2	ok	883 stores; 780-781 clear the bits and recompute the SH-4 line.
+aica	aica:register:0x28BC:write	closed mame:src/devices/sound/aica.cpp 609	ok	line 609 is the global-register switch.
+aica	aica:register:0x2810:read	1	over	"Offset 0x10 is a slot monitor" is in neither 131-132, which define only the 0x0C selector fields (true around: mame:src/devices/sound/aica.cpp:810-811).
+aica	aica:register:0x2810:read	2	ok	816-827 return LP in bit 15, SGC in bits 14-13 and the inverted volume in bits 12-3, and 820 clears lpend.
+aica	aica:register:0x2810:read	3	ok	829-835 store LP alone and carry the TODO on EG monitoring.
+aica	aica:register:0x2810:read	closed mame:src/devices/sound/aica.cpp 792	ok	line 792 is the read switch on (reg & 0xff).
+aica	aica:register:0x2814:read	1	over	"Offset 0x14 is the current-address monitor" is not in line 132 alone, which defines only MSLC (true around: mame:src/devices/sound/aica.cpp:839-840).
+aica	aica:register:0x2814:read	2	ok	848 shifts cur_addr by SHIFT, 35 giving 12, and 845-847 say the format does not matter.
+aica	aica:register:0x2814:read	closed mame:src/devices/sound/aica.cpp 792	ok	line 792 is the read switch.
+aica	aica:register:0x2000:write	1	over	"0x2000" is in none of 870-877, whose lower bound comes from the branch at 862 (true around: mame:src/devices/sound/aica.cpp:862).
+aica	aica:register:0x2000:write	2	ok	872-875 store at (addr&0x7f)>>2 up to 0x2044 and do nothing above it.
+aica	aica:register:0x2000:write	3	ok	1267-1275 apply EFSDL and EFPAN to the sixteen EFREG returns; 1278-1286 to the two EXTS inputs.
+aica	aica:register:0x2D00:write	1	ok	887-891 store the level and log; 988-991 return m_IRQL.
+aica	aica:register:0x2D00:write	2	ok	889 stores m_IRQL and 890 logs the warning.
+aica	aica:register:0x2D00:write	3	ok	988-991 return the stored m_IRQL.
+aica	aica:register:0x2D04:write	1	ok	892-894 store m_IRQR; 992-996 return it.
+aica	aica:register:0x2D04:write	2	ok	894 stores; 896-898 clear the sound IRQ on bit 0; 900-904 warn for 0x100 and for the bits of 0xfefe.
+aica	aica:register:0x3000:write	1	ok	910-911 bound the range below 0x3200 and index by (addr-0x3000)/2, 256 words.
+aica	aica:register:0x3000:write	2	ok	911 stores the word at that index.
+aica	aica:register:0x3000:write	3	ok	1000-1001 return the word at that index.
+aica	aica:register:0x3200:write	1	ok	912-913 bound the range below 0x3300 and index by (addr-0x3200)/2, 128 words.
+aica	aica:register:0x3200:write	2	ok	913 stores the word at that index.
+aica	aica:register:0x3200:write	3	ok	1002-1003 return the word at that index.
+aica	aica:register:0x3400:write	1	ok	921-923 bound the range below 0x3c00 and index by (addr-0x3400)/2, 1024 words.
+aica	aica:register:0x3400:write	2	ok	923 stores; 925-928 call m_DSP.start() on a write to 0x3bfe.
+aica	aica:register:0x3400:write	3	ok	1008-1009 return the word at that index.
+aica	aica:register:0x4000:write	1	over	"0x4000" is in none of 934-939, whose lower bound comes from the branch at 930 (true around: mame:src/devices/sound/aica.cpp:930).
+aica	aica:register:0x4000:write	2	ok	936-939 replace one 16-bit half of TEMP[(addr>>3)&0x7f].
+aica	aica:register:0x4000:write	3	ok	1016-1019 return the half the address picks.
+aica	aica:register:0x4400:write	1	over	"0x4400" is in none of 941-947, whose lower bound comes from the branch at 934 (true around: mame:src/devices/sound/aica.cpp:934).
+aica	aica:register:0x4400:write	2	ok	943-946 replace one 16-bit half of MEMS[(addr>>3)&0x1f].
+aica	aica:register:0x4400:write	3	ok	1021-1026 return the half the address picks.
+aica	aica:register:0x4500:write	1	over	"0x4500" is in none of 948-954, whose lower bound comes from the branch at 941 (true around: mame:src/devices/sound/aica.cpp:941).
+aica	aica:register:0x4500:write	2	ok	950-953 replace one 16-bit half of MIXS[(addr>>3)&0xf].
+aica	aica:register:0x4500:write	3	ok	1028-1033 return the half the address picks.
+aica	aica:register:0x4580:write	1	ok	955-956 bound the range at 0x45c0 and index EFREG by (addr-0x4580)/4, sixteen registers.
+aica	aica:register:0x4580:write	2	ok	956 stores the word in the register its address picks.
+aica	aica:register:0x4580:write	3	ok	1035-1036 return the word at that index.
+aica	aica:register:0x45C0:read	1	ok	aicadsp.h:33 declares EXTS[2] as s16; 1037-1038 read it from 0x45c0.
+aica	aica:register:0x45C0:read	2	ok	1038 indexes EXTS by (addr-0x45c0)/2 below 0x45c8, so 0x45c4 and 0x45c6 land at EXTS[2] and EXTS[3].
+aica	aica:register:0x45C0:read	3	ok	957-958 are the commented-out EXTS store, marked Read only, and nothing else handles the address.

@@ -1,0 +1,21 @@
+Documents tried with OCR whose tables are not quotable line for line (2026-11-22).
+
+sega315_5313 (the Mega Drive / Genesis video chip): Genesis Software Manual,
+  https://archive.org/details/sega-genesis-software-manual
+  A 159-page scan with no text layer. OCR (ocrmypdf with tesseract's best English model,
+  deskew, two page-segmentation passes) reads the prose but corrupts every register grid and
+  hex address ("$" as "S", "0" as "O", bit names such as SA15 as "SAIS"). The capture is kept
+  in ~/.local/state/scry/documents/SegaGenesis-SoftwareManual.raw.txt and is not in any
+  document table. Dictionaries: sega315_5313, sega315_5313-device, sega315_5313-regs,
+  sega315_5313-commands.
+
+ess688 (the ESS ES688 AudioDrive's mixer register file, as the sblaster dictionary's
+  register 0x14 needs it): ESS Technology ES688 AudioDrive data sheet,
+  https://www.alsa-project.org/files/pub/manuals/ess/688.pdf
+  A four-page scan with no text layer. OCR (ocrmypdf 17.14.2, tesseract best English,
+  force-ocr) writes the descriptive pages and the block diagram's labels as noise, and the
+  mixer register table — the only part that matters — comes out unusable: no register
+  numbers, no volume fields. The capture is kept in
+  ~/.local/state/scry/documents/ESS688.raw.txt and is not in any document table. The entry
+  that needs it (sblaster 0x14) is a note of the emulator, with this document named in
+  `searched`.

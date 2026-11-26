@@ -1,0 +1,4 @@
+okim6295:register:0x00:read: rows 3, quotes 5, items 28, open 0, owed elsewhere 1, faults 0
+okim6295:register:0x00:write: rows 22, quotes 34, items 225, open 0, owed elsewhere 9, faults 0
+official: official lines 199, owned by an entry 199, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 2, items 253, open 0, faults 0

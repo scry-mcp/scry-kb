@@ -1,0 +1,135 @@
+vgfx	vgfx:register:0x3CE	1	over	12440 alone lacks "of the graphics controller" (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12423-12424)
+vgfx	vgfx:register:0x3CE	2	ok	12440-12442 exact
+vgfx	vgfx:register:0x3CE	3	ok	12448-12449 exact
+vgfx	vgfx:register:0x3CE	4	over	12445 alone does not say which bits; the "-" marks over bits 7-4 are 12443-12444 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12443-12445)
+vgfx	vgfx:register:0x3CE	5	over	"upper bits" is the figure 12443-12444 and the zero printed as OCR e is 12443/12445, not 12445 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12443-12445)
+vgfx	vgfx:register:0x3CE	P	ok	252-258 register write_p3ce/read_p3ce at 0x3ce as IO_MB, with the EGAVGA/VGA guards in the same lines
+vgfx	vgfx:register:0x3CE	agrees dosbox-x 3	ok	32 stores val & 0x0f as the index, the bits 3-0 the row names
+vgfx	vgfx:register:0x3CE	agrees dosbox-x 4	ok	32 masks the written value to 4 bits, so bits 7-4 are taken as zero
+vgfx	vgfx:register:0x3CE	agrees dosbox-x 5	ok	36 returns the masked index, upper bits reading 0 as the figure prints
+vgfx	vgfx:register:0x3CF	1	ok	12423-12425 name the data registers at 03CF
+vgfx	vgfx:register:0x3CF	2	over	12425 is the fragment "read/write."; "All registers are" is 12424 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12424-12425)
+vgfx	vgfx:register:0x3CF	3	ok	12424-12425 put the data registers at 03CF read/write
+vgfx	vgfx:register:0x3CF	4	over	"indices" is the table header 12426-12427, closed as layout and not quoted (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12426-12428)
+vgfx	vgfx:register:0x3CF	5	over	same header 12426-12427; 12434-12437 give only names and numbers (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12426-12428)
+vgfx	vgfx:register:0x3CF	agrees dosbox-x 3	ok	222-239 return each stored register out of the 3CF dispatch
+vgfx	vgfx:register:0x00	1	ok	12451 exact
+vgfx	vgfx:register:0x00	2	over	12459-12462 give the map labels; "bits 3-0" is 12467 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12466-12467)
+vgfx	vgfx:register:0x00	3	over	bits 7-4 and the OCR e are the figure 12452-12458, not 12458 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12452-12458)
+vgfx	vgfx:register:0x00	4	ok	12466-12468 exact
+vgfx	vgfx:register:0x00	5	ok	12468-12470 exact
+vgfx	vgfx:register:0x00	6	ok	12470-12471 exact
+vgfx	vgfx:register:0x00	E	over	"for write mode 0" is not in 48-50 (true around: vga_memory.cpp:174-180)
+vgfx	vgfx:register:0x00	agrees dosbox-x 3	ok	47 stores the masked field and 223 returns it
+vgfx	vgfx:register:0x00	agrees dosbox-x 4	agrees-no	47-50 only build the config value; the write to the memory map in write mode 0 is vga_memory.cpp:174-180, not cited
+vgfx	vgfx:register:0x00	agrees dosbox-x 5	ok	178 ORs full_enable_and_set_reset over the not-enabled bits, with 47-50 for the field
+vgfx	vgfx:register:0x01	1	ok	12473 exact
+vgfx	vgfx:register:0x01	2	over	12481-12484 give the map labels; "bits 3-0" is 12488 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12474-12479)
+vgfx	vgfx:register:0x01	3	over	bits 7-4 and the OCR e are the figure 12474-12480, not 12480 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12474-12480)
+vgfx	vgfx:register:0x01	4	ok	12488-12490 exact
+vgfx	vgfx:register:0x01	5	ok	12490-12492 exact
+vgfx	vgfx:register:0x01	6	ok	12492-12493 exact
+vgfx	vgfx:register:0x01	E	over	"for the write path" is not in 64-67 (true around: vga_memory.cpp:174-180)
+vgfx	vgfx:register:0x01	agrees dosbox-x 3	ok	63 stores val & 0x0f and 225 returns it
+vgfx	vgfx:register:0x01	agrees dosbox-x 4	agrees-no	63-69 store and precompute the enable mask; that write mode 0 uses it is vga_memory.cpp:174-180, not cited
+vgfx	vgfx:register:0x01	agrees dosbox-x 5	agrees-no	63-68 only store and combine the enable field; the memory map receiving the Set/Reset value is vga_memory.cpp:178, not cited
+vgfx	vgfx:register:0x01	agrees dosbox-x 6	ok	174-180 give the enabled bits full_enable_and_set_reset and the rest ExpandTable[val]
+vgfx	vgfx:register:0x02	1	ok	12495 exact
+vgfx	vgfx:register:0x02	2	ok	12503-12512 give the fields, bits 3-0 and the read-mode-1 comparison
+vgfx	vgfx:register:0x02	3	over	bits 7-4 are the figure 12496-12501; 12502 is only "Set to e..." (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12496-12502)
+vgfx	vgfx:register:0x02	4	ok	12510-12517 exact
+vgfx	vgfx:register:0x02	5	ok	12516-12517 exact
+vgfx	vgfx:register:0x02	6	ok	12518-12523 exact
+vgfx	vgfx:register:0x02	E	over	"displayed" is not in 79; vga.config is the emulator's own config and no code displays it
+vgfx	vgfx:register:0x02	agrees dosbox-x 3	ok	72 stores the masked field and 227 returns it
+vgfx	vgfx:register:0x02	agrees dosbox-x 4	ok	327-330 compare the four planes and invert the OR per bit position
+vgfx	vgfx:register:0x02	agrees dosbox-x 5	ok	324-326 return the plane byte when read mode is 0
+vgfx	vgfx:register:0x02	agrees dosbox-x 6	ok	327-330 make the same per-bit comparison across the four planes
+vgfx	vgfx:register:0x03	1	ok	12525 exact
+vgfx	vgfx:register:0x03	2	ok	12526-12527 place FS over bits 4-3 and RC over bits 2-0
+vgfx	vgfx:register:0x03	3	over	bits 7-5 and OCR a are the figure 12526-12528, not 12528 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12526-12528)
+vgfx	vgfx:register:0x03	4	ok	12533-12536 exact
+vgfx	vgfx:register:0x03	5	ok	12542-12551 exact
+vgfx	vgfx:register:0x03	6	ok	12553-12556 exact
+vgfx	vgfx:register:0x03	7	ok	12537-12541 exact
+vgfx	vgfx:register:0x03	E	over	"for the read-modify-write path" is not in 86 (true around: vga_memory.cpp:2727-2762, where complexity.flags picks the accurate handler)
+vgfx	vgfx:register:0x03	agrees dosbox-x 3	ok	83 stores the whole field and 229 returns it
+vgfx	vgfx:register:0x03	agrees dosbox-x 4	agrees-no	82-87 capture FS as raster_op; the four operations it selects are RasterOp 157-166, not cited
+vgfx	vgfx:register:0x03	agrees dosbox-x 5	ok	158-166 give the four cases operating on vga.latch.d
+vgfx	vgfx:register:0x03	agrees dosbox-x 6	agrees-no	place 2 is case 0x03, write mode 3 (189-193); rotation there is more than row 6 says and no extra note records it
+vgfx	vgfx:register:0x03	agrees dosbox-x 7	agrees-no	176-179 show the rotate before the logical operation; "except the system latches" is not shown, the latch being written only in the read paths at vga_memory.cpp:323,384
+vgfx	vgfx:register:0x04	1	ok	12558 exact
+vgfx	vgfx:register:0x04	2	over	"bits 1-0" comes from 12559, not 12560-12562 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12559-12560)
+vgfx	vgfx:register:0x04	3	over	bits 7-2 are the figure 12559-12560; 12561 is only "Set to 0..." (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12559-12561)
+vgfx	vgfx:register:0x04	4	ok	12565-12567 exact
+vgfx	vgfx:register:0x04	5	ok	12567-12570 exact
+vgfx	vgfx:register:0x04	agrees dosbox-x 3	ok	102-103 mask the store to bits 1-0 and 231 returns it
+vgfx	vgfx:register:0x04	agrees dosbox-x 4	ok	592 passes read_map_select to the read handler and 324-331 case 1 never uses it
+vgfx	vgfx:register:0x04	agrees dosbox-x 5	agrees-no	296-297 operate on the parameter "plane"; its origin as vga.config.read_map_select is vga_memory.cpp:591-592, not cited
+vgfx	vgfx:register:0x05	1	ok	12572 exact
+vgfx	vgfx:register:0x05	2	over	the bit numbers are the figure 12573-12574, not the legend 12576-12580 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12573-12580)
+vgfx	vgfx:register:0x05	3	wrong	the row says bits 7-4, but 12574 "- IC2561SR OE RM -I WM" puts the reserved "-" bits at 7 and 2; the sentence says so and the row's subject does not
+vgfx	vgfx:register:0x05	4	ok	12583-12586 exact
+vgfx	vgfx:register:0x05	5	ok	12587-12592 exact
+vgfx	vgfx:register:0x05	6	ok	12593-12597 exact
+vgfx	vgfx:register:0x05	7	ok	12598-12600 exact
+vgfx	vgfx:register:0x05	8	ok	12601-12603 exact
+vgfx	vgfx:register:0x05	8b	ok	12603-12605 exact
+vgfx	vgfx:register:0x05	9	ok	12606-12610 exact
+vgfx	vgfx:register:0x05	10	ok	12614-12617 exact
+vgfx	vgfx:register:0x05	11	ok	12618-12619 exact
+vgfx	vgfx:register:0x05	12	over	12620 prints "a bits"; the sentence's 8 is not in the line and no line settles that OCR digit
+vgfx	vgfx:register:0x05	13	ok	12621-12625 exact
+vgfx	vgfx:register:0x05	D	ok	309 tests miscellaneous bit 1 for odd/even and 106-117 store the mode byte; the mode register's bit 4 is never read for it
+vgfx	vgfx:register:0x05	E	ok	107-117 store the byte, call VGA_DetermineMode on a bits 7-4 change, and VGA_SetupHandlers on any complexity change
+vgfx	vgfx:register:0x05	G	over	8133/8150 are only the test; the 2BPP drawer chosen is 8134/8151 (true around: vga_draw.cpp:8133-8135)
+vgfx	vgfx:register:0x05	agrees dosbox-x 3	ok	232-233 return the stored byte, the reserved bits reading as written
+vgfx	vgfx:register:0x05	agrees dosbox-x 4	agrees-no	107-113 store the mode and re-run VGA_DetermineMode; the 256-color choice is vga.cpp:313-317 (gfx.mode bit 6 sets M_VGA), not cited
+vgfx	vgfx:register:0x05	agrees dosbox-x 5	agrees-no	107-117 only store mode, write_mode and read_mode; the SR effect is the 2BPP drawer at vga_draw.cpp:8133-8135 and 8150-8152, not cited
+vgfx	vgfx:register:0x05	agrees dosbox-x 7	ok	324-331 return the four-plane comparison when read mode is 1
+vgfx	vgfx:register:0x05	agrees dosbox-x 8	agrees-no	324-326 return latch.b[plane]; that plane is the Read Map Select is vga_memory.cpp:591-592, not cited
+vgfx	vgfx:register:0x05	agrees dosbox-x 8b	agrees-no	404-410 give the low 2 address bits as plane index; the dependence on the chain-4 bit (vga.config.chained at vga_memory.cpp:2725) is not cited
+vgfx	vgfx:register:0x05	agrees dosbox-x 9	agrees-no	112-113 only store WM; the function select logic running in modes 0, 2 and 3 is vga_memory.cpp:174-180,185-188,189-193, not cited
+vgfx	vgfx:register:0x05	agrees dosbox-x 10	ok	176-178 rotate by the count and take the Set/Reset value where enabled
+vgfx	vgfx:register:0x05	agrees dosbox-x 11	agrees-no	181-184 write the latches; "which a read loads" is vga_memory.cpp:323, not cited
+vgfx	vgfx:register:0x05	unfollowed dosbox-x 12	ok	187 passes FillTable[val&0xF] to RasterOp; neither the table's spread nor RasterOp's masking is shown by the cited lines
+vgfx	vgfx:register:0x05	agrees dosbox-x 13	ok	189-193 rotate, then the Set/Reset value through the bit mask
+vgfx	vgfx:register:0x06	1	ok	12628 exact
+vgfx	vgfx:register:0x06	2	over	12632-12634 are the legend lines; the bit numbers are the figure 12629-12630 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12629-12630)
+vgfx	vgfx:register:0x06	3	over	bits 7-4 and the OCR e are the figure 12629-12631, not 12631 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12629-12631)
+vgfx	vgfx:register:0x06	4	ok	12637-12638 and 12642-12650 exact
+vgfx	vgfx:register:0x06	5	ok	12652-12655 exact
+vgfx	vgfx:register:0x06	6	ok	12656-12659 exact
+vgfx	vgfx:register:0x06	A	over	"nothing reads GM bit 0" is a negation no cited line shows, and "the mode is chosen from the attribute controller" is vga.cpp:313-314, not cited
+vgfx	vgfx:register:0x06	E	ok	158-164 store the byte, call VGA_DetermineMode when bits 3-2 change and VGA_SetupHandlers after
+vgfx	vgfx:register:0x06	agrees dosbox-x 3	ok	234-235 return the stored byte, the reserved bits reading as written
+vgfx	vgfx:register:0x06	unfollowed dosbox-x 4	ok	161 and 164 are engine callees and neither line shows the mapping they choose
+vgfx	vgfx:register:0x06	agrees dosbox-x 5	agrees-no	309-317 replace address bit 0 with a higher bit; the odd/even map chosen by A0 is vga_memory.cpp:296-297, not cited
+vgfx	vgfx:register:0x07	1	ok	12661 exact
+vgfx	vgfx:register:0x07	2	ok	12671-12672 give M3X-M0X and bits 3-0
+vgfx	vgfx:register:0x07	3	over	bits 7-4 and OCR a are the figure 12662-12664, not 12664 alone (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12662-12664)
+vgfx	vgfx:register:0x07	4	ok	12672-12673 exact
+vgfx	vgfx:register:0x07	5	ok	12674 exact
+vgfx	vgfx:register:0x07	E	over	"display configuration" is not in 185 and no code displays it; "for the read comparison" is vga_memory.cpp:329
+vgfx	vgfx:register:0x07	agrees dosbox-x 3	ok	176-178 store the field and 237 returns it
+vgfx	vgfx:register:0x07	agrees dosbox-x 4	ok	329 masks each plane by its don't-care bit before the compare
+vgfx	vgfx:register:0x07	agrees dosbox-x 5	ok	329-330 compare only the planes whose don't-care bit is set
+vgfx	vgfx:register:0x08	1	ok	12676 exact
+vgfx	vgfx:register:0x08	2	over	12677 prints "7 6 5 4 3 2 1" without the 0; "bits 7- 0" is 12680 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12680)
+vgfx	vgfx:register:0x08	3	ok	12680-12684 exact
+vgfx	vgfx:register:0x08	4	ok	12685-12686 say the mask applies to write modes 0 and 2
+vgfx	vgfx:register:0x08	5	ok	12685 says write modes 0 and 2
+vgfx	vgfx:register:0x08	6	ok	12685-12687 exact
+vgfx	vgfx:register:0x08	7	ok	12687-12688 exact
+vgfx	vgfx:register:0x08	8	over	12689 is the fragment "simultaneously."; "The bit mask applies to all maps" is 12688 (true around: PS2-HITR-Common-Interfaces-Oct90.raw.txt:12688-12689)
+vgfx	vgfx:register:0x08	E	ok	191-197 record the mask complexity and call VGA_SetupHandlers in chained 256-color mode, as the cited comment says
+vgfx	vgfx:register:0x08	agrees dosbox-x 2	ok	189-190 store and expand the whole byte and 239 returns it
+vgfx	vgfx:register:0x08	agrees dosbox-x 3	agrees-no	176-179 call RasterOp with full_bit_mask but show neither the 1/0 meaning (RasterOp case 0, 157-160) nor the latch's role, not cited
+vgfx	vgfx:register:0x08	agrees dosbox-x 4	agrees-no	176-179 are the body of case 0x00 but the case label (173-174) is not cited, so write mode 0 is not shown
+vgfx	vgfx:register:0x08	unfollowed dosbox-x 5	ok	187 passes the bit mask to RasterOp; the engine body is not cited
+vgfx	vgfx:register:0x08	agrees dosbox-x 7	ok	157-161 and 176-179: the masked bits come from input, the rest from vga.latch.d
+vgfx	vgfx:register:0x08	agrees dosbox-x 8	agrees-no	176-179 show no all-maps simultaneity; it is the 32-bit mask over the plane-expanded value at RasterOp 157-160, not cited
+vgfx	vgfx:register:0x09	1	over	205-209 and 240-242 are the default branch for any index; the index-9 special case is 210-215 (true around: vga_gfx.cpp:210-215)
+vgfx	vgfx:register:0x09	2	ok	206-208 hand the index and the value to svga.write_p3cf
+vgfx	vgfx:register:0x09	3	over	"with no SVGA handler" is the guard at 206, not quoted (true around: vga_gfx.cpp:205-215)
+vgfx	vgfx:register:0x09	4	over	the cited default names no index; index 9 reaches it only because 0-8 are the cases above (true around: vga_gfx.cpp:221-248)

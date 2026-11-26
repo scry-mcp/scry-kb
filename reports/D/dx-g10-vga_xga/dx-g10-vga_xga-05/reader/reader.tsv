@@ -1,0 +1,206 @@
+vga_xga	vga_xga:register:0xAD7C	1	ok	S3-ViRGE.raw.txt 9598-9600 name the register at AD7CH, read/write
+vga_xga	vga_xga:register:0xAD7C	2	ok	9605-9606 give bits 10-0 as the scan line count, abs(y2-y1)+1
+vga_xga	vga_xga:register:0xAD7C	3	ok	9616 says Bits 27-11 Reserved
+vga_xga	vga_xga:register:0xAD7C	4	ok	9618-9623 give bit 28 URE and bit 29 ULE
+vga_xga	vga_xga:register:0xAD7C	5	ok	9624 says Bits 31-30 Reserved
+vga_xga	vga_xga:register:0xAD7C	agrees dosbox-x 2	ok	2958 stores val&0x300007FF in polyycount, keeping bits 10-0
+vga_xga	vga_xga:register:0xAD7C	agrees dosbox-x 4	agrees-no	2958 only stores bits 28-29 into polyycount; nothing updates an edge; the use that does is vga_xga.cpp:2325-2326
+vga_xga	vga_xga:register:0x850C	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	5	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	6	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x850C	7	ok	3153-3154 force |1, so bit 0 reads back set
+vga_xga	vga_xga:register:0x850C	8	ok	2962-2972 store nv and reset no DMA pointer
+vga_xga	vga_xga:register:0x850C	9	ok	2962-2972 store bit 4 and call VGA_StartUpdateLFB; 3154 forces 0x10
+vga_xga	vga_xga:register:0x850C	11	vs	extra's subject (bits 9-6 FIFO status) is doc row 5, quoted 11201-11210; it should be differs or absent naming row 5
+vga_xga	vga_xga:register:0x850C	agrees dosbox-x 5	ok	3153-3154 return 8<<6, bits 9-6 = eight free slots
+vga_xga	vga_xga:register:0x8504	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	5	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	6	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504	7	ok	2419-2431 clear the status bits and store the control value; no enable is consulted
+vga_xga	vga_xga:register:0x8504	8	ok	2422 stores the written value in subsys_ctl
+vga_xga	vga_xga:register:0x8504	agrees dosbox-x 2	ok	2421 clears status bits val&0x7F
+vga_xga	vga_xga:register:0x8504	agrees dosbox-x 3	ok	2421 clears bits 4-6 as well
+vga_xga	vga_xga:register:0x8504	agrees dosbox-x 5	agrees-no	2425-2430 act only on 10b (reset); nothing acts on 01b 'S3d Engine enabled'
+vga_xga	vga_xga:register:0x8504:read	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	5	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	6	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8504:read	7	ok	3135 sets 0x40, bit 6 (3DF FIF), on every read
+vga_xga	vga_xga:register:0x8504:read	8	vs	extra's subjects are doc row 4 (slots free, 11073-11078) and row 5 (engine status, 11079-11081); it should be differs or absent naming one
+vga_xga	vga_xga:register:0x8504:read	agrees dosbox-x 4	ok	3135 puts 16<<8 in bits 12-8
+vga_xga	vga_xga:register:0x8504:read	agrees dosbox-x 5	ok	3135 sets 0x2000, bit 13 idle
+vga_xga	vga_xga:register:0x8504:read	agrees dosbox-x 2	ok	3135 ORs subsys_stat into the returned status, its bits 3-0
+vga_xga	vga_xga:register:0x8590	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8590	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8590	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8590	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8590	agrees dosbox-x 2	agrees-no	2980 only stores bit 1 in cmd_dma_base; the buffer-size selection the row names is vga_xga.cpp:2441-2442
+vga_xga	vga_xga:register:0x8590	agrees dosbox-x 3	ok	2980 masks 0xFFFFF002, keeping bits 31-12
+vga_xga	vga_xga:register:0x8594	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8594	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8594	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8594	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8594	5	ok	2985-2986 store the pointer and run the DMA when bit 16 is set
+vga_xga	vga_xga:register:0x8594	6	vs	official lines speak of bit 16 (11299-11300) and of bits 1-0 (11295); the read-back note should be differs naming one of them, not extra
+vga_xga	vga_xga:register:0x8594	agrees dosbox-x 2	ok	2985 stores val&0xFFFC, bits 15-2
+vga_xga	vga_xga:register:0x8598	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8598	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8598	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8598	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8598	5	ok	2992-2993 clear cmd_dma_remain on a write of the read pointer
+vga_xga	vga_xga:register:0x8598	agrees dosbox-x 2	ok	2992 stores val&0xFFFC, bits 15-2
+vga_xga	vga_xga:register:0x859C	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x859C	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x859C	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0x859C	agrees dosbox-x 2	ok	2999-3000 store bit 0 and run the DMA when it is set
+vga_xga	vga_xga:register:0x00..0x7FFF	1	ok	5227 lists Image Data Transfer (32K) at 1000000-1007FFF
+vga_xga	vga_xga:register:0x00..0x7FFF	2	ok	5542 says the image transfer area is 32K, 1000000H-1007FFFH
+vga_xga	vga_xga:register:0x00..0x7FFF	3	ok	5542-5544 say to reset the address pointer before writes beyond 32K
+vga_xga	vga_xga:register:0x00..0x7FFF	4	ok	3007-3008 add offsets D000-EFFF to the image transfer port
+vga_xga	vga_xga:register:0x00..0x7FFF	agrees dosbox-x 2	ok	3007 takes every port below 8000 as image data into XGA_DrawWait
+vga_xga	vga_xga:register:0xA100..0xA1BF	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	5	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	6	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA100..0xA1BF	7	ok	3014-3016 store the whole doubleword, so a byte write replaces the other three bytes
+vga_xga	vga_xga:register:0xA100..0xA1BF	8	ok	3014-3016 store the whole doubleword, so a word write replaces both words
+vga_xga	vga_xga:register:0xA100..0xA1BF	9	ok	3012-3016 accept up to A1BF and map them to doubleword 47
+vga_xga	vga_xga:register:0xA100..0xA1BF	10	ok	3066-3067 return colorpat.raw[(off-0x100)>>2]
+vga_xga	vga_xga:register:0xA100..0xA1BF	agrees dosbox-x 3	ok	3014-3016 store the doubleword at index (port-0xA100)>>2, packed as written
+vga_xga	vga_xga:register:0xA100..0xA1BF	agrees dosbox-x 6	ok	3014-3016 keep whole doublewords, so data crosses boundaries as written
+vga_xga	vga_xga:register:0xA500	1	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	1b	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	2	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	3	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	4	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	5	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	6	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	7	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	8	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	9	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	10	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	11	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	12	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	13	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	14	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	15	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	16	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	17	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	18	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	19	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	20	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	21	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	22	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	23	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	24	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	25	ok	matches S3-ViRGE.raw.txt lines quoted
+vga_xga	vga_xga:register:0xA500	1c	ok	2879-2901 keep a command_set per group; 3070-3085 select it by blk on read
+vga_xga	vga_xga:register:0xA500	12b	ok	2025-2036 honour TP (bit 9) in rectangle fill
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 2	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 4	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 5	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 6	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 7	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 8	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 9	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 10	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 11	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 13	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 14	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 15	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 17	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 20	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 21	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 22	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 23	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 25	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x81EC	1	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	2	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	3	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	5	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	6	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	7	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	8	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	9	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x81EC	4	ok	2734-2737 accept every value including those above 24, subtracting 16
+vga_xga	vga_xga:register:0x81EC	10	ok	2478-2487 store the bytes, 3118-3121 return them, 3221 seeds 0x7000 at 81EC
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 2	ok	2736-2737 split 24 slots as 24-thr and thr
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 5	ok	2738 stores bits 9-5 as the secondary threshold
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 6	ok	2739 stores bits 14-10 as the primary threshold
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 7	ok	2740 stores bit 15
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 8	ok	2741 stores bit 16
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 9	ok	2742 stores bit 18
+vga_xga	vga_xga:register:0x8118	1	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	2	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	3	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	4	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	5	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	6	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	7	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	8	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	9	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	10	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	11	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	12	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	13	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	14	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	15	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	16	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x8118	17	ok	1262-1263 fold bit 11 into the command index; 1451-1453 log any unhandled command
+vga_xga	vga_xga:register:0x8118	18	vs	row 1 is the 8118/9AE8 mapping; the note's subject is AE, doc row 4 (8755-8757), which already closes agrees on 3127
+vga_xga	vga_xga:register:0x8118	agrees dosbox-x 3	ok	3127 returns 0x400, bit 9 clear (not busy)
+vga_xga	vga_xga:register:0x8118	agrees dosbox-x 4	ok	3127 returns 0x400, bit 10 set (AE)
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 7	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 8	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 9	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 10	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 11	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 12	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 13	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 15	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 16	ok	2778 calls XGA_DrawCmd, which callees.json leaves to the engine; no cited line shows the row's behaviour
+vga_xga	vga_xga:register:0x83DA	1	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	2	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	3	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	4	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	5	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	6	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0x83DA	8	ok	3158-3162 subtract CPU_CycleMax/5000 and add it to CPU_IODelayRemoved
+vga_xga	vga_xga:register:0x83DA	unfollowed dosbox-x 3	ok	3163 calls vga_read_p3da, left to the engine by callees.json
+vga_xga	vga_xga:register:0x83DA	unfollowed dosbox-x 5	ok	3163 calls vga_read_p3da, left to the engine by callees.json
+vga_xga	vga_xga:register:0xBEE8	1	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	2	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	3	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	4	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	5	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	6	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	7	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	8	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	9	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	10	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	11	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	12	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	13	ok	matches S3-Trio64VPlus.raw.txt lines quoted
+vga_xga	vga_xga:register:0xBEE8	14	ok	357-361 return pix_cntl, control1, then 0 for indices 7-9
+vga_xga	vga_xga:register:0xBEE8	15	ok	363 returns 0 past the listed indices and 351 keeps incrementing
+vga_xga	vga_xga:register:0xBEE8	17	ok	1466-1473 toggle control1 bit 4 to select the word
+vga_xga	vga_xga:register:0xBEE8	18	ok	3216-3219 seed the scissors to 0 and 0xFFF
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 2	ok	317-318 store dataval (val&0xFFF) in MIPcount
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 3	ok	320-330 store indices 1-4 into scissors y1, x1, y2, x2
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 4	ok	332-333 store index 0Ah in pix_cntl
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 5	ok	335-336 store index 0Dh in control2
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 6	ok	338-339 store index 0Eh in control1
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 7	ok	341-342 store index 0Fh in read_sel
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 8	ok	351-356 switch on read_sel++ and return the indexed register
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 9	ok	352-356 return MIPcount, y1, x1, y2, x2 for indices 0-4
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 11	agrees-no	362 shows only case 10 returning control2; the increment half of the row is line 351 (read_sel++), not cited

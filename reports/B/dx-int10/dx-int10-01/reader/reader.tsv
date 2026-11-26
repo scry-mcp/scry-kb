@@ -1,0 +1,339 @@
+int10	0x10/0x00	1	ok	rbil 1012 title
+int10	0x10/0x00	2	ok	rbil 1014
+int10	0x10/0x00	3	ok	rbil 1015-1018 match
+int10	0x10/0x00	4	ok	rbil 1019
+int10	0x10/0x00	5	ok	rbil 1020
+int10	0x10/0x00	6	ok	rbil 1052-1053
+int10	0x10/0x00	P	over	sentence says "by its case 0x00" but only line 74 "switch (reg_ah) {" quoted (true around: int10.cpp:75)
+int10	0x10/0x00	7	ok	76-77 and 125 show Mouse_Before, SetTrueVideoMode(reg_al), Mouse_After
+int10	0x10/0x00	8	over	"with a text overlay" is not in the lines (only INT10_SetDOSVModeVtext calls); modes and DOSV_FillScreen are shown
+int10	0x10/0x00	9	over	"J-3100 style machine, a CGA 4 colour display": line 116 shows only J3_IsCga4Dcga() (true around: src/ints/int_dosv.cpp:2724-2727, IS_J3100 && TrueVideoMode 4 or 5)
+int10	0x10/0x00	unfollowed dosbox-x 2	ok	line 120 only hands reg_al to INT10_SetVideoMode; what the callee does with it is not shown (a pure hand-off, treated as unfollowed like every in row of this slice)
+int10	0x10/0x00	unfollowed dosbox-x 3	ok	AL return flag is not shown by 120
+int10	0x10/0x00	unfollowed dosbox-x 4	ok	AL return not shown by 120
+int10	0x10/0x00	unfollowed dosbox-x 5	ok	behaviour is inside INT10_SetVideoMode
+int10	0x10/0x00	unfollowed dosbox-x 6	ok	screen clearing is inside INT10_SetVideoMode
+int10	0x10/0x01	1	ok	2076
+int10	0x10/0x01	2	ok	2078, 2104
+int10	0x10/0x01	3	ok	2101-2103
+int10	0x10/0x01	4	ok	2079
+int10	0x10/0x01	5	ok	2080
+int10	0x10/0x01	6	ok	2081-2082
+int10	0x10/0x01	7	ok	2083-2084
+int10	0x10/0x01	8	ok	2088-2090
+int10	0x10/0x01	9	ok	2091-2093
+int10	0x10/0x01	10	ok	2100
+int10	0x10/0x01	P	ok	switch 74, case 127-128 with call
+int10	0x10/0x01	11	ok	1213 writes raw to BIOS data, 1230-1255 remap by cheight, no mode test in the function
+int10	0x10/0x01	12	over	omits conditions shown: first test needs line 1216 (HERC or video_ctl bit 3 clear), skip at 1229 needs line 1227 (video_ctl bit 0 clear) and masks bit 7 and CL too
+int10	0x10/0x01	unfollowed dosbox-x 2	ok	line 128 passes reg_ch only; the bit field is not shown
+int10	0x10/0x01	unfollowed dosbox-x 4	ok	line 128 passes reg_cl only
+int10	0x10/0x01	unfollowed dosbox-x 5	ok	return nothing not shown by 128
+int10	0x10/0x01	unfollowed dosbox-x 6	ok	128 only
+int10	0x10/0x02	1	ok	2106
+int10	0x10/0x02	2	ok	2108-2111
+int10	0x10/0x02	3	ok	2112
+int10	0x10/0x02	4	ok	2113
+int10	0x10/0x02	5	ok	2114
+int10	0x10/0x02	P	over	"by its case 0x02" but lines 74 and 131 show no case label (true around: int10.cpp:130)
+int10	0x10/0x02	unfollowed dosbox-x 2	ok	line 131 only hands reg_bh to the call; page ranges not shown
+int10	0x10/0x02	unfollowed dosbox-x 3	ok	line 131 hand-off only; row and top not shown
+int10	0x10/0x02	unfollowed dosbox-x 4	ok	line 131 hand-off only
+int10	0x10/0x02	unfollowed dosbox-x 5	ok	return not shown by a call line
+int10	0x10/0x03	1	ok	2117
+int10	0x10/0x03	2	ok	2119
+int10	0x10/0x03	3	ok	2120-2122
+int10	0x10/0x03	4	ok	2123
+int10	0x10/0x03	5	ok	2124-2125
+int10	0x10/0x03	6	ok	2126
+int10	0x10/0x03	7	ok	2127
+int10	0x10/0x03	8	ok	2128
+int10	0x10/0x03	P	over	"by its case 0x03" but only line 74 quoted (true around: int10.cpp:133)
+int10	0x10/0x03	9	ok	133-138 whole case, reg_bh only feeds the CURSOR_POS macros, no mode test
+int10	0x10/0x03	10	ok	whole case 133-138 never stores reg_ax; 134 is the commented reg_ah=0
+int10	0x10/0x03	agrees dosbox-x 2	ok	135-136 pass reg_bh as page
+int10	0x10/0x03	agrees dosbox-x 5	agrees-no	line 137 loads CX from the BIOSMEM_CURSOR_TYPE word; that CH holds the start line and CL the end is not in the lines (true around: int10_char.cpp:1213 last|(first<<8))
+int10	0x10/0x03	agrees dosbox-x 6	ok	136 reg_dh=CURSOR_POS_ROW
+int10	0x10/0x03	agrees dosbox-x 7	ok	135 reg_dl=CURSOR_POS_COL
+int10	0x10/0x04	1	ok	2134
+int10	0x10/0x04	2	ok	2136-2138
+int10	0x10/0x04	3	over	"When triggered" is not in line 2139 (it holds only DH,DL = row,column); true around by indentation under 01h (INTERRUP.A:2136-2139)
+int10	0x10/0x04	4	over	"When triggered" not in line 2140 (true around: INTERRUP.A:2138-2140)
+int10	0x10/0x04	5	over	"When triggered" not in line 2141 (true around: INTERRUP.A:2138-2141)
+int10	0x10/0x04	6	over	"When triggered" not in line 2142 (true around: INTERRUP.A:2138-2142)
+int10	0x10/0x04	7	ok	2143-2144
+int10	0x10/0x04	8	ok	2145-2146
+int10	0x10/0x04	9	ok	2147
+int10	0x10/0x04	P	over	"by its case 0x04" but only line 74 quoted (true around: int10.cpp:139)
+int10	0x10/0x04	10	ok	141 reg_ax=0; 140 comment says not supported
+int10	0x10/0x04	11	ok	139-142 whole case
+int10	0x10/0x04	12	ok	whole case sets no DH/DL
+int10	0x10/0x04	13	ok	whole case sets no CH
+int10	0x10/0x04	14	ok	whole case sets no CX
+int10	0x10/0x04	15	ok	whole case sets no BX
+int10	0x10/0x04	16	ok	whole case 139-142
+int10	0x10/0x04	17	ok	whole case 139-142
+int10	0x10/0x05	1	ok	2162
+int10	0x10/0x05	2	ok	2164
+int10	0x10/0x05	3	ok	2165
+int10	0x10/0x05	4	ok	2166
+int10	0x10/0x05	5	ok	2167-2168
+int10	0x10/0x05	P	over	"by its case 0x05" but label not quoted: 74, 144, 146, 169 (true around: int10.cpp:143)
+int10	0x10/0x05	unfollowed dosbox-x 2	ok	169 hands reg_al; range not shown
+int10	0x10/0x05	unfollowed dosbox-x 3	ok	return not shown by call line
+int10	0x10/0x05	unfollowed dosbox-x 4	ok	effect is inside INT10_SetActivePage
+int10	0x10/0x05/0x80	1	ok	2184
+int10	0x10/0x05/0x80	2	ok	2186
+int10	0x10/0x05/0x80	3	ok	2187
+int10	0x10/0x05/0x80	4	ok	2188-2189
+int10	0x10/0x05/0x80	5	ok	2190-2191
+int10	0x10/0x05/0x80	P	over	"by its case 0x80" but the label is not quoted: 74, 144, 146 (true around: int10.cpp:147)
+int10	0x10/0x05/0x80	agrees dosbox-x 2	ok	148 reg_bh=crtcpu & 7
+int10	0x10/0x05/0x80	agrees dosbox-x 3	ok	149 reg_bl=(crtcpu >> 3) & 0x7
+int10	0x10/0x05/0x81	1	ok	2194
+int10	0x10/0x05/0x81	2	ok	2196-2197
+int10	0x10/0x05/0x81	3	ok	2198
+int10	0x10/0x05/0x81	4	ok	2204
+int10	0x10/0x05/0x81	5	ok	2205-2206
+int10	0x10/0x05/0x81	P	over	"by its case 0x81" but the label is not quoted (true around: int10.cpp:151)
+int10	0x10/0x05/0x81	Q	ok	166-167 IO_WriteB(0x3df,crtcpu) and real_writeb(BIOSMEM_CRTCPU_PAGE)
+int10	0x10/0x05/0x81	6	ok	144 and 161-165 show PCjr BH/BL set from crtcpu, comment "even for invalid values of AL"
+int10	0x10/0x05/0x81	agrees dosbox-x 2	agrees-no	line 152 only changes the local crtcpu; the write of the register to port 0x3DF is at 166-167 and the case label at 151, neither cited
+int10	0x10/0x05/0x81	agrees dosbox-x 3	ok	152 takes reg_bl into bits 3-5
+int10	0x10/0x05/0x82	1	ok	2194
+int10	0x10/0x05/0x82	2	ok	2196, 2199
+int10	0x10/0x05/0x82	3	ok	2200
+int10	0x10/0x05/0x82	4	ok	2204
+int10	0x10/0x05/0x82	5	ok	2207-2208
+int10	0x10/0x05/0x82	P	over	"by its case 0x82" but the label is not quoted (true around: int10.cpp:154)
+int10	0x10/0x05/0x82	6	ok	144 and 161-165
+int10	0x10/0x05/0x82	agrees dosbox-x 2	agrees-no	line 155 only changes the local crtcpu; the port 0x3DF write is at 166-167, case label at 154, neither cited
+int10	0x10/0x05/0x82	agrees dosbox-x 3	ok	155 takes reg_bh into bits 0-2
+int10	0x10/0x05/0x83	1	ok	2194
+int10	0x10/0x05/0x83	2	ok	2196, 2201
+int10	0x10/0x05/0x83	3	ok	2202
+int10	0x10/0x05/0x83	4	ok	2203
+int10	0x10/0x05/0x83	5	ok	2204
+int10	0x10/0x05/0x83	P	over	"by its case 0x83" but the label is not quoted (true around: int10.cpp:157)
+int10	0x10/0x05/0x83	6	ok	144 and 161-165
+int10	0x10/0x05/0x83	agrees dosbox-x 2	agrees-no	line 158 only changes the local crtcpu; port 0x3DF write at 166-167 and case label at 157 not cited
+int10	0x10/0x05/0x83	agrees dosbox-x 3	ok	158 reg_bl into bits 3-5
+int10	0x10/0x05/0x83	agrees dosbox-x 4	ok	158 reg_bh into bits 0-2
+int10	0x10/0x06	1	ok	2211
+int10	0x10/0x06	2	ok	2213
+int10	0x10/0x06	3	ok	2214
+int10	0x10/0x06	4	ok	2215
+int10	0x10/0x06	5	ok	2216
+int10	0x10/0x06	6	ok	2217
+int10	0x10/0x06	7	ok	2218
+int10	0x10/0x06	P	over	"by its case 0x06" but only 74 and 172 quoted (true around: int10.cpp:171)
+int10	0x10/0x06	unfollowed dosbox-x 2	ok	172 hand-off of -(int8_t)reg_al only
+int10	0x10/0x06	unfollowed dosbox-x 3	ok	172 hand-off only
+int10	0x10/0x06	unfollowed dosbox-x 4	ok	172 hand-off only
+int10	0x10/0x06	unfollowed dosbox-x 5	ok	172 hand-off only
+int10	0x10/0x06	unfollowed dosbox-x 6	ok	return not shown by call line
+int10	0x10/0x06	unfollowed dosbox-x 7	ok	page 0xFF passed but its meaning is inside the callee
+int10	0x10/0x07	1	ok	2225
+int10	0x10/0x07	2	ok	2227
+int10	0x10/0x07	3	ok	2228
+int10	0x10/0x07	4	ok	2229
+int10	0x10/0x07	5	ok	2230
+int10	0x10/0x07	6	ok	2231
+int10	0x10/0x07	7	ok	2232
+int10	0x10/0x07	P	over	"by its case 0x07" but only 74 and 175 quoted (true around: int10.cpp:174)
+int10	0x10/0x07	unfollowed dosbox-x 2	ok	175 hand-off of (int8_t)reg_al only
+int10	0x10/0x07	unfollowed dosbox-x 3	ok	175 hand-off only
+int10	0x10/0x07	unfollowed dosbox-x 4	ok	175 hand-off only
+int10	0x10/0x07	unfollowed dosbox-x 5	ok	175 hand-off only
+int10	0x10/0x07	unfollowed dosbox-x 6	ok	return not shown by call line
+int10	0x10/0x07	unfollowed dosbox-x 7	ok	page 0xFF meaning is inside callee
+int10	0x10/0x08	1	ok	2239
+int10	0x10/0x08	2	ok	2241
+int10	0x10/0x08	3	ok	2242
+int10	0x10/0x08	4	ok	2244
+int10	0x10/0x08	5	ok	2245-2246
+int10	0x10/0x08	6	ok	2247-2248
+int10	0x10/0x08	7	ok	2249-2252
+int10	0x10/0x08	8	ok	2253-2254
+int10	0x10/0x08	9	ok	2266-2269
+int10	0x10/0x08	10	ok	2275-2282 first column
+int10	0x10/0x08	11	ok	2275-2282 second column
+int10	0x10/0x08	P	over	"by its case 0x08" but only 74 and 178 quoted (true around: int10.cpp:177)
+int10	0x10/0x08	unfollowed dosbox-x 2	ok	178 passes reg_bh only
+int10	0x10/0x08	unfollowed dosbox-x 3	ok	178 passes &reg_ax; what it stores is in the callee
+int10	0x10/0x08	unfollowed dosbox-x 4	ok	callee stores AL
+int10	0x10/0x08	unfollowed dosbox-x 8	ok	pattern match is inside the callee
+int10	0x10/0x09	1	ok	2284
+int10	0x10/0x09	2	ok	2286
+int10	0x10/0x09	3	ok	2287
+int10	0x10/0x09	4	ok	2289
+int10	0x10/0x09	5	ok	2290-2291
+int10	0x10/0x09	6	ok	2292
+int10	0x10/0x09	7	ok	2293
+int10	0x10/0x09	8	ok	2294
+int10	0x10/0x09	9	ok	2295-2297
+int10	0x10/0x09	P	over	"its showattr argument" name is not in lines 74,180,183 (only a literal true); the call and case label are shown (true around: int10.h:223)
+int10	0x10/0x09	10	ok	181-182 mode byte 0x11, (reg_bl&0x80)|0x3f
+int10	0x10/0x09	unfollowed dosbox-x 2	ok	183 hand-off only
+int10	0x10/0x09	unfollowed dosbox-x 3	ok	183 hand-off only
+int10	0x10/0x09	unfollowed dosbox-x 5	ok	XOR is inside the callee
+int10	0x10/0x09	unfollowed dosbox-x 6	ok	183 hand-off only
+int10	0x10/0x09	unfollowed dosbox-x 7	ok	return not shown by call line
+int10	0x10/0x09	unfollowed dosbox-x 8	ok	display of CR/LF/BS is inside the callee
+int10	0x10/0x09	unfollowed dosbox-x 9	ok	behaviour inside the callee
+int10	0x10/0x0A	1	ok	2303
+int10	0x10/0x0A	2	ok	2305
+int10	0x10/0x0A	3	ok	2306
+int10	0x10/0x0A	4	ok	2308
+int10	0x10/0x0A	5	ok	2309-2310
+int10	0x10/0x0A	6	ok	2311
+int10	0x10/0x0A	7	ok	2312
+int10	0x10/0x0A	8	ok	2313
+int10	0x10/0x0A	9	ok	2314-2316
+int10	0x10/0x0A	P	over	"its showattr argument" name and the case label are not in lines 74, 186 (only a literal false) (true around: int10.cpp:185, int10.h:223)
+int10	0x10/0x0A	unfollowed dosbox-x 2	ok	186 hand-off only
+int10	0x10/0x0A	unfollowed dosbox-x 3	ok	186 hand-off only
+int10	0x10/0x0A	unfollowed dosbox-x 4	ok	186 hand-off of reg_bl only
+int10	0x10/0x0A	unfollowed dosbox-x 5	ok	XOR is inside the callee
+int10	0x10/0x0A	unfollowed dosbox-x 6	ok	186 hand-off only
+int10	0x10/0x0A	unfollowed dosbox-x 7	ok	return not shown by call line
+int10	0x10/0x0A	unfollowed dosbox-x 8	ok	inside the callee
+int10	0x10/0x0A	unfollowed dosbox-x 9	ok	inside the callee
+int10	0x10/0x0B	1	over	"with BH=00h" is not in line 2322 (title only) (true around: INTERRUP.A:2321-2324)
+int10	0x10/0x0B	2	over	"with BH=01h" is not in line 2329 (true around: INTERRUP.A:2328-2331)
+int10	0x10/0x0B	3	over	line 2324 "BH = 00h" does not say what it selects (title 2322 does) (true around: INTERRUP.A:2322-2324)
+int10	0x10/0x0B	4	over	"With BH=00h" comes from section header 2321, not quoted (true around: INTERRUP.A:2321-2325)
+int10	0x10/0x0B	5	over	line 2331 "BH = 01h" does not say it selects the palette (true around: INTERRUP.A:2329-2331)
+int10	0x10/0x0B	6	over	"With BH=01h" comes from section header 2328, not quoted (true around: INTERRUP.A:2328-2334)
+int10	0x10/0x0B	7	over	"With BH=00h" comes from section header 2321, not quoted (true around: INTERRUP.A:2321-2326)
+int10	0x10/0x0B	8	over	"With BH=01h" comes from section header 2328, not quoted (true around: INTERRUP.A:2328-2335)
+int10	0x10/0x0B	9	ok	2336-2337
+int10	0x10/0x0B	P	over	the calls INT10_SetBackgroundBorder (191) and the default arm (194) and the case 0x0B label are not in lines 74, 189-190, 193 (true around: int10.cpp:188-196)
+int10	0x10/0x0B	10	over	"Any BH other than 0x00" needs line 190 (case 0x00) beside default 194-195, not quoted (true around: int10.cpp:189-195)
+int10	0x10/0x0B	unfollowed dosbox-x 3	ok	191 calls SetBackgroundBorder(reg_bl); the dispatch on BH is not in those lines, effect is in the callee
+int10	0x10/0x0B	unfollowed dosbox-x 4	ok	191 hand-off of reg_bl only
+int10	0x10/0x0B	unfollowed dosbox-x 7	ok	return not shown by call line
+int10	0x10/0x0B	unfollowed dosbox-x 6	ok	195 hand-off of reg_bl only; palette ids inside callee
+int10	0x10/0x0B	unfollowed dosbox-x 8	ok	return not shown by call line
+int10	0x10/0x0B	unfollowed dosbox-x 9	ok	mode validity inside callee
+int10	0x10/0x0C	1	ok	2349
+int10	0x10/0x0C	2	ok	2351
+int10	0x10/0x0C	3	ok	2352
+int10	0x10/0x0C	4	ok	2353
+int10	0x10/0x0C	5	ok	2354
+int10	0x10/0x0C	6	ok	2355
+int10	0x10/0x0C	7	ok	2356
+int10	0x10/0x0C	8	ok	2357
+int10	0x10/0x0C	9	ok	2358
+int10	0x10/0x0C	10	ok	2359
+int10	0x10/0x0C	P	over	"by its case 0x0C" but only 74 and 200 quoted (true around: int10.cpp:199)
+int10	0x10/0x0C	unfollowed dosbox-x 2	ok	200 hand-off of reg_bh only
+int10	0x10/0x0C	unfollowed dosbox-x 3	ok	200 hand-off of reg_al only
+int10	0x10/0x0C	unfollowed dosbox-x 4	ok	XOR is inside INT10_PutPixel
+int10	0x10/0x0C	unfollowed dosbox-x 5	ok	200 hand-off only
+int10	0x10/0x0C	unfollowed dosbox-x 6	ok	200 hand-off only
+int10	0x10/0x0C	unfollowed dosbox-x 7	ok	return not shown by call line
+int10	0x10/0x0C	unfollowed dosbox-x 8	ok	inside PutPixel
+int10	0x10/0x0C	unfollowed dosbox-x 9	ok	inside PutPixel
+int10	0x10/0x0C	unfollowed dosbox-x 10	ok	inside PutPixel
+int10	0x10/0x0D	1	ok	2362
+int10	0x10/0x0D	2	ok	2364
+int10	0x10/0x0D	3	ok	2365
+int10	0x10/0x0D	4	ok	2366
+int10	0x10/0x0D	5	ok	2367
+int10	0x10/0x0D	6	ok	2368
+int10	0x10/0x0D	7	ok	2369
+int10	0x10/0x0D	8	ok	2370
+int10	0x10/0x0D	P	over	"by its case 0x0D" but only 74 and 203 quoted (true around: int10.cpp:202)
+int10	0x10/0x0D	unfollowed dosbox-x 2	ok	203 hand-off of reg_bh only
+int10	0x10/0x0D	unfollowed dosbox-x 3	ok	203 hand-off only
+int10	0x10/0x0D	unfollowed dosbox-x 4	ok	203 hand-off only
+int10	0x10/0x0D	unfollowed dosbox-x 5	ok	203 passes &reg_al; what the callee stores is not shown
+int10	0x10/0x0D	unfollowed dosbox-x 6	ok	inside INT10_GetPixel
+int10	0x10/0x0D	unfollowed dosbox-x 7	ok	inside INT10_GetPixel
+int10	0x10/0x0D	unfollowed dosbox-x 8	ok	inside INT10_GetPixel
+int10	0x10/0x0E	1	ok	2373
+int10	0x10/0x0E	2	ok	2375
+int10	0x10/0x0E	3	ok	2376
+int10	0x10/0x0E	4	ok	2377
+int10	0x10/0x0E	5	ok	2378
+int10	0x10/0x0E	6	ok	2379-2380
+int10	0x10/0x0E	7	ok	2381-2382
+int10	0x10/0x0E	P	over	"by its case 0x0E" but only 74 and 211 quoted (true around: int10.cpp:205)
+int10	0x10/0x0E	8	ok	205-212 whole case, BH never passed on, both calls take (reg_al, attr)
+int10	0x10/0x0E	9	ok	206-209 attr from INT10_ReadCharAttr(&attr,0) >> 8, no reg_bl
+int10	0x10/0x0E	unfollowed dosbox-x 2	ok	211 hand-off only
+int10	0x10/0x0E	unfollowed dosbox-x 5	ok	return not shown by call line
+int10	0x10/0x0E	unfollowed dosbox-x 6	ok	inside TeletypeOutput
+int10	0x10/0x0E	unfollowed dosbox-x 7	ok	inside TeletypeOutput
+int10	0x10/0x0F	1	ok	2405
+int10	0x10/0x0F	2	ok	2407
+int10	0x10/0x0F	3	ok	2408
+int10	0x10/0x0F	4	ok	2409
+int10	0x10/0x0F	5	ok	2410-2411
+int10	0x10/0x0F	6	ok	2412-2413
+int10	0x10/0x0F	7	ok	2417-2424
+int10	0x10/0x0F	P	over	"by its case 0x0F" but only 74 quoted (true around: int10.cpp:213)
+int10	0x10/0x0F	8	ok	215-216 al=CURRENT_MODE; IS_EGAVGA_ARCH then al|=VIDEO_CTL&0x80
+int10	0x10/0x0F	agrees dosbox-x 2	ok	217 reg_ah from NB_COLS
+int10	0x10/0x0F	agrees dosbox-x 3	ok	215
+int10	0x10/0x0F	agrees dosbox-x 4	ok	214
+int10	0x10/0x10/0x00	1	ok	2508
+int10	0x10/0x10/0x00	2	ok	2510
+int10	0x10/0x10/0x00	3	ok	2511
+int10	0x10/0x10/0x00	4	ok	2512
+int10	0x10/0x10/0x00	5	ok	2513
+int10	0x10/0x10/0x00	6	ok	2514
+int10	0x10/0x10/0x00	7	ok	2521-2526
+int10	0x10/0x10/0x00	P	over	"by its case 0x10" and "reaches case 0x00" but the labels are not quoted: 74, 220-231, 233 (true around: int10.cpp:219, 234)
+int10	0x10/0x10/0x00	8	ok	220-223 MCGA list 0x10,0x12,0x15,0x17,0x18,0x19 else break (line 221 is cut at display width; full line ends at 0x19)
+int10	0x10/0x10/0x00	unfollowed dosbox-x 2	ok	235 hand-off of reg_bl only
+int10	0x10/0x10/0x00	unfollowed dosbox-x 3	ok	235 hand-off only
+int10	0x10/0x10/0x00	unfollowed dosbox-x 4	ok	235 hand-off of reg_bh only
+int10	0x10/0x10/0x00	unfollowed dosbox-x 5	ok	return not shown by call line
+int10	0x10/0x10/0x01	1	ok	2528
+int10	0x10/0x10/0x01	2	ok	2530
+int10	0x10/0x10/0x01	3	ok	2531
+int10	0x10/0x10/0x01	P	over	"by its case 0x10 ... case 0x01" but the labels are not quoted: 74, 220-231, 233 (true around: int10.cpp:219, 240)
+int10	0x10/0x10/0x01	unfollowed dosbox-x 2	ok	241 hand-off of reg_bh only
+int10	0x10/0x10/0x01	unfollowed dosbox-x 3	ok	return not shown by call line
+int10	0x10/0x10/0x02	1	ok	2539
+int10	0x10/0x10/0x02	2	ok	2541
+int10	0x10/0x10/0x02	3	ok	2542
+int10	0x10/0x10/0x02	4	ok	2543
+int10	0x10/0x10/0x02	5	ok	2549-2551
+int10	0x10/0x10/0x02	P	over	"case 0x10 ... case 0x02" labels not quoted (true around: int10.cpp:219, 243)
+int10	0x10/0x10/0x02	unfollowed dosbox-x 2	ok	244 hands SegPhys(es)+reg_dx to the callee; what the callee reads there is not shown
+int10	0x10/0x10/0x02	unfollowed dosbox-x 4	ok	return not shown by call line
+int10	0x10/0x10/0x03	1	ok	2554
+int10	0x10/0x10/0x03	9	ok	2554 title lists Jr, PS, TANDY 1000, EGA, VGA
+int10	0x10/0x10/0x03	2	ok	2556-2557
+int10	0x10/0x10/0x03	3	ok	2556, 2558
+int10	0x10/0x10/0x03	4	ok	2559
+int10	0x10/0x10/0x03	5	ok	2560
+int10	0x10/0x10/0x03	6	ok	2561-2563
+int10	0x10/0x10/0x03	P	over	"case 0x10 ... case 0x03" labels not quoted (true around: int10.cpp:219, 249)
+int10	0x10/0x10/0x03	7	ok	250-252 blinking=reg_bl==1 and the two menu items checked; no official line speaks of the global flag or the menu
+int10	0x10/0x10/0x03	8	ok	224-230: PCjr breaks for AL>0x02, other machines break for AL>0x02 without EGA/VGA
+int10	0x10/0x10/0x03	unfollowed dosbox-x 2	ok	253 hand-off of reg_bl only
+int10	0x10/0x10/0x03	unfollowed dosbox-x 3	ok	253 hand-off only
+int10	0x10/0x10/0x03	unfollowed dosbox-x 5	ok	return not shown by call line
+int10	0x10/0x10/0x07	1	ok	2570
+int10	0x10/0x10/0x07	2	ok	2572
+int10	0x10/0x10/0x07	3	ok	2573
+int10	0x10/0x10/0x07	P	over	"case 0x10 ... case 0x07" labels not quoted (true around: int10.cpp:219, 255)
+int10	0x10/0x10/0x07	4	over	BH is named nowhere in lines 188-195 (only the pointer val); the link *val = BH is line 256 (true around: int10.cpp:256)
+int10	0x10/0x10/0x07	agrees dosbox-x 2	ok	256 passes reg_bl; 189-192 use reg as ACTL index (reg+32) and read the data port
+int10	0x10/0x10/0x08	1	ok	2582
+int10	0x10/0x10/0x08	2	ok	2584
+int10	0x10/0x10/0x08	P	over	"case 0x10 ... case 0x08" labels not quoted (true around: int10.cpp:219, 258)
+int10	0x10/0x10/0x08	agrees dosbox-x 2	ok	259 passes &reg_bh; 198-200 read ACTL register 0x11 into *val
+int10	0x10/0x10/0x09	1	ok	2588
+int10	0x10/0x10/0x09	2	ok	2590
+int10	0x10/0x10/0x09	3	ok	2591
+int10	0x10/0x10/0x09	P	over	"case 0x10 ... case 0x09" labels not quoted (true around: int10.cpp:219, 261)
+int10	0x10/0x10/0x09	unfollowed dosbox-x 2	ok	262 hands SegPhys(es)+reg_dx; buffer size not shown
+int10	0x10/0x10/0x09	unfollowed dosbox-x 3	ok	return not shown by call line
+int10	0x10/0x10	P	over	"by its case 0x10" but the label is not quoted: 74, 233 (true around: int10.cpp:219)
+int10	0x10/0x10	1	over	"AL picks the function" needs the switch at line 233, outside this row's lines 220-231 (true around: int10.cpp:233)
+int10	0x10/0x10	2	ok	297-301 default: LOG error, break, then end of switch and break

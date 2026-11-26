@@ -1,0 +1,151 @@
+m68000-vectors	m68000:vector:0	1	over	"in supervisor program space" rests on "SP" in 3788; the legend that SP is supervisor program space is not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:0	2	over	"in supervisor program space" rests on "SP" in 3789; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:0	3	ok	3824-3825 say four words, unlike the others, supervisor program space
+m68000-vectors	m68000:vector:0	4	ok	3982 says it
+m68000-vectors	m68000:vector:0	5	ok	3987 "interrupt priority mask is set at level 7"
+m68000-vectors	m68000:vector:0	6	ok	3988 says it
+m68000-vectors	m68000:vector:0	7	ok	3991-3992 say it
+m68000-vectors	m68000:vector:0	8	ok	3992-3993 say it
+m68000-vectors	m68000:vector:0	9	ok	3993-3994 say it
+m68000-vectors	m68000:vector:0	10	ok	3994-3995 say it; advice, is row
+m68000-vectors	m68000:vector:0	102	over	lines 33 and 54 are the same set_16h(m_da[16], m_dbin) twice; that m_da[16] is SSP, that 33 is the step starting the first read and that m_dbin there is the previous value are not in them (true around: m68000.h:172; m68000-sdf.cpp:28-57)
+m68000-vectors	m68000:vector:0	101	over	"the first special state" and "vector number 0" are not in the lines: 2358 has an unlabelled 0 and 401 is not shown in device_reset (true around: m68000.h:75-78; m68000.cpp:399-401; m68000gen.py:1959,1982 where state[2] is tvn)
+m68000-vectors	m68000:vector:0	agrees mame 3	ok	four program-space reads at 36,57,81,104 with SSW_PROGRAM; 24 sets SR_S
+m68000-vectors	m68000:vector:0	agrees mame 4	ok	24 m_sr = (m_sr & ~SR_T) | SR_S
+m68000-vectors	m68000:vector:0	agrees mame 5	ok	27 m_sr |= 0x0700
+m68000-vectors	m68000:vector:0	agrees mame 6	ok	20-21,29: hook 0x00, m_ftu = 0, address from it
+m68000-vectors	m68000:vector:0	agrees mame 7	ok	reads at 0 and 2 (29,36,57) set into m_da[16] high (54) and low (78); m_da[16] is ssp per m68000.h:172
+m68000-vectors	m68000:vector:0	agrees mame 8	agrees-no	cited lines read words 4 and 6 and put the merged value on the address bus (121) only; the store into the program counter is m68000-sdf.cpp:147 m_pc = m_au, not cited
+m68000-vectors	m68000:vector:0	agrees mame 9	ok	121-124 fetch at the vector's address; 169 dispatches the decoded instruction
+m68000-vectors	m68000:vector:2	1	over	"in supervisor data space" rests on "SD" in 3790; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:2	2	ok	4177-4178 say it
+m68000-vectors	m68000:vector:2	3	ok	4178 says it
+m68000-vectors	m68000:vector:2	4	over	"supervisor stack." in 4181 ends the previous sentence about additional information; the PC/SR sentence does not say where (true around: datasheet:MC68000UM.raw.txt:4180-4181,4192-4193)
+m68000-vectors	m68000:vector:2	5	ok	4186-4187 say it
+m68000-vectors	m68000:vector:2	6	ok	4187-4188 say it
+m68000-vectors	m68000:vector:2	7	ok	4188-4190 say it
+m68000-vectors	m68000:vector:2	8	ok	4197-4198 say it
+m68000-vectors	m68000:vector:2	101	over	"the second entry of the generator's states table" is not in 2359 alone; vector 2 and offset 0x0008 are in 312 and 314 (true around: m68000gen.py:2357-2359)
+m68000-vectors	m68000:vector:2	agrees mame 2	ok	180 m_ftu = m_sr; 184 sets S, clears T
+m68000-vectors	m68000:vector:2	agrees mame 3	ok	312 hook 0x02; 314 m_ftu = 0x0008
+m68000-vectors	m68000:vector:2	agrees mame 4	ok	PC low, SR, PC high go through alu_and (189,199,222) and are written below m_da[16] (190,201,224,246)
+m68000-vectors	m68000:vector:2	agrees mame 5	ok	219 m_ftu = m_ird; 244 alu; 272 write
+m68000-vectors	m68000:vector:2	agrees mame 6	ok	179 m_at = m_aob; halves through 270/317 written at 294/342
+m68000-vectors	m68000:vector:2	agrees mame 7	ok	178 builds m_ssw from m_base_ssw and S; 267 into m_ftu; 292 alu; 319 write; bits at m68000.h:108-113
+m68000-vectors	m68000:vector:2	agrees mame 8	ok	337 address from 0x0008; reads 362,383; 400-403 fetch at it; 424 m_pc
+m68000-vectors	m68000:vector:3	1	over	"in supervisor data space" rests on "SD" in 3791; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:3	2	ok	4302-4303 say word or long-word operand at an odd address
+m68000-vectors	m68000:vector:3	3	ok	4302-4303 say an instruction at an odd address
+m68000-vectors	m68000:vector:3	4	ok	4306-4307 say it
+m68000-vectors	m68000:vector:3	5	over	4305-4306 say only that the stacked information is the bus error's; PC and SR are not named there (true around: datasheet:MC68000UM.raw.txt:4214,4217,4221)
+m68000-vectors	m68000:vector:3	6	over	4305-4306 do not name the instruction register (true around: datasheet:MC68000UM.raw.txt:4213,4221)
+m68000-vectors	m68000:vector:3	7	over	4305-4306 do not name the access address (true around: datasheet:MC68000UM.raw.txt:4212,4221)
+m68000-vectors	m68000:vector:3	8	over	4305-4306 do not name an access information word (true around: datasheet:MC68000UM.raw.txt:4211,4216,4220-4221 R/W, FUNCTION CODE, I/N)
+m68000-vectors	m68000:vector:3	101	over	"the third entry of the generator's states table" is not in 2360 alone; vector 3 and 0x000C are in 591 and 593 (true around: m68000gen.py:2357-2360)
+m68000-vectors	m68000:vector:3	agrees mame 2	ok	tst.w and tst.l operand reads (89210, 89869) followed by if(m_aob & 1) -> S_ADDRESS_ERROR
+m68000-vectors	m68000:vector:3	agrees mame 3	ok	opcode read 1276 then if(m_aob & 1) -> S_ADDRESS_ERROR
+m68000-vectors	m68000:vector:3	agrees mame 4	ok	591 hook 0x03; 593 m_ftu = 0x000c
+m68000-vectors	m68000:vector:3	agrees mame 5	ok	PC low, SR, PC high through alu_and and written below m_da[16] (468-525)
+m68000-vectors	m68000:vector:3	agrees mame 6	ok	498 m_ftu = m_ird; 523 alu; 551 write
+m68000-vectors	m68000:vector:3	agrees mame 7	ok	458 m_at = m_aob; halves written at 573, 621
+m68000-vectors	m68000:vector:3	agrees mame 8	ok	457 m_ssw; 546 into m_ftu; 571 alu; 598 write
+m68000-vectors	m68000:vector:4	1	over	"in supervisor data space" rests on "SD" in 3792; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:4	2	ok	4078-4080 say it
+m68000-vectors	m68000:vector:4	3	ok	4081-4085 say $4AFC forces the trap, the ILLEGAL instruction
+m68000-vectors	m68000:vector:4	4	ok	4108-4109 say it
+m68000-vectors	m68000:vector:4	5	ok	4109-4110 say it
+m68000-vectors	m68000:vector:4	101	over	"the seventh entry" is not in 2364 alone (true around: m68000gen.py:2357-2364); vector 4, 0x0010 and the S_ILLEGAL default are in 1185, 1187, 479
+m68000-vectors	m68000:vector:4	agrees mame 2	ok	479 every opcode defaults to S_ILLEGAL; 94773 dispatches through the table
+m68000-vectors	m68000:vector:4	agrees mame 3	ok	.lst 734 marks 4afc illegal; 2474-2475 skip it in the packed decode table writer; 479 default S_ILLEGAL
+m68000-vectors	m68000:vector:4	agrees mame 4	ok	PC low, SR, PC high written below m_da[16] (1155-1215)
+m68000-vectors	m68000:vector:4	agrees mame 5	ok	1185 hook 0x04; 1187 0x0010; reads of the vector at 1235, 1256
+m68000-vectors	m68000:vector:5	1	over	"in supervisor data space" rests on "SD" in 3793; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:5	2	ok	4075-4076 say DIVU traps on a zero divisor
+m68000-vectors	m68000:vector:5	3	ok	4075-4076 say DIVS traps on a zero divisor
+m68000-vectors	m68000:vector:5	101	over	the lines are hook 0x05 and m_ftu = 0x0014 twice; that they lie in the word DIVU/DIVS handlers with a register source is not in them (true around: m68000-sdf.cpp:127011 divu_w_ds_dd_df, 134342 divs_w_ds_dd_df)
+m68000-vectors	m68000:vector:5	agrees mame 2	agrees-no	does only part: the cited lines are divu_w_ds_dd_df (Dn source, m68000-sdf.cpp:127011) alone; the other 10 divu_w_* handlers (memory and immediate sources) are not cited
+m68000-vectors	m68000:vector:5	agrees mame 3	agrees-no	does only part: divs_w_ds_dd_df (m68000-sdf.cpp:134342) alone of 11 divs_w_* handlers; and 134365-134366 "else goto dvur2" cannot be read without the if(m_t == 0)/else if(m_t == 1) at 134361-134364
+m68000-vectors	m68000:vector:6	1	over	"in supervisor data space" rests on "SD" in 3794; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:6	101	over	hook 0x06 and m_ftu = 0x0018 do not show they lie in the CHK word handler with a data register source (true around: m68000-sdf.cpp:71631 chk_w_ds_dd_df)
+m68000-vectors	m68000:vector:7	1	over	"in supervisor data space" rests on "SD" in 3795; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:7	2	ok	1185 "TRAPV If V then TRAP"
+m68000-vectors	m68000:vector:7	3	ok	4069-4070 say it, for TRAPV and CHK
+m68000-vectors	m68000:vector:7	101	over	hook 0x07 and m_ftu = 0x001c do not show they lie in the TRAPV handler (true around: m68000-sdf.cpp:94736 trapv_df)
+m68000-vectors	m68000:vector:7	agrees mame 2	ok	94741 m_t = m_isr & SR_V; 94744-94745 branch to the trap; 94827-94829 vector 7
+m68000-vectors	m68000:vector:7	agrees mame 3	ok	same lines: the overflow flag sends TRAPV to vector 7
+m68000-vectors	m68000:vector:8	1	over	"in supervisor data space" rests on "SD" in 3796; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:8	2	ok	4116-4117 and 4119-4120 say it
+m68000-vectors	m68000:vector:8	3	ok	4116-4117 and 4119-4123 list MOVE USP, RESET, RTE, STOP
+m68000-vectors	m68000:vector:8	4	ok	4121 "MOVE to SR (68010 only)"
+m68000-vectors	m68000:vector:8	5	ok	4128 says it
+m68000-vectors	m68000:vector:8	6	ok	4129 says it
+m68000-vectors	m68000:vector:8	7	ok	4129-4130 say it
+m68000-vectors	m68000:vector:8	8	ok	4133-4134 say it
+m68000-vectors	m68000:vector:8	102	over	84021-84024 test SR_S and go to S_PRIVILEDGE; that this is the MOVE to SR handler with a data register source is not in them (true around: m68000-sdf.cpp:84018 move_ds_sr_df)
+m68000-vectors	m68000:vector:8	101	over	"the eighth entry" is not in 2365 alone (true around: m68000gen.py:2357-2365); vector 8 and 0x0020 are in 1369, 1371
+m68000-vectors	m68000:vector:8	agrees mame 2	ok	ori/andi/eori to SR handlers (3898, 11327, 25569) each go to S_PRIVILEDGE without SR_S
+m68000-vectors	m68000:vector:8	agrees mame 3	ok	move_as_usp, move_usp_as, reset, stop, rte handlers (94286, 94330, 94374, 94474, 94504) each go to S_PRIVILEDGE without SR_S
+m68000-vectors	m68000:vector:8	agrees mame 5	ok	1330 m_ftu = m_sr; 1334 sets S, clears T (state_priviledge_df)
+m68000-vectors	m68000:vector:8	agrees mame 6	ok	1369 hook 0x08; 1371 0x0020
+m68000-vectors	m68000:vector:8	agrees mame 7	ok	PC low, SR, PC high written below m_da[16] (1339-1399)
+m68000-vectors	m68000:vector:8	agrees mame 8	ok	vector read 1419, 1440; fetch at it 1457-1460; 1481 m_pc
+m68000-vectors	m68000:vector:9	1	over	"in supervisor data space" rests on "SD" in 3797; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:9	2	ok	4142-4143 say it
+m68000-vectors	m68000:vector:9	3	ok	4160-4161 say it
+m68000-vectors	m68000:vector:9	4	ok	4162-4163 say it
+m68000-vectors	m68000:vector:9	5	ok	4163-4164 say it
+m68000-vectors	m68000:vector:9	6	ok	4166-4167 say it
+m68000-vectors	m68000:vector:9	101	over	"the sixth entry" is not in 2363 alone (true around: m68000gen.py:2357-2363); vector 9 and 0x0024 are in 1001, 1003
+m68000-vectors	m68000:vector:9	agrees mame 2	agrees-no	does only part: 94773-94775 are the tail of trapv_df (m68000-sdf.cpp:94736) alone, one of the 1782 copies; the rule for every instruction is emitted by the generator at m68000gen.py:2296-2302
+m68000-vectors	m68000:vector:9	agrees mame 3	ok	962 m_ftu = m_sr; 966 sets S, clears T
+m68000-vectors	m68000:vector:9	agrees mame 4	ok	1001 hook 0x09; 1003 0x0024
+m68000-vectors	m68000:vector:9	agrees mame 5	ok	PC low, SR, PC high written below m_da[16] (971-1031)
+m68000-vectors	m68000:vector:9	agrees mame 6	ok	vector read 1051, 1072; fetch at it 1089-1092; 1113 m_pc
+m68000-vectors	m68000:vector:10	1	over	"in supervisor data space" rests on "SD" in 3798; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:10	2	ok	4101-4102 say it
+m68000-vectors	m68000:vector:10	101	over	"the ninth entry" is not in 2366 alone (true around: m68000gen.py:2357-2366); vector 10 and 0x0028 are in 1553, 1555
+m68000-vectors	m68000:vector:10	agrees mame 2	ok	2478-2479 send 0xa000/0xf000 under mask 0xf000 to S_LINEA/S_LINEF; 2366-2367 give them vectors 10 and 11
+m68000-vectors	m68000:vector:11	1	over	"in supervisor data space" rests on "SD" in 3799; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:11	2	ok	4103-4105 say it
+m68000-vectors	m68000:vector:11	101	over	"the tenth entry" is not in 2367 alone (true around: m68000gen.py:2357-2367); vector 11 and 0x002C are in 1737, 1739
+m68000-vectors	m68000:vector:11	102	ok	2479 emits { 0xf000, 0xf000, S_LINEF } into the packed decode table: every opcode with top bits 1111
+m68000-vectors	m68000:vector:25	1	over	"in supervisor data space" rests on "SD" in 3807; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:25	2	ok	4023-4024 say it
+m68000-vectors	m68000:vector:25	101	over	211 returns autovector(1) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0x3 is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:25	agrees mame 2	ok	211-217 answer each level with autovector(level); m68kcommon.h:52 0x18 + level
+m68000-vectors	m68000:vector:26	1	over	"in supervisor data space" rests on "SD" in 3808; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:26	101	over	212 returns autovector(2) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0x5 is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:27	1	over	"in supervisor data space" rests on "SD" in 3809; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:27	101	over	213 returns autovector(3) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0x7 is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:28	1	over	"in supervisor data space" rests on "SD" in 3810; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:28	101	over	214 returns autovector(4) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0x9 is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:29	1	over	"in supervisor data space" rests on "SD" in 3811; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:29	101	over	215 returns autovector(5) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0xb is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:30	1	over	"in supervisor data space" rests on "SD" in 3812; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:30	101	over	216 returns autovector(6) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0xd is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:31	1	over	"in supervisor data space" rests on "SD" in 3813; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:31	101	over	217 returns autovector(7) and m68kcommon.h:52 gives 0x18 + level; that the map is the default one, used only when no cpu space map is configured, and that mask + 0xf is the level's acknowledge address are not in them (true around: m68000.cpp:207-210)
+m68000-vectors	m68000:vector:32	1	over	"in supervisor data space" rests on "SD" in 3814; legend not quoted (true around: datasheet:MC68000UM.raw.txt:3831-3832)
+m68000-vectors	m68000:vector:32	2	ok	3828 says it
+m68000-vectors	m68000:vector:32	3	ok	4059-4060 say it
+m68000-vectors	m68000:vector:32	4	ok	4060-4062 say it
+m68000-vectors	m68000:vector:32	5	ok	4062-4063 say it, without the MC68010 word
+m68000-vectors	m68000:vector:32	6	ok	4066 says it
+m68000-vectors	m68000:vector:32	7	ok	4067-4068 say it
+m68000-vectors	m68000:vector:32	101	ok	.lst 751 one pattern 4e40/fff0 trap imm4; 93963 offset 0x80 | (m_ird & 0xf) << 2
+m68000-vectors	m68000:vector:32	agrees mame 2	ok	93961 hook (0x80 | n << 2) >> 2 = 32+n; 93963 offset
+m68000-vectors	m68000:vector:32	agrees mame 3	ok	93925 m_ftu = m_sr; 93929 sets S, clears T
+m68000-vectors	m68000:vector:32	agrees mame 4	ok	93961-93963 the vector from the low four bits of m_ird
+m68000-vectors	m68000:vector:32	agrees mame 5	ok	PC low, SR, PC high written below m_da[16] (93932-93991)
+m68000-vectors	m68000:vector:32	agrees mame 6	ok	vector read 94011, 94032; fetch at it 94049-94052; 94073 m_pc
+m68000-vectors	m68000:vector:32	agrees mame 7	ok	.lst 751 decodes TRAP; 93925 and 93961 run the exception sequence
+m68000-vectors	m68000:vector:33	101	ok	.lst 751 trap imm4 under fff0; 93963 0x80 | (m_ird & 0xf) << 2 gives 0x84 for n=1
+m68000-vectors	m68000:vector:33	102	over	.lst 751 is the instruction list; that the decode table sends 0x4E41 to the trap_imm4 handler is not in it (true around: m68000-decode.cpp:758; m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:34	101	ok	.lst 751 trap imm4 under fff0; 93963 0x80 | (m_ird & 0xf) << 2 gives 0x88 for n=2
+m68000-vectors	m68000:vector:34	102	over	.lst 751 is the instruction list; that the decode table sends 0x4E42 to the trap_imm4 handler is not in it (true around: m68000-decode.cpp:758; m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:35	101	ok	.lst 751 trap imm4 under fff0; 93963 0x80 | (m_ird & 0xf) << 2 gives 0x8c for n=3
+m68000-vectors	m68000:vector:35	102	over	.lst 751 is the instruction list; that the decode table sends 0x4E43 to the trap_imm4 handler is not in it (true around: m68000-decode.cpp:758; m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:36	101	ok	.lst 751 trap imm4 under fff0; 93963 0x80 | (m_ird & 0xf) << 2 gives 0x90 for n=4
+m68000-vectors	m68000:vector:36	102	over	.lst 751 is the instruction list; that the decode table sends 0x4E44 to the trap_imm4 handler is not in it (true around: m68000-decode.cpp:758; m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:37	101	ok	.lst 751 trap imm4 under fff0; 93963 0x80 | (m_ird & 0xf) << 2 gives 0x94 for n=5
+m68000-vectors	m68000:vector:37	102	over	.lst 751 is the instruction list; that the decode table sends 0x4E45 to the trap_imm4 handler is not in it (true around: m68000-decode.cpp:758; m68000-sdf.cpp:93922)

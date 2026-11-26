@@ -1,0 +1,220 @@
+es5506	es5506:register:0x78:write	1	over	"the page register among them" is not in 185-189, which speak of the global registers only (true around: datasheet:ES5506.raw.txt 194-198, where 2.1 Page Register sits under 2 THE GLOBAL REGISTERS)
+es5506	es5506:register:0x78:write	2	ok	190-193 give the 68000 register conventions and the page register at 8000 with its low byte at 807B
+es5506	es5506:register:0x78:write	3	ok	194-198: sixty-five pages reached through the page register, which accesses a voice's fourteen registers
+es5506	es5506:register:0x78:write	4	ok	194-198 describe the page register's address-selecting function; the write row states the store that function implies
+es5506	es5506:register:0x78:write	5	ok	1177-1179 store data & 0x7f with no range check, so pages above the document's sixty-five are taken, not refused
+es5506	es5506:register:0x78:write	6	ok	1432-1434, 1509-1511, 1530-1532 each return m_current_page; no official line speaks of reading it
+es5506	es5506:register:0x78:write	agrees mame 4	ok	1178-1179, 1257-1258, 1323-1324 store the page in each of the three write blocks
+es5506	es5506:register:0x78:write	closed datasheet:ES5506.raw.txt 199-204 as layout	ok	the page/address table fragment, no prose claim
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low block's decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high block's decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test block's decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1367 as decode	ok	"switch (offset)" is the low block's read decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1444 as decode	ok	"switch (offset)" is the high block's read decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1519 as decode	ok	"switch (offset)" is the test block's read decode
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1703 as parent owner es5505:register:0x0D..0x0F:write	ok	the parent's row 7 holds 1701-1703 with its verdicts
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1796 as parent owner es5505:register:0x0D..0x0F:write	ok	the parent's row 7 holds 1794-1796 with its verdicts
+es5506	es5506:register:0x78:write	closed mame:src/devices/sound/es5506.cpp 1845 as parent owner es5505:register:0x0D..0x0F:write	ok	the parent's row 7 holds 1843-1845 with its verdicts
+es5506	es5506:register:0x70:write	1	ok	205-210: the register tells the microprocessor which voice caused the interrupt
+es5506	es5506:register:0x70:write	2	ok	211-214: bit 7 monitors the IRQB line and bits 4-0 determine the voice interrupt
+es5506	es5506:register:0x70:write	3	ok	206-211: the voice number is placeable and readable, and IRQB goes high after the read
+es5506	es5506:register:0x70:write	4	ok	1426-1430 and 1503-1507 return m_irqv and call update_internal_irq_state, which sets m_irqv = 0x80 and drives the callback low (431-433); the test read (1526-1528) returns it only
+es5506	es5506:register:0x70:write	5	ok	1174-1175, 1253-1254, 1319-1320: the IRQV write case holds only a break
+es5506	es5506:register:0x70:write	6	ok	200-204: device_start sets m_irqv = 0x80
+es5506	es5506:register:0x70:write	7	ok	991-997 latch the voice and clear the voice's IRQ bit only under m_irqv & 0x80
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1367 as decode	ok	"switch (offset)" is the low read decode
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1444 as decode	ok	"switch (offset)" is the high read decode
+es5506	es5506:register:0x70:write	closed mame:src/devices/sound/es5506.cpp 1519 as decode	ok	"switch (offset)" is the test read decode
+es5506	es5506:register:0x68:write	1	ok	216-219: ten-bit A/D value compared against an internal 2.8 V reference
+es5506	es5506:register:0x68:write	2	ok	220-228: the read initiates the conversion, discharges, counts, loads the counter, and sets 3FF after the read
+es5506	es5506:register:0x68:write	3	ok	229-234: low-speed analog controls scanned at 300 Hz and read at timer requests
+es5506	es5506:register:0x68:write	4	over	1421-1424, 1498-1501, 1521-1524 show the callback read masked to 0x3ff and no conversion; "without a callback it returns zero" is not in those lines (true around: mame:src/devices/sound/es5506.cpp 1365)
+es5506	es5506:register:0x68:write	5	ok	1173-1175, 1252-1254, 1318-1320: the PAR write case holds only a break
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1367 as decode	ok	"switch (offset)" is the low read decode
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1444 as decode	ok	"switch (offset)" is the high read decode
+es5506	es5506:register:0x68:write	closed mame:src/devices/sound/es5506.cpp 1519 as decode	ok	"switch (offset)" is the test read decode
+es5506	es5506:register:0x68:write	closed datasheet:ES5506.raw.txt 235 as electrical	ok	the conversion-time figure, no programming-model claim
+es5506	es5506:register:0x68:write	closed datasheet:ES5506.raw.txt 236 as see-also	ok	points to the pin description
+es5506	es5506:register:0x00..0x0F:write	1	ok	304-313: twenty registers per voice, spread over two pages, reached via the page register
+es5506	es5506:register:0x00..0x0F:write	2	ok	314-316: the control register is a 16-bit register directing a voice's modes
+es5506	es5506:register:0x00..0x0F:write	3	ok	320-324: BS1/BS0 output on the bank pins and select among four 2-megasample banks
+es5506	es5506:register:0x00..0x0F:write	4	ok	326-329: CMPD selects linear or compressed data from sound memory
+es5506	es5506:register:0x00..0x0F:write	5	ok	330-334: a 3-bit channel code, six serial channels, volumes lowered to avoid overflow
+es5506	es5506:register:0x00..0x0F:write	6	ok	335-343: LP4/LP3 choose the mode of filters 3 and 4; filters 1 and 2 are always low pass with K1
+es5506	es5506:register:0x00..0x0F:write	7	ok	348-351: IRQ is the status flag of a voice that requested service or waits for the vector to clear
+es5506	es5506:register:0x00..0x0F:write	8	ok	352-357: DIR gives the scan direction and toggles at the loop ends in bidirectional mode
+es5506	es5506:register:0x00..0x0F:write	9	ok	360-361: IRQE enables the voice's interrupt
+es5506	es5506:register:0x00..0x0F:write	10	ok	362-363 and 366-372: the two loop bits, both zero stops at loop end, roles swap under DIR
+es5506	es5506:register:0x00..0x0F:write	11	ok	373-383: LEI ignores the loop end check, needed by trans-wave mode so the accumulator does not stop
+es5506	es5506:register:0x00..0x0F:write	12	ok	384-389: STOP1 stops the address ALU from changing the accumulator or direction
+es5506	es5506:register:0x00..0x0F:write	13	ok	390-399: the three-voice pipeline may overwrite, and a write twice three microseconds apart is recommended
+es5506	es5506:register:0x00..0x0F:write	14	ok	400-404: STOP0 does what STOP1 does, is set by the ALU at loop end, and both must be zero to run
+es5506	es5506:register:0x00..0x0F:write	15	ok	405-409: 21-bit loop start with no fractional part
+es5506	es5506:register:0x00..0x0F:write	16	ok	405-409 define the start register the CPU writes; the write row states that store
+es5506	es5506:register:0x00..0x0F:write	17	ok	427-430: 17-bit frequency control, 6 integer and 11 fractional
+es5506	es5506:register:0x00..0x0F:write	18	ok	427-430 define the frequency register; the write row states that store
+es5506	es5506:register:0x00..0x0F:write	19	ok	542-552: page 64, twelve 23-bit channel registers, lower 20 bits shifted out, saturated on overflow
+es5506	es5506:register:0x00..0x0F:write	20	over	554-555 show the written data shifted out of the serial output; the test-bit condition is 551-552, outside the quote (true around: datasheet:ES5506.raw.txt 551-552)
+es5506	es5506:register:0x00..0x0F:write	21	ok	556-560: the 23-bit channel 0 registers accumulate its voices and connect to serial port 0
+es5506	es5506:register:0x00..0x0F:write	22	over	556-560 say the registers can be written and not read; that a write is shifted out is 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x00..0x0F:write	21a	ok	559-560: accessible only for testing, writable but not readable
+es5506	es5506:register:0x00..0x0F:write	23	ok	1098-1101 and 1187-1190 store data & 0xffff in voice->control in both blocks; no official line speaks of the store
+es5506	es5506:register:0x00..0x0F:write	24	ok	1266-1268: the channel 0 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x00..0x0F:write	25	ok	1270-1272: the channel 0 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x00..0x0F:write	agrees mame 16	ok	1193 stores get_address_acc_shifted_val(data & 0xfffff800) into voice->start
+es5506	es5506:register:0x00..0x0F:write	agrees mame 18	ok	1104 stores get_address_acc_shifted_val(data & 0x1ffff) into voice->freqcount
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 317-319 as layout	ok	the control register bit-location chart
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 344-347 as layout	ok	the filter configuration table fragment
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 359 as layout	ok	a page number
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 364-365 as layout	ok	the looping-states table fragment
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 397 as layout	ok	a page number
+es5506	es5506:register:0x00..0x0F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x00..0x0F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x00..0x0F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 325 as layout	ok	the specification footer
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 358 as layout	ok	the specification footer
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 396 as layout	ok	the specification footer
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 553 as layout	ok	the specification footer
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 359 as layout	ok	a page number (second closure of the same line)
+es5506	es5506:register:0x00..0x0F:write	closed datasheet:ES5506.raw.txt 397 as layout	ok	a page number (second closure of the same line)
+es5506	es5506:register:0x10..0x1F:write	1	ok	410-414: the 25-bit end register, 21 integer and 4 fractional, roles reversed under DIR
+es5506	es5506:register:0x10..0x1F:write	2	ok	411-413: the start and end registers reverse roles when DIR is set
+es5506	es5506:register:0x10..0x1F:write	3	ok	410-414 define the end register; the write row states that store
+es5506	es5506:register:0x10..0x1F:write	4	ok	415-420: 32-bit accumulator, 21 integer and 11 fractional, the fractional for resolution and interpolation
+es5506	es5506:register:0x10..0x1F:write	5	ok	421-424: the accumulator starts the waveform; the loop start marks the sustain part
+es5506	es5506:register:0x10..0x1F:write	6	ok	425-426: a write to the accumulator may be overwritten when OTTO increments it for an active voice
+es5506	es5506:register:0x10..0x1F:write	7	ok	431-438: 16-bit left volume, 4-bit exponent, 8-bit mantissa, four low bits for the ramp
+es5506	es5506:register:0x10..0x1F:write	8	ok	439-440: with STOP1 or STOP0 the LVOL is ignored and the volume is zero
+es5506	es5506:register:0x10..0x1F:write	9	ok	441-442: a write to LVOL may be overwritten by the hardware envelope
+es5506	es5506:register:0x10..0x1F:write	10	ok	443-446: 16-bit ramp register, 8-bit ramp amount in the MSBs, eight LSBs not implemented
+es5506	es5506:register:0x10..0x1F:write	11	ok	443-446: a register the envelope hardware uses to ramp LVOL; the write row states that store
+es5506	es5506:register:0x10..0x1F:write	12	ok	561-563: channel 1 works as CH0 and connects to serial port 1
+es5506	es5506:register:0x10..0x1F:write	13	over	561-563 give the same function as CH0 and serial port 1; the shifted-out write and the test-bit condition are 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x10..0x1F:write	14	vs	an extra whose subject an official line speaks of: row 6 (datasheet:ES5506.raw.txt 425-426) says the engine overwrites a write to the accumulator, which is the note's second half
+es5506	es5506:register:0x10..0x1F:write	15	ok	1108-1111 store data & 0xffff in voice->lvol; no official line speaks of the store itself
+es5506	es5506:register:0x10..0x1F:write	16	ok	1274-1276: the channel 1 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x10..0x1F:write	17	ok	1278-1280: the channel 1 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x10..0x1F:write	agrees mame 3	ok	1198 stores get_address_acc_shifted_val(data & 0xffffff80) into voice->end
+es5506	es5506:register:0x10..0x1F:write	agrees mame 11	ok	1114 stores (data & 0xff00) >> 8, the documented 8-bit ramp amount
+es5506	es5506:register:0x10..0x1F:write	closed datasheet:ES5506.raw.txt 434 as layout	ok	the specification footer
+es5506	es5506:register:0x10..0x1F:write	closed datasheet:ES5506.raw.txt 435 as layout	ok	a page number
+es5506	es5506:register:0x10..0x1F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x10..0x1F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x10..0x1F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x10..0x1F:write	closed datasheet:ES5506.raw.txt 447 as see-also	ok	points to Section 11.5
+es5506	es5506:register:0x20..0x2F:write	1	ok	448-451: the right volume sets the right amplitude, matches LVOL and pans with it
+es5506	es5506:register:0x20..0x2F:write	2	ok	452-453: with STOP1 or STOP0 RVOL is ignored and the volume is zero
+es5506	es5506:register:0x20..0x2F:write	3	ok	454-457: 16-bit ramp register, 8-bit ramp amount in the MSBs, eight LSBs not implemented
+es5506	es5506:register:0x20..0x2F:write	4	ok	454-457: a register the envelope hardware uses to ramp RVOL; the write row states that store
+es5506	es5506:register:0x20..0x2F:write	5	ok	505-510: six 18-bit filter storage registers per voice, addressable for testing and initialization
+es5506	es5506:register:0x20..0x2F:write	6	ok	513-517: updated even when stopped, invalid data until the four temp registers clear; a procedure is in 11.4
+es5506	es5506:register:0x20..0x2F:write	7	ok	519-522: O4(n-1) holds the final stage's output fed to volume multiplication and accumulation
+es5506	es5506:register:0x20..0x2F:write	8	ok	523-526: O3(n-1) output feeds the fourth stage and is pushed into O3(n-2) next cycle
+es5506	es5506:register:0x20..0x2F:write	9	ok	519-522 define the 18-bit register; the write row states that store
+es5506	es5506:register:0x20..0x2F:write	10	ok	564-565: channel 2 works as CH0 and connects to serial port 2
+es5506	es5506:register:0x20..0x2F:write	11	over	564-565 give the same function as CH0 on port 2; the shift-out and test-bit condition are 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x20..0x2F:write	12	ok	1118-1121 store data & 0xffff in voice->rvol; no official line speaks of the store itself
+es5506	es5506:register:0x20..0x2F:write	13	ok	1282-1284: the channel 2 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x20..0x2F:write	14	ok	1286-1288: the channel 2 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x20..0x2F:write	agrees mame 4	ok	1124 stores the documented 8-bit ramp amount as (data & 0xff00) >> 8
+es5506	es5506:register:0x20..0x2F:write	agrees mame 9	ok	1208 and 1213 store util::sext(data, 18) into o4n1 and its sibling o3n1
+es5506	es5506:register:0x20..0x2F:write	closed datasheet:ES5506.raw.txt 511 as layout	ok	the specification footer
+es5506	es5506:register:0x20..0x2F:write	closed datasheet:ES5506.raw.txt 512 as layout	ok	a page number
+es5506	es5506:register:0x20..0x2F:write	closed datasheet:ES5506.raw.txt 518 as see-also	ok	points to Section 11.4
+es5506	es5506:register:0x20..0x2F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x20..0x2F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x20..0x2F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x20..0x2F:write	closed datasheet:ES5506.raw.txt 458 as see-also	ok	points to Section 11.5
+es5506	es5506:register:0x30..0x3F:write	1	ok	459-461: a nine-bit counter setting a ramp's duration, decremented once per sample period
+es5506	es5506:register:0x30..0x3F:write	2	ok	462-464: at zero the envelope calculation stops updating the volume and filter coefficients
+es5506	es5506:register:0x30..0x3F:write	3	ok	465-467: while the counter is zero, coefficients and volumes can be changed without pipeline overwrite
+es5506	es5506:register:0x30..0x3F:write	4	ok	468-471: the document advises writing zero then the new value a sample period later, or the value twice
+es5506	es5506:register:0x30..0x3F:write	5	ok	460-462 and 468-469: a starting value is written and a non-zero value may be overwritten
+es5506	es5506:register:0x30..0x3F:write	6	ok	473-479: 16-bit K2, 12 MSBs used, the 3 dB point of filters three and four
+es5506	es5506:register:0x30..0x3F:write	7	ok	480-482: a write to K2 may be overwritten by the hardware envelope
+es5506	es5506:register:0x30..0x3F:write	8	ok	473-476 define K2; the write row states that store
+es5506	es5506:register:0x30..0x3F:write	9	ok	527-530: O3(n-2) holds the third stage's previous output, needed by pole 4's high pass mode
+es5506	es5506:register:0x30..0x3F:write	10	ok	527-530 define the 18-bit register; the write row states that store
+es5506	es5506:register:0x30..0x3F:write	11	ok	531-534: O2(n-1) feeds the third stage and is pushed into O2(n-2) next cycle
+es5506	es5506:register:0x30..0x3F:write	12	ok	531-534 define the 18-bit register; the write row states that store
+es5506	es5506:register:0x30..0x3F:write	13	ok	566-567: channel 3 works as CH0 and connects to serial port 3
+es5506	es5506:register:0x30..0x3F:write	14	over	566-567 give the same function as CH0 on port 3; the shift-out and test-bit condition are 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x30..0x3F:write	15	ok	1290-1292: the channel 3 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x30..0x3F:write	16	ok	1294-1296: the channel 3 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x30..0x3F:write	agrees mame 5	agrees-no	1129-1130 show only the store; the row's second half, that a non-zero value may be overwritten, is the countdown at mame:src/devices/sound/es5506.cpp 622, not cited
+es5506	es5506:register:0x30..0x3F:write	agrees mame 8	ok	1135 stores data & 0xffff in voice->k2
+es5506	es5506:register:0x30..0x3F:write	agrees mame 10	ok	1218 stores util::sext(data, 18) in voice->o3n2
+es5506	es5506:register:0x30..0x3F:write	agrees mame 12	ok	1223 stores util::sext(data, 18) in voice->o2n1
+es5506	es5506:register:0x30..0x3F:write	closed datasheet:ES5506.raw.txt 472 as layout	ok	the specification footer
+es5506	es5506:register:0x30..0x3F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x30..0x3F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x30..0x3F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x40..0x4F:write	1	ok	483-487: 8-bit ramp amount in the MSBs, the LSB adding the increment every eight sample periods
+es5506	es5506:register:0x40..0x4F:write	2	ok	483-487: the register carries the ramp amount and the slow-mode LSB; the write row states that store
+es5506	es5506:register:0x40..0x4F:write	3	ok	489-495: 16-bit K1, 12 MSBs used, the 3 dB point of filters one to three
+es5506	es5506:register:0x40..0x4F:write	4	ok	496-498: a write to K1 may be overwritten by the hardware envelope
+es5506	es5506:register:0x40..0x4F:write	5	ok	489-492 define K1; the write row states that store
+es5506	es5506:register:0x40..0x4F:write	6	ok	535-538: O2(n-2) holds the second stage's previous output, needed by pole 3's high pass mode
+es5506	es5506:register:0x40..0x4F:write	7	ok	535-538 define the 18-bit register; the write row states that store
+es5506	es5506:register:0x40..0x4F:write	8	ok	539-541: O1(n-1) is the first stage's output and the second stage's input
+es5506	es5506:register:0x40..0x4F:write	9	ok	539-541 define the 18-bit register; the write row states that store
+es5506	es5506:register:0x40..0x4F:write	10	ok	568-569: channel 4 works as CH0 and connects to serial port 4
+es5506	es5506:register:0x40..0x4F:write	11	over	568-569 give the same function as CH0 on port 4; the shift-out and test-bit condition are 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x40..0x4F:write	12	ok	1298-1300: the channel 4 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x40..0x4F:write	13	ok	1302-1304: the channel 4 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x40..0x4F:write	agrees mame 2	ok	1140 stores the ramp amount in the high byte and the LSB moved to bit 31
+es5506	es5506:register:0x40..0x4F:write	agrees mame 5	ok	1145 stores data & 0xffff in voice->k1
+es5506	es5506:register:0x40..0x4F:write	agrees mame 7	ok	1228 stores util::sext(data, 18) in voice->o2n2
+es5506	es5506:register:0x40..0x4F:write	agrees mame 9	ok	1233 stores util::sext(data, 18) in voice->o1n1
+es5506	es5506:register:0x40..0x4F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x40..0x4F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x40..0x4F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x40..0x4F:write	closed datasheet:ES5506.raw.txt 488 as see-also	ok	points to the Hardware Envelope Algorithm
+es5506	es5506:register:0x50..0x5F:write	1	ok	237-241: five low bits encoding 31 to 0, the active count being the value plus one
+es5506	es5506:register:0x50..0x5F:write	2	ok	242-247: 32 voices give 31.2 kHz at 16 MHz, 24 voices 44.1 kHz at 16.9 MHz
+es5506	es5506:register:0x50..0x5F:write	3	ok	246-247: initializes to 32 on RESB, a minimum of five voices for proper operation
+es5506	es5506:register:0x50..0x5F:write	4	ok	248 gives the formula with a plus where division is meant, which the row notes
+es5506	es5506:register:0x50..0x5F:write	5	ok	238-241 and 248 define the count and the sample rate it derives; the write row states that store
+es5506	es5506:register:0x50..0x5F:write	6	ok	294-296: a 7-bit value, BCLKs after an LRCLK transition before WCLK is asserted
+es5506	es5506:register:0x50..0x5F:write	7	ok	294-296 define the register; the write row states that store
+es5506	es5506:register:0x50..0x5F:write	8	ok	297-300: a 7-bit value, counts after an LRCLK transition before WCLK is negated
+es5506	es5506:register:0x50..0x5F:write	9	ok	297-300 define the register; the write row states that store
+es5506	es5506:register:0x50..0x5F:write	10	ok	499-503: 8-bit ramp amount in the MSBs, the LSB adding the increment every eight sample periods
+es5506	es5506:register:0x50..0x5F:write	11	ok	499-503: the register carries the ramp amount and the slow-mode LSB; the write row states that store
+es5506	es5506:register:0x50..0x5F:write	12	ok	570-571: channel 5 works as CH0 and connects to serial port 5
+es5506	es5506:register:0x50..0x5F:write	13	over	570-571 give the same function as CH0 on port 5; the shift-out and test-bit condition are 554-555, outside the quote (true around: datasheet:ES5506.raw.txt 554-555)
+es5506	es5506:register:0x50..0x5F:write	14	ok	1306-1308: the channel 5 left case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x50..0x5F:write	15	ok	1310-1312: the channel 5 right case logs and breaks, so the documented shift-out does not happen
+es5506	es5506:register:0x50..0x5F:write	agrees mame 5	ok	1156-1157 store the count and compute the sample rate as master/(16*(active+1))
+es5506	es5506:register:0x50..0x5F:write	agrees mame 7	ok	1238 stores data & 0x7f in m_wst
+es5506	es5506:register:0x50..0x5F:write	agrees mame 9	ok	1243 stores data & 0x7f in m_wend
+es5506	es5506:register:0x50..0x5F:write	agrees mame 11	ok	1150 stores the ramp amount in the high byte and the LSB moved to bit 31
+es5506	es5506:register:0x50..0x5F:write	closed datasheet:ES5506.raw.txt 504 as see-also	ok	points to the Hardware Envelope Algorithm
+es5506	es5506:register:0x50..0x5F:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x50..0x5F:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x50..0x5F:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode
+es5506	es5506:register:0x60:write	1	ok	249-254: five bits controlling the serial data system's modes and the dual/slave operation
+es5506	es5506:register:0x60:write	2	ok	256-259: LRCLK_EN enables the pin as output when cleared and is set high on RESB
+es5506	es5506:register:0x60:write	3	ok	260-265: WCLK_EN enables the pin when cleared, is set high on RESB, and WCLK is not used internally
+es5506	es5506:register:0x60:write	4	ok	266-269: BCLK_EN enables the pin as output when cleared and is set on RESB
+es5506	es5506:register:0x60:write	5	ok	270-272: Mode 1 and Mode 0 encode four modes for single and dual systems
+es5506	es5506:register:0x60:write	6	ok	279-283: the master drives RASB, CASB, AMUXB and E; the slave synchronizes to E and alternates cycles
+es5506	es5506:register:0x60:write	7	ok	284-287: on reset the bits initialize to MODE1=1, MODE0=0 (dual, slave, normal address)
+es5506	es5506:register:0x60:write	8	ok	288-292: early address mode suits a single OTTO in a ROM-only system, address changing half a cycle early
+es5506	es5506:register:0x60:write	9	ok	249-254 define the five bits; the write row states that store
+es5506	es5506:register:0x60:write	10	ok	301-303: a 7-bit value, BCLK cycles the LRCLK output stays high
+es5506	es5506:register:0x60:write	11	ok	301-303 define the register; the write row states that store
+es5506	es5506:register:0x60:write	12	ok	1314-1316: the test page's 0x60 case logs and breaks, so a write stores nothing
+es5506	es5506:register:0x60:write	agrees mame 9	ok	1170 stores data & 0x1f in m_mode
+es5506	es5506:register:0x60:write	agrees mame 11	ok	1248 stores data & 0x7f in m_lrend
+es5506	es5506:register:0x60:write	closed datasheet:ES5506.raw.txt 255 as layout	ok	the specification footer
+es5506	es5506:register:0x60:write	closed datasheet:ES5506.raw.txt 273-278 as layout	ok	the mode table fragment
+es5506	es5506:register:0x60:write	closed mame:src/devices/sound/es5506.cpp 1096 as decode	ok	"switch (offset)" is the low write decode
+es5506	es5506:register:0x60:write	closed mame:src/devices/sound/es5506.cpp 1185 as decode	ok	"switch (offset)" is the high write decode
+es5506	es5506:register:0x60:write	closed mame:src/devices/sound/es5506.cpp 1264 as decode	ok	"switch (offset)" is the test write decode

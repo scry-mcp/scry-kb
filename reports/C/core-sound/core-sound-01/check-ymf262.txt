@@ -1,0 +1,27 @@
+ymf262:register:0x01: rows 3, quotes 3, items 64, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x02: rows 8, quotes 9, items 95, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x03: rows 8, quotes 9, items 95, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x04: rows 7, quotes 8, items 114, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x08: rows 8, quotes 12, items 90, open 0, owed elsewhere 1, faults 0
+ymf262:register:0xBD: rows 7, quotes 7, items 170, open 0, owed elsewhere 4, faults 0
+ymf262:register:0x20..0x35: rows 12, quotes 13, items 128, open 0, owed elsewhere 3, faults 0
+ymf262:register:0x105: rows 6, quotes 8, items 91, open 0, owed elsewhere 3, faults 0
+ymf262:register:0x40..0x55: rows 4, quotes 5, items 85, open 0, owed elsewhere 2, faults 0
+ymf262:register:0x60..0x75: rows 3, quotes 4, items 79, open 0, owed elsewhere 3, faults 0
+ymf262:register:0x80..0x95: rows 3, quotes 4, items 83, open 0, owed elsewhere 2, faults 0
+ymf262:register:0xA0..0xA8: rows 3, quotes 4, items 78, open 0, owed elsewhere 2, faults 0
+ymf262:register:0xB0..0xB8: rows 3, quotes 4, items 139, open 0, owed elsewhere 4, faults 0
+ymf262:register:0xE0..0xF5: rows 6, quotes 8, items 90, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x104: rows 4, quotes 5, items 76, open 0, owed elsewhere 2, faults 0
+ymf262:register:0xC0..0xC8: rows 14, quotes 25, items 167, open 0, owed elsewhere 2, faults 0
+ymf262:register:0x120..0x135: rows 2, quotes 4, items 93, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x140..0x155: rows 2, quotes 2, items 76, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x160..0x175: rows 2, quotes 2, items 76, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x180..0x195: rows 2, quotes 2, items 80, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x1A0..0x1A8: rows 2, quotes 2, items 78, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x1B0..0x1B8: rows 2, quotes 2, items 92, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x1C0..0x1C8: rows 2, quotes 2, items 99, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x1E0..0x1F5: rows 2, quotes 2, items 82, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x101: rows 3, quotes 8, items 65, open 0, owed elsewhere 1, faults 0
+official: official lines 229, owned by an entry 218, closed in the dictionary 11, owned by an entry of another file 0, owned by none 0
+TOTAL entries 25, items 2385, open 0, faults 0

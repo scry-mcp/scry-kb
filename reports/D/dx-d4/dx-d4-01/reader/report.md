@@ -1,0 +1,60 @@
+SLICE dx-d4-01 (ports), 25 entries: 219 rows and 35 closures read.
+
+Verdict counts: 200 `ok`, 52 `over`, 2 `vs`. No `wrong`, `party`, `agrees-no`, `unfollowed-no` or `unreadable`.
+
+Every line that is not `ok`:
+
+- ibm-pc:port:0x10..0x1F row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x10..0x1F row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x22..0x23 row 1 over: 333-335 give the title and the note only; index and data roles are 337-338 (true around: rbil61:PORTS.A 333-338)
+- ibm-pc:port:0x22..0x23 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x22..0x23 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x22..0x24 row 1 over: 1846 names the chipset and range only; index and data are 1848-1849 (true around: rbil61:PORTS.A 1846-1849)
+- ibm-pc:port:0x22..0x24 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x22..0x24 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x22..0x25 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x22..0x25 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x22..0x2B row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x22..0x2B row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x22..0x2B row R over: 0x28-0x2B are answered by the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); unconditional 0xFF is only the default
+- ibm-pc:port:0x22..0x2B row S over: 0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+- ibm-pc:port:0x24..0x25 row 1 over: 5108-5110 give the ports and aliases only; index and data are 5113-5114 (true around: rbil61:PORTS.A 5108-5114)
+- ibm-pc:port:0x24..0x25 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x24..0x25 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x24..0x26 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x24..0x26 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x24..0x27 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x24..0x27 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x24..0x29 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x24..0x29 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x24..0x29 row T over: 0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+- ibm-pc:port:0x26..0x27 row 3 over: 6770 says only RW power management data; 'at the index' is 6769 (true around: rbil61:PORTS.A 6769-6770)
+- ibm-pc:port:0x26..0x27 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x26..0x27 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x28..0x2A row 5 over: 6811-6814 give an unlocking sequence of writes and a final A5h; 'open' and 'close' are not in the lines
+- ibm-pc:port:0x28..0x2A row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x28..0x2A row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x28..0x2A row R over: 0x28-0x2B are answered by the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); unconditional 0xFF is only the default
+- ibm-pc:port:0x28..0x2A row S over: 0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+- ibm-pc:port:0x28..0x2A row T over: 0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+- ibm-pc:port:0x2E..0x2F row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x2E..0x2F row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x38..0x3F row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x38..0x3F row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x44..0x47 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x44..0x47 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x48..0x4B row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x48..0x4B row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x50..0x52 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x50..0x52 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x65..0x66 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x65..0x66 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x66..0x67 row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x66..0x67 row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x66..0x67 row R vs: extra but 7643 names the system configuration switches, whose state is what a read returns; belongs as differs on row 1
+- ibm-pc:port:0x68..0x6F row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x68..0x6F row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x6B..0x6F row P over: 183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+- ibm-pc:port:0x6B..0x6F row Q over: 245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+- ibm-pc:port:0x6B..0x6F row S vs: extra but 7685 says 006B enables and remaps RAM, which is what a write does; belongs as absent on row 1
+- ibm-pc:port:0x70..0x7F row 1 over: 7691-7693 give the title and the clock types only; index and data are 7696 and 7703 (true around: rbil61:PORTS.A 7691-7703)

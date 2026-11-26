@@ -1,0 +1,138 @@
+vga_xga	vga_xga:register:0xBEE8	row 1	ok	9021-9022 give the register index in bits 15-12 of a write to BEE8H.
+vga_xga	vga_xga:register:0xBEE8	row 2	ok	9026-9032 make index 0 MIN_AXIS_PCNT with bits 11-0 the rectangle height minus one.
+vga_xga	vga_xga:register:0xBEE8	row 3	ok	9033-9058 make indices 1-4 the top, left, bottom and right clipping limits in bits 11-0.
+vga_xga	vga_xga:register:0xBEE8	row 4	ok	9059-9060 name index 0Ah PIX_CNTL; 9070-9074 make bits 7-6 select the mix register.
+vga_xga	vga_xga:register:0xBEE8	row 5	ok	9077-9078 name index 0Dh MULT_MISC2.
+vga_xga	vga_xga:register:0xBEE8	row 6	ok	9097-9098 name index 0Eh MULT_MISC.
+vga_xga	vga_xga:register:0xBEE8	row 7	ok	9148-9149 name index 0Fh READ_SEL.
+vga_xga	vga_xga:register:0xBEE8	row 8	ok	9010-9016 say a read returns the selected register and each read increments the index.
+vga_xga	vga_xga:register:0xBEE8	row 9	ok	9154-9158 map read indices 0-4 to BEE8H indices 0-4.
+vga_xga	vga_xga:register:0xBEE8	row 10	ok	9159-9163 map 5 to index 0Ah, 6 to 0Eh, 7 to 9AE8H, 8 to 42E8H and 9 to 46E8H.
+vga_xga	vga_xga:register:0xBEE8	row 11	ok	9164-9165 map read index 0Ah to index 0Dh and say the index increments.
+vga_xga	vga_xga:register:0xBEE8	row 12	ok	9166 says Bits 11-4 Reserved.
+vga_xga	vga_xga:register:0xBEE8	row 13	ok	9167 says Bits 15-12 INDEX = 0Fh.
+vga_xga	vga_xga:register:0xBEE8	row 14	ok	357-361 return pix_cntl at 5, control1 at 6 and 0 at 7-9; rows 4/6 give 0Ah/0Eh for those registers.
+vga_xga	vga_xga:register:0xBEE8	row 15	over	363 shows only the default return; "past the ten" and "keeps incrementing" need the cases 0-10 and the switch's read_sel++ (true around: dosbox-x:src/hardware/vga_xga.cpp 351-363)
+vga_xga	vga_xga:register:0xBEE8	row 17	ok	1466-1473 and 1488-1491 toggle bit 4 of control1 (0x10) and choose the high or the low word.
+vga_xga	vga_xga:register:0xBEE8	row 18	vs	class extra is wrong: 9035, 9041, 9049 and 9055 state Power-On Default: Undefined for these scissors, so the power-on value is spoken of; the note belongs as differs on row 3.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 2	ok	317-318 store dataval (val & 0xfff at 315) in MIPcount.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 3	ok	320-330 store dataval in scissors y1, x1, y2 and x2 for cases 1-4.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 4	ok	332-333 store dataval in pix_cntl for case 0xa.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 5	ok	335-336 store dataval in control2 for case 0xd.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 6	ok	338-339 store dataval in control1 for case 0xe.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 7	ok	341-342 store dataval in read_sel for case 0xf.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 8	ok	351-356 switch on read_sel++ and return the selected register.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 9	ok	352-356 return MIPcount, y1, x1, y2, x2 for cases 0-4.
+vga_xga	vga_xga:register:0xBEE8	agrees dosbox-x 11	ok	351-362: case 10 returns control2 (index 0Dh) and read_sel++ increments the index.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the read dispatch.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 312-348	ok	312-348 is the whole XGA_Write_Multifunc body and its switch.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2560	ok	owner 0x8138..0x813A holds 2560 in its agrees on row 3 over 2558-2562.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2561	ok	owner 0x8138..0x813A holds 2561 in its agrees on row 3 over 2558-2562.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2568	ok	owner 0x813C..0x813E holds 2568 in its agrees on row 3 over 2566-2570.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2569	ok	owner 0x813C..0x813E holds 2569 in its agrees on row 3 over 2566-2570.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2576	ok	owner 0x8140 holds 2576 in its agrees on row 2 over 2574-2578.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2577	ok	owner 0x8140 holds 2577 in its agrees on row 2 over 2574-2578.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2581	ok	owner 0x8144 holds 2581 in its agrees on row 2 over 2579-2583.
+vga_xga	vga_xga:register:0xBEE8	closed dosbox-x:src/hardware/vga_xga.cpp 2586	ok	owner 0x8148..0x814A holds 2586 in its agrees on row 3 over 2584-2588.
+vga_xga	vga_xga:register:0xD4:read	row 1	ok	8988-8989 and 8997 put SRC_BASE in the three 2D groups at unique addresses and Z_BASE in the two 3D groups.
+vga_xga	vga_xga:register:0xD4:read	row 2	ok	the same lines give SRC_BASE at D4 for a 2D group.
+vga_xga	vga_xga:register:0xD4:read	agrees dosbox-x 2	ok	3074: case 0x0D4 sets val = r.src_base.
+vga_xga	vga_xga:register:0xD8:read	row 1	ok	8990-8991 and 8998 say DEST_BASE is shared by all commands and list it in all five columns.
+vga_xga	vga_xga:register:0xD8:read	row 2	ok	8990-8991 and 8998 give DEST_BASE at D8.
+vga_xga	vga_xga:register:0xD8:read	agrees dosbox-x 2	ok	3075: case 0x0D8 sets val = r.dst_base.
+vga_xga	vga_xga:register:0xDC:read	row 1	ok	8999 lists CLIP_L_R in all five command columns.
+vga_xga	vga_xga:register:0xDC:read	row 2	ok	8999 names CLIP_L_R at DC.
+vga_xga	vga_xga:register:0xDC:read	agrees dosbox-x 2	ok	3076: case 0x0DC returns (r.left_clip << 16) | r.right_clip.
+vga_xga	vga_xga:register:0xE0:read	row 1	ok	9000 lists CLIP_T_B in all five command columns.
+vga_xga	vga_xga:register:0xE0:read	row 2	ok	9000 names CLIP_T_B at E0.
+vga_xga	vga_xga:register:0xE0:read	agrees dosbox-x 2	ok	3077: case 0x0E0 returns (r.top_clip << 16) | r.bottom_clip.
+vga_xga	vga_xga:register:0xE4:read	row 1	ok	9001 lists DEST_SRC_STR in all five command columns.
+vga_xga	vga_xga:register:0xE4:read	row 2	ok	9001 names DEST_SRC_STR at E4.
+vga_xga	vga_xga:register:0xE4:read	agrees dosbox-x 2	ok	3078: case 0x0E4 returns (r.dst_stride << 16) | r.src_stride.
+vga_xga	vga_xga:register:0xE8:read	row 1	ok	9002 lists MONO_PAT_0 twice and Z_STRIDE twice at E8.
+vga_xga	vga_xga:register:0xE8:read	row 2	ok	9002 names MONO_PAT_0 at E8.
+vga_xga	vga_xga:register:0xE8:read	row 3	over	3079 shows only case 0x0E8 returning r.mono_pat; "of the 2D Line group" needs the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3079); the empty Line column is datasheet:S3-ViRGE.raw.txt:9002 read with its layout.
+vga_xga	vga_xga:register:0xE8:read	agrees dosbox-x 2	ok	3079: case 0x0E8 returns r.mono_pat masked to 32 bits.
+vga_xga	vga_xga:register:0xEC:read	row 1	ok	9003 lists MONO_PAT_1 twice and TEX_BASE once at EC.
+vga_xga	vga_xga:register:0xEC:read	row 2	ok	9003 names MONO_PAT_1 at EC.
+vga_xga	vga_xga:register:0xEC:read	row 3	over	3080 shows only case 0x0EC returning the high dword; "of the 2D Line group" needs the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3080).
+vga_xga	vga_xga:register:0xEC:read	agrees dosbox-x 2	ok	3080: case 0x0EC returns r.mono_pat >> 32.
+vga_xga	vga_xga:register:0xF0:read	row 1	ok	9004 lists PAT_BG_CLR twice and TEX_BDR_CLR once at F0.
+vga_xga	vga_xga:register:0xF0:read	row 2	ok	9004 names PAT_BG_CLR at F0.
+vga_xga	vga_xga:register:0xF0:read	row 3	over	3081 shows only case 0x0F0 returning r.mono_pat_bgcolor; "of the 2D Line group" needs the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3081).
+vga_xga	vga_xga:register:0xF0:read	agrees dosbox-x 2	ok	3081: case 0x0F0 returns r.mono_pat_bgcolor.
+vga_xga	vga_xga:register:0xF4:read	row 1	ok	9005 lists PAT_FG_CLR three times and FOG_CLR twice at F4.
+vga_xga	vga_xga:register:0xF4:read	row 2	ok	9005 names PAT_FG_CLR at F4.
+vga_xga	vga_xga:register:0xF4:read	agrees dosbox-x 2	ok	3082: case 0x0F4 returns r.mono_pat_fgcolor.
+vga_xga	vga_xga:register:0xF8:read	row 1	ok	9006 lists SRC_BG_CLR and COLOR0 at F8.
+vga_xga	vga_xga:register:0xF8:read	row 2	ok	9006 names SRC_BG_CLR at F8.
+vga_xga	vga_xga:register:0xF8:read	row 3	over	3083 shows only case 0x0F8 returning r.src_bgcolor; the two named groups need the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3083).
+vga_xga	vga_xga:register:0xF8:read	agrees dosbox-x 2	ok	3083: case 0x0F8 returns r.src_bgcolor.
+vga_xga	vga_xga:register:0xFC:read	row 1	ok	9007 lists SRC_FG_CLR and COLOR1 at FC.
+vga_xga	vga_xga:register:0xFC:read	row 2	ok	9007 names SRC_FG_CLR at FC.
+vga_xga	vga_xga:register:0xFC:read	row 3	over	3084 shows only case 0x0FC returning r.src_fgcolor; the two named groups need the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3084).
+vga_xga	vga_xga:register:0xFC:read	agrees dosbox-x 2	ok	3084: case 0x0FC returns r.src_fgcolor.
+vga_xga	vga_xga:register:0x100:read	row 1	ok	9008 lists CMD_SET in all five command columns.
+vga_xga	vga_xga:register:0x100:read	row 2	ok	9008 names CMD_SET at 100.
+vga_xga	vga_xga:register:0x100:read	agrees dosbox-x 2	ok	3085: case 0x100 returns r.command_set, kept per 2D group.
+vga_xga	vga_xga:register:0x104:read	row 1	ok	9009 lists RWIDTH_HEIGHT at 104.
+vga_xga	vga_xga:register:0x104:read	row 2	ok	9009 names RWIDTH_HEIGHT at 104.
+vga_xga	vga_xga:register:0x104:read	row 3	over	3086 shows only case 0x104 returning the width/height; the two named groups need the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3086).
+vga_xga	vga_xga:register:0x104:read	agrees dosbox-x 2	ok	3086: case 0x104 returns width-1 in bits 26-16 and the height.
+vga_xga	vga_xga:register:0x108:read	row 1	ok	9010 lists RSRC_XY at 108.
+vga_xga	vga_xga:register:0x108:read	row 2	ok	9010 names RSRC_XY at 108.
+vga_xga	vga_xga:register:0x108:read	row 3	over	3087 shows only case 0x108 returning r.rect_src_x/r.rect_src_y; the two named groups need the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3087).
+vga_xga	vga_xga:register:0x108:read	agrees dosbox-x 2	ok	3087: case 0x108 returns (r.rect_src_x << 16) | r.rect_src_y.
+vga_xga	vga_xga:register:0x10C:read	row 1	ok	9011 lists RDEST_XY at 10C.
+vga_xga	vga_xga:register:0x10C:read	row 2	ok	9011 names RDEST_XY at 10C.
+vga_xga	vga_xga:register:0x10C:read	row 3	over	3088 shows only case 0x10C returning r.rect_dst_x/r.rect_dst_y; the two named groups need the block selection r is chosen by (true around: dosbox-x:src/hardware/vga_xga.cpp 3070-3088).
+vga_xga	vga_xga:register:0x10C:read	agrees dosbox-x 2	ok	3088: case 0x10C returns (r.rect_dst_x << 16) | r.rect_dst_y.
+vga_xga	vga_xga:register:0x168:read	row 1	ok	9034 lists PRdX and TdXdY01 at 168.
+vga_xga	vga_xga:register:0x168:read	row 2	ok	9034 names PRdX at 168.
+vga_xga	vga_xga:register:0x168:read	agrees dosbox-x 2	ok	3103: case 0x168 returns r.polyrdx in the 2D Polygon block.
+vga_xga	vga_xga:register:0x16C:read	row 1	ok	9035 lists LXEND0_END1 for the 2D Line group, PRXSTART for the 2D Polygon group, and 3XEND0_END1 and TXEND01 for the 3D groups.
+vga_xga	vga_xga:register:0x16C:read	row 2	ok	9035 names LXEND0_END1 and PRXSTART at 16C.
+vga_xga	vga_xga:register:0x16C:read	agrees dosbox-x 2	ok	3093 returns lindrawend0/end1 for the 2D Line block; 3104 returns r.polyrxstart for the 2D Polygon block.
+vga_xga	vga_xga:register:0x170:read	row 1	ok	9036 lists LdX for the 2D Line group, PLdX for the 2D Polygon group, and 3dX and TdXdY02 for the 3D groups.
+vga_xga	vga_xga:register:0x170:read	row 2	ok	9036 names LdX and PLdX at 170.
+vga_xga	vga_xga:register:0x170:read	agrees dosbox-x 2	ok	3094 returns r.lindrawxdelta for the 2D Line block; 3105 returns r.polyldx for the 2D Polygon block.
+vga_xga	vga_xga:register:0x174:read	row 1	ok	9037 lists LXSTART for the 2D Line group, PLXSTART for the 2D Polygon group, and 3XSTART and TXSTART02 for the 3D groups.
+vga_xga	vga_xga:register:0x174:read	row 2	ok	9037 names LXSTART and PLXSTART at 174.
+vga_xga	vga_xga:register:0x174:read	agrees dosbox-x 2	ok	3095 returns r.lindrawstartx for the 2D Line block; 3106 returns r.polylxstart for the 2D Polygon block.
+vga_xga	vga_xga:register:0x178:read	row 1	ok	9038 lists LYSTART for the 2D Line group, PYSTART for the 2D Polygon group, and 3YSTART and TYSTART for the 3D groups.
+vga_xga	vga_xga:register:0x178:read	row 2	ok	9038 names LYSTART and PYSTART at 178.
+vga_xga	vga_xga:register:0x178:read	agrees dosbox-x 2	ok	3096 returns r.lindrawstarty for the 2D Line block; 3107 returns r.polyystart for the 2D Polygon block.
+vga_xga	vga_xga:register:0x17C:read	row 1	ok	9039 lists LYCNT for the 2D Line group, PYCNT for the 2D Polygon group, and 3YCNT and TY_01_Y12 for the 3D groups.
+vga_xga	vga_xga:register:0x17C:read	row 2	ok	9039 names LYCNT and PYCNT at 17C.
+vga_xga	vga_xga:register:0x17C:read	agrees dosbox-x 2	ok	3097 returns r.lindrawcounty for the 2D Line block; 3108 returns r.polyycount for the 2D Polygon block.
+vga_xga	vga_xga:register:0x42E8	row 1	ok	8540-8545 name the read-only Subsystem Status Register at 42E8H with interrupt status, monitor I.D. and bits per pixel.
+vga_xga	vga_xga:register:0x42E8	row 2	ok	8551-8577 give bits 3-0 as the four interrupt statuses, bits 4-6 and 15-8 reserved and bit 7 the pixel length.
+vga_xga	vga_xga:register:0x42E8	row 3	ok	8578-8582 name the write-only Subsystem Control Register at 42E8H.
+vga_xga	vga_xga:register:0x42E8	row 4	ok	8586-8618 give bits 3-0 the clears, bits 7-4 and 13-12 reserved and bits 10-8 and 11 the enables.
+vga_xga	vga_xga:register:0x42E8	row 5	ok	8619-8623 give bits 15-14 GE RST 00 no change, 01 enabled, 10 reset, 11 reserved.
+vga_xga	vga_xga:register:0x42E8	row 6	over	3185 and 3196-3198 show the default and the 0xFFFFFFFF return; that a read at 42E8 reaches it needs the switch, which has no 0x42e8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 3124-3198).
+vga_xga	vga_xga:register:0x42E8	row 7	over	3004-3011 and 3028 show what the default branch does; that a write at 42E8 lands there needs the switch, which has no 0x42e8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x42E8	row 8	over	3004-3011 and 3028 show what the default branch does; that a write at 42E8 lands there needs the switch, which has no 0x42e8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x42E8	closed dosbox-x:src/hardware/vga_xga.cpp 3225-3226	ok	3225-3226 register XGA_Write and XGA_Read on 0x42e8.
+vga_xga	vga_xga:register:0x46E8	row 1	ok	6828-6830 call the Setup Enable register read/write at 46E8H; 6851-6852 name the Video Subsystem Enable Register there write-only.
+vga_xga	vga_xga:register:0x46E8	row 2	ok	6855-6858 give bit 3 AD DEC 0 disabled, 1 enabled.
+vga_xga	vga_xga:register:0x46E8	row 3	ok	6859-6863 give bit 4 EN SUP 0 operational, 1 setup mode.
+vga_xga	vga_xga:register:0x46E8	row 4	over	3004-3011 and 3028 show what the default branch does; that a write at 46E8 lands there needs the switch, which has no 0x46e8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x46E8	row 5	over	3004-3011 and 3028 show what the default branch does; that a write at 46E8 lands there needs the switch, which has no 0x46e8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x46E8	closed dosbox-x:src/hardware/vga_xga.cpp 3228	ok	3228 registers XGA_Write on 0x46e8 and no read handler.
+vga_xga	vga_xga:register:0x4AE8	row 1	ok	8624-8627 name ADVFUNC_CNTL at 4AE8H as Read/Write.
+vga_xga	vga_xga:register:0x4AE8	row 2	ok	8628-8637 give bit 0 ENB EHFC 0 planar modes, 1 all other modes.
+vga_xga	vga_xga:register:0x4AE8	row 3	ok	8638-8645 give bit 2 ENH PL 0 4 bits/pixel, 1 8 or more, with CR50 bits 5-4.
+vga_xga	vga_xga:register:0x4AE8	row 4	ok	8646-8649 give bit 4 LA enabling linear addressing, ORed with bit 4 of CR58.
+vga_xga	vga_xga:register:0x4AE8	row 5	ok	8650 says Bits 15-5 Reserved.
+vga_xga	vga_xga:register:0x4AE8	row 6	over	3004-3011 and 3028 show what the default branch does; that a write at 4AE8 lands there needs the switch, which has no 0x4ae8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x4AE8	row 7	over	3004-3011 and 3028 show what the default branch does; that a write at 4AE8 lands there needs the switch, which has no 0x4ae8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x4AE8	row 8	over	3004-3011 and 3028 show what the default branch does; that a write at 4AE8 lands there needs the switch, which has no 0x4ae8 case (true around: dosbox-x:src/hardware/vga_xga.cpp 2491-3030).
+vga_xga	vga_xga:register:0x4AE8	closed dosbox-x:src/hardware/vga_xga.cpp 3229	ok	3229 registers XGA_Write on 0x4ae8 and no read handler.
+vga_xga	vga_xga:register:0x82E9	row 1	ok	8656-8658 and 8664-8665 give CUR_V at 82E8H with position bits 11-0 and bits 15-12 reserved, the 16-bit register whose upper byte is 82E9.
+vga_xga	vga_xga:register:0x82E9	row 2	ok	8662-8665 say a read produces the coordinate and give bits 11-0 position and 15-12 reserved.
+vga_xga	vga_xga:register:0x82E9	row 3	ok	8659-8665 describe the write to CUR_V and give bits 11-0 position and 15-12 reserved.
+vga_xga	vga_xga:register:0x82E9	row 4	over	3185 and 3196-3198 show the default and the 0xFFFFFFFF return; that a read at 82E9 reaches it needs the switch, which has no 0x82e9 case (true around: dosbox-x:src/hardware/vga_xga.cpp 3124-3198).
+vga_xga	vga_xga:register:0x82E9	row 5	ok	3004-3029 is the whole default branch: 0x82E9 is neither below 0x8000 nor in A100-A1C0, S3D_Write refuses it and the branch logs (3019, 3028) with no store to cury.
+vga_xga	vga_xga:register:0x82E9	closed dosbox-x:src/hardware/vga_xga.cpp 3233-3234	ok	3233-3234 register XGA_Write and XGA_Read on 0x82e9.
+vga_xga	vga_xga:register:0x82E9	closed dosbox-x:src/hardware/vga_xga.cpp 3004-3029	ok	3004-3029 is the whole default branch of XGA_Write.

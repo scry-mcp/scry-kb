@@ -1,0 +1,25 @@
+vga_s3	vga_s3:register:0x15	1	ok	5840-5842: SR15, Read/Write Address at index 15H, power-on default 00H
+vga_s3	vga_s3:register:0x15	2	ok	5849-5855: bit 0 set loads the new MCLK frequency, cleared after loading; bit 5 gives an immediate load
+vga_s3	vga_s3:register:0x15	3	ok	5856-5863: bit 1 loads the new DCLK frequency, bits 3-2 of 3C2H also at 11b
+vga_s3	vga_s3:register:0x15	4	ok	5864-5867: bit 2 puts the internal MCLK on pin 147, testing only
+vga_s3	vga_s3:register:0x15	5	ok	5868-5870: bit 3 lets EVCLK determine the VCLK direction
+vga_s3	vga_s3:register:0x15	6	ok	5873-5877: bit 4 halves DCLK; it or bit 6 for clock-doubled RAMDAC
+vga_s3	vga_s3:register:0x15	7	ok	5878-5884: bit 5 loads MCLK and DCLK at once, never left set; negation is the book's own line 5883-5884
+vga_s3	vga_s3:register:0x15	8	ok	5885-5889: bit 6 inverts DCLK; it or bit 4 for clock-doubled RAMDAC
+vga_s3	vga_s3:register:0x15	9	ok	5890-5895: bit 7 enables 2-MCLK memory writes
+vga_s3	vga_s3:register:0x15	10	ok	5841 gives Read/Write Address at index 15H
+vga_s3	vga_s3:register:0x15	101	ok	620-623 store then VGA_StartResize; official region 5840-5895 says nothing of a resize
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 2	ok	621 stores the byte in vga.s3.pll.cmd; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 3	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 4	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 5	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 6	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 7	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 8	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 9	ok	621 stores the byte; the row says the write stores the bit, purpose is the document's
+vga_s3	vga_s3:register:0x15	agrees dosbox-x 10	ok	652-653 return vga.s3.pll.cmd
+vga_s3	vga_s3:register:0x15	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch header of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x15	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch header of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x15	closed datasheet:S3-Trio64.raw.txt 5871-5872 as layout	ok	page header and maker line
+vga_s3	vga_s3:register:0x15	closed dosbox-x:src/hardware/vga_s3.cpp 599 as preamble owner vga_s3:register:0x08	ok	599 is the PLL-lock guard, quoted by 0x08's note 101
+vga_s3	vga_s3:register:0x15	closed dosbox-x:src/hardware/vga_s3.cpp 637-639 as preamble owner vga_s3:register:0x08	ok	637-639 is the read-side lock guard, quoted by 0x08's note 101

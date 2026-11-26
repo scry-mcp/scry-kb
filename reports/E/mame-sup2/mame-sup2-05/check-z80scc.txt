@@ -1,0 +1,24 @@
+z80scc:register:0x00:write: rows 10, quotes 10, items 37, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x01:write: rows 27, quotes 35, items 165, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x02:write: rows 5, quotes 5, items 12, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x03:write: rows 29, quotes 35, items 144, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x04:write: rows 25, quotes 41, items 128, open 0, owed elsewhere 3, faults 0
+z80scc:register:0x05:write: rows 25, quotes 32, items 148, open 0, owed elsewhere 2, faults 0
+z80scc:register:0x06:write: rows 5, quotes 5, items 13, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x07:write: rows 5, quotes 5, items 16, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x08:write: rows 2, quotes 2, items 3, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x09:write: rows 27, quotes 38, items 112, open 0, owed elsewhere 4, faults 0
+z80scc:register:0x0A:write: rows 38, quotes 39, items 155, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0B:write: rows 16, quotes 26, items 155, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x0C:write: rows 5, quotes 5, items 34, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x0D:write: rows 3, quotes 3, items 21, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x0E:write: rows 23, quotes 32, items 206, open 0, owed elsewhere 4, faults 0
+z80scc:register:0x0F:write: rows 26, quotes 44, items 97, open 0, owed elsewhere 1, faults 0
+z80scc:register:0x10:write: rows 18, quotes 27, items 111, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0B:read: rows 4, quotes 7, items 21, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0C:read: rows 2, quotes 2, items 17, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0D:read: rows 2, quotes 2, items 21, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0E:read: rows 3, quotes 3, items 18, open 0, owed elsewhere 0, faults 0
+z80scc:register:0x0F:read: rows 2, quotes 2, items 19, open 0, owed elsewhere 0, faults 0
+official: official lines 1230, owned by an entry 1230, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 22, items 1653, open 0, faults 0

@@ -1,0 +1,58 @@
+ym2608	ym2608:register:0x2F	101	ok	FM prescale 2 at 1165-1166/1338; resampler configure(1,3) at 1367 under the MED branch (1360); shown difference from SSG 1/1 is the resampler config instead of a 1/1 select
+ym2608	ym2608:register:0x30..0x3F	agrees mame 2	agrees-no	lines show address_hi setting 0x100|data (1216) and the FM write (1253) but not that A1 selects it: the offset&3 dispatch is ymfm_opn.cpp:1268-1283 (case 2 -> write_address_hi, case 3 -> data_hi), not cited
+ym2608	ym2608:register:0x30..0x3F	agrees mame 3	ok	operator_list rows 125-130 + operator_offset 157-158 give 30/38/34/3C, 31/39/35/3D, 32/3A/36/3E per channel; accessors 221-232 give bases 30..90
+ym2608	ym2608:register:0x30..0x3F	agrees mame 4	ok	store m_regdata (173) + op_detune/op_multiple at byte(0x30,4,3)/(0x30,0,4) (221-222)
+ym2608	ym2608:register:0x30..0x3F	agrees mame 6	ok	multiple*2, 0 -> 1 (318-320), phase_step*multiple>>1 (383) gives 1/2,1,2..15
+ym2608	ym2608:register:0x30..0x3F	agrees mame 8	agrees-no	lines 192-193 show index detune&3 and negation on bit 2, but the values 0,1,2,3 (and 0 for detune 4) are in the table s_detune_adjustment, not cited (true around: ymfm_fm.ipp:177-185, column 0 all zeros)
+ym2608	ym2608:register:0x40..0x4F	agrees mame 3	ok	store m_regdata (173) + op_total_level byte(0x40,0,7) (223)
+ym2608	ym2608:register:0x50..0x5F	101	over	'adds' is not in the cited lines (338-342 only pass ksrval to effective_rate) (true around: ymfm_fm.h:145-148, rawrate+ksr); the rest (keycode>>(ksr^3), 5-bit keycode so up to 3 at KS 0) is shown
+ym2608	ym2608:register:0x50..0x5F	agrees mame 5	ok	store m_regdata (173) + op_ksr byte(0x50,6,2) and op_attack_rate byte(0x50,0,5) (224-225)
+ym2608	ym2608:register:0x50..0x5F	agrees mame 7	ok	op_ksr is a 2-bit field at 0x50 bits 6-7 (224): four steps
+ym2608	ym2608:register:0x50..0x5F	agrees mame 9	ok	ksrval = keycode >> (ksr^3) (338): no shift at KS 3, used by all four rates (339-342)
+ym2608	ym2608:register:0x50..0x5F	agrees mame 11	ok	rawrate 2R, release 4RR+2 = 2(2RR+1) (339-342), effective_rate 0 when raw 0 else min(raw+ksr,63) (ymfm_fm.h 145-148)
+ym2608	ym2608:register:0x60..0x6F	agrees mame 2	ok	store (173) + op_decay_rate byte(0x60,0,5), op_lfo_am_enable byte(0x60,7,1) (226-227)
+ym2608	ym2608:register:0x60..0x6F	agrees mame 3	ok	bit 7 of 0x60 stored and read (227); fm.ipp 777-778 adds am_offset when set
+ym2608	ym2608:register:0x70..0x7F	agrees mame 2	ok	store (173) + op_sustain_rate byte(0x70,0,5) (228)
+ym2608	ym2608:register:0x80..0x8F	agrees mame 2	ok	store (173) + op_sustain_level byte(0x80,4,4), op_release_rate byte(0x80,0,4) (229-230)
+ym2608	ym2608:register:0x90..0x9F	agrees mame 3	ok	store (173) + op_ssg_eg_enable byte(0x90,3,1), op_ssg_eg_mode byte(0x90,0,3) (231-232)
+ym2608	ym2608:register:0x90..0x9F	agrees mame 4	ok	D3 is the enable bit, D2..D0 a 3-bit mode (231-232), read at fm.ipp:634: eight modes for 1000..1111
+ym2608	ym2608:register:0xA0..0xA3	101	ok	whole branch ymfm_opn.cpp 147-150 is an early return false for low bits 3 in 0xA0-0xAF: A3,A7,AB,AF; no official line speaks of A3 (region lines 553, 674-680)
+ym2608	ym2608:register:0xA0..0xA3	agrees mame 1	ok	operator channel offsets (145-148) + ch_block_freq word(0xa4,..,0xa0,0,8) (209): F-Num1 in 0xA0 + choffs
+ym2608	ym2608:register:0xA0..0xA3	agrees mame 2	ok	store of the lower-half write (161) and the 8-bit low part read by ch_block_freq (209)
+ym2608	ym2608:register:0xA0..0xA3	agrees mame 4	ok	ymfm_opn.cpp 152-163: upper half only latches, lower half stores and applies the latch
+ym2608	ym2608:register:0xA4..0xA7	agrees mame 3	ok	latch/store 152-163, word(0xa4,0,6,0xa0,0,8) (209), fnum = low 11 bits (357), block = bits 11-13 (372)
+ym2608	ym2608:register:0xA4..0xA7	agrees mame 5	ok	channel offsets 145-148 + ch_block_freq 0xa4 (209)
+ym2608	ym2608:register:0xA4..0xA7	agrees mame 8	ok	keycode = (F11,block)<<1 | table 0xfe80 indexed by F11..F8 (304-312): bit 7 and bits 9-15 give N3 as the document formula; used at 315, 338-339
+ym2608	ym2608:register:0xA8..0xAB	101	ok	same whole branch 147-150 (A3,A7,AB,AF); no official line of the entry speaks of AB (555, 562)
+ym2608	ym2608:register:0xA8..0xAB	agrees mame 1	ok	ops 2/10/6 take multi_block_freq 1/2/0 = A9/AA/A8 (287-295), default ch_block_freq (283): S1 A9, S3 A8, S2 AA, S4 A2 as the table
+ym2608	ym2608:register:0xAC..0xAF	agrees mame 1	ok	same lines; multi_block_freq word(0xac,0,6,0xa8,0,8) (206)
+ym2608	ym2608:register:0xAC..0xAF	agrees mame 2	ok	multi_freq() = byte(0x27,6,2) != 0 (199) gates multi_block_freq use (287-295): effect or CSM mode
+ym2608	ym2608:register:0xB0..0xB3	agrees mame 1	ok	channel offsets (145-148) + ch_feedback/ch_algorithm at 0xb0 (210-211)
+ym2608	ym2608:register:0xB0..0xB3	agrees mame 5	ok	store (173) + feedback byte(0xb0,3,3), algorithm byte(0xb0,0,3)
+ym2608	ym2608:register:0xB4..0xB7	101	ok	reset() lines 60-70: 0xc0 into 0xb4-0xb6 and 0x1b4-0x1b6 under IsOpnA, comment 'enable output on both channels'; no official line speaks of the reset value
+ym2608	ym2608:register:0xB4..0xB7	agrees mame 1	ok	channel offsets (145-148) + ch_output/am/pm accessors at 0xb4 (212-218)
+ym2608	ym2608:register:0xB4..0xB7	agrees mame 4	ok	store (173) + output bits 7,6, am_sens byte(0xb4,4,2), pm_sens byte(0xb4,0,3)
+ym2608	ym2608:register:0xB4..0xB7	agrees mame 8	ok	bit 7 gates output 0 and bit 6 output 1 (ymfm_fm.h 319-322, opn.h 213-214); output 0/1 as left/right is positional, not named in the lines
+ym2608	ym2608:register:0xFF	101	ok	result = 1 for address 0xff (1061-1066); the document gives no value, and the agrees of row 3 covers the same lines
+ym2608	ym2608:register:0xFF	agrees mame 2	ok	address < 0x10 returns m_ssg.read(addr&0x0f) (1056-1060), ssg.cpp 250, ssg.h 119 returns m_regdata[index]
+ym2608	ym2608:register:0xFF	agrees mame 3	ok	address 0xff returns result = 1 (1061-1066)
+ym2608	ym2608:register:0x100	101	over	'D0' is not in the cited lines (578-579 name resetflag()); the rest is shown by the whole if branch (true around: ymfm_adpcm.h:277)
+ym2608	ym2608:register:0x100	102	wrong	says  writes memory when D5 and D6 are set, but line 630 'if (m_regs.execute())' takes the branch first: with D7 set no write_ram happens (ymfm_adpcm.cpp:630-636); D5/D6 are also unmapped in the cited lines (true around: ymfm_adpcm.h:273-274)
+ym2608	ym2608:register:0x100	103	wrong	says synthesis starts when a /bin/zsh write has D7 set, but the execute() test sits in the else of 'if (m_regs.resetflag())' (ymfm_adpcm.cpp:578-593): with D0 set nothing starts; D7 mapping also uncited (true around: ymfm_adpcm.h:272)
+ym2608	ym2608:register:0x100	104	wrong	first half same as 103: start at the /bin/zsh write only when D0 is clear (ymfm_adpcm.cpp:578 vs 593); second half (630-635, clears ready only when record and external clear) is shown, D5/D6 mapping uncited (true around: ymfm_adpcm.h:273-274)
+ym2608	ym2608:register:0x100	agrees mame 1	agrees-no	effect lines are right (1216 bank 0x100, 1231-1248 route 0x100-0x10F to ADPCM-B and 0x110 to flag control) but A1 is never shown: the offset&3 dispatch is ymfm_opn.cpp:1266-1283, not cited
+ym2608	ym2608:register:0x100	agrees mame 4	ok	route (1231-1235), store m_regs.write (913), accessors execute 7, record 6, external 5, repeat 4, speaker 3, resetflag 0 (h 272-277)
+ym2608	ym2608:register:0x100	agrees mame 8	ok	repeat() reloads the start address at the end (516-518, latch_addresses h:374) and keeps playing; without it internal playing is cleared (498-499); D4 mapping comes from the row 4 verdict
+ym2608	ym2608:register:0x101	101	over	'D0' and 'D1' are not in the cited lines, which name rom_ram() and dram_8bit() (true around: ymfm_adpcm.h:282-283); the shift values 5/5/2 are shown
+ym2608	ym2608:register:0x101	102	over	'D2' is not in the lines (true around: ymfm_adpcm.h:281), and 'the cited lines start no conversion' is a negation no line shows (true around: dac_enable() is used only at ymfm_adpcm.cpp:611 and start_conversion() never, by grep)
+ym2608	ym2608:register:0x101	103	ok	pan_left bit 7, pan_right bit 6 (h 278-279); left adds to output 0, right to output 1 (cpp 543-546); differs from the document's D6=L, D7=R
+ym2608	ym2608:register:0x101	agrees mame 2	ok	route (1231-1235), store (913), accessors 278-283: pan_left 7, pan_right 6, start_conversion 3, dac_enable 2, dram_8bit 1, rom_ram 0
+ym2608	ym2608:register:0x102..0x103	agrees mame 1	ok	route, store (913), start() = reg 0x02 | reg 0x03 << 8 (h 284)
+ym2608	ym2608:register:0x102..0x103	agrees mame 5	agrees-no	shift 2 for non-ROM non-8-bit (661-668) is shown, but not that one step of m_curaddress is one byte, which is what makes 4 bytes: the +1 per step (ymfm_adpcm.cpp:704) and the byte read at request_data are not cited here
+ym2608	ym2608:register:0x102..0x103	agrees mame 7	ok	shift 5 for ROM and 8-bit DRAM (661-665), start << shift (h 374), end compared at the last byte of a unit (688-693), +1 per step (704)
+ym2608	ym2608:register:0x104..0x105	agrees mame 2	ok	route, store (913), end() = reg 0x04 | reg 0x05 << 8 (h 285), compared with the unit address (691-693)
+ym2608	ym2608:register:0x106..0x107	101	vs	the sentence shows no difference from row 1 (only that the prescale is named in a log line); the departure is that prescale() feeds nothing else and the rate comes from delta_n at //bin/zshA (true around: ymfm_adpcm.cpp:459, prescale() used only at 618)
+ym2608	ym2608:register:0x106..0x107	agrees mame 2	ok	route, store (913), prescale() = reg 0x06 | low 3 bits of reg 0x07 << 8 (h 286): 11 bits, N10-N8 in the high register
+ym2608	ym2608:register:0x108:read	101	over	'D7', 'D6' and 'D5' are not in the cited lines, which name execute(), record(), external() (true around: ymfm_adpcm.h:272-274); the condition and the 0 default are shown by the whole function
+ym2608	ym2608:register:0x108:write	101	over	'D5' and 'D6' are not in the cited lines (true around: ymfm_adpcm.h:273-274), and 'playing' is execute() (the D7 bit), not the playing status; the three branches are shown
+ym2608	ym2608:register:0x108:write	agrees mame 3	ok	append_buffer_byte puts the byte at bit 24-4n and consume_nibbles takes the top nibble first (h 377-390): high nibble first, then low

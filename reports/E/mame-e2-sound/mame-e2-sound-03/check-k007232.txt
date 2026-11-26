@@ -1,0 +1,15 @@
+k007232:register:0x00:write: rows 2, quotes 6, items 7, open 0, owed elsewhere 0, faults 0
+k007232:register:0x01:write: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+k007232:register:0x02:write: rows 2, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+k007232:register:0x03:write: rows 2, quotes 5, items 7, open 0, owed elsewhere 0, faults 0
+k007232:register:0x04:write: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+k007232:register:0x05:write: rows 3, quotes 11, items 28, open 0, owed elsewhere 3, faults 0
+k007232:register:0x06:write: rows 2, quotes 6, items 7, open 0, owed elsewhere 0, faults 0
+k007232:register:0x07:write: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+k007232:register:0x08:write: rows 2, quotes 5, items 8, open 0, owed elsewhere 0, faults 0
+k007232:register:0x09:write: rows 2, quotes 5, items 7, open 0, owed elsewhere 0, faults 0
+k007232:register:0x0A:write: rows 2, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+k007232:register:0x0B:write: rows 3, quotes 10, items 28, open 0, owed elsewhere 3, faults 0
+k007232:register:0x0C:write: rows 2, quotes 5, items 4, open 0, owed elsewhere 1, faults 0
+k007232:register:0x0D:write: rows 2, quotes 9, items 4, open 0, owed elsewhere 1, faults 0
+TOTAL entries 14, items 132, open 0, faults 0

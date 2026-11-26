@@ -1,0 +1,1 @@
+Ese aviso es solo el vigilante de fichero que dejé esperando al auditor; terminó después del informe y no cambia nada. La rebanada queda cerrada con lo ya reportado: diccionario `vga_xga` con `rows check --partial` en rc=0, 25 entradas escritas y 3 claves fusionadas.

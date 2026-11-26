@@ -1,0 +1,360 @@
+ide	ide:register:0x1F0	1	ok	datasheet 1045: A/N/0/0/0 with Data in the READ and WRITE columns.
+ide	ide:register:0x1F0	2	over	1091-1092 stop at 'the device data'; 'buffer and the host' and the read direction are 1093 and 2047-2048/2055-2056 (true around: datasheet:ATA-ATAPI-1.raw.txt:1093,2047-2048,2055-2056).
+ide	ide:register:0x1F0	3	over	1092 alone stops at 'the device data'; the host and the write direction are 1093 and 2095 (true around: datasheet:ATA-ATAPI-1.raw.txt:1093,2095).
+ide	ide:register:0x1F0	4	ok	1093-1095: sector information on Format Track, and transfers PIO or DMA.
+ide	ide:register:0x1F0	5	ok	9434-9435 and 9505-9508: with !enable_pio32 and iolen==4 the access is split into two 16-bit ones.
+ide	ide:register:0x1F0	6	ok	9436-9437 returns ~0ul and 9510-9511 returns without storing (ignore_pio32).
+ide	ide:register:0x1F0	7	over	9523-9525 drop the same-drive drive/head write silently, with no LOG; the clause 'that keeps the same drive' reads as including it in 'dropped and logged', while 9527-9529 reserve the LOG for the others.
+ide	ide:register:0x1F0	unfollowed dosbox-x 2	ok	9457 calls dev->data_read, an engine callee whose body is not followed.
+ide	ide:register:0x1F0	unfollowed dosbox-x 3	ok	9568 calls dev->data_write, an engine callee whose body is not followed.
+ide	ide:register:0x1F0	closed structure 9429-9431	ok	the ide==NULL guard of ide_baseio_r.
+ide	ide:register:0x1F0	closed structure 9500-9502	ok	the ide==NULL guard of ide_baseio_w.
+ide	ide:register:0x1F0	closed parent 9549-9563	ok	the ports 1-5 loop is held by ide:register:0x1F1's structure closure of the same lines.
+ide	ide:register:0x1F0	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F0	closed decode 9566	ok	switch (port) of the write handler.
+ide	ide:register:0x1F1	1	ok	datasheet 1046: A/N/0/0/1 with Error register read and Features write.
+ide	ide:register:0x1F1	2	ok	1155-1160: status from the last command or a Diagnostic Code, after power on, reset or EDD.
+ide	ide:register:0x1F1	3	ok	1161-1165: BBK UNC MC IDNF MCR ABRT TK0NF AMNF as bits 7-0.
+ide	ide:register:0x1F1	4	ok	1166-1171: BBK, UNC and MC as the sentence states.
+ide	ide:register:0x1F1	5	ok	1172-1179: IDNF not found; MCR latch pressed, needing an eject action.
+ide	ide:register:0x1F1	6	ok	1174-1175: ABRT for a drive status error or an invalid command code.
+ide	ide:register:0x1F1	7	ok	1180-1183: TK0NF during Recalibrate; AMNF after the correct ID field.
+ide	ide:register:0x1F1	8	ok	1184-1188: command specific, enables and disables features, may be ignored by some drives.
+ide	ide:register:0x1F1	9	ok	1185-1186 and the Features write column of 1046: the register is written with a command-specific value.
+ide	ide:register:0x1F1	10	ok	1189-1191: some hosts set a recommended Write Precompensation Cylinder value.
+ide	ide:register:0x1F1	11	over	9461 only tests ide->hob and returns hob_feature; that hob_feature holds the previous contents is 9556 and the flag comes from 0x3F6 bit 7 at 9375 (true around: dosbox-x:src/hardware/ide.cpp:9459,9556,9375).
+ide	ide:register:0x1F1	12	ok	9549-9560: loop over both devices, hob_feature = old feature then feature = val.
+ide	ide:register:0x1F1	agrees dosbox-x 2	agrees-no	9461 only hands out feature; the Diagnostic Code after EDD is stored at 6374 (feature=0x01), failures at 6380 (feature=err) and 1206 (ATAPI sense), closed unseen and not cited.
+ide	ide:register:0x1F1	agrees dosbox-x 9	ok	9556 stores the written value into feature on each writable, non-busy device.
+ide	ide:register:0x1F1	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F1	closed structure 9549-9563	ok	the ports 1-5 loop shared by every register of the block.
+ide	ide:register:0x1F1	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F1	closed unseen 1206	ok	unseen: 1206 writes feature (ATAPI fail sense), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 1219	ok	unseen: 1219 writes feature (ATAPI done), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 1235	ok	unseen: 1235 writes feature (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 2012	ok	unseen: 2012 writes feature (clear), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 3262	ok	unseen: 3262 writes feature (reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 3316	ok	unseen: 3316 writes feature (identify/signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 3693	ok	unseen: 3693 writes feature (command setup), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 5488	ok	unseen: 5488 writes feature (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 5659	ok	unseen: 5659 writes feature (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6347	ok	unseen: 6347 writes feature (device reset clears hob_feature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6346	ok	unseen: 6346 writes feature (device reset clears feature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6374	ok	unseen: 6374 writes feature (EXECUTE DEVICE DIAGNOSTIC), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6380	ok	unseen: 6380 writes feature (abort_with_error), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6402	ok	unseen: 6402 writes feature (diagnostic), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6435	ok	unseen: 6435 writes feature (ABRT), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6517	ok	unseen: 6517 writes feature (ABRT), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 6971	ok	unseen: 6971 writes feature (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 8249	ok	unseen: 8249 writes feature (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 8899	ok	unseen: 8899 writes feature (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 9598	ok	unseen: 9598 writes feature (EXECUTE DEVICE DIAGNOSTIC in the command write), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 9148	ok	unseen: 9148 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 9375	ok	unseen: 9375 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F1	closed unseen 9545	ok	unseen: 9545 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	1	ok	datasheet 1047: A/N/0/1/0 with Sector count in both columns.
+ide	ide:register:0x1F2	2	ok	1192-1198: sectors requested, zero means 256, zero at completion means success else the sectors left.
+ide	ide:register:0x1F2	4	ok	1199-1200: may be defined otherwise on Initialize Drive Parameters, Format Track or Write Same.
+ide	ide:register:0x1F2	3	ok	1193-1194 and the Sector count write column of 1047: the number of sectors to transfer is written.
+ide	ide:register:0x1F2	6	over	9464 only picks hob_count under ide->hob; that hob_count holds the previous count is 9557 and the flag comes from 0x3F6 bit 7 at 9375 (true around: dosbox-x:src/hardware/ide.cpp:9459,9557,9375).
+ide	ide:register:0x1F2	7	ok	9549-9560: loop over both devices, hob_count = old count then count = val.
+ide	ide:register:0x1F2	agrees dosbox-x 2	agrees-no	9464 only hands out count; zero meaning 256 is 2944-2945 and the completion values (zero on success, remaining on error) are 3147-3150 and 3011, closed unseen and not cited.
+ide	ide:register:0x1F2	agrees dosbox-x 3	ok	9557 stores the written value into count on each writable, non-busy device.
+ide	ide:register:0x1F2	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F2	closed structure 9549-9563	ok	the ports 1-5 loop shared by every register of the block.
+ide	ide:register:0x1F2	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F2	closed unseen 1204	ok	unseen: 1204 writes count (ATAPI fail), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 1217	ok	unseen: 1217 writes count (ATAPI done), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 1236	ok	unseen: 1236 writes count (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 2013	ok	unseen: 2013 writes count (ATAPI data out), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 2529	ok	unseen: 2529 writes count (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 2586	ok	unseen: 2586 writes count (packet command), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 2633	ok	unseen: 2633 writes count (packet command), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3012	ok	unseen: 3012 writes count (sector_error, remaining count), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3011	ok	unseen: 3011 writes count (sector_error, remaining count), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3073	ok	unseen: 3073 writes count (verify completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3072	ok	unseen: 3072 writes count (verify completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3150	ok	unseen: 3150 writes count (transfer completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3149	ok	unseen: 3149 writes count (transfer completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3213	ok	unseen: 3213 writes count (transfer completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3212	ok	unseen: 3212 writes count (transfer completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3314	ok	unseen: 3314 writes count (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3694	ok	unseen: 3694 writes count (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 3978	ok	unseen: 3978 writes count (packet), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 5489	ok	unseen: 5489 writes count (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 5660	ok	unseen: 5660 writes count (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 5829	ok	unseen: 5829 writes count (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6347	ok	unseen: 6347 writes count (device reset clears hob_count), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6346	ok	unseen: 6346 writes count (device reset clears count), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6360	ok	unseen: 6360 writes count (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6516	ok	unseen: 6516 writes count (packet), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6972	ok	unseen: 6972 writes count (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 6991	ok	unseen: 6991 writes count (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 7562	ok	unseen: 7562 writes count (ATAPI completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 7626	ok	unseen: 7626 writes count (ecc/ATAPI length), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 8052	ok	unseen: 8052 writes count (ATAPI completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 8235	ok	unseen: 8235 writes count (queued transfer), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 8261	ok	unseen: 8261 writes count (queued completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 8253	ok	unseen: 8253 writes count (queued completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 8899	ok	unseen: 8899 writes count (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 9148	ok	unseen: 9148 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 9375	ok	unseen: 9375 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F2	closed unseen 9545	ok	unseen: 9545 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	1	ok	datasheet 1048-1049: A/N/0/1/1 Sector number, and LBA bits 0-7.
+ide	ide:register:0x1F3	2	ok	1201-1206: starting sector number 1..sectors per track, or LBA bits 0-7, updated at the end.
+ide	ide:register:0x1F3	3	ok	1205-1206: updated at the end of the command to the current LBA bits 0-7.
+ide	ide:register:0x1F3	4	ok	1207-1208: the command descriptions give the contents at completion.
+ide	ide:register:0x1F3	5	ok	1202-1205 and the Sector number write column of 1048: the starting number or LBA bits 0-7 are written.
+ide	ide:register:0x1F3	6	over	9467 only picks hob_lba[0] under ide->hob; that hob_lba[0] holds the previous byte is 9558 and the flag comes from 0x3F6 bit 7 at 9375 (true around: dosbox-x:src/hardware/ide.cpp:9459,9558,9375).
+ide	ide:register:0x1F3	7	ok	9549-9560: loop over both devices, hob_lba[0] = old lba[0] then lba[0] = val.
+ide	ide:register:0x1F3	agrees dosbox-x 2	agrees-no	9467 only hands out lba[0]; the sector number as 1..sectors per track and the LBA bits 0-7 mapping are 2956 and 2987 (CHS) and 2980 (LBA), closed unseen and not cited.
+ide	ide:register:0x1F3	agrees dosbox-x 5	ok	9558 stores the written value into lba[0] on each writable, non-busy device.
+ide	ide:register:0x1F3	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F3	closed structure 9549-9563	ok	the ports 1-5 loop shared by every register of the block.
+ide	ide:register:0x1F3	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F3	closed unseen 2530	ok	unseen: 2530 writes lba[0] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 2975	ok	unseen: 2975 writes lba[0] (update_address_registers, LBA48), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 2972	ok	unseen: 2972 writes lba[0] (update_address_registers), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 3273	ok	unseen: 3273 writes lba[0] (reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 3315	ok	unseen: 3315 writes lba[0] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 5490	ok	unseen: 5490 writes lba[0] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 5661	ok	unseen: 5661 writes lba[0] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 6347	ok	unseen: 6347 writes lba[0] (device reset clears hob_lba[0]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 6346	ok	unseen: 6346 writes lba[0] (device reset clears lba[0]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 6361	ok	unseen: 6361 writes lba[0] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 6525	ok	unseen: 6525 writes lba[0] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 7627	ok	unseen: 7627 writes lba[0] (ecc/length), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 8899	ok	unseen: 8899 writes lba[0] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 9148	ok	unseen: 9148 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 9375	ok	unseen: 9375 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F3	closed unseen 9545	ok	unseen: 9545 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	1	ok	datasheet 1050-1051: A/N/1/0/0 Cylinder low, and LBA bits 8-15.
+ide	ide:register:0x1F4	2	ok	1085-1089: low order 8 bits of the starting cylinder address, or LBA bits 8-15.
+ide	ide:register:0x1F4	3	ok	1087-1090: updated at the end to the current cylinder number or LBA bits 8-15.
+ide	ide:register:0x1F4	4	ok	1085-1089 and the Cylinder low write column of 1050: the low cylinder bits or LBA bits 8-15 are written.
+ide	ide:register:0x1F4	5	over	9470 only picks hob_lba[1] under ide->hob; that hob_lba[1] holds the previous byte is 9559 and the flag comes from 0x3F6 bit 7 at 9375 (true around: dosbox-x:src/hardware/ide.cpp:9459,9559,9375).
+ide	ide:register:0x1F4	6	ok	9549-9560: loop over both devices, hob_lba[1] = old lba[1] then lba[1] = val.
+ide	ide:register:0x1F4	agrees dosbox-x 2	agrees-no	9470 only hands out lba[1]; the low cylinder byte and its LBA bits 8-15 mapping are 2988 (CHS) and 2981 (LBA), closed unseen and not cited.
+ide	ide:register:0x1F4	agrees dosbox-x 4	ok	9559 stores the written value into lba[1] on each writable, non-busy device.
+ide	ide:register:0x1F4	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F4	closed structure 9549-9563	ok	the ports 1-5 loop shared by every register of the block.
+ide	ide:register:0x1F4	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F4	closed unseen 1211	ok	unseen: 1211 writes lba[1] (ATAPI reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 1222	ok	unseen: 1222 writes lba[1] (ATAPI done), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 1241	ok	unseen: 1241 writes lba[1] (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 2007	ok	unseen: 2007 writes lba[1] (ATAPI setup), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 2531	ok	unseen: 2531 writes lba[1] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 2976	ok	unseen: 2976 writes lba[1] (update_address_registers, LBA48), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 2973	ok	unseen: 2973 writes lba[1] (update_address_registers), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 3274	ok	unseen: 3274 writes lba[1] (reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 3317	ok	unseen: 3317 writes lba[1] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 3691	ok	unseen: 3691 writes lba[1] (ATAPI data out), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 5491	ok	unseen: 5491 writes lba[1] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 5662	ok	unseen: 5662 writes lba[1] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 6347	ok	unseen: 6347 writes lba[1] (device reset clears hob_lba[1]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 6346	ok	unseen: 6346 writes lba[1] (device reset clears lba[1]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 6362	ok	unseen: 6362 writes lba[1] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 6525	ok	unseen: 6525 writes lba[1] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 7628	ok	unseen: 7628 writes lba[1] (ATAPI), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 8349	ok	unseen: 8349 writes lba[1] (ATAPI), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 8900	ok	unseen: 8900 writes lba[1] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 9148	ok	unseen: 9148 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 9375	ok	unseen: 9375 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F4	closed unseen 9545	ok	unseen: 9545 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	1	ok	datasheet 1052-1053: A/N/1/0/1 Cylinder high, and LBA bits 16-23.
+ide	ide:register:0x1F5	2	ok	1075-1079: high order bits of the starting cylinder address, updated at the end.
+ide	ide:register:0x1F5	3	ok	1080-1081: LBA bits 16-23, updated at the end.
+ide	ide:register:0x1F5	4	ok	1082-1084: before this standard only the lower 2 bits were valid, 1024 cylinders.
+ide	ide:register:0x1F5	5	ok	1076-1079: the most significant bits shall be loaded into the cylinder high register.
+ide	ide:register:0x1F5	6	over	9473 only picks hob_lba[2] under ide->hob; that hob_lba[2] holds the previous byte is 9560 and the flag comes from 0x3F6 bit 7 at 9375 (true around: dosbox-x:src/hardware/ide.cpp:9459,9560,9375).
+ide	ide:register:0x1F5	7	ok	9549-9560: loop over both devices, hob_lba[2] = old lba[2] then lba[2] = val.
+ide	ide:register:0x1F5	agrees dosbox-x 2	agrees-no	9473 only hands out lba[2]; the high cylinder byte and its LBA bits 16-23 mapping are 2989 (CHS) and 2982 (LBA), closed unseen and not cited.
+ide	ide:register:0x1F5	agrees dosbox-x 5	ok	9560 stores the written value into lba[2] on each writable, non-busy device.
+ide	ide:register:0x1F5	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F5	closed structure 9549-9563	ok	the ports 1-5 loop shared by every register of the block.
+ide	ide:register:0x1F5	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F5	closed unseen 1211	ok	unseen: 1211 writes lba[2] (ATAPI reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 1222	ok	unseen: 1222 writes lba[2] (ATAPI done), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 1240	ok	unseen: 1240 writes lba[2] (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 2006	ok	unseen: 2006 writes lba[2] (ATAPI setup), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 2532	ok	unseen: 2532 writes lba[2] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 2977	ok	unseen: 2977 writes lba[2] (update_address_registers, LBA48), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 2974	ok	unseen: 2974 writes lba[2] (update_address_registers), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 3274	ok	unseen: 3274 writes lba[2] (reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 3318	ok	unseen: 3318 writes lba[2] (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 3690	ok	unseen: 3690 writes lba[2] (ATAPI data out), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 5492	ok	unseen: 5492 writes lba[2] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 5663	ok	unseen: 5663 writes lba[2] (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 6347	ok	unseen: 6347 writes lba[2] (device reset clears hob_lba[2]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 6346	ok	unseen: 6346 writes lba[2] (device reset clears lba[2]), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 6363	ok	unseen: 6363 writes lba[2] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 6525	ok	unseen: 6525 writes lba[2] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 7628	ok	unseen: 7628 writes lba[2] (ATAPI), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 8349	ok	unseen: 8349 writes lba[2] (ATAPI), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 8900	ok	unseen: 8900 writes lba[2] (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 9148	ok	unseen: 9148 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 9375	ok	unseen: 9375 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F5	closed unseen 9545	ok	unseen: 9545 writes the controller hob flag (set by the control path), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	1	ok	datasheet 1054-1055: A/N/1/1/0 Drive/head, and LBA bits 24-27.
+ide	ide:register:0x1F6	2	ok	987-994: commands in parallel to both drives, only the selected executes except Execute Diagnostics.
+ide	ide:register:0x1F6	3	ok	995-1000: selected by DRV and by a jumper or switch designating Drive 0 or 1.
+ide	ide:register:0x1F6	4	ok	1001-1005: earlier jumpers showed Drive 1 presence; selection is DRV, the jumper or CSEL.
+ide	ide:register:0x1F6	5	ok	1006-1010: CHS or LBA command by command, LBA selected in the Drive/Head register.
+ide	ide:register:0x1F6	6	ok	1133-1141: 1 L 1 DRV HS3 HS2 HS1 HS0, and the register holds the drive and head numbers.
+ide	ide:register:0x1F6	7	ok	1142-1143: L=0 CHS, L=1 LBA.
+ide	ide:register:0x1F6	8	ok	1144-1145: DRV=0 Drive 0, DRV=1 Drive 1.
+ide	ide:register:0x1F6	9	ok	1146-1153: HS is the head with L=0, LBA bits 24-27 with L=1, updated at completion.
+ide	ide:register:0x1F6	10	ok	1134-1136: the register contains the drive and head numbers.
+ide	ide:register:0x1F6	11	ok	1134-1136 and 1142-1145: the drive and head numbers, the L mode and the DRV select.
+ide	ide:register:0x1F6	12	ok	9570-9581: on a DRV change dev->deselect then the pointer switches and the new drive is selected.
+ide	ide:register:0x1F6	13	ok	9583-9587: the other device stores drivehead when non-NULL, writable and not busy.
+ide	ide:register:0x1F6	agrees dosbox-x 10	ok	9476 returns dev->drivehead, the register the row names.
+ide	ide:register:0x1F6	agrees dosbox-x 11	agrees-no	9570-9581 only call dev->select, an engine callee; the selected device's store is its body at 9117 (drivehead = ndh when allow_writing), closed unseen and not cited; 9586 stores the other device only.
+ide	ide:register:0x1F6	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F6	closed parent 9549-9563	ok	the ports 1-5 loop is held by ide:register:0x1F1's structure closure of the same lines.
+ide	ide:register:0x1F6	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F6	closed decode 9566	ok	switch (port) of the write handler.
+ide	ide:register:0x1F6	closed unseen 2533	ok	unseen: 2533 writes drivehead (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 2983	ok	unseen: 2983 writes drivehead (update_address_registers, LBA), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 3272	ok	unseen: 3272 writes drivehead (reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 5493	ok	unseen: 5493 writes drivehead (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 5664	ok	unseen: 5664 writes drivehead (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 6346	ok	unseen: 6346 writes drivehead (device reset clears drivehead), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 6364	ok	unseen: 6364 writes drivehead (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 6547	ok	unseen: 6547 writes drivehead (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 8898	ok	unseen: 8898 writes drivehead (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F6	closed unseen 9117	ok	unseen: 9117 writes drivehead (IDEDevice::select, the selected drive's store), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	1	ok	datasheet 1056: A/N/1/1/1 Status read and Command write.
+ide	ide:register:0x1F7	2	over	the acknowledge clause is lost in the OCR of 1213 ('it is considered to'); 1062-1063 carry the acknowledge the status read implies and 1214 the clear (true around: datasheet:ATA-ATAPI-1.raw.txt:1062-1063).
+ide	ide:register:0x1F7	3	ok	1220: BSY DRDY DWF DSC DRQ CORR IDX ERR as bits 7-0.
+ide	ide:register:0x1F7	4	ok	1224-1227: BSY set while the drive has the command blocks; a read of any then returns the status.
+ide	ide:register:0x1F7	5	ok	1230-1241: set after reset, after the listed commands, and during a data transfer.
+ide	ide:register:0x1F7	6	ok	1242-1247: ready to respond; cleared at power on until ready.
+ide	ide:register:0x1F7	7	ok	1248-1251: current write fault, unchanged until the status register is read.
+ide	ide:register:0x1F7	8	ok	1252-1255: heads settled, unchanged until the status register is read.
+ide	ide:register:0x1F7	9	ok	1256-1257: ready to transfer a word or byte.
+ide	ide:register:0x1F7	10	ok	1258-1260: corrected error, does not terminate the transfer.
+ide	ide:register:0x1F7	11	ok	1261: set once per disk revolution.
+ide	ide:register:0x1F7	12	over	'the cause in the error register' completes on 1263 ('information regarding the cause of the error'); 1262 alone stops at 'have additional' (true around: datasheet:ATA-ATAPI-1.raw.txt:1263).
+ide	ide:register:0x1F7	13	ok	1215-1216: Drive 0 clears the Drive 1 status register to 00h.
+ide	ide:register:0x1F7	14	ok	1070-1074: the command code; execution begins immediately after the register is written.
+ide	ide:register:0x1F7	15	ok	1071-1072: the command code written to the register.
+ide	ide:register:0x1F7	16	ok	1222-1223: before this standard DRDY and DSC were unlatched real time signals.
+ide	ide:register:0x1F7	17	over	the quoted 1228-1229 are the parenthetical; 'this bit is set by the drive' is 1227, not quoted (true around: datasheet:ATA-ATAPI-1.raw.txt:1227).
+ide	ide:register:0x1F7	19	ok	9478-9485: lower_irq only when dev and not busy, then the status is returned; a conditional clear is a differs from row 2's unconditional one.
+ide	ide:register:0x1F7	18	vs	official lines 987-994 (ide:register:0x1F6 row 2) speak of Execute Diagnostics executed by both drives, so the note is not extra; it should be differs/absent naming that row.
+ide	ide:register:0x1F7	unfollowed dosbox-x 15	ok	9606 calls dev->writecommand, an engine callee whose body is not followed.
+ide	ide:register:0x1F7	closed preamble 9429-9431	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9429-9431), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9434-9435	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9434-9435), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9436-9437	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9436-9437), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9500-9502	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9500-9502), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9505-9508	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9505-9508), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9510-9511	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9510-9511), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed preamble 9521-9529	ok	a guard or dispatch shared by every port of ide_baseio_r/w (9521-9529), held by ide:register:0x1F0.
+ide	ide:register:0x1F7	closed parent 9549-9563	ok	the ports 1-5 loop is held by ide:register:0x1F1's structure closure of the same lines.
+ide	ide:register:0x1F7	closed decode 9455	ok	switch (port) of the read handler.
+ide	ide:register:0x1F7	closed decode 9566	ok	switch (port) of the write handler.
+ide	ide:register:0x1F7	closed unseen 1207	ok	unseen: 1207 writes status (ATAPI fail), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 1220	ok	unseen: 1220 writes status (ATAPI done), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 1238	ok	unseen: 1238 writes status (ATAPI data in), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 2015	ok	unseen: 2015 writes status (ATAPI data out), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 2588	ok	unseen: 2588 writes status (packet), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 2619	ok	unseen: 2619 writes status (packet completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3075	ok	unseen: 3075 writes status (verify completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3153	ok	unseen: 3153 writes status (transfer completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3169	ok	unseen: 3169 writes status (transfer), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3311	ok	unseen: 3311 writes status (identify), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3696	ok	unseen: 3696 writes status (ATAPI data out), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 3980	ok	unseen: 3980 writes status (packet), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 5494	ok	unseen: 5494 writes status (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 5665	ok	unseen: 5665 writes status (WDCTRL test hack), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 5828	ok	unseen: 5828 writes status (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6348	ok	unseen: 6348 writes status (device reset), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6375	ok	unseen: 6375 writes status (EXECUTE DEVICE DIAGNOSTIC), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6386	ok	unseen: 6386 writes status (host reset complete), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6408	ok	unseen: 6408 writes status (faked), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6424	ok	unseen: 6424 writes status (error completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6436	ok	unseen: 6436 writes status (ABRT), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6444	ok	unseen: 6444 writes status (command completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6537	ok	unseen: 6537 writes status (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6782	ok	unseen: 6782 writes status (ATAPI), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6791	ok	unseen: 6791 writes status (ATAPI busy), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6802	ok	unseen: 6802 writes status (ATAPI data), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6815	ok	unseen: 6815 writes status (ATAPI busy), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 6989	ok	unseen: 6989 writes status (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 7186	ok	unseen: 7186 writes status (register snapshot), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 7500	ok	unseen: 7500 writes status (ATAPI busy), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 8227	ok	unseen: 8227 writes status (queued bug), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 8250	ok	unseen: 8250 writes status (queued completion), outside this register's region; the register only hands it out.
+ide	ide:register:0x1F7	closed unseen 8897	ok	unseen: 8897 writes status (signature), outside this register's region; the register only hands it out.
+ide	ide:register:0x3F6	1	ok	datasheet 1040: CS3FX- A, 110, Alternate status read and Device control write.
+ide	ide:register:0x3F6	2	ok	1060-1063: the same information as the status register, without the interrupt acknowledge or clear.
+ide	ide:register:0x3F6	3	ok	1096-1101: x x x x 1 SRST nIEN 0.
+ide	ide:register:0x3F6	4	ok	1102-1105: SRST holds the drive reset, resets both drives, Drive 1 need not do DASP-.
+ide	ide:register:0x3F6	5	ok	1106-1109: nIEN=0 enables INTRQ when selected; nIEN=1 or unselected is high impedance.
+ide	ide:register:0x3F6	6	ok	1102-1109: SRST resets and nIEN enables or disables the interrupt.
+ide	ide:register:0x3F6	7	ok	9373-9379: interrupt_enable from val&2, hob from val&0x80, then the IRQ is checked.
+ide	ide:register:0x3F6	9	ok	9416 returns 0x00 when dev is NULL.
+ide	ide:register:0x3F6	agrees dosbox-x 2	ok	9415-9416 return dev->status and the body has no interrupt clear; the comment at 9415 states it.
+ide	ide:register:0x3F6	agrees dosbox-x 6	ok	9374 stores interrupt_enable from bit 1 and 9381-9389 call host_reset_begin/complete from bit 2 (callees marked writes).
+ide	ide:register:0x3F7	1	ok	datasheet 1041: CS3FX- A, 111, Drive address read and Not used write.
+ide	ide:register:0x3F7	2	ok	1110-1117: inverted drive and head select addresses; HiZ nWTG nHS3..nHS0 nDS1 nDS0.
+ide	ide:register:0x3F7	3	ok	1118: HiZ shall always be in a high impedance state.
+ide	ide:register:0x3F7	4	ok	1119-1120: nWTG is 0 while writing to the disk drive.
+ide	ide:register:0x3F7	5	ok	1121-1124: the one's complement of the selected head's address.
+ide	ide:register:0x3F7	6	ok	1125-1128: nDS1 and nDS0 are 0 when that drive is selected and active.
+ide	ide:register:0x3F7	7	over	'embedded controllers' needs 1133 ('controller.'), the quote 1129-1132 stopping at 'embedded' (true around: datasheet:ATA-ATAPI-1.raw.txt:1133).
+ide	ide:register:0x3F7	8	ok	9417-9419: bit 7 set, one select bit cleared per drive, head bits inverted or 0x3C with no device, a differs from row 2's HiZ/one's complement description.
+ide	ide:register:0x430	1	over	9334-9335 only return pc98_ide_select; that the latch is one bit is the mask in IDE_PC98_Select at 9304 (true around: dosbox-x:src/hardware/ide.cpp:9303-9305).
+ide	ide:register:0x430	2	ok	9334-9335 return the latch; 5891-5894 pick idecontroller[pc98_ide_select].
+ide	ide:register:0x430	3	ok	9313-9315: the case body is a comment and a break, a whole empty case.
+ide	ide:register:0x430	closed decode 9312	ok	switch (port & 7) of the PC-98 write handler.
+ide	ide:register:0x430	closed decode 9333	ok	switch (port & 7) of the PC-98 read handler.
+ide	ide:register:0x430	closed unseen 9305	ok	the latch is written by IDE_PC98_Select, outside this handler; the port only hands it out.
+ide	ide:register:0x432	1	ok	9336-9337 return the latch; 9316-9323 latch bit 0 when bit 7 is clear and do nothing when set.
+ide	ide:register:0x432	2	ok	9336-9337 return pc98_ide_select.
+ide	ide:register:0x432	3	ok	9316-9323: IDE_PC98_Select(val & 1) when bit 7 is clear; the empty branch at 9317-9319 carries the 'test write?' comment.
+ide	ide:register:0x432	4	ok	9303-9306: IDE_PC98_Select masks with 1 and stores into pc98_ide_select.
+ide	ide:register:0x432	closed decode 9312	ok	switch (port & 7) of the PC-98 write handler.
+ide	ide:register:0x432	closed decode 9333	ok	switch (port & 7) of the PC-98 read handler.
+ide	ide:register:0x435	1	ok	9338-9347 build the bitmask; 9324-9326 are an empty case body.
+ide	ide:register:0x435	2	ok	9338-9347: bf = ~0, bit 0 cleared for controller 0, bit 1 for controller 1.
+ide	ide:register:0x435	3	ok	9324-9326: the case body is a comment and a break, a whole empty case.
+ide	ide:register:0x435	closed decode 9312	ok	switch (port & 7) of the PC-98 write handler.
+ide	ide:register:0x435	closed decode 9333	ok	switch (port & 7) of the PC-98 read handler.

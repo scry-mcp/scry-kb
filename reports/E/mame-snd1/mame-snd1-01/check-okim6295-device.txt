@@ -1,0 +1,3 @@
+okim6295:device:okim6295: rows 21, quotes 35, items 134, open 0, owed elsewhere 5, faults 0
+official: official lines 89, owned by an entry 89, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 134, open 0, faults 0

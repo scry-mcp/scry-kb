@@ -1,0 +1,122 @@
+es5505	es5505:register:0x00..0x01:write	1	ok	datasheet:ES5505.raw.txt:145-147 A3-A0 and the page register direct a voice's registers
+es5505	es5505:register:0x00..0x01:write	1a	ok	datasheet:ES5505.raw.txt:148-149 abbreviation interchangeable
+es5505	es5505:register:0x00..0x01:write	2	ok	datasheet:ES5505.raw.txt:147-148 all bits written to and read from
+es5505	es5505:register:0x00..0x01:write	3	ok	datasheet:ES5505.raw.txt:147-148 the same line, read back
+es5505	es5505:register:0x00..0x01:write	4	ok	datasheet:ES5505.raw.txt:150-152 CR, eight bit, directs aspects of the chip
+es5505	es5505:register:0x00..0x01:write	5	ok	datasheet:ES5505.raw.txt:153-156 LP4,LP3 define the four filter modes
+es5505	es5505:register:0x00..0x01:write	6	ok	datasheet:ES5505.raw.txt:163-166 0 0 HP/K2 HP/K2
+es5505	es5505:register:0x00..0x01:write	6a	ok	datasheet:ES5505.raw.txt:167-168 0 1 HP/K2 LP/K1; 1 0 LP/K2 LP/K2
+es5505	es5505:register:0x00..0x01:write	6b	ok	datasheet:ES5505.raw.txt:169 1 1 LP/K2 LP/K1
+es5505	es5505:register:0x00..0x01:write	7	ok	datasheet:ES5505.raw.txt:170-173 poles one and two low pass with K1
+es5505	es5505:register:0x00..0x01:write	8	ok	datasheet:ES5505.raw.txt:156,174-176 CA1,CA0; 2 bit channel assign, four serial channels
+es5505	es5505:register:0x00..0x01:write	8a	ok	datasheet:ES5505.raw.txt:176-177 channel 0 to the PWM outputs
+es5505	es5505:register:0x00..0x01:write	9	ok	datasheet:ES5505.raw.txt:178-180 IRQ a status flag of requested service
+es5505	es5505:register:0x00..0x01:write	10	ok	datasheet:ES5505.raw.txt:181-186 DIR zero forward, one decrement, BLE toggles
+es5505	es5505:register:0x00..0x01:write	11	ok	datasheet:ES5505.raw.txt:187 IRQE enables the interrupt
+es5505	es5505:register:0x00..0x01:write	12	ok	datasheet:ES5505.raw.txt:188 BLE and LPE both one
+es5505	es5505:register:0x00..0x01:write	13	ok	datasheet:ES5505.raw.txt:189-194 LPE, DIR reverses start and stop, BLE ignored
+es5505	es5505:register:0x00..0x01:write	14	ok	datasheet:ES5505.raw.txt:195-197 BS on the BS pin, two 1Mword banks
+es5505	es5505:register:0x00..0x01:write	15	ok	datasheet:ES5505.raw.txt:198-203 STOPI stops the address ALU
+es5505	es5505:register:0x00..0x01:write	16	ok	datasheet:ES5505.raw.txt:204-208 STOPO, both zero for the voice to run
+es5505	es5505:register:0x00..0x01:write	17	ok	datasheet:ES5505.raw.txt:209-211 FC defines the rate the ALU steps
+es5505	es5505:register:0x00..0x01:write	18	ok	datasheet:ES5505.raw.txt:210-213 15 bit word, left justified, 6 plus 9
+es5505	es5505:register:0x00..0x01:write	19	ok	datasheet:ES5505.raw.txt:260-267 six 16 bit filter storage registers
+es5505	es5505:register:0x00..0x01:write	20	ok	datasheet:ES5505.raw.txt:268-270 Reg 1, sixteen bit, final stage to the converter
+es5505	es5505:register:0x00..0x01:write	21	ok	datasheet:ES5505.raw.txt:289-292 pages 64-128, channel and mode registers, MSB of page
+es5505	es5505:register:0x00..0x01:write	22	ok	datasheet:ES5505.raw.txt:293-296 CH0 L/R volume products, serial port 0 and PWM
+es5505	es5505:register:0x00..0x01:write	23	ok	datasheet:ES5505.raw.txt:296-297 written when the TEST bit is set
+es5505	es5505:register:0x00..0x01:write	24	ok	datasheet:ES5505.raw.txt:296-297 can not be read
+es5505	es5505:register:0x00..0x01:write	23a	ok	mame:src/devices/sound/es5506.cpp:1806-1814 the eight channel cases share a bare break
+es5505	es5505:register:0x00..0x01:write	26	ok	mame:src/devices/sound/es5506.cpp:1713-1721 case 0x00 // CR writes voice->control; no line describes a location 0 of pages 32-63
+es5505	es5505:register:0x00..0x01:write	25	vs	mame:src/devices/sound/es5506.cpp:1577,1884 show it, but datasheet:ES5505.raw.txt:147-148 and 150-152 speak of these bits (every bit read and written; eight bit register): forcing bits 15-12 departs, so it is differs on row 2 or 4, not extra
+es5505	es5505:register:0x00..0x01:write	agrees mame 2	agrees-no	mame:src/devices/sound/es5506.cpp:1577-1588,1713-1718 write the control register only, bits 0-7 and 8-11, and 1577 forces bits 15-12; a row of every bit of every voice register is not done by them
+es5505	es5505:register:0x00..0x01:write	agrees mame 18	ok	mame:src/devices/sound/es5506.cpp:1593-1597 fifteen bits at 15-1, bit 0 untouched
+es5505	es5505:register:0x00..0x01:write	agrees mame 20	ok	mame:src/devices/sound/es5506.cpp:1723-1727 full sixteen-bit store to o4n1
+es5505	es5505:register:0x02..0x03:write	1	ok	datasheet:ES5505.raw.txt:214-217 24 bit, reg 2 upper 13, reg 3 lower 11
+es5505	es5505:register:0x02..0x03:write	2	ok	datasheet:ES5505.raw.txt:217-218 upper 13 right justified
+es5505	es5505:register:0x02..0x03:write	3	ok	datasheet:ES5505.raw.txt:218 lower 11 left justified
+es5505	es5505:register:0x02..0x03:write	4	ok	datasheet:ES5505.raw.txt:219-223 jump at loop end, 20 bit integer and 4 bit nibble
+es5505	es5505:register:0x02..0x03:write	5	ok	datasheet:ES5505.raw.txt:271-274 Reg 2, third stage, feeds the fourth
+es5505	es5505:register:0x02..0x03:write	6	ok	datasheet:ES5505.raw.txt:271-273 sixteen bit register
+es5505	es5505:register:0x02..0x03:write	7	ok	datasheet:ES5505.raw.txt:275-278 Reg 3, previous sample, high pass pole 4
+es5505	es5505:register:0x02..0x03:write	8	ok	datasheet:ES5505.raw.txt:275-277 sixteen bit register
+es5505	es5505:register:0x02..0x03:write	9	ok	datasheet:ES5505.raw.txt:298-300 CH1 as CH0 without PWM, serial port 1
+es5505	es5505:register:0x02..0x03:write	10	ok	datasheet:ES5505.raw.txt:300-301 accessed for testing as CH0
+es5505	es5505:register:0x02..0x03:write	11	ok	mame:src/devices/sound/es5506.cpp:1808-1814 cases 0x02,0x03 fall to a bare break
+es5505	es5505:register:0x02..0x03:write	agrees mame 2	ok	mame:src/devices/sound/es5506.cpp:1601-1605 thirteen bits from data 0-12, right justified
+es5505	es5505:register:0x02..0x03:write	agrees mame 3	ok	mame:src/devices/sound/es5506.cpp:1609-1613 eleven bits from data 5-15, left justified
+es5505	es5505:register:0x02..0x03:write	agrees mame 6	ok	mame:src/devices/sound/es5506.cpp:1731-1735 full sixteen-bit store to o3n1
+es5505	es5505:register:0x02..0x03:write	agrees mame 8	ok	mame:src/devices/sound/es5506.cpp:1739-1743 full sixteen-bit store to o3n2
+es5505	es5505:register:0x04..0x05:write	1	ok	datasheet:ES5505.raw.txt:224-226 END partitioned as start, 13 bit MSW, 11 bit LSW
+es5505	es5505:register:0x04..0x05:write	2	ok	datasheet:ES5505.raw.txt:225-226 upper 13 right justified
+es5505	es5505:register:0x04..0x05:write	3	ok	datasheet:ES5505.raw.txt:226 lower 11 left justified
+es5505	es5505:register:0x04..0x05:write	4	ok	datasheet:ES5505.raw.txt:226-228 end of the loop, roles reverse with DIR
+es5505	es5505:register:0x04..0x05:write	4a	ok	datasheet:ES5505.raw.txt:228-229 same integer and fractional partition
+es5505	es5505:register:0x04..0x05:write	5	ok	datasheet:ES5505.raw.txt:279-281 Reg 4, second stage, feeds the third
+es5505	es5505:register:0x04..0x05:write	6	ok	datasheet:ES5505.raw.txt:279-281 sixteen bit register
+es5505	es5505:register:0x04..0x05:write	7	ok	datasheet:ES5505.raw.txt:282-285 Reg 5, previous sample, high pass pole 3
+es5505	es5505:register:0x04..0x05:write	8	ok	datasheet:ES5505.raw.txt:282-284 sixteen bit register
+es5505	es5505:register:0x04..0x05:write	9	ok	datasheet:ES5505.raw.txt:302-303 CH2 as CH1, serial port 2
+es5505	es5505:register:0x04..0x05:write	10	ok	datasheet:ES5505.raw.txt:302-303 Same as CH1L/CH1R; ch1 written for testing at 300-301
+es5505	es5505:register:0x04..0x05:write	11	ok	mame:src/devices/sound/es5506.cpp:1810-1814 cases 0x04,0x05 fall to a bare break
+es5505	es5505:register:0x04..0x05:write	agrees mame 2	ok	mame:src/devices/sound/es5506.cpp:1617-1621 thirteen bits right justified
+es5505	es5505:register:0x04..0x05:write	agrees mame 3	ok	mame:src/devices/sound/es5506.cpp:1628-1632 eleven bits left justified
+es5505	es5505:register:0x04..0x05:write	agrees mame 6	ok	mame:src/devices/sound/es5506.cpp:1747-1751 full sixteen-bit store to o2n1
+es5505	es5505:register:0x04..0x05:write	agrees mame 8	ok	mame:src/devices/sound/es5506.cpp:1755-1759 full sixteen-bit store to o2n2
+es5505	es5505:register:0x06..0x07:write	1	ok	datasheet:ES5505.raw.txt:230-233 3dB of poles three and four, discussed later
+es5505	es5505:register:0x06..0x07:write	2	ok	datasheet:ES5505.raw.txt:232 12 bit, left justified, bits 15 through 4
+es5505	es5505:register:0x06..0x07:write	3	ok	datasheet:ES5505.raw.txt:234-237 3dB of poles one and two
+es5505	es5505:register:0x06..0x07:write	4	ok	datasheet:ES5505.raw.txt:236 12 bit, left justified, bits 15 through 4
+es5505	es5505:register:0x06..0x07:write	5	ok	datasheet:ES5505.raw.txt:286-288 Reg 6, first stage, feeds the second
+es5505	es5505:register:0x06..0x07:write	6	ok	datasheet:ES5505.raw.txt:286-287 sixteen bit register
+es5505	es5505:register:0x06..0x07:write	7	ok	datasheet:ES5505.raw.txt:304-306 serial port 3, A/D bit makes it an input
+es5505	es5505:register:0x06..0x07:write	8	ok	datasheet:ES5505.raw.txt:306-309 data held for the processor, readable in any mode
+es5505	es5505:register:0x06..0x07:write	9	ok	datasheet:ES5505.raw.txt:308-309 only written for testing
+es5505	es5505:register:0x06..0x07:write	10	ok	mame:src/devices/sound/es5506.cpp:1812-1814 cases 0x06,0x07 fall to a bare break
+es5505	es5505:register:0x06..0x07:write	agrees mame 2	ok	mame:src/devices/sound/es5506.cpp:1639-1643 twelve bits from data 4-15 at bits 15-4
+es5505	es5505:register:0x06..0x07:write	agrees mame 4	ok	mame:src/devices/sound/es5506.cpp:1647-1651 twelve bits from data 4-15 at bits 15-4
+es5505	es5505:register:0x06..0x07:write	agrees mame 6	ok	mame:src/devices/sound/es5506.cpp:1763-1767 full sixteen-bit store to o1n1
+es5505	es5505:register:0x08..0x0C:write	1	ok	datasheet:ES5505.raw.txt:238-240 8 bit left justified, 4 bit mantissa and exponent
+es5505	es5505:register:0x08..0x0C:write	2	ok	datasheet:ES5505.raw.txt:238-239 left justified
+es5505	es5505:register:0x08..0x0C:write	3	ok	datasheet:ES5505.raw.txt:240-242 5 bit value, product shifted by the exponent
+es5505	es5505:register:0x08..0x0C:write	4	ok	datasheet:ES5505.raw.txt:243-246 right channel, contents as LVOL, panning
+es5505	es5505:register:0x08..0x0C:write	5	ok	datasheet:ES5505.raw.txt:243-245 contents match LVOL; LVOL 8 bit left justified at 238
+es5505	es5505:register:0x08..0x0C:write	6	ok	datasheet:ES5505.raw.txt:247-249 29 bit, two parts
+es5505	es5505:register:0x08..0x0C:write	6a	ok	datasheet:ES5505.raw.txt:251-255 20 integer bits fetch, 9 fractional for resolution and interpolation
+es5505	es5505:register:0x08..0x0C:write	7	ok	datasheet:ES5505.raw.txt:249 high 13 bits right justified
+es5505	es5505:register:0x08..0x0C:write	8	ok	datasheet:ES5505.raw.txt:249-250 low is a full 16 bit word
+es5505	es5505:register:0x08..0x0C:write	9	ok	datasheet:ES5505.raw.txt:256-259 waveform start, not the loop start
+es5505	es5505:register:0x08..0x0C:write	10	ok	datasheet:ES5505.raw.txt:310-312 bits configuring and testing the ports
+es5505	es5505:register:0x08..0x0C:write	11	ok	datasheet:ES5505.raw.txt:310-312 the register contains those bits
+es5505	es5505:register:0x08..0x0C:write	12	ok	datasheet:ES5505.raw.txt:314-319 five guard bits, test the overflow detect logic
+es5505	es5505:register:0x08..0x0C:write	13	ok	datasheet:ES5505.raw.txt:320-325 SONY or BURR-BROWN convention
+es5505	es5505:register:0x08..0x0C:write	14	ok	datasheet:ES5505.raw.txt:326-332 TEST stops accumulation, A/D input, set on reset
+es5505	es5505:register:0x08..0x0C:write	15	ok	datasheet:ES5505.raw.txt:314-317 guard bits to the five MSBs
+es5505	es5505:register:0x08..0x0C:write	16	ok	datasheet:ES5505.raw.txt:333-338 digital value, ~2.8V reference
+es5505	es5505:register:0x08..0x0C:write	17	ok	datasheet:ES5505.raw.txt:339 loaded for reading by the processor
+es5505	es5505:register:0x08..0x0C:write	18	ok	mame:src/devices/sound/es5506.cpp:1816-1821 bits 0-2 stored and 0x7f8 forced; the doc gives no bit positions
+es5505	es5505:register:0x08..0x0C:write	15a	ok	mame:src/devices/sound/es5506.cpp:1806-1814 the eight channel cases hold only a break
+es5505	es5505:register:0x08..0x0C:write	19	ok	mame:src/devices/sound/es5506.cpp:1683-1684,1771-1777 the 0x0c cases hold only a break
+es5505	es5505:register:0x08..0x0C:write	20	ok	mame:src/devices/sound/es5506.cpp:2043-2046 callback & 0xffc0, result starts 0 at 2025; no conversion
+es5505	es5505:register:0x08..0x0C:write	agrees mame 2	ok	mame:src/devices/sound/es5506.cpp:1655-1657 the high byte stored in lvol
+es5505	es5505:register:0x08..0x0C:write	agrees mame 5	ok	mame:src/devices/sound/es5506.cpp:1661-1663 the high byte stored in rvol
+es5505	es5505:register:0x08..0x0C:write	agrees mame 7	ok	mame:src/devices/sound/es5506.cpp:1667-1671 thirteen bits from data 0-12
+es5505	es5505:register:0x08..0x0C:write	agrees mame 8	ok	mame:src/devices/sound/es5506.cpp:1675-1679 full sixteen-bit store to accum
+es5505	es5505:register:0x08..0x0C:write	agrees mame 11	ok	mame:src/devices/sound/es5506.cpp:1816-1821 stores bits 11-15 and 0-2
+es5505	es5505:register:0x0D..0x0F:write	1	ok	datasheet:ES5505.raw.txt:137-138 the Active Voice Register
+es5505	es5505:register:0x0D..0x0F:write	2	ok	datasheet:ES5505.raw.txt:139 bits 4 through 0, values 31 through 0
+es5505	es5505:register:0x0D..0x0F:write	3	ok	datasheet:ES5505.raw.txt:139-143 value plus one, sample rate, 19.5 and 39 kHz
+es5505	es5505:register:0x0D..0x0F:write	4	ok	datasheet:ES5505.raw.txt:128-129 IRQV tells which voice caused the interrupt
+es5505	es5505:register:0x0D..0x0F:write	5	ok	datasheet:ES5505.raw.txt:129-136 bits 4-0 voice, bit 7 monitors the line, high after the read
+es5505	es5505:register:0x0D..0x0F:write	6	ok	datasheet:ES5505.raw.txt:120-122 16 registers, location F in all pages
+es5505	es5505:register:0x0D..0x0F:write	7	ok	datasheet:ES5505.raw.txt:122-123 128 pages
+es5505	es5505:register:0x0D..0x0F:write	8	ok	datasheet:ES5505.raw.txt:123-124 locations 0-A of pages 0-31
+es5505	es5505:register:0x0D..0x0F:write	9	ok	datasheet:ES5505.raw.txt:124-127 pages 32-63 locations 1-6, pages 64-127 locations 0-8
+es5505	es5505:register:0x0D..0x0F:write	10	ok	datasheet:ES5505.raw.txt:130-133 voice number placed for the processor to read
+es5505	es5505:register:0x0D..0x0F:write	101	ok	mame:src/devices/sound/es5506.cpp:1698-1699,1791-1792,1840-1841 three blocks' 0x0e cases break
+es5505	es5505:register:0x0D..0x0F:write	104	vs	mame:src/devices/sound/es5506.cpp:204,431,163 say it, but datasheet:ES5505.raw.txt:133-135 speaks of bit 7 and bits 4-0 after the read, so the acknowledgement's 0x80 is documented behaviour and not extra
+es5505	es5505:register:0x0D..0x0F:write	agrees mame 2	ok	mame:src/devices/sound/es5506.cpp:1687-1689,1780-1782,1829-1831 data & 0x1f
+es5505	es5505:register:0x0D..0x0F:write	agrees mame 3	ok	mame:src/devices/sound/es5506.cpp:1690-1692,1783-1785,1832-1834 count plus one sets the sample rate
+es5505	es5505:register:0x0D..0x0F:write	agrees mame 5	ok	mame:src/devices/sound/es5506.cpp:430-432,991-997,1938-1942,2010-2013,2054-2057 0x80, v&0x1f, the reads
+es5505	es5505:register:0x0D..0x0F:write	agrees mame 10	ok	mame:src/devices/sound/es5506.cpp:986-997 the voice number latched when its IRQ bit is set
+es5505	es5505:register:0x0D..0x0F:write	agrees mame 7	ok	mame:src/devices/sound/es5506.cpp:1701-1703,1794-1796,1843-1845 data & 0x7f

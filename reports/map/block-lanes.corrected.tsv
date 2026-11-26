@@ -1,0 +1,60 @@
+dx-int21	B	block-b-report.md "The 12 dictionaries of the tree scry-dosbox-x" table (int21, 194); slices.tsv line 1 (dx-int21, dict int21)
+dx-doserr	B	block-b-report.md 12-dictionary table (dos-errors, 195); slices.tsv line 8 (dx-doserr, dict dos-errors)
+dx-int10	B	block-b-report.md 12-dictionary table (int10, 104); slices.tsv line 10 (dx-int10, dict int10)
+dx-bios	B	block-b-report.md 12-dictionary table (int13, int15, int16, int1a); slices.tsv lines 14-18 (dx-bios, those dicts)
+dx-svc1	B	block-b-report.md 12-dictionary table (int2f, int31); slices.tsv line 19 (dx-svc1, dict int2f)
+dx-svc2	B	block-b-report.md 12-dictionary table (int33, int67, xms); slices.tsv line 24 (dx-svc2, dict int33)
+core-board1	C	block-c-report.md "Every one of the 21 dictionaries of scry-core ends rows check --partial at exit 0"; slices.tsv lines 29-30 (pit8253, pic8259, am9517a)
+core-board2	C	block-c-report.md "21 dictionaries, 149 entries, 149 served"; slices.tsv lines 31-33 (ins8250, mc146818, mc6845)
+core-sound	C	block-c-report.md "The four dictionaries the core-sound slice had left unwritten" (sn76496, saa1099); slices.tsv lines 34-36
+core-z80	C	block-c-report.md 21-dictionary base of scry-core; slices.tsv line 37 (core-z80, dict z80-vectors)
+dx-d1	D	finish_g6.sh "close block D's group G6"; build_d_layers.py "G6's lanes were already dx-d1 to dx-d4"; slices.tsv line 87 (dx-d1, dicts irqs/memory/keys)
+dx-d2	D	finish_g6.sh "close block D's group G6"; build_d_layers.py "G6's lanes were already dx-d1 to dx-d4"; slices.tsv line 92 (dx-d2, dict vectors)
+dx-d3	D	finish_g6.sh "close block D's group G6"; build_d_layers.py "G6's lanes were already dx-d1 to dx-d4"; slices.tsv line 95 (dx-d3, dict bda)
+dx-d4	D	finish_g6.sh "close block D's group G6 (the PC's port table)"; slices.tsv line 99 (dx-d4, dict ports)
+dx-g7-disney	D	build_d_layers.py "Lay out blocks D2 (sound)" D2 list (disney); slices.tsv line 107 (dict disney)
+dx-g7-gameblaster	D	build_d_layers.py D2 list (cms, lane scope gameblaster); slices.tsv line 108 (dict cms)
+dx-g7-gus	D	build_d_layers.py D2 list (gus); slices.tsv line 109 (dict gus)
+dx-g7-mpu401	D	build_d_layers.py D2 list (mpu401); slices.tsv line 112 (dict mpu401)
+dx-g7-mpu401-cmd	D	build_d_layers.py COMMANDS (mpu401-commands, lane dx-g7-mpu401-cmd); slices.tsv line 154
+dx-g7-sbdsp-cmd	D	build_d_layers.py COMMANDS (sblaster-commands, lane dx-g7-sbdsp-cmd); slices.tsv line 155
+dx-g7-sblaster	D	build_d_layers.py D2 list (sblaster); slices.tsv line 113 (dict sblaster)
+dx-g7-speaker	D	build_d_layers.py D2 list (speaker); slices.tsv line 115 (dict speaker)
+dx-g7-tandy	D	build_d_layers.py D2 list (tandy); slices.tsv line 116 (dict tandy)
+dx-g8-vattr	D	build_d_layers.py "D3 (video)" D3 list (vattr); slices.tsv line 117 (dict vattr)
+dx-g8-vcrtc	D	build_d_layers.py D3 list (vcrtc); slices.tsv line 118 (dict vcrtc)
+dx-g8-vdac	D	build_d_layers.py D3 list (vdac); slices.tsv line 119 (dict vdac)
+dx-g8-vgfx	D	build_d_layers.py D3 list (vgfx); slices.tsv line 120 (dict vgfx)
+dx-g8-vmisc	D	build_d_layers.py D3 list (vmisc); slices.tsv line 121 (dict vmisc)
+dx-g8-vother	D	build_d_layers.py D3 list (vother); slices.tsv line 122 (dict vother)
+dx-g8-vseq	D	build_d_layers.py D3 list (vseq); slices.tsv line 124 (dict vseq)
+dx-g9-fdc	D	build_d_layers.py "D4 (board devices)" D4 list (fdc); slices.tsv line 125 (dict fdc)
+dx-g9-gameport	D	build_d_layers.py D4 list (gameport); slices.tsv line 126 (dict gameport)
+dx-g9-kbc8042	D	build_d_layers.py D4 list (kbc8042); slices.tsv line 127 (dict kbc8042)
+dx-g9-lpt	D	build_d_layers.py D4 list (lpt); slices.tsv line 129 (dict lpt)
+dx-g10-ide	D	build_d_layers.py D5 "The board's second tier" list (ide); slices.tsv line 130 (dict ide)
+dx-g10-imfc	D	build_d_layers.py D5 list (imfc); slices.tsv line 131 (dict imfc)
+dx-g10-innova	D	build_d_layers.py D5 list (innova); slices.tsv line 133 (dict innova)
+dx-g10-pas	D	build_d_layers.py D5 list (pas); slices.tsv line 135 (dict pas)
+dx-g10-pci_bus	D	build_d_layers.py D5 list (pci_bus); slices.tsv line 137 (dict pci_bus)
+dx-g10-ps1	D	build_d_layers.py D5 list (ps1_sound, lane scope ps1); slices.tsv line 139 (dict ps1_sound)
+dx-g10-vga_ati	D	build_d_layers.py D5 list (vga_ati); slices.tsv line 140 (dict vga_ati)
+dx-g10-vga_paradise	D	build_d_layers.py D5 list (vga_paradise); slices.tsv line 141 (dict vga_paradise)
+dx-g10-vga_s3	D	build_d_layers.py D5 list (vga_s3); slices.tsv line 142 (dict vga_s3)
+dx-g10-vga_tseng	D	build_d_layers.py D5 list (vga_tseng); slices.tsv line 144 (dict vga_tseng)
+dx-g10-vga_xga	D	build_d_layers.py D5 list (vga_xga); slices.tsv line 145 (dict vga_xga)
+dx-g10-wss	D	build_d_layers.py D5 list (wss); slices.tsv line 152 (dict wss)
+mame-sup1	E	e1-report.md "Block E1: the parked slices" slice table (mame-sup1-05); slices.tsv lines 40-43, 67
+mame-sup2	E	e1-report.md slice table (mame-sup2-05, mame-sup2-06); slices.tsv lines 44-49
+mame-snd3	E	e1-report.md slice table (mame-snd3-07); slices.tsv lines 56-62
+mame-e2-sound	E	e2-report.md "Block E2: the second tier, sound and video", "19 slices over two lanes, 312 entries in 18 dictionaries"; slices.tsv lines 68-82
+mame-e2-video	E	e2-report.md "19 slices over two lanes"; slices.tsv lines 83-86 (hd44780, ppu2c0x, tms9928a, v9938)
+mame-cpu	E	slices.tsv line 38 (mame-cpu, tree mame, m68000-vectors) + e1-report.md "Base: ... MAME 547 entries with 545 served"
+mame-snd1	E	slices.tsv line 50 (mame-snd1, tree mame) + e1-report.md "Base: ... MAME 547 entries with 545 served"
+mame-snd2	E	slices.tsv line 53 (mame-snd2, tree mame) + e1-report.md "Base: ... MAME 547 entries with 545 served"
+mame-vid	E	slices.tsv line 63 (mame-vid, tree mame, sega315) + e1-report.md "Base: ... MAME 547 entries with 545 served"
+dx-recheck	D	corrected by the coordinator: reader-entries.tsv names kbc8042:register:0x61 and tandy:register:0x10..0x1F; both are DOSBox-X device dictionaries, the D block
+dx-recheck2	D	corrected by the coordinator: reader-entries.tsv names vga_s3 registers; vga_s3 is a DOSBox-X device dictionary of the D block
+dx-recheck3	D	corrected by the coordinator: reader-entries.tsv names vga_s3:register:0x15; vga_s3 is a D-block dictionary
+dx-recheck4	D	corrected by the coordinator: reader-entries.tsv names vga_s3 registers; vga_s3 is a D-block dictionary
+mame-parked	E	corrected by the coordinator: reader-entries.tsv names mc68681 and x1010 registers; e1-report.md's Parked section is MAME's, the E block

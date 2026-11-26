@@ -1,0 +1,834 @@
+M MOTOROLA
+SEMICONDUCTORS
+3501 ED BLUESTEIN BLVD., AUSTIN, TEXAS 78721
+ASYNCHRONOUS COMMUNICATIONS INTERFACE
+ADAPTER (ACIA)
+The MC6850 Asynchronous Communications Interface Adapter pro-
+vides the data formatting and control to interface serial asynchronous
+data communications information to bus organized systems such as the
+MC6800 Microprocessing Unit.
+The bus interface of the MC6850 includes select, enable, read/write,
+interrupt and bus interface logic to allow data transfer over an 8-bit
+bidirectional data bus. The parallel data of the bus system is serially
+transmitted and received by the asynchronous data interface, with pro-
+per formatting and error checking. The functional configuration of the
+ACIA is programmed via the data bus during system initialization. A
+programmable Control Register provides variable word lengths, clock
+division ratios, transmit control, receive control, and interrupt control.
+For peripheral or modem operation, three control lines are provided.
+These lines allow the ACIA to interface directly with the MC6860L
+0-600 bps digital modem.
+• 8- and 9-Bit Transmission
+• Optional Even and Odd Parity
+• Parity, Overrun and Framing Error Checking
+• Programmable Control Register
+• Optional -+-1, -+- 16, and -+- 64 Clock Modes
+• Up to 1.0 Mbps Transmission
+• False Start Bit Deletion
+• Peripheral/Modem Control Functions
+• Double Buffered
+• One- or Two-Stop Bit Operation
+MC6850 ASYNCHRONOUS COMMUN!CATIONS INTER FACE ADAPTER
+BLOCK DIAGRAM
+Data.Bus
+Address
+Control
+and
+Interrupt
+Data
+Bus
+Buffers
+Peripheral/
+,.______., Modem
+Control
+Transmit
+Data
+Receive
+Data
+MC6850
+MOS
+(N-CHANNEL, SILICON-GATE)
+ASYNCHRONOUS
+COMMUNICATIONS INTERFACE
+ADAPTER
+S SUFFIX
+CERDIP PACKAGE
+CASE 623
+P SUFFIX
+PLASTIC PACKAGE
+CASE709
+L SUFFIX
+CERAMIC PACKAGE
+CASE 716
+PIN ASSIGNMENT
+Vss CTS
+Rx Data DCD
+Rx eLK DO
+Tx eLK D1
+RTS D2
+Tx Data D3
+IRQ D4
+eso D5
+es2 D6
+eS1 D7
+RS E
+vee R/W
+©MOTOROLA INC., 1985 DS9493R4MC6850
+MAXIMUM RATINGS
+Characteristics Symbol Value Unit
+Supply Voltage Vee -0.3 to +7.0 v
+Input Voltage Vin -0.3 to +7.0 v
+Operating Temperature Range TL to TH
+MC6850, MC68A50, MC68B50 TA 0 to 70 oc
+MC6850C. MC68A50C -40 to +85
+Storage Temperature Range Tstg -55 to + 150 oc
+THERMAL CHARACTERISTICS.
+Characteristic Symbol Value Unit
+Thermal Resistance
+Plastic
+9JA
+120
+°C/W
+Ceramic 60
+Cerdip 65
+POWER CONSIDERATIONS
+The average chip-junction temperature, TJ, in °C can be obtained from:
+TJ= TA+ (Po•BJA)
+Where:
+TA=Ambient Temperature, °C
+This device contains circuitry to protect the
+inputs against damage due to high static
+voltages or electric fields; however, it is ad-
+vised that normal precautions be taken to
+avoid application of any voltage higher than
+maximum rated voltages to this high-
+impedance circuit. Reliability of operation is
+enhanced if unused inputs are tied to an ap-
+propriate logic voltage level (e.g.• either Vss
+or Vccl.
+(1)
+6JA= Package Thermal Resistance, Junction-to-Ambient, °C/W
+Po= PiNT+ PPORT
+PiNT=IccxVcc. Watts- Chip Internal Power
+PPORT= Port Power Dissipation, Watts - User Determined
+For most applications PPORT<C PiNT and can be neglected. PPORT may become significant if the device is configured to
+drive Darlington bases or sink LED loads.
+An approximate relationship between Po and TJ (if PPQRT is neglected) is:
+Po=K+(TJ+273°C) 12)
+Solving equations (1) and (2) for K gives:
+K=Po•ITA+273°Cl+6JA•Po2 (3)
+Where K is a constant pertaining to the particular part. K can be determined from equation (3) by measuring Po (at
+equilibrium) for a known TA· Using this value of K, the values of Po and TJ can be obtained by solving equations (1) and 12l
+iteratively for any value of TA
+DC ELECTRICAL CHARACTERISTICS 1Vcc=5.0 Vdc ±5%, Vss=O, TA=Tl. to TH unless otherwise noted.)
+Characteristic Symbol Min Typ
+Input High Voltage VIH vss+2.o -
+Input Low Voltage VIL vss-0.3 -
+Input Leakage Current R/W, CSO, CS1, CS2, Enable
+lin 1.0
+IVin=0 to 5.25 Vl RS, R·x 0, Rx C, CTS, OCO
+-
+Hi-Z !Off State) Input Current 00-07
+ITSI 2.0
+IVin=0.4 to 2.4 Vl
+-
+Output High Voltage
+0Load= -205 p.A. Enable Pulse Width <25 p.s) D0-07 VOH vss+2.4 -
+0Load= -100p.A, Enable Pulse Width< 25p.s) Tx Data, RTS vss+2.4 -
+Output Low Voltage IILoad-1.6 rnA, Enable Pulse Width<25 p.s) VOL - -
+Output Leakage Current (Off State) IVoH = 2.4 V) IRQ ILOH - 1.0
+Internal Power Dissipation (Measured at TA= 0°C) PiNT - 300
+Internal Input Capacitance
+IVin=O, TA=25°C,f=1.0MHz) DO-D7 Gin - 10
+E. Tx CLK, Rx CLK. R/W, RS, Rx Data, CSO, CS1. CS2. CTS, DCD - 7.0
+Output Capacitance RTS, Tx Data
+Cout
+- -
+IVin=O, TA=25°C, f= 1.0 MHz) TFiQ - -
+*For temperatures less than TA= 0°C, PINT maximum will increase.
+'-------® MOTOROLA Semiconductor Products Inc.
+2
+Max Unit
+vee v
+Vss+O.B v
+2.5 p.A
+10 p.A
+- v
+-
+vss+0.4 v
+10 p.A
+525* mW
+12.5 pF
+7.5
+10
+pF
+5.0MC6850
+SERIAL DATA TIMING CHARACTERISTICS
+Characteristic
+Data Clock Pulse Width, Low +16, +64Modes
+(See Figure 1) +1 Mode
+Data Clock Pulse Width, High +16, +64Modes
+!See Figure 2) +1 Mode
+Data Clock Frequency +16, +64Modes
++1 Mode
+Data Clock-to-Data Delay for Transmitter (See Figure 3l
+Receive Data Setup Time (See Figure 4) +1 Mode
+Receive Data Hold Time (See Figure 5) +1 Mode
+Interrupt Request Release Time !See Figure 6)
+Request-to-Send Delay Time (See Figure 6)
+Input Rise and Fall Times lor 10% of the pulse width if smaller)
+FIGURE 1 - CLOCK PULSE WIDTH, LOW-STATE
+Tx Clk
+or
+Rx Clk
+FIGURE 3 - TRANSMIT DATA OUTPUT DELAY
+Tx Clk
+tToo r-- Tx
+FIGURE 5- RECEIVE DATA HOLD TIME
+(+1 Model
+RxCik
+Symbol
+MC6850 MC68A50 MC68B50
+Unit
+Min Max Min Max Min Max
+PWcL
+600 - 450 - 280 -
+900 650 500
+ns
+- - -
+PWcH
+600 - 450 - 280 -
+900 650 500
+ns
+- - -
+fc
+- 0.8 - 1.0 - 1.5 MHz
+- 500 - 750 - 1000 kHz
+troo - 600 - 540 - 460 ns
+tRDS 250 - 100 - 30 - ns
+tRDH 250 - 100 - 30 - ns
+tiR - 1.2 - 0.9 - 0.7 p.S
+tATS - 560 - 480 - 400 ns
+tr. tf - 1.0 - 0.5 - 0.25 p.S
+FIGURE 2- CLOCK PULSE WIDTH, HIGH-STATE
+Tx Clk
+or
+RxCik __-J
+FIGURE 4- RECEIVE DATA SETUP TIME
+(+1 Model
+\_
+FIGURE 6- REQUEST-TO-SEND DELAY AND
+INTERRUPT-REQUEST RELEASE TIMES
+Enable
+RTS
+IRQ
+Note: Timing measurements are referenced to and from a low voltage of 0.8 volts and a high voltage of 2.0 volts, unless otherwise noted.
+._______@ MOTOROLA Semiconductor Products Inc.
+3MC6850
+BUS TIMING CHARACTERISTICS (See Notes 1 and 2 and Figure 71
+ldent.
+Characteristic Symbol
+MC6860 MC68A50 MC68B50
+Unit
+Number Min Max Min Max Min Max
+1 Cycle Time tcyc 1.0 10 0.67 10 0.5 10 p.S
+2 Pulse Width, E Low PWEL 430 9500 280 9500 210 9500 ns
+3 Pulse Width, E High PWEH 450 9500 280 9500 220 9500 ns
+4 Clock Rise and Fall Time tr. tf - 25 - 25 - 20 ns
+9 Address Hold Time tAH 10 - 10 - 10 - ns
+13 Address Setup Time Before E tAs 80 - 60 - 40 - ns
+14 Chip Select Setup Time Before E tcs 80 - 60 - 40 - ns
+15 Chip Select Hold Time tcH 10 - 10 - 10 - ns
+18 Read Data Hold Time tDHR 20 50* 20 50* 20 50* ns
+21 Write Data Hold Time tDHW 10 - 10 - 10 - ns
+30 Output Data Delay Time tDDR - 290 - 180 - 150 ns
+31 Input Data Setup Time tosw 165 - 80 - 60 - ns
+*The data bus output buffers are no longer sourcing or sinking current by tDHRmax (High Impedance).
+FIGURE 7 - BUS TIMING CHARACTERISTICS
+E
+R/W, Address
+1. Voltage levels shown are VL:s0.4 V, V, unless otherwise specified.
+2. Measurement points shown are 0.8 V and 2.0 V, unless otherwise specified.
+FIGURE 8 - BUS TIMING TEST LOADS
+Load B Load A
+(00-07, RTS. Tx Datal (IRQ Only)
+-= -=
+5.0 v
+RL= 2.5 k!l
+MMD7000
+or Equiv.
+Test Point
+C = 130 pF for DO D7 R = 11.7 k.O. for D0-07
+5.0 v
+3 k!l
+I100 pF
+= 30 pF for R-i'S ancl Tx Data = 24 k.O. for fiTS and Tx Data
+'---------@ MOTOROLA Semiconductor Products Inc.
+4I
+MC6850
+FIGURE 9 - EXPANDED BLOCK DIAGRAM
+Transmit Clock 4 ------------------+l
+Read/Write 13
+Chip Select 0 8
+Chip Select 1 10
+Chip Select 2 9
+Register Select 11
+DO 22
+D1 21
+D2 20
+D319
+D418
+D5 17
+D616
+D7 15
+Vcc=Pin 12
+Vss=Pin 1
+DEVICE OPERATION
+Transmit
+Data
+Register
+Status
+Register
+Control
+Register
+Receive
+Data
+Register
+At the bus interface, the ACIA appears as two addressable
+memory locations. Internally, there are four registers: two
+read-only and two write-only registers. The read-only
+registers are Status and Receive Data; the write-only
+registers are Control and Transmit Data. The serial interface
+consists of serial input and output lines with independent
+clocks, and three peripheral/modem control lines.
+MASTER RESET
+The master reset (CRO, CR1) must be set immediately after
+power-up to insure the reset condition and prepare for pro-
+gramming the ACIA functional configuration when the com-
+munications channel is required. During the first master
+reset, the IRQ and RTS outputs are held at level 1. On all
+other master resets, the RTS output can be programmed
+high or low with the IRQ output held high. Control bits CR5
+and CR6 should also be programmed to define the state of
+RTS whenever master reset is utilized. After master resetting
+the ACIA, the programmable Control Register can be set for
+Receive
+Shift
+6 Transmit Data
+7 Interrupt Request
+23 Data Carrier Detect
+5 Request-to-Send
+2 Receive Data
+a number of options such as variable clock divider ratios,
+variable word length, one or two stop bits, and parity (even,
+odd, or none).
+TRANSMIT
+A typical transmitting sequence consists of reading the
+ACIA Status Register either as a result of an interrupt or in
+the ACIA's turn in a polling sequence. A character may be
+written into the Transmit Data Register if the status read
+operation has indicated that the Transmit Data Register is
+empty. This character is transferred to a Shift Register where
+it is serialized and transmitted from the Transmit Data output
+preceded by a start bit and followed by one or two stop bits.
+Internal parity (odd or even) can be optionally added to the
+character and will occur between the last data bit and the
+first stop bit. After the first character is written in the Data
+Register, the Status Register can be read again to check for a
+Transmit Data Register Empty condition and current
+peripheral status. If the register is empty, another character
+can be loaded for transmission even through the first
+character is in the process of being transmitted (because of
+L------- ® MOTOROLA Semiconductor Products Inc.
+5MC6850
+double buffering). The second character will be automatical-
+ly transferred into the Shift Register when the first character
+transmission is completed. This sequence continues until all
+the characters have been transmitted.
+RECEIVE
+Data is received from a peripheral by means of the Receive
+Data input. A divide-by-one clock ratio is provided for an ex-
+ternally synchronized clock (to its datal while the divide-
+by-16 and 64 ratios are provided for internal synchronization.
+Bit synchronization in the divide-by-16 and 64 modes is in-
+itiated by the detection of 8 or 32 low samples on the receive
+line in the divide-by-16 and 64 modes respectively. False start
+bit deletion capability insures that a full half bit of a start bit
+has been received before the internal clock is synchronized
+to the bit time. As a character is being received, parity (odd
+or even) will be checked and the error indication will be
+available in the Status Register along with framing error,
+overrun error, and Receive Data Register full. In a typical
+receiving sequence, the Status Register is read to determine
+if a character has been received from a peripheral. If the
+Receiver Data Register is full, the character is placed on the
+8-bit ACIA bus when a Read Data command is received from
+the MPU. When parity has been selected for a7-bit word (7
+bits plus parity), the receiver strips the parity bit (07= Ol so
+that data alone is transferred to the MPU. This feature
+reduces MPU programming. The Status Register can con-
+tinue to be read to determine when another character is
+available in the Receive Data Register. The receiver is also
+double buffered so that a character can be read from the
+data register as another character is being received in the
+shift register. The above sequence continues until all
+characters have been received.
+INPUT/OUTPUT FUNCTIONS
+ACIA INTERFACE SIGNALS FOR MPU
+The ACIA interfaces to the M6800 MPU with an 8-bit
+bidirectional data bus, three chip select lines, aregister select
+line, an interrupt request line, read/write line, and enable
+line. These signals permit the MPU to have complete control
+over the ACIA.
+ACIA Bidirectional Data (DQ-07) - The bidirectional data
+lines (00-07) allow for data transfer between the ACIA and
+the MPU. The data bus output drivers are three-state devices
+that remain in the high-impedance (off) state except when
+the MPU performs an ACIA read operation.
+ACIA Enable (E) - The Enable signal, E, is a high-
+impedance TTL-compatible input that enables the bus in-
+put/output data buffers and clocks data to and from the
+ACIA. This signal will normally be a derivative of the MC6800
+c/J2 Clock or MC6809 Eclock.
+Read/Write (R/W) - The Read/Write line is a high-
+impedance input that is TTL compatible and is used to con-
+trol the direction of data flow through the ACIA's input/out-
+put data bus interface. When Read/Write is high (MPU Read
+cycle), ACIA output drivers are turned on and a selected
+register is read. When it is low, the ACIA output drivers are
+turned off and the MPU writes into a selected register.
+Therefore, the Read/Write signal is used to select read-only
+or write-only registers within the ACIA.
+Chip Select (CSO, CS1, CS2) - These three high-
+impedance TTL-compatible input lines are used to address
+the ACIA. The ACIA is selected when CSO and CS1 are high
+and CS2 is low. Transfers of data to and from the ACIA are
+then performed under the control of the Enable Signal,
+Read/Write, and Register Select.
+Register Select (RSI - The Register Select line is a high-
+impedance input that is TTL compatible. A high level is used
+to select the Transmit/Receive Data Registers and a low
+level the Control/Status Registers. The Read/Write signal
+line is used in conjunction with Register Select to select the
+read-only or write-only register in each register pair.
+Interrupt Request (IRQ) - Interrupt Request is a TTL-
+compatible, open-drain (no internal pullup), active low out-
+put that is used to interrupt the MPU. The IRQ output re-
+mains low as long as the cause of the interrupt is present and
+the appropriate interrupt enable within the ACIA is set. The
+IRQ status bit, when high, indicates the IRQ output is in the
+active state.
+Interrupts result from conditions in both the transmitter
+and receiver sections of the ACIA. The transmitter section
+causes an interrupt when the Transmitter Interrupt Enabled
+condition is selected (CR5eCR6l, and the Transmit Data
+Register Empty (TDREl status bit is high. The TORE status
+bit indicates the current status of the Transmitter Data
+Register except when inhibited by Clear-to-Send (CTSl be-
+ing high or the ACIA being maintained in the Reset condi-
+tion. The interrupt is cleared by writing data into the
+Transmit Data Register. The interrupt is masked by disabling
+the Transmitter Interrupt via CR5 or CR6 or by the loss of
+CTS which inhibits the TORE status bit. The Receiver sec-
+tion causes an interrupt when the Receiver Interrupt Enable
+is set and the Receive Data Register Full (RDRFl status bit is
+high, an Overrun has occurred, or Data Carrier Detect (DCDl
+has gone high. An interrupt resulting from the RDRF status
+bit can be cleared by reading data or resetting the ACIA. In-
+terrupts caused by Overrun or loss of DCD are cleared by
+reading the status register after the error condition has oc-
+curred and then reading the Receive Data Register or reset-
+ting the ACIA. The receiver interrupt is masked by resetting
+the Receiver Interrupt Enable.
+CLOCK INPUTS
+Separate high-impedance TTL-compatible inputs are pro-
+vided for clocking of transmitted and received data. Clock
+frequencies of 1, 16, or 64 times the data rate may be
+selected.
+Transmit Clock (Tx CLKI - The Transmit Clock input is
+used for the clocking of transmitted data. The transmitter in-
+itiates data on the negative transition of the clock.
+Receive Clock (Rx CLKI - The Receive Clock input is
+used for synchronization of received data. (In the + 1mode,
+the clock and data must be synchronized externally.) The
+receiver samples the data on the positive transition of the
+clock. ·
+._______@ MOTOROLA Semiconductor Products Inc.
+6MC6850
+SERIAL INPUT/OUTPUT LINES
+Receive Data (Rx Data) - The Receive Data line is a high-
+impedance TTL-compatible input through which data is
+received in a serial format. Synchronization with a clock for
+detection of data is accomplished internally when clock rates
+of 16 or 64 times the bit rate are used.
+Transmit Data (Tx Data) - The Transmit Data output line
+transfers serial data to a modem or other peripheral.
+PERIPHERAL/MODEM CONTROL
+The ACIA includes several functions that permit limited
+control of a peripheral or modem. The functions included are
+Clear-to-Send, Request-to-Send and Data Carrier Detect.
+Clear-to-Send (CTS) - This high-impedance TTL-
+compatible input provides automatic control of the transmit-
+ting end of a communications link via the modem Clear-to-
+Send active low output by inhibiting the Transmit Data
+Register Empty !TDREl status bit.
+Request-to-Send (RTSl - The Request-to-Send output
+enables the MPU to control a peripheral or modem via the
+data bus. The RTS output corresponds to the state of the
+Control Register bits CR5 and CR6. When CR6=0 or both
+CR5 and CR6= 1, the iiTS output is low (the active state).
+This outputcan also be used for Data Terminal Ready !DTRl.
+Data Carrier Detect (DCD) - This high-impedance TTL-
+compatible input provides automatic control, such as in the
+receiving end of a communications link by means of a
+modem Data Carrier Detect output. The DCD input inhibits
+and initializes the receiver section of the ACIA when high. A
+low-to-high transition of the Data Carrier Detect initiates an
+interrupt to the MPU to indicate the occurrence of a loss of
+carrier when the Receive Interrupt Enable bit is set. The
+Rx CLK must be running for proper DCD operation.
+ACIA REGISTERS
+The expanded block diagram for the ACIA indicates the in-
+ternal registers on the chip that are used for the status, con-
+trol, receiving, and transmitting of data. The content of each
+of the registers is summarized in Table 1.
+TRANSMIT DATA REGISTER (TOR)
+Data is written in the Transmit Data Register during the
+negative transition of the enable !El when the ACIA has been
+addressed with RS high and R/W low. Writing data into the
+register causes the Transmit Data Register Empty bit in the
+Status Register to go low. Data can then be transmitted. If
+the transmitter is idling and no character is being transmit-
+ted, then the transfer will take place within 1-bit time of the
+trailing edge of the Write command. If a character is being
+transmitted, the new data character will commence as soon
+as the previous character is complete. The transfer of data
+causes the Transmit Data Register Empty !TDREl bit to in-
+dicate empty.
+RECEIVE DATA REGISTER (RDR)
+Data is automatically transferred to the empty Receive
+Data Register !RDRl from the receiver deserializer (a shift
+register) upon receiving a complete character. This event
+causes the Receive Data Register Full bit !RDRFl in the
+status buffer to go high (full). Data may then be read
+through the bus by addressing the ACIA and selecting the
+Receive Data Register with RS and R/W high wh19n the
+ACIA is enabled. The non-destructive read cycle causes the
+RDRF bit to be cleared to empty although the data is re-
+tained in the RDR. The status is maintained by RDRF as to
+whether or not the data is current. When the Receive Data
+Register is full, the automatic transfer of data from the
+Receiver Shift Register to the Data Register is inhibited and
+the RDR contents remain valid with its current status stored
+in the Status Register.
+TABLE 1 -DEFINITION OF ACIA REGISTER CONTENTS
+Buffer Address
+Data RS • R/W RS. RIW RS • R7iJii RS • R/W
+Bus Transmit Receive
+Line Data Data Control Status
+Number Register Register Register Register
+(Write Only} (Read Only} (Write Only} (Read Only)
+0 Oata Bit o• Data Bit 0 Counter Divide Receive Data Register
+Select 1 (CROl FulllRDRFl
+1 Data Bit 1 Data Bit· 1 Counter Divide Transmit Data Register
+Select 2.1CR 1) Empty (TORE)
+2 Data Bit 2 Data Bit 2 Word Select 1 Data Carrier Detect
+(CR2) (DCDl
+3 Data Bit 3 Data Bit 3 Word Select 2 Clear·to·Send
+(CR3l (CTS)
+4 Data Bit 4 Data Bit 4 Word Select 3 Framing Error
+(CR4) (FE)
+5 Data Bit 5 Data Bit 5 Transmit Control 1 Receiver Overrun
+(CR5l lOVRNl
+6 Data Bit 6 Data Bit 6 Transmit Control 2 Parity Error (PEl
+(CR6l
+7 Data Bit 7• • • Data Bit 7 • • Receive Interrupt Interrupt Request
+Enable (CR7) (i"RQ)
+• Leading bit= LSB = Bit 0
+• • Data bit will be zero in 7-bit plus parity modes.
+• • • Data bit is "don't care" in ?·bit plus parity modes.
+..________® MOTOROLA Semiconductor Products Inc.
+7MC6850
+CONTROL REGISTER
+The ACIA Control Register consists of eight bits of write-
+only buffer that are selected when RS and R/W are low. This
+register controls the function of the receiver, transmitter, in-
+terrupt enables, and the Request-to-Send peri-
+pheral/modem control output.
+Counter Divide Select Bits (CRO and CR1l - The Counter
+Divide Select Bits ICRO and CAll determine the divide ratios
+utilized in both the transmitter and receiver sections of the
+ACIA. Additionally, these bits are used to provide a master
+reset for the ACIA which clears the Status Register (except
+for external conditions on CTS and DCDl and initializes both
+the receiver and transmitter. Master reset does not affect
+other Control Register bits. Note that after power-on or a
+power fail/restart, these bits must be set high to reset the
+ACIA. After resetting, the clock divide ratio may be selected.
+These counter select bits provide for the following clock
+divide ratios:
+CR1 CRO Function
+0 0 +1
+0 1 -<-16
+1 0 +64
+1 1 Master Reset
+Word Select Bits (CR2, CR3, and CR4l - The Word
+Select bits are used to select word length, parity, and the
+number of stop bits. The encoding format is as follows:
+CR4 CR3 CR2 Function
+0 0 0 7 Bits+ Even Parity+2 Stop Bits
+0 0 1 7 Bits+ Odd Parity+2 Stop Bits
+0 1 0 7 Bits+ Even Parity+ 1 Stop Bit
+0 1 1 7 Bits+ Odd Parity+ 1 Stop Bit
+1 0 0 8 Bits+2 Stop Bits
+1 0 1 8 Bits+ 1 Stop Bit
+1 1 0 8 Bits+ Even parity+ 1 Stop Bit
+1 1 1 8 Bits+ Odd Parity+ 1 Stop Bit
+Word length, Parity Select. and Stop Bit changes are not
+buffered and therefore become effective immediately.
+Transmitter Control Bits (CR5 and CR6l - Two Transmit-
+ter Control bits provide for the control of the interrupt from
+the Transmit Data Register Empty condition, the Request-to-
+Send IRTSl output, and the transmission of a Break level
+(space). The following encoding format is used:
+CR6 CR5 Function
+0 0 RTS=Iow, Transmitting Interrupt Disabled.
+0 1 RTS =low, Transmitting Interrupt Enabled.
+1 0 RTS=high, Transmitting Interrupt Disabled.
+1 1 RTS=Iow, Transmits a Break level on the
+Transmit Data Output. Transmitting Inter-
+rupt Disabled.
+Receive Interrupt Enable Bit ICR7l - The following inter-
+rupts will be enabled by a high level in bit position 7 of the
+Control Register ICR7l: Receive Data Register Full, Overrun,
+or a low-to-high transition on the Data Carrier Detect (5CDl
+signal line.
+STATUS REGISTER
+Information on the status of the ACIA is available to the
+MPU by reading the ACIA Status Register. This read-only
+register is selected when RS is low and R/W is high. Infor-
+mation stored in this register indicates the status of the
+Transmit Data Register, the Receive Data Register and error
+logic, and the peripheral/modem status inputs of the ACIA.
+Receive Data Register Full IRDRF), Bit 0 - Receive Data
+Register Full indicates that received data has been trans-
+ferred to the Receive Data Register. RDRF is cleared after an
+MPU read of the Receive Data Register or by a master reset.
+The cleared or empty state indicates that the contents of the
+Receive Data Register are not current. Data Carrier Detect
+being high also causes RDRF to indicate empty.
+Transmit Data Register Empty (TORE), Bit 1 - The
+Transmit Data Register Empty bit being set high indicates
+that the Transmit Data Register contents have been trans-
+ferred and that new data may be entered. The low state in-
+dicates that the register is full and that transmission of a new
+character has not begun since the last write data command.
+Data Carrier Detect lOCo), Bit 2 - The Data Carrier
+Detect bit will be high when the DCD input from a modem
+has gone high to indicate that a carrier is not present. This bit
+going high causes an Interrupt Request to be generated
+when the Receive Interrupt Enable is set. It remains high
+after the DCD input is returned low until cleared by first
+reading the Status Register and then the Data Register or
+until a master reset occurs. If the DCD input remains high
+after read status and read data or master reset has occurred,
+the interrupt is cleared, the DCD status bit remains high and
+will follow the 5CD input.
+Clear-to-Send (CTSI, Bit 3 - The Clear-to-Send bit in-
+dicates the state of the Clear-to-Send input from a modem.
+A low CTS indicates that there is a Clear-to-Send from the
+modem. In the high state, the Transmit Data Register Empty
+bit is inhibited and the Clear-to-Send status bit will be high.
+Master reset does not affect the Clear-to-Send status bit.
+Framing Error (FE), Bit 4 - Framing error indicates that
+the received character is improperly framed by a start and a
+stop bit and is detected by the absence of the first stop bit.
+This error indicates a synchronization error, faulty transmis-
+sion, or a break condition. The framing error flag is set or
+reset during the receive data transfer time. Therefore, this er-
+ror indicator is present throughout the time that the
+associated character is available.
+Receiver Overrun lOVAN), Bit 5- Overrun is an error flag
+that indicates that one or more characters in the data stream
+were lost. That is, a character or a number of characters
+were received but not read from the Receive Data Register
+IRDRl prior to subsequent characters being received. The
+overrun condition begins at the midpoint of the last bit of the
+second character received in succession without a read of
+the RDR having occurred. The Overrun does not occur in the
+Status Register until the valid character prior to Overrun has
+....._______® MOTOROLA Semiconductor Products Inc.
+8MC6850
+been read. The RDRF bit remains set until the Overrun is
+reset. Character synchronization is maintained during the
+Overrun condition. The Overrun indication is reset after the
+reading of data from the Receive Data Register or by a
+Master Reset.
+Parity Error (PE), Bit 6 - The parity error flag indicates
+that the number of highs {ones) in the character does not
+agree with the preselected odd or even parity. Odd parity is
+defined to be when the total number of ones is odd. The
+parity error indication will be present as long as the data
+character is in the RDR. If no parity is selected, then both the
+transmitter parity generator output and the receiver partiy
+check results are inhibited.
+Interrupt Request (IRQ), Bit 7- The IRQ bit indicates the
+state of the IRQ output. Any interrupt condition with its ap-
+plicable enable will be indicated in this status bit. Anytime
+the IRQ output is low the IRQ bit will be high to indicate the
+interrupt or service request status. IRQ is cleared by a read
+operation to the Receive Data Register or a write operation
+to the Transmit Data Register.
+ORDERING INFORMATION
+Package Type Frequency {MHz) Temperature Order Number
+Ceramic 1.0 ooc to 70°C MC6850L
+L Suffix 1.0 -40°C to 85°C MC6850CL
+1.5 ooc to 70°C MC68A50L
+1.5 -40°C to 85°C MC68A50CL
+2.0 0°C to 70°C MC68850C
+Cerdip 1.0 ooc to 70°C MC6850S
+S Suffix 1.0 -40°C to 85°C MC6850CS
+1.5 ooc to 70°C MC68A50S
+1.5 -40°C to 85°C MC68A50CS
+2.0 ooc to 70°C MC68850S
+Plastic 1.0 ooc to 70°C MC6850P
+P Suffix 1.0 -40°C to 85°C MC6850CP
+1.5 0°C to 70°C MC68A50P
+1.5 -40°C to 85°C MC68A50CP
+2.0 0°C to 70°C MC68850P
+Literature Distribution Centers:
+USA: Motorola Literature Distribution; P.O. Box 20912; Phoenix, Arizona 85036.
+EUROPE: Motorola Ltd.; European Literature Centre; 88 Tanners Drive, Blakelands, Milton Keynes, MK14 5BP, England.
+JAPAN: Nippon Motorola Ltd.; 4-32-1, Nishi-Gotanda, Shinagawa-ku, Tokyo 141 Japan.
+ASIA-PACIFIC: Motorola Semiconductors H.K. Ltd.; Silicon Harbour Center, No.2 Dai King Street, Tai Po Industrial Estate,
+Tai Po, N.T., Hong Kong.
+._______® MOTOROLA Semiconductor Products Inc.
+9PACKAGE DIMENSIONS
+[::::::::]1
+CASE 623-03
+ICERDIPl
+B
+j
+I
+-J- . I
+-iG L -11-o N J--/-·M J-1,-
+MILLIMETERS INCHES
+NOTES: DIM MIN MAX MIN MAX
+1. DIM "L" TO CENTER OF
+A 31.24 32.77 1.230 1.290 LEADS WHEN FORMED
+s 12.70 15.49 0.500 0.610 PARALLEL.
+c 4.06 5.59 0.160 0.220 2. LEADSWITHIN 0.13 mm
+D 0.41 0.51 0.016 0.020 10.005) RADIUS OF TRUE
+F 1.27 1.52 0.050 0.060 POSITION AT SEATING
+G 2.54 sse o.1oo sse PLANE AT MAXIMUM
+J 0.20 0.30 0.008 0.012 MATERIAL CONDITION.
+K 2.29 4.06 0.090 0.160 (WHEN FORMED PARALLEL)
+L 15.24 BSC 0.600 BSC
+M oo 15° o• !50
+N 0.51 1.27 0.020 0.050
+D "I
+;
+i--
+H--' '-il .-J-o
+A
+MILLIMETERS
+DIM MIN MAX
+A 27.64 30.99
+B 14.73 15.34
+c 2.67 4.32
+D 0.38 0.53
+F 0.76 1.40
+G 2.54 BSC
+H 0.76 1.78
+J 0.20 0.30
+K 2.54 4.57
+L 14.99 15.49
+M - 1QO
+N 1.02 1.52
+8
+I
+" ____.!_
+--
+INCHES
+MIN MAX
+1.088 1.220
+0.580 0.604
+0.105 0.170
+0.015 0.021
+0.030 0.055
+0100 BSC
+0.030 0070
+0.008 n.nl'
+0.100 0.180
+0.590 0.610
+100
+0.040 0.060
+AA
+"'"'" " " I
+CASE 709-02
+IPLASTIC)
+B
+p
+" -vv-vvvvvv v-v
+- - -- A ----
+rC
+L
+I \ ·K -H- -·G·- F -..--- J·--
+MILLIMETERS INCHES
+DIM MIN MAX MIN MAX
+A 31.37 32.13 1.235 1.265
+B 13.72 14.22 0.540 0.560
+c 3.94 5.08 0.155 0.200
+D 0.36 0.56 0.014 0.022
+F 1.02 1.52 0.040 0.060
+G 2.54 BSC o.1oo sse
+H 1.65 2.03 0.065 0.080
+J 0.20 0.38 0.008 0.015
+K 2.92 3.43 0.115 0.135
+L 15.24 sse 0.600 BSC
+M 00 150 oo 15°
+N 0.51 1.02 0.020 0.040
+CASE 716-06
+ICERAMIC)
+NOTE:
+1. LEADSTRUE POSITIONED WITHIN
+0.25mm 10.010) DIA IATSEATING
+PLANE) AT MAXIMUM MATERIAL
+CONDITION.
+2. DIM "L"TO CENTER OF LEADS
+WHEN FORMED PARALLEL.
+0 ·S£-lTI\G -- M
+f't•,\E
+NOTES:
+1. POSITIONAL TOLERANCE OF LEADS 101,
+SHALL BE WITHIN 0.25 mm 10.010) AT
+MAXIMUM MATERIAL CONDITION, IN
+RELATION TO SEATING PLANE ANO
+EACH OTHER.
+2. DIMENSION LTO CENTER OF LEADS
+WHEN FORMED PARALLEL
+3. DIMENSION 8 DOES NOT INCLUDE MOLD
+FLASH.
+MOTOROLA Semiconductor Products Inc.
+3501 ED BLUESTEIN BLVD., AUSTIN, TEXAS 78721 • A SUBSIDIARY OF MOTOROLA INC.
+I
+(This page intentionally left blank.Motorolareservestherighttomakechangeswithoutfurthernoticetoanyproductsherein. Motorolamakesnowarranty,representationorguaranteeregarding
+the suitabilityofits products for anyparticularpurpose, nordoes Motorolaassume any liabilityarising outofthe applicationoruse ofany productorcircuit,
+andspecifiCallydisclaimsanyandallliability,includingwithoutlimitationconsequentialorincidentaldamages. "Typicarparameterscananddovaryindifferent
+applications. All operating parameters, including"Typlcals"mustbevalidatedforeachcustomerapplicationbycustomer'stechnical experts. Motoroladoes
+notconvey anylicense underitspatent rights northe rightsofothers. Motorolaproducts are notdesigned, intended,orauthorizedforuseascomponents in
+systems intendedforsurgical implantintothe body, orotherapplications intendedto supportorsustain life, orforanyotherapplicationinwhichthe failureof
+the Motorola product could create a situation where personal injury or death may occur. Should Buyer purchase or use Motorola products for any such
+unintendedorunauthorizedapplication,BuyershallindemnifyandholdMotorolaand its offiCers,employees,subsidiaries,affHiates,anddistributorsharmless
+against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+associatedwith such unintendedorunauthorizeduse,evenifsuchclaimallegesthatMotorolawasnegligentregardingthedesignormanufactureofthepart.
+Motorolaand ®are registeredtrademarks of Motorola, Inc. Motorola, Inc. isan Equal Opportunity/Affirmative Action Employer.
+Literature Distribution Centers:
+USA: Motorola Uterature Distribution; P.O. Box 20912; Phoenix, Arizona 85036.
+EUROPE: Motorola Ltd.; European Literature Centre; 88 Tanners Drive, Blakelands, Milton Keynes, MK145BP, England.
+JAPAN: Nippon Motorola Ltd.; 4-32-1, Nishi-Gotanda, Shinagawa-ku, Tokyo 141, Japan.
+ASIA PACIFIC: Motorola Semiconductors H.K. Ltd.; Silicon Harbour Center, No. 2 Dai King Street, Tai Po Industrial Estate,
+Tai Po, N.T., Hong Kong.
+•® MOTOROLA
+MC6850/D A11225-9 PRINTED IN USA(1994) MPS/POD MCU VGACAA
+11111111111111111111111111111111111111111111111111

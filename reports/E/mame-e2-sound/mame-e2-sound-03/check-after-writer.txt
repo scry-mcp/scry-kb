@@ -1,0 +1,2 @@
+k007232 rc=0 TOTAL entries 14, items 132, open 0, faults 0
+writer-check rc=0

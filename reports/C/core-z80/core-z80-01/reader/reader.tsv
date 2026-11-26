@@ -1,0 +1,73 @@
+z80-vectors	z80:vector:0x00	1	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	2	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	3	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	4	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	5	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	6	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	7	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	8	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	9	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	10	ok	doc row quoted from datasheet lines that say it
+z80-vectors	z80:vector:0x00	101	ok	reset body 761-777 stores no m_im; device_start 704 stores m_im = 0; no other device_reset in z80.cpp
+z80-vectors	z80:vector:0x00	102	ok	lines 763,765,767,774-776 show each call/store named; official 701-704 does not speak of them
+z80-vectors	z80:vector:0x00	103	ok	z80.lst 6894-6895 00c7 RST 0 -> @rst 0x00
+z80-vectors	z80:vector:0x00	104	ok	z80.lst 290 WZ = PC inside macro rst (287-290); official region does not speak of WZ
+z80-vectors	z80:vector:0x00	agrees mame 6	ok	766 PC = 0
+z80-vectors	z80:vector:0x00	agrees mame 7	ok	771-772 m_iff1 = 0; m_iff2 = 0
+z80-vectors	z80:vector:0x00	agrees mame 8	ok	768-770 m_i, m_r (and m_r2) cleared
+z80-vectors	z80:vector:0x00	agrees mame 1	ok	rst macro push PC; PC = addr with 0x00 at the C7 entry
+z80-vectors	z80:vector:0x00	agrees mame 2	ok	wm16_sp stores high byte then low byte, each wm_sp does SP-- first (39-45)
+z80-vectors	z80:vector:0x00	agrees mame 3	ok	PC = addr with @rst 0x00
+z80-vectors	z80:vector:0x08	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x08	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x08	101	ok	z80.lst entry lines show rst macro with address 0x08
+z80-vectors	z80:vector:0x08	agrees mame 1	ok	entry @rst 0x08 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x10	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x10	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x10	101	ok	z80.lst entry lines show rst macro with address 0x10
+z80-vectors	z80:vector:0x10	agrees mame 1	ok	entry @rst 0x10 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x18	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x18	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x18	101	ok	z80.lst entry lines show rst macro with address 0x18
+z80-vectors	z80:vector:0x18	agrees mame 1	ok	entry @rst 0x18 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x20	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x20	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x20	101	ok	z80.lst entry lines show rst macro with address 0x20
+z80-vectors	z80:vector:0x20	agrees mame 1	ok	entry @rst 0x20 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x28	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x28	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x28	101	ok	z80.lst entry lines show rst macro with address 0x28
+z80-vectors	z80:vector:0x28	agrees mame 1	ok	entry @rst 0x28 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x30	1	ok	doc row quoted from table line
+z80-vectors	z80:vector:0x30	2	ok	p/t table line quoted
+z80-vectors	z80:vector:0x30	101	ok	z80.lst entry lines show rst macro with address 0x30
+z80-vectors	z80:vector:0x30	agrees mame 1	ok	entry @rst 0x30 + macro push PC; PC = addr
+z80-vectors	z80:vector:0x38	1	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	2	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	3	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	4	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	5	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	6	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x38	101	ok	z80.lst 7092-7093
+z80-vectors	z80:vector:0x38	102	ok	1021-1022 condition and call as stated (else-if after the NMI test, which the sentence does not exclude)
+z80-vectors	z80:vector:0x38	agrees mame 1	ok	rst macro
+z80-vectors	z80:vector:0x38	agrees mame 3	ok	975 m_im == 1 branch, 980-981 push PC and PC = 0x0038
+z80-vectors	z80:vector:0x38	agrees mame 5	ok	955 m_iff1 = m_iff2 = 0 in take_interrupt, before the mode branches
+z80-vectors	z80:vector:0x66	1	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	2	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	3	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	4	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	5	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	6	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	7	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	8	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	9	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	10	ok	doc row says what quoted lines say
+z80-vectors	z80:vector:0x66	111	ok	798-801 matches: edge clear->asserted, total_cycles() guard; differs from plain edge row
+z80-vectors	z80:vector:0x66	112	ok	1019-1020
+z80-vectors	z80:vector:0x66	113	over	'charges five cycles' rests on a bare '+ 5' (897-898); the lines do not say cycles (true around: z80.lst:949-951,962-963 the comments 'interrupt latency' cycles before '+ 2' and 'CALL opcode timing' before '+ 5')
+z80-vectors	z80:vector:0x66	agrees mame 3	ok	1019-1022 NMI tested first, INT only in the else-if
+z80-vectors	z80:vector:0x66	agrees mame 4	ok	1019 NMI branch has no m_iff1 condition
+z80-vectors	z80:vector:0x66	agrees mame 5	ok	900 PC = 0x0066
+z80-vectors	z80:vector:0x66	agrees mame 7	ok	899-900 wm16_sp PC then PC = 0x0066
+z80-vectors	z80:vector:0x66	agrees mame 9	ok	896 m_iff1 = 0

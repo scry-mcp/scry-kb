@@ -1,0 +1,8 @@
+es5505:register:0x00..0x01:write: rows 31, quotes 33, items 145, open 0, owed elsewhere 0, faults 0
+es5505:register:0x02..0x03:write: rows 11, quotes 11, items 71, open 0, owed elsewhere 0, faults 0
+es5505:register:0x04..0x05:write: rows 12, quotes 12, items 62, open 0, owed elsewhere 0, faults 0
+es5505:register:0x06..0x07:write: rows 10, quotes 10, items 51, open 0, owed elsewhere 0, faults 0
+es5505:register:0x08..0x0C:write: rows 22, quotes 23, items 148, open 0, owed elsewhere 0, faults 0
+es5505:register:0x0D..0x0F:write: rows 12, quotes 16, items 84, open 0, owed elsewhere 11, faults 0
+official: official lines 220, owned by an entry 220, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 6, items 561, open 0, faults 0

@@ -1,0 +1,380 @@
+i8251-commands	i8251:command:0xC0..0xDF	1	ok	is row: lines 751-755 say ENTER HUNT should be included in the first command word written in sync mode
+i8251-commands	i8251:command:0xC0..0xDF	2	ok	doc row: lines 578-582 say master Reset bit initiates internal Reset returning to Mode Instruction format
+i8251-commands	i8251:command:0xC0..0xDF	agrees mame 2	agrees-no	cited line 576 only sets m_flags=I8251_NEXT_MODE; the sentence says an internal Reset is initiated, yet i8251.cpp 572-575 comment says 'not completely resets the chip', so only the mode-format half is done and there is no differs note
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 580-585 parent 0x80..0x9F	ok	owner 0x80..0x9F holds 580-585 by agrees rows 2 and 3
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 550 parent 0x00..0x1F	ok	owner holds 550 by agrees on its rows 2 and 4
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 562 parent 0x20..0x3F	ok	owner holds 562 by agrees on its row 2 (RTS)
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 563 parent 0x00..0x1F	ok	owner holds 563 by agrees on its row 3 (DTR)
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 565-568 parent 0x00..0x1F	ok	owner holds 565-568 by agrees on its row 6 (error reset)
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 587-588 parent 0x00..0x1F	ok	owner holds 587-588 by agrees on its row 5 (send break)
+i8251-commands	i8251:command:0xC0..0xDF	closed i8251.cpp 553-560 log	ok	lines are LOGCOM calls only
+i8251-commands	i8251:command:0xE0..0xFF	1	ok	is row: lines 842-851 say may come up in Mode/Sync/Command format, safest to load three 00H bytes with C/D=1; OCR damage 'Loadine' does not hide the sentence
+i8251-commands	i8251:command:0xE0..0xFF	2	ok	is row: lines 851-853 say Internal Reset command (40H) may then be issued to return to idle
+i8251-commands	i8251:command:0xE0..0xFF	3	ok	doc row: lines 838-840 say a Reset operation returns the 8251A to Mode Instruction format
+i8251-commands	i8251:command:0xE0..0xFF	agrees mame 3	ok	line 576 m_flags = I8251_NEXT_MODE does exactly the mode-format return the sentence states, nothing more claimed
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 580-585 parent 0x80..0x9F	ok	owner holds by agrees rows 2,3
+i8251-commands	i8251:command:0xE0..0xFF	closed 8251A.raw.txt 841 layout	ok	line 841 is the bare word NOTE:
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 550 parent 0x00..0x1F	ok	as above
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 562 parent 0x20..0x3F	ok	as above
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 563 parent 0x00..0x1F	ok	as above
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 565-568 parent 0x00..0x1F	ok	as above
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 587-588 parent 0x00..0x1F	ok	as above
+i8251-commands	i8251:command:0xE0..0xFF	closed i8251.cpp 553-560 log	ok	LOGCOM calls only
+6821pia-device	chip:device:pia6821	1	ok	is row: 504-505 say PIA must be configured during the restart program after reset
+6821pia-device	chip:device:pia6821	2	ok	394-397 say the active-low RESET resets all register bits to zero, usable as power-on and master reset
+6821pia-device	chip:device:pia6821	3	ok	502-504 say reset zeroes registers, sets PA, PB, CA2, CB2 as inputs and disables interrupts, with the text-says hedge kept
+6821pia-device	chip:device:pia6821	4	ok	534-537 say A port inputs with pullups, B floats high or low
+6821pia-device	chip:device:pia6821	5	ok	412-414 say IRQA and IRQB interrupt the MPU directly or through priority circuitry
+6821pia-device	chip:device:pia6821	6	ok	418-423 say two flag bits per request line and four enable bits
+6821pia-device	chip:device:pia6821	7	ok	424-427 say software routine reads and tests the control registers on a prioritized basis
+6821pia-device	chip:device:pia6821	8	ok	430-432 say a cleared flag cannot be enabled to be set until the PIA is deselected during an E pulse
+6821pia-device	chip:device:pia6821	9	ok	432-436 say at least one E pulse must occur from inactive to active edge to condition the edge sense network
+6821pia-device	chip:device:pia6821	10	ok	436-439 say flag is set on next active transition once enabled and conditioned
+6821pia-device	chip:device:pia6821	11	ok	482-485 say CA1/CB1 are input only, set interrupt flags, active transition programmed by control registers
+6821pia-device	chip:device:pia6821	12	over	lines 666-668 never name CA2 (they start 'of Output Register A; returned high by next active CA1 transition'); subject CA2 and the read-strobe mode are in the lines before (true around: MC6821.raw.txt:662-668)
+6821pia-device	chip:device:pia6821	13	ok	486-487 say CA2 can be programmed to act as an interrupt input
+6821pia-device	chip:device:pia6821	14	ok	492-493 say CB2 may be programmed to act as an interrupt input
+6821pia-device	chip:device:pia6821	101	vs	official row 3 (502-504) says reset sets CA2 as an input and line 489 gives CA2 as an input an internal pullup, so the official text does speak of CA2's level after reset; the emulator drives it high (166-167): differs or agrees, not extra
+6821pia-device	chip:device:pia6821	102	ok	905-910 etc show flag set from old level, new level and control-register edge bit with no E pulse in the condition
+6821pia-device	chip:device:pia6821	103	ok	lines 905-910 etc. show the stored previous level compared with the new one and no E pulse; naming the enclosing functions is a label, the claim rests on the lines
+6821pia-device	chip:device:pia6821	104	ok	lines 905-910 etc. show the stored previous level compared with the new one and no E pulse; naming the enclosing functions is a label, the claim rests on the lines
+6821pia-device	chip:device:pia6821	agrees mame 2	ok	143-161 zero every register and flag and clear both IRQ lines; the can-serve-as-power-on clause is a use of the line, not a behaviour
+6821pia-device	chip:device:pia6821	agrees mame 3	ok	ddr_a, ddr_b, ctl_a, ctl_b, out and irq flags zeroed, IRQ lines cleared at 143-161
+6821pia-device	chip:device:pia6821	agrees mame 4	ok	165 writes 0xff to port A handler (comment: internal pullups) and 171 hands port B to the three-state handler
+6821pia-device	chip:device:pia6821	agrees mame 6	ok	four flag stores each followed by update_interrupts, and 182-196 gating by enables before asserting IRQ
+6821pia-device	chip:device:pia6821	agrees mame 11	ok	905-910, 1030-1035 set the flag from the edge bit of the control register; 921-922, 1047-1048 store the input level
+6821pia-device	chip:device:pia6821	unfollowed mame 12	ok	917 is the call set_out_ca2(true) whose body is another entry's; the guarding condition is the closed line 916
+6821pia-device	chip:device:pia6821	agrees mame 13	ok	935-940 flag set when c2_input and transition; 947-948 stores the level
+6821pia-device	chip:device:pia6821	agrees mame 14	ok	1061-1068 flag set when c2_input and transition; 1075-1076 stores the level
+6821pia-device	chip:device:pia6821	closed MC6821.raw.txt 415-417 electrical	ok	open drain, wire-OR: electrical
+6821pia-device	chip:device:pia6821	closed MC6821.raw.txt 488-489 electrical	ok	TTL compatibility and pullup of CA2: electrical
+6821pia-device	chip:device:pia6821	closed MC6821.raw.txt 494-496 electrical	ok	TTL compatibility of CB2: electrical
+6821pia-device	chip:device:pia6821	closed 6821pia.cpp 916 decode	ok	one if condition
+6850acia-device	chip:device:acia6850	1	ok	305-307 say master reset (CR0, CR1) must be set immediately after power-up
+6850acia-device	chip:device:acia6850	2	ok	305-307 say master reset insures the reset condition after power-up
+6850acia-device	chip:device:acia6850	4	ok	416-418 say IRQ stays low while the cause is present and the interrupt enable is set
+6850acia-device	chip:device:acia6850	5	ok	418-420 say IRQ status bit high indicates IRQ output active
+6850acia-device	chip:device:acia6850	6	ok	421-425 say transmitter interrupts when Tx interrupt enabled by CR5/CR6 and TDRE high
+6850acia-device	chip:device:acia6850	7	ok	430-432 say Tx interrupt masked via CR5/CR6 or loss of CTS which inhibits TDRE
+6850acia-device	chip:device:acia6850	8	ok	432-436 say receiver interrupts on RIE set with RDRF high, overrun, or DCD high
+6850acia-device	chip:device:acia6850	9	ok	441-442 say receiver interrupt masked by resetting the Receiver Interrupt Enable
+6850acia-device	chip:device:acia6850	101	over	'm_divide starts at 0, the divide value of master reset' : lines 89 and 151-153 do not show 0 is the master-reset value (true around: 6850acia.cpp:32-38 table with 0 last, 202 'if (m_divide == 0)'); also device_reset is not named in the lines; a differs row 2 should show what departs from 'master reset insures the reset condition'
+6850acia-device	chip:device:acia6850	102	ok	248 returns on rx_irq_enable, m_divide, RDRF and dcd_irq_pending only; no overrun flag in that expression
+6850acia-device	chip:device:acia6850	agrees mame 4	ok	243 and 248 give the IRQ condition from cause and enable, 253 combines, 604-623 drive the output
+6850acia-device	chip:device:acia6850	agrees mame 5	ok	614-621 set SR_IRQ exactly when the IRQ output is active, 623 drives the handler
+6850acia-device	chip:device:acia6850	agrees mame 6	ok	243 shows tx_irq_enable and TDRE in the interrupt condition
+6850acia-device	chip:device:acia6850	agrees mame 7	agrees-no	243 masks the interrupt by SR_CTS and by m_tx_irq_enable, but the row also says loss of CTS inhibits the TDRE status bit, which is done at 6850acia.cpp:160-163 in status_r, not in the cited line
+6850acia-device	chip:device:acia6850	agrees mame 9	ok	248 has m_rx_irq_enable in the receive-interrupt condition
+6850acia-device	chip:device:acia6850	closed MC6850.raw.txt 414-415 electrical	ok	TTL-compatible open-drain output: electrical
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 196 0x00:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 182 0x00:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 223 0x00:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 272 0x01:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 284 0x01:read parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 321 0x00:read parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 169 0x00:read parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 199 0x00:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 211 0x00:write parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 295 0x01:read parent acia6850:register:	ok	owner entry holds this line by a row or a note of its own (cited lines checked in review-acia6850.txt)
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 346 unseen	ok	346 is inside write_rxc, clocked by RxC
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 347 unseen	ok	347 is inside write_rxc, clocked by RxC
+6850acia-device	chip:device:acia6850	closed 6850acia.cpp 510 unseen	ok	510 is in the transmitter state machine on TxC
+acia6850	acia6850:register:0x00:read	1	ok	607-608 say status is available by reading the Status Register
+acia6850	acia6850:register:0x00:read	2	ok	608-609 say read-only, selected when RS low and R/W high
+acia6850	acia6850:register:0x00:read	3	ok	426-428 say TDRE is current status except when inhibited by CTS high or reset
+acia6850	acia6850:register:0x00:read	4	ok	613-616 say RDRF set on transfer, cleared by MPU read of RDR or master reset
+acia6850	acia6850:register:0x00:read	5	ok	618-619 say DCD high also causes RDRF to indicate empty
+acia6850	acia6850:register:0x00:read	6	ok	637-641 say CTS bit follows the input and in the high state TDRE is inhibited and bit is high
+acia6850	acia6850:register:0x00:read	7	ok	438-439 say Overrun/loss-of-DCD interrupts are cleared by reading status after the error
+acia6850	acia6850:register:0x00:read	101	ok	158-173 is the whole status_r body: only TDRE is masked, status returned as stored, no DCD test
+acia6850	acia6850:register:0x00:read	102	over	'an overrun sets no interrupt' needs update_irq (line 253) to be the only interrupt source; cited 165-170 and 248 only show calculate_rxirq's expression (true around: 6850acia.cpp:251-254)
+acia6850	acia6850:register:0x00:read	agrees mame 2	ok	314 picks status_r when offset bit 0 is low, 173 returns status
+acia6850	acia6850:register:0x00:read	agrees mame 3	ok	160-163 mask TDRE when m_divide is 0 or CTS set; baseline TDRE state is the stores closed to their owners
+acia6850	acia6850:register:0x00:read	agrees mame 6	ok	319-326 store the CTS input in the status bit, 160-163 mask TDRE on CTS
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 223 acia6850:register:0x00:write parent 	ok	owner holds the line (checked in the owner's review block)
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 272 acia6850:register:0x01:write parent 	ok	owner holds the line (checked in the owner's review block)
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 284 acia6850:register:0x01:read parent 	ok	owner holds the line (checked in the owner's review block)
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 616 chip:device:acia6850 parent 	ok	owner holds the line (checked in the owner's review block)
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 346 unseen	ok	346 is in write_rxc
+acia6850	acia6850:register:0x00:read	closed 6850acia.cpp 510 unseen	ok	510 is in the transmitter state machine
+acia6850	acia6850:register:0x00:write	1	ok	553-557 say eight write-only bits controlling receiver, transmitter, interrupt enables, RTS
+acia6850	acia6850:register:0x00:write	2	ok	553-554 say selected when RS and R/W are low
+acia6850	acia6850:register:0x00:write	3	ok	558-561 say CR0 and CR1 determine divide ratios in transmitter and receiver
+acia6850	acia6850:register:0x00:write	4	over	lines 563-564 give 'initializes both the receiver and transmitter' but not that CR0 and CR1 provide the master reset (true around: MC6850.raw.txt:561-564)
+acia6850	acia6850:register:0x00:write	17	ok	561-563 say master reset clears the Status Register except external CTS and DCD
+acia6850	acia6850:register:0x00:write	5	ok	568-574 give the divide table with 11 master reset
+acia6850	acia6850:register:0x00:write	6	ok	575-586 give the word select table
+acia6850	acia6850:register:0x00:write	7	ok	587-588 say changes are not buffered and effective immediately
+acia6850	acia6850:register:0x00:write	8	ok	589-600 give the CR6 CR5 table
+acia6850	acia6850:register:0x00:write	9	ok	601-605 say a high CR7 enables RDRF, overrun and low-to-high DCD interrupts; 'is stored' is the convention for a bit's purpose
+acia6850	acia6850:register:0x00:write	10	ok	475-479 say RTS corresponds to CR5/CR6, low when CR6=0 or both 1
+acia6850	acia6850:register:0x00:write	16	ok	480 says the output can be used as DTR
+acia6850	acia6850:register:0x00:write	11	ok	308-309 say IRQ and RTS held at level 1 during the first master reset
+acia6850	acia6850:register:0x00:write	12	ok	308-309 say the same for IRQ
+acia6850	acia6850:register:0x00:write	13	ok	309-311 say RTS programmable on other master resets
+acia6850	acia6850:register:0x00:write	14	ok	309-311 say IRQ held high on other master resets
+acia6850	acia6850:register:0x00:write	15	ok	311-313 say CR5/CR6 should be programmed to define RTS on master reset
+acia6850	acia6850:register:0x00:write	101	ok	223-227 keep TDRE and CTS and clear the rest; 229-232 set DCD from m_dcd
+acia6850	acia6850:register:0x00:write	agrees mame 2	ok	306-309 route offset bit 0 low to control_w
+acia6850	acia6850:register:0x00:write	agrees mame 3	ok	181-182 and table 32-38 store the divide selected by CR0/CR1
+acia6850	acia6850:register:0x00:write	agrees mame 4	ok	202-218 reset receive and transmit state and drive TxD in the divide-0 branch
+acia6850	acia6850:register:0x00:write	agrees mame 5	ok	181-182 index the table 1,16,64,0 by CR1 CR0
+acia6850	acia6850:register:0x00:write	agrees mame 6	ok	186-189 index the table by CR4 CR3 CR2 and it matches the document table row for row
+acia6850	acia6850:register:0x00:write	agrees mame 7	ok	187-189 store word length, parity and stop bits straight into the live members
+acia6850	acia6850:register:0x00:write	agrees mame 8	ok	194-196 and table 53-60 match the CR6 CR5 table; 235 and 595-598 drive RTS
+acia6850	acia6850:register:0x00:write	agrees mame 9	ok	199 stores CR7 as the receive interrupt enable
+acia6850	acia6850:register:0x00:write	agrees mame 10	ok	193-196, table 53-60 and 235, 595-598 give RTS low for CR6=0 and for 11, high for 10
+acia6850	acia6850:register:0x00:write	agrees mame 11	ok	204-208 set rts=1 on the first master reset, driven out at 235
+acia6850	acia6850:register:0x00:write	unfollowed mame 12	ok	237 is a call to update_irq whose body belongs to the device entry; no cited line shows the IRQ level
+acia6850	acia6850:register:0x00:write	agrees mame 13	ok	194-196 and table, 235, 595-598 give programmable RTS outside the first reset
+acia6850	acia6850:register:0x00:write	unfollowed mame 14	ok	237 is a call to update_irq, as for row 12
+acia6850	acia6850:register:0x00:write	closed 6850acia.cpp 190 log	ok	LOGSETUP only
+acia6850	acia6850:register:0x01:read	1	ok	509-513 say data moves from the deserializer on a complete character and RDRF goes high
+acia6850	acia6850:register:0x01:read	2	ok	513-516 say RDR is read by selecting it with RS and R/W high
+acia6850	acia6850:register:0x01:read	3	ok	516-518 say the non-destructive read clears RDRF while data is retained
+acia6850	acia6850:register:0x01:read	4	over	line 437 starts 'bit can be cleared'; what is cleared is 'an interrupt resulting from the RDRF status bit', named in 436 (true around: MC6850.raw.txt:436-437)
+acia6850	acia6850:register:0x01:read	5	over	line 440 holds 'curred and then reading the Receive Data Register'; the loss-of-DCD interrupt subject is in 438-439 (true around: MC6850.raw.txt:438-441)
+acia6850	acia6850:register:0x01:read	6	ok	518-519 say RDRF keeps whether the data is current
+acia6850	acia6850:register:0x01:read	102	ok	280-299 whole guarded block: with side effects disabled no status flag, pending flag or update_irq runs; no official line speaks of debugger reads
+acia6850	acia6850:register:0x01:read	101	vs	official lines speak of overrun and the data read (438-440, in the status entry's row 7 and this entry's 440); this note says what an overrun read does, so it is differs or absent on that row, not extra
+acia6850	acia6850:register:0x01:read	agrees mame 2	agrees-no	301 returns m_rdr but the selection by RS high is 314 BIT(offset,0) ? data_r() : status_r(), not cited
+acia6850	acia6850:register:0x01:read	agrees mame 3	ok	290 clears RDRF and 301 returns m_rdr untouched
+acia6850	acia6850:register:0x01:read	agrees mame 4	ok	289-290 clear the status bits on a data read
+acia6850	acia6850:register:0x01:read	agrees mame 5	ok	293-296 clear the DCD pending state on a data read
+acia6850	acia6850:register:0x01:read	closed 6850acia.cpp 439 unseen	ok	439 is in the receive state machine
+acia6850	acia6850:register:0x01:write	1	ok	496-498 say written during E negative transition, addressed with RS high and R/W low
+acia6850	acia6850:register:0x01:write	2	ok	498-500 say writing clears TDRE
+acia6850	acia6850:register:0x01:write	3	ok	429 says the interrupt is cleared by writing data
+acia6850	acia6850:register:0x01:write	101	ok	260-273 whole branch: divide 0 only logs, else stores m_tdr; no official line speaks of writes in reset
+acia6850	acia6850:register:0x01:write	agrees mame 2	ok	271-272 store the byte and clear TDRE
+acia6850	acia6850:register:0x01:write	agrees mame 3	agrees-no	271-272 clear TDRE but the interrupt itself is recomputed in update_irq, only called at 275 (body at 6850acia.cpp:251-254, owned by the device entry); it should be unfollowed or cite the effect
+mc68681-device	chip:device:mc68681	1	ok	811-812 say the DUART is reset by RESET or by programming the command register
+mc68681-device	chip:device:mc68681	2	ok	812-815 name IMR, ISR, OPR, OPCR as cleared by a hardware reset
+mc68681-device	chip:device:mc68681	3	ok	812-813 say SRA and SRB are cleared
+mc68681-device	chip:device:mc68681	4	ok	814-815 say IVR is initialised to 0F16
+mc68681-device	chip:device:mc68681	5	ok	815-816 say OP0 through OP3 go high
+mc68681-device	chip:device:mc68681	6	ok	816 says counter/timer placed in timer mode
+mc68681-device	chip:device:mc68681	7	ok	816-818 say channels inactive with TxDA/TxDB in mark (high)
+mc68681-device	chip:device:mc68681	102	ok	282-284 clear CTR.d and IPCR; no official line names the counter preset or IPCR
+mc68681-device	chip:device:mc68681	103	ok	286-287 clear m_irq_state and call write_irq(CLEAR_LINE)
+mc68681-device	chip:device:mc68681	104	over	'the flag that a vector has been read' is a gloss of the name not shown by line 296 (true around: mc68681.h:221 'if this is read and IRQ is active, it counts as pulling IACK')
+mc68681-device	chip:device:mc68681	105	ok	1369-1373 set frame 8 N 1, zero both baud rates, CSR and m_tx_break
+mc68681-device	chip:device:mc68681	101	ok	277 ACR = 0; 969-981 show bit 6 set is 'Entering timer mode' and clear is 'Leaving timer mode'
+mc68681-device	chip:device:mc68681	agrees mame 2	ok	278-281 zero IMR, ISR, OPCR, OPR
+mc68681-device	chip:device:mc68681	agrees mame 4	ok	295 IVR = 0x0f
+mc68681-device	chip:device:mc68681	agrees mame 5	ok	281 and 288: OPR=0 then write_outport(OPR ^ 0xff) puts the outputs high
+mc68681-device	chip:device:mc68681	unfollowed mame 3	ok	1364-1367 are write_CR calls (engine), no cited line shows SRA/SRB cleared
+mc68681-device	chip:device:mc68681	unfollowed mame 7	ok	1364-1367 are write_CR calls (engine), no cited line shows TxD level
+mc68681	mc68681:register:0x00:read	1	over	line 1166 holds two copies of the name and a row of 0/1; RS4-RS1 and the read/write columns are the header on the line before (true around: MC68681.raw.txt:1165-1166)
+mc68681	mc68681:register:0x00:read	2	ok	1287-1289 say independent auxiliary pointers set to MR1 by RESET or reset pointer command
+mc68681	mc68681:register:0x00:read	3	ok	1289-1293 say any read or write at MR1 moves the pointer to MR2 where it stays
+mc68681	mc68681:register:0x00:read	agrees mame 3	ok	1599-1608: pointer 0 returns MR1 and sets pointer to 1, else returns MR2 without changing it; 689 routes offset 0 to the channel read
+mc68681	mc68681:register:0x00:read	closed mc68681.cpp 684 decode	ok	switch line
+mc68681	mc68681:register:0x00:read	closed mc68681.cpp 687-688 decode	ok	case labels
+mc68681	mc68681:register:0x00:read	closed mc68681.cpp 1597 decode	ok	switch line
+mc68681	mc68681:register:0x00:write	1	ok	1559-1560 say MR1A is accessed when the pointer points to MR1
+mc68681	mc68681:register:0x00:write	2	ok	1562-1563 say after reading or writing MR1A the pointer points to MR2A
+mc68681	mc68681:register:0x00:write	3	ok	1595-1597 say MR2A is accessed after any access to MR1A and accesses to MR2A do not change the pointer
+mc68681	mc68681:register:0x00:write	4	ok	1586-1590 and 1582-1585 give the parity mode and type bits; 'is stored' is the convention for a bit's purpose
+mc68681	mc68681:register:0x00:write	9	ok	1591-1593 say MR1A[1:0] selects data bits per character
+mc68681	mc68681:register:0x00:write	5	ok	1571-1572 say MR1A[6] selects RxRDY or FFULL for CPU interrupts
+mc68681	mc68681:register:0x00:write	6	ok	1584-1585 say MR1A[4:3]=11 selects multidrop
+mc68681	mc68681:register:0x00:write	7	ok	1598-1601 say MR2A[7:6] selects normal, auto echo, local or remote loopback and 00 is normal
+mc68681	mc68681:register:0x00:write	8	ok	1660-1668 say MR2A[3:0] programs the stop bit length in sixteenths
+mc68681	mc68681:register:0x00:write	101	over	'MR1 bits 4:3 = 11' needs the shift and mask at line 1671, not cited; lines show only 'case 3: // multidrop mode' (true around: mc68681.cpp:1671 switch ((MR1 >> 3) & 3))
+mc68681	mc68681:register:0x00:write	102	ok	1499-1510 whole switch: 0x40 and 0xc0 clear TxRDY, the others only break
+mc68681	mc68681:register:0x00:write	103	over	'MR2 bits 1:0 are not used' needs every MR2 use; the cited switch only shows (MR2 >> 2) & 3 (true around: mc68681.cpp MR2 is only read at 1383, 1461, 1499, 1699, 1769, 1785 with masks 0xc0 and (MR2 >> 2) & 3)
+mc68681	mc68681:register:0x00:write	104	ok	1514-1527 set or clear the channel ISR TxRDY bit from SR TxRDY
+mc68681	mc68681:register:0x00:write	agrees mame 2	ok	1655-1658 write MR1 when the pointer is 0 and set the pointer to 1
+mc68681	mc68681:register:0x00:write	agrees mame 3	ok	1660-1663 write MR2 when the pointer is 1 without touching it
+mc68681	mc68681:register:0x00:write	agrees mame 4	ok	1657 stores MR1, 1664 recalculates framing, 1670-1689 map bits 4:3 and 2 to parity
+mc68681	mc68681:register:0x00:write	unfollowed mame 9	unfollowed-no	the cited line 1717 is set_data_frame(1, (MR1 & 3) + 5, parity, stopbits): the argument shows MR1[1:0] chosen as data bits per character, which is what the row says; only the engine's use of it is not followed
+mc68681	mc68681:register:0x00:write	agrees mame 5	ok	1665 calls update_interrupts; 1529-1550 choose FFULL or RxRDY by MR1 bit and set or clear the ISR bit
+mc68681	mc68681:register:0x00:write	closed mc68681.cpp 951 decode	ok	switch line
+mc68681	mc68681:register:0x00:write	closed mc68681.cpp 954-956 decode	ok	case labels of other registers
+mc68681	mc68681:register:0x00:write	closed mc68681.cpp 1628 decode	ok	switch line
+mc68681	mc68681:register:0x01:read	1	over	line 1167 does not say which column is the read: RS4-RS1 and Read/Write headings are the line before (true around: MC68681.raw.txt:1165-1167)
+mc68681	mc68681:register:0x01:read	2	ok	1787-1788 say the paragraphs describe the channel A status register
+mc68681	mc68681:register:0x01:read	3	over	line 1167 alone does not say that the first name is the read and RS4-RS1 is the address (true around: MC68681.raw.txt:1165-1167)
+mc68681	mc68681:register:0x01:read	4	ok	1800-1803 say framing error is set when a stop bit was not detected
+mc68681	mc68681:register:0x01:read	5	ok	1804-1807 say parity error is set with with-parity or force-parity and incorrect parity
+mc68681	mc68681:register:0x01:read	6	ok	1808-1813 say overrun is set on a new character when the FIFO is full and the shift register waits
+mc68681	mc68681:register:0x01:read	7	ok	1814-1818 say transmitter empty is set after the last stop bit if no character waits in the THR
+mc68681	mc68681:register:0x01:read	8	ok	1819-1824 say TxRDY is set when the character moves to the shift register
+mc68681	mc68681:register:0x01:read	9	ok	1825-1829 say FIFO full is set when the transfer fills all three positions
+mc68681	mc68681:register:0x01:read	10	ok	1830-1833 say RxRDY is set when the character moves from the shift register to the FIFO
+mc68681	mc68681:register:0x01:read	11	ok	1578-1581 say block mode accumulates (logical OR) the status of characters coming to the top of the FIFO
+mc68681	mc68681:register:0x01:read	101	over	'after the start bit' is not in lines 1489-1493 (++m_bits_transmitted > 1); the comment 'TxRDY is not set until the end of start bit time' is at line 1488 (true around: mc68681.cpp:1488)
+mc68681	mc68681:register:0x01:read	102	ok	1401-1415 store into rx_fifo with write pointer and count and wrap at the size; no official line speaks of the array
+mc68681	mc68681:register:0x01:read	103	ok	1461-1486: not local loopback sends the bit to the TxD handler, local loopback (0x80) feeds rx_w; official lines name loopback only in a list of modes
+mc68681	mc68681:register:0x01:read	agrees mame 3	ok	689 routes to the channel read, 1612 returns SR
+mc68681	mc68681:register:0x01:read	agrees mame 4	ok	1383-1390 pass the framing error to rx_fifo_push and 1422 ORs errors into SR
+mc68681	mc68681:register:0x01:read	agrees mame 5	ok	1383-1390 pass the parity error and 1422 ORs it into SR
+mc68681	mc68681:register:0x01:read	agrees mame 6	ok	1396-1400 set STATUS_OVERRUN_ERROR when the FIFO count is already one past its size
+mc68681	mc68681:register:0x01:read	agrees mame 7	ok	1443-1454 else branch (no character in the buffer) sets TRANSMITTER_EMPTY
+mc68681	mc68681:register:0x01:read	agrees mame 9	ok	1424-1425 set FIFO_FULL when the count reaches the FIFO size
+mc68681	mc68681:register:0x01:read	agrees mame 10	ok	1417-1419 set RECEIVER_READY when the first character enters the FIFO
+mc68681	mc68681:register:0x01:read	agrees mame 11	ok	1420-1422 clear FE/PE/RB unless block mode, then OR the errors in
+mc68681	mc68681:register:0x01:read	closed mc68681.cpp 684 decode	ok	switch line
+mc68681	mc68681:register:0x01:read	closed mc68681.cpp 688 decode	ok	case label
+mc68681	mc68681:register:0x01:read	closed mc68681.cpp 1597 decode	ok	switch line
+mc68681	mc68681:register:0x01:write	1	ok	1684-1685 say the paragraphs describe CSRA
+mc68681	mc68681:register:0x01:write	2	ok	1686-1689 say CSRA[7:4] picks the receiver clock from two sets by ACR[7]
+mc68681	mc68681:register:0x01:write	3	ok	1693-1696 say CSRA[3:0] picks the transmitter clock from two sets as for the receiver
+mc68681	mc68681:register:0x01:write	4	ok	1346-1359 give the table of codes 0000 to 1100 for both sets (OCR spacing damage does not hide the rows)
+mc68681	mc68681:register:0x01:write	5	ok	1360-1365 say 1101 is timer, 1110 IP4-16X, 1111 IP4-1X, receiver always 16X except 1111
+mc68681	mc68681:register:0x01:write	6	ok	1696-1698 say CSRA[3:1]=111 uses the external clock on IP3, 1X for 1111
+mc68681	mc68681:register:0x01:write	7	ok	1689-1692 say CSRA[7:5]=111 uses the external clock on IP4, 1X for 1111
+mc68681	mc68681:register:0x01:write	101	wrong	the ip3clk branch for 1110 and 1111 sits inside 'if (BIT(ACR, 7) == 0)' (mc68681.cpp:1135); with ACR[7]=1 line 1164 baud_rate_ACR_1[data & 0x0f] gives 0, so 'for 1110 and 1111 uses ip3clk' is not unconditional; also 'receiver and transmitter alike' is not in the cited lines (calls at 1636-1637)
+mc68681	mc68681:register:0x01:write	102	wrong	same unconditional claim: the ip3clk selection is only in the ACR[7]=0 branch (mc68681.cpp:1135-1148); with ACR[7]=1 the receiver gets baud_rate_ACR_1[...] = 0 (line 1164)
+mc68681	mc68681:register:0x01:write	104	ok	lines 82 and 84 give both tables; they match the document's rates except 134 for 134.5
+mc68681	mc68681:register:0x01:write	103	wrong	channel B ip5clk selection is also inside 'if (BIT(ACR, 7) == 0)' (mc68681.cpp:1135); with ACR[7]=1 line 1164 gives the table value 0
+mc68681	mc68681:register:0x01:write	agrees mame 2	ok	1637 passes (data>>4)&0xf to calc_baud; 1135-1137 and 1162-1164 pick the table by ACR bit 7; 1173 returns it
+mc68681	mc68681:register:0x01:write	agrees mame 3	ok	1636 passes data&0xf to calc_baud with the same table choice
+mc68681	mc68681:register:0x01:write	agrees mame 6	agrees-no	1139-1148 give ip3clk for 1110/1111 only inside the ACR[7]=0 branch (line 1135); the row has no ACR condition and with ACR[7]=1 line 1164 gives 0, so the lines do only part of the row
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 1167-1170 log	ok	LOG call only
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 951 decode	ok	switch line
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 955-956 decode	ok	case labels
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 1628 decode	ok	switch line
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 218 unseen	ok	218 is set_clocks, board configuration
+mc68681	mc68681:register:0x01:write	closed mc68681.cpp 220 unseen	ok	220 is set_clocks, board configuration
+mc68681	mc68681:register:0x02:read	1	ok	1162-1163 say do-not-access locations should never be read, used by the factory for test
+mc68681	mc68681:register:0x02:read	2	over	line 1168 alone does not say the first name is the read column nor that 0010 is RS4-RS1 (true around: MC68681.raw.txt:1165-1168)
+mc68681	mc68681:register:0x02:read	3	ok	1182-1183 (full line in the capture: 'Will result In undeSired effects') say reading gives undesired effects, possible incorrect transmission or reception, register contents may change
+mc68681	mc68681:register:0x02:read	101	over	'a read at offset 0x02 ends in the default branch' needs the case list, which the cited lines do not show (true around: mc68681.cpp:684-766, the switch has cases 0x00,0x01,0x03..0x09,0x0a,0x0b,0x0d,0x0e,0x0f and no 0x02)
+pia6821	pia6821:register:0x00:read	1	ok	506-510 say six locations selected by RS0, RS1 and control register bit 2
+pia6821	pia6821:register:0x00:read	2	over	lines 517-518 are table rows '0 0 1 X'; the RS1 RS0 CRA-2 CRB-2 headings are line 516 (true around: MC6821.raw.txt:516-518)
+pia6821	pia6821:register:0x00:read	3	ok	451-452 say data on lines programmed as inputs appears on the MPU data bus lines
+pia6821	pia6821:register:0x00:read	4	ok	460-461 say OR A can be read when the lines are programmed as outputs
+pia6821	pia6821:register:0x00:read	5	ok	538-541 say a port A read reads the pin, a port B read comes from the latch
+pia6821	pia6821:register:0x00:read	6	over	lines 428-429 end 'of the corresponding'; 'data register' is the first words of line 430 (true around: MC6821.raw.txt:428-430)
+pia6821	pia6821:register:0x00:read	7	ok	663-665 say b3=0 read strobe with CA1 restore, CA2 low on first high-to-low E after a read
+pia6821	pia6821:register:0x00:read	8	ok	669, 671-672 say b3=1 read strobe with E restore, CA2 low on first high-to-low E after a read
+pia6821	pia6821:register:0x00:read	9	ok	673-675 say CA2 returned high by next high-to-low E transition during a deselect
+pia6821	pia6821:register:0x00:read	101	ok	238-240 show output pins from m_out_a except those in the override mask, which take the pin level
+pia6821	pia6821:register:0x00:read	102	ok	403-408 set CA2 low inside the read path
+pia6821	pia6821:register:0x00:read	103	ok	403-408 as for row 102
+pia6821	pia6821:register:0x00:read	106	over	'With bit 3 = 1' is not in lines 406-411; strobe_e_reset is BIT(c, 3) at 6821pia.cpp:1111, the lines only show the call and the comment 'cleared by the E'
+pia6821	pia6821:register:0x00:read	104	ok	395-416 whole side-effects guard holds the flag clears and CA2 changes
+pia6821	pia6821:register:0x00:read	105	over	'with no input handler' is the else at line 215 (the test is line 211), outside the cited 216-231 (true around: 6821pia.cpp:211-231)
+pia6821	pia6821:register:0x00:read	agrees mame 2	ok	583 picks port_a_r or ddr_a_r by output_selected(m_ctl_a); 417 and 431 return them
+pia6821	pia6821:register:0x00:read	agrees mame 3	ok	238-242 return the pin data for DDR=0 bits
+pia6821	pia6821:register:0x00:read	agrees mame 4	ok	239 returns m_out_a for output bits
+pia6821	pia6821:register:0x00:read	agrees mame 6	ok	398-400 clear both flags and update interrupts in the read
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 579 decode	ok	switch line
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 511-512 layout	ok	sentence introducing the table
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 513-516 layout	ok	table heading
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 662 layout	ok	the word CA2
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 670 layout	ok	the word CB2
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 453-454 electrical	ok	pullup load: electrical
+pia6821	pia6821:register:0x00:read	closed MC6821.raw.txt 462-468 electrical	ok	voltage thresholds: electrical
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 211 decode	ok	handler test
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 146 parent chip:device:pia6821	ok	device agrees rows 2 and 3 over 143-154
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 743 parent 0x01:write	ok	owner agrees row 2 on 743
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 145 parent chip:device:pia6821	ok	device holds 143-154
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 678 parent 0x00:write	ok	owner agrees row 2 over 675-678
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 143 parent chip:device:pia6821	ok	device holds 143-154
+pia6821	pia6821:register:0x00:read	closed 6821pia.cpp 660 parent 0x00:write	ok	owner agrees row 3 on 660
+pia6821	pia6821:register:0x00:write	1	ok	444-446 say each peripheral data line can be programmed as input or output
+pia6821	pia6821:register:0x00:write	2	ok	446-450 say DDR 1 is output and 0 is input; 'is stored' for the bit's purpose
+pia6821	pia6821:register:0x00:write	3	ok	455-459 say OR A data appears on output lines, 1 high, 0 low
+pia6821	pia6821:register:0x00:write	101	ok	619-625 else branch: sets needs_pulled and logs if one was already pending
+pia6821	pia6821:register:0x00:write	agrees mame 2	ok	675-678 store DDR A, 680 and 823 re-send, 611-617 and 304-315 give outputs and inputs by DDR
+pia6821	pia6821:register:0x00:write	agrees mame 3	ok	660 stores out_a, 663 and 821 send it, 304-315 mix out_a for output bits
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 816 decode	ok	switch line
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 819-820 decode	ok	case label and test
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 673 log	ok	LOGSETUP
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 679 log	ok	clears the warn-once flag of the not-connected warning
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 143 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x00:write	closed 6821pia.cpp 145 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x01:read	1	ok	543-547 say control registers control CA1, CA2, CB1, CB2, enable interrupt lines and monitor flags
+pia6821	pia6821:register:0x01:read	2	ok	547-548 say bits 0 through 5 can be written or read by the MPU
+pia6821	pia6821:register:0x01:read	3	ok	549-551 say bits 6 and 7 are modified by external interrupts on the control lines
+pia6821	pia6821:register:0x01:read	4	over	line 519 is the table row '0 1 X X'; RS1 RS0 headings are line 516 (true around: MC6821.raw.txt:516-519)
+pia6821	pia6821:register:0x01:read	5	ok	551-552 say the control word format is in Figure 18
+pia6821	pia6821:register:0x01:read	101	ok	487-509 poll the CA1 and CA2 handlers inside the side-effects guard; the comment at 489 says these may update IRQs
+pia6821	pia6821:register:0x01:read	agrees mame 4	ok	586-588 case 0x01 returns control_a_r regardless of CRA-2
+pia6821	pia6821:register:0x01:read	agrees mame 2	ok	512 returns m_ctl_a with the flag bits ORed in 514-519
+pia6821	pia6821:register:0x01:read	agrees mame 3	ok	514-519 OR the two flags into the read value
+pia6821	pia6821:register:0x01:read	closed 6821pia.cpp 579 decode	ok	switch line
+pia6821	pia6821:register:0x01:read	closed 6821pia.cpp 146 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x01:read	closed 6821pia.cpp 743 parent 0x01:write	ok	owner agrees row 2 on 743
+pia6821	pia6821:register:0x01:write	1	ok	568-572 say bits 3, 4, 5 determine whether CA2/CB2 are interrupt inputs or output controls
+pia6821	pia6821:register:0x01:write	2	ok	555-560 say bit 2 selects the peripheral register (1) or the DDR (0)
+pia6821	pia6821:register:0x01:write	3	ok	565 says the flag bits cannot be set from the MPU data bus
+pia6821	pia6821:register:0x01:write	4	over	lines 490-491 say 'this signal line'; the subject CA2 is named at 486-487 (true around: MC6821.raw.txt:486-491)
+pia6821	pia6821:register:0x01:write	5	ok	693-697 say set/reset mode: CA2 goes low with b3=0 and high with b3=1
+pia6821	pia6821:register:0x01:write	101	ok	755-760 strobe branch sets CA2 high if it was not an output or is low
+pia6821	pia6821:register:0x01:write	102	over	'when bit 5 changes from output to input' needs the if at line 746 and c2_output at 1118, not in lines 762-767 (true around: 6821pia.cpp:742-746)
+pia6821	pia6821:register:0x01:write	103	ok	348-354 else branch: needs_pulled and warning
+pia6821	pia6821:register:0x01:write	agrees mame 2	ok	743 stores the control register
+pia6821	pia6821:register:0x01:write	agrees mame 3	ok	734 masks the write to 0x3f so flag bits 6 and 7 are never stored
+pia6821	pia6821:register:0x01:write	agrees mame 4	ok	743 stores the control register that programs CA2
+pia6821	pia6821:register:0x01:write	agrees mame 5	ok	746-753 output set mode sets CA2 from the bit value, 341-346 drive the handler
+pia6821	pia6821:register:0x01:write	closed 6821pia.cpp 816 decode	ok	switch line
+pia6821	pia6821:register:0x01:write	closed MC6821.raw.txt 553-554 layout	ok	section heading
+pia6821	pia6821:register:0x02:read	1	over	lines 680-681 start 'high by the next active CB1 transition'; CB2 and 'returned' are on the line before (true around: MC6821.raw.txt:679-681)
+pia6821	pia6821:register:0x02:read	2	ok	476-478 say PB0-PB7 read properly from output lines even below 2.0 V or above 0.8 V
+pia6821	pia6821:register:0x02:read	3	over	lines 520-521 are table rows '1 0 X 1'; RS1 RS0 CRA-2 CRB-2 headings are line 516 (true around: MC6821.raw.txt:516-521)
+pia6821	pia6821:register:0x02:read	4	over	lines 653-656 say 'IRQA(B) goes high' and 'cleared by MPU Read of Output Register A(B)'; 'IRQA(B)2' is in 652 and 658 (true around: MC6821.raw.txt:652-658)
+pia6821	pia6821:register:0x02:read	5	ok	681-683 say CRB b7 must first be cleared by a read of data
+pia6821	pia6821:register:0x02:read	6	over	lines 520-521 do not show 'Table 1' nor the RS1 RS0 CRB-2 headings (true around: MC6821.raw.txt:513-521)
+pia6821	pia6821:register:0x02:read	101	ok	450-451 set CB2 high in the read when flag B1 is set and strobe conditions hold; comment at 1040-1043 says so
+pia6821	pia6821:register:0x02:read	102	ok	443-461 whole side-effects guard holds the flag clears and the CB2 move
+pia6821	pia6821:register:0x02:read	103	ok	264-285 handler, pushed value, else 0x00 and an error logged once
+pia6821	pia6821:register:0x02:read	agrees mame 3	ok	591 chooses port_b_r or ddr_b_r by output_selected; 461 and 475 return them
+pia6821	pia6821:register:0x02:read	agrees mame 2	ok	254-257 and 288-292 read output bits from m_out_b, not the pin
+pia6821	pia6821:register:0x02:read	agrees mame 4	ok	453-456 clear flags b1 and b2 and update interrupts in the read
+pia6821	pia6821:register:0x02:read	agrees mame 5	ok	454 clears m_irq_b1, the flag read back as bit 7 by the control register read
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 579 decode	ok	switch line
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 260 decode	ok	opening brace of a branch
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 154 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 789 parent 0x03:write	ok	owner agrees rows 2 and 3 on 789
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 153 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 720 parent 0x02:write	ok	owner agrees row 2 over 717-720
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 150 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x02:read	closed 6821pia.cpp 692 parent 0x02:write	ok	owner note 103 holds 692-694
+pia6821	pia6821:register:0x02:write	1	ok	469-474 say B lines are programmable like PA0-PA7 with three-state capability
+pia6821	pia6821:register:0x02:write	2	ok	469-472 say B lines programmed as inputs or outputs similarly to PA0-PA7; 'DDR B is stored' for the bit's purpose
+pia6821	pia6821:register:0x02:write	3	ok	676-678 say write strobe with CB1 restore, CB2 low on first low-to-high E after a write
+pia6821	pia6821:register:0x02:write	4	ok	684-686 say write strobe with E restore, CB2 low on first low-to-high E after a write
+pia6821	pia6821:register:0x02:write	101	ok	697-701 set CB2 low inside the write path
+pia6821	pia6821:register:0x02:write	102	over	'with bit 3 = 1' is not in lines 697-705; strobe_e_reset is BIT(c, 3) at 6821pia.cpp:1111, lines show only the call and the comment 'cleared by the E'
+pia6821	pia6821:register:0x02:write	103	ok	692-694 store the byte in m_out_b and call send_to_out_b_func
+pia6821	pia6821:register:0x02:write	104	over	lines 644-648 start at the brace; 'with no output handler set' is the else at 643 (true around: 6821pia.cpp:639-648)
+pia6821	pia6821:register:0x02:write	agrees mame 2	ok	717-720 store DDR B, 722 re-sends, 639-641 and 323-331 give outputs by DDR
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 816 decode	ok	switch line
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 831 decode	ok	output_selected test
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 834 decode	ok	dispatch call to ddr_b_w
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 715 log	ok	LOGSETUP
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 721 log	ok	clears the warn-once flag
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 150 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x02:write	closed 6821pia.cpp 153 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x03:read	1	ok	line 641 reads '1 Interrupt Flag (bit 7) IROA(B)': the digit is displaced by the capture but the heading b7 IRQA(8)1 gives it
+pia6821	pia6821:register:0x03:read	5	over	line 522 does not show 'Table 1' nor the RS1 RS0 headings (true around: MC6821.raw.txt:516-522)
+pia6821	pia6821:register:0x03:read	2	over	line 522 is the table row '1 1 X X'; headings are line 516 (true around: MC6821.raw.txt:516-522)
+pia6821	pia6821:register:0x03:read	3	ok	652 says IRQA(B)2 Interrupt Flag (bit 6)
+pia6821	pia6821:register:0x03:read	4	ok	657-658 say with CA2 (CB2) an output (b5=1), IRQA(B)2=0
+pia6821	pia6821:register:0x03:read	101	ok	535-546 poll CB1 inside the guard; the comment says these may update IRQs
+pia6821	pia6821:register:0x03:read	102	ok	548-552 log an error once when CB2 is an input and no level was pushed
+pia6821	pia6821:register:0x03:read	agrees mame 2	ok	594-596 case 0x03 returns control_b_r; 556-567 return m_ctl_b with the flags
+pia6821	pia6821:register:0x03:read	agrees mame 1	ok	559-560 OR PIA_IRQ1 into the read when flag B1 is set
+pia6821	pia6821:register:0x03:read	agrees mame 3	ok	562-563 OR PIA_IRQ2 into the read when flag B2 is set and CB2 is an input
+pia6821	pia6821:register:0x03:read	agrees mame 4	ok	562-563 give flag 2 only while CB2 is an input
+pia6821	pia6821:register:0x03:read	closed 6821pia.cpp 579 decode	ok	switch line
+pia6821	pia6821:register:0x03:read	closed 6821pia.cpp 154 parent chip:device:pia6821	ok	device holds it
+pia6821	pia6821:register:0x03:read	closed 6821pia.cpp 789 parent 0x03:write	ok	owner agrees rows 2 and 3 on 789
+pia6821	pia6821:register:0x03:write	1	ok	583-585 say the two lowest-order bits control the interrupt input lines CA1 and CB1
+pia6821	pia6821:register:0x03:write	2	ok	585-589 say CRB-0 enables IRQB and CRB-1 selects the CB1 transition
+pia6821	pia6821:register:0x03:write	3	over	lines 498-499 say 'This line is programmed by Control Register B'; CB2 is named at 492 (true around: MC6821.raw.txt:492-499)
+pia6821	pia6821:register:0x03:write	4	ok	573-577 say bit 5 low makes CB2 an interrupt input, high an output signal
+pia6821	pia6821:register:0x03:write	101	over	'bits 4 and 3' are not in lines 789-803; c2_set_mode is BIT(c, 4) and c2_set BIT(c, 3) at 6821pia.cpp:1113 and 1116; the claim that CB2 is driven on every write is shown
+pia6821	pia6821:register:0x03:write	102	over	'set_out_ca2 aside' names a function the lines do not show (CA2's version is at 6821pia.cpp:339-352, sends on every call); lines 366-376 show the CB2 change test (true around)
+pia6821	pia6821:register:0x03:write	103	over	lines 377-383 start at the brace; 'with no output handler set' is the else at 376 (true around: 6821pia.cpp:372-383)
+pia6821	pia6821:register:0x03:write	104	over	line 1098 is 'return !c2_output(m_ctl_b);'; the function name cb2_output_z is at 1096 and 'bit 5' needs c2_output at 1118 (true around)
+pia6821	pia6821:register:0x03:write	agrees mame 2	ok	789 stores the control register
+pia6821	pia6821:register:0x03:write	agrees mame 3	ok	789 stores the control register that programs CB2
+pia6821	pia6821:register:0x03:write	closed 6821pia.cpp 816 decode	ok	switch line
+pia6821	pia6821:register:0x03:write	closed MC6821.raw.txt 578 layout	ok	tail of a sentence
+pia6821	pia6821:register:0x03:write	closed 6821pia.cpp 784-786 log	ok	LOGSETUP
+pia6821	pia6821:register:0x03:write	closed 6821pia.cpp 154 parent chip:device:pia6821	ok	device holds it

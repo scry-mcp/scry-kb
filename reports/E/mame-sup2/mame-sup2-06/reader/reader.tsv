@@ -1,0 +1,35 @@
+z80scc-commands	z80scc:command:0x118	1	ok	line 6445 prints Send Abort as code 011, which is what the row says
+z80scc-commands	z80scc:command:0x118	2	ok	lines 6445-6448 give the SDLC 1s, the emptied transmit buffer and the RR0 underrun/EOM set
+z80scc-commands	z80scc:command:0x118	3	ok	the case body 1813-1815 only logs and breaks, so absent is right and nothing observable happens
+z80scc-commands	z80scc:command:0x120	1	ok	line 6449 prints the command as code 100
+z80scc-commands	z80scc:command:0x120	2	ok	lines 6449-6455 give the reactivated mode and both triggers, the next character and the stored one
+z80scc-commands	z80scc:command:0x120	3	ok	1819-1822 only set m_rx_first and no check runs at write time (do_sccreg_wr0 runs to 1863), so a stored character raises nothing there
+z80scc-commands	z80scc:command:0x128	1	ok	6456-6458 give code 101 and the no-more-characters use
+z80scc-commands	z80scc:command:0x128	2	ok	6458-6464 give the suppression until the next character or the CRC, with transmit interrupt enabled
+z80scc-commands	z80scc:command:0x128	3	ok	1831-1835 clear the transmit entry of m_int_state and its RR3 bit and re-run check_interrupts
+z80scc-commands	z80scc:command:0x128	agrees mame 2	ok	1829 sets m_tx_int_disarm and 1265 clears it in tra_complete; the guard that reads it is 1250, closed as structure
+z80scc-commands	z80scc:command:0x130	1	ok	line 6465 prints Error Reset as code 110
+z80scc-commands	z80scc:command:0x130	2	ok	6465-6466 say the command resets the error bits in RR1
+z80scc-commands	z80scc:command:0x130	3	ok	6466-6472 give the hold until the command and the loss when it is issued before the read
+z80scc-commands	z80scc:command:0x130	4	ok	1809-1811 log not implemented and step the FIFO exit slot; the case body holds no store to m_rr1, so the negation is shown
+z80scc-commands	z80scc:command:0x130	agrees mame 3	agrees-no	1810-1811 step the pointer whenever the FIFO is non-empty, with no WR1 mode condition and no show of the special-condition hold; that lock is in data_read at 2386-2399
+z80scc-commands	z80scc:command:0x138	1	ok	6473 prints the name and (110); the entry's key 0x138 carries command code 111, so the capture's code is the misprint the row reports
+z80scc-commands	z80scc:command:0x138	2	ok	6473-6475 give the IUS reset and the lower-priority effect
+z80scc-commands	z80scc:command:0x138	3	ok	6475-6478 give the internal daisy chain and the last operation in an interrupt service routine
+z80scc-commands	z80scc:command:0x138	4	ok	1795 zeroes the entry holding IEO; trigger_interrupt (781) is what puts Z80_DAISY_INT in the same entry, so the pending request is in it
+z80scc-commands	z80scc:command:0x138	5	ok	1800-1801 re-check the receive interrupt after the loop
+z80scc-commands	z80scc:command:0x138	agrees mame 2	ok	1789-1797 find the entry with Z80_DAISY_IEO (only one is under service, set at ack 603), zero it and re-check the line
+z80scc-commands	z80scc:command:0x200..0x23F	1	ok	7198 prints Null Command (OO)
+z80scc-commands	z80scc:command:0x200..0x23F	2	ok	7198-7200 say no effect and the reason WR9 is written
+z80scc-commands	z80scc:command:0x200..0x23F	agrees mame 2	ok	the case 2020-2022 only logs and breaks; the register store at 2016 lies outside the case body the nothing verdict covers
+z80scc-commands	z80scc:command:0x240..0x27F	1	ok	7201 prints Channel Reset B as code 01
+z80scc-commands	z80scc:command:0x240..0x27F	2	ok	7201-7202 say the command causes a channel reset on Channel B
+z80scc-commands	z80scc:command:0x240..0x27F	unfollowed mame 2	unfollowed-no	2025 calls the channel's own reset: device_t::reset (src/emu/device.cpp:346) runs z80scc_channel::device_reset at z80scc.cpp:1125, so the line does establish the row
+z80scc-commands	z80scc:command:0x280..0x2BF	1	ok	7203 prints Channel Reset A as code 10
+z80scc-commands	z80scc:command:0x280..0x2BF	2	ok	7203-7204 say the command causes a channel reset on Channel A
+z80scc-commands	z80scc:command:0x280..0x2BF	unfollowed mame 2	unfollowed-no	2029 calls m_chanA->reset(), the same device_t::reset running z80scc_channel::device_reset at 1125, so the line establishes the row
+z80scc-commands	z80scc:command:0x2C0..0x2FF	1	ok	7205 prints Force Hardware Reset as code 11
+z80scc-commands	z80scc:command:0x2C0..0x2FF	2	ok	7205-7206 say the effects are identical to those of a hardware reset
+z80scc-commands	z80scc:command:0x2C0..0x2FF	3	ok	7206-7209 give the exception: the shift bit unchanged and MIE, Status High/Low and DLC taking the command's values
+z80scc-commands	z80scc:command:0x2C0..0x2FF	unfollowed mame 2	unfollowed-no	2039 and 2046 call m_uart->reset(), the device's device_t::reset, which runs the channels' device_reset (1125) and the hard-reset values of device_reset_after_children (502), so it is the hardware reset
+z80scc-commands	z80scc:command:0x2C0..0x2FF	agrees mame 3	ok	2041-2042 restore WR0 bits 1-0 in the Z80X30 branch, the multiplexed form where the datasheet puts the shift bits (6486), and 2049-2050 set MIE, SHSL and DLC from data

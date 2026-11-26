@@ -1,0 +1,24 @@
+memory	ibm-pc:memory:0x00..0x3FF	1	ok	MEMORY.LST 5-6: MEM 0000h:0000h - INTERRUPT VECTOR TABLE, Size: 1024 BYTEs; the table at 0000:0000 of 1024 bytes is the first 1024 bytes.
+memory	ibm-pc:memory:0x00..0x3FF	2	ok	mem.h 316-318: RealVecAddress returns ((unsigned int)vec << 2U), n shifted left two.
+memory	ibm-pc:memory:0xA0000..0xAFFFF	1	ok	MEMORY.LST 1765-1766: MEM A000h:0000h - EGA+ GRAPHICS BUFFER, Size: 65536 BYTEs.
+memory	ibm-pc:memory:0xA0000..0xAFFFF	2	ok	vga_memory.cpp 279: #define VGA_PAGE_A0 (0xA0000/4096); the sentence repeats the line.
+memory	ibm-pc:memory:0xB0000..0xB7FFF	1	ok	MEMORY.LST 2402-2403: MEM B000h:0000h - MDA TEXT BUFFER, Size: 4096 BYTEs.
+memory	ibm-pc:memory:0xB0000..0xB7FFF	2	over	lines 2412-2413 say "HGC GRAPHICS BUFFER (PAGE 0)", never Hercules; the name is added from outside the quote (true around: rbil61:GLOSSARY.LST 443-444, HGC = Hercules Graphics Card).
+memory	ibm-pc:memory:0xB0000..0xB7FFF	3	ok	vga_memory.cpp 280: #define VGA_PAGE_B0 (0xB0000/4096).
+memory	ibm-pc:memory:0xB8000..0xBFFFF	1	ok	MEMORY.LST 2423-2424: MEM B800h:0000h - CGA TEXT/GRAPHICS BUFFER, Size: 16384 BYTEs.
+memory	ibm-pc:memory:0xB8000..0xBFFFF	2	ok	MEMORY.LST 2426-2427: MEM B800h:0000h - EGA/VGA+ TEXT BUFFER, Size: 32768 BYTEs.
+memory	ibm-pc:memory:0xB8000..0xBFFFF	3	ok	vga_memory.cpp 281: #define VGA_PAGE_B8 (0xB8000/4096).
+memory	ibm-pc:memory:0xC0000..0xC7FFF	1	ok	MEMORY.LST 2572-2573: MEM C000h:0000h - VIDEO BIOS (EGA and newer), Size: varies (usually 16K-24K for EGA, 24K-32K for VGA).
+memory	ibm-pc:memory:0xC0000..0xC7FFF	2	ok	int10.cpp 1871: MEM_map_ROM_physmem(0xC0000,0xC0000+VGA_BIOS_Size-1), mapped from 0xC0000 for VGA_BIOS_Size bytes.
+memory	ibm-pc:memory:0xC8000..0xCBFFF	1	ok	MEMORY.LST 2627-2628: MEM C800h:0000h - HARD DISK BIOS, Size: varies (usually 8K or 16K).
+memory	ibm-pc:memory:0xC8000..0xCBFFF	2	ok	bios.cpp 10994-10996: AdapterROM_Read(0xC0000,&size) inside cb_bios_scan_video_bios sets adapter_scan_start = 0xC0000 + size; 11026 loops while (adapter_scan_start < 0xF0000), the adapter ROM scan.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	1	ok	MEMORY.LST 2704-2705: MEM F000h:E000h - ORIGINAL IBM PC ROM BIOS, Size: 8192 BYTEs.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	2	ok	MEMORY.LST 2744-2745: MEM F000h:FFF0h - RESET JUMP, Size: 5 BYTEs.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	3	ok	MEMORY.LST 2747-2748: MEM F000h:FFF5h - ASCII BIOS DATE, Size: 8 BYTEs.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	4	ok	MEMORY.LST 2750-2751: MEM F000h:FFFDh - OFTEN USED TO ENSURE CORRECT BIOS CHECKSUM, Size: BYTE.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	5	ok	MEMORY.LST 2753-2754: MEM F000h:FFFEh - MACHINE TYPE CODE, Size: BYTE.
+memory	ibm-pc:memory:0xF0000..0xFFFFF	6	ok	bios.cpp 12953,12956-12961,12963,12965,12973: oi is "rom bios allocation max" in KB, 64 when 0, <<10 to bytes, 0x100000-oi mapped up to 0xFFFFF, so 0xF0000 by default.
+memory	ibm-pc:memory:0x9FC00..0x9FFFF	1	ok	MEMORY.LST 126-127: MEM 0040h:000Eh - SEGMENT OF EXTENDED BIOS DATA SEGMENT (PS/2, newer BIOSes), Size: WORD.
+memory	ibm-pc:memory:0x9FC00..0x9FFFF	2	ok	MEMORY.LST 130-133: 00h BYTE length of EBDA in kilobytes, 01h 15 BYTEs reserved, in the IBM format.
+memory	ibm-pc:memory:0x9FC00..0x9FFFF	3	ok	bios.h 32: #define BIOS_EXTENDED_BIOS_DATA_SEGMENT 0x40e /* uint16_t (newer systems since PS/2) */.
+memory	ibm-pc:memory:0x9FC00..0x9FFFF	4	ok	bios.cpp 9696-9700: E280 entry base 0x00000000, length 0x9F000 "/* 640KB minus the EBDA */", type 1, i.e. 0x0..0x9EFFF; extra holds, no official line of 126-133 speaks of the E280 map.

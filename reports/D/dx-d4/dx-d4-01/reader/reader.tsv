@@ -1,0 +1,254 @@
+ports	ibm-pc:port:0x00..0x1F	1	ok	30,33-44: 0000-0007 R current address, W base address, RW word count, channels 0-3
+ports	ibm-pc:port:0x00..0x1F	2	ok	33,36,39,42: even ports R- current address, byte 0 then byte 1
+ports	ibm-pc:port:0x00..0x1F	3	ok	34-44: -W base address and RW word count at 0000-0007, low byte first
+ports	ibm-pc:port:0x00..0x1F	4	ok	46: 0008 R- channel 0-3 status register
+ports	ibm-pc:port:0x00..0x1F	5	ok	47-50: command, write request, mask and mode at 0008-000B
+ports	ibm-pc:port:0x00..0x1F	6	ok	52-59: clear BPFF, temporary register, master clear, clear masks, write mask bits
+ports	ibm-pc:port:0x00..0x1F	7	ok	62-66: ch2 floppy, ch0 refresh and ch3 HDD on XT, ch4 cascade on AT
+ports	ibm-pc:port:0x00..0x1F	8	ok	60-61: temporary register holds the last byte of a memory-to-memory transfer
+ports	ibm-pc:port:0x00..0x1F	9	ok	67: command and request registers do not exist on a PS/2 controller
+ports	ibm-pc:port:0x00..0x1F	P	ok	746-753: the loop installs read and write byte handlers at i for i=0..0x0F
+ports	ibm-pc:port:0x00..0x1F	agrees dosbox-x 2	ok	369-377: cases 0,2,4,6 return curraddr low then high per flip-flop
+ports	ibm-pc:port:0x00..0x1F	agrees dosbox-x 3	ok	292-300 baseaddr, 305-313 basecnt, written low byte then high
+ports	ibm-pc:port:0x00..0x1F	agrees dosbox-x 4	ok	388-397: status bits from tcount and request of channels 0-3
+ports	ibm-pc:port:0x00..0x1F	closed rbil61:PORTS.A 31	ok	31 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x10..0x1F	1	ok	153: PORT 0010-001F is the 8237 DMA controller on PS/2 model 60 & 80
+ports	ibm-pc:port:0x10..0x1F	2	ok	156-157: 0018 extended function register, 001A extended function execute register
+ports	ibm-pc:port:0x10..0x1F	3	ok	156-157: both are -W, so a write sets and a write executes
+ports	ibm-pc:port:0x10..0x1F	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x10..0x1F	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x10..0x1F	R	ok	62-66 empty body; 0x18 and 0x1A have no handler installed, so this is where the write ends
+ports	ibm-pc:port:0x10..0x1F	closed rbil61:PORTS.A 154	ok	154 is a SeeAlso line
+ports	ibm-pc:port:0x20..0x3F	1	ok	214: PORT 0020-003F is PIC 1 (8259A)
+ports	ibm-pc:port:0x20..0x3F	2	ok	217-219: 0020 -W ICW1, OCW2 and OCW3
+ports	ibm-pc:port:0x20..0x3F	3	ok	220: 0020 R- request/in-service registers after OCW3
+ports	ibm-pc:port:0x20..0x3F	4	ok	221-226: bit meaning for the request and in-service registers
+ports	ibm-pc:port:0x20..0x3F	5	ok	228-229: 0021 ICW2-ICW4 after ICW1 and RW mask register OCW1
+ports	ibm-pc:port:0x20..0x3F	6	ok	229: 0021 RW master interrupt mask register
+ports	ibm-pc:port:0x20..0x3F	P	ok	1088-1091: 0020 -> read/write_command, 0021 -> read/write_data on the IBM path
+ports	ibm-pc:port:0x20..0x3F	agrees dosbox-x 2	ok	249-256 ICW1, 257-262 OCW3, 270-281 OCW2
+ports	ibm-pc:port:0x20..0x3F	agrees dosbox-x 3	ok	344-355: returns isr when request_issr, else irr
+ports	ibm-pc:port:0x20..0x3F	agrees dosbox-x 5	ok	303-311 mask and ICW2, 312-315 ICW3, 325-333 ICW4
+ports	ibm-pc:port:0x20..0x3F	agrees dosbox-x 6	ok	359-363: read_data returns pic->imr for port 0x21
+ports	ibm-pc:port:0x20..0x3F	closed rbil61:PORTS.A 215	ok	215 is a SeeAlso line
+ports	ibm-pc:port:0x22..0x23	1	over	333-335 give the title and the note only; index and data roles are 337-338 (true around: rbil61:PORTS.A 333-338)
+ports	ibm-pc:port:0x22..0x23	2	ok	337: 0022 -W index for accesses to the data port
+ports	ibm-pc:port:0x22..0x23	3	ok	338: 0023 RW chip set data
+ports	ibm-pc:port:0x22..0x23	4	ok	338: 0023 RW chip set data
+ports	ibm-pc:port:0x22..0x23	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x22..0x23	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x22..0x23	R	ok	58-60 and 533: blocked returns all ones and IO_ReadB keeps 0xff; 0023 has no handler
+ports	ibm-pc:port:0x22..0x23	S	ok	62-66 empty body; 0022 has no handler installed
+ports	ibm-pc:port:0x22..0x23	T	ok	62-66 empty body; 0023 has no handler installed
+ports	ibm-pc:port:0x22..0x24	1	over	1846 names the chipset and range only; index and data are 1848-1849 (true around: rbil61:PORTS.A 1846-1849)
+ports	ibm-pc:port:0x22..0x24	2	ok	1848: 0022 ?W index; the ?W is the 'may'
+ports	ibm-pc:port:0x22..0x24	3	ok	1849: 0024 RW chip set data
+ports	ibm-pc:port:0x22..0x24	4	ok	1849: 0024 RW chip set data
+ports	ibm-pc:port:0x22..0x24	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x22..0x24	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x22..0x24	R	ok	58-60 and 533: 0024 gives 0xff; no handler
+ports	ibm-pc:port:0x22..0x24	S	ok	62-66 empty body; 0022 has no handler installed
+ports	ibm-pc:port:0x22..0x24	T	ok	62-66 empty body; 0024 has no handler installed
+ports	ibm-pc:port:0x22..0x25	1	ok	5038 and 5040-5044: 0022-0025 write mode, status, configuration index and data
+ports	ibm-pc:port:0x22..0x25	2	ok	5040: 0022 -W CPU write mode register
+ports	ibm-pc:port:0x22..0x25	3	ok	5041: 0023 R- configuration status register
+ports	ibm-pc:port:0x22..0x25	4	ok	5042: bit 7 set when the 82360 configuration is open
+ports	ibm-pc:port:0x22..0x25	5	ok	5043-5044: 0024 index, 0025 data
+ports	ibm-pc:port:0x22..0x25	6	ok	5044: 0025 RW configuration data
+ports	ibm-pc:port:0x22..0x25	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x22..0x25	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x22..0x25	R	ok	58-60 and 533: 0023 gives 0xff; no handler
+ports	ibm-pc:port:0x22..0x25	S	ok	58-60 and 533: 0025 gives 0xff; no handler
+ports	ibm-pc:port:0x22..0x25	T	ok	62-66 empty body; 0022 has no handler installed
+ports	ibm-pc:port:0x22..0x25	U	ok	62-66 empty body; 0024 and 0025 have no handler installed
+ports	ibm-pc:port:0x22..0x25	W	ok	58-60 and 533: 0023 reads 0xff, so bit 7 is always set
+ports	ibm-pc:port:0x22..0x2B	1	ok	5056-5064: 82355 chip, 82335 MCR, roll compare and address range compare registers
+ports	ibm-pc:port:0x22..0x2B	2	ok	5060-5064: five RW registers while LOCK=0; the w accesses cover 0022-002B
+ports	ibm-pc:port:0x22..0x2B	3	ok	5060-5064: same registers are RW, reads while LOCK=0
+ports	ibm-pc:port:0x22..0x2B	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x22..0x2B	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x22..0x2B	R	over	0x28-0x2B are answered by the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); unconditional 0xFF is only the default
+ports	ibm-pc:port:0x22..0x2B	S	over	0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+ports	ibm-pc:port:0x24..0x25	1	over	5108-5110 give the ports and aliases only; index and data are 5113-5114 (true around: rbil61:PORTS.A 5108-5114)
+ports	ibm-pc:port:0x24..0x25	2	ok	5113: 0024 ?W configuration register index
+ports	ibm-pc:port:0x24..0x25	3	ok	5114: 0025 RW configuration register data
+ports	ibm-pc:port:0x24..0x25	4	ok	5114: 0025 RW configuration register data
+ports	ibm-pc:port:0x24..0x25	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x24..0x25	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x24..0x25	R	ok	58-60 and 533: 0025 gives 0xff; no handler
+ports	ibm-pc:port:0x24..0x25	S	ok	62-66 empty body; 0024 has no handler installed
+ports	ibm-pc:port:0x24..0x25	T	ok	62-66 empty body; 0025 has no handler installed
+ports	ibm-pc:port:0x24..0x25	closed rbil61:PORTS.A 5111	ok	5111 is a SeeAlso line
+ports	ibm-pc:port:0x24..0x26	1	ok	5116-5118: note on 8-bit accesses; 5121-5122 index and data
+ports	ibm-pc:port:0x24..0x26	2	ok	5117-5118: 16-bit accesses go to the V1-LS instead
+ports	ibm-pc:port:0x24..0x26	3	ok	5121: 0024b ?W V3-LS register index
+ports	ibm-pc:port:0x24..0x26	4	ok	5122: 0026b RW V3-LS register data
+ports	ibm-pc:port:0x24..0x26	5	ok	5122: 0026b RW V3-LS register data
+ports	ibm-pc:port:0x24..0x26	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x24..0x26	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x24..0x26	R	ok	58-60 and 533: 0026 gives 0xff; no handler
+ports	ibm-pc:port:0x24..0x26	S	ok	62-66 empty body; 0024 has no handler installed
+ports	ibm-pc:port:0x24..0x26	T	ok	62-66 empty body; 0026 has no handler installed
+ports	ibm-pc:port:0x24..0x26	closed rbil61:PORTS.A 5119	ok	5119 is a SeeAlso line
+ports	ibm-pc:port:0x24..0x27	1	ok	5420-5422: note on 16-bit accesses; 5425-5426 index and data
+ports	ibm-pc:port:0x24..0x27	2	ok	5421-5422: 8-bit accesses go to the V3-LS instead
+ports	ibm-pc:port:0x24..0x27	3	ok	5425: 0024w ?W V1-LS register index
+ports	ibm-pc:port:0x24..0x27	4	ok	5426: 0026w RW V1-LS register data
+ports	ibm-pc:port:0x24..0x27	5	ok	5426: 0026w RW V1-LS register data
+ports	ibm-pc:port:0x24..0x27	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x24..0x27	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x24..0x27	R	ok	58-60 and 533: 0026 gives 0xff; no handler
+ports	ibm-pc:port:0x24..0x27	S	ok	62-66 empty body; 0024 has no handler installed
+ports	ibm-pc:port:0x24..0x27	T	ok	62-66 empty body; 0026 has no handler installed
+ports	ibm-pc:port:0x24..0x27	closed rbil61:PORTS.A 5423	ok	5423 is a SeeAlso line
+ports	ibm-pc:port:0x24..0x29	1	ok	6614,6616-6617: 0024 data port, 0028 index port to chipset registers
+ports	ibm-pc:port:0x24..0x29	2	ok	6616-6617: data port at 0024, index at 0028
+ports	ibm-pc:port:0x24..0x29	3	ok	6616-6617: data port at 0024, index at 0028
+ports	ibm-pc:port:0x24..0x29	4	ok	6617: 0028 ?W index port; the ?W is the 'may'
+ports	ibm-pc:port:0x24..0x29	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x24..0x29	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x24..0x29	R	ok	58-60 and 533: 0024 gives 0xff; no handler
+ports	ibm-pc:port:0x24..0x29	S	ok	62-66 empty body; 0024 has no handler installed
+ports	ibm-pc:port:0x24..0x29	T	over	0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+ports	ibm-pc:port:0x26..0x27	1	ok	6766,6769-6770: 82347 power management, 0026 index, 0027 data
+ports	ibm-pc:port:0x26..0x27	2	ok	6769: 0026 -W index for the data port
+ports	ibm-pc:port:0x26..0x27	3	over	6770 says only RW power management data; 'at the index' is 6769 (true around: rbil61:PORTS.A 6769-6770)
+ports	ibm-pc:port:0x26..0x27	4	ok	6770: 0027 RW power management data
+ports	ibm-pc:port:0x26..0x27	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x26..0x27	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x26..0x27	R	ok	58-60 and 533: 0027 gives 0xff; no handler
+ports	ibm-pc:port:0x26..0x27	S	ok	62-66 empty body; 0026 has no handler installed
+ports	ibm-pc:port:0x26..0x27	T	ok	62-66 empty body; 0027 has no handler installed
+ports	ibm-pc:port:0x26..0x27	closed rbil61:PORTS.A 6767	ok	6767 is a SeeAlso line
+ports	ibm-pc:port:0x28..0x2A	1	ok	6806,6808-6809: 80486 Deep Green board, 0028 index, 002A data
+ports	ibm-pc:port:0x28..0x2A	2	ok	6808: 0028 ?W index for the data port; the ?W is the 'may'
+ports	ibm-pc:port:0x28..0x2A	3	ok	6809: 002A RW ??? data port
+ports	ibm-pc:port:0x28..0x2A	4	ok	6809: 002A RW ??? data port
+ports	ibm-pc:port:0x28..0x2A	5	over	6811-6814 give an unlocking sequence of writes and a final A5h; 'open' and 'close' are not in the lines
+ports	ibm-pc:port:0x28..0x2A	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x28..0x2A	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x28..0x2A	R	over	0x28-0x2B are answered by the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); unconditional 0xFF is only the default
+ports	ibm-pc:port:0x28..0x2A	S	over	0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+ports	ibm-pc:port:0x28..0x2A	T	over	0x28-0x2B store through the integration callout when 'integration device' is on (src/ints/bios.cpp:10711-10728; default off, src/dosbox.cpp:3358); 'stores nothing' is only the default
+ports	ibm-pc:port:0x2E..0x2F	1	ok	6816,6819-6820: Dell enhanced parallel port, 002E index, 002F command data
+ports	ibm-pc:port:0x2E..0x2F	2	ok	6819: 002E -W index for the data port
+ports	ibm-pc:port:0x2E..0x2F	3	ok	6820: 002F RW EPP command data
+ports	ibm-pc:port:0x2E..0x2F	4	ok	6820: 002F RW EPP command data
+ports	ibm-pc:port:0x2E..0x2F	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x2E..0x2F	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x2E..0x2F	R	ok	58-60 and 533: 002F gives 0xff; no handler
+ports	ibm-pc:port:0x2E..0x2F	S	ok	62-66 empty body; 002E has no handler installed
+ports	ibm-pc:port:0x2E..0x2F	T	ok	62-66 empty body; 002F has no handler installed
+ports	ibm-pc:port:0x2E..0x2F	closed rbil61:PORTS.A 6817	ok	6817 is a SeeAlso line
+ports	ibm-pc:port:0x38..0x3F	1	ok	6853-6862: CoZet PC radio and its eight dipswitch-selected range pairs
+ports	ibm-pc:port:0x38..0x3F	2	ok	6863-6864: FF in the initial state, FB once started
+ports	ibm-pc:port:0x38..0x3F	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x38..0x3F	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x38..0x3F	R	ok	58-60 and 533: the read is 0xff and never FB; no handler at 0x38-0x3F
+ports	ibm-pc:port:0x40..0x5F	1	ok	6866-6867: XT and AT 0040-0043; PS/2 0040, 0042-0044 and 0047
+ports	ibm-pc:port:0x40..0x5F	2	ok	6868-6869: 1.193 MHz, a quarter of the 4.77 MHz clock
+ports	ibm-pc:port:0x40..0x5F	3	ok	6872,6875,6878-6881: 0040-0042 read the current counter value, low byte then high
+ports	ibm-pc:port:0x40..0x5F	8	ok	6882-6887: read back latches counters and status; get-status reads status first
+ports	ibm-pc:port:0x40..0x5F	9	ok	6888-6891: high and low parts at the instant of the read, so the low part can wrap
+ports	ibm-pc:port:0x40..0x5F	A	ok	6893-6895: after a control word, act on 0040-0042 or the system may hang
+ports	ibm-pc:port:0x40..0x5F	4	ok	6879-6881: 0040-0042 set counter values, low byte first in 16-bit mode
+ports	ibm-pc:port:0x40..0x5F	5	ok	6892: 0043 is the mode port, the control word register of counters 0-2
+ports	ibm-pc:port:0x40..0x5F	6	ok	6873-6874: counter 0 keeps the system time; (1)0000h gives the 18.2 Hz tick
+ports	ibm-pc:port:0x40..0x5F	7	ok	6875,6878: counter 1 RAM refresh, counter 2 cassette and speaker
+ports	ibm-pc:port:0x40..0x5F	B	ok	6876-6877: do not set counter 1 below 3, leave it alone
+ports	ibm-pc:port:0x40..0x5F	P	ok	1190-1197: write_latch at 0040/0042, write_p43 at 0043, read_latch at 0040-0042
+ports	ibm-pc:port:0x40..0x5F	C	ok	1191 shows the 0041 write install commented out; 0040/0042 installed and 62-66 is the empty blocked body
+ports	ibm-pc:port:0x40..0x5F	agrees dosbox-x 3	ok	784-793: read_latch returns the latched MSB or LSB by read_state
+ports	ibm-pc:port:0x40..0x5F	agrees dosbox-x 5	ok	847-858: write_p43 latches the counter and sets bcd
+ports	ibm-pc:port:0x40..0x5F	closed rbil61:PORTS.A 6870	ok	6870 is a SeeAlso line
+ports	ibm-pc:port:0x44..0x47	1	ok	6954,6957,6960: Microchannel timer 2, 0044 counter 3, 0047 its control word
+ports	ibm-pc:port:0x44..0x47	2	ok	6958-6959: fail-safe timer that generates an NMI on timeout
+ports	ibm-pc:port:0x44..0x47	3	ok	6957: 0044 RW counter 3
+ports	ibm-pc:port:0x44..0x47	4	ok	6957: 0044 RW counter 3
+ports	ibm-pc:port:0x44..0x47	5	ok	6960-6968: 0047 selects counter 3 and its latch and access bits
+ports	ibm-pc:port:0x44..0x47	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x44..0x47	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x44..0x47	R	ok	58-60 and 533: 0044 gives 0xff; no handler
+ports	ibm-pc:port:0x44..0x47	S	ok	62-66 empty body; 0044 has no handler installed
+ports	ibm-pc:port:0x44..0x47	T	ok	62-66 empty body; 0047 has no handler installed
+ports	ibm-pc:port:0x44..0x47	closed rbil61:PORTS.A 6955	ok	6955 is a SeeAlso line
+ports	ibm-pc:port:0x48..0x4B	1	ok	6970-6977: EISA PIT2, counter 3 watchdog and counter 5 CPU speed control
+ports	ibm-pc:port:0x48..0x4B	2	ok	6974,6976: 0048 and 004A are RW
+ports	ibm-pc:port:0x48..0x4B	3	ok	6974-6977: 0048/004A RW and 004B -W control word
+ports	ibm-pc:port:0x48..0x4B	4	ok	6975: 0049 ?? not used (counter 4)
+ports	ibm-pc:port:0x48..0x4B	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x48..0x4B	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x48..0x4B	R	ok	58-60 and 533: 0048 and 004A give 0xff; no handler
+ports	ibm-pc:port:0x48..0x4B	S	ok	62-66 empty body; 0048, 004A and 004B have no handler installed
+ports	ibm-pc:port:0x48..0x4B	closed rbil61:PORTS.A 6972	ok	6972 is a SeeAlso line
+ports	ibm-pc:port:0x50..0x52	1	ok	6979,6982: 0050-0052 hold the 8530 SIO on the Olivetti M24
+ports	ibm-pc:port:0x50..0x52	2	ok	6982: 0050 RW 8530 serial communications chip
+ports	ibm-pc:port:0x50..0x52	3	ok	6982: 0050 RW 8530 serial communications chip
+ports	ibm-pc:port:0x50..0x52	4	ok	6983-6985: MS-DOS 6 bypasses serial init when an 8630 SIO is found at this address
+ports	ibm-pc:port:0x50..0x52	5	ok	6986-6987: write 0Fh and check bit 0 is still cleared on the next read
+ports	ibm-pc:port:0x50..0x52	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x50..0x52	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x50..0x52	R	ok	58-60 and 533: 0050 gives 0xff; no handler
+ports	ibm-pc:port:0x50..0x52	S	ok	62-66 empty body; 0050 has no handler installed
+ports	ibm-pc:port:0x50..0x52	closed rbil61:PORTS.A 6980	ok	6980 is a SeeAlso line
+ports	ibm-pc:port:0x50..0x52	closed rbil61:PORTS.A 6988	ok	6988 is a SeeAlso line
+ports	ibm-pc:port:0x60..0x6F	1	ok	6990-6991: 804x keyboard controller; XT 0060-0063, AT 0060-0064
+ports	ibm-pc:port:0x60..0x6F	2	ok	6993,6996-6999: data port; PPI output buffer on the XT
+ports	ibm-pc:port:0x60..0x6F	3	ok	6993: 0060 RW controller data port or keyboard input buffer
+ports	ibm-pc:port:0x60..0x6F	4	ok	6994-6995: read only after status bit0=1, write only if bit1=0
+ports	ibm-pc:port:0x60..0x6F	5	ok	7001-7002: 0061 R- port B, the system control register
+ports	ibm-pc:port:0x60..0x6F	6	ok	7003-7004: 0061 -W port B
+ports	ibm-pc:port:0x60..0x6F	7	ok	7005-7008: XT PPI port C at 0062, command mode at 0063, port B at 0061
+ports	ibm-pc:port:0x60..0x6F	8	ok	7010: 0064 R- keyboard controller status
+ports	ibm-pc:port:0x60..0x6F	9	ok	7011: 0064 -W keyboard controller input buffer
+ports	ibm-pc:port:0x60..0x6F	A	ok	7013-7017: Amstrad PC1512 stores DIP switch settings via 0064 and 0065
+ports	ibm-pc:port:0x60..0x6F	P	ok	2931-2937: 0060 and 0061 read and write, 0064 write and read, on the IBM branch
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 2	ok	398-404: read_p60 returns keyb.p60data
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 3	ok	585-596: write_p60 takes the byte as a keyboard command and queues a response
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 5	ok	726-737: read_p61 builds the byte from port_61_data and the timers
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 6	ok	740-748: write_p61 stores port_61_data and drives timer 2 and the speaker
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 8	ok	866-870: read_p64 returns the status byte
+ports	ibm-pc:port:0x60..0x6F	agrees dosbox-x 9	ok	763-769: write_p64 handles the controller command and queues the 8042 response
+ports	ibm-pc:port:0x65..0x66	1	ok	7631,7634-7635: 0065 communications port, 0066 configuration port
+ports	ibm-pc:port:0x65..0x66	2	ok	7634: 0065 R- communications port
+ports	ibm-pc:port:0x65..0x66	3	ok	7635: 0066 R? configuration port
+ports	ibm-pc:port:0x65..0x66	5	ok	7635-7637: bit 5 set when an 8530 SIO is installed at 0050h
+ports	ibm-pc:port:0x65..0x66	4	ok	7638-7640: MS-DOS 6 bypasses serial init with an 8530 at 50h-52h
+ports	ibm-pc:port:0x65..0x66	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x65..0x66	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x65..0x66	R	ok	58-60 and 533: 0065 gives 0xff; no handler
+ports	ibm-pc:port:0x65..0x66	S	ok	58-60 and 533: 0066 gives 0xff; no handler
+ports	ibm-pc:port:0x65..0x66	T	ok	58-60 and 533: 0066 reads 0xff, so bit 5 is always set
+ports	ibm-pc:port:0x65..0x66	closed rbil61:PORTS.A 7632	ok	7632 is a SeeAlso line
+ports	ibm-pc:port:0x65..0x66	closed rbil61:PORTS.A 7641	ok	7641 is a SeeAlso line (OCR '!SeeAlso')
+ports	ibm-pc:port:0x66..0x67	1	ok	7643: PORT 0066-0067, AT&T 6300+ system configuration switches
+ports	ibm-pc:port:0x66..0x67	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x66..0x67	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x66..0x67	R	vs	extra but 7643 names the system configuration switches, whose state is what a read returns; belongs as differs on row 1
+ports	ibm-pc:port:0x66..0x67	S	ok	no official line speaks of writing these switches
+ports	ibm-pc:port:0x68..0x6F	1	ok	7655: PORT 0068-006F, HP Vectra Human Interface Link
+ports	ibm-pc:port:0x68..0x6F	2	ok	7658: 0068 -W control buffer for HP commands
+ports	ibm-pc:port:0x68..0x6F	3	ok	7659: 0069 R- SVC, the keyboard request service port
+ports	ibm-pc:port:0x68..0x6F	4	ok	7660: 006A -W acknowledge (clear processing, done)
+ports	ibm-pc:port:0x68..0x6F	5	ok	7661: 006C-006F HP-HIL async serial inputs 0-7
+ports	ibm-pc:port:0x68..0x6F	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x68..0x6F	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x68..0x6F	R	ok	58-60 and 533: 0069 gives 0xff; no handler
+ports	ibm-pc:port:0x68..0x6F	S	ok	62-66 empty body; 0068 has no handler installed
+ports	ibm-pc:port:0x68..0x6F	T	ok	62-66 empty body; 006A has no handler installed
+ports	ibm-pc:port:0x68..0x6F	closed rbil61:PORTS.A 7656	ok	7656 is a SeeAlso line
+ports	ibm-pc:port:0x6B..0x6F	1	ok	7683-7689: 006B RAM enable/remap, 006C-006F undocumented
+ports	ibm-pc:port:0x6B..0x6F	P	over	183-184 pick the blocked handler for one byte but the call is at 239, after the callout probes 190-230; a port with a callout device is answered instead (true around: src/hardware/iohandler.cpp:183-242)
+ports	ibm-pc:port:0x6B..0x6F	Q	over	245-246 pick IO_WriteBlocked for one byte but the call is at 298, after the callout probes 251-289; a callout device answers instead (true around: src/hardware/iohandler.cpp:245-304)
+ports	ibm-pc:port:0x6B..0x6F	R	ok	no official line speaks of reading these; 006B is enable/remap and 006C-006F undocumented
+ports	ibm-pc:port:0x6B..0x6F	S	vs	extra but 7685 says 006B enables and remaps RAM, which is what a write does; belongs as absent on row 1
+ports	ibm-pc:port:0x70..0x7F	1	over	7691-7693 give the title and the clock types only; index and data are 7696 and 7703 (true around: rbil61:PORTS.A 7691-7703)
+ports	ibm-pc:port:0x70..0x7F	2	ok	7696-7700: 0070 -W index, bit 7 NMI and bits 6-0 index
+ports	ibm-pc:port:0x70..0x7F	3	ok	7703: 0071 RW CMOS RAM data port
+ports	ibm-pc:port:0x70..0x7F	4	ok	7703: 0071 RW CMOS RAM data port
+ports	ibm-pc:port:0x70..0x7F	5	ok	7701-7702: a write to 0070h must be followed by an action on 0071h
+ports	ibm-pc:port:0x70..0x7F	P	ok	580-582: 0070 write cmos_selreg, 0071 write cmos_writereg and read cmos_readreg
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 2	ok	255-261: NMI gate from bit 7 and cmos.reg=val&0x3f
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 3	ok	404-410: the read handler returns the CMOS clock registers
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 4	ok	371-375: default case stores cmos.regs[cmos.reg]=val
+ports	ibm-pc:port:0x70..0x7F	closed rbil61:PORTS.A 7694	ok	7694 is a SeeAlso line

@@ -1,0 +1,4 @@
+pit8253:register:0x00..0x02: rows 31, quotes 42, items 462, open 0, owed elsewhere 74, faults 0
+pit8253:register:0x03: rows 60, quotes 85, items 465, open 0, owed elsewhere 59, faults 0
+official: official lines 397, owned by an entry 397, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 2, items 927, open 0, faults 0

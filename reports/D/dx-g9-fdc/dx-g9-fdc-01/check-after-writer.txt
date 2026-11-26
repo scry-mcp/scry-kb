@@ -1,0 +1,2 @@
+fdc rc=0 TOTAL entries 8, items 348, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,31 @@
+wss:register:0x00..0x03: rows 6, quotes 7, items 55, open 0, owed elsewhere 2, faults 0
+wss:register:0x04: rows 10, quotes 13, items 54, open 0, owed elsewhere 0, faults 0
+wss:register:0x05: rows 5, quotes 6, items 30, open 0, owed elsewhere 0, faults 0
+wss:register:0x06: rows 5, quotes 5, items 19, open 0, owed elsewhere 1, faults 0
+wss:register:0x07: rows 5, quotes 5, items 29, open 0, owed elsewhere 0, faults 0
+wss:register:0x08: rows 7, quotes 10, items 168, open 0, owed elsewhere 20, faults 0
+wss:register:0x09: rows 7, quotes 12, items 70, open 0, owed elsewhere 1, faults 0
+wss:register:0x0A: rows 5, quotes 5, items 25, open 0, owed elsewhere 2, faults 0
+wss:register:0x0B: rows 5, quotes 5, items 39, open 0, owed elsewhere 2, faults 0
+wss:register:0x0C: rows 5, quotes 5, items 73, open 0, owed elsewhere 4, faults 0
+wss:register:0x0D: rows 6, quotes 9, items 21, open 0, owed elsewhere 0, faults 0
+wss:register:0x0E: rows 6, quotes 6, items 30, open 0, owed elsewhere 0, faults 0
+wss:register:0x0F: rows 4, quotes 4, items 28, open 0, owed elsewhere 0, faults 0
+wss:register:0x10: rows 7, quotes 8, items 47, open 0, owed elsewhere 5, faults 0
+wss:register:0x11: rows 7, quotes 9, items 25, open 0, owed elsewhere 0, faults 0
+wss:register:0x12: rows 6, quotes 9, items 17, open 0, owed elsewhere 0, faults 0
+wss:register:0x13: rows 6, quotes 9, items 17, open 0, owed elsewhere 0, faults 0
+wss:register:0x14: rows 4, quotes 4, items 36, open 0, owed elsewhere 4, faults 0
+wss:register:0x15: rows 2, quotes 2, items 25, open 0, owed elsewhere 2, faults 0
+wss:register:0x16: rows 4, quotes 5, items 19, open 0, owed elsewhere 0, faults 0
+wss:register:0x17: rows 4, quotes 4, items 25, open 0, owed elsewhere 0, faults 0
+wss:register:0x18: rows 4, quotes 5, items 38, open 0, owed elsewhere 5, faults 0
+wss:register:0x19: rows 4, quotes 5, items 80, open 0, owed elsewhere 4, faults 0
+wss:register:0x1A: rows 8, quotes 12, items 31, open 0, owed elsewhere 0, faults 0
+wss:register:0x1B: rows 4, quotes 5, items 19, open 0, owed elsewhere 0, faults 0
+wss:register:0x1C: rows 7, quotes 7, items 37, open 0, owed elsewhere 0, faults 0
+wss:register:0x1D: rows 4, quotes 5, items 19, open 0, owed elsewhere 0, faults 0
+wss:register:0x1E: rows 4, quotes 5, items 25, open 0, owed elsewhere 0, faults 0
+wss:register:0x1F: rows 4, quotes 5, items 25, open 0, owed elsewhere 0, faults 0
+official: official lines 487, owned by an entry 487, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 29, items 1126, open 0, faults 0

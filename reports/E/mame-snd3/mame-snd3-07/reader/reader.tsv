@@ -1,0 +1,61 @@
+ym2612	ym2612:register:0x80..0x8F	1	ok	datasheet 230-231 give $80-$8E to Sustain Level/Release Rate with 83/87/8B absent; 327 names S L R R; 403 gives $80-$8E
+ym2612	ym2612:register:0x80..0x8F	2	ok	datasheet 427: Sustain Level gives the level of the decay-to-sustain transition
+ym2612	ym2612:register:0x80..0x8F	3	ok	datasheet 428: Release Rate is the rate of envelope change at release
+ym2612	ym2612:register:0x80..0x8F	101	over	15 to 31 is shown by ymfm_opn.cpp 333-335, but "four-bit field" rests on op_sustain_level's 4 bits (ymfm_opn.h 229) (true around: ymfm_opn.cpp 332)
+ym2612	ym2612:register:0x80..0x8F	agrees mame 1	ok	173 stores the write; ymfm_opn.h 229-230 read SL at bits 4-7 and RR at bits 0-3 of 0x80+opoffs; 152-159 skips offsets 3,7,11 so 83/87/8B are never read
+ym2612	ym2612:register:0x90..0x9F	1	ok	datasheet 232-233 give $90-$9E to SSG-Type Envelope Control with 93/97/9B absent; 328 names SSG-EG; 404 gives $90-$9E
+ym2612	ym2612:register:0x90..0x9F	2	ok	datasheet 429 gives a preset envelope; the sentence names the capture's garbling
+ym2612	ym2612:register:0x90..0x9F	101	ok	ymfm_opn.h 231-232 read D3 as enable and bits 0-2 as mode; ymfm_fm.ipp 542-543 set the inverted flag on enable & mode bit 2; 595-603 reach it on key on; 773-774 apply the inversion
+ym2612	ym2612:register:0x90..0x9F	agrees mame 1	ok	173 stores; 152-159 skips offsets 3,7,11; ymfm_opn.h 231-232 read both SSG-EG fields at 0x90+opoffs
+ym2612	ym2612:register:0xA0..0xA7	1	ok	datasheet 405 gives $A0-$A6; 234 names F-Number/BLOCK; 430 gives each channel's Key-Code (F-Number)
+ym2612	ym2612:register:0xA0..0xA7	2	ok	datasheet 329-330 name F Num 1 and BLOCK F Num 2
+ym2612	ym2612:register:0xA0..0xA7	101	ok	ymfm_opn.cpp 147-150 return before any store when bits 0-1 of the index are 3, which in $A0-$A7 is $A3/$A7
+ym2612	ym2612:register:0xA0..0xA7	102	ok	ymfm_opn.cpp 155-156 latch the upper half in 0xb8|bit3 masked to 6 bits; 161-162 store the lower byte and copy the latch to index|4
+ym2612	ym2612:register:0xA0..0xA7	agrees mame 1	ok	ymfm_opn.cpp 160-163 store the lower byte and fill $A4-$A6 from the latch; ymfm_opn.h 209 reads 0xa4/0xa0+choffs; 142-149 map channels 0-2 to offsets 0-2
+ym2612	ym2612:register:0xA8..0xAF	1	ok	datasheet 406 gives $A8-$AE; 236 names F-Number/BLOCK; 431 gives the 3-channel Key-Code of special mode
+ym2612	ym2612:register:0xA8..0xAF	2	ok	datasheet 235 names 3CH-3Slot; 331-336 name the 3CH F-Num 1 and 3CH BLOCK F-Num 2 fields
+ym2612	ym2612:register:0xA8..0xAF	101	ok	ymfm_opn.cpp 287-295 replace opoffs 2/10/6 with multi_block_freq 1/2/0; ymfm_opn.h 206 reads $A8/$AC+num; 123-131 and 152-159 give channel 2's four operators; 199 tests 0x27 bits 6-7
+ym2612	ym2612:register:0xA8..0xAF	102	ok	ymfm_opn.cpp 147-150 return before any store for $AB/$AF
+ym2612	ym2612:register:0xA8..0xAF	103	ok	ymfm_opn.cpp 155-156 latch $AC-$AE; 161-162 copy the latch at $A8-$AA
+ym2612	ym2612:register:0xA8..0xAF	agrees mame 1	ok	ymfm_opn.cpp 160-163 store; ymfm_opn.h 206 reads $A8/$AC+num; 287-295 use num 0-2, covering $A8-$AE
+ym2612	ym2612:register:0xB0..0xB3	1	ok	datasheet 237 names Self-Feedback/Connection; 337 names F B C O N N E C T; 407 gives $B0-$B2
+ym2612	ym2612:register:0xB0..0xB3	2	ok	datasheet 432-433 give the Connection modulation form and the Self-feedback depth
+ym2612	ym2612:register:0xB0..0xB3	101	ok	ymfm_opn.h 210-211 read feedback from bits 3-5 and algorithm from bits 0-2 at 0xb0+choffs
+ym2612	ym2612:register:0xB0..0xB3	102	ok	ymfm_fm.ipp 1021-1028 hold eight ALGORITHM rows; ymfm_opn.h 211 gives three algorithm bits; 1034 indexes s_algorithm_ops by them
+ym2612	ym2612:register:0xB0..0xB3	agrees mame 1	ok	ymfm_opn.cpp 173 stores; ymfm_opn.h 210-211 read both fields at 0xb0+choffs; 142-149 map channels 0-2 to offsets 0-2
+ym2612	ym2612:register:0xB4..0xB7	1	ok	datasheet 408 gives $B4-$B6; 434 gives L/R ON/OFF and the LFO depth on amplitude and oscillation frequency
+ym2612	ym2612:register:0xB4..0xB7	2	ok	datasheet 238 and 338 name LR, AMS and PMS
+ym2612	ym2612:register:0xB4..0xB7	101	ok	ymfm_opn.h 80-81 give D7 as pan left and D6 as pan right; 212-214 read those bits; ymfm_fm.h 319-322 add a side only when its bit is set
+ym2612	ym2612:register:0xB4..0xB7	102	over	the am_shift amounts [7,3,1,0] are ymfm_opn.cpp 256-258, but the shift of the LFO value itself is line 267 (true around: ymfm_opn.cpp 265-267)
+ym2612	ym2612:register:0xB4..0xB7	agrees mame 1	ok	ymfm_opn.cpp 173 stores; ymfm_opn.h 212-218 read pan, AMS and PMS at 0xb4+choffs; 142-149 map channels 0-2 to offsets 0-2
+ym2612	ym2612:register:0x130..0x13F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 221-222 read 0x30+opoffs
+ym2612	ym2612:register:0x130..0x13F	102	ok	ymfm_opn.cpp 140-187 fall through to 173 for indexes outside 0xa0-af/0xb8-bf, which $130-$13F are
+ym2612	ym2612:register:0x130..0x13F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x140..0x14F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 223 reads 0x40+opoffs
+ym2612	ym2612:register:0x140..0x14F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x140..0x14F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x150..0x15F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 224-225 read 0x50+opoffs
+ym2612	ym2612:register:0x150..0x15F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x150..0x15F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x160..0x16F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 226-227 read 0x60+opoffs
+ym2612	ym2612:register:0x160..0x16F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x160..0x16F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x170..0x17F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 228 reads 0x70+opoffs
+ym2612	ym2612:register:0x170..0x17F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x170..0x17F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x180..0x18F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 229-230 read 0x80+opoffs
+ym2612	ym2612:register:0x180..0x18F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x180..0x18F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x190..0x19F	101	ok	ymfm_opn.h 152-159 add 0x100 for opnum>=12; 231-232 read 0x90+opoffs
+ym2612	ym2612:register:0x190..0x19F	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x190..0x19F	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x1A0..0x1A7	101	ok	ymfm_opn.h 142-149 add 0x100 for chnum 3-5 (channels 4-6); 209 reads 0xa4 and 0xa0+choffs
+ym2612	ym2612:register:0x1A0..0x1A7	102	ok	ymfm_opn.cpp 147-150 return before any store for $1A3/$1A7
+ym2612	ym2612:register:0x1A0..0x1A7	103	ok	ymfm_opn.cpp 155-156 latch $1A4-$1A6; 161-162 copy the latch at $1A0-$1A2
+ym2612	ym2612:register:0x1A0..0x1A7	104	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x1B0..0x1B3	101	ok	ymfm_opn.h 142-149 add 0x100 for chnum 3-5 (channels 4-6); 210-211 read 0xb0+choffs
+ym2612	ym2612:register:0x1B0..0x1B3	102	ok	ymfm_opn.cpp 140-187 fall through to 173 for indexes outside 0xa0-af/0xb8-bf, which $1B0-$1B3 are
+ym2612	ym2612:register:0x1B0..0x1B3	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write
+ym2612	ym2612:register:0x1B4..0x1B7	101	ok	ymfm_opn.h 142-149 add 0x100 for chnum 3-5 (channels 4-6); 212-218 read 0xb4+choffs
+ym2612	ym2612:register:0x1B4..0x1B7	102	ok	ymfm_opn.cpp 173 stores the write for this register number
+ym2612	ym2612:register:0x1B4..0x1B7	103	ok	ymfm_opn.cpp 2327-2331 set m_address=0x100|data; 2339-2346 forward upper-port data to m_fm.write

@@ -1,0 +1,253 @@
+sega315_5124-device	chip:device:sega315_5124	1	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	2	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	3	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	4	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	5	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	6	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	7	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	8	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	101	ok	sentence restates its quoted lines, no more
+sega315_5124-device	chip:device:sega315_5124	102	over	'a Sega VDP sound device': lines 2095-2097 only show SEGAPSG(config, m_snsnd, DERIVED_CLOCK(1, 3)); (true around: src/devices/sound/sn76496.h:34, DECLARE_DEVICE_TYPE(SEGAPSG, segapsg_device))
+sega315_5124-device	chip:device:sega315_5124	agrees mame 7	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x00:read	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	3	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	4	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	5	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	6	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	101	over	'whatever came before': lines 713/716/719 test no earlier access but only the whole body shows it never does (true around: 315_5124.cpp:705-722)
+sega315_5124	sega315_5124:register:0x00:read	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	103	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:read	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x00:read	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x00:read	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x00:write	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	3	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	4	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	5	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	101	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x00:write	103	over	'marks the palette for refresh': 1925 only sets m_cram_dirty; the refresh that reads it is outside the lines (true around: 315_5124.cpp:1855-1859,1901-1909)
+sega315_5124	sega315_5124:register:0x00:write	agrees mame 3	agrees-no	835 `m_addr += 1;` bumps m_addr; that m_addr is the Color RAM address is cram_write's `address = m_addr & m_cram_mask` at 315_5124.cpp:1920, not cited
+sega315_5124	sega315_5124:register:0x00:write	agrees mame 4	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x00:write	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	3	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	4	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	5	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	6	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	7	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	8	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	9	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	10	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	11	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	101	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 8	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 11	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 4	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:read	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	3	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	4	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	5	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	6	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	7	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	8	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	9	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	10	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	11	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	12	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	13	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	14	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	15	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	16	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	17	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	18	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	19	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	101	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	103	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 4	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 7	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 8	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 10	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 11	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 13	agrees-no	second byte's r3-r0 is `reg_num = data & m_reg_num_mask;` at 315_5124.cpp:887, not cited; 896 only indexes m_reg with it
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 14	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 16	agrees-no	address A4-A0 reaching the Color RAM is `address = m_addr & m_cram_mask` at 315_5124.cpp:1920, not cited; 1924 only stores at `address`
+sega315_5124	sega315_5124:register:0x01:write	agrees mame 19	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x02	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x02	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x02	3	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x02	101	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x02	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x02	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124	sega315_5124:register:0x03	1	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x03	2	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x03	101	over	'when its hcount_latch function runs': the name is at line 454, outside the quoted 456-457 (true around: 315_5124.cpp:454-458)
+sega315_5124	sega315_5124:register:0x03	102	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x03	103	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x03	104	ok	sentence restates its quoted lines, no more
+sega315_5124	sega315_5124:register:0x03	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	7	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	8	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	9	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	101	over	'so these bits are display mode selects': lines 340/342 only declare M2 and M4; their use in the mode choice is outside (true around: 315_5124.cpp:336-358, select_display_mode)
+sega315_5124-regs	sega315_5124:register:0x100	102	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	103	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 4	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x100	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x101	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	7	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	8	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	9	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	101	over	'so these bits are display mode selects': lines 339/341 only declare M1 and M3; their use in the mode choice is outside (true around: 315_5124.cpp:336-358)
+sega315_5124-regs	sega315_5124:register:0x101	102	over	'so setting it changes the display': 1191 only stores m_sprite_zoom_scale; its use is outside (true around: 315_5124.cpp:1216,1283,1408)
+sega315_5124-regs	sega315_5124:register:0x101	103	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x101	agrees mame 7	agrees-no	518-522 and 530-534 gate an INT assert on R0 bit 4 and R1 bit 5, but which is the raster-line and which the VBLANK interrupt is shown only by 515 `if (m_pending_hint || m_hint_occurred)` and 527 `if ((m_pending_status & STATUS_VINT) ...`, not cited
+sega315_5124-regs	sega315_5124:register:0x101	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x101	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x101	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	7	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	8	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	9	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	10	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	11	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	12	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	101	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x102	102	over	'On the 315-5124' (function name name_row_mode4) and 'rows 16 and up repeat' (needs row<<6 at 1080) are outside line 1014 (true around: 315_5124.cpp:1010-1015,1080)
+sega315_5124-regs	sega315_5124:register:0x102	103	vs	official rows 1-9 (lines 519-530) speak of what R2 sets as screen map base; MAME's 0x0C/0x0700 base for non-192-line heights departs from them, so it is a differs on row 1, not an extra
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 4	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 7	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 8	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x102	agrees mame 9	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x103	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x103	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x103	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x103	101	over	context 'in mode 4' / 'On the 315-5124' comes from the function name (tile1_select_mode4 of sega315_5124_device) outside the quoted line (true around: 315_5124.cpp:1024-1027)
+sega315_5124-regs	sega315_5124:register:0x103	102	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x103	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x104	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x104	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x104	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x104	101	over	context 'in mode 4' / 'On the 315-5124' comes from the function name (tile2_select_mode4 of sega315_5124_device) outside the quoted line (true around: 315_5124.cpp:1036-1039)
+sega315_5124-regs	sega315_5124:register:0x104	102	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x104	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x105	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	101	over	'On the 315-5124', 'in mode 4' and 'X and tile pairs' are outside lines 1131/1266 (function sprite_attribute_extra_offset_mode4; reads of X and tile at 1277-1278) (true around: 315_5124.cpp:1129-1132,1262-1278)
+sega315_5124-regs	sega315_5124:register:0x105	102	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x105	103	vs	official rows 1-3 (lines 538-544) speak of how R5 gives the Sprite Attribute Table base; MAME's different bit use below mode 4 departs from them, so it is a differs, not an extra
+sega315_5124-regs	sega315_5124:register:0x105	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x105	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x105	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x106	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	7	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	101	over	context 'in mode 4' / 'On the 315-5124' comes from the function name (tile2 (sprite_tile_select_mode4)_select_mode4 of sega315_5124_device) outside the quoted line (true around: 315_5124.cpp:1141-1144)
+sega315_5124-regs	sega315_5124:register:0x106	102	vs	official rows 1-3 (lines 548-552) speak of how R6 gives the sprite pattern base; MAME's R6 bits 0-2 as address bits 11-13 below mode 4 departs from them, so it is a differs, not an extra
+sega315_5124-regs	sega315_5124:register:0x106	103	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x106	agrees mame 2	agrees-no	1304-1305 add 256 to the tile number on R6 bit 2; that 256 tiles is the second 8K needs `tile << 5` at 315_5124.cpp:1410, not cited
+sega315_5124-regs	sega315_5124:register:0x106	agrees mame 3	agrees-no	1304-1305 add 256 to the tile number on R6 bit 2; that 256 tiles is the second 8K needs `tile << 5` at 315_5124.cpp:1410, not cited
+sega315_5124-regs	sega315_5124:register:0x106	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x107	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x107	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x107	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x107	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x107	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x107	101	over	'In text mode' and which nibble is text versus background: lines 1650-1652 hide the `if (BIT(pattern, 7 - pixel_x))` at 1649 and the function (true around: 315_5124.cpp:1636-1652)
+sega315_5124-regs	sega315_5124:register:0x107	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x107	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x107	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x108	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x108	101	over	'starts earlier by R8 divided by 8 tile columns' and 'move the picture right' need x_scroll_start_column used at 1074, not quoted (true around: 315_5124.cpp:1074)
+sega315_5124-regs	sega315_5124:register:0x108	102	over	'at the start of each line': line 576 alone does not say it runs per line; that is the line timer process_line_timer (true around: 315_5124.cpp:565-577)
+sega315_5124-regs	sega315_5124:register:0x108	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x108	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x108	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x109	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x109	101	over	'when the line timer reaches the first line of the active display': 648-651 alone do not show it; vpos_limit is the first active line only after 643 (true around: 315_5124.cpp:643-651)
+sega315_5124-regs	sega315_5124:register:0x109	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x109	agrees mame 2	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x109	agrees mame 3	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x109	agrees mame 5	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10A	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	3	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	4	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	5	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	6	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	7	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	8	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	9	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	10	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	11	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	12	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	13	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	14	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	15	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	16	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10A	101	over	'0xC0 ... 0 on the first bottom border line; 0xC1 not' needs the reload at 679, the 192 active lines (643-646, frame table at 108) and the countdown, none in the quoted lines (true around: 315_5124.cpp:596-662,679)
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 1	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 6	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 10	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 11	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 9	agrees-no	679 and 653-662 show reload and countdown; that $FF never reaches 0 before the next reload needs the 192-line active area (643-646, 108), so 'turns off' is not shown by the cited lines
+sega315_5124-regs	sega315_5124:register:0x10A	agrees mame 12	ok	cited lines do the effect the row says
+sega315_5124-regs	sega315_5124:register:0x10B..0x10F	1	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10B..0x10F	2	ok	sentence restates its quoted lines, no more
+sega315_5124-regs	sega315_5124:register:0x10B..0x10F	101	over	'masks ... with 0x0F in this chip's constructor': line 251 passes a bare positional 0x0f; that it is reg_num_mask is the constructor signature (true around: 315_5124.cpp:259-265)

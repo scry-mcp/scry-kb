@@ -1,0 +1,1 @@
+Nada más pendiente: era el temporizador de espera que quedaba abierto. El slice está cerrado con el informe de arriba.

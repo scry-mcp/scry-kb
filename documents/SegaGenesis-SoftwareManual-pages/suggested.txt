@@ -1,0 +1,35 @@
+SUGGESTED VALUES - UNVERIFIED
+
+Every entry below is OCR text from a prose paragraph, not from a grid. The
+scan is bad enough that these readings may be wrong; check each against its
+page and crop before using it. Nothing here is in registers.txt.
+
+p-034  line 8  (p-034.txt line 8)
+  suggested value: 2   (increment normally used with this DMA lane)
+  OCR text: (B) Increment No. set to #15 (normally 2)
+  crop page: scan p34
+
+p-035  line 6  (p-035.txt line 6)
+  suggested value: 1   (increment normally used with VRAM FILL)
+  OCR text: (B) Increment No. set to #15 (normally 1)
+  crop page: scan p35
+
+p-039  line 28  (p-039.txt line 28)
+  suggested value: 3   (copy size in the worked example)
+  OCR text: Example: With TRANSF52 BYTE=3 at the time of VRAY COPY
+  crop page: scan p39
+
+p-034  line 41  (p-034.txt line 41)
+  suggested value: 2   (source address step during memory-to-VRAM DMA)
+  OCR text: were increased with +2 and destination address
+  crop page: scan p34
+
+p-017  line 53  (p-017.txt line 53)
+  suggested value: 17   (sprite overflow count quoted for 32-cell mode)
+  OCR text: Over 17 in 32 cell pode.
+  crop page: scan p17
+
+p-017  line 54  (p-017.txt line 54)
+  suggested value: 21   (sprite overflow count quoted for 40-cell mode)
+  OCR text: Over 21 in 40 cell node.
+  crop page: scan p17

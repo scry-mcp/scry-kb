@@ -1,0 +1,10 @@
+sn76496:register:0x00: rows 8, quotes 8, items 78, open 0, owed elsewhere 1, faults 0
+sn76496:register:0x01: rows 4, quotes 4, items 31, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x02: rows 2, quotes 2, items 24, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x03: rows 2, quotes 2, items 14, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x04: rows 4, quotes 6, items 22, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x05: rows 2, quotes 2, items 12, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x06: rows 7, quotes 7, items 43, open 0, owed elsewhere 0, faults 0
+sn76496:register:0x07: rows 2, quotes 2, items 10, open 0, owed elsewhere 0, faults 0
+official: official lines 78, owned by an entry 78, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 234, open 0, faults 0

@@ -1,0 +1,120 @@
+pas	pas:register:0x1802	1	ok	capture 3759-3760 name MIDI Compare Time, Register 1B8Ah
+pas	pas:register:0x1802	2	ok	3761-3764 give the compare value and the equal-count interrupt; 3768 says D7-D0 are programmed as a group
+pas	pas:register:0x1802	3	ok	3766-3767 say the register is optional and useful for special interrupts
+pas	pas:register:0x1802	4	ok	3774 reads 'Default: N/A'
+pas	pas:register:0x1802	A	ok	866-869 store midi_data and send it when midi_uart_out; orig guard shown by closed 853-856
+pas	pas:register:0x1802	B	over	says 'register 6' for ym_reg[2]; no cited line maps bank index to register number (true around: src/hardware/pas.cpp:624)
+pas	pas:register:0x1802	C	over	says 'register 6'/'register 5' for ym_reg[2]/ym_reg[1]; the mapping is not in the quote (true around: src/hardware/pas.cpp:624)
+pas	pas:register:0x1802	D	ok	632 returns zero at index 3 and its comment says no MIDI input
+pas	pas:register:0x1802	E	ok	760-769 return midi_data only when uart_in, 0xAA and ctrl bit 2, and clear midi_stat bit 2
+pas	pas:register:0x1802	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 626 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 640 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 753-756 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 853-856 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0x1802	closed 3765 layout	ok	separator line only
+pas	pas:register:0x1802	closed 644 parent owner pas:register:0x1401	ok	owner holds the line by its own row B
+pas	pas:register:0x1803	1	ok	624 states registers 4-7 are banked and ym_reg[0..3] hold 4..7; 677-678 store 0x1803 in ym_reg[3]
+pas	pas:register:0x1803	2	ok	633 returns ym_reg[3][ym_idx]
+pas	pas:register:0x1803	3	ok	677-679 store the byte in ym_reg[3][ym_idx]
+pas	pas:register:0x1803	4	over	the 'Plus and 16' qualifier rests on the orig branch the quote omits (true around: src/hardware/pas.cpp:753-756)
+pas	pas:register:0x1803	closed 626 structure	ok	switch/branch label at that line
+pas	pas:register:0x1803	closed 640 structure	ok	switch/branch label at that line
+pas	pas:register:0x1803	closed 644 parent owner pas:register:0x1401	ok	owner holds the line by its own row B
+pas	pas:register:0x8001	1	ok	capture 2096-2097 name the Sample Size Configuration at 8389h
+pas	pas:register:0x8001	2	ok	2098-2099 say the register selects output sample compression ratios and 8- or 16-bit audio
+pas	pas:register:0x8001	3	ok	2100-2103 call D7-D3 reserved and warn against programming them
+pas	pas:register:0x8001	4	ok	2104-2109 give the OCR heading and D2 clear/set as 8/16-bit
+pas	pas:register:0x8001	5	ok	2111-2113 say not all products support 16-bit and point to MVGetHWVersion
+pas	pas:register:0x8001	6	ok	2114-2119 give 1X, 2X and 4X for 00, 01 and 11
+pas	pas:register:0x8001	7	ok	2110 and 2120 give Default 0 and 0 0
+pas	pas:register:0x8001	A	ok	773 returns sys_conf[off & 3], the register's stored byte
+pas	pas:register:0x8001	C	over	names D2 but cites only SC2_16BIT, and 'no compression ratio' is an absence no line shows (true around: src/hardware/pas.cpp:59)
+pas	pas:register:0x8001	D	over	names D4/D3 but cites only SC2_MSBINV/SC2_12BIT; their values are at line 59, not quoted (true around: src/hardware/pas.cpp:59)
+pas	pas:register:0x8001	E	over	'stored and read back' is not in the quoted fetch body (true around: src/hardware/pas.cpp:773,893)
+pas	pas:register:0x8001	G	ok	753-756 return 0xff outside the YM3802 ranges
+pas	pas:register:0x8001	H	ok	853-856 return without storing outside the YM3802 ranges
+pas	pas:register:0x8001	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0x8001	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0x8000	1	ok	773 reads sys_conf[off & 3]; 878 is the write case for 0x8000
+pas	pas:register:0x8000	2	ok	773 returns sys_conf[off & 3]
+pas	pas:register:0x8000	3	ok	878-892 store on the else path and skip the store when bits 7-6 rise
+pas	pas:register:0x8000	4	ok	880-886 reset regs, reinstall ports at new_base and clear sys_conf[0]
+pas	pas:register:0x8000	5	ok	365 and 471-484: mono off, bit 1 fetches L then R, else ticks alternate
+pas	pas:register:0x8000	6	ok	372-375 divide 441000 or 1008000 by prescale_div when bit 1 and a nonzero divider
+pas	pas:register:0x8000	7	ok	753-756 return 0xff
+pas	pas:register:0x8000	8	ok	853-856 return without storing
+pas	pas:register:0x8000	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0x8000	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0x8002	1	ok	773 reads sys_conf[off & 3]; 894 writes sys_conf[2]
+pas	pas:register:0x8002	2	ok	773 returns sys_conf[off & 3]
+pas	pas:register:0x8002	3	ok	894 stores the byte and calls PAS_UpdateChannel
+pas	pas:register:0x8002	4	ok	372-375 pick 1008000 or 441000 by sys_conf[2] bit 1 over the divider
+pas	pas:register:0x8002	5	ok	753-756 return 0xff
+pas	pas:register:0x8002	6	ok	853-856 return without storing
+pas	pas:register:0x8002	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0x8002	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0x8003	1	ok	773 reads sys_conf[off & 3]; 895 writes sys_conf[3]
+pas	pas:register:0x8003	2	ok	773 returns sys_conf[off & 3]
+pas	pas:register:0x8003	3	ok	895 stores and returns at once
+pas	pas:register:0x8003	4	ok	753-756 return 0xff
+pas	pas:register:0x8003	5	ok	853-856 return without storing
+pas	pas:register:0x8003	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0x8003	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF000	1	ok	774 reads io_conf[off & 3]; 897 writes io_conf[0] with the joystick-enable comment
+pas	pas:register:0xF000	2	ok	774 returns io_conf[off & 3]
+pas	pas:register:0xF000	3	ok	897 stores the byte and its comment says the joystick stays put
+pas	pas:register:0xF000	4	ok	753-756 return 0xff
+pas	pas:register:0xF000	5	ok	853-856 return without storing
+pas	pas:register:0xF000	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF000	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF001	1	ok	774 reads io_conf[off & 3]; 898-901 store io_conf[1] and call PAS_SetDMA
+pas	pas:register:0xF001	2	ok	774 returns io_conf[off & 3]
+pas	pas:register:0xF001	3	ok	898-902 store the byte and select DMA through pas_dmas[val & 7], table at 86
+pas	pas:register:0xF001	4	ok	965-966 set io_conf[1] = 0x03 and DMA 3
+pas	pas:register:0xF001	5	ok	519 leaves dma_chan null when dma is 4
+pas	pas:register:0xF001	6	ok	853-856 return without storing
+pas	pas:register:0xF001	7	ok	753-756 return 0xff
+pas	pas:register:0xF001	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF001	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF002	1	ok	774 reads io_conf[off & 3]; 906 converts the low four bits
+pas	pas:register:0xF002	2	ok	774 returns io_conf[off & 3]
+pas	pas:register:0xF002	3	ok	903-907 store, lower the IRQ and convert val & 0x0f through 721-726
+pas	pas:register:0xF002	4	ok	963-964 give 0x07/IRQ 10 for the 16 and 0x04/IRQ 5 for the Plus
+pas	pas:register:0xF002	5	ok	753-756 return 0xff
+pas	pas:register:0xF002	6	ok	853-856 return without storing
+pas	pas:register:0xF002	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF002	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF003	1	ok	774 reads io_conf[off & 3]; 908 writes io_conf[3]
+pas	pas:register:0xF003	2	ok	774 returns io_conf[off & 3]
+pas	pas:register:0xF003	3	ok	908 stores and returns at once
+pas	pas:register:0xF003	4	ok	753-756 return 0xff
+pas	pas:register:0xF003	5	ok	853-856 return without storing
+pas	pas:register:0xF003	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF003	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF400	1	ok	910's comment names bit 1 SB emulation and bit 0 MPU-401 emulation
+pas	pas:register:0xF400	2	ok	776 returns compat & 0xf3 with bit 2 from SB_PAS_IRQPending
+pas	pas:register:0xF400	3	ok	910-913 store val & 0xf3 and call PAS_ApplySBCompat
+pas	pas:register:0xF400	4	ok	702 tests compat bit 1; 910's comment says the MPU stays put
+pas	pas:register:0xF400	5	ok	971 sets compat to 0x02 with the emulation-on comment
+pas	pas:register:0xF400	6	ok	753-756 return 0xff
+pas	pas:register:0xF400	7	ok	853-856 return without storing
+pas	pas:register:0xF400	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF400	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF401	1	ok	777 returns compat_base; 916 derives sb_base from the low nibble
+pas	pas:register:0xF401	2	ok	777 returns compat_base
+pas	pas:register:0xF401	3	ok	914-918 store, set 0x200 | ((val & 0x0f) << 4) and apply the compatibility
+pas	pas:register:0xF401	4	ok	972 sets 0x30 | ((sb_base >> 4) & 0x0f)
+pas	pas:register:0xF401	5	ok	753-756 return 0xff
+pas	pas:register:0xF401	6	ok	853-856 return without storing
+pas	pas:register:0xF401	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF401	closed 858 structure	ok	switch/branch label at that line
+pas	pas:register:0xF802	1	ok	920-923 store the byte and take IRQ and DMA from it
+pas	pas:register:0xF802	2	ok	778 returns sb_irqdma
+pas	pas:register:0xF802	3	ok	919-925 and table 87: IRQ from bits 5-3, zero giving 0xff, DMA from bits 7-6
+pas	pas:register:0xF802	4	ok	973-975 encode the configured IRQ and DMA
+pas	pas:register:0xF802	5	ok	753-756 return 0xff
+pas	pas:register:0xF802	6	ok	853-856 return without storing
+pas	pas:register:0xF802	closed 758 structure	ok	switch/branch label at that line
+pas	pas:register:0xF802	closed 858 structure	ok	switch/branch label at that line

@@ -1,0 +1,235 @@
+ports	ibm-pc:port:0x170..0x176	1	over	351 names the range as the secondary IDE controller; "registers" is only 357-362 (true around: rbil61:PORTS.B 351-362)
+ports	ibm-pc:port:0x170..0x176	2	ok	352-354: two successive 16-bit INs of 0171h then 8-bit OUT of 03h to 0172h
+ports	ibm-pc:port:0x170..0x176	3	ok	357-360: 0170/0171 timing, 0172 ID, 0173 control, all RW
+ports	ibm-pc:port:0x170..0x176	4	over	361-362 give 0175 strap and 0176 miscellaneous; "no 0174h" needs the section (true around: rbil61:PORTS.B 351-362)
+ports	ibm-pc:port:0x170..0x176	E	over	9269-9273 install at base_io; "secondary", "enabled by default", "0170h-0177h" and "command block" are not in them (true around: dosbox-x:src/hardware/ide.cpp 111-112,9181,9648-9649,9265-9274)
+ports	ibm-pc:port:0x170..0x176	P	over	9269-9273 install at base_io; which controller and that base is 0x170 is ide.cpp 111-112,9181 with 9648-9649
+ports	ibm-pc:port:0x170..0x176	closed rbil61:PORTS.B 355	ok	355 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x170..0x177	1	over	364-365 give HDC 2 and the two ranges; "command block" is not in the section 364-366
+ports	ibm-pc:port:0x170..0x177	P	over	9269-9273 install at base_io; which controller and that base is 0x170 is ide.cpp 111-112,9181 with 9648-9649
+ports	ibm-pc:port:0x170..0x177	closed rbil61:PORTS.B 366	ok	366 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x170..0x17F	1	ok	368-369: Xirlink/Relialogic XL-220/221, alternate address at 0140, 0150, 0160
+ports	ibm-pc:port:0x170..0x17F	2	ok	371-372: Future Domain TMC-16x0, alternate address at 0140, 0150, 0160
+ports	ibm-pc:port:0x170..0x17F	3	ok	374-377: Quantum based on Future Domain TMC-18C50 SCSI controller (???)
+ports	ibm-pc:port:0x170..0x17F	E	over	the secondary controller at 0170h-0177h needs ide.cpp 111-112,9181,9648-9649 and "command block" is not in 9265-9274; 0178h-017Fh unclaimed is not shown at all (true around: no Install at 0178h-017Fh)
+ports	ibm-pc:port:0x170..0x17F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x170..0x17F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x170..0x17F	closed rbil61:PORTS.B 370	ok	370 is the ----------P0170017F separator; layout is its closure
+ports	ibm-pc:port:0x170..0x17F	closed rbil61:PORTS.B 373	ok	373 is the --------d-P0170017F separator; layout is its closure
+ports	ibm-pc:port:0x170..0x17F	closed rbil61:PORTS.B 378	ok	378 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x178..0x179	1	ok	380,383-384: 0178 -W index selection, 0179 RW power management data
+ports	ibm-pc:port:0x178..0x179	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x178..0x179	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x178..0x179	R	over	58-60,533 are the general blocked read; a read of 0178h-0179h taking it is not shown (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0178h-0179h)
+ports	ibm-pc:port:0x178..0x179	S	over	62-66 is only the fallback body; that 0178h-0179h reach it is not shown (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 0178h-0179h)
+ports	ibm-pc:port:0x178..0x179	closed rbil61:PORTS.B 381	ok	381 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x178..0x17F	1	ok	386-395: CoZet PC radio, dipswitch range 038-03F to 378-37F, 178-17F listed
+ports	ibm-pc:port:0x178..0x17F	2	ok	396: all of these addresses read FFh in the initial state
+ports	ibm-pc:port:0x178..0x17F	3	ok	397: once started all of the addresses show FBh
+ports	ibm-pc:port:0x178..0x17F	E	over	58-60,533 show the fallback only; these ports answering it and "no started state" are not shown (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0178h-017Fh)
+ports	ibm-pc:port:0x178..0x17F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x178..0x17F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x178..0x17F	S	over	62-66 only; that 0178h-017Fh reach it is not shown (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 0178h-017Fh)
+ports	ibm-pc:port:0x178..0x17F	agrees dosbox-x 2	ok	58-60 return ~0ul and 526-537 truncate it to 0xFF for an unanswered one-byte read
+ports	ibm-pc:port:0x1CE..0x1CF	1	ok	399-402: ATI Mach32 with ???, 01CE index register, 01CF data register
+ports	ibm-pc:port:0x1CE..0x1CF	E	over	63-65,67-77,105-108 give the index store and the 0BBh/0 read; "with machine=ati" is the call at vga.cpp 2012-2014, not cited (true around: dosbox-x:src/hardware/vga.cpp 2012-2014)
+ports	ibm-pc:port:0x1CE..0x1CF	F	over	2012-2014 show the ati case; that an unanswered one-byte read is routed to IO_ReadBlocked is 183-184,239, not cited (no Install at 01CEh-01CFh)
+ports	ibm-pc:port:0x1CE..0x1CF	G	over	78-88,2012-2014 give the index store and ati case; the call at 298 is not cited for "reaches IO_WriteBlocked" (true around: dosbox-x:src/hardware/iohandler.cpp 245-246,298)
+ports	ibm-pc:port:0x1CE..0x1CF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x1CE..0x1CF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x1E8..0x1EF	1	over	404 names the chipsets and "SYSTEM CONTROL"; "registers" is only 406-408 (true around: rbil61:PORTS.B 404-408)
+ports	ibm-pc:port:0x1E8..0x1EF	2	over	406-407 give 01ED select and 01EE R- ???; 01EF's RW "value" is 408, not cited (true around: rbil61:PORTS.B 406-408)
+ports	ibm-pc:port:0x1E8..0x1EF	3	ok	408-415: 05h clock speed, 10h bits 2-0 memory size, 14h bit 2 384K relocated
+ports	ibm-pc:port:0x1E8..0x1EF	4	ok	417-418: 3rd (Tertiary) EIDE Controller on PORT 01E8-01EF
+ports	ibm-pc:port:0x1E8..0x1EF	E	over	9648 is the if only (return is 9649) and 58-60,533 give the body and truncation; routing is 183-184,239, not cited (true around: ide.cpp 9648-9649; conf 1471)
+ports	ibm-pc:port:0x1E8..0x1EF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x1E8..0x1EF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x1E8..0x1EF	S	over	62-66 is the fallback body only; that 01E8h-01EFh reach it is not shown (true around: iohandler.cpp 298; ide.cpp 9648-9649, conf 1471)
+ports	ibm-pc:port:0x1E8..0x1EF	closed rbil61:PORTS.B 416	ok	416 is the ----------P01E801EF separator; layout is its closure
+ports	ibm-pc:port:0x1E8..0x1EF	closed rbil61:PORTS.B 419	ok	419 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	1	over	421-422 name HDC 1 and the two ranges; "command block" is the list's register set at 425-437 (true around: rbil61:PORTS.B 425-437)
+ports	ibm-pc:port:0x1F0..0x1F7	2	ok	425-437: data, error/WPC, sector count, sector number/LBA, cylinder low/high/LBA, drive/head, status/command
+ports	ibm-pc:port:0x1F0..0x1F7	3	ok	439-458: diagnostic 7 drive failed and 2-0 error code; operation 7 bad block and 6 ECC error
+ports	ibm-pc:port:0x1F0..0x1F7	4	ok	461-468: bit 6 LBA, bit 4 drive select, bits 3-0 head or LBA 27-24
+ports	ibm-pc:port:0x1F0..0x1F7	5	ok	471-480: bit 7 executing, 6 ready, 3 buffer service, 0 previous error
+ports	ibm-pc:port:0x1F0..0x1F7	6	over	483-494 cover 00h/08h/1xh/20h-23h/30h-31h; 32h-33h and 3Ch write verify are 495-497, not cited (true around: rbil61:PORTS.B 495-497)
+ports	ibm-pc:port:0x1F0..0x1F7	7	ok	495-506: 40h/41h read verify, 50h format, 7xh seek, 8xh vendor 3, 90h diagnostics, 91h init
+ports	ibm-pc:port:0x1F0..0x1F7	8	over	507-518 give 95h-99h, A0h, A1h, B0h; 92h download microcode and 94h are 505-506, not cited (true around: rbil61:PORTS.B 505-506)
+ports	ibm-pc:port:0x1F0..0x1F7	9	over	519-530 give C6h on; C4h/C5h read and write multiple are 517-518, not cited (true around: rbil61:PORTS.B 517-518)
+ports	ibm-pc:port:0x1F0..0x1F7	10	ok	531-554: E4h/E8h buffers, E9h write same, EAh-EFh security, F0h-F4h EATA, F5h-FFh vendor 4
+ports	ibm-pc:port:0x1F0..0x1F7	11	ok	557-568: 00h configuration, 02h/06h/0Ch geometry, 08h-12h vendor-specific
+ports	ibm-pc:port:0x1F0..0x1F7	12	ok	569-580: 14h serial blank-padded, buffer type and 2Ah size, 2Ch ECC count, 2Eh firmware
+ports	ibm-pc:port:0x1F0..0x1F7	13	ok	581-592: 36h model blank-padded, 5Eh multiple support, 60h doubleword, 62h capabilities
+ports	ibm-pc:port:0x1F0..0x1F7	14	over	593-604 start at 64h's bit 14; 64h security mode, 66h/68h timings and 6Ah validity are 591-596, not cited (true around: rbil61:PORTS.B 591-596)
+ports	ibm-pc:port:0x1F0..0x1F7	15	over	605-616 start at 76h's bit 8; the word 76h is 603-605, not fully cited (true around: rbil61:PORTS.B 603-605)
+ports	ibm-pc:port:0x1F0..0x1F7	16	ok	617-628: 82h-88h cycle times, 8Ah-90h and 94h-99h reserved, 92h queueing, A0h/A2h revision
+ports	ibm-pc:port:0x1F0..0x1F7	17	ok	629-640: A4h-AEh feature sets, B0h-DFh and 140h-1FFh reserved, 100h-13Fh vendor, 100h security status
+ports	ibm-pc:port:0x1F0..0x1F7	18	ok	643-666: bit 15 class, 10-8 transfer rate, 7-6 drive type, 3 encoding
+ports	ibm-pc:port:0x1F0..0x1F7	19	ok	669-676: bit 13 standby timer, 11 IORDY, 10 disable, 9 LBA, 8 DMA
+ports	ibm-pc:port:0x1F0..0x1F7	20	ok	678-697: bit 0 SMART, 1 security, 15 Identify Device DMA; 0000h/FFFFh unsupported
+ports	ibm-pc:port:0x1F0..0x1F7	21	ok	699-712: support 2 bit 15 must be 0, bit 14 must be 1, extension 13-0 reserved; 715-726 enabled 1
+ports	ibm-pc:port:0x1F0..0x1F7	22	ok	727-733 continue enabled 1 to SMART bit 0; 735-741 queueing depth 4-0
+ports	ibm-pc:port:0x1F0..0x1F7	23	ok	744-767: 00h configuration, 02h/28h vendor, 14h serial, 2Eh firmware, 36h model
+ports	ibm-pc:port:0x1F0..0x1F7	24	over	768-792 give geometry and capacity; 64h security mode, 66h/68h timings and 6Ah validity are 761-765, not cited (true around: rbil61:PORTS.B 761-765)
+ports	ibm-pc:port:0x1F0..0x1F7	25	ok	795-812: 15-14 device type, 12-8 ATAPI type, bit 7 removable, 1-0 packet size
+ports	ibm-pc:port:0x1F0..0x1F7	26	ok	814-831: 00h disk, 01h tape, 05h CD-ROM, 07h optical, 08h changer, 1Fh unknown
+ports	ibm-pc:port:0x1F0..0x1F7	27	ok	833-856: D0h values, D1h thresholds, D2h autosave enable/disable, D4h off-line, DAh status
+ports	ibm-pc:port:0x1F0..0x1F7	28	ok	862-872: revision, thirty 12-byte records, 16Ah reserved, 17Ch vendor, 1FFh checksum
+ports	ibm-pc:port:0x1F0..0x1F7	29	ok	875-893: same shape plus 16Ah status, 16Ch time, 16Fh capability, 170h SMART capabilities
+ports	ibm-pc:port:0x1F0..0x1F7	30	ok	895-900: bit 0 saved on power-down, bit 1 autosave subcommands supported
+ports	ibm-pc:port:0x1F0..0x1F7	31	ok	902-913: 00h ID, 01h threshold with 00h always passing and FFh always failing, 02h ten reserved
+ports	ibm-pc:port:0x1F0..0x1F7	32	ok	915-929: 00h ID, 01h status flags bit 0 pre-failure and bit 1 on-line, 03h value, 04h vendor
+ports	ibm-pc:port:0x1F0..0x1F7	33	ok	931-954: 00h never started, 02h completed, 06h fatal abort, 80h-86h the same auto-offline
+ports	ibm-pc:port:0x1F0..0x1F7	34	ok	957-965: bit 0 D4h, bit 1 automatic off-line, bit 2 abort on interrupting command
+ports	ibm-pc:port:0x1F0..0x1F7	35	ok	967-990: 01h 8-bit, 02h/82h write cache, 03h transfer mode, 33h/99h retries, 55h/AAh look-ahead
+ports	ibm-pc:port:0x1F0..0x1F7	36	ok	436: 01F7 R- status register
+ports	ibm-pc:port:0x1F0..0x1F7	37	ok	426,428-435: 01F1 error, 01F2-01F5 count and LBA, 01F6 drive/head
+ports	ibm-pc:port:0x1F0..0x1F7	38	ok	428-435: 01F2-01F5 RW and 01F6 RW drive/head
+ports	ibm-pc:port:0x1F0..0x1F7	39	ok	437: 01F7 -W command register of table P0515
+ports	ibm-pc:port:0x1F0..0x1F7	40	over	9269-9273 install at base_io; "primary" and 01F0h-01F7h need the default base ide.cpp 111,9181, not cited
+ports	ibm-pc:port:0x1F0..0x1F7	41	ok	9446-9453: ATA-1 says a read with BSY=1 returns the status register, and the read sets port 7
+ports	ibm-pc:port:0x1F0..0x1F7	agrees dosbox-x 36	ok	9478-9485: case 7 returns dev->status
+ports	ibm-pc:port:0x1F0..0x1F7	agrees dosbox-x 37	ok	9460-9477: cases 1-6 return feature, count, lba 0-2 and drivehead
+ports	ibm-pc:port:0x1F0..0x1F7	agrees dosbox-x 38	ok	9549-9560 store port 1-5 registers and 9583-9590 the drivehead
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 423	ok	423 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 459	ok	459 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 469	ok	469 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 481	ok	481 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 555	ok	555 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 641	ok	641 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 667	ok	667 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 706	ok	706 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 713	ok	713 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 742	ok	742 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 793	ok	793 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 873	ok	873 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F7	closed rbil61:PORTS.B 991	ok	991 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	1	over	993 names the range as the primary IDE controller; "registers" is only 999-1004 (true around: rbil61:PORTS.B 993-1004)
+ports	ibm-pc:port:0x1F0..0x1F6	2	ok	994-996: two successive 16-bit INs of 01F1h then 8-bit OUT of 03h to 01F2h
+ports	ibm-pc:port:0x1F0..0x1F6	3	ok	999-1002: 01F0/01F1 timing, 01F2 ID, 01F3 control, all RW
+ports	ibm-pc:port:0x1F0..0x1F6	4	over	1003-1004 give 01F5 strap and 01F6 miscellaneous; "no 01F4h" needs the section (true around: rbil61:PORTS.B 993-1004)
+ports	ibm-pc:port:0x1F0..0x1F6	5	ok	1006-1014: 7-4 DRD# pulse, 3-0 recovery, drive choice by 1F6h bit 0 and 1F3h bits 3-2
+ports	ibm-pc:port:0x1F0..0x1F6	6	ok	1017-1025: 7-4 DWR# pulse, 3-0 recovery, same drive choice
+ports	ibm-pc:port:0x1F0..0x1F6	7	ok	1028-1034: bits 7 and 6 disable access, 5-2 and 1-0 reserved, 1-0 read 11
+ports	ibm-pc:port:0x1F0..0x1F6	8	ok	1037-1049: bit 7 timing set, bit 4 primary wait states, bits 3-2 drive timing
+ports	ibm-pc:port:0x1F0..0x1F6	9	ok	1052-1065: 6-5 revision, bit 4 DINTR/SDINTR, 3-2 cycle time, bit 0 PCI CLK
+ports	ibm-pc:port:0x1F0..0x1F6	10	ok	1068-1075: bit 6 prefetch, 5-4 address setup, 3-1 DRDY# delay, bit 0 register switch
+ports	ibm-pc:port:0x1F0..0x1F6	E	over	9269-9273 install at base_io; primary, 01F0h-01F6h, the device registers returned and "not the OPTi timing registers" are not in them (true around: ide.cpp 110-112,9181,9456-9485)
+ports	ibm-pc:port:0x1F0..0x1F6	F	over	9269-9273 install at base_io; primary, 01F0h-01F6h and "not the OPTi registers" are not in them (true around: ide.cpp 110-112,9181,9567-9568)
+ports	ibm-pc:port:0x1F0..0x1F6	P	over	9269-9273 install at base_io; "primary" and 01F0h-01F7h need the default base ide.cpp 111,9181, not cited
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1015	ok	1015 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1026	ok	1026 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1035	ok	1035 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1050	ok	1050 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1066	ok	1066 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 1076	ok	1076 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F0..0x1F6	closed rbil61:PORTS.B 997	ok	997 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x1F9..0x1FF	1	ok	1083-1092: CoZet PC radio, dipswitch range 038-03F to 378-37F, 1F0-1FF listed
+ports	ibm-pc:port:0x1F9..0x1FF	2	ok	1093: all of these addresses read FFh in the initial state
+ports	ibm-pc:port:0x1F9..0x1FF	3	ok	1094: once started all of the addresses show FBh
+ports	ibm-pc:port:0x1F9..0x1FF	E	over	58-60,533 show the fallback only; these ports answering it and "no started state" are not shown (true around: iohandler.cpp 183-184,239; no Install at 01F9h-01FFh)
+ports	ibm-pc:port:0x1F9..0x1FF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x1F9..0x1FF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x1F9..0x1FF	S	over	62-66 only; that 01F9h-01FFh reach it is not shown (true around: iohandler.cpp 298; no Install at 01F9h-01FFh)
+ports	ibm-pc:port:0x1F9..0x1FF	agrees dosbox-x 2	ok	58-60 return ~0ul and 526-537 truncate it to 0xFF for an unanswered one-byte read
+ports	ibm-pc:port:0x200..0x20F	1	ok	1099-1100: 0200-020F reserved for the game port, 0200-0207 eight identical addresses
+ports	ibm-pc:port:0x200..0x20F	2	ok	1102,1109-1118: axis bits 0-3 and button bits 4-7 of table P0542
+ports	ibm-pc:port:0x200..0x20F	3	ok	1103: 0201 -W fires the joystick's four one-shots
+ports	ibm-pc:port:0x200..0x20F	4	ok	1104-1107: mc-soundmachine gameport, Adlib/Covox compatible, bit 1 of 038Fh, disabled at power-on
+ports	ibm-pc:port:0x200..0x20F	P	ok	211-215: the timed flag picks read_p201_timed/write_p201_timed at 0201h, else read_p201/write_p201
+ports	ibm-pc:port:0x200..0x20F	R	over	58-60,533 give the fallback only; the ports' unanswered state is not shown, and PS/1 sound takes 0200h and 0202h-0207h when ps1audio is on (ps1_sound.cpp 368-372; default off)
+ports	ibm-pc:port:0x200..0x20F	S	over	62-66 gives the fallback only; the ports' unanswered state is not shown, and PS/1 sound takes those writes when ps1audio is on (ps1_sound.cpp 371-372; default off)
+ports	ibm-pc:port:0x200..0x20F	agrees dosbox-x 2	ok	79-92: 0xff with bits 0-3 per axis count and bits 4-7 per button
+ports	ibm-pc:port:0x200..0x20F	agrees dosbox-x 3	ok	120-133: write_p201 sets each enabled stick's xcount and ycount
+ports	ibm-pc:port:0x200..0x2FF	1	ok	1120-1121: Sunshine uPW48 for 8748/8749, 4-bit DIP switch in 20x-2Fx
+ports	ibm-pc:port:0x200..0x2FF	2	ok	1123-1124: 0200-0203 the 8255, 0208-020B the device showing zeros
+ports	ibm-pc:port:0x200..0x2FF	E	wrong	"any other port of the range reaches IO_ReadBlocked" is false: adlib.cpp 1765-1774 install OPL_Read at 0x220 and 0x228 (sbbase=220, sbtype=sb16 by default)
+ports	ibm-pc:port:0x200..0x2FF	F	wrong	"a write of any other port of the range reaches IO_WriteBlocked" is false: adlib.cpp 1765-1774 install OPL_Write at 0x220 and 0x228 (sbbase=220 by default)
+ports	ibm-pc:port:0x200..0x2FF	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x200..0x2FF	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x208..0x209	1	ok	1126-1127: Neat chipset EMS control, base 0208/0218/0258/0268/02A8/02B8/02E8
+ports	ibm-pc:port:0x208..0x209	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x208..0x209	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x208..0x209	R	over	58-60,533 are the fallback; that reads of 0208h-0209h take it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0208h-0209h)
+ports	ibm-pc:port:0x208..0x209	S	over	62-66 is the fallback only; that writes of 0208h-0209h take it is not shown (true around: iohandler.cpp 298; no Install at 0208h-0209h)
+ports	ibm-pc:port:0x208..0x20A	1	ok	1129-1136: C&T 82C235 SCAT EMS page registers at 0208 or 0218 by config register 4Fh, three RW registers
+ports	ibm-pc:port:0x208..0x20A	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x208..0x20A	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x208..0x20A	R	over	58-60,533 are the fallback; that reads of 0208h-020Ah take it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0208h-020Ah)
+ports	ibm-pc:port:0x208..0x20A	S	over	62-66 is the fallback only; that writes of 0208h-020Ah take it is not shown (true around: iohandler.cpp 298; no Install at 0208h-020Ah)
+ports	ibm-pc:port:0x208..0x20A	closed rbil61:PORTS.B 1132	ok	1132 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x20C..0x20F	1	ok	1138-1139: AIMS LAB PC Radio at 020C or 030C
+ports	ibm-pc:port:0x20C..0x20F	2	ok	1140-1141: bit 3 set turns the radio on, bit 3 clear turns it off
+ports	ibm-pc:port:0x20C..0x20F	3	ok	1142: bit 1 of 020Eh indicates status of some kind
+ports	ibm-pc:port:0x20C..0x20F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x20C..0x20F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x20C..0x20F	R	over	58-60,533 are the fallback; that 020Eh takes it is not shown (true around: iohandler.cpp 183-184,239; no Install at 020Eh)
+ports	ibm-pc:port:0x20C..0x20F	S	over	62-66 is the fallback only; that writes of 020Ch-020Fh take it is not shown (true around: iohandler.cpp 298; no Install at 020Ch-020Fh)
+ports	ibm-pc:port:0x210..0x217	1	ok	1144: PORT 0210-0217 Expansion unit (XT)
+ports	ibm-pc:port:0x210..0x217	2	ok	1146-1150: 0210 -W latch and R- verify, 0211 -W clear wait/test latch and R- high address byte
+ports	ibm-pc:port:0x210..0x217	3	ok	1151-1154: 0213 0 enable and 1 disable, 0214 latch/read data, 0215 address bytes
+ports	ibm-pc:port:0x210..0x217	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x210..0x217	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x210..0x217	R	over	58-60,533 are the fallback; reads of 0210h-0215h taking it are not shown (true around: iohandler.cpp 183-184,239; no Install at 0210h-0215h by default)
+ports	ibm-pc:port:0x210..0x217	S	over	62-66 is the fallback only; writes of 0210h-0215h taking it are not shown (true around: iohandler.cpp 298)
+ports	ibm-pc:port:0x210..0x211	1	ok	1156-1160: Game Blaster at 02x0-02x1, 0210 -W index and 0211 ?W data
+ports	ibm-pc:port:0x210..0x211	E	over	129-140 install CMS at cmsBase (sbbase) only; reads of 0210h-0211h taking the blocked path and "0220h by default" are not shown (true around: conf sbbase=220; iohandler.cpp 183-184,239)
+ports	ibm-pc:port:0x210..0x211	F	over	129-140 install CMS at cmsBase (sbbase) only; writes of 0210h-0211h storing nothing is not shown (true around: iohandler.cpp 298; no Install at 0210h-0211h for sbbase=220)
+ports	ibm-pc:port:0x210..0x211	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x210..0x211	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x218..0x219	1	ok	1162-1163: Neat chipset EMS control, base 0208/0218/0258/0268/02A8/02B8/02E8
+ports	ibm-pc:port:0x218..0x219	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x218..0x219	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x218..0x219	R	over	58-60,533 are the fallback; reads of 0218h-0219h taking it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0218h-0219h)
+ports	ibm-pc:port:0x218..0x219	S	over	62-66 is the fallback only; writes of 0218h-0219h taking it is not shown (true around: iohandler.cpp 298; no Install at 0218h-0219h)
+ports	ibm-pc:port:0x218..0x21A	1	ok	1165-1172: C&T 82C235 SCAT EMS page registers at 0208 or 0218 by config register 4Fh, three RW
+ports	ibm-pc:port:0x218..0x21A	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x218..0x21A	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x218..0x21A	R	over	58-60,533 are the fallback; reads of 0218h-021Ah taking it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0218h-021Ah)
+ports	ibm-pc:port:0x218..0x21A	S	over	62-66 is the fallback only; writes of 0218h-021Ah taking it is not shown (true around: iohandler.cpp 298; no Install at 0218h-021Ah)
+ports	ibm-pc:port:0x218..0x21A	closed rbil61:PORTS.B 1168	ok	1168 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x220..0x223	1	ok	1174,1177-1179: 0220 R- left status and -W address, 0221 -W data
+ports	ibm-pc:port:0x220..0x223	2	ok	1180-1182: 0222 R- right status and -W address, 0223 -W data
+ports	ibm-pc:port:0x220..0x223	E	ok	1763-1774: OPL_Write and OPL_Read install at base with range 4, 0220h-0223h for sbbase 220
+ports	ibm-pc:port:0x220..0x223	F	ok	1345-1353 and 1360-1365: ports with low two bits set return 0xff, so 0222h gives 0xff not a status
+ports	ibm-pc:port:0x220..0x223	G	ok	1345-1353: the else branch returns 0xff for 0221h and 0223h
+ports	ibm-pc:port:0x220..0x223	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x220..0x223	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x220..0x223	closed rbil61:PORTS.B 1175	ok	1175 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x220..0x227	1	ok	1184: PORT 0220-0227 Soundblaster PRO and SSB 16 ASP
+ports	ibm-pc:port:0x220..0x227	E	over	4119-4126 install at sb[ci].hw.base+i; 0224h-0227h need base=0x220, which no cited line gives (true around: dosbox-x.reference.conf sbbase=220)
+ports	ibm-pc:port:0x220..0x227	F	over	4119-4126 install at sb[ci].hw.base+i; that 0224h-0227h are those offsets needs the base 0x220, not cited (true around: dosbox-x.reference.conf sbbase=220)
+ports	ibm-pc:port:0x220..0x227	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x220..0x227	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x220..0x228	1	ok	1186-1187: C&T 82C570 CHIPSlink 3270 Protocol Controller, datasheet page 7
+ports	ibm-pc:port:0x220..0x228	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x220..0x228	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x220..0x228	R	over	4119-4126 install at sb[ci].hw.base+i and adlib at base; that base is 0x220 is not cited (true around: dosbox-x.reference.conf sbbase=220)
+ports	ibm-pc:port:0x220..0x228	S	over	4119-4126 install at sb[ci].hw.base+i and adlib at base; that base is 0x220 is not cited (true around: dosbox-x.reference.conf sbbase=220)
+ports	ibm-pc:port:0x220..0x22F	1	ok	1189-1191: Soundblaster PRO 2.0 and PRO 4.0 on the same range
+ports	ibm-pc:port:0x220..0x22F	2	ok	1192: the FM music is accessible on 0388/0389 for compatibility
+ports	ibm-pc:port:0x220..0x22F	3	ok	1194-1199: 0220/0221 left FM status/index/data, 0222/0223 right
+ports	ibm-pc:port:0x220..0x22F	4	ok	1200-1202: 0224 mixer index, 0225 mixer data, 0226 DSP reset
+ports	ibm-pc:port:0x220..0x22F	5	ok	1203-1205: 0228 FM status/index, 0229 FM data
+ports	ibm-pc:port:0x220..0x22F	6	ok	1206-1209: 022A DSP read, 022C write and buffer status, 022E data available
+ports	ibm-pc:port:0x220..0x22F	7	ok	1211-1220: index 00h reset, 04h voice, 0Ah mic gain, 22h/26h/28h/2Eh gains
+ports	ibm-pc:port:0x220..0x22F	8	over	1221-1232: 3Ah Microphone is bits 7-3 gain, not left and right volume, and it is one index (1231)
+ports	ibm-pc:port:0x220..0x22F	9	ok	1233-1235,1246-1255: 3Ch/3Dh/3Eh highest set bit picks the source of table P0544
+ports	ibm-pc:port:0x220..0x22F	10	ok	1236-1244: 40h-43h gain bits 7-6 and AGC bit 0, 44h-47h treble and bass bits 7-3
+ports	ibm-pc:port:0x220..0x22F	E	over	4119-4126 install at sb[ci].hw.base+i, base 0x220 not cited; the 022Eh read status case is DSP_READ_STATUS at 3222-3241, not cited
+ports	ibm-pc:port:0x220..0x22F	F	over	3308-3325 show the handlers; 0224h-0226h and 022Ch are base+i with base 0x220, not cited (true around: dosbox-x.reference.conf sbbase=220)
+ports	ibm-pc:port:0x220..0x22F	G	ok	1763-1774 install at base 0x220 and base+8; 1345-1353 and 1360-1365 return status only when port&3 is 0
+ports	ibm-pc:port:0x220..0x22F	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x220..0x22F	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x220..0x22F	closed rbil61:PORTS.B 1256	wrong	1256 is a note that bits 7-5 are ignored for Sound Output, not a line stating the key; row 9 (3Ch) is its subject
+ports	ibm-pc:port:0x220..0x22F	closed rbil61:PORTS.B 1257	ok	1257 is a SeeAlso line; see-also is its closure
+ports	ibm-pc:port:0x230..0x233	1	ok	1278-1279: Adaptec 154xB/154xC, four ports at 0130/0134/0230/0234/0330(default)/0334
+ports	ibm-pc:port:0x230..0x233	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x230..0x233	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x230..0x233	R	over	58-60,533 are the fallback; that 0230h-0233h take it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0230h-0233h)
+ports	ibm-pc:port:0x230..0x233	S	over	62-66 is the fallback only; that 0230h-0233h take it is not shown (true around: iohandler.cpp 298; no Install at 0230h-0233h)
+ports	ibm-pc:port:0x234..0x237	1	ok	1281-1282: Adaptec 154xB/154xC, four ports at 0130/0134/0230/0234/0330(default)/0334
+ports	ibm-pc:port:0x234..0x237	P	ok	183-184,58-60,239: an unanswered one-byte read takes IO_ReadBlocked, whose ~0ul is all ones
+ports	ibm-pc:port:0x234..0x237	Q	ok	245-246,62-66,298: an unanswered one-byte write takes IO_WriteBlocked, whose body is empty
+ports	ibm-pc:port:0x234..0x237	R	over	58-60,533 are the fallback; that 0234h-0237h take it is not shown (true around: iohandler.cpp 183-184,239; no Install at 0234h-0237h)
+ports	ibm-pc:port:0x234..0x237	S	over	62-66 is the fallback only; that 0234h-0237h take it is not shown (true around: iohandler.cpp 298; no Install at 0234h-0237h)

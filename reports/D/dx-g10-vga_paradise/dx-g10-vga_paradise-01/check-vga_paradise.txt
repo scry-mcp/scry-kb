@@ -1,0 +1,11 @@
+vga_paradise:register:0x3CE: rows 6, quotes 9, items 25, open 0, owed elsewhere 0, faults 0
+vga_paradise:register:0x3CF: rows 9, quotes 11, items 35, open 0, owed elsewhere 0, faults 0
+vga_paradise:register:0x09: rows 11, quotes 12, items 47, open 0, owed elsewhere 1, faults 0
+vga_paradise:register:0x0A: rows 5, quotes 6, items 27, open 0, owed elsewhere 1, faults 0
+vga_paradise:register:0x0B: rows 24, quotes 31, items 95, open 0, owed elsewhere 5, faults 0
+vga_paradise:register:0x0C: rows 13, quotes 19, items 77, open 0, owed elsewhere 0, faults 0
+vga_paradise:register:0x0D: rows 29, quotes 32, items 108, open 0, owed elsewhere 0, faults 0
+vga_paradise:register:0x0E: rows 17, quotes 25, items 83, open 0, owed elsewhere 0, faults 0
+vga_paradise:register:0x0F: rows 7, quotes 8, items 28, open 0, owed elsewhere 0, faults 0
+official: official lines 423, owned by an entry 423, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 9, items 525, open 0, faults 0

@@ -1,0 +1,460 @@
+int21	ibm-pc:call:0x21/0x15	1	ok	line 3000 is the title
+int21	ibm-pc:call:0x21/0x15	2	ok	3002 DS:DX -> opened FCB
+int21	ibm-pc:call:0x21/0x15	3	ok	3003 DTA contains record to be written
+int21	ibm-pc:call:0x21/0x15	4	ok	3004-3005
+int21	ibm-pc:call:0x21/0x15	5	ok	3004,3006
+int21	ibm-pc:call:0x21/0x15	6	ok	3004,3007
+int21	ibm-pc:call:0x21/0x15	7	ok	3008-3009
+int21	ibm-pc:call:0x21/0x15	8	ok	3009-3010
+int21	ibm-pc:call:0x21/0x15	9	ok	3011-3012
+int21	ibm-pc:call:0x21/0x15	10	ok	dos.cpp 1511-1512 case 0x15 calls DOS_FCBWrite, dos_files.cpp 2272 is its definition
+int21	ibm-pc:call:0x21/0x15	11	over	"reopen of a closed FCB": line 2277 only shows DOS_FCBOpen failing; the closed-handle test is on 2276, uncited (true around: dos_files.cpp:2276-2278)
+int21	ibm-pc:call:0x21/0x15	12	vs	sentence shows no difference from row 6 (02h segment wrap): it says only how the record is read; a differs about the DTA wrap needs the absence of a wrap check/02h return stated or an absent over the whole body (2288: MEM_BlockRead at Real2Phys(dta)+recno*rec_size)
+int21	ibm-pc:call:0x21/0x15	13	vs	sentence ("handed to DOS_WriteFile in one call") shows no difference from row 9 (data buffered until later): DOS_WriteFile may buffer inside, its body is not followed; cited 2289-2290 do not contradict row 9
+int21	ibm-pc:call:0x21/0x15	14	vs	subject (FCB not open) is spoken of by row 2 "DS:DX -> opened FCB" (3002): class should be differs/absent on row 2, not extra
+int21	ibm-pc:call:0x21/0x15	15	ok	dos_files.cpp 2281-2284
+int21	ibm-pc:call:0x21/0x15	16	ok	dos_files.cpp 2291-2304
+int21	ibm-pc:call:0x21/0x15	agrees doc 2	ok	dos.cpp 1512 passes SegValue(ds),reg_dx as the FCB address
+int21	ibm-pc:call:0x21/0x15	agrees doc 4	ok	dos.cpp 1512 stores DOS_FCBWrite's result in AL; dos_files.cpp 2307 returns FCB_SUCCESS
+int21	ibm-pc:call:0x21/0x15	agrees doc 8	ok	dos_files.cpp 2305-2306 increments cur_rec, wraps into cur_block, SetRecord
+int21	ibm-pc:call:0x21/0x15	unfollowed doc 7	ok	2287 seek and 2290 write go through DOS_SeekFile/DOS_WriteFile, followed by other entries
+int21	ibm-pc:call:0x21/0x18	1	ok	3044
+int21	ibm-pc:call:0x21/0x18	2	ok	3046
+int21	ibm-pc:call:0x21/0x18	3	ok	3047-3048
+int21	ibm-pc:call:0x21/0x18	4	ok	1524-1525 goto default_fallthrough; 3418-3420
+int21	ibm-pc:call:0x21/0x18	5	ok	3419 LOG ERROR if reg_ah<0x6b; no official line speaks of logging
+int21	ibm-pc:call:0x21/0x18	agrees doc 2	ok	3420 reg_al=0x00
+int21	ibm-pc:call:0x21/0x1D	1	ok	3149
+int21	ibm-pc:call:0x21/0x1D	2	ok	3151
+int21	ibm-pc:call:0x21/0x1D	3	ok	3152-3153
+int21	ibm-pc:call:0x21/0x1D	4	ok	1538-1539; 3418-3420
+int21	ibm-pc:call:0x21/0x1D	5	ok	3419
+int21	ibm-pc:call:0x21/0x1D	agrees doc 2	ok	3420 reg_al=0x00
+int21	ibm-pc:call:0x21/0x1E	1	ok	3156
+int21	ibm-pc:call:0x21/0x1E	2	ok	3158
+int21	ibm-pc:call:0x21/0x1E	3	ok	3159-3160
+int21	ibm-pc:call:0x21/0x1E	4	ok	1540-1541; 3418-3420
+int21	ibm-pc:call:0x21/0x1E	5	ok	3419
+int21	ibm-pc:call:0x21/0x1E	agrees doc 2	ok	3420 reg_al=0x00
+int21	ibm-pc:call:0x21/0x20	1	ok	3193
+int21	ibm-pc:call:0x21/0x20	2	ok	3195
+int21	ibm-pc:call:0x21/0x20	3	ok	3196-3197
+int21	ibm-pc:call:0x21/0x20	4	ok	1544-1545; 3418-3420
+int21	ibm-pc:call:0x21/0x20	5	ok	3419
+int21	ibm-pc:call:0x21/0x20	agrees doc 2	ok	3420 reg_al=0x00
+int21	ibm-pc:call:0x21/0x19	1	ok	3083
+int21	ibm-pc:call:0x21/0x19	2	ok	3085
+int21	ibm-pc:call:0x21/0x19	3	ok	dos.cpp 1526-1527
+int21	ibm-pc:call:0x21/0x19	agrees doc 2	agrees-no	1527 only stores DOS_GetDefaultDrive() into AL; the 00h=A:, 01h=B: numbering is in the callee (true around: dos_files.cpp:363-366)
+int21	ibm-pc:call:0x21/0x1A	1	ok	3091
+int21	ibm-pc:call:0x21/0x1A	2	ok	3093
+int21	ibm-pc:call:0x21/0x1A	3	ok	3094
+int21	ibm-pc:call:0x21/0x1A	4	ok	region 3091-3094 has no Return line
+int21	ibm-pc:call:0x21/0x1A	5	ok	1529-1530 dos.dta(RealMakeSeg(ds,reg_dx))
+int21	ibm-pc:call:0x21/0x1A	agrees doc 2	ok	1530
+int21	ibm-pc:call:0x21/0x1A	agrees doc 4	ok	whole case body 1529-1531 stores no register
+int21	ibm-pc:call:0x21/0x1B	1	ok	3098
+int21	ibm-pc:call:0x21/0x1B	2	ok	3100
+int21	ibm-pc:call:0x21/0x1B	3	ok	3101
+int21	ibm-pc:call:0x21/0x1B	4	ok	3102
+int21	ibm-pc:call:0x21/0x1B	5	ok	3103
+int21	ibm-pc:call:0x21/0x1B	6	ok	3104
+int21	ibm-pc:call:0x21/0x1B	7	ok	3104-3105
+int21	ibm-pc:call:0x21/0x1B	8	ok	3106-3108
+int21	ibm-pc:call:0x21/0x1B	9	ok	3109-3112 hedge kept
+int21	ibm-pc:call:0x21/0x1B	10	ok	3116-3127
+int21	ibm-pc:call:0x21/0x1B	11	ok	dos.cpp 1532-1533; dos_files.cpp 2699-2701
+int21	ibm-pc:call:0x21/0x1B	12	ok	2708-2709
+int21	ibm-pc:call:0x21/0x1B	13	ok	1533; 2702-2705 (no official line of this entry speaks of an invalid drive)
+int21	ibm-pc:call:0x21/0x1B	unfollowed doc 2	ok	2707 Drives[drive]->AllocationInfo, virtual call with several bodies
+int21	ibm-pc:call:0x21/0x1B	unfollowed doc 3	ok	2707 same virtual call
+int21	ibm-pc:call:0x21/0x1B	unfollowed doc 4	ok	2707 same virtual call
+int21	ibm-pc:call:0x21/0x1B	agrees doc 5	ok	2708-2710 SegSet16(ds,..mediaid), reg_bx=RealOff(mediaid+..)
+int21	ibm-pc:call:0x21/0x1B	agrees doc 7	ok	2708-2710 same lines, pointer into the per-drive mediaid table
+int21	ibm-pc:call:0x21/0x1C	1	ok	3129
+int21	ibm-pc:call:0x21/0x1C	2	ok	3131
+int21	ibm-pc:call:0x21/0x1C	3	ok	3132
+int21	ibm-pc:call:0x21/0x1C	4	ok	3132
+int21	ibm-pc:call:0x21/0x1C	5	ok	3133
+int21	ibm-pc:call:0x21/0x1C	6	ok	3134
+int21	ibm-pc:call:0x21/0x1C	7	ok	3135
+int21	ibm-pc:call:0x21/0x1C	8	ok	3136
+int21	ibm-pc:call:0x21/0x1C	9	ok	3136-3137
+int21	ibm-pc:call:0x21/0x1C	10	ok	3140-3142
+int21	ibm-pc:call:0x21/0x1C	11	ok	3143-3146 hedge kept
+int21	ibm-pc:call:0x21/0x1C	12	ok	dos.cpp 1535-1536
+int21	ibm-pc:call:0x21/0x1C	13	ok	2708-2709
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 2	ok	1536 passes reg_dl to DOS_GetAllocationInfo; the 0=default/1=A: mapping is in its body (another entry)
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 3	ok	1536 virtual AllocationInfo through the callee
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 5	ok	same
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 6	ok	same
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 7	ok	same
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 9	ok	same
+int21	ibm-pc:call:0x21/0x1C	unfollowed doc 4	unfollowed-no	line 1536 itself stores reg_al=0xff when DOS_GetAllocationInfo fails, and dos_files.cpp 2702-2705 returns false for an invalid drive: the lines establish the row (an agrees)
+int21	ibm-pc:call:0x21/0x1F	1	ok	3163
+int21	ibm-pc:call:0x21/0x1F	2	ok	3165-3166
+int21	ibm-pc:call:0x21/0x1F	3	over	"On success" is in no cited line: 3167-3168 only say DS:BX -> DPB; the list puts it after the status codes (true around: rbil61:INTERRUP.F 3165-3169 by position only)
+int21	ibm-pc:call:0x21/0x1F	4	ok	3165,3169
+int21	ibm-pc:call:0x21/0x1F	5	ok	3170-3171
+int21	ibm-pc:call:0x21/0x1F	6	over	"The DOS 1.1 and MS-DOS 1.25 DPB": the version is in the header line 3174, not in the cited 3176-3177 (true around: rbil61:INTERRUP.F 3174-3177)
+int21	ibm-pc:call:0x21/0x1F	7	ok	3178-3180
+int21	ibm-pc:call:0x21/0x1F	8	ok	3181-3185
+int21	ibm-pc:call:0x21/0x1F	9	ok	3186-3188
+int21	ibm-pc:call:0x21/0x1F	10	ok	3189-3190
+int21	ibm-pc:call:0x21/0x1F	11	ok	dos.cpp 1542-1543 goto case_0x32_fallthrough; 1860-1863 reg_ah==0x1f takes default drive
+int21	ibm-pc:call:0x21/0x1F	12	ok	1864, 1874-1876 else branch sets reg_al=0xff; removable named
+int21	ibm-pc:call:0x21/0x1F	13	vs	subject (word at DPB offset 1Fh, FFFFh = unknown, free clusters) is spoken of by an official line of the dictionary, ibm-pc:call:0x21/0x32 rbil61:INTERRUP.F 5517 ("1Fh WORD number of free clusters on drive, FFFFh = unknown"): not an extra
+int21	ibm-pc:call:0x21/0x1F	agrees doc 2	ok	dos.cpp 1865 reg_al = 0x00
+int21	ibm-pc:call:0x21/0x1F	agrees doc 3	ok	dos.cpp 1866-1867 SegSet16(ds,dos.tables.dpb); reg_bx = drive*dpb_size
+int21	ibm-pc:call:0x21/0x32	1	ok	5462
+int21	ibm-pc:call:0x21/0x32	2	ok	5464
+int21	ibm-pc:call:0x21/0x32	3	ok	5465-5466
+int21	ibm-pc:call:0x21/0x32	4	over	"On success" is in no cited line (5467-5468 only say DS:BX -> DPB for specified drive)
+int21	ibm-pc:call:0x21/0x32	5	ok	5465,5469
+int21	ibm-pc:call:0x21/0x32	6	ok	5472
+int21	ibm-pc:call:0x21/0x32	7	ok	5472-5474
+int21	ibm-pc:call:0x21/0x32	8	ok	5475-5476
+int21	ibm-pc:call:0x21/0x32	9	ok	5484-5489
+int21	ibm-pc:call:0x21/0x32	10	ok	5490-5497
+int21	ibm-pc:call:0x21/0x32	11	ok	5498-5500
+int21	ibm-pc:call:0x21/0x32	12	over	"Under DOS 2.x": the marker "---DOS 2.x---" is line 5501, not cited (true around: rbil61:INTERRUP.F 5501-5504)
+int21	ibm-pc:call:0x21/0x32	13	over	"Under DOS 3.x": marker is line 5505, not cited (true around: rbil61:INTERRUP.F 5505-5507)
+int21	ibm-pc:call:0x21/0x32	14	over	"Under DOS 4.0 to 6.0": marker is line 5508, not cited (true around: rbil61:INTERRUP.F 5508-5511)
+int21	ibm-pc:call:0x21/0x32	15	over	"Under DOS 4.0 to 6.0": marker 5508 not cited (true around: rbil61:INTERRUP.F 5508,5512-5514)
+int21	ibm-pc:call:0x21/0x32	16	over	"Under DOS 4.0 to 6.0": marker 5508 not cited (true around: rbil61:INTERRUP.F 5508,5515-5517)
+int21	ibm-pc:call:0x21/0x32	17	over	"the case 0x1f also reaches by its label": cited 1858-1861 show only the label, the goto is at dos.cpp 1542-1543 (true around: dos.cpp:1542-1543)
+int21	ibm-pc:call:0x21/0x32	18	ok	1864, 1874-1876
+int21	ibm-pc:call:0x21/0x32	19	vs	sentence shows no difference from row 6 (reading the disk updates the DPB); its subject (word at 1Fh, FFFFh unknown) is row 16 (5517): it is a does of row 16, not a differs of row 6
+int21	ibm-pc:call:0x21/0x32	agrees doc 2	ok	1861-1863 drive=reg_dl, 0 default, else drive--
+int21	ibm-pc:call:0x21/0x32	agrees doc 3	ok	1865 reg_al = 0x00
+int21	ibm-pc:call:0x21/0x32	agrees doc 4	ok	1866-1867
+int21	ibm-pc:call:0x21/0x21	1	ok	3226
+int21	ibm-pc:call:0x21/0x21	2	ok	3228
+int21	ibm-pc:call:0x21/0x21	3	ok	3229-3230
+int21	ibm-pc:call:0x21/0x21	4	ok	3229,3231
+int21	ibm-pc:call:0x21/0x21	5	ok	3229,3232
+int21	ibm-pc:call:0x21/0x21	6	ok	3229,3233
+int21	ibm-pc:call:0x21/0x21	7	ok	3234
+int21	ibm-pc:call:0x21/0x21	8	ok	3235-3236
+int21	ibm-pc:call:0x21/0x21	9	ok	3237
+int21	ibm-pc:call:0x21/0x21	10	ok	3238
+int21	ibm-pc:call:0x21/0x21	11	ok	dos.cpp 1546-1549 toread=1; dos_files.cpp 2341
+int21	ibm-pc:call:0x21/0x21	12	ok	dos_files.cpp 2359-2362, 2370
+int21	ibm-pc:call:0x21/0x21	13	ok	2363-2364
+int21	ibm-pc:call:0x21/0x21	agrees doc 2	ok	dos.cpp 1549
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 3	ok	2360 DOS_FCBRead of another entry
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 4	ok	2360 same
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 5	ok	2360 same
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 6	ok	2360 same
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 7	ok	2360 same
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 10	ok	2360 same
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 8	unfollowed-no	2355-2356 are the entry's own effect: GetRandom then SetRecord(random/128, random&127) sets the position from the random record; only the record-size half goes through DOS_FCBRead (2360), so the row needs an agrees for the random-record half
+int21	ibm-pc:call:0x21/0x21	unfollowed doc 9	unfollowed-no	2357 saves and 2367 restores the record with SetRecord when restore (dos.cpp 1549 passes true), 2369 sets random only if !restore: the lines establish the row, an agrees
+int21	ibm-pc:call:0x21/0x22	1	ok	3242
+int21	ibm-pc:call:0x21/0x22	2	ok	3244
+int21	ibm-pc:call:0x21/0x22	3	ok	3245
+int21	ibm-pc:call:0x21/0x22	4	ok	3246-3247
+int21	ibm-pc:call:0x21/0x22	5	ok	3246,3248
+int21	ibm-pc:call:0x21/0x22	6	ok	3246,3249
+int21	ibm-pc:call:0x21/0x22	7	ok	3250-3251
+int21	ibm-pc:call:0x21/0x22	8	ok	3252
+int21	ibm-pc:call:0x21/0x22	9	ok	3253-3254
+int21	ibm-pc:call:0x21/0x22	10	ok	3255-3256
+int21	ibm-pc:call:0x21/0x22	11	ok	dos.cpp 1553-1556 towrite=1; dos_files.cpp 2373
+int21	ibm-pc:call:0x21/0x22	12	ok	dos_files.cpp 2385-2392, 2401
+int21	ibm-pc:call:0x21/0x22	13	over	"With numRec equal to 0": cited 2393-2395 show only the else arm and the call; the condition is at 2385 (true around: dos_files.cpp:2385-2395)
+int21	ibm-pc:call:0x21/0x22	agrees doc 2	ok	dos.cpp 1556
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 4	ok	2389 DOS_FCBWrite of another entry
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 5	ok	2389 same
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 6	ok	2389 same
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 9	ok	2389 same
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 10	ok	2389 same
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 7	unfollowed-no	2382-2383 are the entry's own effect (GetRandom, SetRecord(random/128, random&127)), they set the position from the random record; only the record-size half goes through DOS_FCBWrite
+int21	ibm-pc:call:0x21/0x22	unfollowed doc 8	unfollowed-no	2384 saves, 2398 restores with SetRecord when restore (dos.cpp 1556 passes true), 2400 SetRandom only if !restore: the lines establish the row
+int21	ibm-pc:call:0x21/0x23	1	ok	3260
+int21	ibm-pc:call:0x21/0x23	2	ok	3262
+int21	ibm-pc:call:0x21/0x23	3	ok	3262
+int21	ibm-pc:call:0x21/0x23	4	ok	3263-3264
+int21	ibm-pc:call:0x21/0x23	5	ok	3265-3266
+int21	ibm-pc:call:0x21/0x23	6	ok	3263,3267
+int21	ibm-pc:call:0x21/0x23	7	ok	3269-3271
+int21	ibm-pc:call:0x21/0x23	8	ok	3272
+int21	ibm-pc:call:0x21/0x23	9	ok	dos.cpp 1560-1561; dos_files.cpp 2404
+int21	ibm-pc:call:0x21/0x23	10	over	"the FCB's name": 2408 opens `shortname`, which fcb.GetName fills at 2407, not cited (true around: dos_files.cpp:2404-2408); also shows no difference from row 6 by itself (any open failure gives FFh)
+int21	ibm-pc:call:0x21/0x23	11	ok	2408-2411
+int21	ibm-pc:call:0x21/0x23	12	ok	2413-2415
+int21	ibm-pc:call:0x21/0x23	agrees doc 2	ok	dos.cpp 1561 passes DS:DX
+int21	ibm-pc:call:0x21/0x23	agrees doc 4	ok	1561 reg_al = 0x00 when the call returns true (2420)
+int21	ibm-pc:call:0x21/0x23	agrees doc 5	ok	2417-2419 size/rec_size, ++ on remainder, SetRandom
+int21	ibm-pc:call:0x21/0x24	1	ok	3275
+int21	ibm-pc:call:0x21/0x24	2	ok	3277
+int21	ibm-pc:call:0x21/0x24	3	ok	3278-3279
+int21	ibm-pc:call:0x21/0x24	4	ok	3280
+int21	ibm-pc:call:0x21/0x24	5	ok	region 3275-3280 has no Return line
+int21	ibm-pc:call:0x21/0x24	6	ok	dos.cpp 1564-1565; dos_files.cpp 2680
+int21	ibm-pc:call:0x21/0x24	agrees doc 2	ok	dos.cpp 1565
+int21	ibm-pc:call:0x21/0x24	unfollowed doc 3	unfollowed-no	2683-2684 are the entry's own code (GetRecord, SetRandom(block*128+rec)): the lines establish what it does, an agrees or a differs (the record size is not used), not a call left to another entry
+int21	ibm-pc:call:0x21/0x24	unfollowed doc 5	ok	2684 is a store into the FCB, not what the row says; the nothing-returned behaviour is not established by the cited line
+int21	ibm-pc:call:0x21/0x27	1	ok	4590
+int21	ibm-pc:call:0x21/0x27	2	ok	4592
+int21	ibm-pc:call:0x21/0x27	3	ok	4593
+int21	ibm-pc:call:0x21/0x27	4	ok	4594-4595
+int21	ibm-pc:call:0x21/0x27	5	ok	4594,4596
+int21	ibm-pc:call:0x21/0x27	6	ok	4594,4597
+int21	ibm-pc:call:0x21/0x27	7	ok	4594,4598
+int21	ibm-pc:call:0x21/0x27	8	ok	4599
+int21	ibm-pc:call:0x21/0x27	9	ok	4600
+int21	ibm-pc:call:0x21/0x27	10	ok	4601
+int21	ibm-pc:call:0x21/0x27	11	ok	4601-4602
+int21	ibm-pc:call:0x21/0x27	12	ok	dos.cpp 1585-1586 &reg_cx, restore false
+int21	ibm-pc:call:0x21/0x27	agrees doc 2	ok	1586 hands &reg_cx as numRec
+int21	ibm-pc:call:0x21/0x27	agrees doc 3	ok	1586 passes SegValue(ds),reg_dx
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 4	ok	1586 DOS_FCBRandomRead is another entry
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 5	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 6	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 7	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 8	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 9	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 10	ok	1586 same
+int21	ibm-pc:call:0x21/0x27	unfollowed doc 11	ok	1586 same; restore=false is passed, the effect is in the callee
+int21	ibm-pc:call:0x21/0x28	1	ok	4606
+int21	ibm-pc:call:0x21/0x28	2	ok	4608
+int21	ibm-pc:call:0x21/0x28	3	ok	4609
+int21	ibm-pc:call:0x21/0x28	4	ok	4610
+int21	ibm-pc:call:0x21/0x28	5	ok	4611-4612
+int21	ibm-pc:call:0x21/0x28	6	ok	4611,4613
+int21	ibm-pc:call:0x21/0x28	7	ok	4611,4614
+int21	ibm-pc:call:0x21/0x28	8	ok	4615
+int21	ibm-pc:call:0x21/0x28	9	ok	4616
+int21	ibm-pc:call:0x21/0x28	10	ok	4616-4617
+int21	ibm-pc:call:0x21/0x28	11	ok	4618-4620
+int21	ibm-pc:call:0x21/0x28	12	ok	4621-4622
+int21	ibm-pc:call:0x21/0x28	13	ok	dos.cpp 1589-1590
+int21	ibm-pc:call:0x21/0x28	agrees doc 2	ok	1590
+int21	ibm-pc:call:0x21/0x28	agrees doc 3	ok	1590
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 5	ok	1590 DOS_FCBRandomWrite is another entry
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 6	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 7	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 8	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 9	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 10	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 11	ok	1590 same
+int21	ibm-pc:call:0x21/0x28	unfollowed doc 12	ok	1590 same
+int21	ibm-pc:call:0x21/0x25	1	ok	3284
+int21	ibm-pc:call:0x21/0x25	2	ok	3286
+int21	ibm-pc:call:0x21/0x25	3	ok	3287
+int21	ibm-pc:call:0x21/0x25	4	ok	3288-3289
+int21	ibm-pc:call:0x21/0x25	5	ok	region has no Return line
+int21	ibm-pc:call:0x21/0x25	6	ok	dos.cpp 1567, 1575
+int21	ibm-pc:call:0x21/0x25	7	ok	dos.cpp 1570-1574; no official line of the region speaks of PC-98 or this program
+int21	ibm-pc:call:0x21/0x25	agrees doc 2	ok	1575 reg_al to RealSetVec
+int21	ibm-pc:call:0x21/0x25	agrees doc 3	ok	1575 RealMakeSeg(ds,reg_dx)
+int21	ibm-pc:call:0x21/0x25	unfollowed doc 5	ok	1575 is a call to RealSetVec; the cited line does not establish that nothing is returned
+int21	ibm-pc:call:0x21/0x26	1	ok	4475
+int21	ibm-pc:call:0x21/0x26	2	ok	4477
+int21	ibm-pc:call:0x21/0x26	3	ok	4478
+int21	ibm-pc:call:0x21/0x26	4	ok	4479
+int21	ibm-pc:call:0x21/0x26	5	ok	4479-4480
+int21	ibm-pc:call:0x21/0x26	6	ok	4480
+int21	ibm-pc:call:0x21/0x26	7	ok	4481-4482
+int21	ibm-pc:call:0x21/0x26	8	ok	4492-4493
+int21	ibm-pc:call:0x21/0x26	9	ok	4494-4496
+int21	ibm-pc:call:0x21/0x26	10	ok	4497-4498
+int21	ibm-pc:call:0x21/0x26	11	ok	4499-4500
+int21	ibm-pc:call:0x21/0x26	12	ok	4501-4503
+int21	ibm-pc:call:0x21/0x26	13	ok	4504-4505
+int21	ibm-pc:call:0x21/0x26	14	ok	4506-4507
+int21	ibm-pc:call:0x21/0x26	15	ok	4508-4509
+int21	ibm-pc:call:0x21/0x26	16	ok	4510-4511
+int21	ibm-pc:call:0x21/0x26	17	ok	4512-4515
+int21	ibm-pc:call:0x21/0x26	18	ok	4519
+int21	ibm-pc:call:0x21/0x26	19	over	"53h is unused": line 4529 says "unused in DOS versions <= 6.00"; the version bound is dropped for 53h
+int21	ibm-pc:call:0x21/0x26	20	ok	4530-4531
+int21	ibm-pc:call:0x21/0x26	21	ok	4532-4533
+int21	ibm-pc:call:0x21/0x26	22	ok	4534-4535
+int21	ibm-pc:call:0x21/0x26	23	ok	4536-4539
+int21	ibm-pc:call:0x21/0x26	24	ok	4540-4543
+int21	ibm-pc:call:0x21/0x26	25	ok	4543-4545
+int21	ibm-pc:call:0x21/0x26	26	ok	4553-4555
+int21	ibm-pc:call:0x21/0x26	27	ok	4556-4561
+int21	ibm-pc:call:0x21/0x26	28	ok	4580-4584
+int21	ibm-pc:call:0x21/0x26	29	over	"Under DOS 3.0+": the marker "---DOS 3.0+ ---" is line 4585, not cited (true around: rbil61:INTERRUP.F 4585-4588)
+int21	ibm-pc:call:0x21/0x26	30	ok	dos.cpp 1577, 1582; dos_execute.cpp 247
+int21	ibm-pc:call:0x21/0x26	31	ok	dos.cpp 1583 reg_al = 0xf0; the value is more than row 3 says
+int21	ibm-pc:call:0x21/0x26	32	ok	dos_classes.cpp 332 psp_parent set to dos.psp(), row 6 says 0
+int21	ibm-pc:call:0x21/0x26	33	over	"zeroed and rebuilt by MakeNew": line 283 shown alone does not say it is in MakeNew (true around: dos_classes.cpp:278-283); rest matches dos_execute.cpp 248-255
+int21	ibm-pc:call:0x21/0x26	agrees doc 2	ok	dos.cpp 1582 reg_dx is the segment passed to DOS_NewPSP
+int21	ibm-pc:call:0x21/0x26	agrees doc 3	ok	1583 reg_al = 0xf0, al destroyed
+int21	ibm-pc:call:0x21/0x26	unfollowed doc 4	ok	dos_execute.cpp 249 psp.MakeNew(size) is the call, its body is not followed here
+int21	ibm-pc:call:0x21/0x26	unfollowed doc 5	ok	249 same
+int21	ibm-pc:call:0x21/0x29	1	ok	4626
+int21	ibm-pc:call:0x21/0x29	2	ok	4628
+int21	ibm-pc:call:0x21/0x29	3	ok	4629
+int21	ibm-pc:call:0x21/0x29	4	ok	4629
+int21	ibm-pc:call:0x21/0x29	5	ok	4630
+int21	ibm-pc:call:0x21/0x29	6	ok	4631-4632
+int21	ibm-pc:call:0x21/0x29	7	ok	4631,4633
+int21	ibm-pc:call:0x21/0x29	8	ok	4631,4634
+int21	ibm-pc:call:0x21/0x29	9	ok	4635
+int21	ibm-pc:call:0x21/0x29	10	ok	4636
+int21	ibm-pc:call:0x21/0x29	11	ok	4637
+int21	ibm-pc:call:0x21/0x29	12	ok	4638
+int21	ibm-pc:call:0x21/0x29	13	ok	4639
+int21	ibm-pc:call:0x21/0x29	14	ok	4648
+int21	ibm-pc:call:0x21/0x29	15	ok	4649-4654
+int21	ibm-pc:call:0x21/0x29	16	ok	4655
+int21	ibm-pc:call:0x21/0x29	17	ok	dos.cpp 1593, 1597-1599; dos_files.cpp 1949
+int21	ibm-pc:call:0x21/0x29	18	ok	dos_files.cpp 1994-2003
+int21	ibm-pc:call:0x21/0x29	19	ok	dos_files.cpp 1952-1955
+int21	ibm-pc:call:0x21/0x29	20	ok	dos_files.cpp 1976-1979
+int21	ibm-pc:call:0x21/0x29	21	ok	dos_files.cpp 1981, 1991
+int21	ibm-pc:call:0x21/0x29	22	over	2010 is a first-character check ("do nothing if not a valid name": goto savefcb) and 2047 skips the extension unless a period follows; neither is "a character that is not valid ends the name" (that is 2036-2040, true around: dos_files.cpp:2036-2040, and row 12 speaks of it)
+int21	ibm-pc:call:0x21/0x29	23	wrong	"stored again at the next index" is conditional: 2024 `if (nc < 32 || nc >= 127) continue;` (2062 for the extension) skips the second store for a byte outside 32..126
+int21	ibm-pc:call:0x21/0x29	24	ok	dos_files.cpp 2090 ClearBlockRecsize
+int21	ibm-pc:call:0x21/0x29	agrees doc 2	ok	dos.cpp 1598 passes reg_al as parser
+int21	ibm-pc:call:0x21/0x29	agrees doc 3	ok	1597 MEM_StrCopy(SegPhys(ds)+reg_si,..)
+int21	ibm-pc:call:0x21/0x29	agrees doc 5	ok	1598 SegValue(es),reg_di
+int21	ibm-pc:call:0x21/0x29	agrees doc 6	ok	1598 reg_al = result, 2092 return ret, 1951 ret=0
+int21	ibm-pc:call:0x21/0x29	agrees doc 7	agrees-no	2035 and 2073 only assign the local ret=1; the store of ret into AL is dos.cpp 1598 and the return is dos_files.cpp 2092, not cited
+int21	ibm-pc:call:0x21/0x29	agrees doc 4	ok	2031-2035, 2069-2073 handle '*' and '?'
+int21	ibm-pc:call:0x21/0x29	agrees doc 9	ok	dos.cpp 1599 reg_si+=difference; dos_files.cpp 2091 *change
+int21	ibm-pc:call:0x21/0x29	unfollowed doc 10	ok	2089 fcb.SetName is the call that fills the buffer, engine
+int21	ibm-pc:call:0x21/0x29	agrees doc 11	ok	2031-2034, 2041-2043, 2069-2072, 2079-2081
+int21	ibm-pc:call:0x21/0x29	agrees doc 12	agrees-no	2036-2040 and 2074-2078 only end the name (or extension) loop and fill with the fill character; processing goes on to the extension after a period (2047) and to savefcb, so "all processing stops" is not what the lines do
+int21	ibm-pc:call:0x21/0x29	agrees doc 14	ok	1984-1988 skips a leading separator when parser & PARSE_SEP_STOP
+int21	ibm-pc:call:0x21/0x29	agrees doc 15	agrees-no	2086-2088 only do the clear-bit half (zero or blank when the bit is clear); keeping the existing values needs the read at 1977 and the write at 2089, not cited
+int21	ibm-pc:call:0x21/0x2A	1	ok	4657
+int21	ibm-pc:call:0x21/0x2A	2	ok	4659
+int21	ibm-pc:call:0x21/0x2A	3	ok	4660
+int21	ibm-pc:call:0x21/0x2A	4	ok	4661
+int21	ibm-pc:call:0x21/0x2A	5	ok	4662-4663
+int21	ibm-pc:call:0x21/0x2A	6	ok	dos.cpp 1603, 1637-1639
+int21	ibm-pc:call:0x21/0x2A	7	ok	dos.cpp 1604-1614, 1616-1621, 1629-1631
+int21	ibm-pc:call:0x21/0x2A	8	ok	dos.cpp 682, 688-696
+int21	ibm-pc:call:0x21/0x2A	agrees doc 2	agrees-no	the lines store the year into CX but show no 1980..2099 bound: 1637 returns dos.date.year, which 0x21/0x2B accepts up to 9999 (dos.cpp 1665)
+int21	ibm-pc:call:0x21/0x2A	agrees doc 3	ok	dos.cpp 1625, 1638
+int21	ibm-pc:call:0x21/0x2A	agrees doc 4	ok	dos.cpp 1626, 1639
+int21	ibm-pc:call:0x21/0x2A	agrees doc 5	ok	dos.cpp 1627, 1643-1650 weekday store in AL
+int21	ibm-pc:call:0x21/0x2B	1	ok	4666
+int21	ibm-pc:call:0x21/0x2B	2	ok	4668
+int21	ibm-pc:call:0x21/0x2B	3	ok	4669
+int21	ibm-pc:call:0x21/0x2B	4	ok	4670
+int21	ibm-pc:call:0x21/0x2B	5	ok	4671-4672
+int21	ibm-pc:call:0x21/0x2B	6	ok	4671,4673
+int21	ibm-pc:call:0x21/0x2B	7	ok	4674-4677
+int21	ibm-pc:call:0x21/0x2B	8	ok	dos.cpp 1654, 1696-1698
+int21	ibm-pc:call:0x21/0x2B	9	ok	dos.cpp 1665, 1696
+int21	ibm-pc:call:0x21/0x2B	10	ok	dos.cpp 1671-1673, 1677-1691
+int21	ibm-pc:call:0x21/0x2B	11	ok	dos.cpp 1700
+int21	ibm-pc:call:0x21/0x2B	12	ok	dos.cpp 1660-1663
+int21	ibm-pc:call:0x21/0x2B	agrees doc 3	ok	1665-1669 reject month outside 1..12, 1684, 1697
+int21	ibm-pc:call:0x21/0x2B	agrees doc 4	ok	1665-1669 day check (stricter, per month: covered by extra 12), 1685, 1698
+int21	ibm-pc:call:0x21/0x2B	agrees doc 5	ok	dos.cpp 1693, 1699 reg_al=0
+int21	ibm-pc:call:0x21/0x2B	agrees doc 6	ok	1665-1669 reg_al=0xff and break
+int21	ibm-pc:call:0x21/0x2C	1	ok	5129
+int21	ibm-pc:call:0x21/0x2C	2	ok	5131
+int21	ibm-pc:call:0x21/0x2C	3	ok	5132
+int21	ibm-pc:call:0x21/0x2C	4	ok	5133
+int21	ibm-pc:call:0x21/0x2C	5	ok	5134
+int21	ibm-pc:call:0x21/0x2C	6	ok	5135-5136
+int21	ibm-pc:call:0x21/0x2C	7	ok	5137
+int21	ibm-pc:call:0x21/0x2C	8	over	"computes the time": cited 1733-1734 show only reg_ax=0 and INT 1Ah; the computation is at dos.cpp 1738-1747 (true around: dos.cpp:1733-1747)
+int21	ibm-pc:call:0x21/0x2C	9	ok	dos.cpp 1733-1739
+int21	ibm-pc:call:0x21/0x2C	10	over	line 1735 shows only if(reg_al) DOS_AddDays(reg_al); "INT 1Ah reports a midnight rollover in AL" is not in it (true around: src/ints/bios.cpp:3105-3113, AL = BIOS_24_HOURS_FLAG)
+int21	ibm-pc:call:0x21/0x2C	11	ok	dos.cpp 1704-1714, 1716-1721, 1727
+int21	ibm-pc:call:0x21/0x2C	12	over	"by a table of month lengths": 546 shows only GetMonthDays(dos.date.month), the table is DOS_DATE_months (true around: dos.cpp:540-542)
+int21	ibm-pc:call:0x21/0x2C	13	ok	dos.cpp 1750-1752
+int21	ibm-pc:call:0x21/0x2C	agrees doc 2	ok	dos.cpp 1723, 1747
+int21	ibm-pc:call:0x21/0x2C	agrees doc 3	ok	dos.cpp 1724, 1745
+int21	ibm-pc:call:0x21/0x2C	agrees doc 4	ok	dos.cpp 1725, 1743
+int21	ibm-pc:call:0x21/0x2C	agrees doc 5	ok	dos.cpp 1727, 1741
+int21	ibm-pc:call:0x21/0x2D	1	ok	5161
+int21	ibm-pc:call:0x21/0x2D	2	ok	5163
+int21	ibm-pc:call:0x21/0x2D	3	ok	5164
+int21	ibm-pc:call:0x21/0x2D	4	ok	5165
+int21	ibm-pc:call:0x21/0x2D	5	ok	5166
+int21	ibm-pc:call:0x21/0x2D	6	ok	5167-5168
+int21	ibm-pc:call:0x21/0x2D	7	ok	5167,5169
+int21	ibm-pc:call:0x21/0x2D	8	ok	5170-5172
+int21	ibm-pc:call:0x21/0x2D	9	ok	dos.cpp 1755, 1785, 1793
+int21	ibm-pc:call:0x21/0x2D	10	ok	dos.cpp 1766-1768, 1774-1785, 1789-1797
+int21	ibm-pc:call:0x21/0x2D	11	vs	subject (how DL, hundredths of a second, is used) is spoken of by row 5 "DL = 1/100 seconds" (5166): the note is a does of row 5 (lines 1771-1772 use reg_dl in csec), not an extra
+int21	ibm-pc:call:0x21/0x2D	12	ok	dos.cpp 1802
+int21	ibm-pc:call:0x21/0x2D	agrees doc 2	ok	dos.cpp 1780, 1790-1791
+int21	ibm-pc:call:0x21/0x2D	agrees doc 3	ok	dos.cpp 1781, 1790-1791
+int21	ibm-pc:call:0x21/0x2D	agrees doc 4	ok	dos.cpp 1782, 1790-1791
+int21	ibm-pc:call:0x21/0x2D	unfollowed doc 5	unfollowed-no	dos.cpp 1771-1772 are the entry's own code: csec adds reg_dl as hundredths and ticks derives from it; the lines establish the row (an input line for an in DL row), the call at 1793 is not what it goes through
+int21	ibm-pc:call:0x21/0x2D	agrees doc 6	ok	dos.cpp 1799 reg_al = 0
+int21	ibm-pc:call:0x21/0x2D	agrees doc 7	ok	dos.cpp 1760-1764 reg_al = 0xff then break
+int21	ibm-pc:call:0x21/0x2E	1	ok	5181
+int21	ibm-pc:call:0x21/0x2E	2	ok	5183
+int21	ibm-pc:call:0x21/0x2E	3	ok	5184-5186
+int21	ibm-pc:call:0x21/0x2E	4	ok	5187
+int21	ibm-pc:call:0x21/0x2E	5	ok	5188-5189
+int21	ibm-pc:call:0x21/0x2E	6	ok	region 5181-5189 has no Return line
+int21	ibm-pc:call:0x21/0x2E	7	ok	dos.cpp 1805-1806
+int21	ibm-pc:call:0x21/0x2E	8	ok	whole case body 1805-1807
+int21	ibm-pc:call:0x21/0x2E	9	ok	dos.cpp 1806 dos.verify=(reg_al==1)
+int21	ibm-pc:call:0x21/0x2E	agrees doc 3	ok	dos.cpp 1806
+int21	ibm-pc:call:0x21/0x2E	agrees doc 6	ok	whole body 1805-1807 stores no register
+int21	ibm-pc:call:0x21/0x2F	1	ok	5192
+int21	ibm-pc:call:0x21/0x2F	2	ok	5194
+int21	ibm-pc:call:0x21/0x2F	3	ok	dos.cpp 1808-1810
+int21	ibm-pc:call:0x21/0x2F	agrees doc 2	ok	dos.cpp 1809-1810 SegSet16(es,RealSeg(dos.dta())), reg_bx=RealOff(dos.dta())
+int21	ibm-pc:call:0x21/0x30	1	ok	5198
+int21	ibm-pc:call:0x21/0x30	2	ok	5200-5203
+int21	ibm-pc:call:0x21/0x30	3	ok	5204
+int21	ibm-pc:call:0x21/0x30	4	ok	5204
+int21	ibm-pc:call:0x21/0x30	5	ok	5205
+int21	ibm-pc:call:0x21/0x30	6	ok	5206
+int21	ibm-pc:call:0x21/0x30	7	ok	5207-5208
+int21	ibm-pc:call:0x21/0x30	8	ok	5209-5210
+int21	ibm-pc:call:0x21/0x30	9	ok	5211
+int21	ibm-pc:call:0x21/0x30	10	ok	5212
+int21	ibm-pc:call:0x21/0x30	11	ok	5218-5220
+int21	ibm-pc:call:0x21/0x30	12	ok	5221-5223
+int21	ibm-pc:call:0x21/0x30	13	ok	5224-5225
+int21	ibm-pc:call:0x21/0x30	14	ok	5226-5227
+int21	ibm-pc:call:0x21/0x30	15	ok	5228-5230
+int21	ibm-pc:call:0x21/0x30	16	ok	5282-5283
+int21	ibm-pc:call:0x21/0x30	17	ok	5284-5287
+int21	ibm-pc:call:0x21/0x30	18	ok	5293-5296
+int21	ibm-pc:call:0x21/0x30	19	ok	5297-5300
+int21	ibm-pc:call:0x21/0x30	20	ok	5301-5302
+int21	ibm-pc:call:0x21/0x30	21	ok	5303-5310
+int21	ibm-pc:call:0x21/0x30	22	ok	5311-5318
+int21	ibm-pc:call:0x21/0x30	23	ok	5319-5322
+int21	ibm-pc:call:0x21/0x30	24	ok	5323-5325
+int21	ibm-pc:call:0x21/0x30	25	ok	5326-5329
+int21	ibm-pc:call:0x21/0x30	26	ok	5330-5334
+int21	ibm-pc:call:0x21/0x30	27	ok	5335-5336
+int21	ibm-pc:call:0x21/0x30	28	ok	5337-5356 (a summary of an alphabetical list, no claim beyond it)
+int21	ibm-pc:call:0x21/0x30	29	ok	dos.cpp 1812-1813, 1821-1825
+int21	ibm-pc:call:0x21/0x30	30	ok	dos.cpp 1813-1818
+int21	ibm-pc:call:0x21/0x30	31	vs	sentence shows no departure from row 8 (BH is the version flag when AL is 1): it states only the HMA case; the departure (BH left unset for AL=1 outside the HMA) is not said, and 1820 is a store of a flag value
+int21	ibm-pc:call:0x21/0x30	32	vs	dos.cpp 1820 sets bit 4 (0x10) for the HMA and nothing sets bit 3 (ROM): the subject is a bit the list calls reserved, row 10 (5212 "other: reserved (0)"); row 9 is about a ROM flag the lines never touch (an absent over the body, not a differs)
+int21	ibm-pc:call:0x21/0x30	33	ok	dos.cpp 1821 reg_al=dos.version.major with no condition
+int21	ibm-pc:call:0x21/0x30	34	ok	dos.cpp 1824-1825 reg_bl=0, reg_cx=0 (the value is the more of the agrees on row 6)
+int21	ibm-pc:call:0x21/0x30	35	vs	the stored version being changeable is spoken of by row 17 (5284-5287, "may be modified ... by SETVER"); only the 5.0 default (4404-4405) is not in an official line
+int21	ibm-pc:call:0x21/0x30	agrees doc 2	ok	dos.cpp 1813-1820 AL selects the BH value
+int21	ibm-pc:call:0x21/0x30	agrees doc 3	ok	dos.cpp 1821
+int21	ibm-pc:call:0x21/0x30	agrees doc 5	ok	dos.cpp 1822
+int21	ibm-pc:call:0x21/0x30	agrees doc 6	ok	dos.cpp 1824-1825
+int21	ibm-pc:call:0x21/0x31	1	ok	5446
+int21	ibm-pc:call:0x21/0x31	2	ok	5448
+int21	ibm-pc:call:0x21/0x31	3	ok	5449
+int21	ibm-pc:call:0x21/0x31	4	ok	5450
+int21	ibm-pc:call:0x21/0x31	5	ok	5451-5452
+int21	ibm-pc:call:0x21/0x31	6	ok	5453-5454
+int21	ibm-pc:call:0x21/0x31	7	ok	5455-5456
+int21	ibm-pc:call:0x21/0x31	8	ok	5457
+int21	ibm-pc:call:0x21/0x31	9	ok	5457-5459
+int21	ibm-pc:call:0x21/0x31	10	over	"ends it as resident": line 1852 passes a bare true to DOS_Terminate; that it is the tsr flag is in the signature (true around: dos_execute.cpp:112)
+int21	ibm-pc:call:0x21/0x31	11	ok	dos.cpp 1843-1848
+int21	ibm-pc:call:0x21/0x31	12	ok	dos.cpp 1853-1856
+int21	ibm-pc:call:0x21/0x31	agrees doc 2	ok	dos.cpp 1852 reg_al handed to DOS_Terminate as exitcode
+int21	ibm-pc:call:0x21/0x31	unfollowed doc 3	unfollowed-no	dos.cpp 1851 hands reg_dx to DOS_ResizeMemory, an input line for an in DX row, the same kind of line the agrees on row 2 cites (1852); the lines establish it
+int21	ibm-pc:call:0x21/0x31	unfollowed doc 4	ok	1852 DOS_Terminate is another entry
+int21	ibm-pc:call:0x21/0x31	unfollowed doc 5	ok	1851 DOS_ResizeMemory body is not followed
+int21	ibm-pc:call:0x21/0x31	unfollowed doc 6	ok	1851 same
+int21	ibm-pc:call:0x21/0x31	unfollowed doc 8	ok	1852 same

@@ -1,0 +1,49 @@
+vmisc	vmisc:register:0x3B0..0x3B7	1	ok	datasheet 3055-3056: writing the index to the Address register selects the data register; the row adds nothing.
+vmisc	vmisc:register:0x3B0..0x3B7	2	ok	datasheet 3055-3061 give 03D4/0384 and 03D5/0385 and the bit-0 pair select; row 3 records the capture's 8 for B.
+vmisc	vmisc:register:0x3B0..0x3B7	3	ok	the quote shows 0384 and 1/0 and line 3060 names the variable as a question mark; the row says what the capture prints.
+vmisc	vmisc:register:0x3B0..0x3B7	4	over	crtc(x) is the macro at vga_crtc.cpp 40 and the stored index is the write at 65, neither quoted; 78 alone shows only crtc(index) (true around: src/hardware/vga_crtc.cpp:40,65,72-79)
+vmisc	vmisc:register:0x3B0..0x3B7	101	over	the quote is base+i*2 with base unnamed; the concrete 03B4/03D4 and 03B5/03D5 come from 113-114 with i=2 (true around: src/hardware/vga_misc.cpp:113-126)
+vmisc	vmisc:register:0x3B0..0x3B7	102	ok	113-116 fix first=2 on VGA and 0..3 on EGA and 118-126 register the blocks, so only the bit-0 pair answers on VGA and four pairs on EGA.
+vmisc	vmisc:register:0x3B0..0x3B7	103	ok	113-116,118-127,129-136 show base/free, the four-pair loop on EGA and the frees of the other block.
+vmisc	vmisc:register:0x3B0..0x3B7	agrees dosbox-x 1	ok	vga_crtc.cpp 65 expands through the macro at line 40 to vga.crtc.index, a store of the written index.
+vmisc	vmisc:register:0x3BA	1	ok	2762-2763: read-only, address 03DA or 03BA, and do not write; the row adds nothing.
+vmisc	vmisc:register:0x3BA	2	ok	2772-2775: VR bit 3 at 1 indicates a vertical retrace interval.
+vmisc	vmisc:register:0x3BA	3	ok	2776-2778: DE bit 0 at 1 is a horizontal or vertical retrace interval and the real-time inverted display-enable status.
+vmisc	vmisc:register:0x3BA	2b	ok	2772-2775: the bit can be programmed through Vertical Retrace End to interrupt at vertical retrace start.
+vmisc	vmisc:register:0x3BA	4	ok	2779-2783: programs restricted updates to inactive intervals and the subsystem is designed to eliminate the need.
+vmisc	vmisc:register:0x3BA	101	over	68-69 clear two flags; that this is the 03BA/03DA read handler and that they are the attribute-controller and Tandy flip-flops are lines 54,66,143-144,224 (true around: src/hardware/vga_misc.cpp:54-69,143-144,224)
+vmisc	vmisc:register:0x3BA	102	ok	60-61: with vga_3da_lockout set the handler returns 0 before any status is built.
+vmisc	vmisc:register:0x3BA	103	over	'which the VGAKIT check reads' is the comment at line 96, not quoted; 97-98 only fix the Tseng condition and the xor (true around: src/hardware/vga_misc.cpp:96-98)
+vmisc	vmisc:register:0x3BA	104	over	line 66 holds the four conditions and the call, but 'a polling read' is the comment at 63-65 (true around: src/hardware/vga_misc.cpp:63-66)
+vmisc	vmisc:register:0x3BA	105	ok	223-225 list CGA/MCGA/Amstrad/Olivetti/3270PC/Tandy in the else-if and register vga_read_p3da at 0x3da.
+vmisc	vmisc:register:0x3BA	106	over	113-114 test val's bit 0 and 143-144 register at base+0xa; that val is the Miscellaneous Output byte is line 112 (true around: src/hardware/vga_misc.cpp:104-114,143-144)
+vmisc	vmisc:register:0x3BA	107	over	4412-4414 show the enable test, the trigger and IRQ 9 on EGA only; 'status bit 7' is set in another function, vga_misc.cpp 196 (true around: src/hardware/vga_misc.cpp:196-197)
+vmisc	vmisc:register:0x3BA	agrees dosbox-x 1	agrees-no	54-58 and 100-101 show a handler returning retval; neither the 03BA registration (vga_misc.cpp 143-144) nor the absence of any write at 03DA/03BA is cited, and the name supplies only 03DA.
+vmisc	vmisc:register:0x3BA	agrees dosbox-x 2	ok	83-84 set bit 3 while the frame time lies between vrstart and vrend, the vertical retrace interval.
+vmisc	vmisc:register:0x3BA	agrees dosbox-x 3	ok	75-81 set bit 0 in the vertical-blanking branch or the horizontal-blanking window, the non-display intervals.
+vmisc	vmisc:register:0x3C2	1	ok	2696-2697: read address 03CC, write address 03C2.
+vmisc	vmisc:register:0x3C2	2	ok	2708-2719 put VSP in bit 7 and HSP in bit 6, positive at 0, and the 76 pair selects 400/350/480 with 00 reserved.
+vmisc	vmisc:register:0x3C2	3	ok	2721-2732 give o0=640/320, o1=720/360, 10 external and 11 reserved; the 'printed o0' note is what the capture shows.
+vmisc	vmisc:register:0x3C2	4	ok	2734-2735: Enable RAM bit 1 at 0 disables display-buffer address decode.
+vmisc	vmisc:register:0x3C2	5	ok	2736-2744: bit 0 sets 03Bx/03BA or 03Dx/03DA and moves the Feature Control write addresses.
+vmisc	vmisc:register:0x3C2	6	ok	2746-2747: 03C2 is the read-only Input Status 0 and the document says not to write it.
+vmisc	vmisc:register:0x3C2	7	ok	2756-2758: CI bit 7 at 1 means a vertical retrace interrupt is pending.
+vmisc	vmisc:register:0x3C2	8	ok	2759-2760: BIOS uses Switch Sense bit 4 to determine the display type.
+vmisc	vmisc:register:0x3C2	9	ok	2696-2697 name 03CC as the read address of this register.
+vmisc	vmisc:register:0x3C2	101	ok	108-109 return from write_p3c2 on vga_reg_lockout before any store, so the write is dropped.
+vmisc	vmisc:register:0x3C2	102	ok	111 calls VGA_StartResize only for MCH_EGA and when bits 2-3 change.
+vmisc	vmisc:register:0x3C2	103	ok	187-188 give 0x0F on EGA and 0x60 on VGA, whose low four bits are 0; the document marks those bits undefined on read.
+vmisc	vmisc:register:0x3C2	105	ok	217-219 register read_p3cc at 0x3cc only in the IS_VGA_ARCH branch; 161-165 return vga.misc_output.
+vmisc	vmisc:register:0x3C2	106	ok	104-158 is the whole write body, 112 stores the byte and no line tests bit 1, so the decode is never disabled.
+vmisc	vmisc:register:0x3C2	107	over	113-116 fix base/free and 143-144 the status read, but the CRT handlers at base+i*2 the first half rests on are 118-127, not quoted (true around: src/hardware/vga_misc.cpp:113-127)
+vmisc	vmisc:register:0x3C2	agrees dosbox-x 2	ok	line 112 stores the whole written byte in vga.misc_output, bits 7-6 included.
+vmisc	vmisc:register:0x3C2	agrees dosbox-x 3	ok	line 112 stores the whole written byte, bits 3-2 included.
+vmisc	vmisc:register:0x3C2	agrees dosbox-x 7	ok	196-197 set bit 7 when vret_triggered, the trigger set when the retrace interrupt fires.
+vmisc	vmisc:register:0x3C2	agrees dosbox-x 8	ok	190-194 derive the switch setting from the clock-select bits and set bit 4 accordingly.
+vmisc	vmisc:register:0x3C2	agrees dosbox-x 9	agrees-no	line 164 returns vga.misc_output but names no port; the handler is read_p3cc, registered at 03CC at vga_misc.cpp 219, and the closure should quote 161-165 or 219.
+vmisc	vmisc:register:0x3C8	1	over	'Video DAC palette' is the heading at line 2669; line 2670 alone says only 'Write Address R/W 03C8' (true around: datasheet:PS2-Video-Subsystems.raw.txt:2669-2670)
+vmisc	vmisc:register:0x3C8	2	ok	2670 gives the Write Address at 03C8 as R/W.
+vmisc	vmisc:register:0x3C8	101	over	290-294 return the write index, but the VGA registration of that handler at 03C8 is vga_dac.cpp 461-462 and the EGA 'no DAC' is the condition at 452 (true around: src/hardware/vga_dac.cpp:452-462)
+vmisc	vmisc:register:0x3CA	1	ok	2785-2786: write 03DA or 03BA, read 03CA, all bits reserved.
+vmisc	vmisc:register:0x3CA	2	ok	2785-2786 say all bits are reserved, so a read at 03CA carries no defined bit.
+vmisc	vmisc:register:0x3CA	101	ok	168-172 return 0; 217-222 register 03CA only under IS_VGA_ARCH and 03C8 otherwise; 213-225 register no write at 03DA/03BA.

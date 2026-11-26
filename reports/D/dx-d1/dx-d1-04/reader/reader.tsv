@@ -1,0 +1,112 @@
+keys	keys:input:f10	1	ok	row names the table and writes F10; INTERRUP.A:672 reads "14h T 44h F10 74h ExSel"
+keys	keys:input:f10	2	ok	row says make code 44h; INTERRUP.A:672 gives 44h for F10
+keys	keys:input:f10	101	ok	keyboard.cpp:1718 "case KBD_f10:ret=68;break;" and 1917-1924 call AddKey1 on cb_xlat or scanset 1
+keys	keys:input:f10	agrees dosbox-x 2	ok	1718 sets ret=68 (0x44); 1880 KEYBOARD_AddBuffer(ret) sends it as the code
+keys	keys:input:f11	1	ok	INTERRUP.A:691 "27h ; : 57h F11" and 689 "25h K 55h [Note1] F11"; both halves shown
+keys	keys:input:f11	2	ok	57h on 691; 55h on 689; 737-740 says Cherry G80-0777 extras give 55h-59h and some send 55h for F11
+keys	keys:input:f11	101	ok	keyboard.cpp:1719 "case KBD_f11:ret=87;break;" and 1917-1924 dispatch
+keys	keys:input:f11	agrees dosbox-x 2	ok	1719 ret=87 = 0x57; 1880 buffers ret
+keys	keys:input:f12	1	ok	row writes F12; INTERRUP.A:692 reads "28h ' " 58h F12 E0h prefix code"
+keys	keys:input:f12	2	ok	row says 58h; INTERRUP.A:692 gives 58h for F12
+keys	keys:input:f12	101	ok	keyboard.cpp:1720 "case KBD_f12:ret=88;break;" and 1917-1924 dispatch
+keys	keys:input:f12	agrees dosbox-x 2	ok	1720 ret=88 = 0x58; 1880 buffers ret
+keys	keys:input:f2	1	ok	row writes F2; INTERRUP.A:664 reads "0Ch - _ 3Ch F2 6Ch --"
+keys	keys:input:f2	2	ok	row says 3Ch; INTERRUP.A:664 gives 3Ch for F2
+keys	keys:input:f2	101	ok	keyboard.cpp:1710 "case KBD_f2:ret=60;break;" and 1917-1924 dispatch
+keys	keys:input:f2	agrees dosbox-x 2	ok	1710 ret=60 = 0x3C; 1880 buffers ret
+keys	keys:input:f3	1	ok	row writes F3; INTERRUP.A:665 reads "0Dh = + 3Dh F3 6Dh EraseEOF"
+keys	keys:input:f3	2	ok	row says 3Dh; INTERRUP.A:665 gives 3Dh for F3
+keys	keys:input:f3	101	ok	keyboard.cpp:1711 "case KBD_f3:ret=61;break;" and 1917-1924 dispatch
+keys	keys:input:f3	agrees dosbox-x 2	ok	1711 ret=61 = 0x3D; 1880 buffers ret
+keys	keys:input:f4	1	ok	row writes F4; INTERRUP.A:666 reads "0Eh Backspace 3Eh F4"
+keys	keys:input:f4	2	ok	row says 3Eh; INTERRUP.A:666 gives 3Eh for F4
+keys	keys:input:f4	101	ok	keyboard.cpp:1712 "case KBD_f4:ret=62;break;" and 1917-1924 dispatch
+keys	keys:input:f4	agrees dosbox-x 2	ok	1712 ret=62 = 0x3E; 1880 buffers ret
+keys	keys:input:f5	1	ok	row writes F5; INTERRUP.A:667 reads "0Fh Tab 3Fh F5 6Fh Copy/Play"
+keys	keys:input:f5	2	ok	row says 3Fh; INTERRUP.A:667 gives 3Fh for F5
+keys	keys:input:f5	101	ok	keyboard.cpp:1713 "case KBD_f5:ret=63;break;" and 1917-1924 dispatch
+keys	keys:input:f5	agrees dosbox-x 2	ok	1713 ret=63 = 0x3F; 1880 buffers ret
+keys	keys:input:f6	1	ok	row writes F6; INTERRUP.A:668 reads "10h Q 40h F6"
+keys	keys:input:f6	2	ok	row says 40h; INTERRUP.A:668 gives 40h for F6
+keys	keys:input:f6	101	ok	keyboard.cpp:1714 "case KBD_f6:ret=64;break;" and 1917-1924 dispatch
+keys	keys:input:f6	agrees dosbox-x 2	ok	1714 ret=64 = 0x40; 1880 buffers ret
+keys	keys:input:f7	1	ok	row writes F7; INTERRUP.A:669 reads "11h W 41h F7"
+keys	keys:input:f7	2	ok	row says 41h; INTERRUP.A:669 gives 41h for F7
+keys	keys:input:f7	101	ok	keyboard.cpp:1715 "case KBD_f7:ret=65;break;" and 1917-1924 dispatch
+keys	keys:input:f7	agrees dosbox-x 2	ok	1715 ret=65 = 0x41; 1880 buffers ret
+keys	keys:input:f8	1	ok	row writes F8; INTERRUP.A:670 reads "12h E 42h F8 72h CrSel"
+keys	keys:input:f8	2	ok	row says 42h; INTERRUP.A:670 gives 42h for F8
+keys	keys:input:f8	101	ok	keyboard.cpp:1716 "case KBD_f8:ret=66;break;" and 1917-1924 dispatch
+keys	keys:input:f8	agrees dosbox-x 2	ok	1716 ret=66 = 0x42; 1880 buffers ret
+keys	keys:input:f9	1	ok	row writes F9; INTERRUP.A:671 reads "13h R 43h F9 73h <delta> [*]"
+keys	keys:input:f9	2	ok	row says 43h; INTERRUP.A:671 gives 43h for F9
+keys	keys:input:f9	101	ok	keyboard.cpp:1717 "case KBD_f9:ret=67;break;" and 1917-1924 dispatch
+keys	keys:input:f9	agrees dosbox-x 2	ok	1717 ret=67 = 0x43; 1880 buffers ret
+keys	keys:input:g	1	ok	row writes G; INTERRUP.A:686 reads "22h G 52h Ins"
+keys	keys:input:g	2	ok	row says 22h; INTERRUP.A:686 gives 22h for G
+keys	keys:input:g	101	ok	keyboard.cpp:1671 "case KBD_g:ret=34;break;" and 1917-1924 dispatch
+keys	keys:input:g	agrees dosbox-x 2	ok	1671 ret=34 = 0x22; 1880 buffers ret
+keys	keys:input:grave	1	ok	row writes "` ~"; INTERRUP.A:693 reads "29h ` ~ 59h [Note1] F15 E1h prefix code"
+keys	keys:input:grave	2	ok	row says 29h; INTERRUP.A:693 gives 29h for "` ~"
+keys	keys:input:grave	101	ok	keyboard.cpp:1680 "case KBD_grave:ret=41;break;" and 1917-1924 dispatch
+keys	keys:input:grave	agrees dosbox-x 2	ok	1680 ret=41 = 0x29; 1880 buffers ret
+keys	keys:input:h	1	ok	row writes H; INTERRUP.A:687 reads "23h H 53h Del"
+keys	keys:input:h	2	ok	row says 23h; INTERRUP.A:687 gives 23h for H
+keys	keys:input:h	101	ok	keyboard.cpp:1672 "case KBD_h:ret=35;break;" and 1917-1924 dispatch
+keys	keys:input:h	agrees dosbox-x 2	ok	1672 ret=35 = 0x23; 1880 buffers ret
+keys	keys:input:home	1	ok	row writes Home; INTERRUP.A:675 reads "17h I 47h Home 77h [Note2] Joyst But1"
+keys	keys:input:home	2	ok	row says 47h; INTERRUP.A:675 gives 47h for Home
+keys	keys:input:home	101	ok	keyboard.cpp:1767 "case KBD_home:extend=true;ret=71;break;" and 1879-1880 send E0h then ret
+keys	keys:input:home	agrees dosbox-x 2	ok	1767 ret=71 = 0x47; the extend flag is stated by the note, not by the row
+keys	keys:input:i	1	ok	row writes I; INTERRUP.A:675 reads "17h I 47h Home"
+keys	keys:input:i	2	ok	row says 17h; INTERRUP.A:675 gives 17h for I
+keys	keys:input:i	101	ok	keyboard.cpp:1655 "case KBD_i:ret=23;break;" and 1917-1924 dispatch
+keys	keys:input:i	agrees dosbox-x 2	ok	1655 ret=23 = 0x17; 1880 buffers ret
+keys	keys:input:insert	1	ok	row writes Ins; INTERRUP.A:686 reads "22h G 52h Ins"
+keys	keys:input:insert	2	ok	row says 52h; INTERRUP.A:686 gives 52h for Ins
+keys	keys:input:insert	101	ok	keyboard.cpp:1775 "case KBD_insert:extend=true;ret=82;break;" and 1879-1880 send E0h then ret
+keys	keys:input:insert	agrees dosbox-x 2	ok	1775 ret=82 = 0x52; the extend flag is stated by the note, not by the row
+keys	keys:input:j	1	ok	row writes J; INTERRUP.A:688 reads "24h J 54h SysReq ---non-key codes---"
+keys	keys:input:j	2	ok	row says 24h; INTERRUP.A:688 gives 24h for J
+keys	keys:input:j	101	ok	keyboard.cpp:1673 "case KBD_j:ret=36;break;" and 1917-1924 dispatch
+keys	keys:input:j	agrees dosbox-x 2	ok	1673 ret=36 = 0x24; 1880 buffers ret
+keys	keys:input:k	1	ok	row writes K; INTERRUP.A:689 reads "25h K 55h [Note1] F11"
+keys	keys:input:k	2	ok	row says 25h; INTERRUP.A:689 gives 25h for K
+keys	keys:input:k	101	ok	keyboard.cpp:1674 "case KBD_k:ret=37;break;" and 1917-1924 dispatch
+keys	keys:input:k	agrees dosbox-x 2	ok	1674 ret=37 = 0x25; 1880 buffers ret
+keys	keys:input:l	1	ok	row writes L; INTERRUP.A:690 reads "26h L 56h left \| (102-key)"
+keys	keys:input:l	2	ok	row says 26h; INTERRUP.A:690 gives 26h for L
+keys	keys:input:l	101	ok	keyboard.cpp:1675 "case KBD_l:ret=38;break;" and 1917-1924 dispatch
+keys	keys:input:l	agrees dosbox-x 2	ok	1675 ret=38 = 0x26; 1880 buffers ret
+keys	keys:input:left	1	ok	row writes LeftArrow; INTERRUP.A:679 reads "1Bh ] } 4Bh LeftArrow 7Bh [Note2] Joyst Up"
+keys	keys:input:left	2	ok	row says 4Bh; INTERRUP.A:679 gives 4Bh for LeftArrow
+keys	keys:input:left	101	ok	keyboard.cpp:1770 "case KBD_left:extend=true;ret=75;break;" and 1879-1880 send E0h then ret
+keys	keys:input:left	agrees dosbox-x 2	ok	1770 ret=75 = 0x4B; the extend flag is stated by the note, not by the row
+keys	keys:input:leftbracket	1	ok	row writes "[ {"; INTERRUP.A:678 reads "1Ah [ { 4Ah Grey- 7Ah [Note2] Joyst Left"
+keys	keys:input:leftbracket	2	ok	row says 1Ah; INTERRUP.A:678 gives 1Ah for "[ {"
+keys	keys:input:leftbracket	101	ok	keyboard.cpp:1659 "case KBD_leftbracket:ret=26;break;" and 1917-1924 dispatch
+keys	keys:input:leftbracket	agrees dosbox-x 2	ok	1659 ret=26 = 0x1A; 1880 buffers ret
+keys	keys:input:m	1	ok	row writes M; INTERRUP.A:654 reads "02h 1 ! 32h M"
+keys	keys:input:m	2	ok	row says 32h; INTERRUP.A:654 gives 32h for M
+keys	keys:input:m	101	ok	keyboard.cpp:1692 "case KBD_m:ret=50;break;" and 1917-1924 dispatch
+keys	keys:input:m	agrees dosbox-x 2	ok	1692 ret=50 = 0x32; 1880 buffers ret
+keys	keys:input:minus	1	ok	row writes "- _"; INTERRUP.A:664 reads "0Ch - _ 3Ch F2 6Ch --"
+keys	keys:input:minus	2	ok	row says 0Ch; INTERRUP.A:664 gives 0Ch for "- _"
+keys	keys:input:minus	101	ok	keyboard.cpp:1641 "case KBD_minus:ret=12;break;" and 1917-1924 dispatch
+keys	keys:input:minus	agrees dosbox-x 2	ok	1641 ret=12 = 0x0C; 1880 buffers ret
+keys	keys:input:n	1	ok	row writes N; INTERRUP.A:653 reads "01h Esc 31h N"
+keys	keys:input:n	2	ok	row says 31h; INTERRUP.A:653 gives 31h for N
+keys	keys:input:n	101	ok	keyboard.cpp:1691 "case KBD_n:ret=49;break;" and 1917-1924 dispatch
+keys	keys:input:n	agrees dosbox-x 2	ok	1691 ret=49 = 0x31; 1880 buffers ret
+keys	keys:input:o	1	ok	row writes O; INTERRUP.A:676 reads "18h O 48h UpArrow 78h [Note2] Joyst But2"
+keys	keys:input:o	2	ok	row says 18h; INTERRUP.A:676 gives 18h for O
+keys	keys:input:o	101	ok	keyboard.cpp:1656 "case KBD_o:ret=24;break;" and 1917-1924 dispatch
+keys	keys:input:o	agrees dosbox-x 2	ok	1656 ret=24 = 0x18; 1880 buffers ret
+keys	keys:input:p	1	ok	row writes P; INTERRUP.A:677 reads "19h P 49h PgUp 79h [Note2] Joyst Right"
+keys	keys:input:p	2	ok	row says 19h; INTERRUP.A:677 gives 19h for P
+keys	keys:input:p	101	ok	keyboard.cpp:1657 "case KBD_p:ret=25;break;" and 1917-1924 dispatch
+keys	keys:input:p	agrees dosbox-x 2	ok	1657 ret=25 = 0x19; 1880 buffers ret
+keys	keys:input:pagedown	1	ok	row writes PgDn; INTERRUP.A:685 reads "21h F 51h PgDn"
+keys	keys:input:pagedown	2	ok	row says 51h; INTERRUP.A:685 gives 51h for PgDn
+keys	keys:input:pagedown	101	ok	keyboard.cpp:1774 "case KBD_pagedown:extend=true;ret=81;break;" and 1879-1880 send E0h then ret
+keys	keys:input:pagedown	agrees dosbox-x 2	ok	1774 ret=81 = 0x51; the extend flag is stated by the note, not by the row

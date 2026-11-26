@@ -1,0 +1,14 @@
+vgfx:register:0x3CE: rows 6, quotes 6, items 21, open 0, owed elsewhere 4, faults 0
+vgfx:register:0x3CF: rows 5, quotes 5, items 53, open 0, owed elsewhere 0, faults 0
+vgfx:register:0x00: rows 7, quotes 8, items 52, open 0, owed elsewhere 3, faults 0
+vgfx:register:0x01: rows 7, quotes 8, items 57, open 0, owed elsewhere 5, faults 0
+vgfx:register:0x02: rows 7, quotes 7, items 52, open 0, owed elsewhere 0, faults 0
+vgfx:register:0x03: rows 8, quotes 8, items 77, open 0, owed elsewhere 5, faults 0
+vgfx:register:0x04: rows 5, quotes 5, items 38, open 0, owed elsewhere 0, faults 0
+vgfx:register:0x05: rows 17, quotes 20, items 190, open 0, owed elsewhere 9, faults 0
+vgfx:register:0x06: rows 8, quotes 10, items 62, open 0, owed elsewhere 3, faults 0
+vgfx:register:0x07: rows 6, quotes 7, items 42, open 0, owed elsewhere 2, faults 0
+vgfx:register:0x08: rows 9, quotes 10, items 60, open 0, owed elsewhere 6, faults 0
+vgfx:register:0x09: rows 4, quotes 7, items 21, open 0, owed elsewhere 2, faults 0
+official: official lines 268, owned by an entry 268, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 12, items 725, open 0, faults 0

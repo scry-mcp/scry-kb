@@ -1,0 +1,17 @@
+mpu401	mpu401:register:0xE0D0	1	ok	lines 677-682 set baseio=0xE0D0 on PC-98 and 0x330 otherwise when mpubase reads 0
+mpu401	mpu401:register:0xE0D0	2	ok	lines 688-695 keep 0x80D2-0x80DE and 0xC000-0xF8D0 and set baseio=0xE0D0u otherwise
+mpu401	mpu401:register:0xE0D0	3	ok	lines 718 and 720 install MPU401_WriteData and MPU401_ReadData at baseio
+mpu401	mpu401:register:0xE0D0	4	ok	line 718 installs MPU401_WriteData as the write handler of baseio
+mpu401	mpu401:register:0xE0D2	1	ok	line 679 takes 0xE0D0 by default; lines 719 and 721 install at baseio+2 on PC-98, so 0xE0D2
+mpu401	mpu401:register:0xE0D2	2	ok	lines 719 and 721 install MPU401_WriteCommand and MPU401_ReadStatus at baseio+2
+mpu401	mpu401:register:0xE0D2	3	ok	line 719 installs MPU401_WriteCommand at baseio+2
+mpu401	mpu401:register:0xC8D2	1	ok	0xC8D2 lies inside 0xC000-0xF8D0 (lines 691-694); lines 718-719 install at baseio and baseio+2 = 0xC8D4
+mpu401	mpu401:register:0xC8D2	2	ok	lines 718 and 720 install MPU401_WriteData and MPU401_ReadData at baseio
+mpu401	mpu401:register:0xC8D2	3	ok	line 718 installs MPU401_WriteData at baseio
+mpu401	mpu401:register:0xC8D2	4	ok	line 701 guards only 0x80D2-0x80DE, line 704 names C8D2h and C9D2h, line 707 installs at baseio+0x100
+mpu401	mpu401:register:0xC9D2	1	wrong	line 719 installs MPU401_WriteCommand at baseio+2 for any PC-98 base in 0xC000-0xF8D0 (line 691), so mpubase=0xC9D0 puts a handler at 0xC9D2, and mpubase=0xC9D2 a data handler there
+mpu401	mpu401:register:0xC9D2	2	wrong	line 719 places the command write handler at baseio+2, so a write at 0xC9D2 is handled when the base is 0xC9D0; the sentence's first half is false
+mpu401	mpu401:register:0xC9D2	3	over	"the only" rests on no quoted line; read around, 707 is the file's sole base+0x100 install (true around: dosbox-x:src/hardware/mpu401.cpp:706-721)
+mpu401	mpu401:register:0x2A20..0x2A2F	1	over	"as the only handler" is a negation no quoted line shows, and the installs sit in the non-PC-98 else; both true around (true around: dosbox-x:src/hardware/mpu401.cpp:724-762)
+mpu401	mpu401:register:0x2A20..0x2A2F	2	over	the quotes name only 0x2A20 and 0x2A2F; the fourteen ports between are installed at lines 747-760 (true around: dosbox-x:src/hardware/mpu401.cpp:747-760)
+mpu401	mpu401:register:0x2A20..0x2A2F	3	ok	lines 654-657 hold only (void)iolen and a LOG call, and no member is written

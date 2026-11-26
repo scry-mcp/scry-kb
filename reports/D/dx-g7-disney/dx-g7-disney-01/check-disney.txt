@@ -1,0 +1,5 @@
+disney:register:0x00: rows 7, quotes 16, items 19, open 0, owed elsewhere 1, faults 0
+disney:register:0x01: rows 3, quotes 5, items 13, open 0, owed elsewhere 0, faults 0
+disney:register:0x02: rows 15, quotes 23, items 71, open 0, owed elsewhere 3, faults 0
+official: official lines 32, owned by an entry 32, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 3, items 103, open 0, faults 0

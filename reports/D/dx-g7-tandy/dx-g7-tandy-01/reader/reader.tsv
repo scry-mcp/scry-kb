@@ -1,0 +1,59 @@
+tandy	ibm-pc:port:0xC0	1	ok	1807 names 00C0-00C3 and the SN76496, 9392 the tone/noise generator, 7032 the W
+tandy	ibm-pc:port:0xC0	2	ok	300-301 give the 3-bit address field, 315-317 the first byte's address and data
+tandy	ibm-pc:port:0xC0	3	ok	294-297: the address stays latched and later data goes into the same register
+tandy	ibm-pc:port:0xC0	4	over	291-293 give 10 bits and a double-byte transfer, not that the second byte holds the rest; the split is at 315-317 (true around: SN76494.raw.txt:315-317)
+tandy	ibm-pc:port:0xC0	5	ok	299 says 8 internal registers, 302-312 name all eight
+tandy	ibm-pc:port:0xC0	6	ok	1875-1896 list exactly those updates
+tandy	ibm-pc:port:0xC0	D1	ok	342 installs at 0xc0 with range 2, and inout.h:155 makes range the port count, so 00C0-00C1
+tandy	ibm-pc:port:0xC0	D3	over	323-329 show the ncr-style chip dropping them; the Tandy 1000 is not in the lines (true around: src/hardware/tandy_sound.cpp:311-312)
+tandy	ibm-pc:port:0xC0	D4	ok	74-85 call Enable(true) and FillUp() on the first write
+tandy	ibm-pc:port:0xC0	P	ok	314-322 gate on the tandy setting, 342 installs SN76496Write at 0xc0
+tandy	ibm-pc:port:0xC0	agrees dosbox-x 2	ok	319-324 take bit 7 as the flag, 3 bits of address and 4 bits of data
+tandy	ibm-pc:port:0xC0	agrees dosbox-x 4	ok	338 fills bits 4-9 from the second byte, 348-353 the single-byte attenuation
+tandy	ibm-pc:port:0x1E4..0x1E7	1	ok	302-306 and 314-322 give the conditions, 325-326 the four-port install
+tandy	ibm-pc:port:0x1E4..0x1E7	2	ok	168-226 test port against 0xc4-0xc7 with no default, so 0x1E4-0x1E7 match nothing
+tandy	ibm-pc:port:0x1E4..0x1E7	P	ok	326 installs TandyDACWrite with range 4 at 0x1e4
+tandy	ibm-pc:port:0xC4	1	over	6876-6877 give the port and its bits, never the name DAC mode register (true around: Tandy1000SL-Technical-Reference.raw.txt:6899-6922)
+tandy	ibm-pc:port:0xC4	2	ok	6878-6882 and 6899-6904: DF1/DF0 last in the bit list, four functions named
+tandy	ibm-pc:port:0xC4	3	over	bit 2 is not in 6883-6885 or 6905-6907 (true around: Tandy1000SL-Technical-Reference.raw.txt:6899)
+tandy	ibm-pc:port:0xC4	4	over	bit 3 is not in 6886-6888 or 6908-6912 (true around: Tandy1000SL-Technical-Reference.raw.txt:6899)
+tandy	ibm-pc:port:0xC4	5	over	bit 4 is not in 6889-6891, and 6913-6914 say DMA EOP interrupt (true around: Tandy1000SL-Technical-Reference.raw.txt:6899)
+tandy	ibm-pc:port:0xC4	6	over	bit 5 is not in 6892-6894 or 6915-6918 (true around: Tandy1000SL-Technical-Reference.raw.txt:6899)
+tandy	ibm-pc:port:0xC4	7	over	bit 6 is not in 6895-6897 or 6919-6922 (true around: Tandy1000SL-Technical-Reference.raw.txt:6876)
+tandy	ibm-pc:port:0xC4	8	over	bit 7 is not in 6898 or 6923 (true around: Tandy1000SL-Technical-Reference.raw.txt:6876)
+tandy	ibm-pc:port:0xC4	9	ok	6925-6933 say every bit but 3, bit 7 = SAD, bit 3 = DIO
+tandy	ibm-pc:port:0xC4	D2	wrong	the fourth value is case 3, playback, which the code acts on (src/hardware/tandy_sound.cpp:139-157); the empty case is 1
+tandy	ibm-pc:port:0xC4	D3	ok	176-180: 0x0c is bits 2 and 3, and both are needed to enable
+tandy	ibm-pc:port:0xC4	D4	ok	176-180 arm with bit 2; 122-127 and 366 show the read flag is never set
+tandy	ibm-pc:port:0xC4	D5	vs	absent, but the IRQ is raised on terminal count whatever bit 4 says (src/hardware/tandy_sound.cpp:122-126)
+tandy	ibm-pc:port:0xC4	D6	ok	168-226 never read 0x20 and reload no divider
+tandy	ibm-pc:port:0xC4	D7	ok	170-181 never read 0x40
+tandy	ibm-pc:port:0xC4	D9	ok	231 masks with 0x77, 366 leaves irq_activated false and nothing else sets it
+tandy	ibm-pc:port:0xC4	P	ok	346-347 install both handlers at 0xc4 with range 4
+tandy	ibm-pc:port:0xC5	1	over	1954 says only 0OC5 Write; control register is the document's at 6978-6979 (true around: Tandy1000SL-Technical-Reference.raw.txt:6978-6979)
+tandy	ibm-pc:port:0xC5	2	ok	1955-1964: bits 0-2 and the eight duty cycles from 6.25% to 50%
+tandy	ibm-pc:port:0xC5	3	ok	1965-1967 name bits 3, 4 and 5 as reserved
+tandy	ibm-pc:port:0xC5	4	ok	1968-1973: bits 6-7, pulse, ramp, triangle and reserved
+tandy	ibm-pc:port:0xC5	5	ok	1974-1979 and 6978-6979 say exactly this
+tandy	ibm-pc:port:0xC5	6	ok	6988-6990 give the five MSBs up and the four up and back
+tandy	ibm-pc:port:0xC5	D2	ok	183-197 store it only in case 1, and dac.control is never read (only 189 and 364)
+tandy	ibm-pc:port:0xC5	D4	ok	183-197 never test bits 6-7
+tandy	ibm-pc:port:0xC5	D5	ok	228-239 have no case 0xc5, then LOG_MSG and 0xff
+tandy	ibm-pc:port:0xC5	D6	ok	183-197 never test bits 6-7
+tandy	ibm-pc:port:0xC5	P	ok	346-347 install both handlers at 0xc4 with range 4
+tandy	ibm-pc:port:0xC6	1	over	1980-1988 give the frequency lsb and F0-F7 but never the port (true around: Tandy1000SL-Technical-Reference.raw.txt:1974-1975)
+tandy	ibm-pc:port:0xC6	2	over	1980-1988 say R/W and F0-F7 but never the port (true around: Tandy1000SL-Technical-Reference.raw.txt:1974-1975)
+tandy	ibm-pc:port:0xC6	3	over	1980-1988 give the lsb but never the port (true around: Tandy1000SL-Technical-Reference.raw.txt:1974-1975)
+tandy	ibm-pc:port:0xC6	P	ok	346-347 install both handlers at 0xc4 with range 4
+tandy	ibm-pc:port:0xC6	agrees dosbox-x 2	ok	198-199 keep 0xf00 and take the low byte
+tandy	ibm-pc:port:0xC6	agrees dosbox-x 3	ok	232-233 return the low byte
+tandy	ibm-pc:port:0xC7	1	ok	1990-2002 give the bit labels in order and F8-F11
+tandy	ibm-pc:port:0xC7	2	over	bits 5-7 are not in 2004-2006 or 6982-6987 (true around: Tandy1000SL-Technical-Reference.raw.txt:1990-2006)
+tandy	ibm-pc:port:0xC7	3	ok	1995 and 2003 pair bit 4 with Reserved
+tandy	ibm-pc:port:0xC7	4	ok	1990-2006 give F8-F11 and AMP1-3 back
+tandy	ibm-pc:port:0xC7	5	ok	6994-6996 divide 111.86 kHz by the programmed number
+tandy	ibm-pc:port:0xC7	D5	ok	143 divides 3579545, which is 32 times 111.86 kHz
+tandy	ibm-pc:port:0xC7	D2	ok	211-213 take data>>5 as the amplitude, 145-146 divide it by 7
+tandy	ibm-pc:port:0xC7	P	ok	346-347 install both handlers at 0xc4 with range 4
+tandy	ibm-pc:port:0xC7	agrees dosbox-x 1	ok	212 takes data&0xf into frequency bits 8-11
+tandy	ibm-pc:port:0xC7	agrees dosbox-x 4	ok	235 returns bits 8-11 and the amplitude

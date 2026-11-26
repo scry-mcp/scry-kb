@@ -1,0 +1,7 @@
+upd7759:register:0x00: rows 6, quotes 8, items 16, open 0, owed elsewhere 4, faults 0
+upd7759:register:0x01: rows 15, quotes 19, items 30, open 0, owed elsewhere 4, faults 0
+upd7759:register:0x02: rows 7, quotes 9, items 13, open 0, owed elsewhere 1, faults 0
+upd7759:register:0x03: rows 10, quotes 12, items 26, open 0, owed elsewhere 4, faults 0
+upd7759:register:0x04: rows 6, quotes 8, items 19, open 0, owed elsewhere 5, faults 0
+official: official lines 86, owned by an entry 53, closed in the dictionary 33, owned by an entry of another file 0, owned by none 0
+TOTAL entries 5, items 104, open 0, faults 0

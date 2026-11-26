@@ -1,0 +1,15 @@
+ym3526:register:0x01: rows 4, quotes 8, items 10, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x02: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x03: rows 3, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x04: rows 8, quotes 14, items 41, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x08: rows 5, quotes 7, items 17, open 0, owed elsewhere 0, faults 0
+ym3526:register:0xBD: rows 7, quotes 7, items 31, open 0, owed elsewhere 0, faults 0
+ym3526:register:0xA0..0xA8: rows 4, quotes 5, items 20, open 0, owed elsewhere 0, faults 0
+ym3526:register:0xB0..0xB8: rows 4, quotes 4, items 33, open 0, owed elsewhere 0, faults 0
+ym3526:register:0xC0..0xC8: rows 3, quotes 3, items 22, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x20..0x35: rows 7, quotes 8, items 29, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x40..0x55: rows 4, quotes 4, items 12, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x60..0x75: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+ym3526:register:0x80..0x95: rows 4, quotes 4, items 13, open 0, owed elsewhere 0, faults 0
+official: official lines 76, owned by an entry 63, closed in the dictionary 13, owned by an entry of another file 0, owned by none 0
+TOTAL entries 13, items 254, open 0, faults 0

@@ -1,0 +1,12 @@
+x1010:register:0x00:write: rows 7, quotes 23, items 10, open 0, owed elsewhere 0, faults 0
+x1010:register:0x01:write: rows 4, quotes 9, items 2, open 0, owed elsewhere 0, faults 0
+x1010:register:0x02:write: rows 4, quotes 11, items 4, open 0, owed elsewhere 0, faults 0
+x1010:register:0x03:write: rows 3, quotes 7, items 2, open 0, owed elsewhere 0, faults 0
+x1010:register:0x04:write: rows 3, quotes 8, items 2, open 0, owed elsewhere 0, faults 0
+x1010:register:0x05:write: rows 4, quotes 7, items 4, open 0, owed elsewhere 0, faults 0
+x1010:register:0x06:write: rows 2, quotes 3, items 1, open 0, owed elsewhere 0, faults 0
+x1010:register:0x07:write: rows 2, quotes 4, items 1, open 0, owed elsewhere 0, faults 0
+x1010:register:0x08..0x7F: rows 4, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+x1010:register:0x80..0xFFF: rows 3, quotes 6, items 3, open 0, owed elsewhere 0, faults 0
+x1010:register:0x1000..0x1FFF: rows 3, quotes 5, items 2, open 0, owed elsewhere 0, faults 0
+TOTAL entries 11, items 39, open 0, faults 0

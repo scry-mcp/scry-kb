@@ -1,0 +1,463 @@
+ins8250-device	chip:device:ins8250	1	ok	Lines 6-9 say serial I/O interface configured by system software over a TRI-STATE 8-bit bus.
+ins8250-device	chip:device:ins8250	2	ok	Lines 10-17 say serial/parallel conversion both ways and CPU-readable status with parity, overrun, framing, break.
+ins8250-device	chip:device:ins8250	3	ok	Lines 18-22 say divisors 1 to (2^16-1), 16X clock for the transmitter, receiver provision.
+ins8250-device	chip:device:ins8250	4	ok	Lines 23-26 say complete MODEM control and a programmable processor-interrupt system.
+ins8250-device	chip:device:ins8250	5	ok	Lines 448-451 say MR clears all registers except RBR, THR and Divisor Latches, and the control logic.
+ins8250-device	chip:device:ins8250	6	ok	Lines 451-453 say the output states are affected by MR, refer to Table I.
+ins8250-device	chip:device:ins8250	7	ok	Line 580 gives IER 0000 0000 on Master Reset.
+ins8250-device	chip:device:ins8250	8	over	"no interrupt pending" is not in line 581 (only "00000 001"). (true around: ~/.local/state/scry/documents/INS8250.raw.txt:1026 "When bit 0 is a logic 1, no interrupt is pending")
+ins8250-device	chip:device:ins8250	9	ok	Line 582 gives LCR 0000 0000 on Master Reset.
+ins8250-device	chip:device:ins8250	10	ok	Line 583 gives MCR OOOO 0000 on Master Reset.
+ins8250-device	chip:device:ins8250	11	ok	Line 584 gives LSR 01100000 on Master Reset.
+ins8250-device	chip:device:ins8250	12	ok	Lines 585 and 596 give XXXX 0000 and bits 7-4 driven by input signals.
+ins8250-device	chip:device:ins8250	13	over	Lines 591-594 say only "Master Reset High"; "inactive" is not in them. (true around: INS8250.raw.txt:511-526 "sets this signal to its inactive (high) state")
+ins8250-device	chip:device:ins8250	14	ok	Line 595 "Note 1: Underlined bits are permanently low", attached to the IER row.
+ins8250-device	chip:device:ins8250	101	ok	serialport.cpp 1010,1083,1088-1090: baudresult=115200/9600=12, DLAB set by Write_LCR, then Write_THR low and Write_IER high; Write_THR under DLAB writes baud_divider (serialport.cpp:508-512, around).
+ins8250-device	chip:device:ins8250	102	ok	serialport.cpp 1054-1055, 1059-1061, 1091: else-branch 8 data bits, parity none, then Write_LCR(lcrresult); lcrresult has no stop-bit bits.
+ins8250-device	chip:device:ins8250	103	ok	dosbox serialport.cpp 1042 SPR = 0xFF; the ins8250 dictionary records that the datasheet's register table (offsets 0 to 6) has no scratch register, so no official line speaks of its reset and row 5 does not cover it.
+ins8250-device	chip:device:ins8250	agrees mame 5	ok	ins8250.cpp 703-714 clears ier, iir, lcr, mcr, lsr, msr low nibble and the control logic, and touches neither rbr, thr nor dl; the datasheet's register list has no scratch register for row 5 to cover.
+ins8250-device	chip:device:ins8250	agrees mame 7	ok	ins8250.cpp 703 m_regs.ier = 0.
+ins8250-device	chip:device:ins8250	agrees mame 8	ok	ins8250.cpp 704 m_regs.iir = 1.
+ins8250-device	chip:device:ins8250	agrees mame 9	ok	ins8250.cpp 705 m_regs.lcr = 0.
+ins8250-device	chip:device:ins8250	agrees mame 10	ok	ins8250.cpp 706 m_regs.mcr = 0.
+ins8250-device	chip:device:ins8250	agrees mame 11	ok	ins8250.cpp 707 lsr = THRE|TSRE (0x20|0x40 at ins8250.cpp:163-164) = 0110 0000.
+ins8250-device	chip:device:ins8250	agrees mame 12	agrees-no	Only line 709 (msr &= 0xf0) is cited: it clears bits 3-0; "bits 7 to 4 driven by the input signals" is done by update_msr() at line 708 (ins8250.cpp 619-640, around), which is not cited.
+ins8250-device	chip:device:ins8250	agrees mame 6	agrees-no	Lines 715-719 and 710-711 show SOUT, RTS, DTR, OUT1, OUT2 set to 1; INTR going low is not shown (m_int_pending=0 and update_interrupt() only; the m_out_int_cb(0) is at ins8250.cpp:186-218, around).
+ins8250-device	chip:device:ins8250	agrees mame 13	ok	ins8250.cpp 716-719 m_out_rts_cb(1), dtr, out1, out2 = 1.
+ins8250-device	chip:device:ins8250	agrees dosbox-x 7	ok	serialport.cpp 1017 IER = 0.
+ins8250-device	chip:device:ins8250	agrees dosbox-x 8	ok	serialport.cpp 1018 ISR = 0x1.
+ins8250-device	chip:device:ins8250	agrees dosbox-x 11	ok	serialport.cpp 1032 LSR = 0x60.
+ins8250-device	chip:device:ins8250	unfollowed dosbox-x 10	ok	Line 1087 Write_MCR(0) is a call whose body the lines do not show; unfollowed is right.
+ins8250-device	chip:device:ins8250	unfollowed dosbox-x 13	ok	Line 1087 Write_MCR(0): the line shows the call, not what it does to the four outputs.
+ins8250-device	chip:device:ins8250	unfollowed dosbox-x 6	ok	Lines 1087 Write_MCR(0) and 1094 PIC_DeActivateIRQ(irq) are calls into bodies not shown.
+ins8250-device	chip:device:ins8250	unfollowed dosbox-x 12	ok	Lines 1092-1093 updateMSR(); Read_MSR(); are calls into bodies not shown.
+ins8250	ins8250:register:0x00	1	ok	Lines 422-430: A0-A2 select a register; DLAB is the MSB of LCR and changes the selection.
+ins8250	ins8250:register:0x00	2	ok	Lines 433-435 table row 0 0 0 0: Receiver Buffer (read).
+ins8250	ins8250:register:0x00	3	ok	Lines 433-435: Transmitter Holding Register (write).
+ins8250	ins8250:register:0x00	4	ok	Lines 443-444: 1 0 0 0 Divisor Latch (least significant byte); no read/write mark, so both.
+ins8250	ins8250:register:0x00	5	ok	Lines 443-444, same table entry, no direction mark.
+ins8250	ins8250:register:0x00	6	ok	Lines 903-905 say a 16-bit Baud counter is immediately loaded on loading either latch.
+ins8250	ins8250:register:0x00	7	ok	Lines 896-900 give DC to 3.1 MHz, divisor 1 to 2^16-1, output 16x the baud rate.
+ins8250	ins8250:register:0x00	8	ok	Lines 900-903 give two 8-bit latches, 16-bit binary, must be loaded during initialization.
+ins8250	ins8250:register:0x00	9	ok	Line 911 "Using a division of 0 is not recommended".
+ins8250	ins8250:register:0x00	10	ok	Lines 906-910 give Tables III and IV for 1.8432 and 3.072 MHz, minimal error at 38400 and below.
+ins8250	ins8250:register:0x00	101	over	Lines 526-530 are the idle branch (shift register becomes busy, byte sent at once); "waits behind a busy shift register" and "a full FIFO drops it" are not in the cited lines. (true around: serialport.cpp:540-550, the else branch "shift register is transmitting" with if(!txfifo->addb(data)) and txOverrunErrors++)
+ins8250	ins8250:register:0x00	102	over	Lines 511-513 show baud_divider stored and a call to changeLineProperties(); "byte time and the port rate are recomputed" is the callee's body. (true around: serialport.cpp:234-249)
+ins8250	ins8250:register:0x00	agrees mame 5	ok	ins8250.cpp 270 m_regs.dl = (dl & 0xff00) | data (DLAB test at 268 is structure).
+ins8250	ins8250:register:0x00	unfollowed mame 6	ok	Line 271 update_baud_rate() is a call whose body the lines do not show.
+ins8250	ins8250:register:0x00	agrees mame 3	ok	ins8250.cpp 275 m_regs.thr = data in the non-DLAB branch.
+ins8250	ins8250:register:0x00	agrees mame 4	ok	ins8250.cpp 439-440 data = dl & 0xff under DLAB, the register identity is the claim; the return at 506 is the function's own.
+ins8250	ins8250:register:0x00	agrees mame 2	agrees-no	Line 506 "return data;" alone does not show data is the Receiver Buffer; the assignment is "data = m_regs.rbr;" in the non-DLAB branch of ins8250_r, not cited.
+ins8250	ins8250:register:0x00	agrees dosbox-x 4	ok	serialport.cpp 563 if (LCR & DLAB) return baud_divider&0xff.
+ins8250	ins8250:register:0x00	agrees dosbox-x 2	agrees-no	Line 584 "return data;" alone does not show data is the receive buffer; "uint8_t data=rxfifo->getb();" (serialport.cpp:566 area, in the else branch) is not cited.
+ins8250	ins8250:register:0x00	agrees dosbox-x 5	ok	serialport.cpp 511-512 baud_divider low byte replaced by data.
+ins8250	ins8250:register:0x01	1	ok	Lines 436 and 445-446: 0 0 0 1 Interrupt Enable, 1 0 0 1 Divisor Latch (most significant byte).
+ins8250	ins8250:register:0x01	2	ok	Lines 445-446, table entry with no direction mark.
+ins8250	ins8250:register:0x01	3	ok	Lines 445-446, table entry with no direction mark.
+ins8250	ins8250:register:0x01	4	ok	Lines 1031-1033: enables the four types of UART interrupts, each can activate INTR.
+ins8250	ins8250:register:0x01	5	ok	Lines 1033-1036: resetting bits 0 through 3 disables the system; setting bits to 1 enables the selected interrupts.
+ins8250	ins8250:register:0x01	6	over	Line 1037 reads "the HRand" (OCR damage); the lines do not name the Interrupt Identification register. (true around: INS8250.raw.txt:1012-1013 names the Interrupt Identification Register and 1017-1026 call it "HR")
+ins8250	ins8250:register:0x01	7	ok	Lines 1042-1043.
+ins8250	ins8250:register:0x01	8	ok	Lines 1044-1045.
+ins8250	ins8250:register:0x01	9	ok	Lines 1046-1047.
+ins8250	ins8250:register:0x01	10	ok	Lines 1048-1049.
+ins8250	ins8250:register:0x01	11	ok	Line 1050 "These four bits are always logic 0".
+ins8250	ins8250:register:0x01	agrees mame 3	ok	ins8250.cpp 287 dl high byte replaced (DLAB test at 285 is structure).
+ins8250	ins8250:register:0x01	agrees mame 2	ok	ins8250.cpp 458-459 data = dl >> 8 under DLAB, 506 return data.
+ins8250	ins8250:register:0x01	agrees mame 5	ok	ins8250.cpp 294 m_regs.ier = data.
+ins8250	ins8250:register:0x01	agrees mame 7	ok	ins8250.cpp 294 stores the bit.
+ins8250	ins8250:register:0x01	agrees mame 8	ok	ins8250.cpp 294 stores the bit.
+ins8250	ins8250:register:0x01	agrees mame 9	ok	ins8250.cpp 294 stores the bit.
+ins8250	ins8250:register:0x01	agrees mame 10	ok	ins8250.cpp 294 stores the bit.
+ins8250	ins8250:register:0x01	unfollowed mame 6	ok	Line 295 update_interrupt() is a call whose body the lines do not show.
+ins8250	ins8250:register:0x01	agrees mame 11	ok	ins8250.cpp 460-461 data = ier & 0x0f, 506 return data.
+ins8250	ins8250:register:0x01	agrees dosbox-x 2	ok	serialport.cpp 600 returns baud_divider>>8 under DLAB.
+ins8250	ins8250:register:0x01	agrees dosbox-x 3	ok	serialport.cpp 606-607 high byte replaced.
+ins8250	ins8250:register:0x01	agrees dosbox-x 5	ok	serialport.cpp 614 IER = data&0xF.
+ins8250	ins8250:register:0x01	agrees dosbox-x 7	ok	serialport.cpp 614 stores bit 0.
+ins8250	ins8250:register:0x01	agrees dosbox-x 8	ok	serialport.cpp 614 stores bit 1.
+ins8250	ins8250:register:0x01	agrees dosbox-x 9	ok	serialport.cpp 614 stores bit 2.
+ins8250	ins8250:register:0x01	agrees dosbox-x 10	ok	serialport.cpp 614 stores bit 3.
+ins8250	ins8250:register:0x01	unfollowed dosbox-x 6	ok	Line 616 ComputeInterrupts() is a call whose body the lines do not show.
+ins8250	ins8250:register:0x01	agrees dosbox-x 11	ok	serialport.cpp 601 else return IER&0x0f.
+ins8250	ins8250:register:0x02	1	ok	Lines 437-438: X 0 1 0 Interrupt Identification (read only), X is the DLAB column of the register-select table.
+ins8250	ins8250:register:0x02	2	ok	Lines 1013-1015 list the four levels in order (line says "Received Data Ready", Table V line 990 says "Available").
+ins8250	ins8250:register:0x02	3	ok	Lines 1022-1026 give bit 0 logic 0 = interrupt pending, logic 1 = none.
+ins8250	ins8250:register:0x02	4	over	Lines 985, 990, 992, 1000 give "1 1 0", "1 0 0", "0 1 0", "0 0 0" but not which column is which bit; "Bits 2, 1 and 0" comes from the header "Bit 2 Bit 1 BitO". (true around: INS8250.raw.txt:980)
+ins8250	ins8250:register:0x02	5	ok	Line 1029 "Bits 3 through 7 ... always logic0" (register name damaged as "HR", but it is this entry's register).
+ins8250	ins8250:register:0x02	6	over	Lines 988-989 are only "Reading the Line Status Register"; "resets" and "Receiver Line Status interrupt" come from the column header and row start. (true around: INS8250.raw.txt:983-989)
+ins8250	ins8250:register:0x02	7	over	Lines 990-991 name the source and "Reading the Receiver Buffer Register" but not that it is a reset; that is the header "Interrupt Reset Control". (true around: INS8250.raw.txt:983-991)
+ins8250	ins8250:register:0x02	8	over	Lines 996-999 are the reset-control cell only ("Reading the HR Register (if source of interrupt) or Writing into the Transmitter Holding Register"); neither "resets" nor "Holding Register Empty interrupt" is in them. (true around: INS8250.raw.txt:983, 992-999)
+ins8250	ins8250:register:0x02	9	over	Lines 1004-1005 are only "Reading the MODEM Status Register"; "resets the MODEM Status interrupt" needs the row and header. (true around: INS8250.raw.txt:983, 1000-1005)
+ins8250	ins8250:register:0x02	10	ok	Lines 437-438 mark the register read only.
+ins8250	ins8250:register:0x02	11	over	Lines 1000-1003 say "Clear to Send or Data Set Ready or Ring Indicator or Data Carrier Detect", not "change"; "Table V" is not in the lines either. (true around: INS8250.raw.txt:976 "TABLE V"; "Modem Status Changes" only at 590)
+ins8250	ins8250:register:0x02	12	ok	Lines 1010-1012 say the UART prioritizes interrupts into four levels and records them in the Interrupt Identification Register.
+ins8250	ins8250:register:0x02	13	ok	Lines 1016-1020 say it freezes interrupts and indicates the highest priority, records new ones, changes the indication after the access (register name damaged as "HR").
+ins8250	ins8250:register:0x02	14	ok	Lines 437-438 table entry for address 2, Interrupt Identification.
+ins8250	ins8250:register:0x02	201	over	Line 641 sets FIFO_STATUS_ACTIVE and line 310 only defines ISR_FIFOTIMEOUT_VAL 0xc; "bits 6 and 7" needs the value of FIFO_STATUS_ACTIVE and "a pending timeout reads as 0xC" needs the use at line 354. (true around: include/serialport.h:430 "FIFO_STATUS_ACTIVE 0xc0"; serialport.cpp:354)
+ins8250	ins8250:register:0x02	202	ok	serialport.cpp 664-671: FCR = data&0xCF, clears errorfifo/rxfifo on FCR_CLEAR_RX and txfifo on FCR_CLEAR_TX.
+ins8250	ins8250:register:0x02	203	ok	serialport.cpp 353-355: error, then TIMEOUT_PRIORITY gives ISR_FIFOTIMEOUT_VAL, then RX; no official line speaks of a timeout interrupt.
+ins8250	ins8250:register:0x02	101	over	Lines 205-206 test COM_INT_PENDING_CHAR_TIMEOUT == 0x11 but not that this is inside the Received Data Available branch, nor the constant. (true around: ins8250.cpp:161 and 202-206)
+ins8250	ins8250:register:0x02	102	over	ins8250.h:57 shows the empty body only; "which a write at register 0x02 reaches" is the call "set_fcr(data)" in ins8250_w case 2. (true around: ins8250.cpp:298-299)
+ins8250	ins8250:register:0x02	agrees mame 2	agrees-no	Lines 197-209 show Receiver Line Status, Received Data Available, Transmitter Holding Register Empty in order; the fourth level (MODEM Status) has no branch in the cited lines (it is the fall-through leaving bits 3-1 cleared).
+ins8250	ins8250:register:0x02	agrees mame 4	agrees-no	Lines 197-209, 222 set bits 2-1 to 11, 10, 01 and clear them; bit 0 (needed for 110, 100, 010, 000) is cleared at ins8250.cpp:212, not cited, and no line shows MODEM Status giving 000.
+ins8250	ins8250:register:0x02	agrees mame 3	ok	ins8250.cpp 212 iir &= ~0x01 (pending), 220 iir |= 0x01 (none).
+ins8250	ins8250:register:0x02	agrees mame 8	ok	ins8250.cpp 469-470 read of iir clears THRE when (iir&0x0f)==0x02, 279 write of THR clears it, 240 m_int_pending &= ~flag.
+ins8250	ins8250:register:0x02	agrees mame 6	ok	ins8250.cpp 486 clear_int(RECEIVER_LINE_STATUS) in the LSR read, 240 clears the pending bit.
+ins8250	ins8250:register:0x02	agrees mame 7	ok	ins8250.cpp 449 clear_int(RECEIVED_DATA_AVAILABLE) in the data read, 240.
+ins8250	ins8250:register:0x02	agrees mame 9	ok	ins8250.cpp 496 clear_int(MODEM_STATUS_REGISTER) in the MSR read, 240.
+ins8250	ins8250:register:0x02	agrees mame 14	agrees-no	Line 506 "return data;" alone does not show data is the identification register; "data = m_regs.iir;" at ins8250.cpp:464 is not cited.
+ins8250	ins8250:register:0x02	agrees dosbox-x 2	ok	serialport.cpp 353, 355-357 else-if order ERROR, RX, TX, MSR (the TIMEOUT arm at 354 is claimed by the extra note).
+ins8250	ins8250:register:0x02	agrees dosbox-x 4	ok	serialport.cpp 353-357 with serialport.h 311-314: ERROR 0x6=110, RX 0x4=100, TX 0x2=010, MSR 0x0=000.
+ins8250	ins8250:register:0x02	agrees dosbox-x 3	ok	serialport.cpp 358 else ISR = ISR_CLEAR_VAL (0x1); serialport.h 309-314 show pending values all with bit 0 clear.
+ins8250	ins8250:register:0x02	agrees dosbox-x 8	ok	serialport.cpp 640 clear(TX_PRIORITY) when ISR==ISR_TX_VAL, 516 clear in the THR write, 345 body of clear.
+ins8250	ins8250:register:0x02	agrees dosbox-x 6	ok	serialport.cpp 837 clear(ERROR_PRIORITY), 345.
+ins8250	ins8250:register:0x02	agrees dosbox-x 7	agrees-no	Line 581 clears RX_PRIORITY only "if(rxfifo->getUsage()<rx_interrupt_threshold)", so with a FIFO threshold above 1 reading does not reset the interrupt; the row says it does, unconditionally (a differs, not an agrees).
+ins8250	ins8250:register:0x02	agrees dosbox-x 9	ok	serialport.cpp 886 clear(MSR_PRIORITY), 345.
+ins8250	ins8250:register:0x02	agrees dosbox-x 14	agrees-no	Line 643 "return retval;" alone does not show retval is the identification value; "uint8_t retval = ISR;" at serialport.cpp:637 is not cited.
+ins8250	ins8250:register:0x03	1	ok	Line 439 "X 0 1 1 Line Control".
+ins8250	ins8250:register:0x03	2	ok	Lines 604-606: programmer specifies the format and sets DLAB via the LCR.
+ins8250	ins8250:register:0x03	3	ok	Lines 607-608: the programmer can also read the contents of the LCR.
+ins8250	ins8250:register:0x03	4	ok	Lines 612-619 give the 5/6/7/8-bit encoding of bits 0-1.
+ins8250	ins8250:register:0x03	5	ok	Lines 620-623 and 793-795: stop bit 1 when bit 2 is 0; 1.5 for 5-bit and 2 for 6/7/8-bit when 1.
+ins8250	ins8250:register:0x03	6	ok	Lines 795-797: receiver checks the first stop bit only.
+ins8250	ins8250:register:0x03	7	ok	Lines 798-800: parity bit generated or checked between the last data bit and the stop bit when bit 3 is 1.
+ins8250	ins8250:register:0x03	8	ok	Lines 804-808.
+ins8250	ins8250:register:0x03	9	ok	Lines 809-813.
+ins8250	ins8250:register:0x03	10	ok	Lines 814-819: SOUT forced to spacing (logic 0), disabled by clearing, acts only on SOUT, no effect on transmitter logic.
+ins8250	ins8250:register:0x03	11	ok	Lines 820-828: the three-step sequence and the character-timer remark.
+ins8250	ins8250:register:0x03	12	ok	Lines 829-834.
+ins8250	ins8250:register:0x03	agrees mame 2	ok	ins8250.cpp 306 m_regs.lcr = data.
+ins8250	ins8250:register:0x03	agrees mame 4	ok	ins8250.cpp 306 stores bits 0-1 (a what-the-bit-is-for row, closed on the store).
+ins8250	ins8250:register:0x03	agrees mame 5	ok	ins8250.cpp 306 store; 335-340: bit clear gives STOP_BITS_1, set with 5 data bits gives STOP_BITS_1_5, else STOP_BITS_2.
+ins8250	ins8250:register:0x03	agrees mame 7	ok	ins8250.cpp 306 store; 312-332 switch on bits 5-3 gives PARITY_NONE as default and a parity for each odd case.
+ins8250	ins8250:register:0x03	agrees mame 8	ok	ins8250.cpp 312-322: case 1 (bits 4-3 = 01) PARITY_ODD, case 3 (11) PARITY_EVEN.
+ins8250	ins8250:register:0x03	agrees mame 9	ok	ins8250.cpp 312-332: case 5 PARITY_MARK, case 7 PARITY_SPACE, cases 1 and 3 odd and even.
+ins8250	ins8250:register:0x03	agrees mame 12	ok	ins8250.cpp 306 store of the DLAB bit (a what-the-bit-is-for row, closed on the store).
+ins8250	ins8250:register:0x03	agrees mame 10	agrees-no	Lines 342-353 do more than the row: with MCR loopback set (346-349) the break value goes to rx_w and not to SOUT (m_out_tx_cb at 352), which the row does not say.
+ins8250	ins8250:register:0x03	agrees mame 3	agrees-no	Line 506 "return data;" alone does not show data is the LCR; "data = m_regs.lcr;" in ins8250_r case 3 is not cited.
+ins8250	ins8250:register:0x03	unfollowed mame 6	ok	Line 357 set_data_frame(1, data_bit_count, parity, stop_bits) is a call whose body the lines do not show.
+ins8250	ins8250:register:0x03	agrees dosbox-x 2	ok	serialport.cpp 702 LCR = data.
+ins8250	ins8250:register:0x03	agrees dosbox-x 4	ok	serialport.cpp 702 store.
+ins8250	ins8250:register:0x03	agrees dosbox-x 7	ok	serialport.cpp 702 store.
+ins8250	ins8250:register:0x03	agrees dosbox-x 8	ok	serialport.cpp 702 store.
+ins8250	ins8250:register:0x03	agrees dosbox-x 9	ok	serialport.cpp 702 store.
+ins8250	ins8250:register:0x03	agrees dosbox-x 12	ok	serialport.cpp 702 store.
+ins8250	ins8250:register:0x03	agrees dosbox-x 3	ok	serialport.cpp 697 return LCR.
+ins8250	ins8250:register:0x03	unfollowed dosbox-x 5	ok	Line 704 changeLineProperties() is a call whose body the lines do not show.
+ins8250	ins8250:register:0x03	unfollowed dosbox-x 6	ok	Line 704 changeLineProperties(): body not shown.
+ins8250	ins8250:register:0x03	unfollowed dosbox-x 10	ok	Line 707 calls setBreak, whose body is not shown.
+ins8250	ins8250:register:0x04	1	ok	Line 440 "X 1 0 0 MODEM Control".
+ins8250	ins8250:register:0x04	2	ok	Lines 1052-1054.
+ins8250	ins8250:register:0x04	3	ok	Lines 1057-1060: bit 0 = 1 forces DTR to logic 0, bit 0 = 0 forces it to logic 1.
+ins8250	ins8250:register:0x04	4	ok	Lines 1061-1063: DTR may be applied to an EIA inverting line driver such as the DS1488.
+ins8250	ins8250:register:0x04	5	ok	Lines 1064-1066.
+ins8250	ins8250:register:0x04	6	ok	Lines 1067-1069.
+ins8250	ins8250:register:0x04	7	ok	Lines 1070-1072.
+ins8250	ins8250:register:0x04	8	ok	Lines 1073-1075.
+ins8250	ins8250:register:0x04	9	ok	Lines 1075-1076 SOUT set to the Marking (logic 1) state.
+ins8250	ins8250:register:0x04	10	ok	Lines 1079-1082: inputs disconnected, outputs internally connected to the inputs.
+ins8250	ins8250:register:0x04	11	ok	Line 1092.
+ins8250	ins8250:register:0x04	12	ok	Lines 1082-1091.
+ins8250	ins8250:register:0x04	201	vs	serialport.cpp 748-751 is about the RTS and DTR lines; row 9 is about SOUT in the marking state, and the note says nothing of SOUT. The official row that speaks of the four outputs in loopback is row 10 (lines 1080-1082), so a differs on row 9 shows no difference.
+ins8250	ins8250:register:0x04	202	ok	serialport.cpp 758-776: dtr, op1 (only if !new_op1) and op2 changes set d_dsr, d_ri, d_cd and call rise(MSR_PRIORITY); the sentence does not claim RTS (the source repeats the DTR test at 762, not asked here).
+ins8250	ins8250:register:0x04	203	ok	serialport.cpp 807-815 PIC_ActivateIRQ / PIC_DeActivateIRQ on OUT 2 edges when irq_active; no official line of the entry speaks of OUT 2 gating the interrupt.
+ins8250	ins8250:register:0x04	101	vs	Row 10 (INS8250.raw.txt 1079-1082) speaks of the four MODEM Control outputs (DTR, RTS, OUT 1, OUT 2) in loopback, so this is a differs/absent on row 10, not an extra; also "inactive" is not in ins8250.cpp 375-378 (only the value 1). (true around for inactive: INS8250.raw.txt:511-526)
+ins8250	ins8250:register:0x04	102	ok	ins8250.cpp 382-386: tx callback with m_txd unless LCR break, then rx_w(m_rxd); no official line speaks of leaving loopback.
+ins8250	ins8250:register:0x04	agrees mame 2	ok	ins8250.cpp 364 mcr = data & 0x1f stores the register.
+ins8250	ins8250:register:0x04	agrees mame 8	ok	ins8250.cpp 364 stores bit 4 (mask 0x1f); what-the-bit-is-for row closed on the store.
+ins8250	ins8250:register:0x04	agrees mame 11	agrees-no	Line 364 masks the stored value to 0x1f, but line 506 "return data;" does not show data is the MCR; "data = m_regs.mcr;" in ins8250_r case 4 is not cited.
+ins8250	ins8250:register:0x04	unfollowed mame 10	ok	Line 366 update_msr() is a call whose body the lines do not show.
+ins8250	ins8250:register:0x04	agrees mame 9	ok	ins8250.cpp 370 m_out_tx_cb(1) in the loopback branch.
+ins8250	ins8250:register:0x04	agrees mame 3	ok	ins8250.cpp 387 m_out_dtr_cb((mcr & DTR) ? 0 : 1).
+ins8250	ins8250:register:0x04	agrees mame 5	ok	ins8250.cpp 388 same for RTS.
+ins8250	ins8250:register:0x04	agrees mame 6	ok	ins8250.cpp 389 same for OUT1.
+ins8250	ins8250:register:0x04	agrees mame 7	ok	ins8250.cpp 390 same for OUT2.
+ins8250	ins8250:register:0x04	agrees dosbox-x 3	agrees-no	Line 817 "dtr=new_dtr;" stores a state; the bit-0 test (743), the level of the output (logic 0 when the bit is 1) and the driving of the line (setRTSDTR/setDTR, 748-751 and 781-801) are not in the cited line.
+ins8250	ins8250:register:0x04	agrees dosbox-x 5	agrees-no	Line 818 "rts=new_rts;" stores a state; the output level and the driving of the RTS line (setRTSDTR/setRTS) are not in the cited line.
+ins8250	ins8250:register:0x04	agrees dosbox-x 6	agrees-no	Line 819 "op1=new_op1;" stores a state; the output level of OUT 1 is not in the cited line.
+ins8250	ins8250:register:0x04	agrees dosbox-x 7	agrees-no	Line 820 "op2=new_op2;" stores a state; the output level of OUT 2 is not in the cited line.
+ins8250	ins8250:register:0x04	agrees dosbox-x 8	ok	serialport.cpp 821 loopback=new_loopback stores bit 4 (what-the-bit-is-for row, closed on the store).
+ins8250	ins8250:register:0x04	agrees dosbox-x 2	ok	serialport.cpp 817-821 store the five MCR bits.
+ins8250	ins8250:register:0x04	agrees dosbox-x 11	agrees-no	Lines 732-737 OR five masks into retval and return it; bits 5-7 being 0 needs "uint8_t retval=0;" at serialport.cpp:731, not cited.
+ins8250	ins8250:register:0x05	1	ok	Line 441 "X 1 0 1 Line Status".
+ins8250	ins8250:register:0x05	2	over	Lines 918-920 say only that the 8-bit register gives status information about the data transfer; "A read at address 5 returns" is not in them. (true around: INS8250.raw.txt:441 for address 5 and 973 for read operations)
+ins8250	ins8250:register:0x05	3	ok	Lines 921-923.
+ins8250	ins8250:register:0x05	4	ok	Lines 924-925.
+ins8250	ins8250:register:0x05	5	ok	Lines 926-932.
+ins8250	ins8250:register:0x05	6	ok	Lines 933-936 (parity not correct as selected).
+ins8250	ins8250:register:0x05	7	ok	Lines 939-942.
+ins8250	ins8250:register:0x05	8	ok	Lines 948-951.
+ins8250	ins8250:register:0x05	9	ok	Lines 931-932, 937-938, 943-944, 952-953 each say the indicator is reset when the CPU reads the LSR.
+ins8250	ins8250:register:0x05	10	ok	Lines 944-947.
+ins8250	ins8250:register:0x05	11	ok	Lines 954-955.
+ins8250	ins8250:register:0x05	12	ok	Lines 956-958.
+ins8250	ins8250:register:0x05	13	ok	Lines 964-966.
+ins8250	ins8250:register:0x05	14	ok	Lines 966-967.
+ins8250	ins8250:register:0x05	15	ok	Lines 959-964.
+ins8250	ins8250:register:0x05	16	ok	Lines 968-971.
+ins8250	ins8250:register:0x05	17	ok	Line 972.
+ins8250	ins8250:register:0x05	18	ok	Lines 973-975.
+ins8250	ins8250:register:0x05	201	ok	serialport.cpp 834 sets the data-ready bit when rxfifo is not empty.
+ins8250	ins8250:register:0x05	202	ok	serialport.cpp 565 data=rxfifo->getb() in the data read and 834 data ready from rxfifo not empty.
+ins8250	ins8250:register:0x05	203	ok	serialport.cpp 833 holding-empty bit set when txfifo is empty.
+ins8250	ins8250:register:0x05	204	ok	serialport.cpp 833: the bit is set only while txfifo->isEmpty().
+ins8250	ins8250:register:0x05	205	over	Line 835 "if(errors_in_fifo) retval |= FIFO_ERROR" does not show that FIFO_ERROR is bit 7. (true around: include/serialport.h:431 "#define FIFO_ERROR 0x80")
+ins8250	ins8250:register:0x05	206	vs	Official row 7 (INS8250.raw.txt 939-942) speaks of when the framing error bit is set (stop bit spacing), and a break holds the line spacing, so an official line speaks of the subject; the break-sets-FE coupling is a differs or an agrees detail of row 7, not an extra.
+ins8250	ins8250:register:0x05	207	over	Lines 905-910 show the empty body only; "which unlisted write offsets reach" is the default arm of the write dispatch. (true around: serialport.cpp:211-212 "default: serialports[i]->Write_reserved(...)")
+ins8250	ins8250:register:0x05	101	over	Line 400 stores data bits into lsr; "which then reads as 1" needs the read path "data = m_regs.lsr;" (true around: ins8250.cpp:480)
+ins8250	ins8250:register:0x05	102	ok	ins8250.cpp 400 keeps bits 6 and 5 and takes the rest from data; 402-406 build tmp from DR, error bits and THRE and call trigger_int(tmp).
+ins8250	ins8250:register:0x05	103	ok	ins8250.cpp 568-583 sets OE, DR, FE, PE only; INS8250_LSR_BI is tested at 579 but never set in the body.
+ins8250	ins8250:register:0x05	agrees mame 3	ok	ins8250.cpp 573 lsr |= DR in the receive-complete path.
+ins8250	ins8250:register:0x05	agrees mame 4	ok	ins8250.cpp 451 lsr &= ~DR in the receiver-buffer read.
+ins8250	ins8250:register:0x05	agrees mame 5	ok	ins8250.cpp 569-572 OE set when DR was still set; 483 lsr &= 0xe1 on the status read.
+ins8250	ins8250:register:0x05	agrees mame 6	ok	ins8250.cpp 577-578 PE set when is_receive_parity_error().
+ins8250	ins8250:register:0x05	agrees mame 7	ok	ins8250.cpp 575-576 FE set when is_receive_framing_error().
+ins8250	ins8250:register:0x05	agrees mame 9	ok	ins8250.cpp 483 lsr &= 0xe1 "clear FE, PE and OE and BREAK bits".
+ins8250	ins8250:register:0x05	agrees mame 12	ok	ins8250.cpp 579-580 trigger_int(RECEIVER_LINE_STATUS) when any of BI, PE, FE, OE is set.
+ins8250	ins8250:register:0x05	agrees mame 13	ok	ins8250.cpp 592 lsr |= THRE.
+ins8250	ins8250:register:0x05	agrees mame 15	ok	ins8250.cpp 593 trigger_int(THRE) and 292-293 trigger when THRE is set and the interrupt bit is written.
+ins8250	ins8250:register:0x05	agrees mame 14	ok	ins8250.cpp 276 lsr &= ~THRE in the holding-register write.
+ins8250	ins8250:register:0x05	agrees mame 16	ok	ins8250.cpp 591 lsr &= ~TSRE and 596 lsr |= TSRE.
+ins8250	ins8250:register:0x05	agrees mame 2	agrees-no	Line 506 "return data;" alone does not show data is the LSR; "data = m_regs.lsr;" at ins8250.cpp:480 is not cited.
+ins8250	ins8250:register:0x05	agrees dosbox-x 5	ok	serialport.cpp 395-398 error |= OVERRUN when rxfifo->addb fails, 430 LSR |= error, 836 clears LSR_ERROR_MASK on read.
+ins8250	ins8250:register:0x05	agrees dosbox-x 6	agrees-no	Line 430 "LSR |= error;" ORs a caller-supplied error byte; nothing in it shows bit 2 (parity) is set, or when.
+ins8250	ins8250:register:0x05	agrees dosbox-x 7	agrees-no	Line 430 "LSR |= error;" does not show bit 3 (framing error) being set, or when; the only framing line (405) is the break coupling.
+ins8250	ins8250:register:0x05	agrees dosbox-x 8	agrees-no	Line 430 "LSR |= error;" does not show bit 4 being set when the input is held spacing longer than a word; no cited line holds that condition.
+ins8250	ins8250:register:0x05	agrees dosbox-x 9	ok	serialport.cpp 836 LSR &= ~LSR_ERROR_MASK "clear error bits on read".
+ins8250	ins8250:register:0x05	agrees dosbox-x 12	ok	serialport.cpp 429 rise(ERROR_PRIORITY) alongside the LSR update.
+ins8250	ins8250:register:0x05	agrees dosbox-x 15	ok	serialport.cpp 611-612 waiting_interrupts |= TX_PRIORITY when the IER write enables TX with an empty FIFO.
+ins8250	ins8250:register:0x05	agrees dosbox-x 16	ok	serialport.cpp 499 LSR |= LSR_TX_EMPTY_MASK, 530 LSR &= ~LSR_TX_EMPTY_MASK.
+ins8250	ins8250:register:0x05	agrees dosbox-x 2	agrees-no	Line 838 "return retval;" alone does not show retval is the line status; its building at serialport.cpp 833-837 is not cited.
+ins8250	ins8250:register:0x06	1	ok	Line 442 "X 1 1 0 MODEM Status".
+ins8250	ins8250:register:0x06	2	over	Lines 1094-1096 say only that the register provides the current state of the control lines; "A read at address 6 returns" is not in them. (true around: INS8250.raw.txt:442 for address 6)
+ins8250	ins8250:register:0x06	3	ok	Lines 1096-1100.
+ins8250	ins8250:register:0x06	4	ok	Lines 1103-1105.
+ins8250	ins8250:register:0x06	5	ok	Lines 1106-1108.
+ins8250	ins8250:register:0x06	6	ok	Lines 1109-1111 (low to high).
+ins8250	ins8250:register:0x06	7	ok	Lines 1112-1114.
+ins8250	ins8250:register:0x06	8	ok	Lines 1115-1116.
+ins8250	ins8250:register:0x06	9	ok	Lines 1117-1119.
+ins8250	ins8250:register:0x06	10	ok	Lines 1120-1122.
+ins8250	ins8250:register:0x06	11	ok	Lines 1123-1125.
+ins8250	ins8250:register:0x06	12	ok	Lines 1126-1128.
+ins8250	ins8250:register:0x06	201	ok	serialport.cpp 842-845: d_cts, d_dsr, d_cd, d_ri each set from bits 0-3 of val; no official line speaks of a write to the register.
+ins8250	ins8250:register:0x06	101	ok	ins8250.cpp 632-636 non-loopback branch: change = (msr ^ data) >> 4 with data holding the inverted inputs, so any edge of m_ri sets the change bit.
+ins8250	ins8250:register:0x06	102	ok	ins8250.cpp 416-421: msr low nibble from data, trigger_int when non-zero, clear_int otherwise.
+ins8250	ins8250:register:0x06	agrees mame 3	agrees-no	Line 638 "msr = data | change" and 493 "msr &= 0xf0" show the reset on read; what makes change non-zero (the XOR with the old value at 628 and 635) is not cited, so "set whenever a control input changes" is not shown.
+ins8250	ins8250:register:0x06	agrees mame 4	agrees-no	Line 638 alone does not show bit 0 is the CTS change; the mapping is in change = (msr ^ data) >> 4 (ins8250.cpp 628, 635), not cited.
+ins8250	ins8250:register:0x06	agrees mame 5	agrees-no	Line 638 alone does not show bit 1 is the DSR change; the mapping is at ins8250.cpp 628 and 635, not cited.
+ins8250	ins8250:register:0x06	agrees mame 7	agrees-no	Line 638 alone does not show bit 3 is the DCD change; the mapping is at ins8250.cpp 628 and 635, not cited.
+ins8250	ins8250:register:0x06	unfollowed mame 8	ok	Lines 640-641 trigger_int(MODEM_STATUS_REGISTER) is a call into a body not shown.
+ins8250	ins8250:register:0x06	agrees mame 9	ok	ins8250.cpp 624-631 loopback bit 4 = (mcr & RTS) << 3; 632-638 non-loopback bit 4 = !m_cts << 4.
+ins8250	ins8250:register:0x06	agrees mame 10	ok	ins8250.cpp 626-638: loopback (mcr & DTR) << 5, otherwise !m_dsr << 5.
+ins8250	ins8250:register:0x06	agrees mame 11	ok	ins8250.cpp 626-638: loopback (mcr & OUT1) << 4 (bit 6), otherwise !m_ri << 6.
+ins8250	ins8250:register:0x06	agrees mame 12	ok	ins8250.cpp 626-638: loopback (mcr & OUT2) << 4 (bit 7), otherwise !m_dcd << 7.
+ins8250	ins8250:register:0x06	agrees mame 2	agrees-no	Line 506 "return data;" alone does not show data is the MSR; "data = m_regs.msr;" at ins8250.cpp:490 is not cited.
+ins8250	ins8250:register:0x06	agrees dosbox-x 3	ok	serialport.cpp 881-884 clear the four delta flags on the read; 953, 967, 981, 995 set them on a change of the input.
+ins8250	ins8250:register:0x06	agrees dosbox-x 4	ok	serialport.cpp 995 d_cts = true when cts changes.
+ins8250	ins8250:register:0x06	agrees dosbox-x 5	ok	serialport.cpp 967 d_dsr = true when dsr changes.
+ins8250	ins8250:register:0x06	agrees dosbox-x 6	agrees-no	Lines 951-953 set d_ri only when the new value is false; whether false is the RI input going high or the already-complemented state is not shown, so "changed from low to high" is not established by them.
+ins8250	ins8250:register:0x06	agrees dosbox-x 7	ok	serialport.cpp 981 d_cd = true when cd changes.
+ins8250	ins8250:register:0x06	unfollowed dosbox-x 8	ok	Lines 954, 968, 982, 996 rise(MSR_PRIORITY) are calls into a body not shown.
+ins8250	ins8250:register:0x06	agrees dosbox-x 9	agrees-no	Lines 861, 872 set the bit when rts (loopback) or cts (not loopback) is true: the bit equals the flag, the complement of the CTS input is not shown.
+ins8250	ins8250:register:0x06	agrees dosbox-x 10	agrees-no	Lines 862, 871 set the bit when dtr or dsr is true; no complement of the DSR input is shown.
+ins8250	ins8250:register:0x06	agrees dosbox-x 11	agrees-no	Lines 863, 870 set the bit when op1 or ri is true; no complement of the RI input is shown.
+ins8250	ins8250:register:0x06	agrees dosbox-x 12	agrees-no	Lines 864, 869 set the bit when op2 or cd is true; no complement of the DCD input is shown.
+ins8250	ins8250:register:0x06	agrees dosbox-x 2	agrees-no	Line 887 "return retval;" alone does not show retval is the modem status; its building (serialport.cpp 857-886) is not cited.
+ins8250	ins8250:register:0x07	201	ok	serialport.cpp 894-896 Read_SPR returns SPR, 898-900 Write_SPR stores SPR; both whole bodies shown.
+ins8250	ins8250:register:0x07	101	ok	ins8250.cpp 423-428 whole case 7: scr stored only if device type >= INS8250A, no else.
+ins8250	ins8250:register:0x07	102	ok	ins8250.cpp 434 data = 0x0ff, 499-504 data = scr only for INS8250A and later, 506 return data.
+mc146818-device	chip:device:mc146818	1	ok	Lines 4-11: time-of-day clock with alarm and 100-year calendar, programmable periodic interrupt and square-wave generator, 50 bytes of RAM.
+mc146818-device	chip:device:mc146818	2	ok	Lines 480-482 item a) PIE cleared to zero when RESET is low.
+mc146818-device	chip:device:mc146818	3	ok	Line 483 item b) AIE cleared.
+mc146818-device	chip:device:mc146818	4	over	Line 484 repeats AIE as item c); "which may misread the Update-ended Interrupt Enable bit" is the writer's guess, no line of 480-493 names UIE. (no wider quote of the document shows it)
+mc146818-device	chip:device:mc146818	5	ok	Line 485 item d) UF cleared.
+mc146818-device	chip:device:mc146818	6	ok	Lines 486-487 item e) IRQF cleared.
+mc146818-device	chip:device:mc146818	7	ok	Line 488 item f) PF cleared.
+mc146818-device	chip:device:mc146818	8	ok	Line 490 item h) AF cleared.
+mc146818-device	chip:device:mc146818	9	ok	Lines 492-493 item j) SQWE cleared (OCR "JQ" for "to").
+mc146818-device	chip:device:mc146818	201	vs	Official rows 2, 3 and 9 (MC146818A.raw.txt 480-483, 492-493) speak of reset clearing the PIE, AIE and SQWE bits, which are bits of the register that line 587 writes with 0x02; the sentence is in part a statement on those rows, so not a pure extra (the write of register 0x0A with 0x26 alone would be extra).
+mc146818-device	chip:device:mc146818	202	over	Lines 592-593 write 0x80 and 0x02 to registers 0x15 and 0x16; "base memory size" is not in them. (true around: dosbox-x src/hardware/cmos.cpp:591 comment "Fill in base memory size, it is 640K always")
+mc146818-device	chip:device:mc146818	agrees mame 2	ok	mc146818.cpp 101 clears REG_B_PIE among others.
+mc146818-device	chip:device:mc146818	agrees mame 3	ok	mc146818.cpp 101 clears REG_B_AIE.
+mc146818-device	chip:device:mc146818	agrees mame 4	ok	mc146818.cpp 101 clears REG_B_AIE and REG_B_UIE, covering item c) whichever it names.
+mc146818-device	chip:device:mc146818	agrees mame 9	agrees-no	Line 101 clears REG_B_SQWE (the row) but 105-106 also drive the square-wave output low when m_sqw_state is set, which the row does not say and no extra note records.
+mc146818-device	chip:device:mc146818	agrees mame 5	ok	mc146818.cpp 102 m_data[REG_C] = 0 (flags live in register C).
+mc146818-device	chip:device:mc146818	agrees mame 6	ok	mc146818.cpp 102 m_data[REG_C] = 0.
+mc146818-device	chip:device:mc146818	agrees mame 7	ok	mc146818.cpp 102 m_data[REG_C] = 0.
+mc146818-device	chip:device:mc146818	agrees mame 8	ok	mc146818.cpp 102 m_data[REG_C] = 0.
+mc146818-device	chip:device:mc146818	unfollowed dosbox-x 2	ok	Line 587 cmos_writereg(0x71,0x2,1) is a call into a body not shown.
+mc146818-device	chip:device:mc146818	unfollowed dosbox-x 3	ok	Line 587 cmos_writereg(0x71,0x2,1): body not shown.
+mc146818-device	chip:device:mc146818	unfollowed dosbox-x 4	ok	Line 587 cmos_writereg(0x71,0x2,1): body not shown.
+mc146818-device	chip:device:mc146818	unfollowed dosbox-x 9	ok	Line 587 cmos_writereg(0x71,0x2,1): body not shown.
+mc146818-device	chip:device:mc146818	agrees dosbox-x 5	ok	cmos.cpp 588 cmos.regs[0x0c] = 0.
+mc146818-device	chip:device:mc146818	agrees dosbox-x 6	ok	cmos.cpp 588 cmos.regs[0x0c] = 0.
+mc146818-device	chip:device:mc146818	agrees dosbox-x 7	ok	cmos.cpp 588 cmos.regs[0x0c] = 0.
+mc146818-device	chip:device:mc146818	agrees dosbox-x 8	ok	cmos.cpp 588 cmos.regs[0x0c] = 0.
+mc146818	mc146818:register:0x00	1	ok	Line 661 "Seconds o-59 ..." (damaged, the 0 read as o, as the sentence says).
+mc146818	mc146818:register:0x00	2	ok	Line 661 gives the range of the seconds location.
+mc146818	mc146818:register:0x00	3	ok	Line 661 gives the range of the seconds location.
+mc146818	mc146818:register:0x00	4	ok	Lines 568-572: 50 RAM bytes, 10 time/calendar/alarm bytes, four control and status bytes, all 64 directly readable and writable (the "except" continues on line 573).
+mc146818	mc146818:register:0x00	5	ok	Lines 574-575 "the high-order bit of the seconds byte is read only".
+mc146818	mc146818:register:0x00	201	ok	cmos.cpp 287: if (val > 59) logs and returns (full line, display truncated); 0x80 or more is above 59 in binary mode and after BCD conversion.
+mc146818	mc146818:register:0x00	101	ok	mc146818.cpp 686-689: whole case, data & ~0x80 stored, no range check.
+mc146818	mc146818:register:0x00	agrees mame 2	ok	mc146818.cpp 674-676 default arm data = m_data[offset].
+mc146818	mc146818:register:0x00	agrees dosbox-x 2	ok	cmos.cpp 383 MAKE_RETURN (BCD or binary) and 405 return MAKE_RETURN(cmos.clock.sec).
+mc146818	mc146818:register:0x00	agrees mame 5	ok	mc146818.cpp 688 stores data & ~0x80.
+mc146818	mc146818:register:0x00	agrees dosbox-x 3	ok	cmos.cpp 287-288 range check then cmos.clock.sec = val.
+mc146818	mc146818:register:0x01	1	ok	Line 662 "Seconds Alarm o-59".
+mc146818	mc146818:register:0x01	2	ok	Line 662 gives the range.
+mc146818	mc146818:register:0x01	3	ok	Line 662 gives the range.
+mc146818	mc146818:register:0x01	101	ok	mc146818.cpp 716-718: whole default arm stores data.
+mc146818	mc146818:register:0x01	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x01	agrees dosbox-x 2	ok	cmos.cpp 383 and 407 MAKE_RETURN(cmos.alarm.sec).
+mc146818	mc146818:register:0x01	agrees dosbox-x 3	ok	cmos.cpp 290-291 range check then cmos.alarm.sec = val.
+mc146818	mc146818:register:0x02	1	ok	Line 663 "Minutes o-59".
+mc146818	mc146818:register:0x02	2	ok	Line 663.
+mc146818	mc146818:register:0x02	3	ok	Line 663.
+mc146818	mc146818:register:0x02	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x02	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x02	agrees dosbox-x 2	ok	cmos.cpp 383, 409 MAKE_RETURN(cmos.clock.min).
+mc146818	mc146818:register:0x02	agrees dosbox-x 3	ok	cmos.cpp 293-294 range check then cmos.clock.min = val.
+mc146818	mc146818:register:0x03	1	ok	Line 664 "Minutes Alarm o-59" (heavily damaged after the ranges, the range itself is readable).
+mc146818	mc146818:register:0x03	2	ok	Line 664.
+mc146818	mc146818:register:0x03	3	ok	Line 664.
+mc146818	mc146818:register:0x03	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x03	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x03	agrees dosbox-x 2	ok	cmos.cpp 383, 411 MAKE_RETURN(cmos.alarm.min).
+mc146818	mc146818:register:0x03	agrees dosbox-x 3	ok	cmos.cpp 296-297 range check then cmos.alarm.min = val.
+mc146818	mc146818:register:0x04	1	ok	Lines 665-676 (damaged): "(12 Hour Mode) 1-12" and "(24 Hour Mode) O-23" are readable.
+mc146818	mc146818:register:0x04	2	ok	Lines 665-676.
+mc146818	mc146818:register:0x04	3	ok	Lines 665-676.
+mc146818	mc146818:register:0x04	4	over	Lines 614-616 read "When th+ l~~~~r format is selected the high-order bit of the hours byte represents PM when it is a 1": "12-hour" is not readable there. (true around: MC146818A.raw.txt:665-669 "(12 Hour Mode) ... $81-$8C (PM)")
+mc146818	mc146818:register:0x04	5	ok	Lines 610-613 read Register B "establishes whether the hour locations represent 1-to-12 or 0-to-23" (the "24/12 bit" name is damaged but the sentence says so).
+mc146818	mc146818:register:0x04	6	unreadable	Line 613 reads "The 24/12 bit cannot be c~;fi~&~"r%ithout reinitializ-"; the words "changed w" are destroyed, so the sentence is an inference from the damaged text (line 609 holds the same wording for the data mode, also damaged).
+mc146818	mc146818:register:0x04	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x04	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x04	agrees dosbox-x 2	ok	cmos.cpp 383, 413 MAKE_RETURN(cmos.clock.hour).
+mc146818	mc146818:register:0x04	agrees dosbox-x 3	ok	cmos.cpp 299-310: 12h range 1-12 or 0x81-0x8C, 24h range up to 23, then cmos.clock.hour = val.
+mc146818	mc146818:register:0x04	agrees mame 4	ok	mc146818.cpp 717 stores the byte as written (a what-the-bit-is-for row, closed on the store).
+mc146818	mc146818:register:0x04	agrees dosbox-x 4	ok	cmos.cpp 299-310: in 12h mode 0x81 to 0x8C accepted and converted from PM (val -= 0x80-12).
+mc146818	mc146818:register:0x05	1	ok	Lines 677-688 (damaged): "Hours Alarm 1-12 (12 Hour Mode)" and "O-23 (24 Hour Mode)" readable.
+mc146818	mc146818:register:0x05	2	ok	Lines 677-688.
+mc146818	mc146818:register:0x05	3	ok	Lines 677-688.
+mc146818	mc146818:register:0x05	4	ok	Lines 633-636 give the don't care code CO to FF, two most-significant bits set.
+mc146818	mc146818:register:0x05	5	ok	Lines 636-641 give each hour, every minute and every second.
+mc146818	mc146818:register:0x05	201	ok	cmos.cpp 318-321: 24h mode val > 23 logs and returns (full line); this is a refusal of C0-FF the document allows.
+mc146818	mc146818:register:0x05	202	ok	cmos.cpp 147-148: AF set only when sec, min and hour all equal the alarm bytes, no mask in the whole condition.
+mc146818	mc146818:register:0x05	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x05	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x05	agrees dosbox-x 2	ok	cmos.cpp 383, 415 MAKE_RETURN(cmos.alarm.hour).
+mc146818	mc146818:register:0x05	agrees dosbox-x 3	ok	cmos.cpp 312-323 range checks then cmos.alarm.hour = val.
+mc146818	mc146818:register:0x05	agrees mame 4	ok	mc146818.cpp 220-226 and mc146818.h 70: (alarm & ALARM_DONTCARE) == ALARM_DONTCARE with 0xc0.
+mc146818	mc146818:register:0x05	agrees mame 5	ok	mc146818.cpp 220-226: each of seconds, minutes, hours matches or is a don't care, then AF set.
+mc146818	mc146818:register:0x06	1	ok	Lines 689-693 (damaged): "Sunday= 1", "1-7".
+mc146818	mc146818:register:0x06	2	ok	Lines 689-693.
+mc146818	mc146818:register:0x06	3	ok	Lines 689-693.
+mc146818	mc146818:register:0x06	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x06	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x06	agrees dosbox-x 2	ok	cmos.cpp 383, 417 MAKE_RETURN(cmos.clock.weekday).
+mc146818	mc146818:register:0x06	agrees dosbox-x 3	ok	cmos.cpp 325-326 val < 1 or > 7 refused, then cmos.clock.weekday = val.
+mc146818	mc146818:register:0x07	1	ok	Line 694 "Date of the Month 1-31".
+mc146818	mc146818:register:0x07	2	ok	Line 694.
+mc146818	mc146818:register:0x07	3	ok	Line 694.
+mc146818	mc146818:register:0x07	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x07	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x07	agrees dosbox-x 2	ok	cmos.cpp 383, 419 MAKE_RETURN(cmos.clock.day).
+mc146818	mc146818:register:0x07	agrees dosbox-x 3	ok	cmos.cpp 328-329 val < 1 or > 31 refused, then cmos.clock.day = val.
+mc146818	mc146818:register:0x08	1	ok	Line 695 "Month 1-12".
+mc146818	mc146818:register:0x08	2	ok	Line 695.
+mc146818	mc146818:register:0x08	3	ok	Line 695.
+mc146818	mc146818:register:0x08	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x08	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x08	agrees dosbox-x 2	ok	cmos.cpp 383, 421 MAKE_RETURN(cmos.clock.month).
+mc146818	mc146818:register:0x08	agrees dosbox-x 3	ok	cmos.cpp 331-332 val < 1 or > 12 refused, then cmos.clock.month = val.
+mc146818	mc146818:register:0x09	1	ok	Line 696 "Year o-99" (0 read as o).
+mc146818	mc146818:register:0x09	2	ok	Line 696.
+mc146818	mc146818:register:0x09	3	ok	Line 696.
+mc146818	mc146818:register:0x09	101	ok	mc146818.cpp 716-718.
+mc146818	mc146818:register:0x09	agrees mame 2	ok	mc146818.cpp 674-676.
+mc146818	mc146818:register:0x09	agrees dosbox-x 2	ok	cmos.cpp 383, 423 MAKE_RETURN(cmos.clock.year % 100).
+mc146818	mc146818:register:0x09	agrees dosbox-x 3	ok	cmos.cpp 334-337 val > 99 refused, then year replaced in its last two digits by val.
+mc146818	mc146818:register:0x0A	1	over	Lines 944 and 947 name the register and list UIP DV2 DV1 DV0 RS3 RS2 RS1 RS0, but not "from bit 7 down to bit 0". (true around: MC146818A.raw.txt:945-946 "MSB LSB ... b7 b6 b5 b4 b3 b2 b1 b0")
+mc146818	mc146818:register:0x0A	2	ok	Lines 945-948 "Read/Write ... except UIP".
+mc146818	mc146818:register:0x0A	3	ok	Lines 945-947 and 949-950: register bits and UIP "may be monitored by the program".
+mc146818	mc146818:register:0x0A	4	ok	Lines 949-953: UIP 1 means in progress or will soon begin, 0 means not in progress and not for at least 244 us ("ps" in the capture).
+mc146818	mc146818:register:0x0A	5	ok	Lines 954-956.
+mc146818	mc146818:register:0x0A	6	ok	Line 956 "The UIP bit is a read-only bit".
+mc146818	mc146818:register:0x0A	7	ok	Lines 957-958.
+mc146818	mc146818:register:0x0A	8	ok	Lines 970-972.
+mc146818	mc146818:register:0x0A	9	ok	Lines 981-983 (damaged but "one of 15 tapes ... or disable the divider output" readable; "22-stage" is on 971).
+mc146818	mc146818:register:0x0A	201	over	Lines 429-436 test cmos.lock and dt >= 0.244; "never while SET is 1" needs the line that sets lock from the SET bit. (true around: cmos.cpp:357 "cmos.lock = (val & 0x80) != 0;" in the register B write)
+mc146818	mc146818:register:0x0A	202	ok	cmos.cpp 346-348: stores val & 0x7f, logs when (val & 0x70) != 0x20, timer.div = val & 0xf.
+mc146818	mc146818:register:0x0A	101	wrong	mc146818.cpp 701-702: when SET goes from 0 to 1, "data &= ~REG_B_UIE" runs before line 707 stores data, so the stored byte is not the byte written; "stores the byte" leaves out the UIE clearing.
+mc146818	mc146818:register:0x0A	agrees mame 2	ok	mc146818.cpp 693-698: stores data & ~REG_A_UIP when any bit other than UIP changes.
+mc146818	mc146818:register:0x0A	agrees mame 6	ok	mc146818.cpp 695 stores data & ~REG_A_UIP.
+mc146818	mc146818:register:0x0A	agrees mame 8	ok	mc146818.cpp 695 stores the DV bits, 696 update_timer() (a what-the-bit-is-for row, closed on the store).
+mc146818	mc146818:register:0x0A	agrees mame 9	ok	mc146818.cpp 695 stores the RS bits.
+mc146818	mc146818:register:0x0A	agrees mame 3	ok	mc146818.cpp 653-655 case REG_A: data = m_data[REG_A].
+mc146818	mc146818:register:0x0A	agrees mame 4	ok	mc146818.cpp 134-136 UIP set and a 244 us timer started; 237 UIP cleared.
+mc146818	mc146818:register:0x0A	agrees dosbox-x 7	ok	cmos.cpp 357 lock = (val & 0x80) != 0 and 431-433 with lock the read returns register A without the UIP flag.
+mc146818	mc146818:register:0x0A	agrees dosbox-x 2	ok	cmos.cpp 345-349 stores val & 0x7f: bit 7 dropped, the others kept.
+mc146818	mc146818:register:0x0A	agrees dosbox-x 9	ok	cmos.cpp 348 timer.div = val & 0xf (stored bits, closed on the store).
+mc146818	mc146818:register:0x0A	agrees dosbox-x 6	ok	cmos.cpp 346 val & 0x7f drops bit 7.
+mc146818	mc146818:register:0x0A	agrees dosbox-x 3	ok	cmos.cpp 431-436 returns register A, with 0x80 added only inside the 244 us window.
+mc146818	mc146818:register:0x0B	1	ok	Lines 993-994 and 998 give the register and the MSB-to-LSB order SET PIE AIE UIE SQWE DM 24/12 DSE.
+mc146818	mc146818:register:0x0B	2	ok	Lines 995-997 "Read/Write Register".
+mc146818	mc146818:register:0x0B	3	ok	Lines 995-997 (Read/Write register).
+mc146818	mc146818:register:0x0B	4	ok	Lines 999-1000.
+mc146818	mc146818:register:0x0B	5	ok	Lines 1001 and 1003-1004.
+mc146818	mc146818:register:0x0B	6	ok	Lines 1005-1006.
+mc146818	mc146818:register:0x0B	7	ok	Lines 1007-1012 (IRQ damaged as "l~") .
+mc146818	mc146818:register:0x0B	8	ok	Lines 1012-1014.
+mc146818	mc146818:register:0x0B	9	ok	Lines 1015-1017: "(AF) bit in Register C to assert IRQ" readable.
+mc146818	mc146818:register:0x0B	10	unreadable	Line 1018 reads "the three time bytes e~~~~~~&i?hree alarm bytes": the verb "equal" is destroyed and line 1017 "An alarm inte~~@'\$occurs" loses "interrupt", so the sentence is a reconstruction.
+mc146818	mc146818:register:0x0B	11	ok	Lines 1020-1022: "When the AIE bit is a 0, the ... does not initiate an ~Q signal" with the part and IRQ damaged but identifiable.
+mc146818	mc146818:register:0x0B	12	unreadable	Lines 1023-1025: the predicate "enables the update-ended flag ... to assert IRQ" is destroyed ("e', ~7~s the updat%end flag", "a@~,,lf"), so the sentence is a reconstruction.
+mc146818	mc146818:register:0x0B	13	over	Line 1026 reads "SET bit goin~~~~~c~ears the UIE bit": "going high" is not readable there (only "goin"). (no wider quote shows it)
+mc146818	mc146818:register:0x0B	14	ok	Lines 1028-1031.
+mc146818	mc146818:register:0x0B	15	ok	Lines 1031-1033.
+mc146818	mc146818:register:0x0B	16	ok	Lines 1035-1036 and 1039-1040.
+mc146818	mc146818:register:0x0B	17	ok	Lines 1037-1038.
+mc146818	mc146818:register:0x0B	18	ok	Lines 1041-1044.
+mc146818	mc146818:register:0x0B	19	ok	Lines 1045-1047.
+mc146818	mc146818:register:0x0B	20	ok	Lines 1047-1052.
+mc146818	mc146818:register:0x0B	201	ok	cmos.cpp 161 sets PF only inside "if (cmos.regs[0xb] & 0x40)"; 190-193 PIC_ActivateIRQ(8) when acknowledged and regs[0x0c] & 0x70.
+mc146818	mc146818:register:0x0B	202	ok	cmos.cpp 161 PF set only when PIE is set.
+mc146818	mc146818:register:0x0B	203	over	Line 174 shows cmos_checkalarm() called under the AIE test; "that sets AF" is the callee's body. (true around: cmos.cpp:146-149 "cmos.regs[0xc] |= 0x20")
+mc146818	mc146818:register:0x0B	204	ok	cmos.cpp 178 UF set only when UIE (0x10) is set.
+mc146818	mc146818:register:0x0B	205	ok	cmos.cpp 352-363 whole write case: no SQW output call.
+mc146818	mc146818:register:0x0B	206	ok	cmos.cpp 352-363 whole write case: no SQW pin call.
+mc146818	mc146818:register:0x0B	207	ok	cmos.cpp 89-144 whole cmos_tick: no test of register B bit 0 and no hour adjustment.
+mc146818	mc146818:register:0x0B	101	wrong	mc146818.cpp 701-702 clears REG_B_UIE from data when SET goes from 0 to 1 before 707 stores data, so the stored byte is not the byte written; "stores the byte" leaves that out (the other claims, update_irq and no touch of the update timer in 700-709, hold).
+mc146818	mc146818:register:0x0B	102	vs	mc146818.h 117 is a TODO comment; it shows no observable difference from row 20, so this is an absent (with the whole update body cited), not a differs.
+mc146818	mc146818:register:0x0B	agrees mame 2	ok	mc146818.cpp 707 m_data[REG_B] = data.
+mc146818	mc146818:register:0x0B	agrees mame 6	ok	mc146818.cpp 707 stores the SET bit.
+mc146818	mc146818:register:0x0B	agrees mame 16	ok	mc146818.cpp 707 store, 316-319 and 329-332: DM clear converts to or from BCD, set returns binary.
+mc146818	mc146818:register:0x0B	agrees mame 17	ok	mc146818.cpp 707 store of DM (what-the-bit-is-for row, closed on the store).
+mc146818	mc146818:register:0x0B	agrees mame 18	ok	mc146818.cpp 707 store of the 24/12 bit.
+mc146818	mc146818:register:0x0B	agrees mame 19	ok	mc146818.cpp 707 store of DSE.
+mc146818	mc146818:register:0x0B	agrees mame 3	ok	mc146818.cpp 674-676 data = m_data[offset].
+mc146818	mc146818:register:0x0B	agrees mame 13	ok	mc146818.cpp 701-702 SET rising clears UIE from data.
+mc146818	mc146818:register:0x0B	agrees mame 15	agrees-no	Lines 704-705 lower the SQW line when SQWE is cleared while it was set and the state is high; the second half of the row ("SQWE is a read/write bit") is not in the cited lines (the store is at 707).
+mc146818	mc146818:register:0x0B	agrees mame 7	agrees-no	Lines 571-577 and 708 show PF and PIE gating the IRQ; "interrupts come at the rate set by RS3 to RS0" is not in them.
+mc146818	mc146818:register:0x0B	agrees mame 9	ok	mc146818.cpp 572 AF and AIE together assert the IRQ.
+mc146818	mc146818:register:0x0B	agrees mame 12	ok	mc146818.cpp 571 UF and UIE together assert the IRQ.
+mc146818	mc146818:register:0x0B	unfollowed mame 4	ok	Line 136 m_update_timer->adjust(...) is a call into a body not shown.
+mc146818	mc146818:register:0x0B	agrees mame 8	agrees-no	Lines 123-126 set PF whatever PIE is; "a zero in PIE blocks IRQ" is only in update_irq (571-577, 573), which this closure does not cite.
+mc146818	mc146818:register:0x0B	agrees mame 14	agrees-no	Lines 119-120 write the SQW line when SQWE is set; "at the rate in RS3 to RS0" is not in them.
+mc146818	mc146818:register:0x0B	agrees mame 10	ok	mc146818.cpp 220-226 AF set when seconds, minutes and hours match (or are don't care).
+mc146818	mc146818:register:0x0B	agrees dosbox-x 2	ok	cmos.cpp 359 stores the register.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 6	ok	cmos.cpp 359 stores SET.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 17	ok	cmos.cpp 359 stores DM.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 19	ok	cmos.cpp 359 stores DSE.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 18	agrees-no	Line 355 "cmos.ampm = !(val & 0x02)" gives the 24-hour/12-hour selection; the other half of the row ("is a read/write bit") is not in the cited line (the store is at 359).
+mc146818	mc146818:register:0x0B	agrees dosbox-x 16	ok	cmos.cpp 356 bcd = !(val & 0x04): DM set means binary.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 5	ok	cmos.cpp 357 lock from the SET bit and 172-175 ticks and alarm check only when not locked.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 13	ok	cmos.cpp 358 if (cmos.lock) val &= ~0x10.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 3	ok	cmos.cpp 551 return cmos.regs[cmos.reg].
+mc146818	mc146818:register:0x0B	agrees dosbox-x 10	ok	cmos.cpp 147-148 AF set when seconds, minutes and hours equal the alarm bytes.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 11	ok	cmos.cpp 174 the alarm check runs only when AIE is set.
+mc146818	mc146818:register:0x0B	agrees mame 11	ok	mc146818.cpp 571-577 and 708: AF with AIE asserts the IRQ, otherwise 578-581 release it.
+mc146818	mc146818:register:0x0B	agrees dosbox-x 4	ok	cmos.cpp 172-175 cmos_tick() runs when not locked.

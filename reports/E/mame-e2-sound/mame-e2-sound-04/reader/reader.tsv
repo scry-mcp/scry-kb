@@ -1,0 +1,44 @@
+c6280	c6280:register:0x00:write	1	ok	181-187 give the 00 layout and channels 000-101; 232 stores data & 0x07
+c6280	c6280:register:0x00:write	2	ok	232 m_select = data & 0x07 stores the three low bits in the selector
+c6280	c6280:register:0x00:write	3	ok	232 stores three bits so 6 and 7 too; 224 indexes m_channel[m_select]; h49 has eight entries; 63 loops ch < 6
+c6280	c6280:register:0x00:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x01:write	1	ok	189-190 give 01 xxxx left and xxxx right; 236 stores the byte in m_balance
+c6280	c6280:register:0x01:write	2	over	57-58 read the two nibbles but show neither that the reader is the stream nor that they are its outputs; those are 45 and 75-79,168-169 (true around: c6280.cpp:45,75-79)
+c6280	c6280:register:0x01:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x02:write	1	over	192 and 240 give the low eight bits and the retained 0x0f00, but not whose channel; chan is the selected one only at 224 (true around: c6280.cpp:224)
+c6280	c6280:register:0x02:write	2	ok	240 keeps 0x0f00 and replaces the low eight bits with data
+c6280	c6280:register:0x02:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x03:write	1	ok	194 gives the high four bits; 244 shifts data into 0x0f00
+c6280	c6280:register:0x03:write	2	ok	244 keeps 0x00ff and puts data bits 0-3 at 8-11
+c6280	c6280:register:0x03:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x04:write	1	ok	196-202 label bit 7 enable, bit 6 direct D/A and bits 0-4 volume; 258 stores the byte
+c6280	c6280:register:0x04:write	2	ok	258 stores chan.control; 261-262 put bit 7 into m_enabled at m_select
+c6280	c6280:register:0x04:write	3	over	252 zeroes chan.index, which is the waveform's index only at 155-160 (true around: c6280.cpp:155-160)
+c6280	c6280:register:0x04:write	4	over	256 loads chan.tick with the frequency; that tick is a counter is only 156-160 (true around: c6280.cpp:156-160)
+c6280	c6280:register:0x04:write	5	ok	271 switches on chan.control & 0x40, 261-262 on bit 7, and 196-202 pair bits 7-6 in four modes
+c6280	c6280:register:0x04:write	6	over	63 and 66 show the six-channel loop and the enable gate, not that a channel sounds nor that the routine is the renderer (true around: c6280.cpp:45,98-105)
+c6280	c6280:register:0x04:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x05:write	1	ok	204-205 give 05 xxxx left and xxxx right; 266 stores in chan.balance
+c6280	c6280:register:0x05:write	2	over	266 stores in chan.balance; the binding to the selected channel is 224 (true around: c6280.cpp:224)
+c6280	c6280:register:0x05:write	3	over	70-71 take the two nibbles, but high as left and low as right is 75-79 and 168-169, and the reader being the stream is 45 (true around: c6280.cpp:45,75-79)
+c6280	c6280:register:0x05:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x06:write	1	ok	207 gives ---xxxxx; 271-280 send data & 0x1f to the waveform or to chan.dda
+c6280	c6280:register:0x06:write	2	ok	271-277 store data & 0x1f at chan.waveform[chan.index & 0x1f]
+c6280	c6280:register:0x06:write	3	ok	273 names the Waveform case; 275 tests the off state and its comment says so; 276 advances chan.index
+c6280	c6280:register:0x06:write	4	over	279-281 show case 0x40 and chan.dda, not that the switch tests chan.control (true around: c6280.cpp:271)
+c6280	c6280:register:0x06:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x07:write	1	ok	209-210 give bit 7 noise enable and bits 0-4 the frequency; 85 gates channels >= 4
+c6280	c6280:register:0x07:write	2	over	88 and 93 invert and shift, but the routine that reads is sound_stream_update at 45 (true around: c6280.cpp:45)
+c6280	c6280:register:0x07:write	3	over	287 stores in chan.noise_control; the binding to the selected channel is 224 (true around: c6280.cpp:224)
+c6280	c6280:register:0x07:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x08:write	1	ok	212 gives 08 xxxxxxxx; 291 stores the byte in m_lfo_frequency
+c6280	c6280:register:0x08:write	2	ok	291 m_lfo_frequency = data
+c6280	c6280:register:0x08:write	3	over	116,120,129 give lfo_step * m_lfo_frequency into tick; that lfo_srcchan is channel 1 and that the LFO slows is 114,126-131 (true around: c6280.cpp:114,126-131)
+c6280	c6280:register:0x08:write	4	ok	126-131: with m_lfo_frequency zero the reload and the index step run every sample
+c6280	c6280:register:0x08:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under
+c6280	c6280:register:0x09:write	1	ok	214-219 give bit 7 reset and bits 0-1 the four modes; 295 stores the byte
+c6280	c6280:register:0x09:write	2	ok	295 m_lfo_control = data
+c6280	c6280:register:0x09:write	3	over	101 is the DDA else-if; the waveform branch starts at 107 and the bit-7 test is 118, neither quoted; 132 gives the 0,2,4 shift (true around: c6280.cpp:107-118)
+c6280	c6280:register:0x09:write	4	over	109-122 reset and reload, but lfo_srcchan is channel 1 at 114, tick is a counter at 126-127 and the routine is 45 (true around: c6280.cpp:45,114,126-127)
+c6280	c6280:register:0x09:write	5	ok	144's comment and 146-148 play channel 1's own waveform
+c6280	c6280:register:0x09:write	closed key 229	ok	229 switch (offset & 0x0f) is the offset decode the cases sit under

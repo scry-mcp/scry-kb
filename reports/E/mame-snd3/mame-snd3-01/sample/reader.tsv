@@ -1,0 +1,179 @@
+ym2608	ym2608:register:0x00..0x05	1	ok	996-997: SSG registers differ from FM part and read/write is possible
+ym2608	ym2608:register:0x00..0x05	2	ok	1000-1001: three 1:1 duty rectangular waves at once
+ym2608	ym2608:register:0x00..0x05	3	ok	1005-1007: ftone = phiM/(64*TP), TP 12-bit
+ym2608	ym2608:register:0x00..0x05	4	ok	1002-1003,1008,1010-1014: fine tune $00/$02/$04, 8-bit part of 12
+ym2608	ym2608:register:0x00..0x05	5	ok	1002-1003,1009,1010-1014: coarse tune $01/$03/$05, 4-bit part
+ym2608	ym2608:register:0x00..0x05	6	ok	1015-1017: TP 4095..1, ftone phiM/262080..phiM/64
+ym2608	ym2608:register:0x00..0x05	agrees mame 1	ok	opn.cpp 1056-1060 m_address<0x10 -> m_ssg.read; ssg.cpp 250 return m_regs.read; ssg.h 119 returns m_regdata[index]
+ym2608	ym2608:register:0x00..0x05	agrees mame 4	ok	ssg.h 120 stores m_regdata; ssg.h 137 ch_tone_period low 8 bits from m_regdata[0x00+2*choffs]
+ym2608	ym2608:register:0x00..0x05	agrees mame 5	ok	ssg.h 137 bitfield(m_regdata[0x01+2*choffs],0,4)<<8 (full line read in source)
+ym2608	ym2608:register:0x06	1	ok	1019-1020: pseudo-random noise generator, frequency set by noise generator control
+ym2608	ym2608:register:0x06	2	ok	1021-1023: fnoise = phiM/(64*NP), NP 5-bit
+ym2608	ym2608:register:0x06	3	ok	1024-1026: Noise Period $06
+ym2608	ym2608:register:0x06	agrees mame 3	ok	ssg.h 120 store; ssg.h 123 noise_period bitfield(m_regdata[0x06],0,5)
+ym2608	ym2608:register:0x07	1	ok	1028-1029: controls tone/noise on/off per channel and I/O mode of two ports
+ym2608	ym2608:register:0x07	5	ok	1030-1033: IN/OUT IOB IOA, !NOISE C B A, !TONE C B A
+ym2608	ym2608:register:0x07	2	ok	1034-1035 garbled 'output by input and 1 in 0'; row keeps the hedge 'suggests'
+ym2608	ym2608:register:0x07	3	ok	1032-1033,1036-1037: D5-D3 noise output channel, outputs by 0
+ym2608	ym2608:register:0x07	4	ok	1032-1033,1038-1039: D2-D0 tone on/off, outputs by 0
+ym2608	ym2608:register:0x07	agrees mame 1	ok	ssg.cpp 266 / ssg.h 120 store of $07 (row about what bits are for, closed on the store)
+ym2608	ym2608:register:0x07	agrees mame 2	ok	ssg.h 124-125 io_b_out bit 7, io_a_out bit 6: 1 = out
+ym2608	ym2608:register:0x07	agrees mame 3	ok	ssg.h 135 bit 3+choffs; ssg.cpp 204,211-212 enable_n=0 lets noise state gate volume
+ym2608	ym2608:register:0x07	agrees mame 4	ok	ssg.h 136 bit 0+choffs; ssg.cpp 207,211-212 enable_n=0 lets tone state gate volume
+ym2608	ym2608:register:0x08..0x0A	1	ok	1041,1044-1046: output level of A, B, C; $08-$0A M/Level
+ym2608	ym2608:register:0x08..0x0A	2	ok	1041-1043: fixed level mode or envelope level mode with time change
+ym2608	ym2608:register:0x08..0x0A	3	ok	1047-1050: D4 0 fixed by D3-D0, 1 follows envelope generator
+ym2608	ym2608:register:0x08..0x0A	4	ok	1051-1053: D3-D0 level, max by all 1, don't care when D4=1
+ym2608	ym2608:register:0x08..0x0A	5	ok	1054-1058: weights 16 8 4 2 1 (139 = 1 + page 39), L5-L1, utmost 31, garbled
+ym2608	ym2608:register:0x08..0x0A	6	ok	1085-1090: 5-bit log DAC, 16 steps from upper 4 bits fixed, 31 steps envelope (0 and 1 same)
+ym2608	ym2608:register:0x08..0x0A	agrees mame 1	ok	ssg.cpp 266 / ssg.h 120 store of $08-$0A
+ym2608	ym2608:register:0x08..0x0A	agrees mame 3	ok	ssg.h 138-139 bit 4 / bits 0-3; ssg.cpp 215-216 envelope_volume when bit 4, 222 amplitude otherwise
+ym2608	ym2608:register:0x08..0x0A	agrees mame 4	agrees-no	does part: 222-224 map 15 to volume index 31 and the envelope arm ignores D3-D0, but no cited line shows index 31 is the maximum level; that is the s_amplitudes lookup at ssg.cpp 227 and its table ending 16382 (ssg.cpp ~176-182)
+ym2608	ym2608:register:0x0B	1	ok	1060-1062: envelope level mode follows envelope shape; cycle and repetition set in following registers
+ym2608	ym2608:register:0x0B	2	ok	1063: Fine Tune $0B
+ym2608	ym2608:register:0x0B	3	ok	1067-1071: fEG = phiM/(1024*EP), EP from $0C and $0B (OCR $OB/$OC)
+ym2608	ym2608:register:0x0B	4	ok	1072: tEG = 1/fEG
+ym2608	ym2608:register:0x0B	agrees mame 2	ok	ssg.h 126 envelope_period low byte m_regdata[0x0b]
+ym2608	ym2608:register:0x0C	1	ok	1065-1066: $0C,$0B Coarse Tune Fine Tune
+ym2608	ym2608:register:0x0C	2	ok	1064: Coarse Tune $0C
+ym2608	ym2608:register:0x0C	agrees mame 2	ok	ssg.h 126 m_regdata[0x0c] << 8
+ym2608	ym2608:register:0x0D	1	ok	1073-1076,1078: C ATT ALT HLD in D3-D0, eight envelopes
+ym2608	ym2608:register:0x0D	2	ok	1075-1076: each waveform equal to FM part SSG-EG, page 31
+ym2608	ym2608:register:0x0D	101	ok	ssg.cpp 269-270 regnum 0x0d sets m_envelope_state = 0; region 1073-1078 says nothing of a reset on write
+ym2608	ym2608:register:0x0D	agrees mame 1	ok	ssg.h 127-130 continue/attack/alternate/hold = bits 3,2,1,0 of m_regdata[0x0d]
+ym2608	ym2608:register:0x0E..0x0F	1	ok	1092-1093: two general-purpose I/O ports, extension port CPU/external system
+ym2608	ym2608:register:0x0E..0x0F	2	ok	1094-1096: storage of I/O data; output: written from CPU
+ym2608	ym2608:register:0x0E..0x0F	3	ok	1096-1097: input: data from external system is set
+ym2608	ym2608:register:0x0E..0x0F	4	ok	1094 vs 1099-1100: table labels $0D/$0E against heading $0E/$0F
+ym2608	ym2608:register:0x0E..0x0F	5	ok	1102-1103: set I/O with D7, D6 of $07 ahead of read/write of $0E/$0F
+ym2608	ym2608:register:0x0E..0x0F	6	ok	1104-1107: output kept until updated, except initial clear or change to input
+ym2608	ym2608:register:0x0E..0x0F	7	ok	1108-1109: at !IC the I/O port becomes input mode
+ym2608	ym2608:register:0x0E..0x0F	8	ok	1110-1111: do not apply input voltage in output mode
+ym2608	ym2608:register:0x0E..0x0F	101	ok	ssg.cpp 268-276: post-store cases are 0x0d, 0x0e/0x0f with io_*_out; none for 0x07
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 2	ok	ssg.cpp 266 store; 273-276 external_write when io_*_out; ymfm_mame.h 129-133 m_io_write; ymopn.cpp 132-137 passes IO to parent
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 3	ok	ssg.cpp 244-247 external_read when !io_*_out; ymfm_mame.h 124 m_io_read
+ym2608	ym2608:register:0x0E..0x0F	agrees mame 7	ok	opn.cpp 997 m_ssg.reset; ssg.cpp 93 m_regs.reset; 46 fill 0, so io_*_out bits 0 = input
+ym2608	ym2608:register:0x10	1	ok	1113-1121: ADPCM rhythm, six basic drum tones, six at once, individual level
+ym2608	ym2608:register:0x10	2	ok	1122-1124: control registers $10-$1D, accessed when A1 is 0
+ym2608	ym2608:register:0x10	3	ok	1127,1132-1133: on/off by event method; DM and RIM..BD in the $10 table
+ym2608	ym2608:register:0x10	4	ok	1128-1130,1134: DM 1 compulsorily dumped (muffle), 0 key on
+ym2608	ym2608:register:0x10	5	ok	1133,1135: RIM TOM HH TOP SD BD over D5-D0
+ym2608	ym2608:register:0x10	6	ok	1128-1129: attenuates naturally by the envelope of each rhythm
+ym2608	ym2608:register:0x10	7	ok	1130-1131: relapse or dump under attenuation done at the timing of a new event
+ym2608	ym2608:register:0x10	agrees mame 3	ok	adpcm.cpp 343 store; 346-349 regnum 0 keyonoff per set bit with ~D7
+ym2608	ym2608:register:0x10	agrees mame 4	agrees-no	does part: 349 keyonoff(~D7) and 125-132 restart on key on, but 'forcing them silent' is not in the cited lines: m_playing=0 silences only in adpcm.cpp 154-157 (clock: if (m_playing == 0) { m_accumulator = 0; return false; })
+ym2608	ym2608:register:0x10	agrees mame 5	ok	348 bit chnum -> channel chnum; opn.cpp 1002-1007 channel 0 bass drum .. 5 rim shot
+ym2608	ym2608:register:0x10	agrees mame 7	ok	349 keyonoff at the write; 125-132 sets m_playing and restarts the sample at once
+ym2608	ym2608:register:0x11	1	ok	1136-1137: RTL $11, integrated volume of rhythm part
+ym2608	ym2608:register:0x11	6	ok	1137-1138: -47.25..0 dB in 64 steps, 0.75 dB
+ym2608	ym2608:register:0x11	2	ok	1139-1140: $11 / / RTL
+ym2608	ym2608:register:0x11	3	ok	1141 -47.5db against 1137 -47.25; the row says both
+ym2608	ym2608:register:0x11	4	ok	1142: all 1, 0db
+ym2608	ym2608:register:0x11	5	ok	1145-1148: 24 12 6 3 1.5 0.75 (0.7542 = 0.75 + page 42)
+ym2608	ym2608:register:0x11	101	ok	adpcm.cpp 226 RTL^0x3f = 63 at RTL 0; 229-230 vol>=63 returns; 242-245 the adds it skips
+ym2608	ym2608:register:0x11	agrees mame 1	ok	adpcm.cpp 343 / adpcm.h 94 store; adpcm.h 99 total_level from m_regdata[0x01]
+ym2608	ym2608:register:0x11	agrees mame 2	ok	adpcm.h 99 bitfield(m_regdata[0x01],0,6)
+ym2608	ym2608:register:0x11	agrees mame 4	ok	226 RTL 0x3F ^ 0x3f adds 0 to vol; 234-239 gain from vol
+ym2608	ym2608:register:0x12	1	ok	1143-1144: register for the test of OPNA
+ym2608	ym2608:register:0x12	3	ok	1143-1144
+ym2608	ym2608:register:0x12	2	ok	1144: initial value all 0
+ym2608	ym2608:register:0x12	agrees mame 3	ok	opn.cpp 1186-1190 -> adpcm.cpp 343 store (write closed on the store)
+ym2608	ym2608:register:0x12	agrees mame 2	ok	opn.cpp 998 m_adpcm_a.reset; adpcm.cpp 274 m_regs.reset; 46 fill 0
+ym2608	ym2608:register:0x18..0x1D	1	ok	1150-1151: output channel and level, -23.25..0 dB, 32 steps, 0.75 dB
+ym2608	ym2608:register:0x18..0x1D	2	ok	1152-1153: L R / IL
+ym2608	ym2608:register:0x18..0x1D	3	ok	1154-1157: 12 6 3 1.5 0.75 for D4-D0
+ym2608	ym2608:register:0x18..0x1D	4	ok	1158: D7 1 outputs to LCH
+ym2608	ym2608:register:0x18..0x1D	5	ok	1159: D6 1 outputs to RCH
+ym2608	ym2608:register:0x18..0x1D	6	ok	1160: all 0, -23.25db
+ym2608	ym2608:register:0x18..0x1D	7	ok	1161: all 1, 0db
+ym2608	ym2608:register:0x18..0x1D	8	ok	1162-1168: $18 BD .. $1D RYM
+ym2608	ym2608:register:0x18..0x1D	101	ok	226,234-235: vol 31 -> mul 8, shift 8 = 8/256; vol 0 -> 15/32; ratio 1/15 = -23.5 dB
+ym2608	ym2608:register:0x18..0x1D	102	ok	adpcm.cpp 48-51 m_regdata[0x08..0x0d]=0xdf (D7 D6 on, IL 0x1F); opn.cpp 1189 &0x0f maps $18-$1D there; region 1149-1168 says nothing of an initial value
+ym2608	ym2608:register:0x18..0x1D	agrees mame 2	ok	adpcm.cpp 343 store; adpcm.h 103-105 bit 7, bit 6, bits 0-4
+ym2608	ym2608:register:0x18..0x1D	agrees mame 4	ok	adpcm.h 103 bit 7; adpcm.cpp 242-243 adds to output 0 when set
+ym2608	ym2608:register:0x18..0x1D	agrees mame 5	ok	adpcm.h 104 bit 6; adpcm.cpp 244-245 adds to output 1 when set
+ym2608	ym2608:register:0x18..0x1D	agrees mame 7	ok	adpcm.h 105; 226 IL 0x1F ^ 0x1f adds 0 attenuation
+ym2608	ym2608:register:0x18..0x1D	agrees mame 8	ok	opn.cpp 1189 $18+n -> regs 0x08+n = channel n; opn.cpp 1002-1007 channel 0 bass drum .. 5 rim shot
+ym2608	ym2608:register:0x21	1	ok	468-469: Test $21, register for the OPNA test
+ym2608	ym2608:register:0x21	2	ok	469: not used in the user application
+ym2608	ym2608:register:0x21	agrees mame 1	ok	opn.cpp 1197-1201 -> fm.ipp 1417 -> opn.cpp 173 store
+ym2608	ym2608:register:0x22	1	ok	881-885: LFO modulates operators for a periodic change; OPNA's by the sine wave
+ym2608	ym2608:register:0x22	2	ok	471-472: sine LFO enabled in hardware by the function added to OPN (YM2203)
+ym2608	ym2608:register:0x22	3	ok	470,886-889: on/off and speed of LFO
+ym2608	ym2608:register:0x22	4	ok	890: D3 LFO on at 1
+ym2608	ym2608:register:0x22	5	ok	891: D2-D0 LFO speed
+ym2608	ym2608:register:0x22	agrees mame 3	ok	opn.cpp 173 store of $22
+ym2608	ym2608:register:0x22	agrees mame 4	ok	opn.h 194 lfo_enable = byte(0x22,3,1) on OPNA
+ym2608	ym2608:register:0x22	agrees mame 5	ok	opn.h 195 lfo_rate = byte(0x22,0,3) on OPNA
+ym2608	ym2608:register:0x24	1	ok	937-938: two presettable timers and flags to start, stop, control
+ym2608	ym2608:register:0x24	6	ok	938-940: flag D1/D0 of status 0 and 1 set, IRQ to CPU
+ym2608	ym2608:register:0x24	2	ok	941-943: 9 us at 8 MHz, 10 bits of $24 and $25
+ym2608	ym2608:register:0x24	3	ok	944-945: $24 P9..P2
+ym2608	ym2608:register:0x24	4	ok	947-949: tA = 72*(1024-NA)/phiM, NA 0-1023
+ym2608	ym2608:register:0x24	5	ok	950-952: max 9216 us, min 9 us at 8 MHz
+ym2608	ym2608:register:0x24	agrees mame 3	ok	opn.h 196 word(0x24,0,8,0x25,0,2); 244 first byte << count2 (2): $24 is the high 8 bits
+ym2608	ym2608:register:0x25	1	ok	946: $25 P1 P0
+ym2608	ym2608:register:0x25	2	ok	946: D7-D2 marked /
+ym2608	ym2608:register:0x25	agrees mame 1	ok	opn.h 196, 244: byte(0x25,0,2) is the low 2 bits
+ym2608	ym2608:register:0x26	1	ok	954-955: 144 us at 8 MHz, 8 bits of $26
+ym2608	ym2608:register:0x26	2	ok	956-957: $26 P7..P0
+ym2608	ym2608:register:0x26	3	ok	958-960: tB = 1152*(256-NB)/phiM, NB 0-255
+ym2608	ym2608:register:0x26	agrees mame 2	ok	opn.cpp 173 store; opn.h 197 timer_b_value = byte(0x26,0,8)
+ym2608	ym2608:register:0x27	1	ok	962: timers controlled by $27
+ym2608	ym2608:register:0x27	2	ok	963-965: MODE RESET ENABLE LOAD, B A
+ym2608	ym2608:register:0x27	3	ok	963-968: D1,D0 start (1) and stop (0)
+ym2608	ym2608:register:0x27	4	ok	969: D3,D2 control timer flags of status 0 and 1
+ym2608	ym2608:register:0x27	11	ok	970-971: at 1 the flag stands at the counter overflow
+ym2608	ym2608:register:0x27	13	ok	971-972: flag generates interrupt signal (LOW) on !IRQ
+ym2608	ym2608:register:0x27	12	ok	973-974: at 0 the flag is not changed on overflow
+ym2608	ym2608:register:0x27	5	ok	975-976: D5,D4 at 1 reset the timer flags
+ym2608	ym2608:register:0x27	6	ok	976-977: this bit is cleared to 0 at the same time
+ym2608	ym2608:register:0x27	7	ok	979-983,991: CH3 mode normal, CSM, effect sound; 987-990 codes garbled
+ym2608	ym2608:register:0x27	8	ok	982: 0 0 normal, pronounces as other CH
+ym2608	ym2608:register:0x27	9	ok	983-986: CSM, F-Number per four slots, key on/off with timer A
+ym2608	ym2608:register:0x27	10	ok	991-993: effect sound, separate F-Number per slot as CSM
+ym2608	ym2608:register:0x27	101	ok	fm.ipp 1567 stores data as written; rest of engine_mode_write (1559-1590, read in source) never clears D5/D4 in the register
+ym2608	ym2608:register:0x27	102	ok	fm.ipp 1540 irq_state needs m_status & m_irq_mask & ~status_mask; 1549-1550 signals; ymfm_mame.h 97-100 drives the line
+ym2608	ym2608:register:0x27	agrees mame 2	ok	fm.ipp 1405-1408 sync mode write; ymfm_mame.h 64,147; fm.ipp 1567; opn.cpp 173 store
+ym2608	ym2608:register:0x27	agrees mame 3	ok	opn.h 204-205 bits 1,0; fm.ipp 1587-1588; 1477-1487 starts, 1491-1494 stops
+ym2608	ym2608:register:0x27	agrees mame 4	agrees-no	does part: opn.h 202-203 only decode bits 3 and 2 (enable_timer_b/a); no cited line shows them controlling a flag; the control is fm.ipp 1510-1513 in engine_timer_expired
+ym2608	ym2608:register:0x27	agrees mame 11	ok	fm.ipp 1510-1513 (engine_timer_expired) sets STATUS_TIMERA/B when enabled; fm.h 385-387 ORs it into m_status
+ym2608	ym2608:register:0x27	agrees mame 12	ok	fm.ipp 1510-1513 set only under enable; rest of engine_timer_expired (1504-1526, read in source) stores no status
+ym2608	ym2608:register:0x27	agrees mame 5	ok	opn.h 200-201 bits 5,4; fm.ipp 1577-1582 set_reset_status(0, mask)
+ym2608	ym2608:register:0x27	agrees mame 7	ok	opn.cpp 173 store; opn.h 198-199 csm and multi_freq decode D7-D6
+ym2608	ym2608:register:0x27	agrees mame 8	ok	opn.cpp 283 channel block_freq; 287-295 per-slot only under multi_freq, which is 0 at D7D6=00
+ym2608	ym2608:register:0x27	agrees mame 9	agrees-no	does otherwise: the row's own line 983 gives CSM as D7 D6 = 0 1, but opn.h 198 csm() is byte(0x27,6,2) == 2 (D7=1, D6=0); at 0 1 MAME takes multi_freq (287) but no timer-A key-on (fm.ipp 1516); a differs note is owed
+ym2608	ym2608:register:0x27	agrees mame 10	ok	opn.h 199 multi_freq for any nonzero mode; opn.cpp 287-295 per-slot block_freq on channel 3
+ym2608	ym2608:register:0x28	1	ok	476-477,479-484: key assign by channel specification and on/off of slots
+ym2608	ym2608:register:0x28	2	ok	481-484: D4..D7 slot 1..4 on/off
+ym2608	ym2608:register:0x28	3	ok	481-486: 000..010 ch 1-3, 100..110 ch 4-6
+ym2608	ym2608:register:0x28	4	ok	477-478: SCH 0, channel 4-6 'not good at assign'
+ym2608	ym2608:register:0x28	5	ok	477
+ym2608	ym2608:register:0x28	101	ok	opn.cpp 176-185: +3 when D2 on OPNA, no SCH test in the decode (the SCH channel mask lives at opn.cpp 1394-1395, which the sentence does not deny)
+ym2608	ym2608:register:0x28	agrees mame 1	ok	opn.cpp 176-185 channel and opmask; fm.ipp 1417-1423 keyonoff of that channel; 842-844, 521 per-operator key state
+ym2608	ym2608:register:0x28	agrees mame 2	agrees-no	does part: opn.cpp 183 bits 4-7 and fm.ipp 842-844 bit n -> m_op[n], but no cited line shows m_op[0..3] are slots 1..4; that is the operator map, opn.cpp 104-107 (ch 0: 0,6,3,9) with fm.ipp 1459-1463
+ym2608	ym2608:register:0x28	agrees mame 3	ok	opn.cpp 178-182: bits 0-1, 3 refused, +3 for D2 on OPNA
+ym2608	ym2608:register:0x29	1	ok	488-499: $29 SCH, EN ZERO BRDY EOS TB TA
+ym2608	ym2608:register:0x29	2	ok	500-502: SCH 0 three channels OPN mode, 1 six OPNA mode
+ym2608	ym2608:register:0x29	3	ok	503-504: set value 0 after initial clear
+ym2608	ym2608:register:0x29	4	ok	504-505: make this bit 1 first for six sounds
+ym2608	ym2608:register:0x29	5	ok	506-508: each bit 1, !IRQ low with the status flag
+ym2608	ym2608:register:0x29	6	ok	509: default of D4-D0 is 1
+ym2608	ym2608:register:0x29	101	wrong	D7 does set the channel count: opn.cpp 1394-1395 'top bit of the IRQ enable flags controls 3-channel vs 6-channel mode / uint32_t fmmask = bitfield(m_irq_enable, 7) ? 0x3f : 0x07;' reads the byte the branch stored; MAME does row 2, so no absent note
+ym2608	ym2608:register:0x29	102	vs	subject (which of D4-D0 can raise the IRQ, and their default) is spoken of by rows 5 and 6 (506-509); a differs naming row 5 or 6, not extra; lines 1012, 1195 themselves say it
+ym2608	ym2608:register:0x29	agrees mame 1	ok	opn.cpp 1191-1196 stores the byte in m_irq_enable, low five bits to the IRQ mask
+ym2608	ym2608:register:0x29	agrees mame 3	ok	opn.cpp 1011 m_irq_enable = 0x1f in reset: D7 = 0
+ym2608	ym2608:register:0x29	agrees mame 5	ok	opn.cpp 1195 mask; fm.h 393; fm.ipp 1540-1550 IRQ when status & mask, signalled
+ym2608	ym2608:register:0x29	agrees mame 6	ok	opn.cpp 1011 m_irq_enable = 0x1f
+ym2608	ym2608:register:0x2D	1	ok	511-512,531: dividing value of FM and SSG internal clock, phiINT = phiM/n
+ym2608	ym2608:register:0x2D	2	ok	510,512-513: only these registers write the address data and prescaler is set
+ym2608	ym2608:register:0x2D	3	ok	519,522,525,528: $2D 1/6 1/4 8MHz
+ym2608	ym2608:register:0x2D	4	ok	513: default FM 1/6, SSG 1/4
+ym2608	ym2608:register:0x2D	5	ok	532: effective only to FM and SSG
+ym2608	ym2608:register:0x2D	6	ok	533-535: use the default when accessing all parts; rhythm/ADPCM specified at 8 MHz
+ym2608	ym2608:register:0x2D	101	ok	opn.cpp 1161-1162, 1338-1339, 1360 MED branch, 1365 case 6 configure(4,3); fm.h 399
+ym2608	ym2608:register:0x2D	102	ok	opn.cpp 985 (ym2608 ctor) with fm.ipp 1184, opn.h 122; reset 993-1014 has no prescale (fm reset sets no m_clock_prescale either, read in source)
+ym2608	ym2608:register:0x2D	agrees mame 2	ok	opn.cpp 1154-1162: address write alone sets the prescale for 0x2d-0x2f
+ym2608	ym2608:register:0x2E	1	ok	520,523,526: $2D,$2E 1/3 1/2
+ym2608	ym2608:register:0x2E	2	ok	529: 4MHz
+ym2608	ym2608:register:0x2E	101	ok	opn.cpp 1163-1164 only when prescale is 6; 1338-1339; 1360 MED; 1366 case 3 configure(2,3)

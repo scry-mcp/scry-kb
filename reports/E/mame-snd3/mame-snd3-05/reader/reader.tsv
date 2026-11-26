@@ -1,0 +1,115 @@
+ym2610	ym2610:register:0x70..0x7F	1	ok	datasheet 754-756 shows 71~7E with cell SR, Sustain Rate
+ym2610	ym2610:register:0x70..0x7F	2	ok	line 755 draws a filled part then SR
+ym2610	ym2610:register:0x70..0x7F	agrees mame 1	ok	store at opn.cpp 173 plus op_sustain_rate byte(0x70,0,5) at opn.h 228
+ym2610	ym2610:register:0x80..0x8F	1	ok	datasheet 757-759 shows 81~8E with SL and RR, Sustain Level/Release Rate
+ym2610	ym2610:register:0x80..0x8F	2	ok	line 758 draws SL then RR
+ym2610	ym2610:register:0x80..0x8F	agrees mame 1	ok	store at 173 plus opn.h 229-230 SL byte(0x80,4,4), RR byte(0x80,0,4)
+ym2610	ym2610:register:0x90..0x9F	1	ok	datasheet 760-762 shows 91~9E SSG-EG, SSG-Type Envelop Control
+ym2610	ym2610:register:0x90..0x9F	2	ok	line 761 draws a filled part then SSG-EG
+ym2610	ym2610:register:0x90..0x9F	agrees mame 1	ok	store at 173 plus opn.h 231-232 enable bit 3 and mode bits 0-2
+ym2610	ym2610:register:0xA0..0xA3	1	ok	datasheet 763-765 shows A1,A2 F-Num 1 and comment F-Numbers/Block
+ym2610	ym2610:register:0xA0..0xA3	2	over	"across the full width of the table": line 764 alone shows one cell, the table width is shown only by the header line (true around: YM2610.raw.txt 604-617 and 622)
+ym2610	ym2610:register:0xA0..0xA3	3	over	no quoted line shows the latching by a write to 0xA4..0xA6 (only 152 and 162 are quoted) nor that the copy happens only for the low half (true around: ymfm_opn.cpp:147-165)
+ym2610	ym2610:register:0xA0..0xA3	4	ok	opn.cpp 149-150: if low two bits == 3 then return false before any store
+ym2610	ym2610:register:0xA0..0xA3	agrees mame 1	ok	store at 161 plus ch_block_freq word(0xa4,0,6,0xa0,0,8) at opn.h 209 reads 0xA0 as the low 8 bits
+ym2610	ym2610:register:0xA4..0xA7	1	ok	datasheet 766-768 shows A5,A6 Block and F-Num 2 with filled left part
+ym2610	ym2610:register:0xA4..0xA7	2	ok	line 767 draws a filled part, Block, F-Num 2
+ym2610	ym2610:register:0xA4..0xA7	3	over	"copies them only when 0xA0..0xA2 is next written": line 162 is quoted without the else at 159-160 that makes it conditional (true around: ymfm_opn.cpp:154-163); latch of low six bits is shown at 154-156
+ym2610	ym2610:register:0xA8..0xAB	1	ok	datasheet 769-771 shows A9,AA 2CH*F-Num 1 and comment 2 CH - 2 Slot
+ym2610	ym2610:register:0xA8..0xAB	2	over	"across the full width of the table": line 770 alone does not show the table width (true around: YM2610.raw.txt 604-617 and 622)
+ym2610	ym2610:register:0xA8..0xAB	3	ok	opn.h 199 multi_freq, opn.cpp 287 choffs==2, 293-294 opoffs==6 uses multi_block_freq(0) which reads 0xa8 and 0xac
+ym2610	ym2610:register:0xA8..0xAB	agrees mame 1	ok	store at 161 plus multi_block_freq(1) and (2) at opn.cpp 290 and 292 read 0xA9 and 0xAA as the low byte
+ym2610	ym2610:register:0xAC..0xAF	1	ok	datasheet 772-774 shows AD,AE 2CH*Block and 2CH*F-Num2 with comment F-Numbers/Block
+ym2610	ym2610:register:0xAC..0xAF	2	ok	line 773 draws a filled part, 2CH*Block, 2CH*F-Num2
+ym2610	ym2610:register:0xAC..0xAF	3	over	"applies them only when 0xA0..0xA2 or 0xA8..0xAA is next written": the else branch that makes the copy conditional is not quoted (true around: ymfm_opn.cpp:154-163)
+ym2610	ym2610:register:0xB0..0xB3	1	ok	datasheet 775-777 shows B1,B2 FB and Connect, Self Feedback/Connection
+ym2610	ym2610:register:0xB0..0xB3	2	ok	line 776 draws a filled part, FB, Connect
+ym2610	ym2610:register:0xB0..0xB3	agrees mame 1	ok	store at 173 plus feedback byte(0xb0,3,3) and algorithm byte(0xb0,0,3) at opn.h 210-211
+ym2610	ym2610:register:0xB4..0xB7	1	ok	datasheet 778-780 shows B5,B6 L R AMS PMS and comment LR SEL./AM,PM SENS
+ym2610	ym2610:register:0xB4..0xB7	2	ok	line 779 draws L, R, AMS, a filled part, PMS
+ym2610	ym2610:register:0xB4..0xB7	3	ok	lines 1211-1218: D7 L, D6 R, AMS under D5-D4, PMS under D2-D0
+ym2610	ym2610:register:0xB4..0xB7	4	ok	line 1217 draws D3 as ======
+ym2610	ym2610:register:0xB4..0xB7	5	ok	lines 1221-1222 say PMS and AMS control phase and amplitude modulation, based on table below
+ym2610	ym2610:register:0xB4..0xB7	6	ok	line 1223 L,R: Specify Left/Right channel output
+ym2610	ym2610:register:0xB4..0xB7	7	ok	lines 1227-1230 PMS 0..7 give 0, +-3.4, 6.7, 10, 14, 20, 40, 80 cents
+ym2610	ym2610:register:0xB4..0xB7	8	ok	lines 1235-1238 AMS 0..3 give 0, 1.44, 5.9, 11.8 dB
+ym2610	ym2610:register:0xB4..0xB7	9	over	"which the YM2610 uses": opn.h 650 is the same text in ym2608 (499), ymf288 (574) and ym2612 (733), so it does not identify the YM2610; the IsOpnA condition at opn.cpp 65 is not quoted (true around: ymfm_opn.cpp:60-69, ymfm_opn.h:645-650)
+ym2610	ym2610:register:0xB4..0xB7	10	ok	opn.cpp 256-258 shifts [7,3,1,0] from (1<<(sens^3))-1, 267 (lfo_am<<1)>>shift, comment 260-263 asks about 4.9 dB vs 11.8
+ym2610	ym2610:register:0xB4..0xB7	agrees mame 1	agrees-no	row names L and R; the lines show bits 7 and 6 as ch_output_0 and ch_output_1 feeding output.data[0] and [1] (fm.h 319-322), no line says left or right (no "left" or "right" in ymfm_opn.h, ymfm_fm.h)
+ym2610	ym2610:register:0xB4..0xB7	agrees mame 3	agrees-no	AMS bits 5-4 (217) and PMS bits 2-0 (218) are shown; D7 is L and D6 is R is not: opn.h 213-214 name them ch_output_0 and ch_output_1 only
+ym2610	ym2610:register:0xB4..0xB7	agrees mame 6	agrees-no	row says L and R specify the Left and Right channel output; lines gate output.data[0] and [1] by bits 7 and 6 but nothing names left or right
+ym2610	ym2610:register:0xFF	101	ok	opn.cpp 1928 comment "// FF: ID code"
+ym2610	ym2610:register:0xFF	102	ok	opn.cpp 1926-1930: m_address == 0xff sets result = 1
+ym2610	ym2610:register:0xFF	103	ok	opn.cpp 2035-2036 write to FM for 1D-FF, fm.ipp 1417 regs.write, opn.cpp 173 m_regdata[index] = data
+ym2610	ym2610:register:0x100	1	ok	datasheet 800-802: 00 | DM | filled | AON | Dump/ADPCM-A ON
+ym2610	ym2610:register:0x100	2	ok	line 801 draws DM, a filled bit, AON
+ym2610	ym2610:register:0x100	3	ok	lines 849-856: DM under D7, AON under D5-D0
+ym2610	ym2610:register:0x100	4	ok	line 855 draws D6 as --
+ym2610	ym2610:register:0x100	5	ok	line 858 DM "1" dumps, produces a sound when "0"
+ym2610	ym2610:register:0x100	6	ok	line 860 AON: Specify ADPCM-A channel control bits
+ym2610	ym2610:register:0x100	7	over	"On a key on": lines 128-132 are quoted without the if (m_playing) at 126 that makes them a key-on action (true around: ymfm_adpcm.cpp:123-133)
+ym2610	ym2610:register:0x100	agrees mame 1	ok	adpcm.h 94 stores m_regdata[index] = data via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x100	agrees mame 3	ok	adpcm.h 97-98 dump is bit 7, dump_mask bits 0-5; adpcm.cpp 346-349 loops channels by data bits and uses bit 7
+ym2610	ym2610:register:0x100	agrees mame 5	ok	346-349 calls keyonoff(bitfield(~data,7)) so DM=1 gives false, DM=0 true; 125 m_playing = on
+ym2610	ym2610:register:0x100	agrees mame 6	ok	346-349 selects channels by the low bits of data and applies key on/off
+ym2610	ym2610:register:0x101	1	ok	datasheet 803-805: 01 | filled | ATL | ADPCM-A Total Level
+ym2610	ym2610:register:0x101	2	ok	line 804 draws a filled part then ATL
+ym2610	ym2610:register:0x101	3	ok	lines 863-870: ATL under D5-D0
+ym2610	ym2610:register:0x101	4	ok	line 869 draws D7 and D6 as --
+ym2610	ym2610:register:0x101	5	ok	line 872 volume 0 to -47.25 dB in steps of 0.75 dB
+ym2610	ym2610:register:0x101	6	ok	line 873 all "1" equals 0 dB
+ym2610	ym2610:register:0x101	7	ok	adpcm.cpp 226 sums inverted levels, 234 mul = 15 - (vol & 7), 235 shift = 4+1+(vol>>3), comment 233 QUESTION verify
+ym2610	ym2610:register:0x101	agrees mame 1	ok	adpcm.h 94 store via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x101	agrees mame 3	ok	adpcm.h 99 total_level = bits 0-5 of regdata[0x01]
+ym2610	ym2610:register:0x101	agrees mame 6	ok	total_level()^0x3f at adpcm.cpp 226 contributes 0 to the attenuation sum when all six bits are 1
+ym2610	ym2610:register:0x102	1	ok	datasheet 806-808: 02 | Test | LSI Test Data
+ym2610	ym2610:register:0x102	2	over	"across the full width of the table": line 807 alone does not show the table width (true around: YM2610.raw.txt 798-799)
+ym2610	ym2610:register:0x102	3	ok	line 878 This address is provided to test the LSI
+ym2610	ym2610:register:0x102	4	ok	line 879 Usually all "0"
+ym2610	ym2610:register:0x102	agrees mame 1	ok	adpcm.h 94 store via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x102	agrees mame 3	ok	closed on the store of regdata[0x02] and test() at adpcm.h 100 (purpose is the document's)
+ym2610	ym2610:register:0x108..0x10D	1	ok	datasheet 809-812: 08 L R filled AC L Output Select, 0D Channel Level
+ym2610	ym2610:register:0x108..0x10D	2	ok	line 810 draws L, R, a filled part, AC L
+ym2610	ym2610:register:0x108..0x10D	3	ok	lines 882-889: L D7, R D6, ACL D5-D0
+ym2610	ym2610:register:0x108..0x10D	4	ok	line 891 L when "1" outputs to Left channel
+ym2610	ym2610:register:0x108..0x10D	5	ok	line 892 R when "1" outputs to Right channel
+ym2610	ym2610:register:0x108..0x10D	6	ok	line 893 ACL 0 to -23.25 dB in steps of 0.75 dB
+ym2610	ym2610:register:0x108..0x10D	7	ok	line 894 all "1" = 0 dB
+ym2610	ym2610:register:0x108..0x10D	8	ok	adpcm.h 103-105: left bit 7, right bit 6, level bitfield(...,0,5) so D5 is outside the level
+ym2610	ym2610:register:0x108..0x10D	9	ok	same lines as 0x101 row 7: adpcm.cpp 226, 234-235, comment 233
+ym2610	ym2610:register:0x108..0x10D	agrees mame 1	ok	adpcm.h 94 store via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x108..0x10D	agrees mame 4	ok	ch_pan_left bit 7 (adpcm.h 103) gates output.data[0] += value (adpcm.cpp 242-243)
+ym2610	ym2610:register:0x108..0x10D	agrees mame 5	ok	ch_pan_right bit 6 (adpcm.h 104) gates output.data[1] += value (adpcm.cpp 244-245)
+ym2610	ym2610:register:0x108..0x10D	agrees mame 7	ok	ch_instrument_level low 5 bits inverted ^0x1f gives 0 when all 1 (adpcm.h 105, adpcm.cpp 226)
+ym2610	ym2610:register:0x110..0x115	1	ok	datasheet 813-816: 10..15 Start ADDR.(L), comment Start Address
+ym2610	ym2610:register:0x110..0x115	2	over	"across the full width of the table": line 814 alone does not show the table width (true around: YM2610.raw.txt 798-799)
+ym2610	ym2610:register:0x110..0x115	3	ok	line 897 Start Addr. L/H ($10~15/$18~1D)
+ym2610	ym2610:register:0x110..0x115	4	ok	lines 898-910 draw H over bits 23-16, L over 15-8, Fix Level 0 over 7-0
+ym2610	ym2610:register:0x110..0x115	agrees mame 1	ok	adpcm.h 94 store via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x110..0x115	agrees mame 4	ok	adpcm.h 106 start = regdata[+0x10] | regdata[+0x18]<<8 (full source line), adpcm.cpp 128 << m_address_shift, opn.cpp 1853 passes 8 to m_adpcm_a
+ym2610	ym2610:register:0x118..0x11D	1	ok	datasheet 817-820: 18..1D Start ADDR.(H)
+ym2610	ym2610:register:0x118..0x11D	2	over	"across the full width of the table": line 818 alone does not show the table width (true around: YM2610.raw.txt 798-799)
+ym2610	ym2610:register:0x118..0x11D	3	ok	line 928 D4-D7 of $18~1D and $28~2D must be the same
+ym2610	ym2610:register:0x118..0x11D	agrees mame 1	ok	store plus adpcm.h 106 reads regdata[choffs+0x18] as the high byte of the start
+ym2610	ym2610:register:0x120..0x125	1	ok	datasheet 821-824: 20..25 End ADDR.(L), comment End Address
+ym2610	ym2610:register:0x120..0x125	2	over	"across the full width of the table": line 822 alone does not show the table width (true around: YM2610.raw.txt 798-799)
+ym2610	ym2610:register:0x120..0x125	3	ok	line 913 End Addr. L/H ($20~25/$28~2D)
+ym2610	ym2610:register:0x120..0x125	4	ok	lines 914-926 draw End Address(H) over 23-16, (L) over 15-8, Fix Level 0 over 7-0
+ym2610	ym2610:register:0x120..0x125	5	ok	adpcm.cpp 172 (ch_end+1)<<shift, 173 compares &0xfffff, 175 stops, comment 169 inclusive, opn.cpp 1853 shift 8
+ym2610	ym2610:register:0x120..0x125	agrees mame 1	ok	adpcm.h 94 store via opn.cpp 2070 and adpcm.cpp 343
+ym2610	ym2610:register:0x128..0x12D	1	ok	datasheet 825-828: 28..2D labelled End ADDR.(L)
+ym2610	ym2610:register:0x128..0x12D	2	over	"across the full width of the table": line 826 alone does not show the table width (true around: YM2610.raw.txt 798-799)
+ym2610	ym2610:register:0x128..0x12D	3	ok	adpcm.h 107 end = regdata[+0x20] | regdata[+0x28]<<8, adpcm.cpp 172 shifts by m_address_shift (8 from opn.cpp 1853)
+ym2610	ym2610:register:0x130..0x13F	1	ok	datasheet 604 and 614-617: A1=1 column draws FM (CH3,CH4) from $30 to $B6
+ym2610	ym2610:register:0x130..0x13F	2	ok	same lines, A1=0 column draws FM (CH1,CH2)
+ym2610	ym2610:register:0x130..0x13F	3	ok	opn.cpp 2052 m_address = 0x100|data, 2067 and 2074-2075 send >=0x130 to m_fm.write, 2104-2105 upper data port
+ym2610	ym2610:register:0x130..0x13F	4	vs	opn.h 148 and 158 put channels 3-5 and operators 12+ in the 0x100 bank, which is the subject of official row 1 (A1=1 holds FM CH3,CH4 at $30..$B6); the agrees of row 1 cites the same line 148, so it is not an extra
+ym2610	ym2610:register:0x130..0x13F	5	ok	opn.h 657 default 0x36 (bits 1,2,4,5), opn.cpp 1847 m_fm_mask, 2170 clock(m_fm_mask), 2186 output(..., m_fm_mask)
+ym2610	ym2610:register:0x130..0x13F	6	ok	opn.h 221-222 op_detune byte(0x30,4,3), op_multiple byte(0x30,0,4); no official line of the region speaks of detune or multiple
+ym2610	ym2610:register:0x130..0x13F	agrees mame 1	ok	opn.cpp 2074-2075 writes >=0x130 to FM, 173 stores, opn.h 148 puts channels 3-5 at +0x100
+ym2610	ym2610:register:0x140..0x14F	101	vs	subject is the total level register of the upper-bank operators; official lines 604 and 614-617 (held by 0x130..0x13F) draw $30..$B6 as FM at A1=1, which covers it, so it is not an extra
+ym2610	ym2610:register:0x140..0x14F	102	vs	a write to 0x140..0x14F going to the FM registers is the subject of official lines 604 and 614-617 (A1=1 draws $30..$B6 as FM); sentence itself matches lines 2074-2075, fm.ipp 1417, opn.cpp 173
+ym2610	ym2610:register:0x150..0x15F	101	vs	subject is the key scale/attack register of the upper-bank operators; official lines 604 and 614-617 draw $30..$B6 as FM at A1=1, so it is not an extra
+ym2610	ym2610:register:0x150..0x15F	102	vs	a write to 0x150..0x15F going to the FM registers is the subject of official lines 604 and 614-617; sentence itself matches lines 2074-2075, fm.ipp 1417, opn.cpp 173
+ym2610	ym2610:register:0x160..0x16F	101	vs	subject is the AM enable/decay register of the upper-bank operators; official lines 604 and 614-617 draw $30..$B6 as FM at A1=1, so it is not an extra
+ym2610	ym2610:register:0x160..0x16F	102	vs	a write to 0x160..0x16F going to the FM registers is the subject of official lines 604 and 614-617; sentence itself matches lines 2074-2075, fm.ipp 1417, opn.cpp 173

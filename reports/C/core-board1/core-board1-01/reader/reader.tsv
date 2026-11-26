@@ -1,0 +1,808 @@
+pit8253-device	chip:device:pit8253	1	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	2	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	3	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	4	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	5	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	6	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	7	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	8	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	9	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	10	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	11	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	12	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	13	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	14	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	15	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	16	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	17	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	18	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	19	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	20	over	'end of the period': the quote stops at 'the current'; the noun is on the next line (true around: datasheet:8254.raw.txt:609)
+pit8253-device	chip:device:pit8253	21	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	22	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	23	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	24	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	25	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	26	over	'modes 2 and 3' is not in the quoted lines, only in the figure captions after each NOTE (true around: datasheet:8254.raw.txt:655,681)
+pit8253-device	chip:device:pit8253	27	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	28	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	29	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	30	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	31	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	32	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	33	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	34	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	35	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	36	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	37	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	38	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	39	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	40	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	41	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	42	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	43	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	44	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	201	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	202	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	203	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	204	over	cited lines give delay = (count-1) ticks but not that OUT goes low at count 1 (true around: timer.cpp:316-318, 'return res.counter != 1')
+pit8253-device	chip:device:pit8253	205	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	206	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	207	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	208	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	209	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	210	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	211	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	212	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	213	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	215	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	216	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	217	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	218	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	214	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	219	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	101	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	102	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	103	over	'the largest count' for 0 is not in lines 901-908 (true around: pit8253.cpp:221-222, val==0 gives 0x10000)
+pit8253-device	chip:device:pit8253	104	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	105	over	lines show m_clockin == 0 (no clock frequency set), not a 'stopped' clock; with it 0 the gate is sampled by the clock signal edge (true around: pit8253.cpp:1166-1187)
+pit8253-device	chip:device:pit8253	112	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 7	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 8	agrees-no	lines 386-391 hold only a condition and a local (cycles_to_output); the counting skipped and OUT left alone are in the else branch 391-413
+pit8253-device	chip:device:pit8253	agrees mame 9	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 10	agrees-no	does only the 'first byte' half (m_phase=0, set_output(0)) and the branch head (m_lowcount=data, 1078-1080) is not cited, its comment speaks of the MSB; 'loads on the next CLK pulse' is not in them
+pit8253-device	chip:device:pit8253	agrees mame 15	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 16	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 19	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 24	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 25	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 30	agrees-no	lines 666-669 hold only a condition and a local (cycles_to_output); counting skipped and OUT untouched are in the else branch 671-704
+pit8253-device	chip:device:pit8253	agrees mame 31	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 32	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 34	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 35	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 38	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 40	agrees-no	lines 1172-1176 show the flip-flop sampled and reset on the clock edge; the trigger that sets it (m_gate_rose = 1, 1138-1139) is not cited
+pit8253-device	chip:device:pit8253	agrees dosbox-x 7	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 8	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 10	agrees-no	334-335 only freezes the counter midway through a 16-bit write; 'sets OUT low' and 'loads on the next CLK pulse' are not in the lines (and note 203 says the new count restarts at once)
+pit8253-device	chip:device:pit8253	agrees dosbox-x 13	agrees-no	lines pick OUT from new_mode and res.cycle; 'on the CLK pulse after a trigger' is not shown, and set_gate sets OUT low at once (242-246, note 215)
+pit8253-device	chip:device:pit8253	agrees dosbox-x 22	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 25	agrees-no	195-198 show only update_count -> latch_next_counter; that it happens at the end of the half-cycle is the condition at 191-194, not cited (true around: timer.cpp:191-198)
+pit8253-device	chip:device:pit8253	agrees dosbox-x 29	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 33	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 11	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 12	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 13	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 14	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 17	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 18	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	unfollowed mame 20	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 22	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 23	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 27	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 28	agrees-no	durations (N+1)/2 high and N/2 low are shown, but 'the count minus one is loaded' is not done: load_counter_value (609, 619) loads N and the value drops by 2*cycles (627)
+pit8253-device	chip:device:pit8253	agrees mame 29	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 33	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 36	agrees-no	modes 0 and 4 lines hold only a condition and a local; mode 3 triggers only when m_clockin == 0 (edge_sensitive_gate 1117-1119, not cited), not as the row says for mode 3
+pit8253-device	chip:device:pit8253	unfollowed mame 42	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 43	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees mame 44	agrees-no	decrease_counter_value wrap is shown with only mode 0's call site (405); the call sites of modes 1, 4, 5 (462, 704) and the reloads of modes 2 and 3 (535, 609, 619) are not cited
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 12	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 15	unfollowed-no	242-248 hold own effects (reset_count_at, set_output(false) on rising GATE, nothing on falling) that establish the retrigger from the stored count
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 16	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 20	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 17	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 27	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	agrees dosbox-x 43	agrees-no	347-354 compute the wrapped counter; the mapping of a written 0 to 0x10000 or 10000 is at 616-621, not cited
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 30	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 35	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 36	unfollowed-no	240-267 hold own effects (reset_count_at, set_output) that establish the rising-edge trigger in modes 1, 2, 3, 5 and OUT high in 2 and 3
+pit8253-device	chip:device:pit8253	agrees dosbox-x 38	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	unfollowed dosbox-x 41	unfollowed-no	250-260 hold own effects: rising GATE reloads and sets OUT, GATE low sets OUT high in modes 2 and 3 (edge and level)
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 614-629	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 651-652	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 655	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 677-678	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 681-682	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 705-707	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 730-732	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 757	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed datasheet:8254.raw.txt 807	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 347	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 913-916	wrong	arming m_phase=1 after a count write in modes 2 and 3 is what rows 19 and 24 (loads on the next CLK pulse) rest on; observable, and 913-922 is cited as an agrees for row 35
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 407-413	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 464-469	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 545-549	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 629-634	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 706-722	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 911	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1026-1073	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1077-1080	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1088-1092	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1001-1017	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 349	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 415	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 418	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 470	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 473	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 505	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 551	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 554	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 587	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 637	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 640-641	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 671	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1186	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 261	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 267	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 307	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 326-330	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 387-391	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 1168	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 1189	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 1199-1225	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 1251	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 183-188	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 199-206	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 221-222	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 518	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 598	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 602	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 1141-1142	wrong	m_clockin == 0 is no clock frequency set, the clock then arrives by set_clock_signal (1166-1187), not 'stopped'; flush_output (311-326) drives OUT high in modes 2/3 on gate low, observable
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 340	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 341	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 342	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 369	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed dosbox-x:src/hardware/timer.cpp 373	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 369	ok	read against its quoted lines; says what they say
+pit8253-device	chip:device:pit8253	closed mame:src/devices/machine/pit8253.cpp 374	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	1	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	2	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	3	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	4	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	37	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	6	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	9	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	10	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	11	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	12	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	13	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	14	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	15	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	16	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	35	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	36	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	17	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	18	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	38	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	39	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	204	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	202	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	205	vs	a write to the unhandled port 0x41 is not nothing: the IO layer logs it at LOG_WARN (true around: src/hardware/iohandler.cpp:62-90), so it is a differs
+pit8253	pit8253:register:0x00..0x02	206	over	'after the first byte' is not in lines 716-726; the branch head and its comment are at 707-715 (true around: timer.cpp:707-715)
+pit8253	pit8253:register:0x00..0x02	101	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	102	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	103	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	104	over	lines show m_clockin != 0 (a clock frequency set); 'when it is running' is not what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 4	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 37	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 11	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 12	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 13	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 15	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed mame 16	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed mame 35	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed mame 36	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 17	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees mame 18	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 37	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 11	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 12	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 13	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 14	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 15	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed dosbox-x 16	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed dosbox-x 36	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	unfollowed dosbox-x 17	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	agrees dosbox-x 18	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed datasheet:8254.raw.txt 131-136	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed datasheet:8254.raw.txt 162-164	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 834	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 875	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1032-1036	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1049-1051	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1064-1068	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1079-1080	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1091	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 901-909	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 913-922	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1074-1076	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1081-1087	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 569-576	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 745-752	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 707	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 1121-1189	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 1199-1225	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 632-662	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 778	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 628	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 603	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed datasheet:8254.raw.txt 120-124	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 759-770	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 822	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 838	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 840	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 841	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 844	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 856	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 869	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 1030	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 583	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 802	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 804	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed mame:src/devices/machine/pit8253.cpp 811-812	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 665-672	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 681	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x00..0x02	closed dosbox-x:src/hardware/timer.cpp 605-614	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	1	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	2	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	3	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	32	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	4	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	6	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	33	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	7	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	9	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	10	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	11	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	12	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	13	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	14	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	15	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	16	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	17	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	18	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	19	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	20	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	21	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	34	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	22	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	23	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	24	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	25	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	26	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	28	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	29	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	30	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	31	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	40	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	201	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	202	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	203	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	204	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	205	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	206	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	207	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	208	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	209	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	210	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	211	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	212	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	213	over	line 867 only shows the local 'mode' reduced; that it is stored and reported is line 869 and 472-477 (true around: timer.cpp:866-869)
+pit8253	pit8253:register:0x03	214	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	215	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	216	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	217	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	101	vs	leaving the latched count held is observable (the latch stays readable; 1017 clears m_rmsb): a differs, as dosbox-x note 201 has it for the same row 15
+pit8253	pit8253:register:0x03	102	over	'which the count write calls' is not in the cited lines (true around: pit8253.cpp:1043,1058,1074)
+pit8253	pit8253:register:0x03	103	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	104	vs	the read-back command is the subject of rows 18 to 31; the empty 8253 body (977-981) is a whole body where it would be: an absent naming row 18, not an extra
+pit8253	pit8253:register:0x03	106	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	105	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 2	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 3	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 32	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 6	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed mame 33	unfollowed-no	1105-1106 show SC == 3 dispatching to readback_command: the identification the row states is established
+pit8253	pit8253:register:0x03	unfollowed mame 12	unfollowed-no	1003-1009 show RW == 0 dispatching to readback(1), 'latch current timer value': the decode the row states is established
+pit8253	pit8253:register:0x03	unfollowed mame 13	unfollowed-no	1003-1009 show the counter latch command as D5 D4 = 00 with the other bits unexamined, on the counter chosen by SC (1108): the format is established
+pit8253	pit8253:register:0x03	unfollowed mame 14	unfollowed-no	1003 tests only CTRL_ACCESS (D5 D4), so the don't care bits D3 to D0 are not examined: established by the lines
+pit8253	pit8253:register:0x03	agrees mame 17	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 18	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 19	agrees-no	the COUNT bit test ((command & 2) == 0, line 942) is not cited; lines show the STATUS test and a count latch only (true around: pit8253.cpp:940-942)
+pit8253	pit8253:register:0x03	agrees mame 20	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 21	agrees-no	933-937 sit under the STATUS bit test ((command & 1) == 0, line 930), which is not cited (true around: pit8253.cpp:930-937)
+pit8253	pit8253:register:0x03	agrees mame 22	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 23	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 25	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 26	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 28	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed mame 30	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 31	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 34	agrees-no	line 936 only stores the latched flag; that the status is then read from the counter's own read is at 814-819 (true around: pit8253.cpp:814-819)
+pit8253	pit8253:register:0x03	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 3	unfollowed-no	1194-1196 install read handlers for 0x40 to 0x42 and none for 0x43: a handler table without the entry shows the register has no read path
+pit8253	pit8253:register:0x03	agrees dosbox-x 32	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 5	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 6	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 33	unfollowed-no	901-905 show case 3 (SC = 11) latching the selected counters: the read-back command identification is established
+pit8253	pit8253:register:0x03	agrees dosbox-x 7	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 9	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 10	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 12	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 13	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 14	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 18	unfollowed-no	902-909 show the D3 D2 D1 selection and the COUNT/STATUS gating (counter_latch is followed in this entry), so the lines establish it
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 19	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees dosbox-x 25	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 28	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 29	unfollowed-no	1194-1196 install read handlers for 0x40 to 0x42 only, so a read of 0x43 reaches none: established by the handler table
+pit8253	pit8253:register:0x03	unfollowed dosbox-x 30	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 7	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 8	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 9	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	agrees mame 10	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 194-196	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 444	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 230	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 264	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 308	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 345-346	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed datasheet:8254.raw.txt 500	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed mame:src/devices/machine/pit8253.cpp 1012	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed mame:src/devices/machine/pit8253.cpp 1020	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed dosbox-x:src/hardware/timer.cpp 821	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed dosbox-x:src/hardware/timer.cpp 900	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed dosbox-x:src/hardware/timer.cpp 914	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed dosbox-x:src/hardware/timer.cpp 1121-1189	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed dosbox-x:src/hardware/timer.cpp 1199-1225	ok	read against its quoted lines; says what they say
+pit8253	pit8253:register:0x03	closed mame:src/devices/machine/pit8253.cpp 206	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	1	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	2	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	47	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	3	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	4	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	5	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	6	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	7	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	8	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	9	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	10	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	11	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	12	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	13	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	14	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	15	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	16	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	17	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	18	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	19	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	20	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	21	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	23	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	24	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	25	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	26	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	27	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	28	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	29	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	30	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	31	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	32	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	33	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	34	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	35	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	36	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	37	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	38	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	39	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	40	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	42	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	43	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	44	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	45	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	46	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	48	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	223	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	201	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	202	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	203	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	204	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	205	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	206	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	207	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	208	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	209	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	210	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	211	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	212	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	213	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	214	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	215	vs	a differs that shows no difference: row 37 is about the IR7 routine and the sentence (IRR cleared on a drop) contradicts nothing in it; the departure, no default IR7 at all, is neither said nor in lines 102-103
+pic8259-device	chip:device:pic8259	216	vs	a differs that shows no difference: row 38 says a normal IR7 sets its ISR bit and a default does not; clearing the IRR on a drop departs from none of it
+pic8259-device	chip:device:pic8259	217	over	line 330 only logs 'not handled'; that the normal nested mode runs instead is not in the cited line (true around: pic.cpp:316-333, no store of the SFNM bit)
+pic8259-device	chip:device:pic8259	218	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	220	vs	nothing observable happens in its place: ICW4 handling stores no buffered-mode state; it is an absent over the whole ICW4 case body (316-334), not a differs on a comment
+pic8259-device	chip:device:pic8259	221	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	222	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	224	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	225	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	226	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	227	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	101	over	lines 89 and 92-93 are conditions; that one call returns the vector is at 113-116, not cited (true around: pic8259.cpp:107-116)
+pic8259-device	chip:device:pic8259	102	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	103	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	104	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	105	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	106	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	107	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	109	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	108	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	111	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	113	over	'the A5 bit kept from ICW1' is not in line 157; m_vector_addr_low = data & 0xe0 is set at 252 (true around: pic8259.cpp:252)
+pic8259-device	chip:device:pic8259	110	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 23	agrees-no	line 256 only clears m_irr; the low-to-high requirement is the m_irq_lines test at 65 (set_irq_line), not cited
+pic8259-device	chip:device:pic8259	agrees mame 24	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 33	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 34	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 7	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 9	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 10	agrees-no	150-156 end at the else; the return of the low address (m_vector_addr_low + level, line 157) is not cited, only the slave branch and the sequence advance
+pic8259-device	chip:device:pic8259	agrees mame 11	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 12	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 13	agrees-no	in 8086 mode the ISR bit is never set when AEOI is on (101-102), not 'reset at the end of the second INTA'; that is a differs, and there is a single acknowledge
+pic8259-device	chip:device:pic8259	agrees mame 14	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 16	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 18	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 20	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 29	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 31	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 32	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 37	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 38	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 39	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 40	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees mame 46	agrees-no	no cascade line is activated: a slave input is answered by m_read_slave_ack_func (107-111), which the differs notes 107 and 110 describe for rows 43 and 44
+pic8259-device	chip:device:pic8259	agrees dosbox-x 5	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees dosbox-x 6	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees dosbox-x 12	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	unfollowed dosbox-x 13	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	unfollowed dosbox-x 20	unfollowed-no	line 542 shows the vector handed to the CPU as vector_base + level, which is what the row's byte (T7-T3 plus the level) says; MAME's identical shape is an agrees
+pic8259-device	chip:device:pic8259	unfollowed dosbox-x 24	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees dosbox-x 29	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	unfollowed dosbox-x 32	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	agrees dosbox-x 46	agrees-no	no cascade line is activated: slave_startIRQ is a function call (568-572), as differs notes 221 and 223 say for rows 43 and 44
+pic8259-device	chip:device:pic8259	closed datasheet:8259A.raw.txt 305	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed datasheet:8259A.raw.txt 392	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed datasheet:8259A.raw.txt 746-748	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 126	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 82-83	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 433-454	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 131	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 138	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 156	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 101	wrong	line 101 stores input&=~bit, the edge-detect state that line 149 tests: a store of chip state, not structure
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 511-514	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 519	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 523-532	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 564-566	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 546-553	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 583-587	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 34	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 54-55	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed datasheet:8259A.raw.txt 792-799	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 104-108	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed dosbox-x:src/hardware/pic.cpp 219-222	ok	read against its quoted lines; says what they say
+pic8259-device	chip:device:pic8259	closed mame:src/devices/machine/pic8259.cpp 432	wrong	state_t::READY is the operating state (irq_timer_tick needs it, 46), reached after the ICWs (352, 361, 372); reset leaves it ready, it does not expect ICW1
+pic8259	pic8259:register:0x00:read	1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	3	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	5	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	6	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	7	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	201	over	a negation over 253-256 only; the ICW1 branch starts at 249, and the whole branch (249-256) is what shows no store to request_issr (true around: pic.cpp:249-256)
+pic8259	pic8259:register:0x00:read	202	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	203	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	204	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	101	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	102	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	103	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	104	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	105	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees dosbox-x 3	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees mame 7	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed mame:src/devices/machine/pic8259.cpp 188	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed mame:src/devices/machine/pic8259.cpp 214	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed mame:src/devices/machine/pic8259.cpp 220	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed mame:src/devices/machine/pic8259.cpp 222	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed dosbox-x:src/hardware/pic.cpp 343	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed dosbox-x:src/hardware/pic.cpp 346	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:read	closed datasheet:8259A.raw.txt 699-708	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	closed mame:src/devices/machine/pic8259.cpp 188	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:read	closed dosbox-x:src/hardware/pic.cpp 361	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	3	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	101	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees dosbox-x 3	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 241-258	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 262-273	wrong	owner 0x08..0x0F holds 266-269 only; 270-272 (the TODO and the SMM store) are held by 0x68..0x6F and 0x48..0x4F
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 276-283	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 284-286	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 287-298	wrong	owner 0x20..0x27 holds 288-296 only; 297-298 (case 0x40 and its break) are held by pic8259:command:0x40..0x47
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 299-304	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 305-307	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 308-318	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 319-321	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed mame:src/devices/machine/pic8259.cpp 322-328	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 250-256	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 258-262	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 263-269	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 271-277	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 278-286	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x00:write	closed dosbox-x:src/hardware/pic.cpp 287-294	wrong	owner 0x80..0x87 holds 288-290 only; 291-293 (set priority and NOP) are held by 0xC0..0xC7 and 0x40..0x47
+pic8259	pic8259:register:0x00:write	closed datasheet:8259A.raw.txt 498	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	5	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	6	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	7	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	8	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	9	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	10	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	11	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	12	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	13	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	14	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	201	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	202	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	203	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	204	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	205	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	206	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	207	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	208	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	101	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	102	vs	a differs that shows no difference: row 9 says BUF = 1 programs the buffered mode and the note says the bits are stored (369); a bit's purpose is the document's, so this is an agrees closed on the store
+pic8259	pic8259:register:0x01:write	103	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 6	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 8	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 11	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees dosbox-x 11	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 12	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 13	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	unfollowed dosbox-x 1	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 5	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	agrees mame 14	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	unfollowed dosbox-x 13	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	unfollowed dosbox-x 14	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 337-338	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 340	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 356	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 354	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 361	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 362	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 364	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 372	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 373	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 375	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 381	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 300	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 327	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 332	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 333	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 334	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 336	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed datasheet:8259A.raw.txt 455-457	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed datasheet:8259A.raw.txt 458	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed datasheet:8259A.raw.txt 476-485	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed datasheet:8259A.raw.txt 419-421	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed mame:src/devices/machine/pic8259.cpp 335	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 302	ok	read against its quoted lines; says what they say
+pic8259	pic8259:register:0x01:write	closed dosbox-x:src/hardware/pic.cpp 316	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	201	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	202	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	203	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	103	over	'the next write to port 0x01 an ICW2' is not in lines 252-253; it needs the offset 1 switch on m_state (true around: pic8259.cpp:335-345)
+pic8259-commands	pic8259:command:0x10..0x1F	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	agrees mame 5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	agrees dosbox-x 5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	closed mame:src/devices/machine/pic8259.cpp 245-247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x10..0x1F	closed mame:src/devices/machine/pic8259.cpp 254-257	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	101	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x00..0x07	closed mame:src/devices/machine/pic8259.cpp 286	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	6	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	7	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	201	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	202	over	line 272 only logs; 'the EOI is carried out' is the rest of the branch, not cited (true around: pic.cpp:271-286)
+pic8259-commands	pic8259:command:0x20..0x27	101	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed mame:src/devices/machine/pic8259.cpp 293	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed mame:src/devices/machine/pic8259.cpp 296	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed datasheet:8259A.raw.txt 521-522	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x20..0x27	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x60..0x67	closed mame:src/devices/machine/pic8259.cpp 304	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	101	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x80..0x87	closed mame:src/devices/machine/pic8259.cpp 307	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	201	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	101	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 309	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 311	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 313	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 315	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed mame:src/devices/machine/pic8259.cpp 318	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xA0..0xA7	closed datasheet:8259A.raw.txt 609-617	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	201	vs	the refusal is logged (LOG at 292), which a program can observe: a differs, not an absent
+pic8259-commands	pic8259:command:0xC0..0xC7	202	vs	the same logged refusal (292): a differs, not an absent
+pic8259-commands	pic8259:command:0xC0..0xC7	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xC0..0xC7	closed mame:src/devices/machine/pic8259.cpp 321	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	201	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0xE0..0xE7	closed mame:src/devices/machine/pic8259.cpp 328	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	201	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	202	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	agrees mame 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	agrees mame 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x08..0x0F	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	101	vs	a lone TODO comment (270) is not a body where the thing would be: the class is absent over the OCW3 body 266-272, not a differs
+pic8259-commands	pic8259:command:0x68..0x6F	102	vs	a lone TODO comment (270) shows no observable difference: the class is absent over the OCW3 body
+pic8259-commands	pic8259:command:0x68..0x6F	103	vs	a lone TODO comment (270) shows no observable difference: the class is absent over the OCW3 body
+pic8259-commands	pic8259:command:0x68..0x6F	agrees mame 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	agrees dosbox-x 3	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	agrees dosbox-x 4	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	unfollowed dosbox-x 5	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed mame:src/devices/machine/pic8259.cpp 266-269	wrong	the reason names another entry as the holder of these lines, so it is a parent closure; polling and reading bits are program-visible, not unseen
+pic8259-commands	pic8259:command:0x68..0x6F	closed dosbox-x:src/hardware/pic.cpp 258-261	wrong	the reason names another entry as the holder of these lines, so it is a parent closure; polling and reading bits are program-visible, not unseen
+pic8259-commands	pic8259:command:0x68..0x6F	closed dosbox-x:src/hardware/pic.cpp 268	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed datasheet:8259A.raw.txt 523	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x68..0x6F	closed datasheet:8259A.raw.txt 648	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	1	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	101	vs	a lone TODO comment (270) is not a body where the thing would be: the class is absent over the OCW3 body, not a differs
+pic8259-commands	pic8259:command:0x48..0x4F	agrees dosbox-x 2	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	closed mame:src/devices/machine/pic8259.cpp 266-269	wrong	the reason names another entry as the holder of these lines, so it is a parent closure; polling and reading bits are program-visible, not unseen
+pic8259-commands	pic8259:command:0x48..0x4F	closed dosbox-x:src/hardware/pic.cpp 258-261	wrong	the reason names another entry as the holder of these lines, so it is a parent closure; polling and reading bits are program-visible, not unseen
+pic8259-commands	pic8259:command:0x48..0x4F	closed dosbox-x:src/hardware/pic.cpp 268	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x48..0x4F	closed mame:src/devices/machine/pic8259.cpp 271-272	wrong	271-272 store the SMM bit, which is what this entry's row 2 (ESMM = 1, SMM = 0) is about, and the entry 0x68..0x6F closes it as an agrees: not unseen
+pic8259-commands	pic8259:command:0x40..0x47	201	over	line 293 is the comment only; that it names the 010 form is the branch structure at 271-293 (true around: pic.cpp:271-293)
+pic8259-commands	pic8259:command:0x40..0x47	202	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x40..0x47	101	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x40..0x47	102	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x40..0x47	closed mame:src/devices/machine/pic8259.cpp 237	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x40..0x47	closed mame:src/devices/machine/pic8259.cpp 259	ok	read against its quoted lines; says what they say
+pic8259-commands	pic8259:command:0x40..0x47	closed dosbox-x:src/hardware/pic.cpp 247	ok	read against its quoted lines; says what they say

@@ -1,0 +1,152 @@
+ports	ibm-pc:port:0x70..0x7F	1	ok	7691-7693,7696,7703 give the port, the RTC's identity and the index/data pair
+ports	ibm-pc:port:0x70..0x7F	2	ok	7696-7700 give bit 7 NMI disabled and bits 6-0 the index
+ports	ibm-pc:port:0x70..0x7F	3	ok	7703 gives 0071 as the data port
+ports	ibm-pc:port:0x70..0x7F	4	ok	7703 gives 0071 RW as the data port
+ports	ibm-pc:port:0x70..0x7F	5	ok	7701-7702 are the advice itself
+ports	ibm-pc:port:0x70..0x7F	P	ok	580-582 install the three handlers at 0070h and 0071h
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 2	ok	255-261 store the index and gate NMI from bit 7
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 3	ok	404-410 return the clock register values
+ports	ibm-pc:port:0x70..0x7F	agrees dosbox-x 4	ok	371-375 store the byte in cmos.regs
+ports	ibm-pc:port:0x72..0x75	1	ok	7745 and 7748-7749 give the range and region 2's address and data
+ports	ibm-pc:port:0x72..0x75	2	ok	7750-7751 give 0074h/0075h as region 3's address and data
+ports	ibm-pc:port:0x72..0x75	3	ok	7752-7754 give the full 256 bytes including the standard 128 at 0070h
+ports	ibm-pc:port:0x72..0x75	4	ok	7748-7751 are the RW address and data ports
+ports	ibm-pc:port:0x72..0x75	5	ok	7748-7751 are the same RW ports for writes
+ports	ibm-pc:port:0x72..0x75	P	ok	183-184,58-60,239 route an unanswered one-byte read to IO_ReadBlocked returning all ones
+ports	ibm-pc:port:0x72..0x75	Q	ok	245-246,62-66,298 route an unanswered one-byte write to the empty IO_WriteBlocked
+ports	ibm-pc:port:0x72..0x75	R	over	names 0072h-0075h as unclaimed and no cited line shows it; 58-60,533 are the general blocked read (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0x72h-0x75h for IBM PC)
+ports	ibm-pc:port:0x72..0x75	S	over	no cited line shows 0072h-0075h unanswered; 62-66 is only the fallback body (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports for IBM PC)
+ports	ibm-pc:port:0x74..0x76	1	ok	7766-7767 give the NVRAM sizes
+ports	ibm-pc:port:0x74..0x76	2	ok	7770-7771 give 0074/0075 as the index low byte and high bits 2-0
+ports	ibm-pc:port:0x74..0x76	3	ok	7772 gives 0076 as the data byte
+ports	ibm-pc:port:0x74..0x76	4	ok	7772 gives 0076 RW as the data byte
+ports	ibm-pc:port:0x74..0x76	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0x74..0x76	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0x74..0x76	R	over	names 0074h-0076h as unclaimed and 58-60,533 do not show it (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0x74h-0x76h)
+ports	ibm-pc:port:0x74..0x76	S	over	0074h-0075h unanswered is not in 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0x74..0x76	T	over	0076h unanswered is not in 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 0076h)
+ports	ibm-pc:port:0x78..0x7F	1	ok	7802-7811 give the radio and its eight dipswitch pairs
+ports	ibm-pc:port:0x78..0x7F	2	ok	7812-7813 give FFh initially and FBh once started
+ports	ibm-pc:port:0x78..0x7F	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0x78..0x7F	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0x78..0x7F	R	over	0078h-007Fh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x78..0x7F	S	over	0078h-007Fh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0x7C..0x7D	1	ok	7815-7817 give PIC 3, its cascade and the keyboard use
+ports	ibm-pc:port:0x7C..0x7D	2	ok	7820-7821 point 007Ch-007Dh at 0020h-0021h
+ports	ibm-pc:port:0x7C..0x7D	3	ok	7820-7821 point 007Ch-007Dh at 0020h-0021h
+ports	ibm-pc:port:0x7C..0x7D	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0x7C..0x7D	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0x7C..0x7D	R	over	007Ch-007Dh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0x7C..0x7D	S	over	007Ch-007Dh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0x80..0x8F	1	ok	8307 gives the range and the 74612
+ports	ibm-pc:port:0x80..0x8F	2	ok	8310-8312,8316 map 0081h/0082h/0083h/0087h to channels 2/3/1/0
+ports	ibm-pc:port:0x80..0x8F	3	ok	8318-8320 map 0089h/008Ah/008Bh to channels 6/7/5
+ports	ibm-pc:port:0x80..0x8F	4	ok	8309,8313-8315,8317,8321-8323 list the extra page registers
+ports	ibm-pc:port:0x80..0x8F	5	ok	8324 gives 008Fh as the DMA refresh page register
+ports	ibm-pc:port:0x80..0x8F	6	ok	8307,8309-8316,8317-8324 give every port of the range as RW
+ports	ibm-pc:port:0x80..0x8F	P	ok	773-774,781-782 install byte handlers over eight ports each at 0080h and 0088h
+ports	ibm-pc:port:0x80..0x8F	T	ok	272,220 give 008Fh as channel 4's page, not a refresh page
+ports	ibm-pc:port:0x80..0x8F	agrees dosbox-x 2	ok	265-268 return each channel's pagenum
+ports	ibm-pc:port:0x80..0x8F	agrees dosbox-x 3	ok	269-271 return each channel's pagenum
+ports	ibm-pc:port:0x80..0x8F	agrees dosbox-x 6	ok	209-210 store the byte per port in the page-register table
+ports	ibm-pc:port:0x80..0x9F	1	ok	8326-8327 give the chipset and its DMA functionality at 0080h-008Fh
+ports	ibm-pc:port:0x80..0x9F	P	ok	773-774,781-782 install the page-register handlers at 0080h and 0088h
+ports	ibm-pc:port:0x84	1	ok	8329-8331 give the Compaq POST port and the EISA bus-cycle sync
+ports	ibm-pc:port:0x84	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0x84	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0x84	R	over	0084h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0084h)
+ports	ibm-pc:port:0x84	S	over	0084h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 0084h)
+ports	ibm-pc:port:0x85..0x86	1	ok	8333,8336-8337 give the Triton ports as undocumented writes
+ports	ibm-pc:port:0x85..0x86	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0x85..0x86	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0x85..0x86	R	over	0085h-0086h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0085h-0086h)
+ports	ibm-pc:port:0x85..0x86	S	vs	absent names row 1, an is row whose ?W ??? leaves the write effect open, so there is no behaviour to fail and the class is extra
+ports	ibm-pc:port:0x90..0x9F	1	ok	8339 gives the POS range
+ports	ibm-pc:port:0x90..0x9F	2	ok	8341-8342 give arbitration control and the POST diagnostic code
+ports	ibm-pc:port:0x90..0x9F	3	ok	8343-8344 give card selection feedback in bit 0, cleared on read
+ports	ibm-pc:port:0x90..0x9F	4	ok	8345,8359 give system control port A and bit 1 A20 active
+ports	ibm-pc:port:0x90..0x9F	5	ok	8345,8359 give the RW register and bit 1 A20 active
+ports	ibm-pc:port:0x90..0x9F	6	ok	8360-8361 give bit 0 set pulsing the alternate reset pin
+ports	ibm-pc:port:0x90..0x9F	7	ok	8346,8348 give the system board and adapter enable/setup writes
+ports	ibm-pc:port:0x90..0x9F	8	ok	8342 gives the POST diagnostic code as writable
+ports	ibm-pc:port:0x90..0x9F	P	ok	2635-2636 install write_p92 and read_p92 at 0092h
+ports	ibm-pc:port:0x90..0x9F	Q	over	0090h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0090h)
+ports	ibm-pc:port:0x90..0x9F	R	over	0091h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 0091h)
+ports	ibm-pc:port:0x90..0x9F	S	over	0094h-009Fh unclaimed is not shown by 58-60,533; 'other than 0092h' is outside the range and 0093h is left uncovered (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239)
+ports	ibm-pc:port:0x90..0x9F	T	over	0094h/0096h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0x90..0x9F	U	over	0090h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 0090h)
+ports	ibm-pc:port:0x90..0x9F	V	over	0091h,0095h-009Fh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0x90..0x9F	agrees dosbox-x 4	ok	1717-1722 return the control port with bit 1 from A20
+ports	ibm-pc:port:0x90..0x9F	agrees dosbox-x 5	ok	1699-1703 store the port and set A20 from bit 1
+ports	ibm-pc:port:0xA0..0xAF	1	ok	8391 gives PIC 2 over the range
+ports	ibm-pc:port:0xA0..0xAF	2	ok	8394 gives 00A0h as the command register, same as 0020h
+ports	ibm-pc:port:0xA0..0xAF	3	ok	8394 gives 00A0h RW same as 0020h
+ports	ibm-pc:port:0xA0..0xAF	4	ok	8395 gives 00A1h as the data register, same as 0021h
+ports	ibm-pc:port:0xA0..0xAF	5	over	8395 says 'except for OCW1' and the sentence drops the exception (row 6 holds the OCW1 bits)
+ports	ibm-pc:port:0xA0..0xAF	6	wrong	8400/8401 give bits 6 and 5 as the IRQ14/IRQ13 mask bits and only 7,3,2 as reserved, so 'reserved or fixed' contradicts the lines
+ports	ibm-pc:port:0xA0..0xAF	P	ok	1095-1098 install read/write_command at 00A0h and read/write_data at 00A1h
+ports	ibm-pc:port:0xA0..0xAF	U	over	00A2h-00AFh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xA0..0xAF	V	over	00A2h-00AFh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0xA0..0xAF	agrees dosbox-x 3	ok	249-256,257-262,270-281 handle ICW1, OCW3 and OCW2 of the command port
+ports	ibm-pc:port:0xA0..0xAF	agrees dosbox-x 2	ok	344-355 return the ISR or IRR of the port's PIC
+ports	ibm-pc:port:0xA0..0xAF	agrees dosbox-x 5	ok	303-311,312-315,325-333 write the mask, ICW2, ICW3 and ICW4 of the data port
+ports	ibm-pc:port:0xA0..0xAF	agrees dosbox-x 4	ok	359-363 return the IMR of the port's PIC
+ports	ibm-pc:port:0xA8..0xA9	1	over	row 1 quotes only 8424; the index and data pair is in 8427-8428 (true around: rbil61:PORTS.A 8427-8428)
+ports	ibm-pc:port:0xA8..0xA9	2	ok	8424,8427 give the index register write
+ports	ibm-pc:port:0xA8..0xA9	3	ok	8428 gives the data register read
+ports	ibm-pc:port:0xA8..0xA9	4	ok	8428 gives the data register RW
+ports	ibm-pc:port:0xA8..0xA9	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xA8..0xA9	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xA8..0xA9	R	over	00A9h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 00A8h-00A9h)
+ports	ibm-pc:port:0xA8..0xA9	S	over	00A8h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00A8h-00A9h)
+ports	ibm-pc:port:0xA8..0xA9	T	over	00A9h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00A8h-00A9h)
+ports	ibm-pc:port:0xA8..0xAC	1	over	row 1 quotes only 9106; the index and two data ports are 9109-9111 (true around: rbil61:PORTS.A 9109-9111)
+ports	ibm-pc:port:0xA8..0xAC	2	ok	9106,9109 give the index register write
+ports	ibm-pc:port:0xA8..0xAC	3	ok	9110 gives register 00h-9Fh data at 00A9h
+ports	ibm-pc:port:0xA8..0xAC	4	ok	9111 gives register FBh-FFh data at 00ACh
+ports	ibm-pc:port:0xA8..0xAC	5	ok	9110-9111 give both data ports RW
+ports	ibm-pc:port:0xA8..0xAC	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xA8..0xAC	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xA8..0xAC	R	over	00A9h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 00A8h-00ACh)
+ports	ibm-pc:port:0xA8..0xAC	S	over	00ACh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 00A8h-00ACh)
+ports	ibm-pc:port:0xA8..0xAC	T	over	00A8h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00A8h-00ACh)
+ports	ibm-pc:port:0xA8..0xAC	U	over	00A9h/00ACh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00A8h-00ACh)
+ports	ibm-pc:port:0xB0..0xBF	1	ok	9361-9370 give the radio and its eight dipswitch pairs
+ports	ibm-pc:port:0xB0..0xBF	2	ok	9371-9372 give FFh initially and FBh once started
+ports	ibm-pc:port:0xB0..0xBF	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xB0..0xBF	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xB0..0xBF	R	over	00B0h-00BFh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xB0..0xBF	S	over	00B0h-00BFh unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at those ports)
+ports	ibm-pc:port:0xC0..0xDF	1	over	row 1 quotes only 9394; 'channels 4-7' is in 9396-9403 (true around: rbil61:PORTS.A 9396-9403)
+ports	ibm-pc:port:0xC0..0xDF	2	ok	9396-9403 give address and count in two bytes per channel
+ports	ibm-pc:port:0xC0..0xDF	3	ok	9396-9403 give the same ports RW
+ports	ibm-pc:port:0xC0..0xDF	4	ok	9405 gives the status register of channels 4-7
+ports	ibm-pc:port:0xC0..0xDF	5	ok	9405-9415 list every register named
+ports	ibm-pc:port:0xC0..0xDF	6	ok	9416-9423 give the word counting, the cascade and the PS/2 absence
+ports	ibm-pc:port:0xC0..0xDF	P	over	the range 00C0h-00DEh needs the loop header, which 756-759 do not quote (true around: dosbox-x:src/hardware/dma.cpp 746-747)
+ports	ibm-pc:port:0xC0..0xDF	V	ok	314-315 give the empty case where the command register write would be
+ports	ibm-pc:port:0xC0..0xDF	W	ok	316-318 give the empty case where the request register write would be
+ports	ibm-pc:port:0xC0..0xDF	X	over	00C1h-00DFh odd needs the loop bounds at dma.cpp 746 and the routing at iohandler.cpp 239, neither cited
+ports	ibm-pc:port:0xC0..0xDF	Y	over	odd ports need the loop bounds at dma.cpp 746 and the routing at iohandler.cpp 298, neither cited
+ports	ibm-pc:port:0xC0..0xDF	agrees dosbox-x 2	ok	369-377,379-387 return the address or count low then high byte
+ports	ibm-pc:port:0xC0..0xDF	agrees dosbox-x 3	ok	289-299,302-312 store the base/current address and count low then high
+ports	ibm-pc:port:0xC0..0xDF	agrees dosbox-x 4	agrees-no	the cited body also clears each channel's terminal count on read (dma.cpp:394), which row 4 (9405) does not say
+ports	ibm-pc:port:0xE0..0xE1	1	over	row 1 quotes only 9508; the index and data pair is 9510-9511 (true around: rbil61:PORTS.A 9510-9511)
+ports	ibm-pc:port:0xE0..0xE1	2	ok	9508,9510 give the index write
+ports	ibm-pc:port:0xE0..0xE1	3	ok	9511 gives the data read
+ports	ibm-pc:port:0xE0..0xE1	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xE0..0xE1	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xE0..0xE1	R	over	00E1h unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 00E0h-00E1h)
+ports	ibm-pc:port:0xE0..0xE1	S	over	00E0h unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00E0h-00E1h)
+ports	ibm-pc:port:0xE0..0xE7	1	ok	9513,9515-9521 list the Microchannel registers and leave 00E6h out
+ports	ibm-pc:port:0xE0..0xE7	2	ok	9515-9521 give the listed ports RW
+ports	ibm-pc:port:0xE0..0xE7	3	ok	9515-9521 give the listed ports RW
+ports	ibm-pc:port:0xE0..0xE7	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xE0..0xE7	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xE0..0xE7	R	over	the listed ports being unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at 00E0h-00E7h)
+ports	ibm-pc:port:0xE0..0xE7	S	over	the listed ports being unclaimed is not shown by 62-66 (true around: dosbox-x:src/hardware/iohandler.cpp 298; no Install at 00E0h-00E7h)
+ports	ibm-pc:port:0xE0..0xEF	1	ok	9590 gives the PS/1 clock over the range
+ports	ibm-pc:port:0xE0..0xEF	P	ok	183-184,58-60,239 are the general blocked read
+ports	ibm-pc:port:0xE0..0xEF	Q	ok	245-246,62-66,298 are the general blocked write
+ports	ibm-pc:port:0xE0..0xEF	R	over	00E0h-00EFh unclaimed is not shown by 58-60,533 (true around: dosbox-x:src/hardware/iohandler.cpp 183-184,239; no Install at those ports)
+ports	ibm-pc:port:0xE0..0xEF	S	over	00E0h-00EFh unclaimed is not shown by 62-66; 00E9h has an optional Bochs write handler off by default (dosbox-x:src/ints/bios.cpp 10113) (true around: dosbox-x:src/hardware/iohandler.cpp 298)

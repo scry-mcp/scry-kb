@@ -1,0 +1,146 @@
+bda	ibm-pc:memory:0040:0050	1	over	adds "for the eight video pages"; 555-557 hold only the layout, title and Size: 8 WORDs (true around: MEMORY.LST 558-559)
+bda	ibm-pc:memory:0040:0050	2	over	says "Each word holds ... on one video page"; 558-559 say positions "on each of eight video pages" and the word size is at 557 (true around: MEMORY.LST 557)
+bda	ibm-pc:memory:0040:0050	3	ok	bios.h 84 defines 0x450 as cursor pos[8] of {col,row}; eight-entry array is what the line says
+bda	ibm-pc:memory:0040:0050	closed 560 see-also	ok	560 is "SeeAlso: MEM 0040h:004Eh,MEM 0040h:0060h,INT 10/AH=02h"
+bda	ibm-pc:memory:0040:0060	1	ok	561-564 give the title, "Size: WORD (big-endian)" and "cursor start scan line and cursor end scan line"
+bda	ibm-pc:memory:0040:0060	2	ok	bios.h 85-87 name 0x460 as SHAPE, 0x460 lower as LAST_LINE and 0x461 upper as FIRST_LINE
+bda	ibm-pc:memory:0040:0060	closed 565 see-also	ok	565 is "SeeAlso: MEM 0040h:0050h,MEM 0040h:0062h,INT 10/AH=03h"
+bda	ibm-pc:memory:0040:0062	1	ok	567-568 give "CURRENT PAGE NUMBER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0062	2	ok	bios.h 88 defines BIOS_CURRENT_SCREEN_PAGE 0x462 /* uint8_t */
+bda	ibm-pc:memory:0040:0062	closed 569 see-also	ok	569 is "SeeAlso: MEM 0040h:004Eh,MEM 0040h:0063h,INT 10/AH=05h"
+bda	ibm-pc:memory:0040:0063	1	ok	571-572 give "CRT CONTROLLER BASE I/O PORT ADDRESS" and "Size: WORD"
+bda	ibm-pc:memory:0040:0063	2	ok	573 is "Note: normally 03B4h for mono and 03D4h for color video boards"
+bda	ibm-pc:memory:0040:0063	3	ok	bios.h 89 defines BIOS_VIDEO_PORT 0x463 /* uint16_t */
+bda	ibm-pc:memory:0040:0063	closed 574 see-also	ok	574 is "SeeAlso: MEM 0040h:0065h,MEM 0040h:0066h"
+bda	ibm-pc:memory:0040:0065	1	ok	576-577 give "CURRENT MODE SELECT REGISTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0065	2	ok	578 is "Desc: contains last value written to I/O port 03B8h / 03D8h"
+bda	ibm-pc:memory:0040:0065	3	ok	583-586 are the bit entries 7-6 unused, 5 attribute bit 7 blinking, 4 mode 6 graphics, 3 video signal enabled
+bda	ibm-pc:memory:0040:0065	4	ok	587-589 are "2 monochrome", "1 graphics", "0 80x25 text"
+bda	ibm-pc:memory:0040:0065	5	ok	bios.h 90 defines BIOS_VDU_CONTROL 0x465 /* CGA port 3D8h/MDA port 3B8h */
+bda	ibm-pc:memory:0040:0065	closed 579 see-also	ok	579 is "SeeAlso: MEM 0040h:0063h,MEM 0040h:0066h"
+bda	ibm-pc:memory:0040:0066	1	ok	591-592 give "CURRENT SETTING OF CGA PALETTE REGISTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0066	2	ok	593 is "Desc: contains the last value written to I/O port 03D9h"
+bda	ibm-pc:memory:0040:0066	3	ok	598-601 are the bit entries 7-6 unused, 5 palette (0/1), 4 intense background, 3 intense border (40x25) / background (mode 5)
+bda	ibm-pc:memory:0040:0066	4	ok	602-604 are "2 red", "1 green", "0 blue"
+bda	ibm-pc:memory:0040:0066	5	ok	bios.h 91 defines BIOS_VDU_COLOR_REGISTER 0x466 /* CGA port 3D9h */
+bda	ibm-pc:memory:0040:0066	closed 594 see-also	ok	594 is "SeeAlso: MEM 0040h:0063h,MEM 0040h:0065h,INT 10h/AH=0Bh/BH=01h"
+bda	ibm-pc:memory:0040:0067	1	ok	606-607 give "PC only - CASSETTE TIME COUNT" and "Size: WORD"
+bda	ibm-pc:memory:0040:0067	2	ok	612-614 say the address to resume execution after a CPU reset (or jump to F000h:FFF0h) when magic values are stored at 0040h:0072h or CMOS RAM 0Fh
+bda	ibm-pc:memory:0040:0067	3	ok	bios.h 92 defines 0x467 as "uint32_t FAR 16:16 address to jump to after specific 286 reset"
+bda	ibm-pc:memory:0040:0067	closed 608 see-also	ok	608 is "SeeAlso: INT 15/AH=00h"
+bda	ibm-pc:memory:0040:0067	closed 609 layout	ok	609 is a layout marker "----------M00400067--------------------------"
+bda	ibm-pc:memory:0040:0067	closed 615 see-also	ok	615 is "SeeAlso: MEM 0040h:0072h,MEM F000h:FFF0h,CMOS 0Fh,INT 19"
+bda	ibm-pc:memory:0040:0069	1	ok	617-618 give "CASSETTE (PC only) - CASSETTE CRC REGISTER" and "Size: WORD"
+bda	ibm-pc:memory:0040:0069	2	ok	bios.h 92 makes 0x467 a uint32_t, whose upper word lies at 0x469
+bda	ibm-pc:memory:0040:0069	closed 619 see-also	ok	619 is "SeeAlso: MEM 0040h:006Bh\"CASSETTE\",INT 15/AH=02h"
+bda	ibm-pc:memory:0040:0069	closed 620-627 version	ok	620-627 are the V20-XT-BIOS "KEY REPEAT" section, another product
+bda	ibm-pc:memory:0040:006B	1	ok	629-630 give "CASSETTE (PC only) - LAST VALUE READ FROM CASSETTE" and "Size: BYTE"
+bda	ibm-pc:memory:0040:006B	2	ok	635-637 say the bitmask of IRQs occurred while the vector points at the default BIOS handler, bit 0 = IRQ0 to bit 7 = IRQ7, bit 2 = IRQ8-15 on AT
+bda	ibm-pc:memory:0040:006B	3	ok	bios.h 93 names 0x46b; bios.cpp 7699-7700 read the master PIC ISR into master_isr and 7719 stores it at BIOS_LAST_UNEXPECTED_IRQ
+bda	ibm-pc:memory:0040:006B	closed 631 see-also	ok	631 is "SeeAlso: MEM 0040h:0069h\"CASSETTE\",INT 15/AH=02h"
+bda	ibm-pc:memory:0040:006B	closed 632 layout	ok	632 is a layout marker "----------M0040006B--------------------------"
+bda	ibm-pc:memory:0040:006B	closed 638 see-also	ok	638 is "SeeAlso: INT 0F\"IRQ7\",INT 70\"IRQ8\",INT 77\"IRQ15\""
+bda	ibm-pc:memory:0040:006C	1	ok	640-641 give "TIMER TICKS SINCE MIDNIGHT" and "Size: DWORD"
+bda	ibm-pc:memory:0040:006C	2	ok	642 is "Desc: updated approximately every 55 milliseconds by the BIOS INT 08 handler"
+bda	ibm-pc:memory:0040:006C	3	ok	bios.h 94 defines BIOS_TIMER 0x46c /* uint32_t Timer ticks (at 18.2Hz) since midnight */
+bda	ibm-pc:memory:0040:006C	closed 643 see-also	ok	643 is "SeeAlso: MEM 0040h:0070h,INT 08\"IRQ0\",INT 1A/AH=00h"
+bda	ibm-pc:memory:0040:0070	1	ok	645-648 give "TIMER OVERFLOW", "Size: BYTE" and non-zero if counted past midnight since INT 1A/AH=00h
+bda	ibm-pc:memory:0040:0070	2	ok	649-651 say the original IBM BIOS and most others set 01h at midnight, a few increment it each time
+bda	ibm-pc:memory:0040:0070	3	ok	bios.h 95 defines BIOS_24_HOURS_FLAG 0x470 /* nonzero if timer tick rollover past midnight */
+bda	ibm-pc:memory:0040:0070	closed 654 see-also	ok	654 is "SeeAlso: MEM 0040h:006Ch,INT 1A/AH=00h"
+bda	ibm-pc:memory:0040:0071	1	ok	656-657 give "Ctrl-Break FLAG" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0071	2	ok	658 is "Desc: bit 7 is set when Ctrl-Break has been pressed"
+bda	ibm-pc:memory:0040:0071	3	ok	bios.h 96 defines BIOS_CTRL_BREAK_FLAG 0x471 /* CTRL+Break flag (bit 7=1) */
+bda	ibm-pc:memory:0040:0071	closed 659 see-also	ok	659 is "SeeAlso: INT 1B"
+bda	ibm-pc:memory:0040:0072	1	ok	661-662 give "POST RESET FLAG" and "Size: WORD"
+bda	ibm-pc:memory:0040:0072	2	ok	663-664 say the action the BIOS should take at the beginning of the POST when the machine is reset
+bda	ibm-pc:memory:0040:0072	3	ok	669-671 give 0000h cold boot, 0064h Burn-in mode, 1234h to bypass memory test (warm boot)
+bda	ibm-pc:memory:0040:0072	4	ok	672-675 give 4321h [PS/2 except Mod 25,30], 5678h, 9ABCh, ABCDh, the last three marked [Conv]
+bda	ibm-pc:memory:0040:0072	5	ok	bios.h 97 defines BIOS_CTRL_ALT_DEL_FLAG 0x472 /* uint16_t POST reset flag 1234h=warm boot */
+bda	ibm-pc:memory:0040:0072	closed 665 see-also	ok	665 is "SeeAlso: INT 19,MEM F000h:FFF0h"
+bda	ibm-pc:memory:0040:0074	1	ok	677-678 give "FIXED DISK LAST OPERATION STATUS (except ESDI drives)" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0074	2	ok	683-686 give 00h no error, 01h invalid function request, 02h address mark not found, 03h write protect error
+bda	ibm-pc:memory:0040:0074	3	ok	687-692 give 04h sector not found through 09h DMA data boundary error
+bda	ibm-pc:memory:0040:0074	4	ok	693-696 give 0Ah, 0Bh, 0Ch and "(PS/2 or extended BIOS only) unsupported track" under 0Ch
+bda	ibm-pc:memory:0040:0074	5	ok	697-700 give 0Dh, 0Eh, 0Fh and 10h uncorrectable ECC or CRC error
+bda	ibm-pc:memory:0040:0074	6	ok	701-704 give 11h ECC corrected, 20h general controller failed, 40h seek failed, 80h time out
+bda	ibm-pc:memory:0040:0074	7	ok	705-710 give AAh drive not ready and B0h-B4h with "(INT 13 extensions)" on the B codes
+bda	ibm-pc:memory:0040:0074	8	ok	711-715 give B5h, BBh undefined error, CCh write fault, E0h status error/error register is zero, FFh sense failed
+bda	ibm-pc:memory:0040:0074	9	ok	bios.h 98 defines BIOS_FIXED_DISK_LAST_OP_STATUS 0x474
+bda	ibm-pc:memory:0040:0074	closed 679 see-also	ok	679 is "SeeAlso: INT 13/AH=01h,INT 13h/AH=0Ah,MEM 0040h:0041h"
+bda	ibm-pc:memory:0040:0074	closed 716 see-also	ok	716 is "SeeAlso: #00234"
+bda	ibm-pc:memory:0040:0074	closed 717 layout	ok	717 is a layout marker "--------d-M00400074--------------------------"
+bda	ibm-pc:memory:0040:0074	closed 718-720 version	ok	718-720 are the WD1002-27X SuperBIOS section, another product
+bda	ibm-pc:memory:0040:0075	1	ok	722-723 give "FIXED DISK - NUMBER OF FIXED DISK DRIVES" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0075	2	ok	bios.h 99 defines BIOS_HARDDISK_COUNT 0x475
+bda	ibm-pc:memory:0040:0075	closed 724 see-also	ok	724 is "SeeAlso: MEM 0040h:0076h\"FIXED DISK\",MEM 0040h:0077h\"FIXED DISK\""
+bda	ibm-pc:memory:0040:0075	closed 725 layout	ok	725 is a layout marker "--------d-M00400075--------------------------"
+bda	ibm-pc:memory:0040:0075	closed 726-728 version	ok	726-728 are the WD1002-27X SuperBIOS section
+bda	ibm-pc:memory:0040:0076	1	ok	730-731 give "FIXED DISK - CONTROL BYTE {IBM documented only for XT}" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0076	2	ok	732-733 say "loaded from the disk parameter table control byte (offset 8) during various hard disk operations"
+bda	ibm-pc:memory:0040:0076	3	ok	736-737 give "XT: hard disk controller's I/O address (Western Digital)" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0076	4	ok	bios.h 100 defines BIOS_FIXED_DISK_CONTROL_BYTE 0x476 /* XT only */
+bda	ibm-pc:memory:0040:0076	closed 734 see-also	ok	734 is "SeeAlso: MEM 0040h:0075h\"FIXED DISK\",MEM 0040h:0077h\"FIXED DISK\""
+bda	ibm-pc:memory:0040:0076	closed 735 layout	ok	735 is a layout marker "--------d-M00400076--------------------------"
+bda	ibm-pc:memory:0040:0076	closed 738 layout	ok	738 is a layout marker "--------d-M00400076--------------------------"
+bda	ibm-pc:memory:0040:0076	closed 739-742 version	ok	739-742 are the WD1002-27X SuperBIOS section
+bda	ibm-pc:memory:0040:0077	1	ok	744-745 give "FIXED DISK - I/O port offset {IBM documented only for XT}" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0077	2	ok	bios.h 101 defines BIOS_FIXED_DISK_IO_PORT_OFFSET 0x477 /* XT only */
+bda	ibm-pc:memory:0040:0077	closed 746 see-also	ok	746 is "SeeAlso: MEM 0040h:0075h\"FIXED DISK\",MEM 0040h:0076h\"FIXED DISK\""
+bda	ibm-pc:memory:0040:0077	closed 747 layout	ok	747 is a layout marker "--------d-M00400077--------------------------"
+bda	ibm-pc:memory:0040:0077	closed 748-750 version	ok	748-750 are the WD1002-27X SuperBIOS section
+bda	ibm-pc:memory:0040:0078	1	ok	752-753 give "PARALLEL DEVICE 1 TIME-OUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0078	2	ok	bios.h 102 defines BIOS_LPT1_TIMEOUT 0x478
+bda	ibm-pc:memory:0040:0078	closed 754-757 version	ok	754-757 are the DR-OpenDOS 7.02+ CONFIG.SYS note, another product
+bda	ibm-pc:memory:0040:0078	closed 758 see-also	ok	758 is "SeeAlso: MEM 0040h:0079h,MEM 0040h:007Ah,INT 17/AH=00h"
+bda	ibm-pc:memory:0040:0079	1	ok	760-761 give "PARALLEL DEVICE 2 TIME-OUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0079	2	ok	bios.h 103 defines BIOS_LPT2_TIMEOUT 0x479
+bda	ibm-pc:memory:0040:0079	closed 762-765 version	ok	762-765 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:0079	closed 766 see-also	ok	766 is "SeeAlso: MEM 0040h:0078h,MEM 0040h:007Ah,INT 17/AH=00h"
+bda	ibm-pc:memory:0040:007A	1	ok	768-769 give "PARALLEL DEVICE 3 TIME-OUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007A	2	ok	bios.h 104 defines BIOS_LPT3_TIMEOUT 0x47a
+bda	ibm-pc:memory:0040:007A	closed 770-773 version	ok	770-773 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007A	closed 774 see-also	ok	774 is "SeeAlso: MEM 0040h:0078h,MEM 0040h:0079h,MEM 0040h:007Bh\"PARALLEL\""
+bda	ibm-pc:memory:0040:007B	1	ok	776-777 give "PARALLEL DEVICE 4 TIME-OUT COUNTER (pre-PS, PS Models 25,30)" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007B	2	ok	786-787 give "INT 4Bh FLAGS (PS2 and newer)" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007B	3	ok	792-798 are the bit entries 7-6 reserved, 5 Virtual DMA supported [PS], 4 reserved, 3 intercepted, 2 reserved, 1 Generic SCSI, 0 reserved
+bda	ibm-pc:memory:0040:007B	4	ok	bios.h 105-107 name 0x47b as LPT4_TIMEOUT and as VIRTUAL_DMA_SUPPORT "set bit 5 to signal", plus (1 << 5)
+bda	ibm-pc:memory:0040:007B	closed 778-783 version	ok	778-783 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007B	closed 784 see-also	ok	784 is "SeeAlso: MEM 0040h:0078h,MEM 0040h:007Ah,MEM 0040h:007Bh\"INT 4Bh\""
+bda	ibm-pc:memory:0040:007B	closed 785 layout	ok	785 is a layout marker "--------m-M0040007B--------------------------"
+bda	ibm-pc:memory:0040:007B	closed 788 see-also	ok	788 is "SeeAlso: INT 4B/AX=8102h"
+bda	ibm-pc:memory:0040:007C	1	ok	800-801 give "SERIAL DEVICE 1 TIMEOUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007C	2	ok	bios.h 108 defines BIOS_COM1_TIMEOUT 0x47c
+bda	ibm-pc:memory:0040:007C	closed 802-805 version	ok	802-805 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007C	closed 806-807 see-also	ok	806-807 are "SeeAlso:" lines for MEM 0040h:0000h/007Dh/007Eh/007Fh and INT 14/AH=01h
+bda	ibm-pc:memory:0040:007D	1	ok	809-810 give "SERIAL DEVICE 2 TIMEOUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007D	2	ok	bios.h 109 defines BIOS_COM2_TIMEOUT 0x47d
+bda	ibm-pc:memory:0040:007D	closed 811-814 version	ok	811-814 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007D	closed 815-816 see-also	ok	815-816 are "SeeAlso:" lines for MEM 0040h:0002h/007Ch/007Eh/007Fh and INT 14/AH=01h
+bda	ibm-pc:memory:0040:007E	1	ok	818-819 give "SERIAL DEVICE 3 TIMEOUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007E	2	ok	bios.h 110 defines BIOS_COM3_TIMEOUT 0x47e
+bda	ibm-pc:memory:0040:007E	closed 820-823 version	ok	820-823 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007E	closed 824-825 see-also	ok	824-825 are "SeeAlso:" lines for MEM 0040h:0004h/007Ch/007Dh/007Fh and INT 14/AH=01h
+bda	ibm-pc:memory:0040:007F	1	ok	827-828 give "SERIAL DEVICE 4 TIMEOUT COUNTER" and "Size: BYTE"
+bda	ibm-pc:memory:0040:007F	2	ok	bios.h 111 defines BIOS_COM4_TIMEOUT 0x47f
+bda	ibm-pc:memory:0040:007F	closed 829-832 version	ok	829-832 are the DR-OpenDOS 7.02+ CONFIG.SYS note
+bda	ibm-pc:memory:0040:007F	closed 833-834 see-also	ok	833-834 are "SeeAlso:" lines for MEM 0040h:0006h/007Ch/007Dh/007Eh and INT 14/AH=01h
+bda	ibm-pc:memory:0040:0080	1	ok	836-837 give "KEYBOARD BUFFER START OFFSET FROM SEGMENT 40h (normally 1Eh)" and "Size: WORD"
+bda	ibm-pc:memory:0040:0080	2	ok	bios.h 112 defines BIOS_KEYBOARD_BUFFER_START 0x480 /* uint16_t */
+bda	ibm-pc:memory:0040:0080	closed 838 see-also	ok	838 is "SeeAlso: MEM 0040h:001Ah,MEM 0040h:001Eh,MEM 0040h:0082h,INT 16/AH=05h"
+bda	ibm-pc:memory:0040:0082	1	ok	840-841 give "KEYBOARD BUFFER END+1 OFFSET FROM SEGMENT 40h (normally 3Eh)" and "Size: WORD"
+bda	ibm-pc:memory:0040:0082	2	ok	bios.h 113 defines BIOS_KEYBOARD_BUFFER_END 0x482 /* uint16_t */
+bda	ibm-pc:memory:0040:0082	closed 842 version	ok	842 is "Note: XT BIOS dated 11/08/82 ends here"
+bda	ibm-pc:memory:0040:0082	closed 843 see-also	ok	843 is "SeeAlso: MEM 0040h:001Ch,MEM 0040h:003Eh,MEM 0040h:0080h,INT 16/AH=05h"
+bda	ibm-pc:memory:0040:0084	1	ok	845-846 give "VIDEO (EGA/MCGA/VGA) - ROWS ON SCREEN MINUS ONE" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0084	2	ok	bios.h 114 defines BIOS_ROWS_ON_SCREEN_MINUS_1 0x484
+bda	ibm-pc:memory:0040:0084	closed 847 see-also	ok	847 is "SeeAlso: MEM 0040h:0085h,INT 10/AX=1100h"
+bda	ibm-pc:memory:0040:0085	1	ok	849-850 give "VIDEO (EGA/MCGA/VGA) - CHARACTER HEIGHT IN SCAN-LINES" and "Size: WORD"
+bda	ibm-pc:memory:0040:0085	2	ok	bios.h 115 defines BIOS_FONT_HEIGHT 0x485 /* uint16_t */
+bda	ibm-pc:memory:0040:0085	closed 851 see-also	ok	851 is "SeeAlso: MEM 0040h:0084h,INT 10\"LIRVGA19\""
+bda	ibm-pc:memory:0040:0087	1	ok	854-855 give "VIDEO (EGA/VGA) CONTROL: [MCGA: =00h]" and "Size: BYTE"
+bda	ibm-pc:memory:0040:0087	2	ok	860-863 are the bit entries 7 do not clear RAM, 6-5 RAM on adapter, 4 reserved, 3 video system INactive
+bda	ibm-pc:memory:0040:0087	3	ok	864-868 are bit 2 wait for display enable, 1 mono monitor, 0 cursor emulation DISabled with the "When enabled" note
+bda	ibm-pc:memory:0040:0087	4	ok	bios.h 116 defines BIOS_VIDEO_INFO_0 0x487 /* EGA/VGA control */
+bda	ibm-pc:memory:0040:0087	closed 852 layout	ok	852 is the marker line "!!!"
+bda	ibm-pc:memory:0040:0087	closed 856 see-also	ok	856 is "SeeAlso: MEM 0040h:0084h,MEM 0040h:0085h,MEM 0040h:0088h"

@@ -1,0 +1,114 @@
+ym3526-device	chip:device:ym3526	1	ok	lines 45-46 give the 3.58 MHz master clock
+ym3526-device	chip:device:ym3526	2	ok	line 51 8-bit bidirectional bus
+ym3526-device	chip:device:ym3526	3	ok	line 53 CS, RD, WR, A0 control the bus
+ym3526-device	chip:device:ym3526	4	ok	line 54
+ym3526-device	chip:device:ym3526	5	ok	line 55
+ym3526-device	chip:device:ym3526	6	ok	line 56
+ym3526-device	chip:device:ym3526	7	ok	line 57
+ym3526-device	chip:device:ym3526	8	ok	line 58 high impedance, garbled level cells
+ym3526-device	chip:device:ym3526	9	ok	lines 59-60
+ym3526-device	chip:device:ym3526	10	ok	lines 59-60 masked by the program
+ym3526-device	chip:device:ym3526	11	ok	lines 61-62
+ym3526-device	chip:device:ym3526	12	ok	line 62
+ym3526-device	chip:device:ym3526	13	ok	lines 63-64
+ym3526-device	chip:device:ym3526	14	ok	lines 200-202 and 217 name IRQ, T1, T2 with no bit positions
+ym3526-device	chip:device:ym3526	101	ok	ymfm_opl.cpp 780-838 switch (offset & 1) with status/address port at case 0 and data port at case 1
+ym3526-device	chip:device:ym3526	102	over	lines 802 and 818 show only set_busy_end(12*...) and (84*...); which one is the address write and which the data write, and the unit "in clocks", are not in the quoted lines (true around: 3rdparty/ymfm/src/ymfm_opl.cpp:796-821 and ymfm.h:546 duration_in_clocks)
+ym3526-device	chip:device:ym3526	103	over	"mode register 0x04": line 1229 shows write(RegisterType::REG_MODE, 0) and no value for REG_MODE (true around: 3rdparty/ymfm/src/ymfm_opl.h:129 REG_MODE = 0x04)
+ym3526-device	chip:device:ym3526	104	ok	line 769 return m_fm.status() | 0x06
+ym3526-device	chip:device:ym3526	105	ok	lines 779, 786-789 result 0xff returned at offset 1
+ym3526-device	chip:device:ym3526	106	ok	ymfm_mame.h 207-210 whole device_reset body is m_chip.reset()
+ym3526-device	chip:device:ym3526	107	ok	ymfm_opl.cpp 778-790 whole read body has only the offset & 1 dispatch
+ym3526-device	chip:device:ym3526	108	ok	ymfm_opl.cpp 831-842 whole write body has only the offset & 1 dispatch
+ym3526-device	chip:device:ym3526	agrees mame 4	ok	line 805 m_address = data
+ym3526-device	chip:device:ym3526	agrees mame 5	ok	line 821 m_fm.write(m_address, data)
+ym3526-device	chip:device:ym3526	agrees mame 6	ok	lines 769, 1444, 783 status read
+ym3526-device	chip:device:ym3526	agrees mame 9	ok	ipp 1510-1513 timer flags, 1540 irq state, 1550 and mame.h 99 drive the line
+ym3526-device	chip:device:ym3526	agrees mame 10	ok	ipp 1540 m_irq_mask and status_mask() from register 0x04 (opl.h 206)
+ym3526-device	chip:device:ym3526	agrees mame 12	ok	opl.cpp 118 fill_n to 0, ipp 1225 m_regs.reset()
+ym3526-device	chip:device:ym3526	agrees mame 14	ok	ipp 1544 IRQ bit, 1510-1513 timer flags, 1444 and opl.cpp 769 status read
+ym3526	ym3526:register:0x01	1	ok	line 205
+ym3526	ym3526:register:0x01	2	ok	line 108
+ym3526	ym3526:register:0x01	3	ok	line 108 usually set to 0
+ym3526	ym3526:register:0x01	101	over	"returns 0 for this chip revision" needs IsOpl2 = (Revision == 2) and the else arm ": 0" of op_waveform, neither in the quoted lines (line 246 is cut before it) (true around: 3rdparty/ymfm/src/ymfm_opl.h:116-118,246)
+ym3526	ym3526:register:0x01	agrees mame 2	ok	opl.cpp 203 store, opl.h 202 test() reads byte 0x01
+ym3526	ym3526:register:0x02	1	ok	line 206
+ym3526	ym3526:register:0x02	2	ok	line 109
+ym3526	ym3526:register:0x02	101	over	"in clocks" is not in lines 1480/1486 (set_timer's argument is only period * OPERATORS * m_clock_prescale) (true around: 3rdparty/ymfm/src/ymfm.h:546 duration_in_clocks)
+ym3526	ym3526:register:0x02	agrees mame 2	ok	opl.cpp 203 store, opl.h 204 timer_a_value
+ym3526	ym3526:register:0x03	1	ok	line 207
+ym3526	ym3526:register:0x03	2	ok	line 110
+ym3526	ym3526:register:0x03	101	over	same as 0x02 101: unit "in clocks" not in lines 1480/1486 (true around: 3rdparty/ymfm/src/ymfm.h:546)
+ym3526	ym3526:register:0x03	agrees mame 2	ok	opl.cpp 203 store, opl.h 205 timer_b_value
+ym3526	ym3526:register:0x04	1	ok	line 208
+ym3526	ym3526:register:0x04	2	ok	line 113
+ym3526	ym3526:register:0x04	3	ok	line 113
+ym3526	ym3526:register:0x04	101	ok	opl.cpp 200-203 and REG_MODE = 0x04 at opl.h 129
+ym3526	ym3526:register:0x04	102	over	"in order with the timers" is the comment at ipp 1402-1403 ("schedule these writes to ensure ordering with timers"), outside the quoted 1405-1408 (true around: 3rdparty/ymfm/src/ymfm_fm.ipp:1402-1408)
+ym3526	ym3526:register:0x04	103	ok	status_mask() = byte(0x04,0,8) & 0x78 used at 1444 and 1540
+ym3526	ym3526:register:0x04	104	ok	ipp 1584-1587 comment and -(m_total_clocks & 15)
+ym3526	ym3526:register:0x04	105	ok	opl.h 210-211
+ym3526	ym3526:register:0x04	agrees mame 2	ok	store 203, load_timer_b/a at 212-213, update_timer 1587-1588
+ym3526	ym3526:register:0x04	agrees mame 3	ok	irq_reset/reset_timer_* 207-209, set_reset_status 1573 and 1582
+ym3526	ym3526:register:0x08	1	ok	line 209
+ym3526	ym3526:register:0x08	2	ok	line 114
+ym3526	ym3526:register:0x08	3	ok	line 115
+ym3526	ym3526:register:0x08	101	ok	ipp 1515-1522 and CSM_TRIGGER_MASK at opl.h 132
+ym3526	ym3526:register:0x08	102	ok	opl.cpp 298-302 bitfield(block_freq, 9 - note_select(), 1) and the "reversed" comment
+ym3526	ym3526:register:0x08	agrees mame 2	ok	store 203, csm() opl.h 214, trigger ipp 1515-1522
+ym3526	ym3526:register:0x08	agrees mame 3	ok	store 203, note_select() opl.h 215, use at opl.cpp 302
+ym3526	ym3526:register:0xBD	1	ok	line 215
+ym3526	ym3526:register:0xBD	2	ok	line 126
+ym3526	ym3526:register:0xBD	3	ok	line 127 stray T
+ym3526	ym3526:register:0xBD	4	ok	line 128
+ym3526	ym3526:register:0xBD	5	ok	line 128 reads 0 = 74, 1 = 146
+ym3526	ym3526:register:0xBD	6	ok	line 129
+ym3526	ym3526:register:0xBD	7	ok	line 129
+ym3526	ym3526:register:0xBD	agrees mame 2	ok	store 203, rhythm key-on 206-211 and ipp 1425-1431
+ym3526	ym3526:register:0xBD	agrees mame 3	ok	bit 5 at opl.cpp 209, rhythm_enable opl.h 218, is_rhythm 262-265
+ym3526	ym3526:register:0xBD	agrees mame 4	ok	lfo_pm_depth bit 6 opl.h 217, pm_scale shift opl.cpp 264
+ym3526	ym3526:register:0xBD	agrees mame 6	ok	lfo_am_depth bit 7 opl.h 216, shift 9 - 2*am_depth at opl.cpp 251
+ym3526	ym3526:register:0xA0..0xA8	1	ok	line 196
+ym3526	ym3526:register:0xA0..0xA8	2	ok	line 123
+ym3526	ym3526:register:0xA0..0xA8	101	over	lines 225 and 354 show 5 bits from 0xb0 plus 8 from 0xa0 and a 10-bit field at bit 0; which 2 bits come from 0xb0 (the block sits at bits 10-12) is not in them (true around: 3rdparty/ymfm/src/ymfm_opl.cpp:289-294,364)
+ym3526	ym3526:register:0xA0..0xA8	agrees mame 2	agrees-no	lines 203 (store), 225 (accessor) and 368 (return of phase_step * multiple) never show the F-number reaching the phase step; the use is at opl.cpp 354-365
+ym3526	ym3526:register:0xB0..0xB8	1	ok	line 214
+ym3526	ym3526:register:0xB0..0xB8	2	ok	line 124
+ym3526	ym3526:register:0xB0..0xB8	3	ok	line 125
+ym3526	ym3526:register:0xB0..0xB8	4	ok	lines 197-199
+ym3526	ym3526:register:0xB0..0xB8	agrees mame 2	ok	store 203, block at opl.cpp 364-365 shifts the phase step
+ym3526	ym3526:register:0xB0..0xB8	agrees mame 3	ok	bit 5 to opmask 214-224, keyonoff ipp 1420-1424, 842-844, 521
+ym3526	ym3526:register:0xC0..0xC8	1	ok	line 216
+ym3526	ym3526:register:0xC0..0xC8	2	ok	line 130
+ym3526	ym3526:register:0xC0..0xC8	3	ok	line 131
+ym3526	ym3526:register:0xC0..0xC8	agrees mame 2	ok	store 203, ch_feedback opl.h 226, ipp 925-927 feedback shift
+ym3526	ym3526:register:0xC0..0xC8	agrees mame 3	ok	store 203, ch_algorithm bit 0, ipp 941-951 FM modulation versus additive
+ym3526	ym3526:register:0x20..0x35	1	ok	line 210
+ym3526	ym3526:register:0x20..0x35	2	ok	line 116
+ym3526	ym3526:register:0x20..0x35	3	ok	line 132
+ym3526	ym3526:register:0x20..0x35	4	ok	lines 137 and 117, the missing digit is acknowledged in the sentence
+ym3526	ym3526:register:0x20..0x35	5	ok	line 118
+ym3526	ym3526:register:0x20..0x35	6	ok	line 119
+ym3526	ym3526:register:0x20..0x35	101	ok	opl.cpp 307-312 comment table and 0xc2aa lookup
+ym3526	ym3526:register:0x20..0x35	agrees mame 2	ok	store 203, op_multiple opl.h 239, cache.multiple 309-312
+ym3526	ym3526:register:0x20..0x35	agrees mame 3	ok	op_ksr opl.h 238, ksrval shift at opl.cpp 335-337
+ym3526	ym3526:register:0x20..0x35	agrees mame 4	ok	op_eg_sustain opl.h 237, sustain rate 0 or release rate at opl.cpp 338
+ym3526	ym3526:register:0x20..0x35	agrees mame 5	ok	op_lfo_pm_enable opl.h 236, opl.cpp 316-319
+ym3526	ym3526:register:0x20..0x35	agrees mame 6	ok	op_lfo_am_enable opl.h 235, ipp 777-778
+ym3526	ym3526:register:0x40..0x55	1	ok	line 211
+ym3526	ym3526:register:0x40..0x55	2	ok	line 120
+ym3526	ym3526:register:0x40..0x55	3	ok	line 133
+ym3526	ym3526:register:0x40..0x55	101	ok	opl.h 240 returns bitfield(temp,1) | (bitfield(temp,0) << 1), so 1 gives 2 and 2 gives 1
+ym3526	ym3526:register:0x40..0x55	agrees mame 2	ok	store 203, op_total_level opl.h 241, opl.cpp 322
+ym3526	ym3526:register:0x40..0x55	agrees mame 3	ok	op_ksl opl.h 240, attenuation added at opl.cpp 325-327
+ym3526	ym3526:register:0x60..0x75	1	ok	line 212
+ym3526	ym3526:register:0x60..0x75	2	ok	line 138
+ym3526	ym3526:register:0x60..0x75	3	ok	line 139
+ym3526	ym3526:register:0x60..0x75	agrees mame 2	ok	store 203, op_decay_rate opl.h 243, opl.cpp 337
+ym3526	ym3526:register:0x60..0x75	agrees mame 3	ok	op_attack_rate opl.h 242, opl.cpp 336
+ym3526	ym3526:register:0x80..0x95	1	ok	line 213
+ym3526	ym3526:register:0x80..0x95	2	ok	line 121
+ym3526	ym3526:register:0x80..0x95	3	ok	line 122
+ym3526	ym3526:register:0x80..0x95	101	ok	opl.cpp 330-332 (15+1)&0x10 ORed in gives 31, then << 5
+ym3526	ym3526:register:0x80..0x95	agrees mame 2	ok	store 203, op_release_rate opl.h 245, opl.cpp 338-339
+ym3526	ym3526:register:0x80..0x95	agrees mame 3	ok	op_sustain_level opl.h 244, opl.cpp 330-332

@@ -1,0 +1,4 @@
+upd1990a-device rc=0 TOTAL entries 1, items 157, open 0, faults 0
+upd1990a rc=0 TOTAL entries 10, items 91, open 0, faults 0
+upd1990a-commands rc=0 TOTAL entries 11, items 198, open 0, faults 0
+final-check rc=0

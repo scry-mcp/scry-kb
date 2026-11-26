@@ -1,0 +1,3 @@
+ymopm-device rc=0 TOTAL entries 1, items 128, open 0, faults 0
+ym2151 rc=0 TOTAL entries 21, items 389, open 0, faults 0
+writer-check rc=0

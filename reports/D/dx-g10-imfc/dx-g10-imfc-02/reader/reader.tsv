@@ -1,0 +1,19 @@
+imfc	imfc:register:0x60..0x6F	1	ok	2872 ENV_BITS=10 and 3960 store (v & 0x7f) << 3 in op->tl, the line's "7bit TL"
+imfc	imfc:register:0x60..0x6F	2	ok	3731 decodes the operator from r (bits 0-2 channel, bits 3-4 operator) and 3960 stores v & 0x7f in it
+imfc	imfc:register:0x60..0x6F	3	over	5204-5216 and 4634-4642 show a ROM-address routine calling m_ya2151's register_w and data_w; neither "Z80" nor "OPP" appears (Z80 true around: src/hardware/imfc.cpp:8-10; no line of the source or the document names an OPP)
+imfc	imfc:register:0x80..0x8F	1	ok	3968 stores 5 - (v >> 6) as ks and 3969 stores 32 + ((v & 0x1f) << 1), or 0, as ar
+imfc	imfc:register:0x80..0x8F	2	ok	3971-3981 recompute ar's two entries on an ar or ks change; 3982-3989 recompute d1r, d2r and rr's on a ks change
+imfc	imfc:register:0x80..0x8F	3	ok	3973-3975 index eg_rate_shift and eg_rate_select by ar + (kc >> ks); 3140 and 3191 declare both tables
+imfc	imfc:register:0x80..0x8F	4	over	5204-5216 and 4634-4642 show a ROM-address routine calling m_ya2151's register_w and data_w; neither "Z80" nor "OPP" appears (Z80 true around: src/hardware/imfc.cpp:8-10; no line of the source or the document names an OPP)
+imfc	imfc:register:0xA0..0xAF	1	ok	3992-3994 set AMmask from bit 7 under the comment "LFO AM enable" and store 32 + ((v & 0x1f) << 1), or 0, as d1r
+imfc	imfc:register:0xA0..0xAF	2	ok	3993-3996 store AMmask and d1r, then eg_sh_d1r and eg_sel_d1r
+imfc	imfc:register:0xA0..0xAF	3	ok	3995-3996 index eg_rate_shift and eg_rate_select by d1r + (kc >> ks); 3140 and 3191 declare both tables
+imfc	imfc:register:0xA0..0xAF	4	over	5204-5216 and 4634-4642 show a ROM-address routine calling m_ya2151's register_w and data_w; neither "Z80" nor "OPP" appears (Z80 true around: src/hardware/imfc.cpp:8-10; no line of the source or the document names an OPP)
+imfc	imfc:register:0xC0..0xCF	1	ok	3247 defines dt2_tab {0, 384, 500, 608}, 4002 indexes it by v >> 6, 4008 stores 32 + ((v & 0x1f) << 1), or 0, as d2r
+imfc	imfc:register:0xC0..0xCF	2	ok	4001-4010 store dt2 and d2r, recompute freq when dt2 changed (4003-4006), then eg_sh_d2r and eg_sel_d2r
+imfc	imfc:register:0xC0..0xCF	3	ok	4009-4010 index eg_rate_shift and eg_rate_select by d2r + (kc >> ks); 3140 and 3191 declare both tables
+imfc	imfc:register:0xC0..0xCF	4	over	5204-5216 and 4634-4642 show a ROM-address routine calling m_ya2151's register_w and data_w; neither "Z80" nor "OPP" appears (Z80 true around: src/hardware/imfc.cpp:8-10; no line of the source or the document names an OPP)
+imfc	imfc:register:0xE0..0xEF	1	ok	4014 stores d1l_tab[v >> 4] in d1l and 4015 stores 34 + ((v & 0x0f) << 2) in rr
+imfc	imfc:register:0xE0..0xEF	2	ok	4013-4017 store d1l and rr, then eg_sh_rr and eg_sel_rr
+imfc	imfc:register:0xE0..0xEF	3	ok	4016-4017 index eg_rate_shift and eg_rate_select by rr + (kc >> ks); 3140 and 3191 declare both tables
+imfc	imfc:register:0xE0..0xEF	4	over	5204-5216 and 4634-4642 show a ROM-address routine calling m_ya2151's register_w and data_w; neither "Z80" nor "OPP" appears (Z80 true around: src/hardware/imfc.cpp:8-10; no line of the source or the document names an OPP)

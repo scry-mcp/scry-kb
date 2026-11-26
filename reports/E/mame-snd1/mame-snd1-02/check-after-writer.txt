@@ -1,0 +1,7 @@
+msm5205 rc=0 TOTAL entries 9, items 102, open 0, faults 0
+upd7759-device rc=0 TOTAL entries 1, items 134, open 0, faults 0
+upd7759 rc=0 TOTAL entries 5, items 104, open 0, faults 0
+upd7759-commands rc=0 TOTAL entries 5, items 47, open 0, faults 0
+ym3526-device not written (carried to the next slice)
+ym3526 not written (carried to the next slice)
+writer-check rc=0

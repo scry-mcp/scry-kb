@@ -1,0 +1,10 @@
+pia6821:register:0x00:read: rows 15, quotes 18, items 86, open 0, owed elsewhere 1, faults 0
+pia6821:register:0x00:write: rows 4, quotes 4, items 42, open 0, owed elsewhere 0, faults 0
+pia6821:register:0x01:read: rows 6, quotes 7, items 39, open 0, owed elsewhere 2, faults 0
+pia6821:register:0x01:write: rows 8, quotes 8, items 65, open 0, owed elsewhere 0, faults 0
+pia6821:register:0x02:read: rows 9, quotes 12, items 54, open 0, owed elsewhere 1, faults 0
+pia6821:register:0x02:write: rows 8, quotes 8, items 47, open 0, owed elsewhere 1, faults 0
+pia6821:register:0x03:read: rows 7, quotes 7, items 29, open 0, owed elsewhere 1, faults 0
+pia6821:register:0x03:write: rows 8, quotes 9, items 48, open 0, owed elsewhere 0, faults 0
+official: official lines 138, owned by an entry 138, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 8, items 410, open 0, faults 0

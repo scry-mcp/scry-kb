@@ -1,0 +1,205 @@
+mc6845-device	chip:device:mc6845	101	ok	lines 1029-1032 restart line timer, 1038 and 1042 clear m_line_address and m_cursor_x; differs from doc stop of display
+mc6845-device	chip:device:mc6845	102	ok	full body 1020-1046 calls only de, hsync, vsync callbacks; no cursor callback; row 4 says all outputs low
+mc6845-device	chip:device:mc6845	103	ok	lines 1037,1043,1044,1045 store 0 into the four named members; row 6 says control registers unchanged
+mc6845-device	chip:device:mc6845	104	ok	status_r 142-159 builds ret only from flags; 940-942 (mc6845_device::device_start, 909) set all three false
+mc6845-device	chip:device:mc6845	105	ok	address_w 138 stores data&0x1f; 189 is register_r switch and 224 register_w switch on the latch
+mc6845-device	chip:device:mc6845	agrees mame 9	agrees-no	line 138 stores a 5-bit pointer only; "write-only" half is not shown and row 10 note says status_r answers (142-159); row 9 sentence includes write-only
+mc6845-device	chip:device:mc6845	agrees mame 11	ok	line 138 stores data&0x1f in m_register_address_latch, the pointer to the other registers
+mc146818	mc146818:register:0x0C	201	ok	cmos.cpp 190-193 (cmos_timerevent) activates IRQ 8 on acknowledged && regs[0x0c]&0x70; 440 sets acknowledged in the read of 0x0c
+mc146818	mc146818:register:0x0C	202	ok	line 161 sets PF only inside if (regs[0xb] & 0x40)
+mc146818	mc146818:register:0x0C	203	ok	lines 442-444 OR 0x80|0x40 into val (the returned value) when PIE and PF set; 190-193 activate IRQ 8 separately
+mc146818	mc146818:register:0x0C	204	ok	lines 448-450 same for AF/AIE bit 5
+mc146818	mc146818:register:0x0C	205	ok	line 178 sets UF only inside if (regs[0xb] & 0x10)
+mc146818	mc146818:register:0x0C	206	ok	lines 445-447 same for UF/UIE bit 4
+mc146818	mc146818:register:0x0C	101	ok	lines 661-665 hold clear and update_irq inside !side_effects_disabled(); no official line speaks of it
+mc146818	mc146818:register:0x0C	agrees mame 2	ok	whole body 711-714 (case REG_C/REG_D) only breaks, no store
+mc146818	mc146818:register:0x0C	agrees mame 6	ok	same body, stores nothing
+mc146818	mc146818:register:0x0C	agrees mame 18	ok	same body, stores nothing
+mc146818	mc146818:register:0x0C	agrees mame 3	ok	update_irq 571-577 sets IRQF when UF&UIE or AF&AIE or PF&PIE
+mc146818	mc146818:register:0x0C	agrees mame 4	ok	571-577 set IRQF and m_write_irq(ASSERT_LINE) together
+mc146818	mc146818:register:0x0C	agrees mame 9	ok	571-577 PF&&PIE gives IRQF and ASSERT_LINE
+mc146818	mc146818:register:0x0C	agrees mame 12	ok	571-577 AF&&AIE gives IRQF and ASSERT_LINE
+mc146818	mc146818:register:0x0C	agrees mame 15	ok	571-577 UF&&UIE gives IRQF and ASSERT_LINE
+mc146818	mc146818:register:0x0C	agrees mame 5	ok	661-665 clear IRQF|PF|AF|UF after data captured at 659 (guarded by side effects, extra 101)
+mc146818	mc146818:register:0x0C	agrees mame 10	ok	661-665 clears PF on read
+mc146818	mc146818:register:0x0C	agrees mame 13	ok	661-665 clears AF on read
+mc146818	mc146818:register:0x0C	agrees mame 16	ok	661-665 clears UF on read
+mc146818	mc146818:register:0x0C	agrees mame 7	agrees-no	lines 117 and 123-127 show the edge (sqw_state toggle, rising edge sets PF, no PIE test) but not the "selected tap" half: the rate comes from the RS bits in update_timer, outside the cited lines
+mc146818	mc146818:register:0x0C	agrees mame 11	ok	220-226 set AF when seconds, minutes and hours match the alarm (or are dont-care)
+mc146818	mc146818:register:0x0C	agrees mame 14	agrees-no	line 238 alone is a store of UF; "after each update cycle" is the position in the update callback (end of the function, after UIP is cleared, 229-240), outside the cited line
+mc146818	mc146818:register:0x0C	agrees mame 17	ok	line 659 masks Register C with IRQF|PF|AF|UF so b3..b0 read 0
+mc146818	mc146818:register:0x0C	agrees dosbox-x 2	ok	whole body 364-365 (case 0x0c) only breaks
+mc146818	mc146818:register:0x0C	agrees dosbox-x 6	ok	same body
+mc146818	mc146818:register:0x0C	agrees dosbox-x 18	ok	same body
+mc146818	mc146818:register:0x0C	agrees dosbox-x 3	ok	442-450 OR bit 7 into the returned val when flag and enable are both set
+mc146818	mc146818:register:0x0C	agrees dosbox-x 5	ok	451 regs[0xc]=0 on read
+mc146818	mc146818:register:0x0C	agrees dosbox-x 10	ok	451 clears PF on read
+mc146818	mc146818:register:0x0C	agrees dosbox-x 13	ok	451 clears AF on read
+mc146818	mc146818:register:0x0C	agrees dosbox-x 16	ok	451 clears UF on read
+mc146818	mc146818:register:0x0C	agrees dosbox-x 11	ok	147-148 (cmos_checkalarm) set AF when sec, min and hour match the alarm
+mc146818	mc146818:register:0x0C	agrees dosbox-x 17	ok	every store to regs[0xc] (148,161,178,451,588; grep of the file finds no other, CMOS_SetRegister is called only with 0x14) puts only bits 5,6,4 or 0; read adds bit 7
+mc146818	mc146818:register:0x0D	201	ok	line 367 stores val & 0x80 into regs[cmos.reg] for case 0x0d
+mc146818	mc146818:register:0x0D	202	ok	line 367, same store
+mc146818	mc146818:register:0x0D	203	ok	line 589 regs[0x0d]=0x80 in the reset function (lines 570-600)
+mc146818	mc146818:register:0x0D	204	ok	589 and 367 store; read case 534-544 is a plain return of regs[cmos.reg]
+mc146818	mc146818:register:0x0D	205	ok	read case 534-544 returns the stored byte, no power-sense input in the body
+mc146818	mc146818:register:0x0D	101	ok	668-672 read then OR; nvram_default 259 inside the m_region.found() branch (251-259) and nvram_read 288 OR VRT
+mc146818	mc146818:register:0x0D	102	ok	669 assigns the whole m_data[REG_D] to data (670-672 do not change data); nvram_read 284 reads the whole array from the file
+mc146818	mc146818:register:0x0D	106	vs	sentence is right but its class is not absent: the cited read case itself (line 671) forces VRT to 1 after the read, so a program observes VRT set regardless of any power state (a fixed answer); should be differs
+mc146818	mc146818:register:0x0D	agrees mame 2	ok	whole body 712-714 only breaks, no store
+mc146818	mc146818:register:0x0D	agrees mame 6	ok	same body
+mc146818	mc146818:register:0x0D	agrees mame 10	ok	same body
+mc146818	mc146818:register:0x0D	agrees mame 3	ok	671 stores VRT into bit 7 of m_data[REG_D]
+mc146818	mc146818:register:0x0D	agrees mame 7	ok	whole device_reset 99-109 stores nothing into REG_D; update_irq (565-585) does not touch it (printed "as documented", not as a nothing-closure)
+mc146818	mc146818:register:0x0D	agrees dosbox-x 3	ok	589 stores 0x80 into regs[0x0d], bit 7
+mc146818	mc146818:register:0x0D	agrees dosbox-x 10	ok	367 stores only val & 0x80, so bits 6..0 are not written
+mc146818	mc146818:register:0x0D	agrees dosbox-x 11	ok	stores to regs[0x0d] are 367 (0x80 mask) and 589 (0x80); no other store found by grep; 544 returns it
+mc6845	mc6845:register:0x00	201	ok	vga_other.cpp 245-246 case 0x00 returns vga.other.htotal
+mc6845	mc6845:register:0x00	202	ok	line 74 calls VGA_StartResize when htotal ^ val; no official line speaks of resizing
+mc6845	mc6845:register:0x00	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x00	agrees mame 2	ok	line 226 stores data & 0xff in m_horiz_char_total
+mc6845	mc6845:register:0x00	agrees mame 4	ok	line 226 same store as the horizontal total
+mc6845	mc6845:register:0x00	agrees dosbox-x 2	ok	line 75 stores val in vga.other.htotal
+mc6845	mc6845:register:0x00	agrees dosbox-x 4	ok	line 75 same store
+mc6845	mc6845:register:0x01	201	ok	247-248 case 0x01 returns vga.other.hdend
+mc6845	mc6845:register:0x01	202	ok	line 78 calls VGA_StartResize when hdend ^ val
+mc6845	mc6845:register:0x01	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x01	agrees mame 2	ok	line 227 stores data & 0xff in m_horiz_disp
+mc6845	mc6845:register:0x01	agrees mame 4	ok	line 227 same store
+mc6845	mc6845:register:0x01	agrees dosbox-x 2	ok	line 79 stores val in vga.other.hdend
+mc6845	mc6845:register:0x01	agrees dosbox-x 4	ok	line 79 same store
+mc6845	mc6845:register:0x02	201	ok	249-250 case 0x02 returns vga.other.hsyncp
+mc6845	mc6845:register:0x02	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x02	agrees mame 2	ok	line 228 stores data & 0xff in m_horiz_sync_pos
+mc6845	mc6845:register:0x02	agrees mame 4	ok	line 228 same store
+mc6845	mc6845:register:0x02	agrees dosbox-x 2	ok	line 82 stores val in vga.other.hsyncp
+mc6845	mc6845:register:0x02	agrees dosbox-x 4	ok	line 82 same store
+mc6845	mc6845:register:0x03	201	ok	85-87 store val&0xf in hsyncw and vsyncw = val>>4 on Tandy, else 16
+mc6845	mc6845:register:0x03	202	ok	251-254 return hsyncw, with vsyncw<<4 ORed on Tandy
+mc6845	mc6845:register:0x03	203	ok	85-86 Tandy stores val>>4, else vsyncw = 16
+mc6845	mc6845:register:0x03	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x03	102	ok	317-318 (recompute_parameters) and 689 (hsync_on) map a zero low nibble to 0x10
+mc6845	mc6845:register:0x03	agrees mame 2	ok	line 229 stores data & 0xff in m_sync_width
+mc6845	mc6845:register:0x03	agrees mame 4	ok	line 229 same store
+mc6845	mc6845:register:0x03	agrees dosbox-x 4	ok	line 87 stores val & 0xf in hsyncw
+mc6845	mc6845:register:0x03	agrees mame 5	ok	315 yields 0x10 when m_supports_vert_sync_width is false (939, mc6845_device::device_start), 329 uses it as the vsync length
+mc6845	mc6845:register:0x03	agrees mame 6	ok	314 takes the low nibble, 327 makes it the hsync length in columns
+mc6845	mc6845:register:0x03	agrees dosbox-x 6	ok	line 87 stores the low nibble 0..15
+mc6845	mc6845:register:0x03	agrees dosbox-x 7	agrees-no	line 87 stores the width and 7668 only computes hrend = hrstart + hsyncw as a local; nothing cited shows an absent HS for width 0 (consumer of hrstart/hrend not shown)
+mc6845	mc6845:register:0x04	201	ok	91-94 Tandy stores val&0xff, other types val&0x7f
+mc6845	mc6845:register:0x04	202	ok	255-256 case 0x04 returns vga.other.vtotal
+mc6845	mc6845:register:0x04	203	ok	line 90 calls VGA_StartResize when vtotal ^ val
+mc6845	mc6845:register:0x04	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x04	agrees mame 2	ok	line 230 stores data & 0x7f in m_vert_char_total
+mc6845	mc6845:register:0x04	agrees mame 4	ok	line 230 same store
+mc6845	mc6845:register:0x04	agrees dosbox-x 4	ok	92 and 94 store val into vtotal
+mc6845	mc6845:register:0x05	201	ok	line 98 stores (uint8_t)val, no mask
+mc6845	mc6845:register:0x05	202	ok	257-258 case 0x05 returns vadjust
+mc6845	mc6845:register:0x05	203	ok	line 97 calls VGA_StartResize when vadjust ^ val
+mc6845	mc6845:register:0x05	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x05	agrees mame 2	ok	line 231 stores data & 0x1f in m_vert_total_adj
+mc6845	mc6845:register:0x05	agrees mame 4	ok	line 231 same store
+mc6845	mc6845:register:0x05	agrees dosbox-x 4	ok	line 98 stores val in vadjust
+mc6845	mc6845:register:0x06	201	ok	102-105 Tandy val&0xff, others val&0x7f
+mc6845	mc6845:register:0x06	202	ok	259-260 case 0x06 returns vdend
+mc6845	mc6845:register:0x06	203	ok	line 101 calls VGA_StartResize when vdend ^ val
+mc6845	mc6845:register:0x06	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x06	agrees mame 1	ok	line 232 stores data & 0x7f in m_vert_disp
+mc6845	mc6845:register:0x06	agrees mame 3	ok	line 232 same store
+mc6845	mc6845:register:0x06	agrees dosbox-x 3	ok	103 and 105 store into vdend
+mc6845	mc6845:register:0x07	201	ok	line 108 stores (uint8_t)val, no mask
+mc6845	mc6845:register:0x07	202	ok	261-262 case 0x07 returns vsyncp
+mc6845	mc6845:register:0x07	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x07	agrees mame 2	ok	line 233 stores data & 0x7f in m_vert_sync_pos
+mc6845	mc6845:register:0x07	agrees mame 4	ok	line 233 same store
+mc6845	mc6845:register:0x07	agrees dosbox-x 4	ok	line 108 stores val in vsyncp
+mc6845	mc6845:register:0x08	201	ok	cases 0x07 then 0x09 adjacent (107-110) and default arm 238-240 logs the illegal index; no case 0x08 in the file (grep)
+mc6845	mc6845:register:0x08	202	ok	cases 0x07 then 0x09 adjacent (107-110) and default arm 238-240 logs the illegal index; no case 0x08 in the file (grep)
+mc6845	mc6845:register:0x08	203	ok	cases 0x07 then 0x09 adjacent (107-110) and default arm 238-240 logs the illegal index; no case 0x08 in the file (grep)
+mc6845	mc6845:register:0x08	204	ok	read switch 261-264 has no 0x08 between 0x07 and 0x09; default 289-291 logs, 293 returns ~0
+mc6845	mc6845:register:0x08	101	ok	234 stores data & 0xff, 81 macro is low two bits == 3, 301 adds m_interlace_adjust under it
+mc6845	mc6845:register:0x08	102	vs	class: lines 81 and 301 read the interlace mode from the two low bits, which is what row 4 says; the 8-bit store shows nothing that departs from "only interlace, by the low two bits"
+mc6845	mc6845:register:0x08	103	vs	class: macro line 81 tests low bits == 3 for interlace and video, which is Table 3 row 11; the 8-bit store is not a Table 3 matter; no cited line shows a departure from row 5
+mc6845	mc6845:register:0x08	104	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x09	201	ok	263-264 case 0x09 returns max_scanline
+mc6845	mc6845:register:0x09	202	ok	line 112 calls VGA_StartResize when max_scanline ^ val
+mc6845	mc6845:register:0x09	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x09	agrees mame 2	ok	line 235 stores data & 0x1f in m_max_ras_addr
+mc6845	mc6845:register:0x09	agrees mame 4	ok	line 235 same store
+mc6845	mc6845:register:0x09	agrees dosbox-x 2	ok	111-113 mask to 5 bits and store in max_scanline
+mc6845	mc6845:register:0x09	agrees dosbox-x 4	ok	111-113 same store
+mc6845	mc6845:register:0x09	agrees mame 5	ok	301 char height = m_max_ras_addr + adjust, with both adjusts 1 at 971-972 (mc6845_device init), so one more than the stored value
+mc6845	mc6845:register:0x09	agrees dosbox-x 5	ok	7670 address_line_total = max_scanline + 1
+mc6845	mc6845:register:0x0A	201	ok	line 116 stores val & 0x3f in cursor_start
+mc6845	mc6845:register:0x0A	202	ok	265-266 case 0x0A returns cursor_start
+mc6845	mc6845:register:0x0A	203	ok	116 stores val&0x3f, 117 sline = val&0x1f
+mc6845	mc6845:register:0x0A	204	ok	116 and 118 enabled = ((val & 0x60) != 0x20), false only for bit6=0 bit5=1
+mc6845	mc6845:register:0x0A	205	ok	same lines 116-118
+mc6845	mc6845:register:0x0A	206	ok	lines 116 and 118 as stated
+mc6845	mc6845:register:0x0A	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x0A	agrees mame 2	ok	line 236 stores data & 0x7f in m_cursor_start_ras
+mc6845	mc6845:register:0x0A	agrees mame 4	ok	line 236 same store
+mc6845	mc6845:register:0x0A	agrees mame 5	ok	236 store, 782-789 switch on m_cursor_start_ras & 0x60 sets cursor state
+mc6845	mc6845:register:0x0A	agrees mame 6	agrees-no	lines 782-801 give the four arms but only as counter-bit toggles (0x10 and 0x20 of m_cursor_blink_count); the unit of that counter (778-779, one increment per update_cursor_state call) is outside the lines, so "1/16" and "1/32 field rate" are not established; toggling on bit 0x10 flips every 16 counts
+mc6845	mc6845:register:0x0A	agrees mame 9	agrees-no	lines 236 and 791-801 show bit 5 choosing the period when bit 6 is set, but not the no-blink side of bit 6 (arms 0x00 and 0x20 at 782-789 are not cited)
+mc6845	mc6845:register:0x0B	201	ok	267-268 case 0x0B returns cursor_end
+mc6845	mc6845:register:0x0B	101	over	lines 187 and 200-201 show the initial zero and a default case but not that this register is not a case of the switch (true around: mc6845.cpp:190-201)
+mc6845	mc6845:register:0x0B	agrees mame 2	ok	line 237 stores data & 0x1f in m_cursor_end_ras
+mc6845	mc6845:register:0x0B	agrees mame 4	ok	line 237 same store
+mc6845	mc6845:register:0x0B	agrees dosbox-x 2	ok	121 and 122 store val&0x1f
+mc6845	mc6845:register:0x0B	agrees dosbox-x 4	ok	121 and 122 store the end scan line
+mc6845	mc6845:register:0x0C	201	ok	127-130 MCGA/Olivetti/3270PC mask 0xFF else 0x3F in the high byte; 133 low byte
+mc6845	mc6845:register:0x0C	202	ok	same lines 127-133
+mc6845	mc6845:register:0x0C	203	ok	269-272 return display_start high and low bytes
+mc6845	mc6845:register:0x0C	101	ok	191-192 ternary yields 0 unless m_supports_disp_start_addr_r; 938 sets it false in mc6845_device::device_start
+mc6845	mc6845:register:0x0C	agrees mame 2	ok	238-239 store 6 high bits and 8 low bits of m_disp_start_addr
+mc6845	mc6845:register:0x0C	agrees mame 4	ok	238-239 store the start address (row says the pair is stored)
+mc6845	mc6845:register:0x0C	agrees mame 6	agrees-no	lines 238-239 only store m_disp_start_addr; the row says it determines which part of the refresh RAM is displayed and the sentence does not say "stored"; the use is outside the lines (true around: mc6845.cpp:483,621,831)
+mc6845	mc6845:register:0x0C	agrees dosbox-x 4	ok	128,130,133 store display_start
+mc6845	mc6845:register:0x0C	agrees dosbox-x 6	agrees-no	lines 128-133 only store display_start; the display use is outside the lines (vga_draw.cpp:4433 real_start from display_start)
+mc6845	mc6845:register:0x0C	agrees mame 5	ok	238 keeps 6 bits (0x3f) in the high half, 239 keeps 8 bits in the low half
+mc6845	mc6845:register:0x0D	201	ok	271-272 case 0x0D returns display_start & 0xff
+mc6845	mc6845:register:0x0D	101	ok	192 ternary returns 0 unless supports flag; 938 false in device_start
+mc6845	mc6845:register:0x0D	agrees mame 2	ok	line 239 stores data in the low byte of m_disp_start_addr
+mc6845	mc6845:register:0x0D	agrees dosbox-x 2	ok	line 133 stores val in the low byte of display_start
+mc6845	mc6845:register:0x0E	201	ok	136-137 clear the high byte and OR (uint8_t)val << 8
+mc6845	mc6845:register:0x0E	202	ok	same lines 136-137
+mc6845	mc6845:register:0x0E	agrees mame 2	ok	240-241 store 6 bits high and 8 bits low of m_cursor_addr
+mc6845	mc6845:register:0x0E	agrees mame 4	agrees-no	lines 240-241 only store m_cursor_addr; "position the cursor anywhere in the refresh RAM, allowing paging and scrolling without loss of the cursor position" is not shown and the sentence does not say "stored" (true around: mc6845.cpp:504,650,817 use it)
+mc6845	mc6845:register:0x0E	agrees mame 5	ok	line 240 keeps data & 0x3f in the high half
+mc6845	mc6845:register:0x0E	agrees mame 3	ok	193-194 return m_cursor_addr >> 8 and >> 0
+mc6845	mc6845:register:0x0E	agrees dosbox-x 4	agrees-no	lines 136-141 only store cursor_start; same purposive sentence as mame, nothing in the lines shows positioning or paging
+mc6845	mc6845:register:0x0E	agrees dosbox-x 3	agrees-no	lines 274 and 276 return all 8 bits of each half, and 137 stores 8 bits in the high half; the row says a 14-bit pair read, so the width half departs (note 201 holds it for row 2 only)
+mc6845	mc6845:register:0x0F	agrees mame 2	ok	241 stores data in the low byte of m_cursor_addr
+mc6845	mc6845:register:0x0F	agrees mame 4	ok	241 stores the 8-bit low half
+mc6845	mc6845:register:0x0F	agrees mame 3	ok	194 returns the low byte of m_cursor_addr
+mc6845	mc6845:register:0x0F	agrees dosbox-x 2	ok	140-141 store val in the low byte
+mc6845	mc6845:register:0x0F	agrees dosbox-x 4	ok	140-141 store the 8-bit low half
+mc6845	mc6845:register:0x0F	agrees dosbox-x 3	ok	276 returns the low byte of cursor_start
+mc6845	mc6845:register:0x10	201	over	lines 278 and 280 split the value into >>8 and &0xff, but "16-bit" is not in them (true around: include/vga.h:481 uint16_t lightpen)
+mc6845	mc6845:register:0x10	202	ok	145-146 keep (val & 0x3f) << 8 in the high half; 149-150 store (uint8_t)val in the low half
+mc6845	mc6845:register:0x10	203	over	lines 385-395 show case 0x3dc storing a beam-position value under !lightpen_triggered, but not that this is a guest write (true around: vga_other.cpp:380 write_lightpen, a write handler); 143-151 show the register writes
+mc6845	mc6845:register:0x10	204	ok	145-146 mask the high half to 6 bits; 393-395 store a (uint16_t) value; 278 returns lightpen >> 8 unmasked
+mc6845	mc6845:register:0x10	101	ok	line 196 clears m_light_pen_latched on the read; no official line speaks of the flag
+mc6845	mc6845:register:0x10	102	vs	class: the official region (918-922) says what the pair captures (the refresh address output by the CRTC); a caller-supplied address stored at 757 is a departure from that row 4, so differs row 4, not extra
+mc6845	mc6845:register:0x10	agrees mame 2	ok	196-197 return the high and low bytes of m_light_pen_addr
+mc6845	mc6845:register:0x10	agrees mame 3	ok	whole bodies 242 and 243 (cases 0x10, 0x11) only break
+mc6845	mc6845:register:0x10	agrees mame 4	ok	705 m_light_pen_addr = get_ma() latched by a timer set at 750 on assert_light_pen_input
+mc6845	mc6845:register:0x10	agrees mame 5	ok	196-197 read low and high, 736 get_ma masks with 0x3fff (14 bits)
+mc6845	mc6845:register:0x11	201	ok	149-150 clear the low byte and OR (uint8_t)val
+mc6845	mc6845:register:0x11	101	ok	line 197 clears m_light_pen_latched on the read; no official line of the entry speaks of it
+mc6845	mc6845:register:0x11	agrees mame 2	ok	line 197 returns the low byte of m_light_pen_addr
+mc6845	mc6845:register:0x11	agrees dosbox-x 2	ok	line 280 returns lightpen & 0xff
+mc6845	mc6845:register:0x11	agrees mame 3	ok	whole body 243 (case 0x11) only breaks
+mc146818	mc146818:register:0x0E..0x3F	201	ok	cmos.cpp 454-459 and 461-469 build the bytes from imageDiskList[0..1] and [3],[2]
+mc146818	mc146818:register:0x0E..0x3F	202	over	lines 470-497 read imageDiskList[2] and return 47, cylinders, heads, 0xff, (0xc0|heads>8)<<3, sectors, else 0; "first hard disk" and "flags" are not in them (true around: cmos.cpp:460 comment "First harddrive info")
+mc146818	mc146818:register:0x0E..0x3F	203	ok	498-526 read imageDiskList[3] (comment "Second harddrive info" at 498) with the same kinds of values, else 0
+mc146818	mc146818:register:0x0E..0x3F	204	ok	527-530 return 0 for 0x39 and 0x3a
+mc146818	mc146818:register:0x0E..0x3F	205	ok	545-548 return 0xFF when PS1AudioCard
+mc146818	mc146818:register:0x0E..0x3F	206	ok	424-426 return year/100; 338-343 reject val < 19 and else set year = year%100 + val*100
+mc146818	mc146818:register:0x0E..0x3F	207	ok	369-371 store val & 0x7f for 0x0f
+mc146818	mc146818:register:0x0E..0x3F	208	ok	563-565 the whole body is the void cast of sec; CMOS_Destroy is the exit function registered by CMOS_Init, so nothing is saved there
+mc146818	mc146818:register:0x0E..0x3F	agrees mame 2	ok	default arms 674-677 read m_data[offset] and 716-719 write m_data[offset]
+mc146818	mc146818:register:0x0E..0x3F	agrees mame 3	agrees-no	borderline: the default arms read and write m_data[offset] with no condition, but nothing in the cited lines concerns the update cycle (UIP set in the update callback, data_r reaches internal_read at 589-596 without a test); the "during the update cycle" half is not shown
+mc146818	mc146818:register:0x0E..0x3F	agrees mame 4	ok	nvram_write 302-307 writes all of m_data to the file
+mc146818	mc146818:register:0x0E..0x3F	agrees dosbox-x 3	agrees-no	borderline: 534-544, 549-551 and 372-375 are plain register reads and stores (the write also logs); nothing in them concerns the update cycle, so the "during the update cycle" half is not shown

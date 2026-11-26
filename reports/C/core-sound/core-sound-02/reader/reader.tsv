@@ -1,0 +1,141 @@
+ymf262	ymf262:register:0x20..0x35	1	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	2	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	3	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	4	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	5	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	6	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	8	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	9	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	10	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	11	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	12	ok	doc row; sentence matches its quoted capture lines 284-286/507-537
+ymf262	ymf262:register:0x20..0x35	7	over	'of a slot' is not in YMF262.raw.txt 522 (KSR: Select key scale RATE); only AM/VIB lines 508/511 say slot
+ymf262	ymf262:register:0x20..0x35	agrees mame 11	ok	ymfm_opl.cpp 203 store, 239 accessor, 309-312 cache.multiple from MULT
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 11	ok	dbopl.cpp 476 freqMul = chip->freqMul[val & 0xf]
+ymf262	ymf262:register:0x20..0x35	agrees mame 7	ok	ymfm_opl.h 238 op_ksr bit, ymfm_opl.cpp 335 ksrval shifts keycode by it
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 7	ok	dbopl.cpp 460 reg20 = val stores the register holding KSR
+ymf262	ymf262:register:0x20..0x35	agrees mame 6	ok	ymfm_opl.cpp 338 eg_rate[SUSTAIN] = sustain bit ? 0 : release rate
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 6	agrees-no	469-473 only set/clear the SUSTAIN rateZero flag; release rate taking effect is dbopl.cpp 416-426 (case SUSTAIN falls through to RELEASE, vol += RateForward(releaseAdd))
+ymf262	ymf262:register:0x20..0x35	agrees mame 4	ok	ymfm_opl.h 236 op_lfo_pm_enable reads bit 6 of 0x20
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 4	ok	dbopl.cpp 460 stores reg20; sentence says register holds VIB
+ymf262	ymf262:register:0x20..0x35	agrees mame 2	ok	ymfm_opl.h 235 op_lfo_am_enable reads bit 7 of 0x20
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 2	ok	dbopl.cpp 462-463 tremoloMask from bit 7 of val
+ymf262	ymf262:register:0x20..0x35	agrees mame 12	ok	ymfm_opl.cpp 310 table 0xc2aa trick, doubled, 0 -> 1 (1/2); computed values match the doc list
+ymf262	ymf262:register:0x20..0x35	agrees dosbox-x 12	ok	dbopl.cpp 117-120 FreqCreateTable matches doc list; 476 indexes it
+ymf262	ymf262:register:0x105	1	ok	doc row; sentence matches YMF262.raw.txt 279-280/585-587
+ymf262	ymf262:register:0x105	2	ok	doc row; sentence matches YMF262.raw.txt 279-280/585-587
+ymf262	ymf262:register:0x105	3	ok	doc row; sentence matches YMF262.raw.txt 279-280/585-587
+ymf262	ymf262:register:0x105	4	ok	doc row; sentence matches YMF262.raw.txt 279-280/585-587
+ymf262	ymf262:register:0x105	mame 101	vs	extra, but row 3 (YMF262.raw.txt 586: NEW=1 data written when A1=H) speaks of A1-high writes under NEW; ymfm_opl.cpp 1367-1368 is what happens at NEW=0, observable masking (differs row 3)
+ymf262	ymf262:register:0x105	dosbox-x 102	over	1195-1198 do not show the A1-high port: 'case 2:' is at dbopl.cpp 1192 (true around: dbopl.cpp:1189-1198)
+ymf262	ymf262:register:0x105	dosbox-x 102	vs	extra, but row 3 (YMF262.raw.txt 586) speaks of A1-high writes under NEW; the NEW=0 return of val is observable (differs row 3)
+ymf262	ymf262:register:0x105	agrees mame 2	ok	ymfm_opl.cpp 203 store, ymfm_opl.h 220 newflag = bit 0 of 0x105 (OPL3 only)
+ymf262	ymf262:register:0x105	agrees dosbox-x 2	ok	dbopl.cpp 1143 opl3Active = (val & 1) ? 0xff : 0
+ymf262	ymf262:register:0x105	agrees mame 3	agrees-no	1363-1368 only latch the address with bit 8 kept at NEW=1; the data write (write_data, ymfm_opl.cpp ~1340-1346 m_fm.write(m_address,data)) is not in the lines
+ymf262	ymf262:register:0x105	agrees dosbox-x 3	agrees-no	1195-1196 only return 0x100|val at opl3Active; neither the A1-high case (1192) nor any data write is in the lines
+ymf262	ymf262:register:0x40..0x55	1	ok	doc row; sentence matches YMF262.raw.txt 287-289/538-546
+ymf262	ymf262:register:0x40..0x55	2	ok	doc row; sentence matches YMF262.raw.txt 287-289/538-546
+ymf262	ymf262:register:0x40..0x55	3	ok	doc row; sentence matches YMF262.raw.txt 287-289/538-546
+ymf262	ymf262:register:0x40..0x55	4	ok	doc row; sentence matches YMF262.raw.txt 287-289/538-546
+ymf262	ymf262:register:0x40..0x55	agrees mame 3	ok	ymfm_opl.h 241 TL bits 0-5, ymfm_opl.cpp 322 cache.total_level = TL << 3
+ymf262	ymf262:register:0x40..0x55	agrees dosbox-x 3	ok	dbopl.cpp 484 reg40 = val stores the register holding TL
+ymf262	ymf262:register:0x40..0x55	agrees mame 2	ok	ymfm_opl.h 240 KSL bits 6-7, ymfm_opl.cpp 325-327 adds key scale attenuation shifted by ksl
+ymf262	ymf262:register:0x40..0x55	agrees dosbox-x 2	ok	dbopl.cpp 484 reg40 = val stores the register holding KSL
+ymf262	ymf262:register:0x60..0x75	1	ok	doc row; sentence matches YMF262.raw.txt 290-292/547-550, hedge on garbled exponents kept
+ymf262	ymf262:register:0x60..0x75	2	ok	doc row; sentence matches YMF262.raw.txt 290-292/547-550, hedge on garbled exponents kept
+ymf262	ymf262:register:0x60..0x75	3	ok	doc row; sentence matches YMF262.raw.txt 290-292/547-550, hedge on garbled exponents kept
+ymf262	ymf262:register:0x60..0x75	agrees mame 2	ok	ymfm_opl.h 242-243 AR=bits 4-7, DR=bits 0-3; ymfm_opl.cpp 336-337 rates built from them
+ymf262	ymf262:register:0x60..0x75	agrees dosbox-x 2	ok	dbopl.cpp 490 reg60 = val stores the register
+ymf262	ymf262:register:0x60..0x75	agrees mame 3	ok	ymfm_opl.h 242-243 AR=bits 4-7, DR=bits 0-3; ymfm_opl.cpp 336-337 rates built from them
+ymf262	ymf262:register:0x60..0x75	agrees dosbox-x 3	ok	dbopl.cpp 490 reg60 = val stores the register
+ymf262	ymf262:register:0x80..0x95	1	ok	doc row; sentence matches YMF262.raw.txt 293-295/551-555, hedge on garbled exponents kept
+ymf262	ymf262:register:0x80..0x95	2	ok	doc row; sentence matches YMF262.raw.txt 293-295/551-555, hedge on garbled exponents kept
+ymf262	ymf262:register:0x80..0x95	3	ok	doc row; sentence matches YMF262.raw.txt 293-295/551-555, hedge on garbled exponents kept
+ymf262	ymf262:register:0x80..0x95	agrees mame 2	ok	ymfm_opl.h 244 SL=bits 4-7; ymfm_opl.cpp 330-332 eg_sustain from it, 0xf widened to 0x1f
+ymf262	ymf262:register:0x80..0x95	agrees dosbox-x 2	ok	dbopl.cpp 503-507 stores reg80, sustainLevel from val>>4 with 0xf -> 0x1f
+ymf262	ymf262:register:0x80..0x95	agrees mame 3	ok	ymfm_opl.h 245 RR=bits 0-3; ymfm_opl.cpp 339 eg_rate[EG_RELEASE] from it
+ymf262	ymf262:register:0x80..0x95	agrees dosbox-x 3	ok	dbopl.cpp 503 reg80 = val stores the register holding RR
+ymf262	ymf262:register:0xA0..0xA8	1	ok	doc row; sentence matches YMF262.raw.txt 296-298/556-559, hedge on garbled formula kept
+ymf262	ymf262:register:0xA0..0xA8	2	ok	doc row; sentence matches YMF262.raw.txt 296-298/556-559, hedge on garbled formula kept
+ymf262	ymf262:register:0xA0..0xA8	3	ok	doc row; sentence matches YMF262.raw.txt 296-298/556-559, hedge on garbled formula kept
+ymf262	ymf262:register:0xA0..0xA8	agrees mame 2	ok	ymfm_opl.h 225 block_freq word from 0xB0/0xA0, ymfm_opl.cpp 354 fnum = bits 0-9 of it
+ymf262	ymf262:register:0xA0..0xA8	agrees dosbox-x 2	ok	dbopl.cpp 695-697 low byte stored in chanData, 342 freq = chanData low 10 bits
+ymf262	ymf262:register:0xB0..0xB8	1	ok	doc row; sentence matches YMF262.raw.txt 299-303/560-563
+ymf262	ymf262:register:0xB0..0xB8	2	ok	doc row; sentence matches YMF262.raw.txt 299-303/560-563
+ymf262	ymf262:register:0xB0..0xB8	3	ok	doc row; sentence matches YMF262.raw.txt 299-303/560-563
+ymf262	ymf262:register:0xB0..0xB8	agrees mame 3	ok	ymfm_opl.h 225 block_freq word, ymfm_opl.cpp 364 block = bits 10-12
+ymf262	ymf262:register:0xB0..0xB8	agrees dosbox-x 3	ok	dbopl.cpp 707-711 stores bits 8-12 into chanData; 343 block = chanData >> 10
+ymf262	ymf262:register:0xB0..0xB8	agrees mame 2	ok	ymfm_opl.cpp 221 opmask from bit 5; ymfm_fm.ipp 1423/844/521 key on state set for the channel
+ymf262	ymf262:register:0xB0..0xB8	agrees dosbox-x 2	ok	dbopl.cpp 713-730 bit 5 selects KeyOn/KeyOff of the operators; 557-565 KeyOn -> ATTACK, 569-572 KeyOff -> RELEASE
+ymf262	ymf262:register:0xE0..0xF5	1	ok	doc row; sentence matches YMF262.raw.txt 311-313/622-634, hedge on garbled drawings kept
+ymf262	ymf262:register:0xE0..0xF5	2	ok	doc row; sentence matches YMF262.raw.txt 311-313/622-634, hedge on garbled drawings kept
+ymf262	ymf262:register:0xE0..0xF5	3	ok	doc row; sentence matches YMF262.raw.txt 311-313/622-634, hedge on garbled drawings kept
+ymf262	ymf262:register:0xE0..0xF5	dosbox-x 101	wrong	dbopl.h:30 '#define DBOPL_WAVE WAVE_TABLEMUL', so dbopl.cpp 519-520 (WaveHandlerTable) is not compiled; the build takes 522-524 (waveBase/waveStart/waveMask tables). 'masked' value is line 517, not quoted
+ymf262	ymf262:register:0xE0..0xF5	dosbox-x 103	ok	dbopl.cpp 517 val & ((0x3 & waveFormMask) | (0x7 & opl3Active)); waveFormMask is 0 or 7 at 1130
+ymf262	ymf262:register:0xE0..0xF5	mame 102	ok	ymfm_opl.h 246 byte(0xe0, 0, newflag() ? 3 : 2, ...
+ymf262	ymf262:register:0xE0..0xF5	agrees mame 2	ok	ymfm_opl.h 246 op_waveform reads the WS bits; 203 store
+ymf262	ymf262:register:0xE0..0xF5	agrees dosbox-x 2	ok	dbopl.cpp 517-524 waveForm from val selects waveBase/waveStart/waveMask (compiled arm WAVE_TABLEMUL, 522-524)
+ymf262	ymf262:register:0x104	1	ok	doc row; sentence matches YMF262.raw.txt 275-277/639-642, hedges kept
+ymf262	ymf262:register:0x104	2	ok	doc row; sentence matches YMF262.raw.txt 275-277/639-642, hedges kept
+ymf262	ymf262:register:0x104	3	ok	doc row; sentence matches YMF262.raw.txt 275-277/639-642, hedges kept
+ymf262	ymf262:register:0x104	agrees mame 2	ok	ymfm_opl.h 222 fourop_enable = bits 0-5 of 0x104; 203 store
+ymf262	ymf262:register:0x104	agrees dosbox-x 2	agrees-no	dbopl.cpp 1136 stores val & 0x3f but also forces bit 7 (0x80 | ...), which the row does not say and no extra note covers (reg104 > 0x80 is tested in Channel::WriteA0, dbopl.cpp ~689)
+ymf262	ymf262:register:0xC0..0xC8	1	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	2	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	3	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	4	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	5	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	6	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	7	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	8	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	9	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	10	ok	doc row; sentence matches YMF262.raw.txt 307-309/582-614/635-638, hedges kept
+ymf262	ymf262:register:0xC0..0xC8	dosbox-x 102	vs	extra, but rows 7/8 (YMF262.raw.txt 635-637 CHA..CHD select output) speak of it; the same lines 788-789 are already the agrees of row 7
+ymf262	ymf262:register:0xC0..0xC8	dosbox-x 103	ok	dbopl.cpp 749-802 whole UpdateSynth, no 0x40/0x80 test; grep of regC0 in dbopl.cpp finds no bit 6/7 read
+ymf262	ymf262:register:0xC0..0xC8	mame 101	vs	extra, but rows 7/8 speak of CHA..CHD output select; ymfm_opl.h 228-232 at NEW=0 give fixed outputs, observable (differs rows 7/8); text matches 229-232 incl. line 230 IsOpl3Plus ? 1 : 0
+ymf262	ymf262:register:0xC0..0xC8	agrees mame 2	ok	ymfm_opl.h 226 ch_feedback bits 1-3 of 0xC0 + store 203
+ymf262	ymf262:register:0xC0..0xC8	agrees mame 4	ok	ymfm_opl.h 227 ch_algorithm low bit = CNT of 0xC0
+ymf262	ymf262:register:0xC0..0xC8	agrees mame 5	ok	ymfm_opl.h 227 ch_algorithm joins byte(0xc0,0,1) and byte(0xc3,0,1,choffs): the C0/C3 pairing
+ymf262	ymf262:register:0xC0..0xC8	agrees mame 7	ok	ymfm_opl.h 229-230 output_0/1 = bits 4/5 of 0xC0+choffs when NEW
+ymf262	ymf262:register:0xC0..0xC8	agrees mame 8	ok	ymfm_opl.h 231-232 output_2/3 = bits 6/7 when NEW
+ymf262	ymf262:register:0xC0..0xC8	agrees dosbox-x 2	ok	dbopl.cpp 737-744 regC0 stored, feedback from bits 1-3 (0 -> 31)
+ymf262	ymf262:register:0xC0..0xC8	agrees dosbox-x 4	ok	dbopl.cpp 737 store, 783-786/796-799 regC0 & 1 picks AM or FM handler
+ymf262	ymf262:register:0xC0..0xC8	agrees dosbox-x 5	agrees-no	764-777 use bit 0 of two channels' regC0 to pick the four-op handler, but nothing shown says those are C0 with C3, C1 with C4, C2 with C5; the pairing is the fourMask table (true around: dbopl.cpp:1321-1333)
+ymf262	ymf262:register:0xC0..0xC8	agrees dosbox-x 7	ok	dbopl.cpp 788-789 maskLeft from bit 4, maskRight from bit 5
+ymf262	ymf262:register:0x120..0x135	1	ok	doc row; matches YMF262.raw.txt 264-266
+ymf262	ymf262:register:0x120..0x135	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:284-286)
+ymf262	ymf262:register:0x120..0x135	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 235-239 (AM, VIB, EGT, KSR, MULT) read at the bank-2 offset
+ymf262	ymf262:register:0x120..0x135	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGOP( Write20 ) dbopl.cpp 1152-1155 and Write20 body 458-477
+ymf262	ymf262:register:0x140..0x155	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:287-289)
+ymf262	ymf262:register:0x140..0x155	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:287-289)
+ymf262	ymf262:register:0x140..0x155	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 240-241 (KSL, TL) read at the bank-2 offset
+ymf262	ymf262:register:0x140..0x155	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGOP( Write40 ) dbopl.cpp 1156-1159
+ymf262	ymf262:register:0x160..0x175	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:290-292)
+ymf262	ymf262:register:0x160..0x175	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:290-292)
+ymf262	ymf262:register:0x160..0x175	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 242-243 (AR, DR) read at the bank-2 offset
+ymf262	ymf262:register:0x160..0x175	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGOP( Write60 ) dbopl.cpp 1160-1163
+ymf262	ymf262:register:0x180..0x195	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:293-295)
+ymf262	ymf262:register:0x180..0x195	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:293-295)
+ymf262	ymf262:register:0x180..0x195	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 244-245 (SL, RR) read at the bank-2 offset
+ymf262	ymf262:register:0x180..0x195	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGOP( Write80 ) dbopl.cpp 1164-1167
+ymf262	ymf262:register:0x1A0..0x1A8	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:296-298)
+ymf262	ymf262:register:0x1A0..0x1A8	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:296-298)
+ymf262	ymf262:register:0x1A0..0x1A8	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 225 / ymfm_opl.cpp 354 (F-number low) read at the bank-2 offset
+ymf262	ymf262:register:0x1A0..0x1A8	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGCHAN( WriteA0 ) dbopl.cpp 1168-1170
+ymf262	ymf262:register:0x1B0..0x1B8	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:299-303)
+ymf262	ymf262:register:0x1B0..0x1B8	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:299-303)
+ymf262	ymf262:register:0x1B0..0x1B8	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 225 and ymfm_opl.cpp 364 (BLOCK, FNUM(H)); only KON is shown by 216-222 read at the bank-2 offset
+ymf262	ymf262:register:0x1B0..0x1B8	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGCHAN( WriteB0 ) dbopl.cpp 1171-1177
+ymf262	ymf262:register:0x1C0..0x1C8	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:307-309)
+ymf262	ymf262:register:0x1C0..0x1C8	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:307-309)
+ymf262	ymf262:register:0x1C0..0x1C8	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 226-232 (FB, CNT, CHA..CHD) read at the bank-2 offset
+ymf262	ymf262:register:0x1C0..0x1C8	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGCHAN( WriteC0 ) dbopl.cpp 1178-1179
+ymf262	ymf262:register:0x1E0..0x1F5	1	over	'for $x to $y' address range is not in the cited map line; the address lines are around (true around: YMF262.raw.txt:311-313)
+ymf262	ymf262:register:0x1E0..0x1F5	2	over	'for $x to $y' address range is not in the cited map line (true around: YMF262.raw.txt:311-313)
+ymf262	ymf262:register:0x1E0..0x1F5	agrees mame 2	agrees-no	ymfm_opl.cpp 203 store and the bank offset formula (ymfm_opl.h 156/166) do not show the repeated fields; the field decode is ymfm_opl.h 246 (WS) read at the bank-2 offset
+ymf262	ymf262:register:0x1E0..0x1F5	agrees dosbox-x 2	agrees-no	dbopl.cpp macro lines (REGOP/REGCHAN) take the function as a parameter, so the fields are not shown; the dispatch is REGOP( WriteE0 ) dbopl.cpp 1182-1184
+ymf262	ymf262:register:0x101	1	ok	doc row; matches YMF262.raw.txt 268
+ymf262	ymf262:register:0x101	2	ok	doc row; line 268 lists LSI TEST, second one after line 267
+ymf262	ymf262:register:0x101	dosbox-x 101	ok	dbopl.cpp 1124-1187 whole WriteReg: reg 0x101 gives case 0x00>>4, none of reg==0x01/0x104/0x105/0x08 matches, falls to break at 1150-1151
+ymf262	ymf262:register:0x101	agrees mame 2	ok	ymfm_opl.cpp 203 stores the written value at index (no 0x101 filter in the cited line)
+ymf262	ymf262:register:0x105	mame 101	over	cited 1367-1368 do not show the A1-high port; it is the function write_address_hi at ymfm_opl.cpp 1356 (true around: ymfm_opl.cpp:1356-1368)

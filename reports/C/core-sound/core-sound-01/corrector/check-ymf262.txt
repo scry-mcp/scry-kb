@@ -1,0 +1,8 @@
+ymf262:register:0x01: rows 3, quotes 3, items 65, open 0, owed elsewhere 1, faults 0
+ymf262:register:0x02: rows 8, quotes 9, items 92, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x03: rows 8, quotes 9, items 92, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x04: rows 7, quotes 8, items 114, open 0, owed elsewhere 6, faults 0
+ymf262:register:0x08: rows 8, quotes 12, items 90, open 0, owed elsewhere 1, faults 0
+ymf262:register:0xBD: rows 7, quotes 7, items 170, open 0, owed elsewhere 4, faults 0
+official: official lines 188, owned by an entry 65, closed in the dictionary 11, owned by an entry of another file 0, owned by none 112
+TOTAL entries 6, items 623, open 0, faults 0

@@ -1,0 +1,1 @@
+Otra espera de fondo detenida al llegar a su límite. No queda ninguna tarea real pendiente: el cierre de la slice está escrito y comprobado.

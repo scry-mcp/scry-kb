@@ -1,0 +1,448 @@
+int21	ibm-pc:call:0x21/0x33	1	ok	5520 EXTENDED BREAK CHECKING, DOS 2+
+int21	ibm-pc:call:0x21/0x33	2	ok	5522 AL = subfunction
+int21	ibm-pc:call:0x21/0x33	3	ok	5530-5531 says it
+int21	ibm-pc:call:0x21/0x33	4	ok	5664-5666 MS-DOS returns AL=FFh for invalid subfunctions
+int21	ibm-pc:call:0x21/0x33	5	ok	5664-5666 DR DOS 5.0/6.0 CF/AX=0001h for other than 00h-02h,05h
+int21	ibm-pc:call:0x21/0x33	6	ok	1879-1880 case 0x33 switch (reg_al)
+int21	ibm-pc:call:0x21/0x33	agrees dosbox-x 4	ok	1900 reg_al=0xff in default branch (1898, closed structure)
+int21	ibm-pc:call:0x21/0x33/0x00	1	ok	5523
+int21	ibm-pc:call:0x21/0x33/0x00	2	ok	5524
+int21	ibm-pc:call:0x21/0x33/0x00	3	ok	1880-1881 case 0
+int21	ibm-pc:call:0x21/0x33/0x00	4	over	sentence says it starts from the `break` setting but 4492-4495 shows only dosbreak compared to on/off; the Get_string("break") is at 4491 (true around: dos.cpp:4491-4495) and 'starts' (init) is not shown by the lines
+int21	ibm-pc:call:0x21/0x33/0x00	agrees dosbox-x 2	ok	1881 reg_dl=dos.breakcheck (bool, include/dos_inc.h:961)
+int21	ibm-pc:call:0x21/0x33/0x01	1	ok	5525
+int21	ibm-pc:call:0x21/0x33/0x01	2	ok	5526-5528
+int21	ibm-pc:call:0x21/0x33/0x01	3	ok	5529 Novell DOS 7 old state in DL
+int21	ibm-pc:call:0x21/0x33/0x01	4	ok	5527-5528
+int21	ibm-pc:call:0x21/0x33/0x01	5	ok	1880,1882 case 1
+int21	ibm-pc:call:0x21/0x33/0x01	6	ok	1882 dos.breakcheck=(reg_dl>0); official lines say only 00h/01h
+int21	ibm-pc:call:0x21/0x33/0x01	7	ok	1882 whole case has no store of DL
+int21	ibm-pc:call:0x21/0x33/0x01	agrees dosbox-x 2	ok	1882 stores breakcheck from DL; the more (DL>0) is note 6
+int21	ibm-pc:call:0x21/0x33/0x02	1	ok	5534
+int21	ibm-pc:call:0x21/0x33/0x02	2	ok	5536
+int21	ibm-pc:call:0x21/0x33/0x02	3	ok	5537
+int21	ibm-pc:call:0x21/0x33/0x02	4	ok	5538-5540
+int21	ibm-pc:call:0x21/0x33/0x02	5	ok	1880,1883 case 2
+int21	ibm-pc:call:0x21/0x33/0x02	6	ok	1883 breakcheck=(reg_dl>0)
+int21	ibm-pc:call:0x21/0x33/0x02	agrees dosbox-x 2	ok	1883 stores new state from DL
+int21	ibm-pc:call:0x21/0x33/0x02	agrees dosbox-x 3	ok	1883 reg_dl=old, old taken before the store
+int21	ibm-pc:call:0x21/0x33/0x03	1	ok	5545
+int21	ibm-pc:call:0x21/0x33/0x03	2	ok	5547
+int21	ibm-pc:call:0x21/0x33/0x03	3	ok	5548-5551
+int21	ibm-pc:call:0x21/0x33/0x03	4	ok	5553-5557
+int21	ibm-pc:call:0x21/0x33/0x03	5	ok	5558-5560
+int21	ibm-pc:call:0x21/0x33/0x03	6	ok	1880,1884 case 3
+int21	ibm-pc:call:0x21/0x33/0x03	7	ok	1884-1888 falls through to LOG with reg_ax; no store of DL
+int21	ibm-pc:call:0x21/0x33/0x03	agrees dosbox-x 3	ok	1884-1888 whole body, only a LOG, no store
+int21	ibm-pc:call:0x21/0x33/0x04	1	ok	5563
+int21	ibm-pc:call:0x21/0x33/0x04	2	ok	5565
+int21	ibm-pc:call:0x21/0x33/0x04	3	ok	5566
+int21	ibm-pc:call:0x21/0x33/0x04	4	ok	5567-5570
+int21	ibm-pc:call:0x21/0x33/0x04	5	ok	5572-5576
+int21	ibm-pc:call:0x21/0x33/0x04	6	ok	5577-5579
+int21	ibm-pc:call:0x21/0x33/0x04	7	ok	1880,1886 case 4
+int21	ibm-pc:call:0x21/0x33/0x04	8	ok	1886-1888 reg_dl never read, only LOG with reg_ax
+int21	ibm-pc:call:0x21/0x33/0x04	agrees dosbox-x 3	ok	1886-1888 whole body only logs
+int21	ibm-pc:call:0x21/0x33/0x04	agrees dosbox-x 4	ok	1886-1888 whole body only logs
+int21	ibm-pc:call:0x21/0x33/0x05	1	ok	5582
+int21	ibm-pc:call:0x21/0x33/0x05	2	ok	5584
+int21	ibm-pc:call:0x21/0x33/0x05	3	ok	5585-5587
+int21	ibm-pc:call:0x21/0x33/0x05	4	ok	1880,1889 case 5
+int21	ibm-pc:call:0x21/0x33/0x05	5	ok	1889 reg_dl=3 and comment Drive C:; doc says 1=A:
+int21	ibm-pc:call:0x21/0x33/0x06	1	ok	5593
+int21	ibm-pc:call:0x21/0x33/0x06	2	ok	5595
+int21	ibm-pc:call:0x21/0x33/0x06	3	ok	5596
+int21	ibm-pc:call:0x21/0x33/0x06	4	ok	5597
+int21	ibm-pc:call:0x21/0x33/0x06	5	ok	5598-5599
+int21	ibm-pc:call:0x21/0x33/0x06	6	ok	5598,5600
+int21	ibm-pc:call:0x21/0x33/0x06	7	ok	5601
+int21	ibm-pc:call:0x21/0x33/0x06	8	ok	5602-5603
+int21	ibm-pc:call:0x21/0x33/0x06	9	ok	5604-5608
+int21	ibm-pc:call:0x21/0x33/0x06	10	ok	5609-5610
+int21	ibm-pc:call:0x21/0x33/0x06	11	ok	1880,1890 case 6
+int21	ibm-pc:call:0x21/0x33/0x06	12	vs	differs shows no difference: 1893 stores dos.version.revision unmasked but nothing in src/include assigns version.revision (only read at 1893; declared include/dos_inc.h:128), so DL is always 0 and the mask is never in play
+int21	ibm-pc:call:0x21/0x33/0x06	13	ok	1890-1895 DH=DOS_IS_IN_HMA()?0x10:0x00, no bit 3 anywhere
+int21	ibm-pc:call:0x21/0x33/0x06	14	ok	1890-1895 whole body, no store of AL
+int21	ibm-pc:call:0x21/0x33/0x06	15	vs	extra but official lines speak of the subject: 5602-5603 (AH=30h value may be changed with SETVER, 3306 always true) and 5633-5635 (Novell DOS 7 allows SETVER of the true version); the emulator's set_ver changing what 3306 returns departs from 5602 so it is differs, not extra
+int21	ibm-pc:call:0x21/0x33/0x06	15	over	names set_ver and DOS start-up are not in the quoted lines: 3858-3859 are two stores inside a function whose header is 3847, 4404-4405 inside the DOS constructor (true around: src/dos/dos.cpp:3847-3859 and 4400-4405)
+int21	ibm-pc:call:0x21/0x33/0x06	agrees dosbox-x 2	ok	1891 reg_bl=dos.version.major
+int21	ibm-pc:call:0x21/0x33/0x06	agrees dosbox-x 3	ok	1892 reg_bh=dos.version.minor
+int21	ibm-pc:call:0x21/0x33/0x06	agrees dosbox-x 6	ok	1894 DH 0x10 when DOS_IS_IN_HMA()
+int21	ibm-pc:call:0x21/0x33/0x07	1	ok	5677
+int21	ibm-pc:call:0x21/0x33/0x07	2	ok	5679-5681
+int21	ibm-pc:call:0x21/0x33/0x07	3	ok	5682 Return: ???
+int21	ibm-pc:call:0x21/0x33/0x07	4	ok	1880,1896 case 7
+int21	ibm-pc:call:0x21/0x33/0x07	5	ok	1896-1897 body is only break
+int21	ibm-pc:call:0x21/0x33/0x07	6	ok	1896-1897 body is only break
+int21	ibm-pc:call:0x21/0x34	1	ok	5717
+int21	ibm-pc:call:0x21/0x34	2	ok	5719
+int21	ibm-pc:call:0x21/0x34	3	ok	5720-5723
+int21	ibm-pc:call:0x21/0x34	4	ok	5724-5725
+int21	ibm-pc:call:0x21/0x34	5	ok	5726-5727
+int21	ibm-pc:call:0x21/0x34	6	ok	5728-5732
+int21	ibm-pc:call:0x21/0x34	7	ok	5735-5738
+int21	ibm-pc:call:0x21/0x34	8	ok	5739-5740
+int21	ibm-pc:call:0x21/0x34	9	ok	5741
+int21	ibm-pc:call:0x21/0x34	10	ok	1904 case 0x34
+int21	ibm-pc:call:0x21/0x34	11	ok	dos_inc.h:807 inDOS_flag member commented 0x01
+int21	ibm-pc:call:0x21/0x34	agrees dosbox-x 2	ok	1905-1906 ES=DOS_SDA_SEG, BX=DOS_SDA_OFS+0x01 (offset of inDOS_flag per row 11)
+int21	ibm-pc:call:0x21/0x35	1	ok	5744
+int21	ibm-pc:call:0x21/0x35	2	ok	5746
+int21	ibm-pc:call:0x21/0x35	3	ok	5747
+int21	ibm-pc:call:0x21/0x35	4	ok	1908 case 0x35
+int21	ibm-pc:call:0x21/0x35	agrees dosbox-x 2	ok	1909 reg_al*4 indexes the vector table
+int21	ibm-pc:call:0x21/0x35	agrees dosbox-x 3	ok	1909-1910 BX and ES read from vector at AL*4
+int21	ibm-pc:call:0x21/0x36	1	ok	5839
+int21	ibm-pc:call:0x21/0x36	2	ok	5841
+int21	ibm-pc:call:0x21/0x36	3	ok	5842
+int21	ibm-pc:call:0x21/0x36	4	ok	5843-5844
+int21	ibm-pc:call:0x21/0x36	5	ok	5843-5845
+int21	ibm-pc:call:0x21/0x36	6	ok	5843,5846
+int21	ibm-pc:call:0x21/0x36	7	ok	5843,5847
+int21	ibm-pc:call:0x21/0x36	8	ok	5848-5849
+int21	ibm-pc:call:0x21/0x36	9	ok	5850
+int21	ibm-pc:call:0x21/0x36	10	ok	5851-5852
+int21	ibm-pc:call:0x21/0x36	11	ok	5853-5854
+int21	ibm-pc:call:0x21/0x36	12	ok	5855-5856
+int21	ibm-pc:call:0x21/0x36	13	ok	1912 case 0x36
+int21	ibm-pc:call:0x21/0x36	14	over	'otherwise it asks the drive's AllocationInfo' is not in its lines (1783-1786,1752-1753,1760-1770); it is dos_files.cpp 1789-1790 (true around: src/dos/dos_files.cpp:1783-1790)
+int21	ibm-pc:call:0x21/0x36	15	vs	extra but official row 3 (5842 AX=FFFFh if invalid drive) speaks of when AX is FFFFh; the emulator also gives FFFFh on another condition (1789-1792 false -> dos.cpp 1930), so it is differs row 3
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 2	ok	dos.cpp 1916 passes reg_dl; dos_files.cpp 1774-1775 0=default else drive--
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 4	ok	1917 reg_ax=sectors
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 5	ok	1918 reg_bx=free
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 6	ok	1919 reg_cx=bytes
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 7	ok	1920 reg_dx=clusters
+int21	ibm-pc:call:0x21/0x36	agrees dosbox-x 3	ok	1776-1778 invalid drive returns false, 1930 reg_ax=0xffff in the else of 1916
+int21	ibm-pc:call:0x21/0x37	1	ok	5894,5896
+int21	ibm-pc:call:0x21/0x37	2	ok	5904-5906
+int21	ibm-pc:call:0x21/0x37	3	ok	5907-5911
+int21	ibm-pc:call:0x21/0x37	4	ok	5912-5914
+int21	ibm-pc:call:0x21/0x37	5	ok	1934,1936 case 0x37 switch (reg_al)
+int21	ibm-pc:call:0x21/0x37	6	ok	1936-1947 whole switch: cases 0-3 reg_al=0, no default; the agreeing half is in the sentence
+int21	ibm-pc:call:0x21/0x37/0x00	1	ok	5859
+int21	ibm-pc:call:0x21/0x37/0x00	2	ok	5861-5862
+int21	ibm-pc:call:0x21/0x37/0x00	3	ok	5862-5863
+int21	ibm-pc:call:0x21/0x37/0x00	4	ok	5861,5864
+int21	ibm-pc:call:0x21/0x37/0x00	5	ok	5865-5868
+int21	ibm-pc:call:0x21/0x37/0x00	6	ok	5873
+int21	ibm-pc:call:0x21/0x37/0x00	7	ok	5875
+int21	ibm-pc:call:0x21/0x37/0x00	8	ok	1936-1937 case 0
+int21	ibm-pc:call:0x21/0x37/0x00	9	ok	1938 reg_dl=0x2f, comment '/'
+int21	ibm-pc:call:0x21/0x37/0x00	10	ok	1937-1938 whole case, reg_al=0, no FFh
+int21	ibm-pc:call:0x21/0x37/0x00	agrees dosbox-x 2	ok	1938 reg_al=0
+int21	ibm-pc:call:0x21/0x37/0x00	agrees dosbox-x 7	ok	1938 reg_al=0;reg_dl=0x2f
+int21	ibm-pc:call:0x21/0x37/0x01	1	ok	5881
+int21	ibm-pc:call:0x21/0x37/0x01	2	ok	5883
+int21	ibm-pc:call:0x21/0x37/0x01	3	ok	5884-5885
+int21	ibm-pc:call:0x21/0x37/0x01	4	ok	5884,5886
+int21	ibm-pc:call:0x21/0x37/0x01	5	ok	5887-5888
+int21	ibm-pc:call:0x21/0x37/0x01	6	ok	5890
+int21	ibm-pc:call:0x21/0x37/0x01	7	ok	1936,1939 case 1
+int21	ibm-pc:call:0x21/0x37/0x01	8	ok	1939-1941 whole case, DL never read, LOG debug, reg_al=0
+int21	ibm-pc:call:0x21/0x37/0x01	9	ok	1939-1941 no FFh store
+int21	ibm-pc:call:0x21/0x37/0x01	agrees dosbox-x 3	ok	1941 reg_al=0
+int21	ibm-pc:call:0x21/0x37/0x01	agrees dosbox-x 6	agrees-no	the cited line 1941 is a store of AL (reg_al=0) which 'ignore the call' does not say, and it shows neither that nothing else is stored nor the LOG; the whole body 1939-1941 holds a store of AL so it cannot be an agrees-by-nothing either
+int21	ibm-pc:call:0x21/0x37/0x02	1	ok	5897
+int21	ibm-pc:call:0x21/0x37/0x02	2	ok	5898-5899
+int21	ibm-pc:call:0x21/0x37/0x02	3	ok	5904-5905
+int21	ibm-pc:call:0x21/0x37/0x02	4	ok	5912-5914
+int21	ibm-pc:call:0x21/0x37/0x02	5	ok	1936,1942 case 2
+int21	ibm-pc:call:0x21/0x37/0x02	agrees dosbox-x 2	agrees-no	row has two halves (00h mandatory, nonzero optional); 1943 reg_dl=0xff does only the nonzero half, nothing in the case can return 00h
+int21	ibm-pc:call:0x21/0x37/0x02	agrees dosbox-x 3	ok	1943 reg_al=0
+int21	ibm-pc:call:0x21/0x37/0x02	agrees dosbox-x 4	ok	1943 reg_dl=0xff
+int21	ibm-pc:call:0x21/0x37/0x03	1	ok	5900
+int21	ibm-pc:call:0x21/0x37/0x03	2	ok	5901-5903
+int21	ibm-pc:call:0x21/0x37/0x03	3	ok	5904-5905
+int21	ibm-pc:call:0x21/0x37/0x03	4	ok	1936,1944 case 3
+int21	ibm-pc:call:0x21/0x37/0x03	5	ok	1944-1946 whole case, DL not read, LOG debug, reg_al=0
+int21	ibm-pc:call:0x21/0x37/0x03	agrees dosbox-x 3	ok	1946 reg_al=0
+int21	ibm-pc:call:0x21/0x38	1	ok	6088
+int21	ibm-pc:call:0x21/0x38	2	over	'In DOS 2.x' is the header --DOS 2.x-- at 6090, not in the quote 6091 (true around: INTERRUP.F:6090-6091)
+int21	ibm-pc:call:0x21/0x38	3	over	'In DOS 3.0+' is the header --DOS 3.0+-- at 6098, not in 6099-6101 (true around: INTERRUP.F:6098-6101)
+int21	ibm-pc:call:0x21/0x38	4	over	'In DOS 3.0+' comes from 6098, quote is 6101-6102 (true around: INTERRUP.F:6098-6102)
+int21	ibm-pc:call:0x21/0x38	5	ok	6092 and 6103
+int21	ibm-pc:call:0x21/0x38	6	ok	6093-6094 and 6104-6105
+int21	ibm-pc:call:0x21/0x38	7	ok	6095 and 6106
+int21	ibm-pc:call:0x21/0x38	8	ok	6097 and 6109
+int21	ibm-pc:call:0x21/0x38	9	ok	6096 MS-DOS 2.11 only
+int21	ibm-pc:call:0x21/0x38	10	over	'In DOS 3.0+' comes from 6098, quote is 6108 (true around: INTERRUP.F:6098-6108)
+int21	ibm-pc:call:0x21/0x38	11	ok	6387
+int21	ibm-pc:call:0x21/0x38	12	ok	6389
+int21	ibm-pc:call:0x21/0x38	13	ok	6390-6392
+int21	ibm-pc:call:0x21/0x38	14	ok	6393-6394
+int21	ibm-pc:call:0x21/0x38	15	ok	6395
+int21	ibm-pc:call:0x21/0x38	16	ok	1949-1950,1957
+int21	ibm-pc:call:0x21/0x38	17	ok	1950,1957 and 1964-1965 (dos.cpp 1946-1966 read: nothing but CALLBACK_SCF(true) after the two branches)
+int21	ibm-pc:call:0x21/0x38	18	ok	1950-1956 whole get path, BX only stored
+int21	ibm-pc:call:0x21/0x38	19	ok	1964-1965 only SCF(true)
+int21	ibm-pc:call:0x21/0x38	20	ok	1953 AL=countryNo<0xff?countryNo:0xff, no AH store in 1950-1956
+int21	ibm-pc:call:0x21/0x38	21	ok	1957-1963 always reg_ax=0 and SCF(false), no conditional
+int21	ibm-pc:call:0x21/0x38	agrees dosbox-x 2	ok	1950-1956 AL==0 fills buffer with country table
+int21	ibm-pc:call:0x21/0x38	agrees dosbox-x 5	ok	1951-1952 dest=SegPhys(ds)+reg_dx then MEM_BlockWrite to it
+int21	ibm-pc:call:0x21/0x38	unfollowed dosbox-x 7	ok	1955 CALLBACK_SCF(false) is a call the table leaves to ibm-pc:call:0x21; no store of CF in the line itself
+int21	ibm-pc:call:0x21/0x38	agrees dosbox-x 8	ok	1951-1952 MEM_BlockWrite into DS:DX
+int21	ibm-pc:call:0x21/0x38	agrees dosbox-x 10	ok	1954 reg_bx=countryNo
+int21	ibm-pc:call:0x21/0x38	agrees dosbox-x 13	ok	1958 countryNo=reg_al==0xff?reg_bx:reg_al
+int21	ibm-pc:call:0x21/0x38	unfollowed dosbox-x 15	ok	1961 CALLBACK_SCF(false) left to the owner
+int21	ibm-pc:call:0x21/0x39	1	ok	6399
+int21	ibm-pc:call:0x21/0x39	2	ok	6401
+int21	ibm-pc:call:0x21/0x39	3	ok	6402
+int21	ibm-pc:call:0x21/0x39	4	ok	6402-6403
+int21	ibm-pc:call:0x21/0x39	5	ok	6404
+int21	ibm-pc:call:0x21/0x39	6	ok	6404-6405
+int21	ibm-pc:call:0x21/0x39	7	ok	6406
+int21	ibm-pc:call:0x21/0x39	8	ok	6407
+int21	ibm-pc:call:0x21/0x39	9	ok	6408-6410
+int21	ibm-pc:call:0x21/0x39	10	ok	1966 case 0x39
+int21	ibm-pc:call:0x21/0x39	11	over	quote is the two assignments 1968 and 1976; their order around DOS_MakeDir (1969) is not in the lines (true around: src/dos/dos.cpp:1968-1976)
+int21	ibm-pc:call:0x21/0x39	12	over	line 702 is the strip loop on fulldir; that it is DOS_MakeDir and that it happens before the drive MakeDir call (708) is not in the line (true around: src/dos/dos_files.cpp:695-708)
+int21	ibm-pc:call:0x21/0x39	agrees dosbox-x 2	ok	1967 MEM_StrCopy from SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x39	agrees dosbox-x 4	ok	1970 reg_ax=0x05 commented ax destroyed
+int21	ibm-pc:call:0x21/0x39	unfollowed dosbox-x 3	ok	1971 CALLBACK_SCF(false), call left to owner
+int21	ibm-pc:call:0x21/0x39	agrees dosbox-x 6	ok	1973 reg_ax=dos.errorcode; 697-699 PATH_NOT_FOUND; 711-715 ACCESS_DENIED/PATH_NOT_FOUND
+int21	ibm-pc:call:0x21/0x39	unfollowed dosbox-x 5	ok	1974 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x39	unfollowed dosbox-x 7	ok	dos_files.cpp 708 call to the drive's MakeDir (several bodies)
+int21	ibm-pc:call:0x21/0x39	unfollowed dosbox-x 8	ok	dos_files.cpp 708 call to the drive's MakeDir (several bodies)
+int21	ibm-pc:call:0x21/0x3A	1	ok	6415
+int21	ibm-pc:call:0x21/0x3A	2	ok	6417
+int21	ibm-pc:call:0x21/0x3A	3	ok	6418
+int21	ibm-pc:call:0x21/0x3A	4	ok	6418-6419
+int21	ibm-pc:call:0x21/0x3A	5	ok	6420
+int21	ibm-pc:call:0x21/0x3A	6	ok	6420-6421
+int21	ibm-pc:call:0x21/0x3A	7	ok	6422
+int21	ibm-pc:call:0x21/0x3A	8	ok	1978 case 0x3a
+int21	ibm-pc:call:0x21/0x3A	9	over	quote is the two assignments 1980 and 1989; their order around DOS_RemoveDir (1981) is not in the lines (true around: src/dos/dos.cpp:1980-1989)
+int21	ibm-pc:call:0x21/0x3A	10	over	lines 736-741 show DOS_SetError(DOSERR_REMOVE_CURRENT_DIRECTORY), not the number 0x10 (true around: include/dos_inc.h:462)
+int21	ibm-pc:call:0x21/0x3A	11	over	lines 744-749 show DOS_SetError(DOSERR_ACCESS_DENIED), not the number 0x05 (true around: include/dos_inc.h:450)
+int21	ibm-pc:call:0x21/0x3A	agrees dosbox-x 2	ok	1979 MEM_StrCopy from DS:DX
+int21	ibm-pc:call:0x21/0x3A	agrees dosbox-x 4	ok	1982 reg_ax=0x05 ax destroyed
+int21	ibm-pc:call:0x21/0x3A	unfollowed dosbox-x 3	ok	1983 CALLBACK_SCF(false)
+int21	ibm-pc:call:0x21/0x3A	agrees dosbox-x 6	ok	1985 reg_ax=dos.errorcode; 731-733 PATH_NOT_FOUND
+int21	ibm-pc:call:0x21/0x3A	unfollowed dosbox-x 5	ok	1986 CALLBACK_SCF(true)
+int21	ibm-pc:call:0x21/0x3A	unfollowed dosbox-x 7	ok	dos_files.cpp 744 drive's RemoveDir call (several bodies)
+int21	ibm-pc:call:0x21/0x3B	1	ok	6426
+int21	ibm-pc:call:0x21/0x3B	2	ok	6428
+int21	ibm-pc:call:0x21/0x3B	3	ok	6429
+int21	ibm-pc:call:0x21/0x3B	4	ok	6429-6430
+int21	ibm-pc:call:0x21/0x3B	5	ok	6431
+int21	ibm-pc:call:0x21/0x3B	6	ok	6431-6432
+int21	ibm-pc:call:0x21/0x3B	7	ok	6433-6434
+int21	ibm-pc:call:0x21/0x3B	8	ok	6435-6436
+int21	ibm-pc:call:0x21/0x3B	9	ok	1991 case 0x3b
+int21	ibm-pc:call:0x21/0x3B	agrees dosbox-x 2	agrees-no	row says the pathname is at most 64 bytes; 1992 copies up to DOSNAMEBUF and no cited line bounds it at 64, so the limit part is not shown
+int21	ibm-pc:call:0x21/0x3B	agrees dosbox-x 4	ok	1994 reg_ax=0x00 ax destroyed
+int21	ibm-pc:call:0x21/0x3B	unfollowed dosbox-x 3	ok	1995 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x3B	agrees dosbox-x 6	agrees-no	third place dos_files.cpp 690-691 is only the closing brace and 'return false;'; the error store DOS_SetError(DOSERR_PATH_NOT_FOUND) of that branch is line 689, not cited (the other places 675-677 and 680-682 do store it)
+int21	ibm-pc:call:0x21/0x3B	unfollowed dosbox-x 5	ok	1998 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x3B	agrees dosbox-x 7	agrees-no	686-687 store curdir of Drives[drive] and return; 'default drive is not changed' is a negation shown only by the whole body (dos_files.cpp 670-691) and 'the name includes a drive letter' is in DOS_MakeName (679), neither cited
+int21	ibm-pc:call:0x21/0x3C	1	ok	6440
+int21	ibm-pc:call:0x21/0x3C	2	ok	6442
+int21	ibm-pc:call:0x21/0x3C	3	ok	6457-6460,6462-6463
+int21	ibm-pc:call:0x21/0x3C	4	ok	6461
+int21	ibm-pc:call:0x21/0x3C	6	ok	6443
+int21	ibm-pc:call:0x21/0x3C	7	ok	6444-6445
+int21	ibm-pc:call:0x21/0x3C	8	ok	6444-6445
+int21	ibm-pc:call:0x21/0x3C	9	ok	6446-6447
+int21	ibm-pc:call:0x21/0x3C	10	ok	6446-6447
+int21	ibm-pc:call:0x21/0x3C	11	ok	6448
+int21	ibm-pc:call:0x21/0x3C	5	ok	1313-1316 DOS_ATTR_DIRECTORY -> DOS_SetError(DOSERR_ACCESS_DENIED) return false; sentence pairs 0x05 with the name
+int21	ibm-pc:call:0x21/0x3C	12	ok	2001 case 0x3c
+int21	ibm-pc:call:0x21/0x3C	13	ok	2009 reg_ax=dos.errorcode; 1328-1329 PATH_NOT_FOUND else FILE_NOT_FOUND; sentence pairs 0x02 with the name
+int21	ibm-pc:call:0x21/0x3C	14	ok	1267-1270 device found -> DOS_OpenFile(name, OPEN_READ,...)
+int21	ibm-pc:call:0x21/0x3C	15	ok	1275 if (!DOS_MakeName(...)) return false
+int21	ibm-pc:call:0x21/0x3C	16	over	line 1286 is the strip loop; 'first' (before the later steps) is not shown by one line (true around: src/dos/dos_files.cpp:1275-1317)
+int21	ibm-pc:call:0x21/0x3C	17	over	1296-1303 end before the 'return false' (1304) and show DOSERR_TOO_MANY_OPEN_FILES, not 0x04 (true around: src/dos/dos_files.cpp:1296-1305 and include/dos_inc.h)
+int21	ibm-pc:call:0x21/0x3C	18	over	1307 is fcb?handle:psp.FindFreeFileEntry(), so the process table is used only when fcb is false; 'fails' is 1310 not cited; 0x04 is a constant name in the lines (true around: src/dos/dos_files.cpp:1306-1311)
+int21	ibm-pc:call:0x21/0x3C	19	over	1327-1330 do not show that it follows a failed drive FileCreate (1317-1326) and give DOSERR names, not 0x03/0x02 (true around: src/dos/dos_files.cpp:1317-1330)
+int21	ibm-pc:call:0x21/0x3C	20	over	2002-2003 and 2012 are three stores; 'while it runs' (set before DOS_CreateFile 2005, cleared after) is not in the lines (true around: src/dos/dos.cpp:2002-2012)
+int21	ibm-pc:call:0x21/0x3C	agrees dosbox-x 6	ok	2004 MEM_StrCopy from DS:DX, 2005 DOS_CreateFile on name1
+int21	ibm-pc:call:0x21/0x3C	agrees dosbox-x 2	ok	2005 reg_cx handed to DOS_CreateFile as attributes
+int21	ibm-pc:call:0x21/0x3C	unfollowed dosbox-x 3	ok	1317 call to the drive's FileCreate (several bodies) with attributes
+int21	ibm-pc:call:0x21/0x3C	unfollowed dosbox-x 7	ok	2007 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x3C	unfollowed dosbox-x 9	ok	2010 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x3C	unfollowed dosbox-x 11	ok	1317 FileCreate call of the drive (several bodies)
+int21	ibm-pc:call:0x21/0x3C	unfollowed dosbox-x 8	unfollowed-no	2005 calls DOS_CreateFile, whose body is in this entry's own region and shows the store: 1307 *entry = fcb?handle:psp.FindFreeFileEntry() and 1324 psp.SetFileHandle(*entry,handle); 2005 passes &reg_ax, so it is an agrees/note over those lines
+int21	ibm-pc:call:0x21/0x3D	1	ok	6465
+int21	ibm-pc:call:0x21/0x3D	2	ok	6467
+int21	ibm-pc:call:0x21/0x3D	3	ok	6468
+int21	ibm-pc:call:0x21/0x3D	4	ok	6470-6471
+int21	ibm-pc:call:0x21/0x3D	5	ok	6470-6471
+int21	ibm-pc:call:0x21/0x3D	6	ok	6472-6473
+int21	ibm-pc:call:0x21/0x3D	7	ok	6472-6473
+int21	ibm-pc:call:0x21/0x3D	8	ok	6474
+int21	ibm-pc:call:0x21/0x3D	9	ok	6475-6477
+int21	ibm-pc:call:0x21/0x3D	10	ok	6480
+int21	ibm-pc:call:0x21/0x3D	11	ok	6485
+int21	ibm-pc:call:0x21/0x3D	12	ok	6494-6497
+int21	ibm-pc:call:0x21/0x3D	13	ok	6498-6499
+int21	ibm-pc:call:0x21/0x3D	15	ok	6500
+int21	ibm-pc:call:0x21/0x3D	17	ok	6501-6506
+int21	ibm-pc:call:0x21/0x3D	19	ok	6507
+int21	ibm-pc:call:0x21/0x3D	21	ok	6508-6510
+int21	ibm-pc:call:0x21/0x3D	22	ok	6514-6542 table and legend
+int21	ibm-pc:call:0x21/0x3D	23	ok	6546-6579 table and legend (A/NA at 6577)
+int21	ibm-pc:call:0x21/0x3D	14	over	lines 1662-1670 show cases OPEN_READ/WRITE/READWRITE/READ_NO_MOD and the default error; that value 3 falls in the default needs the enum values (true around: include/dos_system.h:397, include/dos_inc.h:457); '0x0C' is bare
+int21	ibm-pc:call:0x21/0x3D	16	over	1662 and 1667-1669 do not show that bit 3 of AL reaches the drive unmasked, nor the numbers 0x08/0x0C (true around: src/dos/dos_files.cpp:1409 passes flags to FileOpen; include/dos_inc.h:457)
+int21	ibm-pc:call:0x21/0x3D	18	over	'only with the share option on' is a negation: lines show the enable_share_exe branches but not the else path (fopen without the share bits) (true around: src/dos/drive_local.cpp:1693-1722)
+int21	ibm-pc:call:0x21/0x3D	20	over	1696 alone gives the Windows mapping; 'mode 7' = FCB_MODE (0x07), 'internal share handler' and 'elsewhere' are not in 1608-1610 (true around: src/dos/drive_local.cpp:1566-1568, 1581-1612, 1702-1710)
+int21	ibm-pc:call:0x21/0x3D	24	ok	2014 case 0x3d
+int21	ibm-pc:call:0x21/0x3D	25	ok	1354-1358 dir or volume attr -> DOSERR_ACCESS_DENIED, return false
+int21	ibm-pc:call:0x21/0x3D	26	over	1421-1422 are the if and its DOS_SetError, not that it is the failed-open branch (1414-1419) and 0x05 is bare (true around: src/dos/dos_files.cpp:1414-1426 and include/dos_inc.h:450)
+int21	ibm-pc:call:0x21/0x3D	27	over	same as 26: failed-open context not in the lines, FileExists test at the end of 1421 and bare 0x05 (true around: src/dos/dos_files.cpp:1414-1426)
+int21	ibm-pc:call:0x21/0x3D	28	ok	2020-2043 conditions and handle returns
+int21	ibm-pc:call:0x21/0x3D	29	ok	1392-1396 device -> Files[handle] is the device
+int21	ibm-pc:call:0x21/0x3D	30	over	bare 0x04: lines show DOSERR_TOO_MANY_OPEN_FILES (true around: include/dos_inc.h:449)
+int21	ibm-pc:call:0x21/0x3D	31	over	1385 is fcb?handle:psp.FindFreeFileEntry(), so the process table only when not fcb; bare 0x04 (true around: src/dos/dos_files.cpp:1385-1389, include/dos_inc.h:449)
+int21	ibm-pc:call:0x21/0x3D	32	over	bare 0x0C (lines show DOSERR_ACCESS_CODE_INVALID) and the drive's FileOpen call (1409) that sits between the two cited places is not in them (true around: src/dos/dos_files.cpp:1407-1412, include/dos_inc.h:457)
+int21	ibm-pc:call:0x21/0x3D	33	ok	1364 if (!DOS_MakeName(...)) return false
+int21	ibm-pc:call:0x21/0x3D	34	over	bare 0x03/0x02; lines show DOSERR_PATH_NOT_FOUND / DOSERR_FILE_NOT_FOUND (true around: include/dos_inc.h:447-448)
+int21	ibm-pc:call:0x21/0x3D	35	over	2082 shows the retry call with oldal under uselfn; 'if the open fails' (2078-2081) and that oldal is the original AL (2066) are not in the line (true around: src/dos/dos.cpp:2066-2082)
+int21	ibm-pc:call:0x21/0x3D	36	over	stores at 2068/2078/2081/2090 and the OR at 2016; 'for the first try' (the DOS_OpenFile at 2069 between 2068 and 2078) is not in the lines (true around: src/dos/dos.cpp:2066-2090)
+int21	ibm-pc:call:0x21/0x3D	37	ok	1415-1417 AddRef, if(!fcb) SetFileHandle(*entry,handle), drive=drive
+int21	ibm-pc:call:0x21/0x3D	38	ok	2044-2055 $IBMAFNT outside the im_enable_flag block, 2057-2065 IS_PC98_ARCH AVSDRV$$
+int21	ibm-pc:call:0x21/0x3D	agrees dosbox-x 3	ok	2017 MEM_StrCopy from SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x3D	agrees dosbox-x 2	ok	2069 reg_al handed to DOS_OpenFile as flags
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 4	ok	2079 and 2084 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 6	ok	2087 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x3D	agrees dosbox-x 7	ok	2086 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 8	ok	1409-1410 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 10	ok	1409 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 12	ok	1409 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 21	ok	1409 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 22	ok	1409 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 23	ok	1409 drive FileOpen (several bodies)
+int21	ibm-pc:call:0x21/0x3D	unfollowed dosbox-x 5	unfollowed-no	2069 calls DOS_OpenFile whose body is this entry's own region: 1385 *entry = fcb?handle:psp.FindFreeFileEntry() and 1416 psp.SetFileHandle(*entry,handle) show the handle store through &reg_ax, so it is an agrees or a note over those lines
+int21	ibm-pc:call:0x21/0x3E	1	ok	6592
+int21	ibm-pc:call:0x21/0x3E	2	ok	6594
+int21	ibm-pc:call:0x21/0x3E	3	ok	6595-6596
+int21	ibm-pc:call:0x21/0x3E	4	ok	6595-6596
+int21	ibm-pc:call:0x21/0x3E	5	ok	6597-6598
+int21	ibm-pc:call:0x21/0x3E	6	ok	6597-6598
+int21	ibm-pc:call:0x21/0x3E	7	ok	6599-6601
+int21	ibm-pc:call:0x21/0x3E	8	ok	6602-6603
+int21	ibm-pc:call:0x21/0x3E	9	ok	2093 case 0x3e
+int21	ibm-pc:call:0x21/0x3E	10	ok	2095-2111 four handle compares with reg_bx, each clears its handle and SCF(false)
+int21	ibm-pc:call:0x21/0x3E	11	over	2123-2126 and 2134 give the read of the drive and diskio_delay_drive; 'before the close and afterwards' needs the DOS_CloseFile call at 2129 which is not cited (true around: src/dos/dos.cpp:2123-2136)
+int21	ibm-pc:call:0x21/0x3E	12	ok	2128 unmask_irq0 |= disk_io_unmask_irq0
+int21	ibm-pc:call:0x21/0x3E	13	over	bare 0x06; lines show DOSERR_INVALID_HANDLE (true around: include/dos_inc.h)
+int21	ibm-pc:call:0x21/0x3E	14	ok	1228-1235 RemoveRef, refs<=0, neverclose comment CON/AUX/PRN
+int21	ibm-pc:call:0x21/0x3E	15	vs	differs shows no difference: row 4 says AX is destroyed (left open) and 2129 passing &reg_al with 1235 refs+1 is what a destroyed AX permits; it is an extra of the emulator, not a departure from 'destroyed'
+int21	ibm-pc:call:0x21/0x3E	agrees dosbox-x 2	ok	2129 reg_bx passed to DOS_CloseFile
+int21	ibm-pc:call:0x21/0x3E	unfollowed dosbox-x 3	ok	2136 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x3E	unfollowed dosbox-x 5	ok	2139 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x3E	agrees dosbox-x 6	ok	2138 reg_ax=dos.errorcode in the else of the close
+int21	ibm-pc:call:0x21/0x3E	unfollowed dosbox-x 7	ok	1218-1222 virtual Files[handle]->Close() (several bodies)
+int21	ibm-pc:call:0x21/0x3F	1	ok	6606
+int21	ibm-pc:call:0x21/0x3F	2	ok	6608
+int21	ibm-pc:call:0x21/0x3F	3	ok	6609
+int21	ibm-pc:call:0x21/0x3F	4	ok	6610
+int21	ibm-pc:call:0x21/0x3F	5	ok	6611-6612
+int21	ibm-pc:call:0x21/0x3F	6	ok	6611-6612
+int21	ibm-pc:call:0x21/0x3F	7	ok	6611-6612
+int21	ibm-pc:call:0x21/0x3F	8	ok	6613-6614
+int21	ibm-pc:call:0x21/0x3F	9	ok	6613-6614
+int21	ibm-pc:call:0x21/0x3F	10	ok	6615-6616
+int21	ibm-pc:call:0x21/0x3F	11	ok	6617-6618
+int21	ibm-pc:call:0x21/0x3F	12	ok	6619
+int21	ibm-pc:call:0x21/0x3F	13	ok	2143 case 0x3f
+int21	ibm-pc:call:0x21/0x3F	14	ok	2144 unmask_irq0 |= disk_io_unmask_irq0
+int21	ibm-pc:call:0x21/0x3F	15	ok	2161-2166 condition, nuread=0x10000-(reg_dx&0xF), capped by toread
+int21	ibm-pc:call:0x21/0x3F	16	over	bare 0x06; lines show DOSERR_INVALID_HANDLE (true around: include/dos_inc.h)
+int21	ibm-pc:call:0x21/0x3F	17	ok	2183-2185 ExternalDevice -> CallRWIODeviceFunction(DEVFUNC_READ,...)
+int21	ibm-pc:call:0x21/0x3F	18	ok	2223-2227 errorcode==77 -> DOS_BreakAction, if !DOS_BreakTest return CBRET_NONE
+int21	ibm-pc:call:0x21/0x3F	19	over	2179 and 2236 are the two stores; that it is set during the read and cleared at the end of the call (read at 2193, and the early clear at 2226) is not in the lines (true around: src/dos/dos.cpp:2179-2236)
+int21	ibm-pc:call:0x21/0x3F	20	ok	2193-2195 DOS_ReadFile success, then if(!is_network) diskio_delay_handle
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 2	ok	2148 RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 3	ok	2147 toread=reg_cx
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 4	ok	2194 MEM_BlockWrite to SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x3F	unfollowed dosbox-x 5	ok	2221 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 6	ok	2199-2200 reg_ax=toread under fRead
+int21	ibm-pc:call:0x21/0x3F	unfollowed dosbox-x 7	ok	1116 Files[handle]->Read virtual (several bodies)
+int21	ibm-pc:call:0x21/0x3F	unfollowed dosbox-x 8	ok	2230,2234 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 9	ok	2229,2233 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x3F	unfollowed dosbox-x 10	ok	1116 virtual Read (several bodies)
+int21	ibm-pc:call:0x21/0x3F	unfollowed dosbox-x 12	ok	1116 virtual Read (several bodies)
+int21	ibm-pc:call:0x21/0x3F	agrees dosbox-x 11	ok	1117 *amount=toread, 2200 reg_ax=toread
+int21	ibm-pc:call:0x21/0x40	1	ok	6994
+int21	ibm-pc:call:0x21/0x40	2	ok	6996
+int21	ibm-pc:call:0x21/0x40	3	ok	6997
+int21	ibm-pc:call:0x21/0x40	4	ok	6998
+int21	ibm-pc:call:0x21/0x40	5	ok	6999-7000
+int21	ibm-pc:call:0x21/0x40	6	ok	6999-7000
+int21	ibm-pc:call:0x21/0x40	7	ok	7001-7002
+int21	ibm-pc:call:0x21/0x40	8	ok	7001-7002
+int21	ibm-pc:call:0x21/0x40	9	ok	7003-7004
+int21	ibm-pc:call:0x21/0x40	10	ok	7005-7006
+int21	ibm-pc:call:0x21/0x40	11	ok	7007-7009
+int21	ibm-pc:call:0x21/0x40	12	ok	7010
+int21	ibm-pc:call:0x21/0x40	13	ok	7011-7015
+int21	ibm-pc:call:0x21/0x40	14	ok	2239 case 0x40
+int21	ibm-pc:call:0x21/0x40	15	ok	2285-2289 whole else branch: only DOS_WriteFile and the delay, no flag test
+int21	ibm-pc:call:0x21/0x40	16	over	1153-1154 are *amount=towrite and return ret; that ret comes from the drive (1152 Files[handle]->Write) and that it is a zero-byte write are not in the lines (true around: src/dos/dos_files.cpp:1152-1154)
+int21	ibm-pc:call:0x21/0x40	17	ok	2240 unmask_irq0 |= disk_io_unmask_irq0
+int21	ibm-pc:call:0x21/0x40	18	over	the condition 'DX not a multiple of 16 and DX+CX above 0xFFFF' is line 2252, not cited (true around: src/dos/dos.cpp:2252-2257)
+int21	ibm-pc:call:0x21/0x40	19	over	2261-2264 give packerr, the log and fWritten; 'without being written' is the skip of the real write under if(!fWritten) at 2265-2266, not cited (true around: src/dos/dos.cpp:2261-2266)
+int21	ibm-pc:call:0x21/0x40	20	over	bare 0x06; lines show DOSERR_INVALID_HANDLE (true around: include/dos_inc.h)
+int21	ibm-pc:call:0x21/0x40	21	ok	2281-2283 ExternalDevice -> CallRWIODeviceFunction(DEVFUNC_WRITE,...)
+int21	ibm-pc:call:0x21/0x40	22	ok	2286-2287 diskio_delay_handle after DOS_WriteFile
+int21	ibm-pc:call:0x21/0x40	23	ok	1122 dos_kernel_disabled -> E_Exit with the message
+int21	ibm-pc:call:0x21/0x40	agrees dosbox-x 2	ok	2267 RealHandle(reg_bx)
+int21	ibm-pc:call:0x21/0x40	agrees dosbox-x 4	ok	2260 MEM_BlockRead from SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x40	agrees dosbox-x 3	ok	2242 towrite=reg_cx
+int21	ibm-pc:call:0x21/0x40	unfollowed dosbox-x 5	ok	2293 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x40	agrees dosbox-x 6	ok	2291-2292 reg_ax=towrite under fWritten
+int21	ibm-pc:call:0x21/0x40	unfollowed dosbox-x 7	ok	2296 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x40	agrees dosbox-x 8	ok	2295 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x40	unfollowed dosbox-x 9	ok	1152 virtual Write (several bodies)
+int21	ibm-pc:call:0x21/0x40	unfollowed dosbox-x 10	ok	1152 virtual Write (several bodies)
+int21	ibm-pc:call:0x21/0x40	unfollowed dosbox-x 12	ok	1152 virtual Write (several bodies)
+int21	ibm-pc:call:0x21/0x41	1	ok	7139
+int21	ibm-pc:call:0x21/0x41	2	ok	7141
+int21	ibm-pc:call:0x21/0x41	3	ok	7143-7144
+int21	ibm-pc:call:0x21/0x41	4	ok	7143-7144
+int21	ibm-pc:call:0x21/0x41	5	ok	7145-7146
+int21	ibm-pc:call:0x21/0x41	6	ok	7145-7146
+int21	ibm-pc:call:0x21/0x41	7	ok	7147-7149
+int21	ibm-pc:call:0x21/0x41	8	ok	7152-7153
+int21	ibm-pc:call:0x21/0x41	10	ok	7154-7157
+int21	ibm-pc:call:0x21/0x41	9	ok	drive_local.cpp 1815 ht_unlink(host_name)
+int21	ibm-pc:call:0x21/0x41	11	over	1831-1849 show the handle-closing loop and the second ht_unlink, but 'if the host refuses a delete' is the first ht_unlink at 1815 which is not cited (true around: src/dos/drive_local.cpp:1815-1849)
+int21	ibm-pc:call:0x21/0x41	12	ok	2300 case 0x41
+int21	ibm-pc:call:0x21/0x41	13	ok	1584,1588 errorcode kept when ACCESS_DENIED or WRITE_PROTECTED, else FILE_NOT_FOUND; the sentence pairs 0x13 with the name
+int21	ibm-pc:call:0x21/0x41	14	ok	2303 force_sfn=true; 1526 branch needs !force_sfn
+int21	ibm-pc:call:0x21/0x41	15	ok	2301,2303,2304-2305,2311
+int21	ibm-pc:call:0x21/0x41	16	ok	1491-1494 DOS_FindDevice -> DOSERR_ACCESS_DENIED, return false; sentence pairs 0x05 with the name
+int21	ibm-pc:call:0x21/0x41	17	ok	1495 if (!DOS_MakeName(...)) return false
+int21	ibm-pc:call:0x21/0x41	18	over	bare 0x05; lines show DOSERR_ACCESS_DENIED (true around: include/dos_inc.h:450)
+int21	ibm-pc:call:0x21/0x41	19	over	1523 is the if on Drives[drive]->FileUnlink; that it decides the result is the branches 1524-1525 and 1587-1590, not cited (true around: src/dos/dos_files.cpp:1523-1590)
+int21	ibm-pc:call:0x21/0x41	20	ok	1526-1585 condition, find loop collecting non-directories (1564-1568), delete loop 1573-1577, removed -> true else error
+int21	ibm-pc:call:0x21/0x41	agrees dosbox-x 2	ok	2302 MEM_StrCopy from SegPhys(ds)+reg_dx
+int21	ibm-pc:call:0x21/0x41	unfollowed dosbox-x 3	ok	2306 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x41	agrees dosbox-x 4	ok	1524-1525 reg_al=drive then return true
+int21	ibm-pc:call:0x21/0x41	unfollowed dosbox-x 5	ok	2309 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x42	1	ok	7172
+int21	ibm-pc:call:0x21/0x42	2	ok	7174-7177
+int21	ibm-pc:call:0x21/0x42	3	ok	7174-7177
+int21	ibm-pc:call:0x21/0x42	4	ok	7178
+int21	ibm-pc:call:0x21/0x42	5	ok	7179
+int21	ibm-pc:call:0x21/0x42	6	ok	7180-7181
+int21	ibm-pc:call:0x21/0x42	7	ok	7180-7181
+int21	ibm-pc:call:0x21/0x42	8	ok	7182-7183
+int21	ibm-pc:call:0x21/0x42	9	ok	7182-7183
+int21	ibm-pc:call:0x21/0x42	10	ok	7184-7186
+int21	ibm-pc:call:0x21/0x42	11	ok	7187-7190
+int21	ibm-pc:call:0x21/0x42	12	ok	7191-7193
+int21	ibm-pc:call:0x21/0x42	13	ok	2313 case 0x42
+int21	ibm-pc:call:0x21/0x42	14	over	2314 and 2320 are the OR and diskio_delay_handle; that the delay is after a successful seek is the if at 2317 and the else at 2322, not cited (true around: src/dos/dos.cpp:2313-2325)
+int21	ibm-pc:call:0x21/0x42	15	over	bare 0x06; lines show DOSERR_INVALID_HANDLE (true around: include/dos_inc.h)
+int21	ibm-pc:call:0x21/0x42	agrees dosbox-x 4	ok	2317 reg_bx passed to DOS_SeekFile
+int21	ibm-pc:call:0x21/0x42	agrees dosbox-x 2	ok	2317 reg_al passed as the type
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 3	ok	1178 virtual Files[handle]->Seek(pos,type) (several bodies)
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 6	ok	2321 CALLBACK_SCF(false) left to owner
+int21	ibm-pc:call:0x21/0x42	agrees dosbox-x 7	ok	2318-2319 DX=pos>>16, AX=pos&0xFFFF
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 8	ok	2324 CALLBACK_SCF(true) left to owner
+int21	ibm-pc:call:0x21/0x42	agrees dosbox-x 9	ok	2323 reg_ax=dos.errorcode
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 10	ok	1178 virtual Seek (several bodies)
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 11	ok	1178 virtual Seek (several bodies)
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 12	ok	1178 virtual Seek (several bodies)
+int21	ibm-pc:call:0x21/0x42	unfollowed dosbox-x 5	ok	1178 virtual Seek (several bodies); the signed reading is not in 2316 (uint32_t pos)

@@ -1,0 +1,138 @@
+vcrtc	vcrtc:register:0x3D4	1	ok	datasheet 3055-3057: the index is written to 03D4 and the data to the access port 03D5; the row flags the capture's 0384
+vcrtc	vcrtc:register:0x3D4	2	ok	datasheet 3057-3061: the I/O address follows bit 0 of the Miscellaneous Output register; the figure writes the variable digit as a question mark
+vcrtc	vcrtc:register:0x3D4	3	ok	datasheet 3062-3064: reserved bits preserved, the register read first and only the required bits changed
+vcrtc	vcrtc:register:0x3D4	4	ok	datasheet 3096-3097: the register holds an index pointing at the data registers; the row flags the capture's 0384 and 0304
+vcrtc	vcrtc:register:0x3D4	5	ok	datasheet 3103-3104: bits 4-0 are the index of the data register, at the capture's 0305 or 0385
+vcrtc	vcrtc:register:0x3D4	6	ok	datasheet 3098-3100: bits 7-5 "Set to 0, Undefined on Read"; the row flags the capture's "e"
+vcrtc	vcrtc:register:0x3D4	7	ok	vga_crtc.cpp 78 returns crtc(index), the stored byte whole, so bits 7-5 read back as written
+vcrtc	vcrtc:register:0x3D4	8	ok	vga_crtc.cpp 82-83 return before any work while vga_reg_lockout is set; no official line speaks of the lockout
+vcrtc	vcrtc:register:0x3D4	agrees dosbox-x 5	agrees-no	vga_crtc.cpp 65 stores all eight bits and line 88 switches on crtc(index) unmasked, so bits 7-5 also pick the register; the row's "bits 4-0" is not shown
+vcrtc	vcrtc:register:0x19	1	ok	datasheet 3093: index values not listed are reserved
+vcrtc	vcrtc:register:0x19	2	ok	datasheet 3093: an unlisted index has no row in the register table, so a write reaches none it defines
+vcrtc	vcrtc:register:0x19	3	ok	vga_crtc.cpp 413-417: svga.write_p3d5 when installed, else the unknown-index LOG
+vcrtc	vcrtc:register:0x19	4	vs	vga_crtc.cpp 485-490 do that, but row 2 is a write row and no doc row speaks of reading an unlisted index; wrong row and class for a read
+vcrtc	vcrtc:register:0x00	1	ok	datasheet 3105-3109: the total characters in the horizontal scan interval, retrace time included
+vcrtc	vcrtc:register:0x00	2	over	3111-3112 compare the register value with "the horizontal width of the character"; "the horizontal character count" is in no line of 3110-3114
+vcrtc	vcrtc:register:0x00	3	ok	datasheet 3118-3119: the value is the total number of characters minus 5
+vcrtc	vcrtc:register:0x00	agrees dosbox-x 3	ok	vga_crtc.cpp 91 stores val into crtc(horizontal_total), the byte the row names
+vcrtc	vcrtc:register:0x01	1	ok	datasheet 3125-3127: the length of the display-enable signal and the character positions per line
+vcrtc	vcrtc:register:0x01	2	ok	datasheet 3127-3128: the value is the total displayed characters minus 1
+vcrtc	vcrtc:register:0x01	3	ok	vga_crtc.cpp 100-108: with the ignore-smaller option the store logs, otherwise the store is followed by VGA_StartResize
+vcrtc	vcrtc:register:0x01	agrees dosbox-x 2	ok	102 and 106 both store the byte; VGA_StartResize is the extra note's
+vcrtc	vcrtc:register:0x02	1	ok	datasheet 3134-3136: the horizontal character count where blanking becomes active
+vcrtc	vcrtc:register:0x02	2	ok	datasheet 3134-3136: the same count, stored
+vcrtc	vcrtc:register:0x02	agrees dosbox-x 2	ok	vga_crtc.cpp 114 stores the byte in crtc(start_horizontal_blanking)
+vcrtc	vcrtc:register:0x03	1	ok	datasheet 3137-3140: it determines when the horizontal blanking signal becomes active
+vcrtc	vcrtc:register:0x03	2	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3161-3171) 3150-3160 give the skew as one character clock; the zero-to-three range is the figure at 3161-3171
+vcrtc	vcrtc:register:0x03	3	ok	datasheet 3177-3182: the 5 low-order bits of a 6-bit value, bit 5 at index 05 bit 7
+vcrtc	vcrtc:register:0x03	4	ok	datasheet 3183-3187: W added to the start value, the 6 low-order bits programmed
+vcrtc	vcrtc:register:0x03	agrees dosbox-x 4	ok	vga_crtc.cpp 119 stores the byte in crtc(end_horizontal_blanking)
+vcrtc	vcrtc:register:0x04	1	ok	datasheet 3193-3195: the character position where horizontal retrace becomes active, centring the screen
+vcrtc	vcrtc:register:0x04	2	ok	datasheet 3193-3195: the same position, stored
+vcrtc	vcrtc:register:0x04	3	ok	vga_crtc.cpp 131 sets dbg_event_hretrace when the value changes
+vcrtc	vcrtc:register:0x04	agrees dosbox-x 2	ok	vga_crtc.cpp 132 stores the byte in crtc(start_horizontal_retrace)
+vcrtc	vcrtc:register:0x05	1	ok	datasheet 3204-3207: bit 7 is the most significant bit of the end horizontal blanking value at index 03
+vcrtc	vcrtc:register:0x05	2	ok	datasheet 3208-3218: bits 6-5 skew the retrace from 0 to 3 character clocks for screen centring
+vcrtc	vcrtc:register:0x05	3	ok	datasheet 3219-3227: bits 4-0 compared with the start retrace, W added to that value
+vcrtc	vcrtc:register:0x05	4	ok	datasheet 3219-3222: the byte whose low five bits end retrace, compared with the start retrace register
+vcrtc	vcrtc:register:0x05	agrees dosbox-x 4	ok	vga_crtc.cpp 137 stores the byte in crtc(end_horizontal_retrace)
+vcrtc	vcrtc:register:0x06	1	ok	datasheet 3233-3238: the 8 low-order bits of a 10-bit total, bits 8 and 9 in the Overflow register
+vcrtc	vcrtc:register:0x06	2	ok	datasheet 3234-3237: the scan count including retrace minus 2, setting the retrace period
+vcrtc	vcrtc:register:0x06	3	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3233) "the low eight bits" is line 3233, outside the cited 3234-3236
+vcrtc	vcrtc:register:0x06	4	ok	vga_crtc.cpp 148-150 call VGA_StartResize when the value changes
+vcrtc	vcrtc:register:0x06	agrees dosbox-x 3	ok	vga_crtc.cpp 149 stores the byte in crtc(vertical_total)
+vcrtc	vcrtc:register:0x07	1	ok	datasheet 3258-3263: VRS9, VDE9 and VT9 are bit 9 of those three registers
+vcrtc	vcrtc:register:0x07	2	ok	datasheet 3264-3271: Le8, VaS8, VRS8, VDE8 and VT8 are bit 8 of those registers
+vcrtc	vcrtc:register:0x07	3	vs	official line 3414-3417 (entry 0x11 row 1) already says the line compare bit in the Overflow register is not protected; differs naming that row, not extra
+vcrtc	vcrtc:register:0x07	agrees dosbox-x 1	ok	163 and 165 both store the byte in crtc(overflow), one per branch
+vcrtc	vcrtc:register:0x08	1	ok	datasheet 3282-3288: bits 6-5 are byte panning, set to 0 by programs, not used in BIOS modes
+vcrtc	vcrtc:register:0x08	2	ok	datasheet 3289-3294: bits 4-0 are the starting row scan count, the counter cleared not preset
+vcrtc	vcrtc:register:0x08	3	ok	datasheet 3295-3297: the start address latched at the start of vertical retrace, so load during active display
+vcrtc	vcrtc:register:0x08	4	ok	datasheet 3283-3294: byte panning in bits 6-5 and the starting row scan count in bits 4-0
+vcrtc	vcrtc:register:0x08	5	ok	vga_crtc.cpp 180-182 store hlines_skip and, on a VGA, bytes_skip, zero otherwise; no official line names them
+vcrtc	vcrtc:register:0x08	agrees dosbox-x 4	ok	vga_crtc.cpp 179 stores the byte in crtc(preset_row_scan)
+vcrtc	vcrtc:register:0x09	1	ok	datasheet 3307-3315: bit 7 divides the row scan clock by 2 and displays each line twice
+vcrtc	vcrtc:register:0x09	2	ok	datasheet 3316-3319: bit 6 is LC9 and bit 5 is VBS9
+vcrtc	vcrtc:register:0x09	3	ok	datasheet 3320-3322: bits 4-0 are the scan lines per row, the maximum row scan minus 1
+vcrtc	vcrtc:register:0x09	4	ok	datasheet 3320-3322 and 3308-3313: the scan lines in bits 4-0 and the doublescan flag in bit 7
+vcrtc	vcrtc:register:0x09	5	vs	row 2 (3316-3317) already says bit 6 is bit 9 of the Line Compare register, so the first clause is the document's; not extra
+vcrtc	vcrtc:register:0x09	6	ok	vga_crtc.cpp 209-211 and 222 set address_line_total, resize and the maxscan flag; no official line names them
+vcrtc	vcrtc:register:0x09	agrees dosbox-x 4	ok	vga_crtc.cpp 202 stores the byte in crtc(maximum_scan_line)
+vcrtc	vcrtc:register:0x0A	1	ok	datasheet 3336-3337: bit 5 set to 1 disables the cursor
+vcrtc	vcrtc:register:0x0A	2	ok	datasheet 3338-3342: bits 4-0 give the first cursor line minus 1, greater than the end showing no cursor
+vcrtc	vcrtc:register:0x0A	3	ok	datasheet 3336-3342: the first scan line in bits 4-0 and the cursor off with bit 5
+vcrtc	vcrtc:register:0x0A	4	vs	row 1 (3336-3337) already says bit 5 set disables the cursor; the clear-enables half is the document's, not extra
+vcrtc	vcrtc:register:0x0A	agrees dosbox-x 3	ok	vga_crtc.cpp 227 stores the byte in crtc(cursor_start), carrying bits 4-0 and bit 5
+vcrtc	vcrtc:register:0x0B	1	ok	datasheet 3352-3356: bits 6-5 skew the cursor by 0 to 3 character clocks
+vcrtc	vcrtc:register:0x0B	2	ok	datasheet 3357-3360: bits 4-0 give the row where the cursor ends, less than the start showing none
+vcrtc	vcrtc:register:0x0B	3	ok	datasheet 3351-3360: the last scan line in bits 4-0 and the skew delay in bits 6-5
+vcrtc	vcrtc:register:0x0B	4	ok	vga_crtc.cpp 238-240 store eline and delay; no official line names them
+vcrtc	vcrtc:register:0x0B	agrees dosbox-x 3	ok	vga_crtc.cpp 238 stores the byte in crtc(cursor_end)
+vcrtc	vcrtc:register:0x0C	1	ok	datasheet 3366-3369: the 8 high-order bits of the 16-bit start address of the regenerative buffer
+vcrtc	vcrtc:register:0x0C	2	ok	datasheet 3368-3372: the address of the first line after retrace, latched at its start, loaded during active display
+vcrtc	vcrtc:register:0x0C	3	ok	datasheet 3366-3368: the 8 high-order bits of the start address
+vcrtc	vcrtc:register:0x0C	4	ok	vga_crtc.cpp 248-250 mark the redraw and fold the byte into display_start; the mark is in no official line
+vcrtc	vcrtc:register:0x0C	agrees dosbox-x 3	ok	249 stores the byte and 250 puts it in display_start bits 15-8
+vcrtc	vcrtc:register:0x0D	1	ok	datasheet 3378-3379: the 8 low-order bits of the starting address
+vcrtc	vcrtc:register:0x0D	2	ok	datasheet 3378-3379: the low eight bits, stored
+vcrtc	vcrtc:register:0x0D	3	ok	vga_crtc.cpp 255-257 mark the redraw and fold the byte into display_start bits 7-0
+vcrtc	vcrtc:register:0x0D	agrees dosbox-x 2	ok	256 stores the byte and 257 puts it in display_start bits 7-0
+vcrtc	vcrtc:register:0x0E	1	ok	datasheet 3385-3386: the 8 high-order bits of the 16-bit cursor location
+vcrtc	vcrtc:register:0x0E	2	ok	datasheet 3385-3386: the high eight bits, stored
+vcrtc	vcrtc:register:0x0E	3	ok	vga_crtc.cpp 263-265 fold the byte into cursor_start bits 15-8
+vcrtc	vcrtc:register:0x0E	agrees dosbox-x 2	ok	263 stores the byte and 265 puts it in cursor_start bits 15-8
+vcrtc	vcrtc:register:0x0F	1	ok	datasheet 3392-3393: the 8 low-order bits of the cursor location
+vcrtc	vcrtc:register:0x0F	2	ok	datasheet 3392-3393: the low eight bits, stored
+vcrtc	vcrtc:register:0x0F	3	ok	vga_crtc.cpp 272-274 fold the byte into cursor_start bits 7-0
+vcrtc	vcrtc:register:0x0F	agrees dosbox-x 2	ok	272 stores the byte and 274 puts it in cursor_start bits 7-0
+vcrtc	vcrtc:register:0x10	1	ok	datasheet 3399-3402: the 8 low-order bits of the 9-bit start position in scan lines, bit 8 in the Overflow register
+vcrtc	vcrtc:register:0x10	2	ok	datasheet 3399-3402: the low eight bits, stored
+vcrtc	vcrtc:register:0x10	agrees dosbox-x 2	ok	vga_crtc.cpp 280 stores the byte in crtc(vertical_retrace_start)
+vcrtc	vcrtc:register:0x11	1	ok	datasheet 3413-3417: bit 7 disables writes to registers 00 through 07, the line compare bit not protected
+vcrtc	vcrtc:register:0x11	2	ok	datasheet 3418-3424: bit 6 selects five refresh cycles instead of three and should be 0
+vcrtc	vcrtc:register:0x11	3	ok	datasheet 3425-3430: bit 5 clear enables IRQ2, the CRT interrupt bit telling whether video raised it
+vcrtc	vcrtc:register:0x11	4	ok	datasheet 3431-3435: bit 4 clear clears the interrupt, the handler clearing then setting it
+vcrtc	vcrtc:register:0x11	5	ok	datasheet 3436-3444: bits 3-0 compared with the retrace start, W added to it
+vcrtc	vcrtc:register:0x11	6	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3425-3435) the interrupt fields named are bits 5 and 4, at 3425-3435, outside the cited 3414-3424 and 3436-3444
+vcrtc	vcrtc:register:0x11	7	vs	rows 1 (3414-3417) and 4 (3431-3435) already state the bit-7 lock and the bit-4 clear; a differs naming them, not extra
+vcrtc	vcrtc:register:0x11	agrees dosbox-x 6	ok	vga_crtc.cpp 288 stores the byte in crtc(vertical_retrace_end)
+vcrtc	vcrtc:register:0x12	1	ok	datasheet 3450-3453: the 8 low-order bits of the 10-bit display-enable end, two bits in the Overflow register
+vcrtc	vcrtc:register:0x12	2	ok	datasheet 3452-3454: the 10-bit value is the total scan lines minus 1
+vcrtc	vcrtc:register:0x12	3	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3453-3454) "minus 1" is line 3454, outside the cited 3450-3452
+vcrtc	vcrtc:register:0x12	4	ok	vga_crtc.cpp 309-315 delay a change under three lines 150ms after removing the pending resize
+vcrtc	vcrtc:register:0x12	agrees dosbox-x 3	ok	314 and 317 both store the byte, one per branch
+vcrtc	vcrtc:register:0x13	1	ok	datasheet 3460-3464: the logical line width, the next row further by 2 or 4 times the value
+vcrtc	vcrtc:register:0x13	2	ok	datasheet 3460-3464: the line width, the address a word or doubleword address
+vcrtc	vcrtc:register:0x13	3	ok	vga_crtc.cpp 329-333 set scan_len from the value, recheck it and raise the scanstep flag
+vcrtc	vcrtc:register:0x13	agrees dosbox-x 2	ok	vga_crtc.cpp 330 stores the byte in crtc(offset)
+vcrtc	vcrtc:register:0x14	1	ok	datasheet 3475-3478: bit 6 makes memory addresses doubleword addresses
+vcrtc	vcrtc:register:0x14	2	ok	datasheet 3479-3482: bit 5 clocks the address counter with the character clock divided by 4
+vcrtc	vcrtc:register:0x14	3	ok	datasheet 3483-3486: bits 4-0 give the underline scan line, the desired line minus 1
+vcrtc	vcrtc:register:0x14	4	ok	datasheet 3475-3486: the underline line and the doubleword and count-by-4 bits
+vcrtc	vcrtc:register:0x14	5	ok	vga_crtc.cpp 342-343 recheck the address shift and the scan length
+vcrtc	vcrtc:register:0x14	agrees dosbox-x 4	ok	vga_crtc.cpp 341 stores the byte in crtc(underline_location)
+vcrtc	vcrtc:register:0x15	1	ok	datasheet 3492-3494: the low-order bits of a 10-bit starting location for vertical blanking
+vcrtc	vcrtc:register:0x15	2	ok	datasheet 3494-3497: bit 8 at the Overflow register and bit 9 at index 09, the value the scan count minus 1
+vcrtc	vcrtc:register:0x15	3	ok	datasheet 3492-3494 and 3496-3497: the low bits of the start, the count minus 1
+vcrtc	vcrtc:register:0x15	4	ok	vga_crtc.cpp 351-353 call VGA_StartResize on a change
+vcrtc	vcrtc:register:0x15	agrees dosbox-x 3	ok	vga_crtc.cpp 352 stores the byte in crtc(start_vertical_blanking)
+vcrtc	vcrtc:register:0x16	1	ok	datasheet 3503-3505: the horizontal scan count where vertical blanking becomes inactive, in scan line units
+vcrtc	vcrtc:register:0x16	2	ok	datasheet 3506-3510: W added to the start vertical blanking value minus 1, the low bits programmed
+vcrtc	vcrtc:register:0x16	3	ok	datasheet 3506-3510: the low bits of the end count the start value and W give
+vcrtc	vcrtc:register:0x16	4	ok	vga_crtc.cpp 362-364 call VGA_StartResize on a change
+vcrtc	vcrtc:register:0x16	agrees dosbox-x 3	ok	vga_crtc.cpp 363 stores the byte in crtc(end_vertical_blanking)
+vcrtc	vcrtc:register:0x17	1	ok	datasheet 3531-3536: bit 7 clear disables the retrace signals, set enables them and resets nothing else
+vcrtc	vcrtc:register:0x17	2	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3547-3549) the cited 3537-3546 give word mode on clear only; the byte mode when set is 3547-3549
+vcrtc	vcrtc:register:0x17	3	ok	datasheet 3585-3595: bit 5 selects MA15 or MA13 in word mode and should be set in odd/even mode
+vcrtc	vcrtc:register:0x17	4	over	(true around: datasheet:IBM-VideoSubsystems-42G2193.raw.txt 3601-3605) bit 3 is CB2 at 3596-3600, cited; the bit-2 clause is HRS at 3601-3605, uncited
+vcrtc	vcrtc:register:0x17	5	ok	datasheet 3601-3605: bit 2 selects the horizontal retrace clock or that clock divided by 2
+vcrtc	vcrtc:register:0x17	6	ok	datasheet 3608-3613: the vertical counter is 10 bits wide, the divided clock doubling it to 2048 lines
+vcrtc	vcrtc:register:0x17	7	ok	datasheet 3614-3621: bit 1 selects the source of output bit 14 and bit 0 of bit 13
+vcrtc	vcrtc:register:0x17	8	ok	datasheet 3622-3631: the CGA controller's 128 scan-line addresses and the VGA's 100 lines with two addresses per row
+vcrtc	vcrtc:register:0x17	9	ok	datasheet 3532-3536, 3537-3546, 3585-3605 and 3614-3621 cover every field the sentence names
+vcrtc	vcrtc:register:0x17	10	ok	vga_crtc.cpp 375-378 derive the tandy masks and 380-381 recheck the shift and scan length
+vcrtc	vcrtc:register:0x17	agrees dosbox-x 9	ok	vga_crtc.cpp 374 stores the byte in crtc(mode_control)
+vcrtc	vcrtc:register:0x18	1	ok	datasheet 3637-3640: the 8 low-order bits of the compare target, the line counter's start address cleared on reaching it
+vcrtc	vcrtc:register:0x18	2	ok	datasheet 3640-3642: the split screen immune to scrolling, bit 8 in the Overflow register and bit 9 at index 09
+vcrtc	vcrtc:register:0x18	3	ok	datasheet 3637-3638: the low eight bits of the compare target
+vcrtc	vcrtc:register:0x18	agrees dosbox-x 3	ok	403 stores the byte and 404 puts it in line_compare bits 7-0

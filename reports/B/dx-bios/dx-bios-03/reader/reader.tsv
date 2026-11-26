@@ -1,0 +1,527 @@
+dictionary	entry	row	verdict	evidence
+int16	ibm-pc:call:0x16/0x00	1	ok	INTERRUP.D:278 title; sentence restates it
+int16	ibm-pc:call:0x16/0x00	2	ok	280 Return: AH = BIOS scan code
+int16	ibm-pc:call:0x16/0x00	3	ok	281 AL = ASCII character
+int16	ibm-pc:call:0x16/0x00	4	ok	282-283 discards extended keystrokes / returns only non-extended
+int16	ibm-pc:call:0x16/0x00	5	ok	284-287 same as hardware except shifted special keys
+int16	ibm-pc:call:0x16/0x00	6	ok	288-289 older clones manage AH=00h and AH=10h the same
+int16	ibm-pc:call:0x16/0x00	7	ok	290-293 K3PLUS translates E0h to 00h
+int16	ibm-pc:call:0x16/0x00	8	ok	1321 switch(reg_ah) / 1322 case 0x00
+int16	ibm-pc:call:0x16/0x00	9	ok	1327-1330 PC-98 break flag stores AX 0 and returns
+int16	ibm-pc:call:0x16/0x00	10	ok	1323-1324 if(int16_unmask_irq1_on_read) PIC_SetIRQMask(1,false)
+int16	ibm-pc:call:0x16/0x00	11	ok	1337-1340 else { reg_ip+=1; } idle comment
+int16	ibm-pc:call:0x16/0x00	12	ok	1333 INT28_AllowOnce = true;
+int16	ibm-pc:call:0x16/0x00	agrees dosbox-x 4	ok	1334-1341 get_key+!IsEnhancedKey return, else reg_ip+=1
+int16	ibm-pc:call:0x16/0x00	agrees dosbox-x 2	ok	1336 reg_ax=temp
+int16	ibm-pc:call:0x16/0x00	agrees dosbox-x 3	ok	1336 reg_ax=temp
+int16	ibm-pc:call:0x16/0x00	closed key 279	ok	279 AH = 00h
+int16	ibm-pc:call:0x16/0x00	closed see-also 294-295	ok	SeeAlso lines
+int16	ibm-pc:call:0x16/0x10	1	ok	512 title; enhanced kbd support only
+int16	ibm-pc:call:0x16/0x10	2	ok	514 AH = BIOS scan code
+int16	ibm-pc:call:0x16/0x10	3	ok	515 AL = ASCII character
+int16	ibm-pc:call:0x16/0x10	4	ok	516-517 waits until one is placed in buffer
+int16	ibm-pc:call:0x16/0x10	5	ok	518-521 same caveat as AH=00h
+int16	ibm-pc:call:0x16/0x10	6	ok	522 unlike AH=00h does not discard extended
+int16	ibm-pc:call:0x16/0x10	7	ok	523-524 INT 16/AH=09h, later model PS/2s
+int16	ibm-pc:call:0x16/0x10	8	ok	1321 switch / 1342 case 0x10
+int16	ibm-pc:call:0x16/0x10	9	ok	1347-1351 PC-98 break flag stores AX 0 and returns
+int16	ibm-pc:call:0x16/0x10	10	ok	1360-1363 else { reg_ip+=1; }
+int16	ibm-pc:call:0x16/0x10	11	ok	1355-1358 F0h low byte cleared unless IsKanjiCode
+int16	ibm-pc:call:0x16/0x10	12	ok	1343-1344 unmask when configured / 1353 INT28_AllowOnce
+int16	ibm-pc:call:0x16/0x10	agrees dosbox-x 6	ok	1354-1363 get_key with no IsEnhancedKey filter, key returned
+int16	ibm-pc:call:0x16/0x10	agrees dosbox-x 2	ok	1359 reg_ax=temp
+int16	ibm-pc:call:0x16/0x10	agrees dosbox-x 3	ok	1359 reg_ax=temp
+int16	ibm-pc:call:0x16/0x10	closed key 513	ok	513 AH = 10h
+int16	ibm-pc:call:0x16/0x10	closed see-also 525	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x01	1	ok	297 title
+int16	ibm-pc:call:0x16/0x01	2	ok	299 ZF set if no keystroke available
+int16	ibm-pc:call:0x16/0x01	3	ok	300 ZF clear if keystroke available
+int16	ibm-pc:call:0x16/0x01	4	ok	301 AH = BIOS scan code
+int16	ibm-pc:call:0x16/0x01	5	ok	302 AL = ASCII character
+int16	ibm-pc:call:0x16/0x01	6	ok	303-306 not removed; extended removed by IBM BIOSes
+int16	ibm-pc:call:0x16/0x01	7	ok	307-308 older clones
+int16	ibm-pc:call:0x16/0x01	8	ok	309-312 K3PLUS
+int16	ibm-pc:call:0x16/0x01	9	ok	1321 switch / 1365 case 0x01
+int16	ibm-pc:call:0x16/0x01	10	ok	1377 CALLBACK_SCF(true) / 1387 CALLBACK_SCF(false) under int16_ah_01_cf_undoc
+int16	ibm-pc:call:0x16/0x01	11	ok	1367-1371 CALLBACK_SIF(true), unmask, INT28_AllowOnce
+int16	ibm-pc:call:0x16/0x01	agrees dosbox-x 6	ok	1372-1383 check_key peeks; enhanced key removed by get_key
+int16	ibm-pc:call:0x16/0x01	agrees dosbox-x 2	ok	1384-1389 else CALLBACK_SZF(true)
+int16	ibm-pc:call:0x16/0x01	agrees dosbox-x 3	ok	1376 CALLBACK_SZF(false)
+int16	ibm-pc:call:0x16/0x01	agrees dosbox-x 4	ok	1378 reg_ax=temp
+int16	ibm-pc:call:0x16/0x01	agrees dosbox-x 5	ok	1378 reg_ax=temp
+int16	ibm-pc:call:0x16/0x01	closed key 298	ok	298 AH = 01h
+int16	ibm-pc:call:0x16/0x01	closed see-also 313	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x11	1	ok	527 title
+int16	ibm-pc:call:0x16/0x11	2	ok	529 ZF set if no keystroke available
+int16	ibm-pc:call:0x16/0x11	3	ok	530 ZF clear if keystroke available
+int16	ibm-pc:call:0x16/0x11	4	ok	531 AH = BIOS scan code
+int16	ibm-pc:call:0x16/0x11	5	ok	532 AL = ASCII character
+int16	ibm-pc:call:0x16/0x11	6	ok	533-534 not removed; unlike AH=01h not discarded
+int16	ibm-pc:call:0x16/0x11	7	ok	535-536 IBM Technical Reference reports CF instead of ZF
+int16	ibm-pc:call:0x16/0x11	8	ok	537-538 INT 16/AH=09h, later model PS/2s
+int16	ibm-pc:call:0x16/0x11	9	ok	1321 switch / 1393 case 0x11
+int16	ibm-pc:call:0x16/0x11	10	ok	1414-1417 F0h low byte cleared, no Kanji exception
+int16	ibm-pc:call:0x16/0x11	11	ok	1395-1397 SIF/unmask / 1409 INT28_AllowOnce
+int16	ibm-pc:call:0x16/0x11	agrees dosbox-x 6	ok	1410-1419 check_key only, no get_key; reg_ax=temp
+int16	ibm-pc:call:0x16/0x11	agrees dosbox-x 2	ok	1411 CALLBACK_SZF(true)
+int16	ibm-pc:call:0x16/0x11	agrees dosbox-x 3	ok	1413 CALLBACK_SZF(false)
+int16	ibm-pc:call:0x16/0x11	agrees dosbox-x 4	ok	1418 reg_ax=temp
+int16	ibm-pc:call:0x16/0x11	agrees dosbox-x 5	ok	1418 reg_ax=temp
+int16	ibm-pc:call:0x16/0x11	closed key 528	ok	528 AH = 11h
+int16	ibm-pc:call:0x16/0x11	closed see-also 539	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x02	1	ok	315 title GET SHIFT FLAGS
+int16	ibm-pc:call:0x16/0x02	2	ok	317 Return: AL = shift flags
+int16	ibm-pc:call:0x16/0x02	3	ok	318 AH destroyed by many BIOSes
+int16	ibm-pc:call:0x16/0x02	4	ok	320-330 bits 7 Insert .. 0 right shift
+int16	ibm-pc:call:0x16/0x02	5	ok	1321 switch(reg_ah) / 1421 case 0x02
+int16	ibm-pc:call:0x16/0x02	6	ok	1421-1423 case stores reg_al only, break
+int16	ibm-pc:call:0x16/0x02	agrees dosbox-x 2	ok	1422 reg_al=mem_readb(BIOS_KEYBOARD_FLAGS1)
+int16	ibm-pc:call:0x16/0x02	closed key 316	ok	316 AH = 02h
+int16	ibm-pc:call:0x16/0x02	closed see-also 319	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x02	closed see-also 331	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x03	1	ok	333 title
+int16	ibm-pc:call:0x16/0x03	2	over	says 05h sets the rate and delay but quotes 335-340,344; line 341 holds it (true around: rbil61:INTERRUP.D:335-344)
+int16	ibm-pc:call:0x16/0x03	3	over	With AL=05h not in quote 342; line 341 states it (true around: rbil61:INTERRUP.D:341-343)
+int16	ibm-pc:call:0x16/0x03	4	over	With AL=05h not in quote 343 (true around: rbil61:INTERRUP.D:341-343)
+int16	ibm-pc:call:0x16/0x03	5	over	With AL=06h not in quote 345; line 344 states it (true around: rbil61:INTERRUP.D:344-345)
+int16	ibm-pc:call:0x16/0x03	6	over	With AL=06h not in quote 346; line 344 states it (true around: rbil61:INTERRUP.D:344-346)
+int16	ibm-pc:call:0x16/0x03	7	ok	347 Return: AH destroyed by many BIOSes
+int16	ibm-pc:call:0x16/0x03	8	ok	348-349 use INT 16/AH=09h
+int16	ibm-pc:call:0x16/0x03	9	ok	1321 switch / 1424 case 0x03
+int16	ibm-pc:call:0x16/0x03	10	ok	1425-1433 if 0x00 / else if 0x05 / else LOG error
+int16	ibm-pc:call:0x16/0x03	11	over	quotes only the else 1431-1433; that AL=06h takes it is at 1425-1430 (true around: dosbox-x:src/ints/bios.cpp:1425-1433)
+int16	ibm-pc:call:0x16/0x03	12	over	quotes only the else 1431-1433; that AL=06h takes it is at 1425-1430 (true around: dosbox-x:src/ints/bios.cpp:1425-1433)
+int16	ibm-pc:call:0x16/0x03	13	ok	1424-1434 whole case, no reg_ah store
+int16	ibm-pc:call:0x16/0x03	14	ok	1425-1427 F3h then 20h, comment 500 msec 30 cps
+int16	ibm-pc:call:0x16/0x03	agrees dosbox-x 3	ok	1428-1430 reg_bh&3 packed as delay
+int16	ibm-pc:call:0x16/0x03	agrees dosbox-x 4	ok	1428-1430 reg_bl&0x1f packed as rate
+int16	ibm-pc:call:0x16/0x03	closed key 334	ok	334 AH = 03h
+int16	ibm-pc:call:0x16/0x03	closed key 341	ok	341 05h set repeat rate and delay
+int16	ibm-pc:call:0x16/0x03	closed see-also 350	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x05	1	ok	381 title AT/PS w enh keybd only
+int16	ibm-pc:call:0x16/0x05	2	ok	383 CH = BIOS scan code
+int16	ibm-pc:call:0x16/0x05	3	ok	384 CL = ASCII character
+int16	ibm-pc:call:0x16/0x05	4	ok	385-387 status 00h/01h
+int16	ibm-pc:call:0x16/0x05	5	ok	388 AH destroyed by many BIOSes
+int16	ibm-pc:call:0x16/0x05	6	ok	389-393 DESQview and HP 100LX/200LX
+int16	ibm-pc:call:0x16/0x05	7	ok	397-400 38FBh/38FCh
+int16	ibm-pc:call:0x16/0x05	8	ok	404-407 EE00h
+int16	ibm-pc:call:0x16/0x05	7b	ok	401-402 38FEh/38FFh
+int16	ibm-pc:call:0x16/0x05	9	ok	1321 switch / 1435 case 0x05
+int16	ibm-pc:call:0x16/0x05	10	ok	1435-1438 whole case, no reg_ah store
+int16	ibm-pc:call:0x16/0x05	agrees dosbox-x 2	ok	1436 BIOS_AddKeyToBuffer(reg_cx)
+int16	ibm-pc:call:0x16/0x05	agrees dosbox-x 3	ok	1436 BIOS_AddKeyToBuffer(reg_cx)
+int16	ibm-pc:call:0x16/0x05	agrees dosbox-x 4	ok	1436-1437 reg_al=0 on success, 1 on full
+int16	ibm-pc:call:0x16/0x05	closed key 382	ok	382 AH = 05h
+int16	ibm-pc:call:0x16/0x05	closed see-also 394-395	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x12	1	ok	541 title
+int16	ibm-pc:call:0x16/0x12	2	ok	543 AL = shift flags 1
+int16	ibm-pc:call:0x16/0x12	3	ok	544 AH = shift flags 2
+int16	ibm-pc:call:0x16/0x12	4	ok	545-546 AL bit 3 / Compaq SLT
+int16	ibm-pc:call:0x16/0x12	5	ok	547-548 INT 16/AH=09h
+int16	ibm-pc:call:0x16/0x12	6	ok	549-552 BIOSes destroy AH
+int16	ibm-pc:call:0x16/0x12	7	ok	555-565 shift flags 1 bits 7..0
+int16	ibm-pc:call:0x16/0x12	8	ok	567-577 shift flags 2 bits 7..0
+int16	ibm-pc:call:0x16/0x12	9	ok	1321 switch / 1439 case 0x12
+int16	ibm-pc:call:0x16/0x12	10	ok	1441-1443 AH from FLAGS2/FLAGS3
+int16	ibm-pc:call:0x16/0x12	agrees dosbox-x 2	ok	1440 reg_al = mem_readb(BIOS_KEYBOARD_FLAGS1)
+int16	ibm-pc:call:0x16/0x12	closed key 542	ok	542 AH = 12h
+int16	ibm-pc:call:0x16/0x12	closed see-also 553	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x13	1	ok	579 title
+int16	ibm-pc:call:0x16/0x13	2	over	01h returns the status is not in quote 581-584; it is at 585-586 (true around: rbil61:INTERRUP.D:581-586)
+int16	ibm-pc:call:0x16/0x13	3	ok	587 supplied by the Japanese Front-End Processor
+int16	ibm-pc:call:0x16/0x13	4	ok	590-598 bitfields
+int16	ibm-pc:call:0x16/0x13	2b	ok	585-586 01h get / Return DX
+int16	ibm-pc:call:0x16/0x13	5	ok	1321 switch / 1445 case 0x13
+int16	ibm-pc:call:0x16/0x13	6	ok	1451-1464 and 1472-1482 both arms store DL 0x81/0x00
+int16	ibm-pc:call:0x16/0x13	7	ok	1446-1451 condition and 1484-1485 else-less break
+int16	ibm-pc:call:0x16/0x13	agrees dosbox-x 2	agrees-no	lines branch on AL but never set a shift status from DX: 1454/1456 SDL_SetIMValues host state, 1459/1462 DL 0x81/0x00; the entry's own note says so
+int16	ibm-pc:call:0x16/0x13	closed key 580	ok	580 AH = 13h
+int16	ibm-pc:call:0x16/0x13	closed see-also 588	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x13	closed unseen 1466	ok	1466 #elif SDL2 arm, reason given
+int16	ibm-pc:call:0x16/0x14	1	ok	600 title
+int16	ibm-pc:call:0x16/0x14	2	ok	602-605 functions 00h/01h/02h
+int16	ibm-pc:call:0x16/0x14	3	over	With AL=02h not in quote 606; line 605 states it (true around: rbil61:INTERRUP.D:605-606)
+int16	ibm-pc:call:0x16/0x14	4	ok	607-608 screen-bottom shift status row(s)
+int16	ibm-pc:call:0x16/0x14	5	ok	1321 switch / 1486 case 0x14
+int16	ibm-pc:call:0x16/0x14	6	ok	1487-1491 condition and 1499-1500 closing break
+int16	ibm-pc:call:0x16/0x14	agrees dosbox-x 2	ok	1492-1497 fep_line stored for 0 and 1, returned for 2
+int16	ibm-pc:call:0x16/0x14	agrees dosbox-x 3	ok	1494 reg_al = fep_line
+int16	ibm-pc:call:0x16/0x14	closed key 601	ok	601 AH = 14h
+int16	ibm-pc:call:0x16/0x14	closed see-also 609	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x50	1	ok	1501 comment Set/Get JP/US mode; 1503 switch(reg_al)
+int16	ibm-pc:call:0x16/0x50	2	ok	1321 switch / 1501 case 0x50
+int16	ibm-pc:call:0x16/0x50	3	ok	1502 if (!IS_JEGA_ARCH) break
+int16	ibm-pc:call:0x16/0x50	4	ok	1514-1517 default LOG, reg_al=0x2, break
+int16	ibm-pc:call:0x16/0x50	parent 1504-1508	ok	owner ibm-pc:call:0x16/0x50/0x00 holds them
+int16	ibm-pc:call:0x16/0x50	parent 1509-1513	ok	owner ibm-pc:call:0x16/0x50/0x01 holds them
+int16	ibm-pc:call:0x16/0x50/0x00	1	ok	1021 title AX PC
+int16	ibm-pc:call:0x16/0x50/0x00	2	ok	1023-1024 BX country code
+int16	ibm-pc:call:0x16/0x50/0x00	3	ok	1025-1028 status values
+int16	ibm-pc:call:0x16/0x50/0x00	4	ok	1029-1030 Japanese DOSes call with BX=0051h
+int16	ibm-pc:call:0x16/0x50/0x00	5	ok	1031-1037 K3PLUS
+int16	ibm-pc:call:0x16/0x50/0x00	6	ok	1321/1501-1504 case 0x50 then case 0x00
+int16	ibm-pc:call:0x16/0x50/0x00	7	ok	1502 if (!IS_JEGA_ARCH) break
+int16	ibm-pc:call:0x16/0x50/0x00	agrees dosbox-x 2	ok	1506 INT16_AX_SetKBDBIOSMode(reg_bx)
+int16	ibm-pc:call:0x16/0x50/0x00	agrees dosbox-x 3	ok	1506-1507 reg_al=0 success, else 1
+int16	ibm-pc:call:0x16/0x50/0x00	closed key 1022	ok	1022 AX = 5000h
+int16	ibm-pc:call:0x16/0x50/0x00	closed see-also 1038	ok	SeeAlso
+int16	ibm-pc:call:0x16/0x50/0x01	1	ok	1040 title
+int16	ibm-pc:call:0x16/0x50/0x01	2	ok	1042-1045 status, BX country code
+int16	ibm-pc:call:0x16/0x50/0x01	3	ok	1046 K3PLUS
+int16	ibm-pc:call:0x16/0x50/0x01	4	ok	1321/1501-1503/1509 case path
+int16	ibm-pc:call:0x16/0x50/0x01	5	ok	1502 if (!IS_JEGA_ARCH) break
+int16	ibm-pc:call:0x16/0x50/0x01	agrees dosbox-x 2	ok	1511-1512 reg_bx = getter, reg_al = 0
+int16	ibm-pc:call:0x16/0x50/0x01	closed key 1041	ok	1041 AX = 5001h
+int16	ibm-pc:call:0x16/0x50/0x01	closed see-also 1047	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x06	1	ok	3881 title
+int15	ibm-pc:call:0x15/0x53/0x06	2	ok	3883 CF clear if successful
+int15	ibm-pc:call:0x15/0x53/0x06	3	ok	3884 CF set on error
+int15	ibm-pc:call:0x15/0x53/0x06	4	ok	3885 AH error code 03h,0Bh
+int15	ibm-pc:call:0x15/0x53/0x06	5	ok	3886-3889 full speed/activity
+int15	ibm-pc:call:0x15/0x53/0x06	6	ok	3890-3891 may be called at full speed
+int15	ibm-pc:call:0x15/0x53/0x06	7	ok	3892-3893 not in interrupt handler
+int15	ibm-pc:call:0x15/0x53/0x06	8	ok	6705 switch / 7102-7103 case 0x53 / 7118 switch(reg_al) / 7277 case 0x06
+int15	ibm-pc:call:0x15/0x53/0x06	9	ok	7277-7286 03h when not connected, else AH kept; no 0Bh
+int15	ibm-pc:call:0x15/0x53/0x06	10	ok	7277-7286 whole case, no guest register read
+int15	ibm-pc:call:0x15/0x53/0x06	agrees dosbox-x 3	ok	7277-7281 reg_ah=0x03 and CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x06	agrees dosbox-x 2	ok	7282-7286 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x06	closed key 3882	ok	3882 AX = 5306h
+int15	ibm-pc:call:0x15/0x53/0x06	closed see-also 3894	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x06	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x06	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x07	1	ok	3896 title
+int15	ibm-pc:call:0x15/0x53/0x07	2	ok	3898 BX device ID
+int15	ibm-pc:call:0x15/0x53/0x07	3	ok	3899 CX system state ID
+int15	ibm-pc:call:0x15/0x53/0x07	4	ok	3900 CF clear
+int15	ibm-pc:call:0x15/0x53/0x07	5	ok	3901 CF set
+int15	ibm-pc:call:0x15/0x53/0x07	6	ok	3902 error codes 01h,03h,09h,0Ah,0Bh,60h
+int15	ibm-pc:call:0x15/0x53/0x07	7	ok	3903-3904 not in interrupt handler
+int15	ibm-pc:call:0x15/0x53/0x07	8	ok	3907-3914 device IDs 0000h-04xxh
+int15	ibm-pc:call:0x15/0x53/0x07	9	ok	3915-3922 05xxh..F000h-FFFFh
+int15	ibm-pc:call:0x15/0x53/0x07	10	ok	3924-3929 state IDs 0000h-0003h
+int15	ibm-pc:call:0x15/0x53/0x07	11	ok	3930-3932 0004h/0005h
+int15	ibm-pc:call:0x15/0x53/0x07	11b	ok	3933-3936 0006h-FFFFh
+int15	ibm-pc:call:0x15/0x53/0x07	12	ok	3938 title SYSTEM STAND-BY + 3941-3942 BX=0001h, CF clear
+int15	ibm-pc:call:0x15/0x53/0x07	13	ok	3943-3948 stand-by notes
+int15	ibm-pc:call:0x15/0x53/0x07	14	ok	3951 title SUSPEND + 3954-3956
+int15	ibm-pc:call:0x15/0x53/0x07	15	ok	3957-3960 suspend notes
+int15	ibm-pc:call:0x15/0x53/0x07	15b	ok	3961-3964 interrupt handler / date and time
+int15	ibm-pc:call:0x15/0x53/0x07	16	ok	3967 title TURN OFF v1.2 + 3970-3972
+int15	ibm-pc:call:0x15/0x53/0x07	17	ok	3973 power supply supported
+int15	ibm-pc:call:0x15/0x53/0x07	18	ok	6705/7102-7103/7118/7287 path
+int15	ibm-pc:call:0x15/0x53/0x07	19	ok	7287-7292 only BX 0x0001, else AH 0x09
+int15	ibm-pc:call:0x15/0x53/0x07	20	ok	7287-7330 whole case: AH 09h/03h/0Ah on error, AH 0 kept on success
+int15	ibm-pc:call:0x15/0x53/0x07	21	ok	7298-7330 switch(reg_cx) cases 1-5, default AH 0x0A
+int15	ibm-pc:call:0x15/0x53/0x07	22	ok	7299-7305 standby branch
+int15	ibm-pc:call:0x15/0x53/0x07	23	ok	7306-7312 suspend branch
+int15	ibm-pc:call:0x15/0x53/0x07	24	ok	7313-7314 throw 0 instead of power off
+int15	ibm-pc:call:0x15/0x53/0x07	25	ok	7315-7330 cases 4/5 and default
+int15	ibm-pc:call:0x15/0x53/0x07	agrees dosbox-x 5	ok	7287-7297 and 7315-7324 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x07	agrees dosbox-x 12	ok	7298-7305 CALLBACK_SCF(false) and APM_BeginSuspendedMode
+int15	ibm-pc:call:0x15/0x53/0x07	agrees dosbox-x 14	ok	7306-7312 CALLBACK_SCF(false) and APM_BeginSuspendedMode
+int15	ibm-pc:call:0x15/0x53/0x07	agrees dosbox-x 4	ok	7315-7324 CALLBACK_SCF(false) in accepted states 4/5
+int15	ibm-pc:call:0x15/0x53/0x07	closed key 3897	ok	3897 AX = 5307h
+int15	ibm-pc:call:0x15/0x53/0x07	closed see-also 3905	ok	3905
+int15	ibm-pc:call:0x15/0x53/0x07	closed layout 3937	ok	3937
+int15	ibm-pc:call:0x15/0x53/0x07	closed key 3939-3940	ok	3939-3940
+int15	ibm-pc:call:0x15/0x53/0x07	closed see-also 3949	ok	3949
+int15	ibm-pc:call:0x15/0x53/0x07	closed layout 3950	ok	3950
+int15	ibm-pc:call:0x15/0x53/0x07	closed key 3952-3953	ok	3952-3953
+int15	ibm-pc:call:0x15/0x53/0x07	closed see-also 3965	ok	3965
+int15	ibm-pc:call:0x15/0x53/0x07	closed layout 3966	ok	3966
+int15	ibm-pc:call:0x15/0x53/0x07	closed key 3968-3969	ok	3968-3969
+int15	ibm-pc:call:0x15/0x53/0x07	closed see-also 3974	ok	3974
+int15	ibm-pc:call:0x15/0x53/0x07	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x07	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x08	1	ok	3976 title
+int15	ibm-pc:call:0x15/0x53/0x08	2	ok	3978-3980 BX 0001h/FFFFh
+int15	ibm-pc:call:0x15/0x53/0x08	3	ok	3981-3983 CX new state
+int15	ibm-pc:call:0x15/0x53/0x08	4	ok	3984 CF clear
+int15	ibm-pc:call:0x15/0x53/0x08	5	ok	3985 CF set
+int15	ibm-pc:call:0x15/0x53/0x08	6	ok	3986 error codes
+int15	ibm-pc:call:0x15/0x53/0x08	7	ok	3987-3989 disabled means no automatic power down
+int15	ibm-pc:call:0x15/0x53/0x08	8	ok	3990-3991 not in interrupt handler
+int15	ibm-pc:call:0x15/0x53/0x08	9	ok	3992-3993 never disabled and disengaged
+int15	ibm-pc:call:0x15/0x53/0x08	10	ok	6705/7102-7103/7118/7331 path
+int15	ibm-pc:call:0x15/0x53/0x08	11	ok	7332-7339 accepts 0/1, else AH 0x09
+int15	ibm-pc:call:0x15/0x53/0x08	12	ok	7341-7346 CX 0/1 log only, else AH 0x0A
+int15	ibm-pc:call:0x15/0x53/0x08	13	ok	7340-7347 success path: no CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x08	14	ok	7331-7347 whole case: AH 09h/03h/0Ah only
+int15	ibm-pc:call:0x15/0x53/0x08	agrees dosbox-x 5	ok	7332-7339 CALLBACK_SCF(true) on both errors
+int15	ibm-pc:call:0x15/0x53/0x08	closed key 3977	ok	3977 AX = 5308h
+int15	ibm-pc:call:0x15/0x53/0x08	closed see-also 3994	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x08	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x08	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x0A	1	ok	4008 title
+int15	ibm-pc:call:0x15/0x53/0x0A	2	ok	4010-4012 BX device IDs
+int15	ibm-pc:call:0x15/0x53/0x0A	3	ok	4013 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0A	4	ok	4014-4019 AC line status
+int15	ibm-pc:call:0x15/0x53/0x0A	5	ok	4020 BL battery status
+int15	ibm-pc:call:0x15/0x53/0x0A	6	ok	4021 CH battery flag
+int15	ibm-pc:call:0x15/0x53/0x0A	7	ok	4022-4024 CL percentage
+int15	ibm-pc:call:0x15/0x53/0x0A	8	ok	4025 DX time
+int15	ibm-pc:call:0x15/0x53/0x0A	9	ok	4026-4027 SI units
+int15	ibm-pc:call:0x15/0x53/0x0A	10	ok	4028 CF set
+int15	ibm-pc:call:0x15/0x53/0x0A	11	ok	4029 AH error code 09h,0Ah
+int15	ibm-pc:call:0x15/0x53/0x0A	12	ok	4030-4033 interrupt handler, modes
+int15	ibm-pc:call:0x15/0x53/0x0A	13	ok	4035-4043 battery status table
+int15	ibm-pc:call:0x15/0x53/0x0A	14	ok	4045-4050 flag bits 0-3
+int15	ibm-pc:call:0x15/0x53/0x0A	15	ok	4057-4062 life bits
+int15	ibm-pc:call:0x15/0x53/0x0A	14b	ok	4051-4055 flag bits 4-7
+int15	ibm-pc:call:0x15/0x53/0x0A	16	ok	6705/7102-7103/7118/7348 path
+int15	ibm-pc:call:0x15/0x53/0x0A	17	ok	7349-7358 connected: 0001h/8001h, else 0x09
+int15	ibm-pc:call:0x15/0x53/0x0A	18	ok	7349-7358 AH 03h/09h only
+int15	ibm-pc:call:0x15/0x53/0x0A	19	over	'always/never' rests on one store 7361; the whole case 7349-7368 shows it (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	20	over	'always/never' rests on one store 7362 (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	21	over	'always/never' rests on one store 7363 (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	22	over	'always/never' rests on one store 7364 (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	23	over	'always' rests on one store 7365 (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	24	over	'whatever BX holds' rests on one store 7366 (true around: dosbox-x:src/ints/bios.cpp:7349-7368)
+int15	ibm-pc:call:0x15/0x53/0x0A	agrees dosbox-x 10	ok	7349-7358 CALLBACK_SCF(true) on both errors
+int15	ibm-pc:call:0x15/0x53/0x0A	agrees dosbox-x 3	ok	7361-7368 stores then CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x0A	closed key 4009	ok	4009 AX = 530Ah
+int15	ibm-pc:call:0x15/0x53/0x0A	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x0A	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x0B	1	ok	4064 title
+int15	ibm-pc:call:0x15/0x53/0x0B	2	ok	4066 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0B	3	ok	4067 BX event code
+int15	ibm-pc:call:0x15/0x53/0x0B	4	ok	4068-4069 CX event information
+int15	ibm-pc:call:0x15/0x53/0x0B	5	ok	4070 CF set
+int15	ibm-pc:call:0x15/0x53/0x0B	6	ok	4071 AH error codes
+int15	ibm-pc:call:0x15/0x53/0x0B	7	ok	4072-4076 notified only when polled
+int15	ibm-pc:call:0x15/0x53/0x0B	8	ok	4077-4081 critical resume after emergency suspension
+int15	ibm-pc:call:0x15/0x53/0x0B	9	ok	4082-4083 interrupt handler
+int15	ibm-pc:call:0x15/0x53/0x0B	10	ok	4086-4092 events 0001h-0005h
+int15	ibm-pc:call:0x15/0x53/0x0B	11	ok	4093-4099 events 0006h-000Bh
+int15	ibm-pc:call:0x15/0x53/0x0B	12	ok	4100-4106 v1.2 000Ch and ranges
+int15	ibm-pc:call:0x15/0x53/0x0B	13	ok	6705/7102-7103/7118/7369 path
+int15	ibm-pc:call:0x15/0x53/0x0B	14	ok	7369-7413 whole case: error AH 03h/80h, no 0Bh
+int15	ibm-pc:call:0x15/0x53/0x0B	15	ok	7385/7395/7405 all three event branches store CX 0
+int15	ibm-pc:call:0x15/0x53/0x0B	16	ok	7377-7378,7392-7393,7402-7403 AH 0 and 7386/7396/7406 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0B	17	ok	7380-7384 button events, 7394/7404 resume events
+int15	ibm-pc:call:0x15/0x53/0x0B	18	ok	7410-7413 AH 0x80, CF set
+int15	ibm-pc:call:0x15/0x53/0x0B	agrees dosbox-x 2	ok	7385-7388 CALLBACK_SCF(false) on the success path
+int15	ibm-pc:call:0x15/0x53/0x0B	agrees dosbox-x 3	ok	7380-7384 reg_bx = 0x000A/0x0009
+int15	ibm-pc:call:0x15/0x53/0x0B	agrees dosbox-x 5	ok	7410-7413 CALLBACK_SCF(true) with no event
+int15	ibm-pc:call:0x15/0x53/0x0B	closed key 4065	ok	4065 AX = 530Bh
+int15	ibm-pc:call:0x15/0x53/0x0B	closed see-also 4084	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x0B	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x0B	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x0D	1	ok	4117 title
+int15	ibm-pc:call:0x15/0x53/0x0D	2	ok	4119 BX device ID
+int15	ibm-pc:call:0x15/0x53/0x0D	3	ok	4120-4122 CX function
+int15	ibm-pc:call:0x15/0x53/0x0D	4	ok	4123 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0D	5	ok	4124 CF set
+int15	ibm-pc:call:0x15/0x53/0x0D	6	ok	4125 error codes
+int15	ibm-pc:call:0x15/0x53/0x0D	7	ok	4126-4127 Desc
+int15	ibm-pc:call:0x15/0x53/0x0D	8	ok	6705/7102-7103/7118/7414 path
+int15	ibm-pc:call:0x15/0x53/0x0D	9	ok	7416-7424 accepts 0/1, else AH 0x09
+int15	ibm-pc:call:0x15/0x53/0x0D	10	ok	7425-7432 log and CALLBACK_SCF(false), no state change
+int15	ibm-pc:call:0x15/0x53/0x0D	11	ok	7414-7437 whole case: AH 09h/03h/0Ah only
+int15	ibm-pc:call:0x15/0x53/0x0D	agrees dosbox-x 5	ok	7416-7424 and 7433-7437 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x0D	agrees dosbox-x 4	ok	7427 and 7431 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x0D	closed key 4118	ok	4118 AX = 530Dh
+int15	ibm-pc:call:0x15/0x53/0x0D	closed see-also 4128	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x0D	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x0D	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x0E	1	ok	4130 title
+int15	ibm-pc:call:0x15/0x53/0x0E	2	ok	4132 BX 0000h
+int15	ibm-pc:call:0x15/0x53/0x0E	3	ok	4133 CH major
+int15	ibm-pc:call:0x15/0x53/0x0E	4	ok	4134 CL minor
+int15	ibm-pc:call:0x15/0x53/0x0E	5	ok	4135 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0E	6	ok	4136 AH major
+int15	ibm-pc:call:0x15/0x53/0x0E	7	ok	4137 AL minor
+int15	ibm-pc:call:0x15/0x53/0x0E	8	ok	4138 CF set
+int15	ibm-pc:call:0x15/0x53/0x0E	9	ok	4139 error codes
+int15	ibm-pc:call:0x15/0x53/0x0E	10	ok	6705/7102-7103/7118/7438 path
+int15	ibm-pc:call:0x15/0x53/0x0E	11	ok	7440-7443 only BX 0
+int15	ibm-pc:call:0x15/0x53/0x0E	12	ok	7453-7454 store APM_BIOS_connected_minor_version and log
+int15	ibm-pc:call:0x15/0x53/0x0E	13	ok	7438-7461 whole case
+int15	ibm-pc:call:0x15/0x53/0x0E	14	ok	2150 and 2184-2199 ISAPNP_Cfg_Reset stores it from the setting
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 3	ok	7449 reg_ah = reg_ch
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 4	ok	7450 reg_al = reg_cl
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 6	ok	7451 if(reg_ah != 1) reg_ah = 1
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 7	ok	7452-7453 capped minor stored in AL
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 5	ok	7455 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x0E	agrees dosbox-x 8	ok	7444-7448 and 7457-7460 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x0E	closed key 4131	ok	4131 AX = 530Eh
+int15	ibm-pc:call:0x15/0x53/0x0E	closed see-also 4140	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x0E	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x0E	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x0F	1	ok	4142 title
+int15	ibm-pc:call:0x15/0x53/0x0F	2	ok	4144 BX device ID
+int15	ibm-pc:call:0x15/0x53/0x0F	3	ok	4145-4147 CX function
+int15	ibm-pc:call:0x15/0x53/0x0F	4	ok	4148 CF clear
+int15	ibm-pc:call:0x15/0x53/0x0F	5	ok	4149 CF set
+int15	ibm-pc:call:0x15/0x53/0x0F	6	ok	4150 error codes
+int15	ibm-pc:call:0x15/0x53/0x0F	7	ok	4151-4154 5308h comparison, disengaged BIOS manages
+int15	ibm-pc:call:0x15/0x53/0x0F	8	ok	6705/7102-7103/7118/7462 path
+int15	ibm-pc:call:0x15/0x53/0x0F	9	ok	7463-7471 accepts 0/1, else AH 0x09
+int15	ibm-pc:call:0x15/0x53/0x0F	10	ok	7472-7479 log and CALLBACK_SCF(false), no state change
+int15	ibm-pc:call:0x15/0x53/0x0F	11	ok	7462-7484 whole case: AH 09h/03h/0Ah only
+int15	ibm-pc:call:0x15/0x53/0x0F	agrees dosbox-x 5	ok	7463-7471 and 7480-7484 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x0F	agrees dosbox-x 4	ok	7474 and 7478 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x0F	closed key 4143	ok	4143 AX = 530Fh
+int15	ibm-pc:call:0x15/0x53/0x0F	closed see-also 4155	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x0F	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x0F	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x10	1	ok	4157 title
+int15	ibm-pc:call:0x15/0x53/0x10	2	ok	4159-4161 BX 0000h
+int15	ibm-pc:call:0x15/0x53/0x10	3	ok	4162 CF clear
+int15	ibm-pc:call:0x15/0x53/0x10	4	ok	4163 BL battery units
+int15	ibm-pc:call:0x15/0x53/0x10	5	ok	4164 CX capabilities
+int15	ibm-pc:call:0x15/0x53/0x10	6	ok	4165 CF set
+int15	ibm-pc:call:0x15/0x53/0x10	7	ok	4166 error codes
+int15	ibm-pc:call:0x15/0x53/0x10	8	ok	4167-4169 three interfaces
+int15	ibm-pc:call:0x15/0x53/0x10	9	ok	4170-4172 capabilities in effect
+int15	ibm-pc:call:0x15/0x53/0x10	10	ok	4175-4180 bits 15-5
+int15	ibm-pc:call:0x15/0x53/0x10	10b	ok	4181-4185 bits 4-0
+int15	ibm-pc:call:0x15/0x53/0x10	11	ok	6705/7102-7103/7118/7485 path
+int15	ibm-pc:call:0x15/0x53/0x10	12	ok	7491-7495 any BX other than 0 refused
+int15	ibm-pc:call:0x15/0x53/0x10	13	ok	7486-7490 requires the real-mode interface
+int15	ibm-pc:call:0x15/0x53/0x10	14	ok	7498 reg_cx = 0x03 constant
+int15	ibm-pc:call:0x15/0x53/0x10	15	ok	7485-7500 whole case: error AH 03h/09h only
+int15	ibm-pc:call:0x15/0x53/0x10	agrees dosbox-x 4	ok	7497 reg_bl = 0
+int15	ibm-pc:call:0x15/0x53/0x10	agrees dosbox-x 5	ok	7498 reg_cx = 0x03
+int15	ibm-pc:call:0x15/0x53/0x10	agrees dosbox-x 3	ok	7499 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x10	agrees dosbox-x 6	ok	7486-7495 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x10	closed key 4158	ok	4158 AX = 5310h
+int15	ibm-pc:call:0x15/0x53/0x10	closed see-also 4173	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x10	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x10	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x53/0x13	1	ok	4231 title
+int15	ibm-pc:call:0x15/0x53/0x13	2	ok	4233-4235 BX 0000h
+int15	ibm-pc:call:0x15/0x53/0x13	3	ok	4236-4239 CL function
+int15	ibm-pc:call:0x15/0x53/0x13	4	ok	4240 CF clear
+int15	ibm-pc:call:0x15/0x53/0x13	5	ok	4241 CX status
+int15	ibm-pc:call:0x15/0x53/0x13	6	ok	4242 CF set
+int15	ibm-pc:call:0x15/0x53/0x13	7	ok	4243 error codes
+int15	ibm-pc:call:0x15/0x53/0x13	8	ok	4244-4245 three interfaces
+int15	ibm-pc:call:0x15/0x53/0x13	9	ok	4246 some BIOSes set AH on success
+int15	ibm-pc:call:0x15/0x53/0x13	10	ok	6705/7102-7103/7118/7501 path
+int15	ibm-pc:call:0x15/0x53/0x13	11	ok	7508-7512 any BX other than 0 refused
+int15	ibm-pc:call:0x15/0x53/0x13	12	ok	7501-7532 whole case: AH 03h/09h/0Ah only
+int15	ibm-pc:call:0x15/0x53/0x13	agrees dosbox-x 3	agrees-no	quotes only the AL=00 disable branch 7514-7516; enable and status are at 7519-7527
+int15	ibm-pc:call:0x15/0x53/0x13	agrees dosbox-x 4	ok	7517 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x53/0x13	agrees dosbox-x 5	ok	7519-7527 enable and status branches
+int15	ibm-pc:call:0x15/0x53/0x13	agrees dosbox-x 6	ok	7528-7531 else CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x53/0x13	closed key 4232	ok	4232 AX = 5313h
+int15	ibm-pc:call:0x15/0x53/0x13	closed see-also 4247	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x53/0x13	closed preamble 7106-7115	ok	owner ibm-pc:call:0x15/0x53 holds the rate-limited log
+int15	ibm-pc:call:0x15/0x53/0x13	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0xE8	1	ok	6705 switch / 7555 case 0xe8
+int15	ibm-pc:call:0x15/0xE8	2	ok	7556 switch (reg_al)
+int15	ibm-pc:call:0x15/0xE8	3	ok	7604-7613 default: LOG, AH 0x86, CF set, ZF cleared on the listed machines
+int15	ibm-pc:call:0x15/0xE8	4	ok	7604-7609 default arm answers as unsupported
+int15	ibm-pc:call:0x15/0xE8	parent 7557-7568	ok	owner ibm-pc:call:0x15/0xE8/0x01 holds them
+int15	ibm-pc:call:0x15/0xE8	parent 7569-7603	ok	owner ibm-pc:call:0x15/0xE8/0x20 holds them
+int15	ibm-pc:call:0x15/0xE8	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0xE8/0x01	1	ok	38 title
+int15	ibm-pc:call:0x15/0xE8/0x01	2	ok	40 CF clear
+int15	ibm-pc:call:0x15/0xE8/0x01	3	ok	41 AX 1M-16M in K, max 3C00h
+int15	ibm-pc:call:0x15/0xE8/0x01	4	ok	42 BX above 16M in 64K blocks
+int15	ibm-pc:call:0x15/0xE8/0x01	5	ok	43 CX configured 1M-16M
+int15	ibm-pc:call:0x15/0xE8/0x01	6	ok	44 DX configured above 16M
+int15	ibm-pc:call:0x15/0xE8/0x01	7	ok	45 CF set
+int15	ibm-pc:call:0x15/0xE8/0x01	8	ok	46-49 supported BIOSes
+int15	ibm-pc:call:0x15/0xE8/0x01	9	ok	50-51 AX=BX=0000h case
+int15	ibm-pc:call:0x15/0xE8/0x01	10	ok	52-53 NT 3.1 / OS2 / fall-back
+int15	ibm-pc:call:0x15/0xE8/0x01	11	ok	54-56 HIMEM.SYS conditions
+int15	ibm-pc:call:0x15/0xE8/0x01	12	ok	6705/7555-7557 path
+int15	ibm-pc:call:0x15/0xE8/0x01	13	ok	7558-7561 same value to CX, capped 3C00h; 7564 block cap
+int15	ibm-pc:call:0x15/0xE8/0x01	14	ok	7557-7568 whole case, no CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0xE8/0x01	agrees dosbox-x 2	ok	7566 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0xE8/0x01	agrees dosbox-x 3	ok	7561 capped reg_ax = sz
+int15	ibm-pc:call:0x15/0xE8/0x01	agrees dosbox-x 4	ok	7565 reg_bx = reg_dx = sz
+int15	ibm-pc:call:0x15/0xE8/0x01	agrees dosbox-x 5	ok	7561 reg_cx set with the same value
+int15	ibm-pc:call:0x15/0xE8/0x01	agrees dosbox-x 6	ok	7565 reg_dx set with the same value
+int15	ibm-pc:call:0x15/0xE8/0x01	closed key 39	ok	39 AX = E801h
+int15	ibm-pc:call:0x15/0xE8/0x01	closed see-also 57	ok	SeeAlso
+int15	ibm-pc:call:0x15/0xE8/0x01	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0xE8/0x20	1	ok	69 title
+int15	ibm-pc:call:0x15/0xE8/0x20	2	ok	71 EAX = 0000E820h
+int15	ibm-pc:call:0x15/0xE8/0x20	3	ok	72 EDX = SMAP
+int15	ibm-pc:call:0x15/0xE8/0x20	4	ok	73 EBX continuation
+int15	ibm-pc:call:0x15/0xE8/0x20	5	ok	74 ECX buffer size >= 20
+int15	ibm-pc:call:0x15/0xE8/0x20	6	ok	75 ES:DI buffer
+int15	ibm-pc:call:0x15/0xE8/0x20	7	ok	76 CF clear
+int15	ibm-pc:call:0x15/0xE8/0x20	8	ok	77 EAX = SMAP
+int15	ibm-pc:call:0x15/0xE8/0x20	9	ok	78 buffer filled
+int15	ibm-pc:call:0x15/0xE8/0x20	10	ok	79 EBX next offset
+int15	ibm-pc:call:0x15/0xE8/0x20	11	ok	80 ECX actual length
+int15	ibm-pc:call:0x15/0xE8/0x20	12	ok	81 CF set
+int15	ibm-pc:call:0x15/0xE8/0x20	13	ok	82 AH error code 86h
+int15	ibm-pc:call:0x15/0xE8/0x20	14	ok	83-85 Phoenix v4.0 origin
+int15	ibm-pc:call:0x15/0xE8/0x20	15	ok	86-88 20 bytes max
+int15	ibm-pc:call:0x15/0xE8/0x20	16	ok	89-90 high word of EAX
+int15	ibm-pc:call:0x15/0xE8/0x20	17	ok	91-92 fall-back order
+int15	ibm-pc:call:0x15/0xE8/0x20	18	ok	93-95 nonzero EBX with CF on next call
+int15	ibm-pc:call:0x15/0xE8/0x20	19	ok	96-100 map contents
+int15	ibm-pc:call:0x15/0xE8/0x20	20	ok	103-107 descriptor layout
+int15	ibm-pc:call:0x15/0xE8/0x20	21	ok	109-116 range types
+int15	ibm-pc:call:0x15/0xE8/0x20	22	ok	6705/7555-7556/7569 path
+int15	ibm-pc:call:0x15/0xE8/0x20	23	ok	7569-7603 whole case, no EAX read
+int15	ibm-pc:call:0x15/0xE8/0x20	24	ok	7569-7603 only the two error paths set CF; success never clears it
+int15	ibm-pc:call:0x15/0xE8/0x20	25	ok	7570-7577 24000 KB requirement and three descriptors; 7588-7590 EBX wrap
+int15	ibm-pc:call:0x15/0xE8/0x20	26	ok	7598-7601 EAX 0x8600 and CF on a failed check
+int15	ibm-pc:call:0x15/0xE8/0x20	27	ok	7570/7598-7601 EDX mismatch refused
+int15	ibm-pc:call:0x15/0xE8/0x20	28	ok	7570/7598-7601 ECX below 20 refused
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 4	ok	7576-7586 reg_ebx indexes E280_table
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 6	ok	7581-7585 writes at ES:DI
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 8	ok	7596 reg_eax = 0x534D4150
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 9	ok	7581-7585 writes at ES:DI
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 10	ok	7590 ++reg_ebx, wrapped to 0
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 11	ok	7586 reg_ecx = 20
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 12	ok	7592-7594 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0xE8/0x20	agrees dosbox-x 13	agrees-no	only the 7599 path stores 0x8600; the exhausted-list path 7592-7596 sets CF and then reg_eax=0x534D4150, so AH is 0x53, not 86h
+int15	ibm-pc:call:0x15/0xE8/0x20	closed key 70	ok	70 AX = E820h
+int15	ibm-pc:call:0x15/0xE8/0x20	closed see-also 101	ok	SeeAlso
+int15	ibm-pc:call:0x15/0xE8/0x20	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x50	1	ok	3649 title
+int15	ibm-pc:call:0x15/0x50	2	ok	3651-3653 AL function
+int15	ibm-pc:call:0x15/0x50	3	ok	3654 BL = 00h
+int15	ibm-pc:call:0x15/0x50	4	ok	3655 BH character size
+int15	ibm-pc:call:0x15/0x50	5	ok	3656 DH width
+int15	ibm-pc:call:0x15/0x50	6	ok	3657 DL height
+int15	ibm-pc:call:0x15/0x50	7	ok	3658 BP code page
+int15	ibm-pc:call:0x15/0x50	8	ok	3659 CF clear
+int15	ibm-pc:call:0x15/0x50	9	ok	3660 AH = 00h
+int15	ibm-pc:call:0x15/0x50	10	ok	3661 ES:BX
+int15	ibm-pc:call:0x15/0x50	11	ok	3662 CF set
+int15	ibm-pc:call:0x15/0x50	12	ok	3663 AH error code
+int15	ibm-pc:call:0x15/0x50	13	ok	3666-3674 code pages
+int15	ibm-pc:call:0x15/0x50	14	ok	3676-3684 error codes
+int15	ibm-pc:call:0x15/0x50	15	ok	6705 switch / 7615 case 0x50
+int15	ibm-pc:call:0x15/0x50	18	ok	7615-7668 whole case: error AH 06h/86h, never 01h-04h or 80h
+int15	ibm-pc:call:0x15/0x50	19	ok	7646-7655 16x16/24x24 write, 7658-7662 else AH 0x06 and CF
+int15	ibm-pc:call:0x15/0x50	20	ok	7616 IS_DOSV and 7663-7668 else AH 0x86, CF set
+int15	ibm-pc:call:0x15/0x50	17	over	'only compares BP with 0 and never reads a code page' rests on 7618; the whole case 7615-7668 shows it (true around: dosbox-x:src/ints/bios.cpp:7615-7668)
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 2	ok	7640 and 7645-7650 read/write branches on reg_al
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 3	ok	7618 reg_bl == 0x00 required, 7638-7641 success
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 4	ok	7620-7624 reg_bh&1 picks the double-byte fonts
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 5	ok	7627-7629 reg_dh compared with widths
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 6	ok	7630-7631 reg_dl compared with heights
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 8	ok	7641 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 9	ok	7638 reg_ah = 0x00
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 10	ok	7639-7640 SegSet16(es,CB_SEG), reg_bx = offset
+int15	ibm-pc:call:0x15/0x50	agrees dosbox-x 11	ok	7662 CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x50	closed key 3650	ok	3650 AH = 50h
+int15	ibm-pc:call:0x15/0x50	closed see-also 3664	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x50	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch
+int15	ibm-pc:call:0x15/0x49	1	ok	3576 title Far East MS-DOS
+int15	ibm-pc:call:0x15/0x49	2	ok	3578 CF clear
+int15	ibm-pc:call:0x15/0x49	3	ok	3579 AH = 00h
+int15	ibm-pc:call:0x15/0x49	4	ok	3580-3582 BL BIOS mode
+int15	ibm-pc:call:0x15/0x49	5	ok	3583 CF set
+int15	ibm-pc:call:0x15/0x49	6	ok	3584 AH = 86h
+int15	ibm-pc:call:0x15/0x49	7	ok	3585 DOS/J returns AH=86h
+int15	ibm-pc:call:0x15/0x49	8	ok	6705 switch / 7669 case 0x49
+int15	ibm-pc:call:0x15/0x49	9	ok	7670-7672 reg_bl = 0 on the IS_DOSV path
+int15	ibm-pc:call:0x15/0x49	agrees dosbox-x 2	ok	7673 CALLBACK_SCF(false)
+int15	ibm-pc:call:0x15/0x49	agrees dosbox-x 3	ok	7671 reg_ah = 0x00
+int15	ibm-pc:call:0x15/0x49	agrees dosbox-x 6	ok	7675 reg_ah = 0x86
+int15	ibm-pc:call:0x15/0x49	agrees dosbox-x 5	ok	7674-7676 else CALLBACK_SCF(true)
+int15	ibm-pc:call:0x15/0x49	closed key 3577	ok	3577 AX = 4900h
+int15	ibm-pc:call:0x15/0x49	closed see-also 3586	ok	SeeAlso
+int15	ibm-pc:call:0x15/0x49	closed preamble 6653-6702	ok	owner ibm-pc:call:0x15/0x06 holds the Amstrad branch

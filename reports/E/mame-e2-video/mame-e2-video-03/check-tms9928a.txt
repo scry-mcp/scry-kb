@@ -1,0 +1,11 @@
+tms9928a:register:0x00:write: rows 11, quotes 20, items 48, open 0, owed elsewhere 1, faults 0
+tms9928a:register:0x01:write: rows 17, quotes 23, items 67, open 0, owed elsewhere 1, faults 0
+tms9928a:register:0x02:write: rows 3, quotes 3, items 15, open 0, owed elsewhere 0, faults 0
+tms9928a:register:0x03:write: rows 3, quotes 3, items 19, open 0, owed elsewhere 0, faults 0
+tms9928a:register:0x04:write: rows 3, quotes 3, items 20, open 0, owed elsewhere 0, faults 0
+tms9928a:register:0x05:write: rows 2, quotes 2, items 15, open 0, owed elsewhere 0, faults 0
+tms9928a:register:0x06:write: rows 2, quotes 2, items 18, open 0, owed elsewhere 0, faults 0
+tms9928a:register:0x07:write: rows 2, quotes 2, items 22, open 0, owed elsewhere 1, faults 0
+tms9928a:register:0x00:read: rows 20, quotes 20, items 62, open 0, owed elsewhere 1, faults 0
+official: official lines 111, owned by an entry 105, closed in the dictionary 6, owned by an entry of another file 0, owned by none 0
+TOTAL entries 9, items 286, open 0, faults 0

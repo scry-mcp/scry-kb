@@ -1,0 +1,103 @@
+c140	c140:register:0x00:write	1	over	offset 0 -> volume_right only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x00:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x01:write	1	over	offset 1 -> volume_left only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x01:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x02:write	1	over	offsets 2/3 -> frequency_msb/lsb need c140.cpp:55-70; the per-sample loop at 271 is also uncited (true around c140.cpp:55-70,271)
+c140	c140:register:0x02:write	2	ok	241-242: continue drops the voice before the mix
+c140	c140:register:0x02:write	3	ok	495-498 store; 239 joins the frequency word each update
+c140	c140:register:0x03:write	1	over	offset 3 -> frequency_lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x03:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x04:write	1	over	offset 4 -> bank only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x04:write	2	ok	514, inside the key-on block opened at 505, copies the bank; 261 finds the sample with it
+c140	c140:register:0x04:write	3	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x05:write	1	ok	503 fixes the offset to 5; 505 the key conditions; 515 stores the mode byte
+c140	c140:register:0x05:write	2	ok	506-516 zero position and history and copy bank and mode
+c140	c140:register:0x05:write	3	ok	521-525 clear the key; 237 mixes only a keyed voice
+c140	c140:register:0x05:write	4	ok	h76 bit 4 and 278-283 loop at end; h78 bit 3 and 296 the mu-law table
+c140	c140:register:0x05:write	5	ok	h79 says bit 6 is used, purpose unknown
+c140	c140:register:0x05:write	6	ok	495-498 store; 503 the register-5 guard whose body keys on and off
+c140	c140:register:0x06:write	1	over	offsets 6/7 -> start_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x06:write	2	ok	256 the base is the latched start; 258 the size is end minus start
+c140	c140:register:0x06:write	3	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x07:write	1	over	offsets 7/6 -> start_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x07:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x08:write	1	over	offsets 8/9 -> end_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x08:write	2	ok	257-258 end minus start; 278 compares the position against the size
+c140	c140:register:0x08:write	3	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x09:write	1	over	offsets 9/8 -> end_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x09:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x0A:write	1	over	offsets 0xA/0xB -> loop_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x0A:write	2	ok	281-283: ch_looped moves the position to the loop address minus the start
+c140	c140:register:0x0A:write	3	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x0B:write	1	over	offsets 0xB/0xA -> loop_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c140	c140:register:0x0B:write	2	ok	495-498 store the byte at the offset; 235/232 give 16-byte records of 24 voices
+c140	c140:register:0x1F8:write	1	ok	539 schedules from (m_REG[0x1f8]+1)*2 ticks at m_baserate
+c140	c140:register:0x1F8:write	2	ok	531-532 empty case; 497 the store; 539 the reload taken from it
+c140	c140:register:0x1F8:write	3	ok	475 and 481-485 and 487: a read returns the stored byte plus one
+c140	c140:register:0x1FA:write	1	ok	535-541 clears the line, then adjusts when bit 0 of 0x1FE is set
+c140	c140:register:0x1FA:write	2	ok	the same case has no else: bit 0 clear leaves the timer unscheduled
+c140	c140:register:0x1FA:write	3	over	635-638 assert the line, but the timer->int1_on binding is c140.cpp:121, uncited (true around c140.cpp:121)
+c140	c140:register:0x1FA:write	4	ok	497 store, then 535-541 clear the line and schedule
+c140	c140:register:0x1FE:write	1	ok	543 names it the enable; 538-539 make bit 0 guard the 0x1FA schedule
+c140	c140:register:0x1FE:write	2	ok	544-550 ties the immediate assert to expire().is_never()
+c140	c140:register:0x1FE:write	3	ok	551-556 clear the line and adjust(never) when bit 0 is clear
+c140	c140:register:0x1FE:write	4	ok	497 store; 545-555 act on the interrupt line by bit 0
+c219	c219:register:0x00:write	1	over	offset 0 -> volume_right only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x00:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x01:write	1	over	offset 1 -> volume_left only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x01:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x02:write	1	over	offsets 2/3 -> frequency_msb/lsb need c140.cpp:55-70; the per-sample loop at 381 is also uncited (true around c140.cpp:55-70,381)
+c219	c219:register:0x02:write	2	ok	351-352: continue drops the voice before the mix
+c219	c219:register:0x02:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x03:write	1	over	offset 3 -> frequency_lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x03:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x04:write	1	over	offset 4 -> bank only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x04:write	2	ok	610, inside the key-on block opened at 601, copies the bank; 371 finds the sample with it
+c219	c219:register:0x04:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x05:write	1	ok	599 fixes the offset to 5; 601 and 626-628 key on and off by bit 7
+c219	c219:register:0x05:write	2	ok	604-616 zero the state, copy bank and mode, latch the three addresses shifted
+c219	c219:register:0x05:write	3	ok	h76/h128 bits 4 and 2; 388-394 loop or noise; 409 the shift register
+c219	c219:register:0x05:write	4	ok	h129/h130/h124 bits 3/6/0 with 433, 423-424 and 416-417
+c219	c219:register:0x05:write	5	ok	h127 says bit 1 is used, purpose unknown
+c219	c219:register:0x05:write	6	ok	585 and 593-594 store; 599 the register-5 guard whose body keys on and off
+c219	c219:register:0x05:write	closed 618-624 dead	ok	618-624 is an #if 0 logerror block: dead, and the as fits
+c219	c219:register:0x06:write	1	over	offsets 6/7 -> start_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x06:write	2	ok	366 the base is the latched start; 368 the size is end minus start
+c219	c219:register:0x06:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x07:write	1	over	offsets 7/6 -> start_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x07:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x08:write	1	over	offsets 8/9 -> end_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x08:write	2	ok	367-368 end minus start; 388 compares the position against the size
+c219	c219:register:0x08:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x09:write	1	over	offsets 9/8 -> end_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x09:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x0A:write	1	over	offsets 0xA/0xB -> loop_msb/lsb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x0A:write	2	ok	391-393: a looping or noise voice moves the position to loop minus start
+c219	c219:register:0x0A:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x0B:write	1	over	offsets 0xB/0xA -> loop_lsb/msb only from the record layout c140.cpp:55-70, not quoted (true around)
+c219	c219:register:0x0B:write	2	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1F1:write	1	ok	669 array index 1 with 674 voice/4 gives 0x1F1 to voices 4 to 7
+c219	c219:register:0x1F1:write	2	ok	674 takes the register's two low bits and scales them by 0x20000, added to adrs
+c219	c219:register:0x1F1:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1F3:write	1	ok	669 array index 2 with 674 voice/4 gives 0x1F3 to voices 8 to 11
+c219	c219:register:0x1F3:write	2	ok	674 takes the register's two low bits and scales them by 0x20000, added to adrs
+c219	c219:register:0x1F3:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1F5:write	1	ok	669 array index 3 with 674 voice/4 gives 0x1F5 to voices 12 to 15
+c219	c219:register:0x1F5:write	2	ok	674 takes the register's two low bits and scales them by 0x20000, added to adrs
+c219	c219:register:0x1F5:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1F7:write	1	ok	669 array index 0 with 674 voice/4 gives 0x1F7 to voices 0 to 3
+c219	c219:register:0x1F7:write	2	ok	674 takes the register's two low bits and scales them by 0x20000, added to adrs
+c219	c219:register:0x1F7:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1F7:write	4	ok	632 is the TODO comment at the end of the 219 write handler
+c219	c219:register:0x1F9:write	1	ok	588-591 subtract 8 from an odd offset at or above 0x1F8; 593 stores it at 0x1F1
+c219	c219:register:0x1F9:write	2	ok	669 array index 1 with 674 voice/4 gives 0x1F1 to voices 4 to 7
+c219	c219:register:0x1F9:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1FB:write	1	ok	588-591 subtract 8 from an odd offset at or above 0x1F8; 593 stores it at 0x1F3
+c219	c219:register:0x1FB:write	2	ok	669 array index 2 with 674 voice/4 gives 0x1F3 to voices 8 to 11
+c219	c219:register:0x1FB:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1FD:write	1	ok	588-591 subtract 8 from an odd offset at or above 0x1F8; 593 stores it at 0x1F5
+c219	c219:register:0x1FD:write	2	ok	669 array index 3 with 674 voice/4 gives 0x1F5 to voices 12 to 15
+c219	c219:register:0x1FD:write	3	ok	585 masks; 588-591 mirror; 593 stores
+c219	c219:register:0x1FF:write	1	ok	588-591 subtract 8 from an odd offset at or above 0x1F8; 593 stores it at 0x1F7
+c219	c219:register:0x1FF:write	2	ok	669 array index 0 with 674 voice/4 gives 0x1F7 to voices 0 to 3
+c219	c219:register:0x1FF:write	3	ok	585 masks; 588-591 mirror; 593 stores

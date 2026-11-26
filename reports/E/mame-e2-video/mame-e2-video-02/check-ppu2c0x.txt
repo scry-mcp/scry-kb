@@ -1,0 +1,10 @@
+ppu2c0x:register:0x2000: rows 9, quotes 21, items 11, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2001: rows 7, quotes 17, items 4, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2002: rows 7, quotes 13, items 13, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2003: rows 4, quotes 9, items 3, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2004: rows 5, quotes 7, items 9, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2005: rows 5, quotes 13, items 19, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2006: rows 5, quotes 13, items 19, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x2007: rows 7, quotes 15, items 27, open 0, owed elsewhere 0, faults 0
+ppu2c0x:register:0x4014: rows 4, quotes 6, items 6, open 0, owed elsewhere 3, faults 0
+TOTAL entries 9, items 111, open 0, faults 0

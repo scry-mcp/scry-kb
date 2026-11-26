@@ -1,0 +1,678 @@
+int10	ibm-pc:call:0x10/0x12	row 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 464-466)
+int10	ibm-pc:call:0x10/0x12	row 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 697-700)
+int10	ibm-pc:call:0x10/0x12	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 468-474)
+int10	ibm-pc:call:0x10/0x12	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 476-479)
+int10	ibm-pc:call:0x10/0x12	row 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 480-481)
+int10	ibm-pc:call:0x10/0x12	row 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 497-506)
+int10	ibm-pc:call:0x10/0x12	row 7	over	"then the mode read from the BIOS data" is the callee INT10_SetCurMode, which the quoted lines only call; (true around: dosbox-x:src/ints/int10_modes.cpp 831-832)
+int10	ibm-pc:call:0x10/0x12	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 464)
+int10	ibm-pc:call:0x10/0x12	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 509-510)
+int10	ibm-pc:call:0x10/0x12	row 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 553-554)
+int10	ibm-pc:call:0x10/0x12	row 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 557-558)
+int10	ibm-pc:call:0x10/0x12	row 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 596-598)
+int10	ibm-pc:call:0x10/0x12	row 13	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 599-602)
+int10	ibm-pc:call:0x10/0x12	row 14	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 604-608)
+int10	ibm-pc:call:0x10/0x12	row 15	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 611)
+int10	ibm-pc:call:0x10/0x12	row 16	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 610-616)
+int10	ibm-pc:call:0x10/0x12	row 17	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 617-619)
+int10	ibm-pc:call:0x10/0x12	row 18	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 620-623)
+int10	ibm-pc:call:0x10/0x12	row 19	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 625-629)
+int10	ibm-pc:call:0x10/0x12	row 20	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 631-634)
+int10	ibm-pc:call:0x10/0x12	row 21	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 635-638)
+int10	ibm-pc:call:0x10/0x12	row 22	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 640-643)
+int10	ibm-pc:call:0x10/0x12	row 23	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 646)
+int10	ibm-pc:call:0x10/0x12	row 24	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 645-649)
+int10	ibm-pc:call:0x10/0x12	row 25	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 650-651)
+int10	ibm-pc:call:0x10/0x12	row 26	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 652-654)
+int10	ibm-pc:call:0x10/0x12	row 27	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 656-666)
+int10	ibm-pc:call:0x10/0x12	closed dosbox-x:src/ints/int10.cpp 559-595 parent	ok	closure recorded as 559-595 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12	closed dosbox-x:src/ints/int10.cpp 74 key	ok	closure recorded as 74 key over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 3179)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 3182-3185)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 3186)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 3187)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 3188)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 561)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 563-566)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	row 8	over	the cited ranges never show that the default is what AL>2 takes without an SVGA card; (true around: dosbox-x:src/ints/int10.cpp 571-589)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 571-576)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 591-592)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 583-592)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 593)
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 464-466 parent	ok	closure recorded as 464-466 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 468-474 parent	ok	closure recorded as 468-474 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed rbil61:INTERRUP.A 3178 key	ok	closure recorded as 3178 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed rbil61:INTERRUP.A 3180 key	ok	closure recorded as 3180 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed rbil61:INTERRUP.A 3181 key	ok	closure recorded as 3181 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed rbil61:INTERRUP.A 3189 see-also	ok	closure recorded as 3189 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x12/BL=0x30	closed dosbox-x:src/ints/int10.cpp 475-506 parent	ok	closure recorded as 475-506 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x13	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 3771)
+int10	ibm-pc:call:0x10/0x13	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 3773-3776)
+int10	ibm-pc:call:0x10/0x13	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 3777)
+int10	ibm-pc:call:0x10/0x13	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 3778)
+int10	ibm-pc:call:0x10/0x13	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 3779)
+int10	ibm-pc:call:0x10/0x13	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 3780)
+int10	ibm-pc:call:0x10/0x13	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 3781)
+int10	ibm-pc:call:0x10/0x13	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 3782)
+int10	ibm-pc:call:0x10/0x13	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 3783-3784)
+int10	ibm-pc:call:0x10/0x13	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 3785)
+int10	ibm-pc:call:0x10/0x13	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 3787)
+int10	ibm-pc:call:0x10/0x13	row 12	ok	matches its quoted lines (rbil61:INTERRUP.A 3790-3791)
+int10	ibm-pc:call:0x10/0x13	row 13	ok	matches its quoted lines (rbil61:INTERRUP.A 3794)
+int10	ibm-pc:call:0x10/0x13	row 14	ok	matches its quoted lines (rbil61:INTERRUP.A 3796-3801)
+int10	ibm-pc:call:0x10/0x13	row 15	ok	matches its quoted lines (rbil61:INTERRUP.A 3802-3804)
+int10	ibm-pc:call:0x10/0x13	row 16	ok	matches its quoted lines (rbil61:INTERRUP.A 3805)
+int10	ibm-pc:call:0x10/0x13	row 17	ok	matches its quoted lines (rbil61:INTERRUP.A 3806-3808)
+int10	ibm-pc:call:0x10/0x13	row 18	ok	matches its quoted lines (rbil61:INTERRUP.A 3809-3810)
+int10	ibm-pc:call:0x10/0x13	row 19	ok	matches its quoted lines (rbil61:INTERRUP.A 3811)
+int10	ibm-pc:call:0x10/0x13	row 20	ok	matches its quoted lines (rbil61:INTERRUP.A 3812-3814)
+int10	ibm-pc:call:0x10/0x13	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x13	row 21	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 704-705)
+int10	ibm-pc:call:0x10/0x13	row 22	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 703-708)
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 2	unfollowed-no	line 707 hands reg_al to INT10_WriteString, so an in AL row is established (the same line is cited as agrees for rows 3-7 of this entry)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 707)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 707)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 707)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 707)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 705)
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 707-708)
+int10	ibm-pc:call:0x10/0x13	agrees dosbox-x 15	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 705)
+int10	ibm-pc:call:0x10/0x13	unfollowed dosbox-x 16	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 705)
+int10	ibm-pc:call:0x10/0x13	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3770 key	ok	closure recorded as 3770 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3772 key	ok	closure recorded as 3772 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3786 version	ok	closure recorded as 3786 version over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3788-3789 version	ok	closure recorded as 3788-3789 version over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3792 see-also	ok	closure recorded as 3792 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3793 key	ok	closure recorded as 3793 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3795 key	ok	closure recorded as 3795 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x13	closed rbil61:INTERRUP.A 3815 see-also	ok	closure recorded as 3815 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x18	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 3891)
+int10	ibm-pc:call:0x10/0x18	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 3893-3895)
+int10	ibm-pc:call:0x10/0x18	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 3896)
+int10	ibm-pc:call:0x10/0x18	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 3897-3898)
+int10	ibm-pc:call:0x10/0x18	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 3899-3900)
+int10	ibm-pc:call:0x10/0x18	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 3901)
+int10	ibm-pc:call:0x10/0x18	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 3902)
+int10	ibm-pc:call:0x10/0x18	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 3903)
+int10	ibm-pc:call:0x10/0x18	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 3904-3905)
+int10	ibm-pc:call:0x10/0x18	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x18	row 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 717-718)
+int10	ibm-pc:call:0x10/0x18	row 11	over	"the code the font table is asked for" is not in the cited lines, which only hand reg_cl over; (true around: dosbox-x:src/ints/int_dosv.cpp 1412-1415)
+int10	ibm-pc:call:0x10/0x18	row 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 739-742)
+int10	ibm-pc:call:0x10/0x18	row 13	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 713)
+int10	ibm-pc:call:0x10/0x18	row 14	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 731-733)
+int10	ibm-pc:call:0x10/0x18	row 15	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 718)
+int10	ibm-pc:call:0x10/0x18	row 16	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 739-742)
+int10	ibm-pc:call:0x10/0x18	row 17	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 728-736)
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 719-723)
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 720-726)
+int10	ibm-pc:call:0x10/0x18	agrees dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 718)
+int10	ibm-pc:call:0x10/0x18	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x18	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x18	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x18	closed rbil61:INTERRUP.A 3890 key	ok	closure recorded as 3890 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x18	closed rbil61:INTERRUP.A 3892 key	ok	closure recorded as 3892 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x18	closed rbil61:INTERRUP.A 3906 see-also	ok	closure recorded as 3906 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 3914)
+int10	ibm-pc:call:0x10/0x1A	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 3916)
+int10	ibm-pc:call:0x10/0x1A	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 3917)
+int10	ibm-pc:call:0x10/0x1A	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 3918)
+int10	ibm-pc:call:0x10/0x1A	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 3919)
+int10	ibm-pc:call:0x10/0x1A	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 3920-3923)
+int10	ibm-pc:call:0x10/0x1A	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 3944)
+int10	ibm-pc:call:0x10/0x1A	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 3946)
+int10	ibm-pc:call:0x10/0x1A	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 3947)
+int10	ibm-pc:call:0x10/0x1A	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 3948)
+int10	ibm-pc:call:0x10/0x1A	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1A	row 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 750)
+int10	ibm-pc:call:0x10/0x1A	row 13	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 751-754)
+int10	ibm-pc:call:0x10/0x1A	row 14	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 78-82)
+int10	ibm-pc:call:0x10/0x1A	row 15	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 84)
+int10	ibm-pc:call:0x10/0x1A	row 16	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 91-102)
+int10	ibm-pc:call:0x10/0x1A	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 752-753)
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 752)
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 752)
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 752)
+int10	ibm-pc:call:0x10/0x1A	unfollowed dosbox-x 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 752)
+int10	ibm-pc:call:0x10/0x1A	agrees dosbox-x 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 753)
+int10	ibm-pc:call:0x10/0x1A	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3913 key	ok	closure recorded as 3913 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3915 key	ok	closure recorded as 3915 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3943 key	ok	closure recorded as 3943 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3945 key	ok	closure recorded as 3945 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3949 see-also	ok	closure recorded as 3949 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3924 see-also	ok	closure recorded as 3924 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1A	closed rbil61:INTERRUP.A 3925 key	ok	closure recorded as 3925 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1D	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 4163)
+int10	ibm-pc:call:0x10/0x1D	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 4165-4169)
+int10	ibm-pc:call:0x10/0x1D	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 4170-4171)
+int10	ibm-pc:call:0x10/0x1D	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1D	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 798)
+int10	ibm-pc:call:0x10/0x1D	row 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 800-806)
+int10	ibm-pc:call:0x10/0x1D	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 805)
+int10	ibm-pc:call:0x10/0x1D	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1D	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1D	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1D	closed rbil61:INTERRUP.A 4162 key	ok	closure recorded as 4162 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1D	closed rbil61:INTERRUP.A 4164 key	ok	closure recorded as 4164 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1D	closed rbil61:INTERRUP.A 4172 see-also	ok	closure recorded as 4172 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1D	closed rbil61:INTERRUP.A 4173-4181 version	ok	closure recorded as 4173-4181 version over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 4106)
+int10	ibm-pc:call:0x10/0x1C	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 4108-4114)
+int10	ibm-pc:call:0x10/0x1C	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 4115)
+int10	ibm-pc:call:0x10/0x1C	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 4116)
+int10	ibm-pc:call:0x10/0x1C	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 4117-4119)
+int10	ibm-pc:call:0x10/0x1C	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 4120)
+int10	ibm-pc:call:0x10/0x1C	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 4121)
+int10	ibm-pc:call:0x10/0x1C	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 4122-4124)
+int10	ibm-pc:call:0x10/0x1C	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1C	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 770)
+int10	ibm-pc:call:0x10/0x1C	row 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 788-791)
+int10	ibm-pc:call:0x10/0x1C	row 11	ok	matches its quoted lines (dosbox-x:src/ints/int10_video_state.cpp 132-143)
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 771-779)
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 773)
+int10	ibm-pc:call:0x10/0x1C	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 775-777)
+int10	ibm-pc:call:0x10/0x1C	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C	closed rbil61:INTERRUP.A 4105 key	ok	closure recorded as 4105 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C	closed rbil61:INTERRUP.A 4107 key	ok	closure recorded as 4107 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C	closed rbil61:INTERRUP.A 4125 see-also	ok	closure recorded as 4125 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	row 0	ok	matches its quoted lines (rbil61:INTERRUP.A 4106)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 4109-4110)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 4116)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 770)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 773-777)
+int10	ibm-pc:call:0x10/0x1C/0x00	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 5	ok	matches its quoted lines (dosbox-x:src/ints/int10_video_state.cpp 26-36)
+int10	ibm-pc:call:0x10/0x1C/0x00	row 6	vs	the official bitfields (rbil61:INTERRUP.A 4129-4132) say bits 3-15 unused, so this is a differs on row 3, not an extra
+int10	ibm-pc:call:0x10/0x1C/0x00	agrees dosbox-x 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 776)
+int10	ibm-pc:call:0x10/0x1C/0x00	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 773-777)
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4105 elsewhere	ok	closure recorded as 4105 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4115 elsewhere	ok	closure recorded as 4115 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4111-4112 elsewhere	ok	closure recorded as 4111-4112 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4113-4114 elsewhere	ok	closure recorded as 4113-4114 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4107-4108 elsewhere	ok	closure recorded as 4107-4108 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x00	closed rbil61:INTERRUP.A 4117-4125 elsewhere	ok	closure recorded as 4117-4125 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	row 0	ok	matches its quoted lines (rbil61:INTERRUP.A 4106)
+int10	ibm-pc:call:0x10/0x1C/0x01	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 4111-4112)
+int10	ibm-pc:call:0x10/0x1C/0x01	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 4116)
+int10	ibm-pc:call:0x10/0x1C/0x01	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 770)
+int10	ibm-pc:call:0x10/0x1C/0x01	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 781-782)
+int10	ibm-pc:call:0x10/0x1C/0x01	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1C/0x01	unfollowed dosbox-x 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 781)
+int10	ibm-pc:call:0x10/0x1C/0x01	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 781-782)
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4105 elsewhere	ok	closure recorded as 4105 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4115 elsewhere	ok	closure recorded as 4115 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4109-4110 elsewhere	ok	closure recorded as 4109-4110 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4113-4114 elsewhere	ok	closure recorded as 4113-4114 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4107-4108 elsewhere	ok	closure recorded as 4107-4108 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x01	closed rbil61:INTERRUP.A 4117-4125 elsewhere	ok	closure recorded as 4117-4125 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	row 0	ok	matches its quoted lines (rbil61:INTERRUP.A 4106)
+int10	ibm-pc:call:0x10/0x1C/0x02	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 4113-4114)
+int10	ibm-pc:call:0x10/0x1C/0x02	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 4116)
+int10	ibm-pc:call:0x10/0x1C/0x02	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 770)
+int10	ibm-pc:call:0x10/0x1C/0x02	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 785-786)
+int10	ibm-pc:call:0x10/0x1C/0x02	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1C/0x02	unfollowed dosbox-x 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 785)
+int10	ibm-pc:call:0x10/0x1C/0x02	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 785-786)
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4105 elsewhere	ok	closure recorded as 4105 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4115 elsewhere	ok	closure recorded as 4115 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4109-4110 elsewhere	ok	closure recorded as 4109-4110 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4111-4112 elsewhere	ok	closure recorded as 4111-4112 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4107-4108 elsewhere	ok	closure recorded as 4107-4108 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1C/0x02	closed rbil61:INTERRUP.A 4117-4125 elsewhere	ok	closure recorded as 4117-4125 elsewhere over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1B	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 3951)
+int10	ibm-pc:call:0x10/0x1B	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 3953-3955)
+int10	ibm-pc:call:0x10/0x1B	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 3956-3957)
+int10	ibm-pc:call:0x10/0x1B	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 3963-3966)
+int10	ibm-pc:call:0x10/0x1B	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 3967-3969)
+int10	ibm-pc:call:0x10/0x1B	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 3970-3977)
+int10	ibm-pc:call:0x10/0x1B	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 3978-3984)
+int10	ibm-pc:call:0x10/0x1B	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 3985-3989)
+int10	ibm-pc:call:0x10/0x1B	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 3989-3990)
+int10	ibm-pc:call:0x10/0x1B	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 3992-3998)
+int10	ibm-pc:call:0x10/0x1B	row 12	ok	matches its quoted lines (rbil61:INTERRUP.A 3999-4001)
+int10	ibm-pc:call:0x10/0x1B	row 10B	ok	matches its quoted lines (rbil61:INTERRUP.A 3991)
+int10	ibm-pc:call:0x10/0x1B	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x1B	row 13	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 757)
+int10	ibm-pc:call:0x10/0x1B	row 14	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 763-766)
+int10	ibm-pc:call:0x10/0x1B	row 15	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 176-178)
+int10	ibm-pc:call:0x10/0x1B	row 16	vs	doc row 11 asserts the video memory byte (rbil61:INTERRUP.A 3997-3998); a constant 03h departs from it, so the class is differs on row 11
+int10	ibm-pc:call:0x10/0x1B	row 17	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 143-154)
+int10	ibm-pc:call:0x10/0x1B	row 18	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 135-140)
+int10	ibm-pc:call:0x10/0x1B	row 19	vs	doc row 5 asserts offset 00h holds the static table pointer (rbil61:INTERRUP.A 3965); the note restates that fact, so it is no extra
+int10	ibm-pc:call:0x10/0x1B	row 20	vs	doc rows 2 and 3 assert BX=0000h fills the buffer and AL=1Bh (rbil61:INTERRUP.A 3953-3957); the note restates them
+int10	ibm-pc:call:0x10/0x1B	row 17B	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 155-157)
+int10	ibm-pc:call:0x10/0x1B	row 17C	ok	matches its quoted lines (dosbox-x:src/ints/int10_misc.cpp 142)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 10B	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	unfollowed dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 760)
+int10	ibm-pc:call:0x10/0x1B	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x1B	closed rbil61:INTERRUP.A 3950 key	ok	closure recorded as 3950 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1B	closed rbil61:INTERRUP.A 3952 key	ok	closure recorded as 3952 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1B	closed rbil61:INTERRUP.A 3961 see-also	ok	closure recorded as 3961 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x1B	closed rbil61:INTERRUP.A 3958-3960 version	ok	closure recorded as 3958-3960 version over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x50	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x50	row 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 993)
+int10	ibm-pc:call:0x10/0x50	row 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1764)
+int10	ibm-pc:call:0x10/0x50	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1005-1008)
+int10	ibm-pc:call:0x10/0x50	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1772-1778)
+int10	ibm-pc:call:0x10/0x50	row 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1774-1778)
+int10	ibm-pc:call:0x10/0x50	row 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 995-999)
+int10	ibm-pc:call:0x10/0x50	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1000-1004)
+int10	ibm-pc:call:0x10/0x50	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x50/0x00	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x50/0x00	row 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 995-999)
+int10	ibm-pc:call:0x10/0x50/0x00	row 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1774-1775)
+int10	ibm-pc:call:0x10/0x50/0x00	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 997-998)
+int10	ibm-pc:call:0x10/0x50/0x00	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1777)
+int10	ibm-pc:call:0x10/0x50/0x00	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x50/0x01	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x50/0x01	row 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1000-1004)
+int10	ibm-pc:call:0x10/0x50/0x01	row 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1763-1766)
+int10	ibm-pc:call:0x10/0x50/0x01	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1764)
+int10	ibm-pc:call:0x10/0x50/0x01	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 1002-1003)
+int10	ibm-pc:call:0x10/0x50/0x01	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F	row 1	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 817)
+int10	ibm-pc:call:0x10/0x4F	row 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 810-811)
+int10	ibm-pc:call:0x10/0x4F	row 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 812-813)
+int10	ibm-pc:call:0x10/0x4F	row 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 814-815)
+int10	ibm-pc:call:0x10/0x4F	row 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 987-990)
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 818-821 parent	ok	closure recorded as 818-821 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 822-825 parent	ok	closure recorded as 822-825 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 826-831 parent	ok	closure recorded as 826-831 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 832-835 parent	ok	closure recorded as 832-835 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 836-859 parent	ok	closure recorded as 836-859 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 860-871 parent	ok	closure recorded as 860-871 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 872-875 parent	ok	closure recorded as 872-875 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 876-893 parent	ok	closure recorded as 876-893 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 894-933 parent	ok	closure recorded as 894-933 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 934-950 parent	ok	closure recorded as 934-950 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F	closed dosbox-x:src/ints/int10.cpp 951-985 parent	ok	closure recorded as 951-985 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5031)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5033)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5034)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5035-5038)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5039-5041)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5042-5043)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 5047-5052)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 5053-5059)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 5060-5070)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 5072-5079)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 5080-5082)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 12	ok	matches its quoted lines (rbil61:INTERRUP.A 5083-5088)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 9B	ok	matches its quoted lines (rbil61:INTERRUP.A 5071)
+int10	ibm-pc:call:0x10/0x4F/0x00	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x00	row 13	vs	doc rows 3 and 4 assert AL=4Fh and AH status (rbil61:INTERRUP.A 5034-5038); the note restates them as the routine return
+int10	ibm-pc:call:0x10/0x4F/0x00	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 819)
+int10	ibm-pc:call:0x10/0x4F/0x00	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 9B	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	unfollowed dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 820)
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed rbil61:INTERRUP.A 5030 key	ok	closure recorded as 5030 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x00	closed rbil61:INTERRUP.A 5032 key	ok	closure recorded as 5032 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x00	closed rbil61:INTERRUP.A 5044 see-also	ok	closure recorded as 5044 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x00	closed rbil61:INTERRUP.A 5045 key	ok	closure recorded as 5045 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x00	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5107)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5109-5110)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5111)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5112-5115)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5116)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5119-5127)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 5129-5137)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 7B	ok	matches its quoted lines (rbil61:INTERRUP.A 5138-5140)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 5141-5146)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 8B	ok	matches its quoted lines (rbil61:INTERRUP.A 5147-5151)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 5152-5163)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 5164-5171)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 10B	ok	matches its quoted lines (rbil61:INTERRUP.A 5172-5181)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 5182-5184)
+int10	ibm-pc:call:0x10/0x4F/0x01	row 12	vs	row 6's sentence names bits 15, 14 and 8-0 only; bit 11 is not in it, so the differs shows no difference from the row text (the mode bits are at rbil61:INTERRUP.A 5119-5127)
+int10	ibm-pc:call:0x10/0x4F/0x01	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x01	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 823)
+int10	ibm-pc:call:0x10/0x4F/0x01	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 7B	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 8B	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 10B	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 824)
+int10	ibm-pc:call:0x10/0x4F/0x01	unfollowed dosbox-x 2	unfollowed-no	line 824 hands reg_cx and es:di to the call, which is the whole row; the same hand-off is agrees in 0x10/0x4F/0x00 row 2 and 0x10/0x4F/0x04 row 3
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x01	closed rbil61:INTERRUP.A 5106 key	ok	closure recorded as 5106 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x01	closed rbil61:INTERRUP.A 5108 key	ok	closure recorded as 5108 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x01	closed rbil61:INTERRUP.A 5117 see-also	ok	closure recorded as 5117 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x02	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5231)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5232-5233)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5234-5235)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5236)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5237-5239)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5241-5243)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 5240-5241)
+int10	ibm-pc:call:0x10/0x4F/0x02	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 826-831)
+int10	ibm-pc:call:0x10/0x4F/0x02	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 826-830)
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 828)
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 829)
+int10	ibm-pc:call:0x10/0x4F/0x02	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 829)
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x02	closed rbil61:INTERRUP.A 5230 key	ok	closure recorded as 5230 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x02	closed rbil61:INTERRUP.A 5244 see-also	ok	closure recorded as 5244 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x03	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5338)
+int10	ibm-pc:call:0x10/0x4F/0x03	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5340)
+int10	ibm-pc:call:0x10/0x4F/0x03	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5341-5347)
+int10	ibm-pc:call:0x10/0x4F/0x03	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5342-5346)
+int10	ibm-pc:call:0x10/0x4F/0x03	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x03	row 5	vs	doc row 4 asserts BX is the video mode with bits 13-15 (rbil61:INTERRUP.A 5343-5346), and the emulator returns the last mode masked with 0x7fff (dosbox-x:src/ints/int10_vesa.cpp 562-567), so this is a differs on row 4
+int10	ibm-pc:call:0x10/0x4F/0x03	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 833)
+int10	ibm-pc:call:0x10/0x4F/0x03	unfollowed dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 834)
+int10	ibm-pc:call:0x10/0x4F/0x03	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 834)
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x03	closed rbil61:INTERRUP.A 5337 key	ok	closure recorded as 5337 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x03	closed rbil61:INTERRUP.A 5339 key	ok	closure recorded as 5339 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x03	closed rbil61:INTERRUP.A 5348 see-also	ok	closure recorded as 5348 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x04	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5350)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5352-5358)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5359)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5360)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5361-5363)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5366-5371)
+int10	ibm-pc:call:0x10/0x4F/0x04	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x04	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 855-859)
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 837)
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 842-844)
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 838-846)
+int10	ibm-pc:call:0x10/0x4F/0x04	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 840)
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x04	closed rbil61:INTERRUP.A 5349 key	ok	closure recorded as 5349 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x04	closed rbil61:INTERRUP.A 5351 key	ok	closure recorded as 5351 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x04	closed rbil61:INTERRUP.A 5364 see-also	ok	closure recorded as 5364 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x04	closed rbil61:INTERRUP.A 5372 see-also	ok	closure recorded as 5372 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x05	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5374)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5376-5380)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5381-5383)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5386)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5387-5389)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5390-5392)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 5384-5385)
+int10	ibm-pc:call:0x10/0x4F/0x05	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 861-870)
+int10	ibm-pc:call:0x10/0x4F/0x05	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 860-871)
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 862)
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 863)
+int10	ibm-pc:call:0x10/0x4F/0x05	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 862)
+int10	ibm-pc:call:0x10/0x4F/0x05	unfollowed dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 862)
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x05	closed rbil61:INTERRUP.A 5373 key	ok	closure recorded as 5373 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x05	closed rbil61:INTERRUP.A 5375 key	ok	closure recorded as 5375 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x05	closed rbil61:INTERRUP.A 5393-5394 version	ok	closure recorded as 5393-5394 version over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x05	closed rbil61:INTERRUP.A 5395 see-also	ok	closure recorded as 5395 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5397)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5399-5402)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5399-5402)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5403-5406)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5407-5409)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5410-5414)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 5417-5420)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 8	ok	matches its quoted lines (rbil61:INTERRUP.A 5421-5427)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 9	ok	matches its quoted lines (rbil61:INTERRUP.A 5428-5432)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 5435-5445)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 11	ok	matches its quoted lines (rbil61:INTERRUP.A 5438-5443)
+int10	ibm-pc:call:0x10/0x4F/0x06	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x06	row 12	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 872-875)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 3	unfollowed-no	line 874 hands reg_cx to the routine, the same hand-off closed agrees for 0x10/0x4F/0x04 row 3
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	unfollowed dosbox-x 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 874)
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5396 key	ok	closure recorded as 5396 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5398 key	ok	closure recorded as 5398 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5415 see-also	ok	closure recorded as 5415 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5416 key	ok	closure recorded as 5416 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5433 see-also	ok	closure recorded as 5433 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5434 key	ok	closure recorded as 5434 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x06	closed rbil61:INTERRUP.A 5446 see-also	ok	closure recorded as 5446 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x07	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5448)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5450-5454)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5452-5453)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5454-5458)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5459)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5460-5462)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 5463-5464)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 10	ok	matches its quoted lines (rbil61:INTERRUP.A 5465-5466)
+int10	ibm-pc:call:0x10/0x4F/0x07	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 888-893)
+int10	ibm-pc:call:0x10/0x4F/0x07	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 877-887)
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 880)
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 877-882)
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 881)
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 885-886)
+int10	ibm-pc:call:0x10/0x4F/0x07	agrees dosbox-x 6	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 881)
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x07	closed rbil61:INTERRUP.A 5447 key	ok	closure recorded as 5447 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x07	closed rbil61:INTERRUP.A 5449 key	ok	closure recorded as 5449 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x07	closed rbil61:INTERRUP.A 5467 see-also	ok	closure recorded as 5467 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x08	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5500)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5502-5505)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5504)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5509)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5506)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5507-5510)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 896-907)
+int10	ibm-pc:call:0x10/0x4F/0x08	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 897)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 895)
+int10	ibm-pc:call:0x10/0x4F/0x08	row 10	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 905-911)
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 907)
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 2	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 896-907)
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 900-903)
+int10	ibm-pc:call:0x10/0x4F/0x08	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 906)
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x08	closed rbil61:INTERRUP.A 5499 key	ok	closure recorded as 5499 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x08	closed rbil61:INTERRUP.A 5501 key	ok	closure recorded as 5501 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x09	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5512)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5514-5519)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5520-5522)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5523)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5524-5526)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5529-5534)
+int10	ibm-pc:call:0x10/0x4F/0x09	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 7	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 934-940)
+int10	ibm-pc:call:0x10/0x4F/0x09	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 935-944)
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 939)
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 938)
+int10	ibm-pc:call:0x10/0x4F/0x09	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 938)
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x09	closed rbil61:INTERRUP.A 5511 key	ok	closure recorded as 5511 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x09	closed rbil61:INTERRUP.A 5513 key	ok	closure recorded as 5513 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x09	closed rbil61:INTERRUP.A 5527 see-also	ok	closure recorded as 5527 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 1	ok	matches its quoted lines (rbil61:INTERRUP.A 5536)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 2	ok	matches its quoted lines (rbil61:INTERRUP.A 5538)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 3	ok	matches its quoted lines (rbil61:INTERRUP.A 5539)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 4	ok	matches its quoted lines (rbil61:INTERRUP.A 5540-5544)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 5	ok	matches its quoted lines (rbil61:INTERRUP.A 5542-5543)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 6	ok	matches its quoted lines (rbil61:INTERRUP.A 5547-5557)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 7	ok	matches its quoted lines (rbil61:INTERRUP.A 5559-5569)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row P	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 74)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 8	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 963-971)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 9	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 952-954)
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 10	vs	doc row 5 asserts ES:DI/CX for BL=00h (rbil61:INTERRUP.A 5538-5543) and row 5 is already agreed; the note restates it
+int10	ibm-pc:call:0x10/0x4F/0x0A	row 11	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 981-985)
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 3	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 961)
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 4	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 953)
+int10	ibm-pc:call:0x10/0x4F/0x0A	agrees dosbox-x 5	ok	matches its quoted lines (dosbox-x:src/ints/int10.cpp 958-961)
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 64-73 preamble	ok	closure recorded as 64-73 preamble over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 810-815 parent	ok	closure recorded as 810-815 parent over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 236-238 build	ok	closure recorded as 236-238 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 245-247 build	ok	closure recorded as 245-247 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 325-334 build	ok	closure recorded as 325-334 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 338-344 build	ok	closure recorded as 338-344 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 668-696 build	ok	closure recorded as 668-696 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 710 build	ok	closure recorded as 710 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 712 build	ok	closure recorded as 712 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 795 build	ok	closure recorded as 795 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed dosbox-x:src/ints/int10.cpp 797 build	ok	closure recorded as 797 build over dosbox-x:src/ints/int10.cpp
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed rbil61:INTERRUP.A 5535 key	ok	closure recorded as 5535 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed rbil61:INTERRUP.A 5537 key	ok	closure recorded as 5537 key over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed rbil61:INTERRUP.A 5545 see-also	ok	closure recorded as 5545 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x4F/0x0A	closed rbil61:INTERRUP.A 5570 see-also	ok	closure recorded as 5570 see-also over rbil61:INTERRUP.A
+int10	ibm-pc:call:0x10/0x12/0x00	entry	unreadable	no entry with this id in int10.json or review-int10.txt; its AL subfunction rows are now inside 0x10/0x12's parent closure to 0x10/0x12/BL=0x30, read there
+int10	ibm-pc:call:0x10/0x12/0x01	entry	unreadable	no entry with this id in int10.json or review-int10.txt; its AL subfunction rows are now inside 0x10/0x12's parent closure to 0x10/0x12/BL=0x30, read there
+int10	ibm-pc:call:0x10/0x12/0x02	entry	unreadable	no entry with this id in int10.json or review-int10.txt; its AL subfunction rows are now inside 0x10/0x12's parent closure to 0x10/0x12/BL=0x30, read there

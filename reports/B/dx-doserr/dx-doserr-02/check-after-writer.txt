@@ -1,0 +1,2 @@
+dos-errors rc=0 TOTAL entries 195, items 488, open 0, faults 0
+writer-check rc=0

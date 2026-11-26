@@ -1,0 +1,2 @@
+x1010-registers rc=0 TOTAL entries 11, items 39, open 0, faults 0
+writer-check rc=0

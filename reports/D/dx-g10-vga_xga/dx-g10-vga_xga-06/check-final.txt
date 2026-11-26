@@ -1,0 +1,3 @@
+vga_xga rc=0 TOTAL entries 105, items 3730, open 0, faults 0
+final-check rc=0
+all entries written

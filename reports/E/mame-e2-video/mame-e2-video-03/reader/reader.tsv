@@ -1,0 +1,122 @@
+tms9928a	tms9928a:register:0x00:write	1	ok	564: "contains two VDP option control bits. All other bits are reserved for future use and must be Os".
+tms9928a	tms9928a:register:0x00:write	2	ok	565: "BIT6 M3 (mode bit 3)".
+tms9928a	tms9928a:register:0x00:write	3	ok	566-568: bit 7, "0 disables external VDP input", "1 enables external VDP input".
+tms9928a	tms9928a:register:0x00:write	4	ok	570-571: A-Y and B-Y reach the sync level only when all planes in front of the pixel are transparent.
+tms9928a	tms9928a:register:0x00:write	5	ok	599-600: the figure header "MSB LSB" and the row "0 o f) 0 0 0 M3 EV".
+tms9928a	tms9928a:register:0x00:write	101	over	the masking is line 251 "val &= Mask[reg]" and the array's name line 240, neither quoted; 241 alone is a brace list of numbers (true around: mame:src/devices/video/tms9928a.cpp:240-241, 251).
+tms9928a	tms9928a:register:0x00:write	102	ok	222-226 is the whole update_backdrop body, 225 reads the bit and sets pen 0 with alpha 0; 17-18 holds the external-input TODO.
+tms9928a	tms9928a:register:0x00:write	103	ok	260-269 take 0x80 of register 3 and 0x04 of register 4 under M3 and call update_table_masks, whose body 231-234 rebuilds both masks from registers 3 and 4.
+tms9928a	tms9928a:register:0x00:write	104	over	242-247 hold the eight names; "four of which the document does not list" is in no cited line, and this entry's region only points to Section 2.3.2 (true around: datasheet:TMS9918.raw.txt:584-589).
+tms9928a	tms9928a:register:0x00:write	105	ok	43 and 46 are 0; 254 is guarded by TRACE_REG and 274 by TRACE_MODE.
+tms9928a	tms9928a:register:0x00:write	106	ok	271 uses m_Regs[0] & 2 for the mode bit and 241 keeps only 0x01 and 0x02 of the register, so 0x02 is the document's BIT 6.
+tms9928a	tms9928a:register:0x00:write	agrees mame 1	ok	240-241 mask 0x03 and 251-253 apply and store it: two bits kept, every other bit written 0.
+tms9928a	tms9928a:register:0x00:write	agrees mame 2	ok	271 puts register 0's bit 0x02 into m_mode, which is the documented M3.
+tms9928a	tms9928a:register:0x00:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x00:write	closed datasheet:TMS9918.raw.txt 563	ok	key: the "Register 0" heading of the section.
+tms9928a	tms9928a:register:0x01:write	1	ok	554: "clears VDP registers 0 and 1", in the reset paragraph whose subject 552-553 names.
+tms9928a	tms9928a:register:0x01:write	2	ok	554-555: the display is blanked since the BLANK bit of register 1 becomes 0.
+tms9928a	tms9928a:register:0x01:write	3	ok	572: "contains 8 VDP option control bits".
+tms9928a	tms9928a:register:0x01:write	4	ok	573-575: 0 selects 4027, 1 selects 4108/4116.
+tms9928a	tms9928a:register:0x01:write	5	ok	576-577 and 579: 0 blanks the active display area, which shows border colour only.
+tms9928a	tms9928a:register:0x01:write	6	ok	578: "1 enables the active display".
+tms9928a	tms9928a:register:0x01:write	7	ok	580-582: 0 disables the VDP interrupt, 1 enables it.
+tms9928a	tms9928a:register:0x01:write	8	ok	583: "BIT 3,4 M1, M2 (mode bits 1 and 2)".
+tms9928a	tms9928a:register:0x01:write	9	ok	584-589: the table gives 000 Graphics I, 001 Graphics II (587's "0 9 1" is OCR for 0 0 1), 010 Multicolor, 100 Text.
+tms9928a	tms9928a:register:0x01:write	10	ok	590: "BIT 5 Reserved".
+tms9928a	tms9928a:register:0x01:write	11	ok	590-592: Size 0 is 8 x 8, Size 1 is 16 x 16.
+tms9928a	tms9928a:register:0x01:write	12	ok	593-595: MAGO is 1X, MAG1 is 2X.
+tms9928a	tms9928a:register:0x01:write	13	ok	601: the row reads 4/16K, BLANK, IE, M1, M2, 0, size and MAG.
+tms9928a	tms9928a:register:0x01:write	101	ok	276-280 is the whole case 1 body, check_interrupt and the mode recomputation; no line of it reads the 4/16K bit.
+tms9928a	tms9928a:register:0x01:write	102	over	543-546 give only the masks 0x50 and 0x40; that 0x40 is BLANK is at 368 and that 0x10 is M1 at 271 with 242-247, none cited (true around: mame:src/devices/video/tms9928a.cpp:368, 271).
+tms9928a	tms9928a:register:0x01:write	103	ok	768-773 clear every m_Regs element and m_StatusReg, which is more than registers 0 and 1.
+tms9928a	tms9928a:register:0x01:write	104	over	"0x80 is BIT 0" is in no cited line; 368, 211 and 550-551 give 0x40, 0x20, 0x02 and 0x01, and only 241's 0xfb keeps 0x80 while clearing 0x04 (true around: mame:src/devices/video/tms9928a.cpp:241).
+tms9928a	tms9928a:register:0x01:write	agrees mame 1	ok	768-769 clear all registers, 0 and 1 included; the more is note 103.
+tms9928a	tms9928a:register:0x01:write	agrees mame 2	ok	768-769 zero register 1 and 368-372 fill the line with the backdrop while its 0x40 bit is clear.
+tms9928a	tms9928a:register:0x01:write	agrees mame 3	ok	240-241 mask 0xfb and 251-253 store it, so the register is written masked.
+tms9928a	tms9928a:register:0x01:write	agrees mame 5	ok	368-372: with 0x40 clear the whole line is the backdrop pen.
+tms9928a	tms9928a:register:0x01:write	agrees mame 7	ok	208-217: the interrupt line is set from F and register 1's 0x20 bit.
+tms9928a	tms9928a:register:0x01:write	agrees mame 8	ok	278 takes 0x10 and 0x08 of register 1 into m_mode.
+tms9928a	tms9928a:register:0x01:write	agrees mame 9	ok	278 builds the mode index and 242-247 name the four documented modes.
+tms9928a	tms9928a:register:0x01:write	agrees mame 11	ok	550: 0x02 selects 16 over 8.
+tms9928a	tms9928a:register:0x01:write	agrees mame 12	ok	551-552: 0x01 doubles the sprite height.
+tms9928a	tms9928a:register:0x01:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x01:write	closed mame:src/devices/video/tms9928a.cpp 543-549	ok	structure: the sprites-disabled branch and its else.
+tms9928a	tms9928a:register:0x01:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x01:write	closed mame:src/devices/video/tms9928a.cpp 279	ok	dead: TRACE_MODE is 0 at 46.
+tms9928a	tms9928a:register:0x01:write	closed datasheet:TMS9918.raw.txt 556	ok	see-also: the VRAM is not refreshed while RESET is active.
+tms9928a	tms9928a:register:0x01:write	closed datasheet:TMS9918.raw.txt 551-553	ok	electrical: the RESET input's hold time and clock synchronisation.
+tms9928a	tms9928a:register:0x02:write	1	ok	633-635: the upper 4 bits of the 14-bit Name Table addresses, "(Register 2} *400(hex)".
+tms9928a	tms9928a:register:0x02:write	2	ok	633: "The range of its contents is fram 0 to 15".
+tms9928a	tms9928a:register:0x02:write	3	ok	603: four leading fields and then the name table base field.
+tms9928a	tms9928a:register:0x02:write	agrees mame 1	ok	282 m_nametbl = val * 1024 and 241's 0x0f keep the base in the register's range.
+tms9928a	tms9928a:register:0x02:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x02:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x02:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x03:write	1	ok	636-639: the upper 8 bits of the 14-bit Color Table addresses, "(Register 3) *40(hex)".
+tms9928a	tms9928a:register:0x03:write	2	ok	637: "The range of its contents is from 0 to 255".
+tms9928a	tms9928a:register:0x03:write	3	ok	285-287: m_Regs[0] & 2 then val & 0x80 times 64.
+tms9928a	tms9928a:register:0x03:write	agrees mame 1	ok	292 val * 64 and 241's 0xff; the M3 branch of 285-289 is note 3.
+tms9928a	tms9928a:register:0x03:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x03:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x03:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x03:write	closed datasheet:TMS9918.raw.txt 606	ok	layout: the figure's "COLOR TABLE BASE ADDRESS" label.
+tms9928a	tms9928a:register:0x04:write	1	ok	641-643: 0 through 7, the upper 3 bits of the 14-bit Generator addresses, "(Register 4) *800(hex)".
+tms9928a	tms9928a:register:0x04:write	2	ok	641-642: "range of its contents is 0" / "through 7".
+tms9928a	tms9928a:register:0x04:write	3	ok	296-298: m_Regs[0] & 2 then val & 4 times 2048.
+tms9928a	tms9928a:register:0x04:write	agrees mame 1	ok	303 val * 2048 and 241's 0x07; the M3 branch of 296-300 is note 3.
+tms9928a	tms9928a:register:0x04:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x04:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x04:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x04:write	closed datasheet:TMS9918.raw.txt 608-609	ok	layout: the figure's pattern generator base label.
+tms9928a	tms9928a:register:0x05:write	1	ok	645-647: from 0 through 127, the upper 7 bits, "(Register 5) *80(hex)".
+tms9928a	tms9928a:register:0x05:write	2	ok	645-646: "from 0 through" / "127".
+tms9928a	tms9928a:register:0x05:write	agrees mame 1	ok	307 val * 128 and 241's 0x7f keep the base in range.
+tms9928a	tms9928a:register:0x05:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x05:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x05:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x05:write	closed datasheet:TMS9918.raw.txt 611	ok	layout: the figure's sprite attribute table base label.
+tms9928a	tms9928a:register:0x06:write	1	ok	649-651: 0 through 7, the upper 3 bits, "(Register 6) *800(hex)".
+tms9928a	tms9928a:register:0x06:write	2	ok	649: "The range of its contents is 0 through 7".
+tms9928a	tms9928a:register:0x06:write	agrees mame 1	ok	310 val * 2048 and 241's 0x07 keep the base in range.
+tms9928a	tms9928a:register:0x06:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x06:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x06:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x06:write	closed datasheet:TMS9918.raw.txt 613-616	ok	layout: the figure's sprite pattern generator base label.
+tms9928a	tms9928a:register:0x07:write	1	ok	652-654: the upper 4 bits are colour 1 in the Text mode, the lower 4 colour 0 and the backdrop in all modes.
+tms9928a	tms9928a:register:0x07:write	2	ok	619: two "TEXT COLOR" fields with "G/BACKDROP COLOR" under them.
+tms9928a	tms9928a:register:0x07:write	agrees mame 1	ok	363 BackColour from the low nibble, 416-417 the text foreground from the high nibble and the background from BackColour, 241's 0xff.
+tms9928a	tms9928a:register:0x07:write	closed mame:src/devices/video/tms9928a.cpp 256	ok	key: the switch on the register number.
+tms9928a	tms9928a:register:0x07:write	closed mame:src/devices/video/tms9928a.cpp 242	ok	parent: owner tms9928a:register:0x00:write holds 242-247 as its mode-name row.
+tms9928a	tms9928a:register:0x07:write	closed mame:src/devices/video/tms9928a.cpp 254	ok	dead: TRACE_REG is 0 at 43.
+tms9928a	tms9928a:register:0x07:write	closed mame:src/devices/video/tms9928a.cpp 312-315	ok	structure: the whole case 7 body, the nibble test and update_backdrop.
+tms9928a	tms9928a:register:0x07:write	closed mame:src/devices/video/tms9928a.cpp 221-226	ok	structure: the whole update_backdrop body.
+tms9928a	tms9928a:register:0x00:read	1	ok	835-836: a single 8-bit register the CPU accesses, holding the interrupt, coincidence and fifth sprite flags and the number.
+tms9928a	tms9928a:register:0x00:read	2	ok	622: "F 5S c FIFTH SPRITE NUMBER".
+tms9928a	tms9928a:register:0x00:read	3	ok	838: "may be read at any time to test the F, C, and 5S status bits".
+tms9928a	tms9928a:register:0x00:read	4	ok	842: F is set at the end of the last line of the active display.
+tms9928a	tms9928a:register:0x00:read	5	ok	842-843: reset to 0 after a read or an external reset.
+tms9928a	tms9928a:register:0x00:read	6	ok	838-839: a read clears F and an asynchronous read resets the frame flag and misses it.
+tms9928a	tms9928a:register:0x00:read	7	ok	840: "should be read only when the VDP interrupt is pending".
+tms9928a	tms9928a:register:0x00:read	8	ok	845-846: read frame by frame to clear the interrupt and receive the next frame's.
+tms9928a	tms9928a:register:0x00:read	9	ok	843-844: with IE 1 the INT output is active low while F is 1.
+tms9928a	tms9928a:register:0x00:read	10	over	"which means one overlapping pixel" is line 849, outside the quote 847-848 (true around: datasheet:TMS9918.raw.txt:848-849).
+tms9928a	tms9928a:register:0x00:read	11	ok	849-850: transparent and partly or completely off-screen sprites count, those past the terminator do not.
+tms9928a	tms9928a:register:0x00:read	12	ok	850-851: cleared to 0 after a read or an external reset.
+tms9928a	tms9928a:register:0x00:read	13	ok	851-852: read on powerup to reset the coincidence flag.
+tms9928a	tms9928a:register:0x00:read	14	ok	853-855: every 1/60th of a second for the TMS9918A and TMS9928A, 1/50th for the TMS9929A.
+tms9928a	tms9928a:register:0x00:read	15	ok	859-860: five or more sprites on a line (lines 0 to 192) with the frame flag 0.
+tms9928a	tms9928a:register:0x00:read	16	ok	860-861: cleared to 0 after a read or an external reset.
+tms9928a	tms9928a:register:0x00:read	17	ok	861-862: the number goes into the lower 5 bits when 5S is set and is valid while it is 1.
+tms9928a	tms9928a:register:0x00:read	18	ok	862: "will not cause an interrupt".
+tms9928a	tms9928a:register:0x00:read	19	ok	855-857: moves of more than one pixel between checks let sprites overlap or pass over one another unseen.
+tms9928a	tms9928a:register:0x00:read	101	ok	613-617: the collision test runs only for indices inside 32 and 32 + 256, the 256-pixel active area.
+tms9928a	tms9928a:register:0x00:read	agrees mame 4	ok	375-378 set bit 0x80 of the status at y == 193, in the vblank block.
+tms9928a	tms9928a:register:0x00:read	agrees mame 5	ok	195-206 replace the status with m_FifthSprite on a read (F cleared), 771 clears it on reset, 561 shows m_FifthSprite is the sprite index.
+tms9928a	tms9928a:register:0x00:read	agrees mame 6	ok	195-206: every read drops the status to the fifth sprite number, F included.
+tms9928a	tms9928a:register:0x00:read	agrees mame 9	ok	208-218: the line follows F and register 1's 0x20 bit, and 216 drives it.
+tms9928a	tms9928a:register:0x00:read	agrees mame 10	ok	613-617 set bit 0x20 when the pixel was already drawn by another sprite.
+tms9928a	tms9928a:register:0x00:read	agrees mame 12	ok	195-206 clear the status to the fifth sprite number (C included), 771 zeroes it, 561 bounds the value below 0x20.
+tms9928a	tms9928a:register:0x00:read	agrees mame 15	ok	584-587 record the fifth sprite met and 641-645 set 0x40 when it was met with F clear.
+tms9928a	tms9928a:register:0x00:read	agrees mame 16	ok	195-206 and 771 and 561 leave a value below 0x40 in the status after a read or a reset.
+tms9928a	tms9928a:register:0x00:read	agrees mame 17	ok	561 computes the sprite index and 643 stores it in the low 5 bits under (status & 0xe0).
+tms9928a	tms9928a:register:0x00:read	agrees mame 18	ok	641-645 set 0x40 with no call to check_interrupt or to the interrupt callback in the block.

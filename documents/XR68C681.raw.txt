@@ -1,0 +1,3615 @@
+fe EXAR
+XR68C681
+CMOS Dual Channel
+UART (DUART)
+A 4 4 a a a a
+FEATURES
+e Two Full Duplex, Independent Channels
+e Asynchronous Receiver and Transmitter
+@ Quadruple-Buffered Receiver, Dual Buffered
+Transmitter
+e Programmable Stop Bits in 1/16 Bit Increments
+e Internal Bit Rate Generators with 23 Different Bit
+Rates
+e Independent Bit Rate Selection orEach Transmitter
+and Receiver (om 7
+e External Clock Capability “© ~Vey
+e@ Maximum Bit Rate: 1X Clock - ifs, ;
+16X Clock - 125Kb/s “Gy Vy
+© Normal, AUTOECHO, Local LOOP PBACIkos ve
+Remote LOOPBACK Modes Ye on
+e@ Multi-function 16 Bit Counter/Timer “/»
+e Interrupt Output with Eight Maskable Intent
+Conditions on
+September 1999-2
+e Interrupt Vector Output on Acknowledge
+@ 8 General Purpose Outputs
+e 6 General Purpose Inputs with Change of States
+Detectors on Inputs
+e On-chip Oscillator for Crystal
+@ Standby Mode to Reduce Operating Power
+e Compatible with the Motorola MC68681 and the
+Signetic SCC68692 Devices
+e Advanced CMOS Low Power Technology
+APPLICATIONS
+e Multimedia Systems
+Opn Serial to Parallel/Parallel to Serial Converter
+e DIE for Modem Communication Systems
+oA]
+GENERAL DESCRIPTION
+The EXAR Dual Universal Asynchronous Receiver and
+Transmitter (DUART) is a data communications device
+that provides two fully independent full duplex
+asynchronous communications channels in a single
+package. The DUART is designed for use_ in
+microprocessor based systems and may be used in a
+polled or interrupt driven environment.
+R XR68C681 dévice offers a single IC solution for the
+68000 familyofmicroprocessors
+The DUAR Tis fabricatedusing advanced two layer metal,
+with a high performance density EPI/CMOS 1.8 process
+to provide high performance and low power consumption,
+and is packaged.in/a 40 piheDIPOr a 44 pin PLCC.
+aie Mlle
+-.
+Was
+ORDERING INFORMATION
+©1999
+Pin Operating Pin Operating
+Part No. Package Temperature Part No. Package Temperature
+Range Range
+XR68C681 CJ 44 PLCC 0°C to +70°C XR68C681N 40 CDIP -40°C to +85°C
+XR68C681 J 44 PLCC -40°C to +85°C XR68C681CP 40 PDIP 0°C to +70°C
+XR68C681P 40 PDIP -40°C to +85°C
+TMXR68C681
+¥ EXAR
+TXDA RXDA TXDB RXDB IPO - IP5 OPO - OP7
+t t fh ‘
+TSR | | RSR TSR | | RSR IPR OPR
+Change of Output Port
+State Detectors utput Fo
+THR RHR THR RHR Function Select
+Logic
+IPCR
+Mode Registers | Mode Registers
+.
+OPCR
+yn 2 ACR
+Status Register _ || Status Register
+Channel A of Channel B Input Port Output Port
+OY | Foy
+¢ Cs
+2. C. Internal Data Bus
+NAT At eA Walt VT \
+Operation Control“ #_s Olnterrupt Control Timing
+« rd. “Our &, CSRA CSRB
+Dat CRA CRB ‘— —a
+ata Whe rey Bit Rate
+Bus [A li | - Generator
+Buffer ~&
+Command Decoder we Cy e Y, Counter/Timer
+y 4
+Address Decoder ISR_ A, © Y - YU, Oscillator
+DO-D7 A1-A4 RW CS. DTACK RESET [ACK INTR Oa “QO X1NKes x2
+Overbar indicates Non-compliant MIL-STD-883 Product. Y
+Figure 1. Block Diagram of the XR68C681 DUART Device
+yirv2i0 ff Ff Ff f Sf f/f f/f / 77,ie EXAR
+PIN CONFIGURATION
+XR68C681
+< YL —
+oraomr-o sys 0S o AiLi]e¢ | 40} voc
+toeaqa2ez23532 04'- & IP3 [2 _ 30] IP4
+[lel lelel FIRS aa Fs ae] IPs
+O \ IP1 La | [37] IACK
+A3 [5 | | 36] IP2
+mata 39] cs vers XR68C681 Eales
+IPoL8 [38] RESET IPO [_7z | [34] RESET
+RW Lg [37] X2 RIWNL 8 | 33] X2
+DTALK [40 36] X1/CLK DTACKNL 2 | [32] X1/CLK
+RXDB 35] RXDA RXDB L110 | [31] RXDA
+NC G2 XR68C681CJ 34] NC TXDB Lt 20] TXDA
+TXDB [73 [33] TXDA opt [2 —
+a OP3 [43 | [28] OP2
+OP1 [32] OPO OP5 [i] | 27] OP4
+ops [5 » [31] OP2 op7 Ls] [26] OP6
+OPS L16 , [30] op4 D1 Die, 25] DO
+op7 G7 % © a OP6 b3 Lz! P24] D2
+Q 9002 2 fo 94.40
+44 Pir ey Y -/ 40 Pin PDIP, CDIP
+D : 2 (0.600”)
+4, 6 %
+PIN DESCRIPTION YY. 4 “OG
+Pin Number | PinNumber | Symbol | Type D&ecriptiow y, 4A,
+(44 pin PLCC) | (40 pin DIP) O %. . &
+—-. —-
+1 NC No Connéct.. a ‘%,
+WW,fr Le 4
+2 1 Al | LSB of Address)Input. This inpi inp,along with address inputs, A2 - A4
+are used to selectCertain registers within the DUART device during
+read and write eSwithCFS CP’ ”
+3 2 IP3 | Input Port 3. General pup peorneiara clock input for
+(TXCA) Channel A Transmitter ( qyy,
+4 3 A2 | Address Input. “@ Yy
+5 4 IP1 | Input Port 1. General purpose input. This input can be configured to
+(CTSB) be the Active-low Channel B Clear-to-Send Input (CTSB).
+6 5 A3 | Address Input.
+7 6 A4 | MSB of Address Input. This input, along with Address Inputs, A1 -
+As are used to select certain registers within the DUART device.
+3
+TOMXR68C681 4% EXAR
+PIN DESCRIPTION (CONT’D)
+Pin Number Pin Number Symbol Type |Description
+(44 pin PLCC) (40 pin DIP)
+8 7 IPO | Input Port 0. General purpose input. This input can also be
+(CTSA) configured to be the Active-low channel A Clear-to-Send Input
+(CTSA).
+9 8 R/W | Read/Write Input. If this input is high while CS is low, then the
+CPU is performing a READ cycle with the DUART. If this input
+is low, while CS is low, then the CPU is performing a WRITE
+cycle with the DUART.
+10 9 DTACK O Data Transfer Acknowledge. Three State, active low: The
+?» DUART asserts DTACK in order to inform the CPU that the
+present READ or WRITE operation is nearly complete. The
+O 68000 family of CPUs requires this signal from its peripheral
+49 4S devices, in order to quickly and properly complete a READ or
+WRITE cycle.
+y If the DUART asserts DTACK during a READ operation, it indi-
+MQ ; cates (to the CPU) that the requested data is on the data bus.
+€C If DTACK is asserted during an Interrupt Acknowledge cycle,
+ON
+the DUART is informing the CPU that the contents of the IVR
+(Interrupt Vector Register) are available on the data bus.
+ifthe DUART asserts the DIACK during a WRITE cycle, it is
+Y
+|
+) | informing the CPU that the data, on the data bus, has been
+(latched into the data bus buffer of the DUART device.
+. i ow 3
+Aye | Receiver Serial Data Input- Channel B. The least significant
+s 6 bit ofthe characteris received first. If an external receiver
+11 10 RXDB
+clockis specified, ye received datais sampled on the rising
+edge of this Clock. Ow)
+»’
+12 NC No Connect.“
+“A,
+13 11 TXDB O rransmitQeperih Bata Output -Channel B. The least signif-
+icant bit of the,channelis transmitted first. This outputis heldin
+the marking (high) state when the transmitter iis idle, disabled,
+or operating in thé local LOOPBACK niode. If an external clock
+is specified, the transmitted datasis shifted‘out of the TSR
+(Transmitter Shift Register) on mYfalling edge of this clock.
+14 12 OP1 O Output 1. A general purpose output.Oris output can also be
+(RTSB) configured as the active-low channel B Request-to-Send output
+(RTSB).
+15 13 OP3 O Output 3. A general purpose output. This output pin can also
+(TXCB) be configured to be the channel B Transmitter 1X Clock output
+(TXCB), the channel B Receiver 1X Clock output (RXCB), or as
+(RXCB) an active-low, open-drain Counter/Timer Ready Output
+C/T_RDY (C/T_RDY).
+16 14 OP5 O Output 5. A general purpose output. This output pin can also
+(RXRDY/ be configured to be the open-drain, active-low channel B
+RXRDY/FFULL output, active-low.
+FFULL _B)
+Firv20 ff Ff Ff f Sf f/f ff fy, TO)Mfe EXAR
+xz 4 4 a a a a
+PIN DESCRIPTION (CONT’D)
+AROSCGS'
+Pin Number Pin Number Symbol Type |Description
+(44 pin PLCC) (40 pin DIP)
+17 15 OP7 O Output 7. A general purpose output. This output pin can also
+TYBDV A’ be configured to be the open-drain active low channel A
+(TXRDY_A) TXRDY output.
+18 16 D1 /O |Three State Data Bus.
+19 17 D3 /O |Three State Data Bus.
+20 18 D5 /O |Three State Data Bus.
+21 19 a D7 1/0 MSB of Eight Bit Three State Data Bus. All transfers be-
+>A tween the CPU and DUART take place over the data bus(con-
+% “A sists of pins DO - D7). The bus is three-stated when the CS
+“4p a input is high, except during an IACK cycle.
+22 20 GND “ ~y Ground. Reference
+wm i Y
+23 NG» OQ. No Connect. ya ¢
+24 21 OoNtR Y 60}Interrupt Request. Active Low, Open-Drain. INTR is asserted
+YY. i] upon the occurrence of one or more of the chip’s maskable
+he 4) interrupting conditions. This signal will remain asserted
+) “(©) | throughout the interrupt service routine and will be negated
+:L Mi once the condition(s) causing the interrupt request has been
+. Y), eliminateds
+O on
+25 22 D6 104 Three g Staté Data Bus.
+26 23 D4 /O %.o& State I Data’
+27 24 D2 1/0 Thrée‘State Data | Bus
+v?)
+28 25 DO /O LSB ofthe Eight Bit Three’ State Data Bus. All transfers
+between the CPU and QUART take.place over this bus. The
+bus is three- a,i ae is high, except during an
+IACK cycle. v3
+%
+29 26 OP6 O Output 6. A generat rposeMoy,Th output pin can also
+(TXRDY_A) be configured to be an active-low, OFgn -drain channel A
+— TXRDY output (TXRDY_A) ‘oY
+30 27 OP4 O Output 4. A general purpose output. This output pin can also
+(RXRDY/ be configured to be an open-drain channel A RXRDY/FFULL
+a output (active-low).
+FFULL A)
+31 28 OP2 O Output 2. A general purpose output. This output pin can also
+(TXCA_1X) be configured to be either 1X or 16X clock output for the chan-
+— nel A transmitter.
+(TXCA_16X)
+32 29 OPO O Output 0. A general purpose output. This output pin can also
+(RTSA) be configured to be the active-low Channel A Request-to-Send
+Output (RTSA).
+TOMXR68C681
+PIN DESCRIPTION (CONT’D)
+fe” EXAR
+Pin Number
+(44 pin PLCC)
+Pin Number
+(40 pin DIP)
+Symbol Type Description
+33
+34
+35
+36
+37
+38
+39
+40
+41
+30
+31
+32
+33
+34
+35
+36
+37
+TXDA
+lor O
+Transmitter Serial Data Output. Channel A. The least signif-
+icant bit is transmitted first. This output is held in the marking
+(high) state when the transmitter is idle, disabled, or operating
+in the local LOOPBACK mode. If external clock is specified,
+the transmitted data is shifted out of the TSR (Transmitter Shift
+Register) on the falling edge of the clock.
+No Connect.
+Receiver Serial Data Input. Channel A. The least significant
+bit is received first. If an external receiver clock is specified,
+the received data is sampled on the rising edge of the clock.
+Crystal Output or External Clock Input. This pin is the con-
+nection for one side of the crystal and a capacitor to ground
+when the internal oscillator is used. If the oscillator is not used,
+an external clock signal must be supplied at this input.
+In order for the XR68C681 device to function properly, the user
+must supply a signal with frequencies between 2.0 MHz and
+4.0 MHz. This requirement can be met by either a crystal oscil-
+lator or by the external TTL-compatible clock signal. >
+I \@rystal Input. Connection for one side of the crystal (Opposite
+of X4/CLK). If the oscillator is used, a capacitor must also be
+sconneCted from this pin to ground. This pin must be left open if
+an external clock is supplied at X1/CLK.
+Master Reset/A low on this pin clears internal registers (SRA,
+}SRB, IMR, ISR“OPR, OPCR), initializes the IVR to OF 16, stops
+‘the Counter/Timer, places the output port pins, OPO - OP7 in
+the logic “high® state; and places both serial channels in the
+inacwye stateAvg the L'a} and TXDB output marking (high).
+Chip Select. oieow. FRecdata bus is three-stated when
+CS is high. Transfers betweenthe CPU and the DUART via DO
+- D7 are enabled when Gpiov”y
+Input 2. General purpose Ren, rik can also be config-
+ured to be C/T external clock input, or thé, Channel B Receiver
+Clock Input (RXCB). VY ,
+Interrupt Acknowledge. Active Low. This input is the CPU’s
+response to the interrupt request issued by the DUART device.
+When the CPU asserts this input, it indicates that the DUART’s
+interrupt request is about to be serviced, and that the very next
+bus cycle will be an interrupt acknowledge cycle. The DUART
+will respond to the CPU’s interrupt acknowledge by placing the
+contents of the Interrupt Vector Register (IVR) on the data bus
+(DO - D7).
+6
+TM
+TOMwe EXAR
+PIN DESCRIPTION (CONT’D)
+XR68C681
+Pin Number Pin Number Symbol Type |Description
+(44 pin PLCC) (40 pin DIP)
+42 38 IP5 | Input 5. General purpose input. This input can also be config-
+(TXCB) ured as the channel B transmitter external clock input (TXCB).
+43 39 IP4 | Input 4. General purpose input. This input can also be config-
+(RXCA) ured as the channel A Receiver External Clock Input (RXCA).
+44 40 Vcc
+TOMXR68C681 4% EXAR
+DC ELECTRICAL CHARACTERISTICS 1: 2: 3
+Test Conditions: Ta = 0 - 70°C, Vcc = 5V +5% unless otherwise specified.
+Symbol | Parameter Min Typ Max Unit | Conditions
+VIL Input Low Voltage 0.5 0.8 V
+VIH Input High Voltage 2.0 Vcc V
+VIH Input High Voltage (Military) 2.2 V TA = -55°C to 125°C
+VIHX1 Input High Voltage (X1/CLk) 4.0 Vcc V
+VOL Output Low Voltage 0.4 V lo. = 2.4 mA
+VOH Output High Voltage 2.4 V lon = -400uA
+lL Input Leakage Current -25 25 uA VIN = 0 to Vcc
+lILSEL Select Pin Leakage Current -30 +30 uA VIN = 0 to Vcc
+IXiL X1 Input Low Current % -20 uA VIN =0
+IX2L X2 Input Low Cue | -7 mA
+IXIH X1 Input High Current’ ~ 4 Oy, 20 uA VIN = Vcc
+IxoH —-|X2 Input High Current S , GG 20 uA |Vin=Vcc
+ILL Data bus Tri-State Leakage GalrentGy, -10 10 uA VO = 0 to Vcc
+loc Open Drain Output m7;oa., 10 uA VO = 0 to Vcc
+ICCA Power Supply Current* S 6 15 mA | Active Mode
+Iccs Power Supply Current* % 4 Le. 3 10 mA | Standby Mode
+Notes x “4 “GY
+1. Parameters are valid over the specified tempera operating supplpranges Typical values are 25°C, Voc = 5V and typical
+processing parameters.
+2.All voltages are referenced to ground (GND). For testing,/input it signal le ay,are 0.4V and 2.4V with a transition time of 20ns
+maximum. All time measurements are referenced at input’voltages of 0,8 8V and Xs OV as appropriate. See Figure 37.
+3. For prime grade N, P, J, L, M, ML, Vec = 5V + 10% O yy. “e
+4. Measured operating with a 3.6864MHz crystal and with all aa 4 >, - - 4°
+Y pr NSif \ ¢ y s
+%Y
+Firv20 f Ff Ff f ff f/f 7 77
+TM
+TOMwe” EXAR
+xz 49 4 4 a a as
+AC ELECTRICAL CHARACTERISTICS 1: 2 3
+Test Conditions: TA = 0 - 70°C, Vcc = 5.0V +5% unless otherwise specified.
+XR68C681
+‘ft
+Symbol | Parameter | Min | Typ | Max | Unit | Conditions
+Rest Timing (See Figure 32)
+tres | RESET Pulse Width } 1.0 | us
+Read, Write and Interrupt Cycle Timing (Figure 33, Figure 34, Figure 35 )
+tas A1-A4 Setup Time to CS Low 10 ns
+tAH A1-A4 Hold Time from CS High 0 ns
+tRWS R/W Setup Time to CS Low 0 ns
+tRWH R/W Setup Time from CS High 0 ns
+icsw CS High Pulse Width *: © 90 ns
+tCsD CS or IACK High from DTACK Low 20 ns
+tDD Data Valid from CS orTACK Low® 175 ns
+tDF Data Bus Floatingtrom C CS OrIACK 10 100 ns
+tDs Data Setup Time to C Ow Iny 0 ns
+{DH Data Hold Time from CS Lowa F 125 ns
+tDAL DTACK Low from Read Data Velde Ce VA ns
+{DAH DTACK High from CS or ACKHigh? O, . 100 ns
+{DAT DTACK High Impedance fromCS or ©| wo 125 ns
+TACK High VW)
+tcsc CS or IACK set up time to “High"? Op Q
+Port Timing (Figure 36) — &
+tps Port Input Setup Time to CS Low or
+R/W High
+tPH Port Input Hold Time from CS High
+tPD Port Output Valid from R/W, CS High
+Interrupt Output Timing (Figure 37)
+Frequency
+tIR INTR or OP3-OP7 when used as Inter- 5 300/ . of
+rupts High from: (é 0
+Clear of Interrupts Status Bits in ISR or SAY
+IPCR . A}
+Clear of Interrupt Mask in IMR /
+Clock Timing (Figure 38)
+tCLK X1/CLK (External) High or Low Time 100
+tCLK X1/CLK Crystal or External Frequency 2.0 3.684 7.372
+tCTC Counter/Timer External Clock High or 100 ns
+Low Time (IP2)
+tcTC Counter/Timer External Clock 0 7.372 MHz
+TM
+TOMXR68C681
+yw EXAR
+AC ELECTRICAL CHARACTERISTICS 1: 2; 3 (CONT’D)
+Test Conditions: Ta = 0 - 70°C, Vcc = 5.0V +5% unless otherwise specified.
+Symbol | Parameter | Min | Typ | Max | Unit | Conditions
+Clock Timing (Figure 38)
+tRTX RXCn and TXCn (External) High or 220 ns
+Low Time ®
+fRTX RXCn and TXCn (External) Frequency
+16X 0 16.0 MHz
+1X 0 1.0 MHz
+Transmitter Timing (Figure 39)
+tTXD TXD Output Delay - TXC (External) 350 ns
+Low
+tTcs TXD Output Delay - TXC (Internal) 150 ns
+Output Low Y
+Receiver Timing (Figure 40) @y “ 2
+MeN aN
+tRXS RXD Data Setup Time’to RXCe) 240 ns
+(External) High ‘> Lo
+trxH |RXD Data Hold Time fromAXC ~O¥ | 200 ns
+(External) High ~ GG
+“e —t
+Notes
+1. Parameters are valid over the specie orale and oparating supply ranges. Typical values are 25°C, Vcc = 5V and typical
+processing parameters. y
+2.All voltages are referenced to ground (GND)-For testing, input signal levels are 0.4V and 2.4V with a transition time of 20ns
+maximum. All time measurements are referenced,at inputvoltages-of 0.8V and 2.0V as appropriate. See Figure 31.
+3-AC test conditions for outputs: CL = 50pF, RL =-2°7h, to Veco. GY
+4. Consecutive write operations to the same register require, at least threé-edges of the X1 clock between writes.
+°. This specification imposes a 6 MHz maximum 68000 clock frequencyifa read_orwrite cycle follows immediatelyaftertheprevious
+read or write cycle. A higher 68000 clock can be used if thissis not thease.
+6. This specification imposes a lower bound on CS and IACK vara Spey will be low for at least one CLK period.
+’. Thisparameteris specified only to insure DTACKis asserted with respect tothe risingedge ofX1/CLKas shown in the timing dia-
+gram, not to guarantee operation of the part. If the specified setup MOE violated, DIACKmay be asserted as shown or may be
+asserted one clock cycle later. 2 A)
+8. The minimum high time must be at least 1.5 times theX1/CLKperiodand theiinimufrloy time'must be atleast equalto theX1/CLK
+period if either channel’s Receiver is operating in external 1X clock mode. fe “4g » pe
+2
+4 g
+see . o Ba 4 > Tv xg,
+Specifications are subject to change without.Aotice \° A ¢Ay -
+Gy, _“§
+“®.
+ABSOLUTE MAXIMUM RATINGS‘ Y
+DC Supply Voltage ............ cee eee eee 7V
+Storage Temperature ............. -65°C to 150°C
+All Voltages with respect to Ground? ... -0.5V to +7V
+1. Stressesabove thoselisted under theAbsolute Maximum Ratingsmaycausepermanentdamage to the device. Thisisa stressrat-
+ing only, and functional operation ofthe device at these orany otherconditions above those indicated in the “Electrical Characteris-
+tics” section ofthis specification is not implied. Exposure to absolute maximum rating conditions for extended periods may affect
+device reliability.
+2. Thisproductincludescircuitryspecificallydesignedfortheprotection ofitsinternaldevicesfromdamagingeffectsofexcessivestat-
+ic charge. Nonetheless, it is suggested that conventionalprecautions be taken to avoid applying any voltage largerthan the rated
+maximum.
+10we EXAR eee)
+SYSTEM DESCRIPTION
+The XR68C681 consists of two independent, full-duplex
+communication channels; each consisting of their own
+Transmitter and Receiver. Each channel of the DUART
+may be independently programmed for operating mode
+and data format. The DUART is designed to interface with
+the 68000 Family of microprocessors with minimal
+external components. The operating speed of each
+receiver and transmitter may be selected from one of 23
+internally generated fixed bit rates, from a clock derived
+from an internal Counter/Timer, or from an externally
+supplied 1x or 16x clock. The bit rate generator (the
+source of the 23 different fixed bitrates) can operate
+directly from a crystal connected across. two pins or from
+an external clock. The ability*to independently program
+the operating speed of the receiver and-transmitter of
+each channel makes the DUART attractive forsplit speed
+channel applications such as clustered tetn gninal S@jems.
+Receiver datais quadrupled- -bufferedand he Transmit
+data is dual-buffered via on-chip FIFO
+minimize the risk of receiver overrun toreduce
+overhead in interrupt driven applications. %he_DUART,
+ne order fe,
+A. DATA BUS BUFFER
+The data bus buffer provides the interface between the
+internal (within the chip) and external data buses. It is
+controlled by the operation control block to allow data
+transfers to take place between the host CPU and the
+DUART.
+B. OPERATION CONTROL BLOCK
+The control logic of the operation control block receives
+operating commands from the CPU and generates proper
+signals to the various sections of the DUART. The
+operation control block functions as the user interface to
+the rest of the device. Specifically, it is responsible for
+DUART register address decoding, and command
+decoding. Therefore all commands to set baud rates,
+parity, other communication protocol parameters, start or
+stop the Counter/Timer or reading a “status register” to
+monitor data communication performance are processed
+via the operation control block.
+The operation control block will control DUART
+performance based upon the following input signals:
+Address (Register Select) bits: A1 - A4
+2 RYW Input
+also provides a flow control capability “to pinhidiD e © SS nput
+transmission from a remote device when the buffer ofithe ©
+receiving DUARTis full, thus preventing loss of data’ 6
+RESET
+"Qs DUART, includes a Data Transfer Acknowledge
+The DUART also provides a general purpose 16 bit ro liter output which is asserted during data transfer
+Counter/Timer (which may also be used as
+programmable bit rate generators), a multi-purpose6 bit
+input port and a multi-purpose 8 bit output ports.
+PRINCIPLES OF OPERATION
+Figure 1 presents an overall block diagram of the 68C681
+DUART. As illustrated in the block diagram, the DUART
+consists of the following major functional blocks:
+Data Bus Buffer
+Interrupt Control
+Input Port
+Serial Communications Channels A and B
+Operation Control
+Timing
+Output Port
+y Rev 210 ff fF Ff Ff ff f/f 7 77
+11
+cycles in “order40,inform the CPU that the requested
+operation“ has been -completed. An asserted DTACK
+signal indicates»to the GPU, that the input data has been
+latched).by the|DUARTdata bus buffer, during a write
+cycle; thattherequested,datai(from the DUART)is on the
+data bus and is valid «during“aytead cycle, or that the
+interrupt vector\i eho the” A ta‘bus > during an interrupt
+acknowledge cycle G.
+When using the 6800 family4) sor, the XR-88C681
+DUART data bus buffer should be used in lieu of this
+device. For information on how to interface a 6800 Family
+Processor to the XR-88C681 device, please see the
+XR-88C681 data sheet.
+B.1 DUART REGISTER ADDRESSING
+The addressing of the internal registers of the DUART is
+presented in Table 1. Please note that some of the
+registers are “Read Only” and others are “Write Only”.
+Each channel is provided with the following dedicated
+(addressable) registers.
+TM
+TOMXR68C681 fe” EXAR
+LI 4 4 a a a a
+Command Register
+Mode Registers (MR1 and MR2)
+Status Register
+Clock Select Register
+Receiver Holding Register (RHR) and Transmit
+Holding Register (THR)
+Additionally, the DUART contains the following registers
+that support/control both channel pairs.
+Interrupt Status Register (ISR)
+Interrupt Mask Register (IMR)
+Masked Interrupt Status Register (MISR)
+Interrupt Vector Register (IVR)ro
+Auxiliary Control Registerroa é
+4
+Finally, the DUART contains additional registers that
+support functions other than serial data communication,
+such as the parallel ports and the counters/timers.
+Output Port Control Register (OPCR)
+Input Port Configuration Register (IPCR)
+Counter/Timer Upper Byte Register (CTUR)
+Counter/Timer Lower Byte Register (CTLR)
+Output Port Register (OPR)
+Firv20 ff Ff f f f/f fy sy, TO)M
+12we” EXAR
+iI 4 4 a a a a
+XR68C681
+Read Mode Registers Write Mode Registers
+Address Register Name Symbol Register Name Symbol
+(HEX)
+00 Mode Register, channel A MR1A, MR2A Mode Register, MR1A, MR2A
+channel A
+01 Status Register, channel SRA Clock Select Register, CSRA
+A channel A
+02 Masked Interrupt Status MISR Command Register, CRA
+Register channel A
+03 Rx Holding Register, RHRA Tx Holding Register, THRA
+channel A channel A
+04 Input Port Change IPCR Auxiliary Control Register ACR
+Register
+05 Interrupt Status Register ISR Interrupt Mask Register IMR
+06 Counter/Timér)Upper’ CTU Counter/Timer Upper CTU
+Byte Register vw, Byte Register
+07 Counter/Timer Lo er Ky) | ° o, m CTL Counter/Timer Lower CTL
+Byte Register A, : Byte Register
+08 Mode Register, channel B | Hep MR2B Mode Register, channel B MR1B, MR2B
+09 Status Register, cari | O. SRB» Clock Select Register, CSRB
+B “yy Fe ~ ; channel B
+0A RESERVED 4, 4 /_TM Command Register, CRB
+: wv, channel B
+OB Rx Holding Register, pha Cl. Tx Holding Register, THRB
+channel B O Cy channel B
+OC Interrupt Vector Register | R46 % intent Vector Register IVR
+OD Input Port IP {output Port Configuration OPCR
+“Register (QPO - OP7)
+OE Start Counter/Timer SCC ‘Ye| Sef Output Port Bits SOPBC
+Command ~ €ommand
+OF Stop Counter/Timer STC Clear_OutputPort Bits)’ COPBC
+Command “6 Gommand , 4
+Table 1. DUART Port And Register adateeding i . Ge
+Note: &
+The shaded blocks are not Read/Write registers but rather, “Address-Triggered” Commands. Y
+13
+TOMXR68C681
+Az 4 4 a a a a
+Table 7 indicates that each channel is equipped with two
+“Mode Registers”. Associated with each of these “Mode
+Register” pairs is a “Mode Register” pointer or MR pointer.
+Upon chip/system power up or RESET each MR pointer is
+“pointing to” the channel MRin register. (Please note that
+the suffix “n” is used at the end of many of these register
+symbols in order to refer, generically, to either channels A
+or B). However, the contents of the MR pointer will shift
+from the address of the MR1n register to that of the MR2n
+register, immediately following any read or write access to
+the MR1n register. The MR pointer will continue to “point
+to” the MR2n register until a hardware reset occurs or
+until a “RESET MR POINTER” command has been
+invoked. The “RESET MR POINTER’ command can be
+v%
+% EXAR
+y
+—_
+issued by writing the appropriate data to the appropriate
+channel’s command register. Therefore, both mode
+registers, within a given channel, have the same logical
+address. The features and functions of the DUART that
+are controlled by the mode registers are discussed in
+detail in Section G.3.
+B.2 COMMAND DECODING
+Each channel is equipped with a command register. In
+general, the role of these command registers are to
+enable/disable the transmitter, enable/disable the
+receiver, along with facilitating a series of other
+miscellaneous commands. The bit format for each
+command register is presented below.
+oy ey
+Bit 7 Bit 6 | Bit » |< pyBit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Miscellaneous Commands . <a, Enable/Disable Transmitter Enable/Disable Receiver
+See Following T “C6 ¢ 00 = No Change 00 = No Change
+v, - 9 ., (oO, 01 = Enable Tx 01 = Enable Rx
+YY. @® ») 10 = Disable Tx 10 = Disable Rx
+"DR, 0.4 yy. 11= Not Valid 11 = Not valid
+“), gv’ O yr os (Do not use) (do not use)
+7,
+“2, on "Ya,-
+Table 2. comaRealtor or, oR
+|“Yy. : %
+The function of the lower nibble of the command registersis Se ipstraighPorward This nibbleis used to either enable or
+disable the transmitter and/or receiver.
+The upper nibble of the command register is used to invokea serie:
+Wy, O
+fs)
+s Of misApaneo S$ eommands. Table 3 s
+defines the commands associated with the upper nibble of the commah( registerse./Please'note that the upper nibble
+commands 116 through By¢ effects only the performance of command hay Oe
+through F416 effects system (or chip) level operation.
+14
+Wogever. commands C16
+ee
+TOMwe EXAR
+ix 4 ae a a a a a
+XR68C681
+Bit 7 Bit 6 Bit 5 Bit 4 Description
+0 0 0 0 Null Command:
+0 0 0
+1
+Reset MRn Pointer: Causes the channel’s MRn pointer to point to MRin.
+0 0
+1
+0 Reset Receiver: Resets the individual channel receiver as if a hardware reset has
+been applied. The Receiver is disabled and the FIFO is flushed.
+Reset Transmitter: Resets the individual channel transmitter as if a hardware reset
+had been applied. The TXDn output is forced to a high level.
+Reset Error Status: Clears the Received Break (RB), Parity Error (PE), Framing
+Error (FE) and Overrun Error (OE) status bits, SR[7:3].
+Specifically, if the error mode, for a particular channel is set at “Block” error mode,
+this command will reset the all of the receiver error indicators in the status register.
+In the block error mode, once either a PE, FE, OE or RB occurs, this error will con-
+tinue to be flagged in the channel status register, until this command is issued.
+If the Error Mode, for a particular channel is set at “Character” Error Mode, then the
+| contents of the Status Register for PE, FE and RB are reflected on a character by
+character basic. In the“Character” Error Mode, the state of these indicators is
+‘based only upon the character thatis at the top of the RHR.
+The GE indicatoris always flagged as a “Block” Error Mode indicator, and requires
+| this command to be reset.
+‘Reset BreakChange Interrupt: Clears the channel's break change interrupt status
+bit. * Se
+Start Break: Forces the TXDn output low. The transmitter must be enabled to start
+vaebreak.. If the transmitter is empty, the start of the break may be delayed up to two
+bit times.‘Ifthe transmitter is active, the break begins when the transmission of
+those characters inthé FHRis completed, viz.,TXEMP must be true before the
+breakWwill begin: Lf. “ ,
+Stop Break: The FXBn linewill go high within two bit times. TXDn will remain high
+for one bit time before the next character, if any, is transmitted.
+Set Rx BRG Select vas Bit: Se channel’s “Receiver BRG Select Extend
+Bit” to “1”. (e.g. X=1)
+Clear Rx BRG Select Extend Bit,‘Clearsthe channel’s “Receiver BRG Select
+Extend Bit”. (e.g. x=0) : ~, 2°
+Set Tx BRG Select Extend Bit:” Sets the chanel “Transmitter BRG Select Ex-
+tend Bit” to “1”. “ey “4 Q,.
+Clear Tx BRG Select Extend Bit: slears the thechannels “Transmitter BRG Se-
+lect Extend Bit” to “1”. fr € ee
+Set Standby Mode (Channel A): When this command |is invoked via the channel A
+command register, power is removed from_each of the transmitters, receivers,
+Counter/Timer and additional circuits to place the DUARin the standby (or lower
+power) mode. Please note that this command effects theoperation of the entire
+chip. Normal operation is restored by a hardware reset or | eyration or the “SET AC-
+TIVE MODE” command.
+Set Active Mode (Channel A): When this command is invoked via the channel A
+command register, the DUART is removed from the standby mode and resumes
+normal operation.
+Reserved
+Reserved
+Table 3. Miscellaneous Commands, Upper Nibble of all Command Registers, Unless Otherwise Specified.
+TOM
+15XR68C681 fe” EXAR
+In addition to the commands which are available through
+the command registers, the DUART also offers
+“Address-Triggered” commands. These commands are
+listed in Table 71, DUART PORT AND REGISTER
+ADDRESSING”; and are further identified by being
+“shaded” in. Specifically, these commands are:
+START COUNTER/TIMER COMMAND
+STOP COUNTER/TIMER COMMAND
+SET OUTPUT PORT BITS COMMAND
+CLEAR OUTPUT PORT BITS COMMAND
+Each of these commands are invoked by either reading or
+writing data to their corresponding PAART addresses as
+specified in Table 7.
+For example, the START oo Some MER COMMAND
+is invoked by the procedure of reading DUART address
+OE16. Please note that this “Read-Operation”. will not
+result in placing the contents of a DUAR register’on, the
+data bus. The only thing that will happen, in responseto
+this procedure; is that the Counteér/Timer ‘will, initiat
+counting. For a detailed discussion intottheoperation of2,bd
+the Counter/Timers, please see Section D2~ ‘O
+Another example of an “Address-Triggered”“comman
+The state of the output port pins are complements of the
+individual bits within the OPR. Hence, if OPR[O] is set to
+“{”, the state of the corresponding output port pin, OPO, is
+now set to a logic “O”. Consequently, one can think of the
+“SET OUTPUT PORT BITS” command as the “CLEAR
+OUTPUT PORT PINS” command. For a more detailed
+discussion into the operation of the output ports, please
+see Section F.
+C. INTERRUPT CONTROL BLOCK
+The interrupt control block allows the user to apply the
+DUART in an “Interrupt Driven” environment. The
+DUART includes an Interrupt Request output signal
+(INTR) is provided which may be programmed to be
+asserted upon the occurrence of any of the following
+events:
+Transmit Hold Register A or B ready
+Receive Hold Register A or B ready
+Receive FIFO A or B Full
+Start or End of Received Break in Channels A or B
+Q End of Counter/Timer Count Reached
+<—‘Change of State on input pins, IPO, IP1, IP2, IP3
+is the “SET OUTPUT PORT BITS 1” Commands This 4).
+command is invoked by performing a write of data to The Sigh control block consists of an Interrupt satus
+DUART address 0E16. When the user invokes thi Register (ISR), an Interrupt Mask Register (IMR), a
+command, he/she is setting certain bits (to “1”) within the +©Masked)Interrupt Status Register (MISR) and an interrupt
+OPR (Output Port Register). All other bits, withintheOPR ‘Vector Register (IVR). Table 4 lists these registers, and
+(not specified to be set), are not changed. theiraddress cataygiinin the DUART).
+VY ~)
+— 7 “ » Sona Location
+Register Description O “ye DUART Address Space)
+ISR Interrupt Status Register “ 0 j VC‘0516 (Read. Only)
+IMR Interrupt Mask Register ~ ‘0516,WritéOnly)
+MISR Masked Interrupt Status Register O2 10 egd Only)
+IVR Interrupt Vector Register 0C16
+Table 4. Listing and Brief Description of Interrupt Control Block Registers
+The role and purpose of each of these registers are
+defined as follows:
+interrupt conditions. If any bits within these registers are
+toggled “high”, then the corresponding condition has or is
+occurring. In general, the contents of the ISR will indicate
+to the processor, the source or the reason for the interrupt
+request from the DUART. The bit-format of the ISR
+register is presented as follows.
+C.1 Interrupt Status Registers (ISR)
+The contents of the ISR indicates the status of all potential
+Firv20 ff Ff Ff f Sf f/f ff fy,
+16
+TOMfe” EXAR XR68C681
+‘A
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Input Port Delta Break RXRDY/ TXRDYB Counter Delta Break RXRDY/ TXRDYA
+Change B FFULLB Ready A FFULLA
+0=No 0=No 0=No 0=No 0=No 0 =No 0 =No 0=No
+1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes
+Table 5. Interrupt Status Register - (ISR) Bit Format
+The meaning behind each of these bits is defined below.
+ISR[7]: Input Port Change of Stay
+If this bit is at a logic “1”, thenya “change of state” was
+detected at the IPO - IP3 pins. Thevuserwould service this
+interrupt by reading the IPCR (if'ISRI7] =1 1) ISR[7] is
+cleared when the CPU has read the IPCR. By7 the
+IPCR, the user will determine: “*e Qx Q,
+e The individual Input Port pin that:changed state (
+e The final state of the monitored inpubports,“een
+the Change of State. » 4
+For a detailed description of the IPCR, please $60
+Section E.
+Please note thatin order to enable this interrupt Pay
+the user must do two things: J
+&
+1. Write the appropriate data to the lower nibble of the
+Auxiliary Control Register, ACR[3:0]. In this step, the
+user is specifying which input pins should trigger an
+“Input Port Change” interrupt request.
+2. Write a logic “1” to IMR[7].
+ISR[6] Delta Break Indicator - Channel B:
+When this bit is set, it indicates that the channel B receiver
+has detected the beginning or end of a received break.
+This bit is cleared (or reset) when the CPU invokes a
+channel B “RESET BREAK CHANGE INTERRUPT”
+command. For more information into the DUART’s
+response to a BREAK condition, please see Section G. 2.
+yihv 20 Ff fF Ff Ff Ff ff ff ff 77
+17
+ISR[5] RXRDYB/FFULLB - Channel B Receiver
+Ready or FIFO Full
+The function of this bit is selected by programming
+MRiB[6]. If programmed as the Receiver Ready
+indicator (RXRDYB), it indicates that at least one
+character of data is in the RHRB and is ready to be read by
+the CPU. This bit is set when a character is transferred
+from the received shift register to RHRB and is cleared
+when the CPU reads RHRB. If there are still more
+Z characters in RHRBafter the read operation, the bit will be
+ye again after RHRB is “popped”.
+* fPhhis bitis programmed as FIFO Full indicator (FFULLB),
+it isGet when a characteris transferred from the RSR to
+-RHRB and the transfer causes RHRB to become full. This
+“biPis cléared when the CPU reads RHRB; and thereby
+“popping”the FIFO, making room for the next character. If
+Oachsexer is waiting in the RSR because RHRBis full,
+‘this/bitwill Be set again afterthe read operation, when that
+character is loaded into,RHRB.
+© ee 7
+Py
+ISR[4] TXRDYB - anne Zyransmitter Ready
+This bit, when A indfeates that’ ATHRB is empty and is
+ready to accept-a charactet fromthe CPU. The bit is
+cleared when the CPU writes asnew character to THRB;
+andis set again, when that character iis transferred to the
+TSR. TXRDY is set when the transmitter is initially
+enabled and is cleared when the transmitter is disabled.
+Characters loaded into THRB while the transmitter is
+disabled will not be transmitted.XR68C681 fe” EXAR
+ISR[3] Counter Ready
+In the TIMER mode, the C/T (Counter/Timer) will set
+ISR[3] once each cycle of the resultant square wave
+(available at the OP3 pin). ISRI[8] will be cleared by
+invoking the “STOP COUNTER” command. Bear in mind,
+that in the TIMER mode, the “STOP COUNTER”
+command will not stop the C/T.
+In the COUNTER mode, this bit is set when the C/T
+reaches the terminal count (0000) 16 and is cleared when
+the C/T is stopped by a “STOP COUNTER” command.
+When the Counter/Timer is in the COUNTER mode, this
+command will stop the counter.
+ISR[2]: Delta Break Indicator - channel A
+FY
+Assertion of this bit indicates that/the channel A receiver
+has detected the beginning or end of,a Received Break
+(RB). This bit is cleared when the CPU/invokesyachannel
+A “RESET BREAK CHANGE INTERRUPT”, command.
+BREAK condition, please see Section
+For more information into the DUART’s = ae FE
+Fa J
+“~~ Interrupt Mask Register (IMR)
+“py
+“>
+y,
+ISR[1] RXRDYA/FFULLA - Channel A Recep “¢
+Ready or FIFO Full SF,
+G
+The function of this bit is selected by prograntethg
+MR1A[6]. If programmed as the Receiver Ready,
+in RHRA after the read operation, the bit will be set again
+after RHRA is “popped”.
+If this bit is programmed as the FIFO (RHR) full indicator
+(FFULLA), it is set when a character is transferred from
+the RSR to RHRA and the newly transferred character
+causes RHRA to become full. It is cleared when the CPU
+reads RHRA. If acharacter is waiting in the RSR because
+RHRA is full, this bit will be set again after the read
+operation, when that character is loaded into RHRA.
+ISR[0]: Channel A Transmitter Ready
+This bit, when set, indicates that THRA is empty and is
+ready to accept a character from the CPU. The bit is
+cleared when the CPU writes a new character to THRA;
+and is set again, when that character is transferred to the
+TSR. TXRDY is set when the transmitter is initially
+enabled and is cleared when the transmitter is disabled.
+Characters loaded into THRA while the transmitter is
+disabled will not be transmitted.
+Thé/interrupt mask register is a “Write Only” register
+> whichénables the user to select the conditions that will
+“s¢ause the DUART to issue an interrupt request to the
+processor. An. other words, the use has the option of
+indicator (RXRDYA), this bit indicates that there is at least omasking or blocking certain conditions from causing the
+one character of data in RHRA, and is ready to be read by
+the CPU. This bit is set when a character is transferred
+from the RSR to RHRA and is cleared when the CPU
+reads (or “pops”) RHRA. If there are still more characters
+‘DWART “to issuevan.interrupt request. Therefore, the
+bit-format of the IMR‘is.essentially the same as the ISR.
+However, for completeness, the bit format of the IMR is
+presented in-the following table.
+(0, a 4
+gF ad
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 OBit2 “C'le Bit 1 Bit 0
+. 47 4A
+Input Port Delta Break RXRDY/ TXRDYB Counter Delta Break |¥. RXRDY/ TXRDYA
+Change B FFULLB Ready A FEULLA
+0 = Off 0 = Off 0 = Off 0 = Off 0 = Off 0 = Off 0 = Off 0 = Off
+1=On 1=On 1=On 1=On 1=On 1=On 1=On 1=On
+Table 6. IMR Bit Format
+yirv 20 f Ff Ff f ff f/f fy,
+18
+TM
+TOMwe” EXAR
+iI 4 4 a a a a
+If the user wishes to enable a certain interrupt, he/she
+should write a “1” to the bit, within the IMR, corresponding
+to that interrupt condition. Likewise, to disable or mask
+out a certain condition causing an interrupt, the user
+should write a “O” to the bit location corresponding to that
+condition. To enable all interrupts the user would write
+FFh (all “1”s) to this register.
+Please note that IMR is a “write-only” register, and
+therefore, cannot be read by the processor.
+C.3 Masked Interrupt Status Register (MISR)
+The contents of the MISR register is basically the results
+of ANDing the ISR and IMR together,
+MISR Content = [ISR Contents]*[IMR Contents]
+One limitation of interrupt routines that relyon reading the
+ISR is that the bits within the ISR cantoggle “high” due to
+their corresponding conditions whether.or not hey are
+enabled by the IMR. Therefore, the-user, following
+reading the interrupt status register,)will have, to make
+provisions for; and execute a “bit-by-bitAND‘of the IS'
+XR68C681
+Consequently, during initialization of the DUART, the user
+will have to load the IVR with a hexadecimal numbers of
+values between 4016 (64)10 through FF16 (25510),
+inclusively. This is the range of the values, in the 680x0’s
+exception vector table, that have been reserved for “User
+Interrupt Vector’. The memory location of the “DUART”
+interrupt service routine can be found by multiplying the
+contents of the IVR by 4. Hence, the user should take
+care to make sure that the interrupt service routine starts
+at [Contents of IVR] ¢ 4 in program memory.
+The XR68C681, like many other 68000-series peripheral
+devices are designed such that the default contents of
+their IVR (following a RESET condition) is OF16.
+Consequently, if, during an “interrupt acknowledge” cycle
+(see the next section) the CPU reads the value OF 16 from
+the DUART; and “Uninitialized Interrupt Vector” exception
+will be generated.
+C.5 Limitations of the DUART Interrupt Structure
+The interrupt structure offered by the DUART allows the
+user to program the DUART to generate interrupts in
+response to certain THR and RHR (FIFO) conditions; the
+and IMR contents. Since the IMR is a “Write Only” register *Counter/Timer Ready” condition, and to changes in the
+and cannot be read by the processor, the contents ofthe
+IMR will have to be stored is system memory,for latet
+break condition (at the Receiver). However, aside from
+the “Delta Break Condition’, the DUART’s interrupt
+recall. The additional hardware and software overhead “)structuret does not allow for interrupt requests due to
+required to suport this activity can be eliminated via use of “-réceiver\problems such as Parity Error (PE), receiver
+the MISR. “e Overrun Errop(OE), or Framing Error (FE). The DUART
+©also does-not offer the user the ability to configure one of
+‘theyoutputports to/elay the occurrence of any of these
+conditions: The user, is, therefore, recommended to
+“validate” the “receive “data. by frequently reading the
+status régister; and checking for any non-zero upper
+nibble values, This ‘s’especially the case if the user has
+set the error modeJo" Rapgcter gun n[5] = 0).
+C.4 Interrupt Vector Register, IVR
+The 68000 family of microprocessors supports
+vectored-interrupt processing. Specifically, during
+interrupt servicing, the DUART will respond to the
+interrupt acknowledge signal, from the CPU, by placing
+the contents of the IVR on the data bus, to be read by the
+CPU. During normal operation, the contents of the IVR is
+related to a location in memory, where the appropriate
+interrupt service routine (for the interrupting DUART)
+resides.
+Therefore, in vectored interrupt applications, the contents
+of the IVR accomplish two things:
+C.6 Servicing DUART Intérrupts ©
+The 68000 family of micrOprocessors supports
+vectored-interrupt processing. In vectored-interrupt
+processing, the peripheral device, responsible for
+requesting the interrupt, will identify itself to the
+microprocessor, during the “Interrupt Acknowledge”
+cycle. Once the microprocessor knows which peripheral
+device is requesting the interrupt, the microprocessor will
+determine the location of the appropriate interrupt service
+routine in memory, and branch program control to that
+location.
+The advantage of using “Vectored-Interrupt” processing
+over “Polled-Interrupt” processing is_ significant in
+1. Identify the peripheral components requesting the
+interrupt.
+2. Allow the CPU to determine the location of; and
+branch program control to the location, in program
+memory, that contains the appropriate interrupt
+service routine for the interrupting DUART.
+19
+TOMXR68C681
+time-critical applications using many peripherals devices.
+In “Polled-Interrupt” processing, upon the detection of the
+interrupt request, the microprocessor will have to go
+through and poll each and every peripheral device in
+order to determine the device causing the interrupt. Only
+after this polling procedure is completed can the
+fe” EXAR
+appropriate interrupt service routine. The time required to
+poll each of these peripheral devices adds to the interrupt
+latency period over and above that which would occur
+during vectored-interrupt processing.
+Figure 2 presents a simple illustration of how to interface
+the DUART to a 68000 processor for interrupt service
+microprocessor branch program control to the _ considerations.
+4
+A PU :
+>
+2 7s Interrupt >| IPLO
+NTR Q > Priority —>| PLT
+"¢ Ay. Encoder
+9 ~A >| IPL2
+. ‘e as nction < FCO
+IACK i + Deeader < FC1
+yy FY S%
+00-07 | ei ETRE|000-0
+Q Sep DTACK “Oo. DTACK
+XR68C681 G (MC68000 Processor
+(0'4 <>. y _¥.
+' gf~~ _ ‘ 4 9 & e@
+(On Ge F
+Figure 2. Simple Illustration Depicting the Interfacirig.of the &
+XR68C681 DUART to a 68000 Processor
+20
+ee
+~
+mm)
+TM
+TOMfe” EXAR XR68C681
+Figure 3 presents a more detailed schematic of the
+XR68C681 device interfacing to a 68000 microprocessor.
+This figure shows only the interrupt processing portion of
+the microprocessor/DUART interface. The address
+decoding circuitry for address bus bits A08 - A23 is not
+included. This circuit consists of an “Interrupt Priority
+Encoder” (SN74LS148), and _ two 3-line-to-8-line
+decoders (SN74LS138). For discussion purposes, one of
+these SN74LS138 devices are labeled “IACK Decoder”
+and the other is labeled “I/O Chip Select Decoder”. In this
+figure, the DUART has an interrupt priority level of 4
+(1002).
+A functional description of this circuit follows. If the
+DUART requires service from.the CPW, it will assert the
+active-low, open-drain, output’signal, INTR. When this
+signal toggles “low” the interrupt priority encoder
+(SN74LS148) will generate the appropriateinterrupt
+priority level and present this priority leveltto the GPU. In
+this case, the interrupt priority level is 4 (IPL2 = 0,IPL1=
+1, IPLO = 1). In response to the priority level4 interrupt
+request, the CPU will check the interrupt-mask bifs (of it
+own internal status register) in order to’determine the
+present interrupt priority level. If the present interrupt
+routed through an address decoder (not shown).
+However, if all of these address bits are at logic “1” level,
+the “I/O Chip Select Decoder” will also be enabled. In this
+figure, the output labeled CSO will be asserted, thereby
+asserting the CS input of the DUART. Please note that the
+DUART does not require that it’s CS input be asserted in
+order to respond to an “Interrupt Acknowledge” cycle.
+The DUART only requires that its “IACK” input be
+asserted.
+In response to the assertion ofthe [ACK input, the DUART
+will place the contents of the IVR (Interrupt Vector
+Register) on the data bus (DO - D7), where it can be read
+by the CPU. Once the DUART has placed the contents of
+the IVR on the data bus, it will assert the DIACK output in
+order to inform the CPU that data is ready to be read from
+the data bus. The CPU will then execute this “read” ina
+manner identical with any other read cycle. Once this
+“read” cycle is completed, the CPU will negate AS output
+(thereby negating the IACK input of the DUART); and the
+DUART will, in turn, negate the DIACK output to the CPU.
+Once the DTACK output has been negated, the interrupt
+_f£yCle is completed, and the next several read and write
+cycles will likely be dedicated to servicing the DUART
+priority level is 4 or less; the CPU will acknowledge and~, ~ Oe.
+begin service of this new DUART interrupt request. “If the
+present interrupt priority level is 5 or greater, the DUARTS
+interrupt request will not be serviced until completion of all”
+higher priority interrupts. Once the microprocessor
+decides to service this particular interrupt request, it will
+do so by asserting all of the Function Code outputs (FC2 =
+1, FC1 = 1, FCO = 1), in order to indicate that this next bus
+cycle will be an interrupt acknowledge cycle. Additionally,
+whenever the 68000 CPUis interrupted, it will output on
+address bits Ao1, Ao2, and Ao3, the interrupt priority level,
+while address bits Ao4 - A23 are all set to the logic one
+level. Therefore, the CPU will acknowledge this DUART
+interrupt request by setting Ao1 = 0, Ao2 = 0, Ao3 = 1, and
+Ao4- A23 = 1. Once all of the Function Code outputs are
+set, the NAND gate (74LS10) will assert one of the enable
+inputs of the “IACK Decoder”. Additionally, the Address
+Strobe output (AS) will soon be asserted in order to start
+the next bus cycle. Once it is asserted, the other enable
+input ofthe [ACK decoder will also be asserted. When the
+two enable inputs are asserted, the [ACK decoder will
+assert the output labeled “IACK4, thereby asserting the
+IACK input of the DUART. In parallel with the I[ACK4
+signal being asserted, the address bits, Aos - A23, are
+yikv2i0 Ff fF Ff f f f ff f/f /
+21
+“lithe user had properly initialized the IVR, with values
+ranging between 64 (4016) and 255 (FF 16), the CPU will
+one this value.by 4, in order to determine the location,
+n ymemory, of the’, DUART interrupt service routine.
+Afterwards-this. address location will be loaded into the
+program,.counter.(of the CPU) and the CPU will branch
+program control totthis location. Obviously, the user must
+ensure thatthe appropriate interrupt service routine
+exists at the location in-ssystem level memory. If the user
+has failed to initialize the IWR, its.contents will be (by
+default) OF16. The XR68C681-device, like many other
+68000 series peripherals are designed to have the default
+value of their interrupt vector registers to be OF 16. If,
+during the interrupt cycle, the CPU reads OF 16 from the
+DUART IVR, the CPU will multiply this value by 4, and will
+branch program control to the “Uninitialized Interrupt
+Vector” exception service routine, located at 03C16 in
+memory.
+When the CPU has properly serviced the interrupt and the
+condition(s) causing the interrupt request(s) from the
+DUART have been eliminated, the INTR output from the
+DUART will be negated.
+TOMXR68C681 4% EXAR
+2
+2
+DTACK pb O DIACK
+DOO -DO7 |< 4 b—— IRQ7 —»| DO - D7
+3 P—-_ IRQ6
+ob— Ros =
+IPLO b ag 1b rt IRQ4 d INTR
+Ok A ae Ao1
+/ 11 P— IRQ1 At \
+Eco 0 “> | snzatstag_ b10 EA
+WD LY 403
+FC ) [/_A04 AS
+Fo2 LS Ls ‘ A4
+74181 ~~
+"F) cs FY,
+KS 5 7 P— IacK7 XR68C681
+»| Dacre “9p— tacks | | 10cs
+AOt - AO7 (-] coder 10S TacKS
+Dy] Decoder 10° Tac 17 5s om Onn mart 4.5 7b— CS7
+a Ox , Pp Tors AI! + vO chip ,2P_ Cee A02}2 © 4 M43 P= TACK? .||F aoe]. ‘Select. 10P— CSS
+A08 - A23 (5 P— NOs It 3 12b— TS3
+SN74LS138° > | (on 13b— TS2
+MC68000 To Address From Address 7 ”. Q_,_15P
+Decoding Circuitry | Decoding Circui CA SN74LS138 0
+7). | vi
+wa ~ § ~
+>
+}
+WwW) e
+Figure 3. Detailed Schematics of the XR68C681 Interfacing to the 68000 Processor
+22¥ EXAR XR68C681
+Figure 4 presents a timing diagram depicting the sequence of events that will occur at the DUART/CPU interface, during
+an interrupt bus cycle.
+ar 7
+Z
+aa
+wu)
+——
+DO - D7
+DTACK
+Figure 4. XR68C68"{68000-CPU Initerrupt Cycle Timing
+0, “74 ~~”,
+Interrupt Service Routine ‘DeTIMING CONTROL BLOCK
+The timing cofitrol blockallows the user to specify the bit
+rates that he/shéwishes toytransmit and receive data at
+1. Quickly identify the condition causing the interrupt each channél) The ciming control block consists of the
+request. following elements: “ «> &2
+The objectives of the interrupt service routine are to :
+2. Quickly service the interrupt by eliminating the © Oscillator Circut “G
+condition causing the Interrupt. Bit Rate Generator “A
+e
+In order to identify the cause of the interrupt, the CPU e 16 bit Counter/Timer Y
+must read the interrupt status register (or Masked e 4- External Input Pins (to clock the Transmitters
+Interrupts Status Register) ofthe DUART. The contents of and Receivers, directly)
+the ISR identifies the condition(s) Causing the interrupt
+request. Section C.1 defines the bit format of the ISR and
+discusses how to clear each of the bits within the ISR.
+e Two Clock Select Registers (82:1 MUXs)XR68C681 fe” EXAR
+IP4 IP3
+(RxCA) (TxCA)
+Preset Registers >
+(CTUR, CTLR) >| mux [> TxCA
+TXCA
+TXCB |
+Vv ~
+IP2 -» > y| 32:1
+— Counter 71 MUX —» RxCA
+Divide by 16 > er i
+ACRI[4-6] > 4
+|“ ~| 32:1
+| Dividedby 16 |v 7 >
+"Ox -
+. . ¥ > yx =/->RxCB
+X1/CLK —> 4p, 4) a >| MUX .
+Oscillator Bit Rates) O "
+X2 < Circuit Generator /_, WA fp Ip
+ys ¢ 2
+. 7p ay (RXCB)
+2 CO,
+ACRI7] S,
+“One Qo Figure 5. Block Diagram of DUART Timifg Contro
+Figure 5 presents a block diagram of the timing control
+block for the XR68C681 device.
+Each element of the timing control block is discussed in
+the following section.
+D.1 Oscillator Circuit:
+A crystal oscillator is typically connected externally
+across the X1/CLK and X2 pins. The oscillator circuit
+(within the chip) functions as the load for the resonant
+(crystal) oscillator, and buffers the resulting oscillating
+24
+‘ L
+ol BI
+y .
+=. y : )
+Y ay \ of,
+{
+. OY
+» v4
+4
+«
+_ vy, . 1. by
+signal, for use by the bit rate generator, and
+Counter/Timer. A crystal or TTL signal frequency of
+between 2 MHz and 4 MHz is required for proper
+operation of the DUART. However, a crystal or TTL signal
+frequency of 3.6864 MHz is required for the generation of
+standard bit rates by the bit rate generator (See Table 3).
+Figure 6 presents a recommended schematic for the
+XTAL oscillator circuitry. If the user desires to run
+numerous DUARTs from a single crystal oscillator,
+Figure 7 presents an approach and the necessary
+circuitry to accomplish this objective.
+TOMZZ EXAR XRGSCEB 1
+a a a a A
+C1: 10pF + (Stray < 5pF)
+C2: 10pF + (Stray < 5pF)
+R1: 100-
+R2: 100+ Ri
+MW x:
+C1
+i
+XR68C681
+—_- er
+= iz R2
+ay; iia
+ren s86nant Crystal
+)
+Figure 6. A Picommene 1 Sebemai for the XTAL Oscillator Circuitry
+OD. 8 +
+Note: i, ) “SA
+The useralso has an option to drive the oscillatorcircuit10:BTL input signal, in lieu ofusing a crystaloscillator. Ifthis approach is
+used, the TTL must be driven into the X1/CLKpin, and nr“’e,pin mG be left floating.
+If the user desires to run numerous DUARTs from‘asin Sg agp Figure 7 presents an approach and the
+necessary circuitry to accomplish this objective. 6.
+% : avaRA 1».
+4 F)
+XR68CE681 (ny Ge DB,
+= 3.684MHz =
+74HC14
+Y1
+| ~ ‘TO X11 inputs of
+| | "other DUARTs
+—
+Figure 7. A Recommended Schematic to Drive Multiple DUARTs From the Same Crystal Oscillator
+25XR68C681 fe” EXAR
+D.2 Bit Rate Generator
+The BRG (Bit Rate Generator) accepts the timing output
+of the oscillator circuit and generate the clock signal for 23
+commonly used data communication bit rates ranging
+from 50 bps up to 115.2 Kbps. Please note that the BRG
+will only generate these standard bit rates if the oscillator
+circuit is running at 3.6864 MHz. Additionally, the actual
+clock frequencies output from the BRG are at 16 times
+these rates.
+The user can select one of two different sets of bit rates, to
+be generated from the BRG. This selection is made by
+setting or clearing ACR[7]. A listing of these sets of bit
+rates, from the BRG, is presented in the discussion of the
+Clock Select Registers (CSRs) in Section D.5. A block
+diagram of the BRG circuitry is presented in Figure 8
+CSRAI7:4]
+32:1 MUX -—>»RxCA
+CSRA|3:0]
+Ce 32:1 MUX L > TxXCA
+X1/CLK ———> Oscillator
+Xo «< Circuit
+Bit Rate Generator |)
+channels A and'B
+CSRBJ7:4]
+— W )
+CSRB/3:0]]
+(
+32:1 MUX #+—»> TxCB
+Figure 8. Block Diagram of the Bit Rate Generator
+Portion of the Timing Control Block
+26
+TOMfe” EXAR ARGSE GS!
+AZ 4 4 a a a
+D.3 Counter/Timer
+The timing control block also contains a 16 bit
+Counter/Timer (C/T). The C/T is a programmable 16 bit
+down-counter which can use one of several timing
+sources as its input. Figure 9 presents a block diagram of
+the circuitry surrounding the C/T. The selection of these
+timing sources for the Counter/Timer can be made by
+writing the appropriate data to ACR[6:4] (Auxiliary Control
+Oscillator
+Register bits 6 through 4). Please see Table 7 for the
+relationship between the Counter/Timer mode, and the
+timing source contents of bits ACR[6:4]. The C/T output
+is available to the clock select registers for use as a
+programmable bit rate generator for both transmitters and
+receivers.
+Circuit
+Preset Registers
+(CTUR, CTLR)
+IP2 —*? AY2
+Counter/Timer
+-> to CSRA and CSRB
+32:1 MUXs
+C/T_RDY
+? (OP3)
+“Oo o “@ "yh “e,.
+Figure 9. A Block Diagram of the.Cireitiy
+Associated with the Counter/Timer &Y )
+Y,,
+S Y “oY ..
+Bit6 | BitS | Bit4 C/T Mode Timing Source"Gx “
+Counter
+Counter
+Counter
+Counter
+Timer
+Timer
+Timer
+Se o> Pn [> ME GD }
+- =—- oO oOo —+- — Oo
+=|- Oo =- Oo + Oo —
+Timer
+External Input - IP2 ¥ Ly)
+TXCA 1X - Clock of channel A rransrnr
+TXCB 1X - Clock of channel B Transmitter
+X1/CLK Input Divided by 16
+External Input - IP2
+External Input - IP2, Divided by 16
+X1/CLK Input
+X1/CLK Input Divided by 16
+“Oy %
+Table 7. ACR[6:4] Bit Field Definition - C/T
+TM
+TOMXR68C681 fe” EXAR
+D.3.1 Timer Mode:
+Please note that of the two C/T Modes, the timer mode is
+the only mode which is relevant to the function of bit rate
+selection. However, for completeness, the counter mode
+is also discussed below.
+In the timer mode, the C/T acts as a programmable divider
+and generates a square wave whose period is twice the
+value (in clock periods) of the contents of the
+Counter/Timer registers, CTUR and CTLR. The C/T can
+be used as a programmable bit rate generator in order to
+produce a 16X clock for any bit rate not provided by the
+BRG. The squarewave, originating from the C/T is output
+on output port pin, OPS.
+If the C/T is programmed to operatetnthe timer mode, the
+2
+frequency of the resulting Cr,sate wave can be
+V2 expressed as follows: > Ip.
+C/T Output Frequency = - cS Vy
+2+ ((CTUR| 2+ (OTR).
+where: YF, Ws,
+BO. @Z
+ists = The frequency of the selected timing source (Se °y
+Table 7) .
+[CTUR] = the contents of the CTUR register in 6am
+form
+Yn
+[CTLR] = the contents of the CTLR register in decimal
+form
+Since the C/T output is handled as a 16X clock signal by
+the DUART circuitry, the resulting bit rate is 1/16 the
+frequency of the C/T output signal. Therefore, the bit rate,
+derived from the C/T can be expressed as follows:
+Bit Rate =
+fsts
+32° ([(CTUR]* 28 + [CTLR))
+The contents of the CTUR and CTLR registers may be
+changed at any time, but will only begin to take effect at
+28
+e
+O,
+), of Ga“START COUNTER”
+“¢*COUNTER/READY status bit (ISR[3]) is set upon
+the next half cycle of the square wave. The C/T begins
+operation using the values in CTUR/CTLR upon receipt of
+the address-trigger “START COUNTER” command (See
+Table 1.).
+The C/T then runs continuously. A subsequent “START
+COUNTER” command causes the C/T to terminate the
+current timing cycle and begin a new timing cycle using
+the current values stored in CTUR and CTLR. The
+COUNTER READY status bit, in the Interrupt Status
+Register (ISR[3]), is set once each cycle of the square
+wave. This allows the use of the C/T as a periodic
+interrupt generator, if the condition is programmed to
+generate an interrupt via the Interrupt Mask Register
+(IMR). ISRC387 can be cleared by issuing the
+address-triggered “STOP COUNTER” command (See
+Table 1). In the TIMER mode, however, the command
+does not actually stop the C/T.
+D.3.2 COUNTER MODE
+Orn the counter mode, the C/T counts down the number of
+pulses written into CTUR/CTLR, beginning at the receipt
+command. The
+reaching the count of 0000;g. The C/T will continue to
+count past the 00006 and underflow (with the next count
+Obeing FEFF 16) until itis stopped by the CPU via a “STOP
+‘COUNTER®comimand. If OP3 is programmed to be the
+output.of the G/T, thévoutput will remain high until the
+terminalcount is-reached}.at which time the output goes
+low. It then’returns.to the high’state and ISR[3] is cleared
+when the C/T<is stopped (via the “STOP COUNTER”
+command). A“START*GOUNTER®,.command while the
+counter is running restartsthe couftér with the values in
+CTUR/CTLR. The CPU may<change the contents of
+CTUR or CTLR at any time but the new count takes effect
+only after the subsequent START COUNTER command.
+If new values are not programmed the previous values
+are preserved and used for the next cycle.
+TOMfe” EXAR RRESCOS'
+Az 4 4 a a a a
+D.4 External Inputs
+The DUART allows for some of the Input Port pins (IP2 -
+IP5) to be used as direct external inputs to the timing
+control block as timing sources for the transmitters and
+receivers of both channels. Please note that the user can
+specify whether a clock signal, applied to one of these
+external inputs, is a 1X or a 16X clock signal; via the clock
+select registers (see below). For a more detailed
+discussion on the input port pins and their function, please
+see Section E.
+D.5 Clock Select Registers, CSRA and CSRB
+In Figure 5, the Clock Select Registers (CSRs) are the
+32:1 MUX’s. The clock select registers are the means that
+the user can select which clock signals will drive the
+transmitters and receivers of both channels. The CSRs
+allow the user to select the 23 different standard bit rates
+from the BRG, the Counter/Timer output, or to use an
+external input as the timing source for the transmitters
+and _ receivers. Table 8 and Table 9 present the
+relationship between the contents of the CSRs and the
+clock source driving the transmitters and receivers.
+Bit 7 Bit 6 | Bit.5 | Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Receiver Cork Selec Transmitter Clock Select
+See Tab 2 Ye. See Table 9
+“S&S Y
+Table 8. Bit> ©, MeGjock Select Registers, CSRA and CSRB
+My “A
+Field am o om Bit Rate
+CSRI[7:4] ACRI7] = 0 (Bit Rate.Set #1)”. i, ACR[7] = 1 (Bit Rate Set #2)
+CSR[3:0] X=0 IK = 1 "OR X=0 X=1
+0 0 0 0 50 C7 A Ty SJ 75 50
+o | o | o } 1 110 ~Q 110 0, ~ . 110 110
+o | o |} 1 0 134.5 S45 | % “%,134.5 134.5
+0 0 1 1 200 1509 YA. oe 50 200
+0 1 0 0 300 3600 “ay | 4s - 360... 3600
+o | 1 | o | 4 600 144K (© G “800 ‘4 14.4K
+o | 1] 41 | 0 1200 28.8K os. “Ye00, " Y _ 288K
+0 { { { 1050 57.6K / 2000), Vo 576k
+1 0 0 0 2400 115.2K 2400 % e,| 115.2K
+1 0 0 1 4800 4800 4800 | 4800
+1 0 1 0 7200 1800 1800 7200
+1 0 1 1 9600 9600 9600 9600
+1 1 0 0 38.4K 19.2K 19.2K 38.4K
+1 1 0 1 Timer Timer Timer Timer
+1 1 1 0 External - 16X External - 16X External - 16X External - 16X
+1 1 1 1 External - 1X External - 1X External - 1X External - 1X
+Table 9. Bit Format of the Clock Select Registers CSR[3:0] and CSR[7:4]
+29
+TOMXR68C681 4% EXAR
+Az 4 4 a a a a
+Please note that Table 6 calls for the user to specify the
+following parameters:
+e ACRI[7] - the most significant bit (MSB) of the Auxil-
+iary Control Register
+e X- The Extend bit
+ACR[7] is the MSB of the auxiliary control register, and
+can easily be programmed by writing 1xxxxxxxb or
+Oxxxxxxxb to the ACR, in order to set or clear,
+respectively.
+(Note: the b suffix denotes a binary expression. x = don’t care
+value).
+X - The Select Extend bit
+Each transmitter and receiver, within the DUART has an
+extend bit that can be set or cleared by writing the
+appropriate data to the channel’s command register.
+Although this information can be found in Table 1
+Table 10 summarizes these commands, and their effect
+on the extend bits.
+Register >» Contents Resulting Action
+Command Register A, CRA “%® 0816
+Command Register A, CRA’ 4°. &y,0916
+Command Register B, CRB ‘ SL Gate
+Command Register B, CRB bo 0Bte
+Set Rx BRG Select Extend Bit (X = 1)
+Clear Rx BRG Select Extend Bit (X = 0)
+Set Tx BRG Select Extend Bit (X = 1)
+Clear Tx BRG Select Extend Bit (X = 1)
+%“ iffo
+Table 10. Ba
+AY ‘,
+Vv
+Note: if the user programs either nibble oh, aC
+Select Register (CSRn[7:4] or CSRn[3:0]) with Values
+ranging from 016 to C16 then the user is using the BRG
+a source for timing. However, these standard bit rates”
+(presented in Table 9) apply only if the X1/CLK pin is
+driven with a 3.6864 MHz signal. Ifa signal with a different
+frequency (fo) is applied to the X1/CLK pin, then the
+DUART channel is running at the following baud rate:
+Actual Baud Rate =
+[Table 9 Baud Rate Value] « fo
+3.6864 MHz
+provided that fo is between 2.0 MHz and 4.0 MHz.
+Additionally, as in the case for standard baud rates, the
+actual frequency of the clock signal will be 16 times these
+values.
+1X vs 16X Clock Signals
+The terms “1X Clock” and “16X Clock” have been applied
+throughout this text. Therefore, it is important to discuss
+their meaning and_ significance. A “16X Clock”
+over-samples the received serial data by a factor of 16.
+30
+ork bagandponto Over the Extend Bit
+Y
+~~
+x oc,» Whereas 2 “1X Clock” only samples the signals once per
+bit periods, From this, one should correctly conclude that
+~ greater aeCcuracy (lower bit error rates) are achieved via
+the use.of the 16X clock in lieu of the 1X clock. The
+“ollowiney paragraphs.will clarify the reasons.
+A Qeiver’ ohe of thé-DUART channels is clocked by a
+local timing soutce(fromthe, timing control block). If this
+receiver is“active’ahd is receiving data from a remote
+serial transmitter, that transmitterfis also clocked by its
+own local timing Sources Hencey there is no guarantee
+that the clock frequency for the receiver is exactly the
+same as that for the remotedtransmitter. This is a
+characteristic of |§ asynchronous serial data
+communication. Although the receiver and remote
+transmitter have been programmed to receive and
+transmit data at exactly the same baud rate, sufficient
+differences in the frequencies of the two clock sources
+(local receiver and remote transmitter) can contribute to
+bit errors in the receiving process, as presented in the
+following discussion.
+Suppose that we havea Serial data transmission system
+as depicted in Figure 10 This system consists of a remote
+transmitter (Tx), and a local receiver (Rx).
+TOMfe” EXAR PS
+AZ _ 4 ae a a ay
+Transmitter Receiver
+Tx
+T
+Tx Clock
+Rx
+y Rx Clock
+Figure 10. Example of a Serial Data Transmission System
+Let us further assume that the“recei én is clocked by a
+source that is slightly faster than that ofthe transmitter,
+and that the receiver is only sampling is serial pia once
+Vly
+@ a) Sy 4
+Figure 11. Receiver (1X) Sampling, tfthe ER.MN
+than the Ty clock.fp (2°) “Fe
+Figure 11 shows that the phase relationship between the
+receiver’s sampling point and each serial data bit is
+changing. In this case, the receiver is sampling each
+serial data bit, earlier and earlier in the bit period, with
+each successive data bit. This phenomenon is known as
+yirv20f fF Ff f Ff ff ff 7 77
+31
+per bit period. Figure 11 presents the results of this
+phenomenon.
+(am x
+iS slightly faster
+A CH %
+receiver drift. If there is no Correction for receiver drift,
+there will be many errors inGte transmission and
+reception of this serial data, as depicted below in
+Figure 12.
+TM
+TOMXR68C681
+iI 4 4 a a a a
+Received Data 0 1 0
+4% EXAR
+|
+Actual Data 0 1 0
+Figure 12 Illustration of an Error Due to Receiver Drift.
+Figure 12 shows the receiver samplityan eight bit string
+of data with bit pattern 0101010. It is interesting tonote
+that, in this figure, the receiver sampled 2 Maabickh
+should be noted that receiver drift canal$o be a’probl
+clock.
+VPy
+device also accommodates 16X receiver oversampling of
+the START bit). Therefore, in these devices, when the
+receiver detects the occurrence of a START bit, it (the
+receiver) will begin oversampling this START bit by a
+the local receiver is slower than the remgip traeaitter A actor of 16. However, after seven 16X clock periods has
+“~¥ oO, * élapsed, the receiver will assume this point (within the
+START bit) to be the mid point of the bit period, and will
+In general the bit-error-rate, for this “uncorrected’’system “> cease oversampling of the START bit, and of the
+is a function of the timing differences between the Tx.an
+Rx local clock signals. However, in order to correct f OS)
+“subsequent data. From this point, through the end of the
+character,thé»receiver will sample the serial data stream
+receiver drift and to minimize the BER during serial data oat the1X rate. Stated another way, once the receiver has
+transmission, many UARTs in the market place, employ
+receiver oversampling of the START bit. When this
+feature is employed, the receiver, upon detection of the
+START bit, will begin oversampling this START bit by
+some integer factor. Typically, for most present day
+UARTSs, this over-sample factor is 16. (The XR68C681
+32
+4#6ached what it believes to be the mid-point ofthe START
+bit,the receiver will,rom that point, begin sampling the
+serial data at‘-bit period-intervals (see Figure 13). After
+the receiver-has‘teceived the STOP bit, it will await the
+occurrence (ofthe START bance the START bit has
+been detected, thisoversampling procedure is repeated.
+Sill aah i " =
+TOMwe” EXAR
+iI 4 4 a a a
+Chosen as
+the Midpoint
+of the Bit
+> a
+1 Bit Period
+Vv
+XR68C681
+7- 16X clock
+periods
+“yy
+%,Say Typical Sampling Pattern of each Receiver
+os
+“SY
+The oversampling technique mitigates many ot ithe serial
+data bit errors by attempting to adjust’; Ahe receiver
+sampling point, to near the midpoint GFthe bit periods, ona
+character to character basis. This approach iis successf
+for two reasons: 4, %
+QO
+1. It offers periodic correction to the ReceiverSA sind,
+‘or point.
+2. It limits the Receiver drift phenomenon vowed,
+sampling point adjustments) to typically at most 12
+bits (8 bit character + parity and STOP bits).
+Therefore, ifthe user selects to receive data at a baud rate
+of 9600 baud; upon detection of the START bit, the
+receiver will begin sampling the data at (9600 x 16) =
+153,600 Hz. However, once the receiver has
+oversampled up to the 7th 153.6 kHz clock pulse, it will
+mark this location as the midpoint of the START bit. From
+this point on, the 153.6 kHz clock signal is divided by 16 to
+generate the sample clock (9600 Hz) for the remaining
+data and overhead bits of the character.
+The XR68C681 device gives the user the option to
+declare an external input clock signal as either a 1X or
+16X clock signal. Whenever the user is given a choice to
+use either the 1X or 16X clock signal (per the Clock Select
+Registers), the user is advised to always use the 16X
+clock, in order to mitigate the effects of receiver drift. The
+user is further advised never to use the 1X clock features
+of the DUART, unless the incoming serial data stream is
+synchronous with the receiver (1X) clock.
+y Rv 210f fF Ff Ff Sf f/f ff 7 7
+33
+oa the XR68C681 Device.
+D.7 Application Examples using the Timing Control
+Block
+a In order to clarify the roles of the assets within the timing
+Fontrol block, three examples are included.
+Example A: Using the BRG
+Supposethatthe userwishes to receive and transmit data
+ata’rate of 1Ypyiors via channel A. The user must do the
+follomayg. .
+%0 sWse“@3.&, *MHz crystal oscillator across the
+“SA [CLKand x2pins; or driving a 3.6864 MHz TTL
+signal i to the.X1/CLG pin (with the X2 pin floating).
+2. Write \16,t0‘CommandRegister A.
+This stepwil?set the ranstngs BRG Select Extend
+bit (X = 1). ). VY oR 2,
+3. Write 0846 to Fron Kes A.
+This step will set the Receiver BRG Select Extend bit
+(X = 1).
+4. Write 1xxxxxxxb to ACR.
+This step selects “Bit Rate” Set #2 per Table 9 of this
+data sheet.
+Where theb suffix denotes a binary expression, and x
+denotes a “don’t care” value for the binary expression.
+5. Write 8816 to CSRA.
+This step sets the receive and transmit bit rate for
+channel A to 115.2kbps (per Table 8 and Table 9).
+TOMXR68C681
+Example B: Programming the Bit Rate via the
+Counter/Timer
+Suppose the user wishes to transmit and receive data at
+62.5kbps via channel B. Please note that this particular
+bit rate is not offered by the BRG. In this case the user can
+do the following.
+1. Drive a 4 MHz TTL signal into the X1/CLK pin, while
+the X2 pin is left floating.
+Write 001g to CTUR and 02;¢ to CTLR.
+This steps results in the C/T generating a square wave
+of frequency = 4 MHz/2-[2] = 1 MHz.
+Write 110b to ACR[6:4]. >
+This will set the C/T into thetimer hee, and select the
+Timing source for the C/T tobe theOS input.
+Write DDig¢t RB. < rite 1gto CS SY “~C
+This will specify that the timing sourcefor thé:receiver
+and transmitter of channel B will be derived from the
+C/T. Please note that when*the DUART (is
+programmed in this configuration,”the C/T.‘output Os
+represents a 16X over sample of the Trahsmittedand
+Received data. Therefore, the chip circuitry will divide”
+the 1 MHz square wave by 16, just likefor clocksignals~ »,
+originating from the BRG. Ox
+Thus: Bit Rate = 1 MHz/16 = 62.5kbps.
+WW
+®
+g
+34
+4% EXAR
+Example C: Using the External Input Ports
+Suppose that, in addition to running channel B at
+62.5kbps (see Example B), he/she wants to Transmit and
+Receive data at 1Mbps via channel A.
+The user needs to perform all of the steps presented in
+Example B, along with the following:
+1. Write xxxx01xxb to the OPCR (Output
+Configuration Register).
+Port
+This step allows the 1 MHz square wave from the C/T to
+be output on OPS.
+2. Externally connect the OP3 pin to the IP3 and IP4 pins.
+Thereby applying a 1 MHz square wave into these
+two input pins.
+3. Write FF;g to CSRA.
+This step will specify that the timing source for the
+Transmitter and Receiver of channel A will be derived
+from input pins IP3 and IP4, respectively. Additionally,
+this step allow the DUART hardware to presume that
+these input signal are 1X signals. Hence, there is no
+division-by-16 of this signal. Therefore, the bit rate of
+channel A is at 1Mbps.
+Please note that if the user were to apply this example,
+he/she would be responsible for ensuring that the
+“incoming>sérial data stream is synchronous with the 1
+6 OS! signal; in order to minimize bit errors.Ze” EXAR
+I 4 a a a a a
+D.8 Explanation of Clock Timing Signals
+The purpose of this section is to explain the Data Sheet specification on the Timing Control Block parameters. In the
+past, this subject has been the source of considerable confusion by numerous users.
+XR68C681
+Limits
+Symbol Parameter Min. Typ. Max. Units
+tcLK X1/CLK (External) High or Low Time 100 ns
+fotk X1/CLK Crystal or External Frequency 2.0 3.6864 4.0 MHz
+tcTc Counter/Timer External Clock High or Low Time - 100 ns
+IP2 Input
+foTc Counter/Timer External Clock Frequency - IP2 0 4.0 MHz
+Input
+tRTx RXC and TXC (External) ) High or Low Time - via 220 ns
+IP2, IP3, I Spane,
+frtx RXC and TXC)(Extern 0, er oauency - via IP2,
+IP3, IP4, and(5
+fatx - 16X 16X Ss % (oy, 0 2.0 MHz
+fatx - 1X 1x “Oy 0 1.0 MHz
+--— %. DS, %
+Table 11. The XR68C681 Data’Sheet, presents the following parameter specifications, in the
+“ACTOECTRY LCHARACTERISTICS”
+tcLk -X1/CLK (External) High or Low Time 2. ©, %, Gyunteritimer External Clock Frequency - IP2
+olnput “Sy
+The DUART employs dynamic logic throughout mu Py
+its circuitry. Therefore, tok tetc, and fict limits are needed i
+order to ensure that the device will function properly. This
+parameter placesa lower limit on the amount of time that
+the signal applied at the X1/CLK pin must reside at the
+high and low states.
+fe_k - X1/CLK Crystal High or Low Time
+This parameter specifies the range of frequencies
+permissible at the X1/CLK input, via either crystal
+oscillator or applied TTL input signal. Therefore, the use
+can only apply between 2.0 and 4.0 MHz at this input.
+tctc - Counter/Timer External Clock High or Low
+Time - IP2 Input
+This parameter places a lower limit on the amount of time
+that the signal, being applied to the IP2 pin for use by the
+Counter/Timer, can reside at the high and low states.
+Please note that this limit has no relationship with the
+parameter trtx, which is another spec associated with the
+IP2 input.
+35
+oOhisas no ryplaces an upper limit on the input
+frequency: being applied to the IP2 pin, for use by the
+Counter/Timer:>, The spec basically states that a signal
+with frequency upto 4.0:MHz can be applied at the IP2
+pin, and ‘still-be properly handled by the Counter/Timer.
+This spec.isnotrelatedto theparameter tratx, which also
+specifies limits On signals) applied)to IP2 or other input
+pins, for use at t external olock source for transmitter
+and receivers. rw)
+» Vv 2
+Ou
+VT
+trtx - RXC and TXC (External) High or Low Time -
+via IP2, IP3, IP4 and IP5
+This spec places a lower limit on the amount of time that a
+signal, being applied at the general purpose input pins,
+IP2 - IP5, for use as the transmitter and receiver clock
+source, can reside at the high or low state. This spec has
+no relationship to tctc, even though it is also applies to
+input pin IP2.
+TOMXR68C681 fe” EXAR
+frtx - RXC and TXC (External) Frequency- via IP2,
+IP3, IP4, and IP5
+This spec places limits on both the 1X and 16X external
+signals that are to be used to clock the transmitters and
+receivers. Ifthe user wishes to use a 1X clock, he/she can
+only apply a signal with frequencies up to 1.0 MHz. This
+input will results in a bit rate of 1Mbps (See Example C). If
+the user wishes to use a 16X clock, he/she can only apply
+a signal with frequencies up to 2.0MHz. Since this 2.0
+MHz clock signal is a 16X signal, this will result in a
+maximum bit rate of 125kbps.
+In summary, the DUART timing control block gives the
+user the ability to generate virtually any baud rate that he
+or she desires. The timing control/block gives the user
+access to the following resourdes: ““q
+@ 23 different standard bit rates Via theBRG.
+@ The Counter/Timer, which can be‘configured/to gen-
+erate bit rates which are not available-from the-BRG.
+@ Inputs to the Timing Control Block,(via some input—
+port pins) which allows the use otapsrnaheck Si
+nals to generate a custom bit rate.
+y
+9g
+36
+E. INPUT PORT
+The input port can be used as a general purpose input or
+the DUART can be programmed to use some of these
+inputs for special functions. The current state of the
+inputs to this unlatched port can be read by the CPU by
+reading the IP register (for the states of IPO - IP5). A high
+input signal at the IPR[n] pin results in a logic “1” in the
+IPR[n] bit position, within the IP register. Likewise, a “low”
+input signal at the IPn pin results in a logic “O” in the IPR[n]
+bit position, within the IP register.
+E.1 Alternate Functions for the Input Port
+Table 12 describes the alternate uses for the Input Port
+pins, such as clock inputs and data flow control signals,
+and includes a brief summary on how to program the
+alternate function. A read of the IP registers will show the
+logic state at the pin, regardless of its programmed
+. e . _¢» function.
+DD ha
+| 4 fF @ |
+wT Ln
+df y
+TOMwe” EXAR
+x 49 4 4 a a a
+XR68C681
+Input
+Port Alternate Function(s) Approach to Program Alternate Functions
+IPO
+IP1
+IP2
+IP3
+IP4
+IP5
+CTSA: Clear to Send (CTS) input for channel A.
+Note: this input is Active Low, for the CTS function.
+CTSB: Clear to Send (CTS) input for channel B.
+Note: This input is Active Low for the CTS function
+CT1_EX: Counter/Timer 1 External Clock Input.
+RXCB: External Clock input for Receiver channel B
+DN
+TXCA: External C eis Transmitter channel A
+Cw > \ ©
+RXCA: External Clock input ep A
+9,
+TXCB: External Clock input for wor
+IPO can be programmed to function as the CTSA input
+by setting MR2A[4] =1. For a more detailed discussion
+on this function, please see Section G.3
+IP1 can be programmed to function as the CTSB input
+by setting MR2B[4] =1. For a more detailed discussion
+on this function, please see Section G.3
+IP2 can be programmed to function as the external
+clock input for the Counter/Timer by setting ACR[6:4] =
+[0, 0, 0]. Fora more detailed discussion into the effect
+of this action please see Section D. 2.
+IP2 can also be programmed to function as the external
+clock input for the receiver of channel B by setting
+CSRBJ7:4] = [1, 1, 1, 0] for the 16X Clock, or CSRB[7:4]
+= [1, 1, 1, 1] for the 1X Clock.
+IP3 can be programmed to function as the external
+clock input for the transmitter of channel A by setting
+CSRAJ[3:0] = [1, 1, 1, 0] for the 16X Clock, or CSRAJ[3:0]
+= [1, 1, 1, 1] for the 1X Clock.
+IP4 can be programmed to function as the external
+clock input for the receiver of channel A by setting
+CSRA|7:4] = [1, 1, 1, 0] for the 16X Clock, or CSRA|7:4]
+= [1, 1, 1, 1] for the 1X Clock.
+IP5 can be programmed to function as the external
+clock input for the transmitter of channel B by setting
+‘|(CSRB[3:0] = [1, 1, 1, 0] for the 16X Clock, or CSRB[3:0]
+ee 1, 1] for the 1X Clock.
+E.2 Input Port Configuration Registers (IPCR)
+The Input Port Configuration Register is a “Read-Only
+register that supports the following two functions:
+a wy
+Table 12. Listing of ator Ser ib for théInput Port Pins
+yN \ © ) e° Wa.
+” cone Obs, xo Boy Configuration Register is
+functionally divide opencaa
+1. To let the user know which of the four input port pins :
+IPO - IP3, has changed logic state, since the last read
+of this register.
+1. Bits 7 - 4:“Chanacin-Louie State Identification bits.
+2. Bits 3-0: Thecurrentstate.ofInput Pins IPO - IP3.
+2. To let the user know the current logic state of these The bit format of the Input Port Cofifiguration Registeris
+four input pins. presented belowin Table 13.
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Delta IP3 Delta IP2 Delta IP1 Delta IPO IP3 IP2 IP1 IPO
+0=No 0=No 0=No 0=No 0 = Low 0 = Low 0 = Low 0 = Low
+1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = High 1 = High 1 = High 1 = High
+Table 13. Bit Format of the Input Port Configuration Register (IPCR)
+A brief discussion of each bit-field, within this register follows.
+37
+TOMXR68C681 4 EXAR
+Bits 7-4: “Change in Logic State” Identification Bits
+These bit-fields are “Reset Upon Read” and are controlled by “Change of State Detectors”. These “Change of State
+Detectors” are provided for input pins IPO through IP3. If these “Change of State Detectors” detect a change in logic
+state in any ofthese four input pins, then they will identify the “toggling” input by setting the corresponding “Delta” bit-field
+(within the IPCR) to “1”. Ifthe “Change of State Detectors” do not detect a change of state, at a particular input, then they
+will reflect this by keeping the corresponding bit-field(s) set to “O”.
+In other words, if input pin IP3 experiences a change in logic state, then bit 7 will contain a logic “1”.
+Bits 3-0: “The Current State of Input Pins IPO - IP3”
+These bit-fields are“Read Only” and reflect the current logic state at the IPO through IPS input pins.
+In order to enable the “Input Port Change of State” interrupt, one must do the following.
+e@ Write the appropriate data to thé lower nibble of ACR. The bit formats for ACR is presented below. Please note
+that the applicable bits, within the AGR register, are shaded.
+e The upper nibble of the IPCRéwill indicate which of the four inputs pins experienced the change of state. The
+lower nibble of the IPCR presentstthe present state of these pins. Therefore, when reading the IPCR, in re-
+sponse to the “Change of State” nee, oy will determine:
+e The input pin(s) that toggled «
+e The final state of the changing reg nO
+e Setting IMR [7] ome “e,
+Bit 7 Bité | Bits 7pit “Ol. %& Bit 2 Bit 1 Bit 0
+BRG Set Counter/Timer Mode and Sour. 7 Delta IP3- ) Delta IP2 Delta IP1 Delta IPO
+Select dA be Interrupt . -_Interrupt Interrupt Interrupt
+0 = Set 1 See Table 7 ~@| 0=O0FF 7.0 = OFF 0 = OFF 0 = OFF
+1 =Set 2 ais By | y= ON 1= ON 1= ON
+“4 > v7
+Note:
+Table 14. ACR- Auxiliary Capyol Rebister >
+‘Oo ~~,
+This “two-tiered” interrupt enabling/disabling approach, forthe “Input Change bE rState” / flexibility forthe
+user. Setting orclearing the bitsin ACR[3:0] allows the userto specify exactly which Input Portpins fo beénabled (ordisabled) for
+hk
+generating the “InputPort Change ofState” interrupt. Setting orclearing IMR[7]allows the userto ‘globall Iycenable ordisable this
+interrupt. OM
+»
+SO ]
+< y Gx 4
+TM
+TOM
+38we EXAR XR68C681
+ix 4 ae a a a a a
+F. OUTPUT PORT
+The DUART consists of an 8 bit parallel output port. The
+output port can be used as a general purpose output or
+can be used for output timing and status signals by
+appropriately programming of the mode registers (MR1A,
+B and MR2A, B) and also the output port configuration
+register, OPCR. When used to output status signals the
+output port pins are open drain, which allows their use ina
+wire OR interrupt scheme.
+Programming the output port is a little different from the
+conventional writes to a typical parallel port or the data
+bus. The output port circuitry consists of the Output Port
+Register (OPR), and the output port, pins themselves.
+The contents of the OPR are(complefénts of the actual
+state of the output port pins. Forexampleyifthe bit OPR[5]
+is set to a logic “1”, this will result inthe,SOP5 pin being ata
+logic “O”. Likewise, ifthe bit OPR[5] is Setto alogi¢®0”, this
+results in the OP5 pin being at a logic “1” Khe other thing
+that makes programming the parallel-port alittle oddis(of
+procedure that one must use to accomplish. this fe
+F.1 Writing Data to the OPR/Output Port Pins
+As mentioned earlier, the state of the OPR and
+consequently, the output port pins is controlled by two
+“Address Triggered” commands.
+e Set Output Port Bits Command
+e Clear Output Port Bits Command
+The procedure and effect of using these commands are
+discussed in the following section.
+F.1.1 SET OUTPUT PORT BITS COMMAND
+The actual procedure used to invoke the “SET OUTPUT
+PORT BITS” command is the same as writing the
+contents on the data bus (D7 - DO) to DUART Address
+OE1¢ for (OP7 - OPO). For every “1” that exists within the
+latched contents of the data bus, the corresponding bit,
+within the OPR is set to a logic “high”. For every “O” that is
+present on the data bus and is written to DUART Address
+When writing to this parallel output port,ne must invoke40 OE'®, the state of the corresponding bit, within the OPR is
+one of the two address triggered commands: “SET
+OUTPUT PORT BITS” and “CLEAR OUTPUT PORT
+BITS.” Itis important to note that when invoking the “SET
+“ unchanged.
+Wé Gould state this another way as: For every “1” that is
+¢present on the data bus, during the use of the “SET
+OUTPUT PORT BITS” command, the user is setting the SQUTPUP‘PORT BITS” command, the corresponding
+bits (to logic “1”) in the OPR. However, this action resul
+in setting the corresponding output port pins, to logic “O”;
+due to the complementary relationship between the state
+of the output port pins and the bits in the OPR. Likewise,
+when the “CLEAR OUTPUT PORT BITS” command is
+invoked, the specified bits, within the OPR are “cleared” to
+logic “O”. However, the corresponding output port pins are
+set to the logic “1” state.
+The state of each bit within the OPR, following a Power-on
+Reset (POR), is all “0”. Therefore, the state of each output
+port pin, following a POR is logic “1”.
+The bits of the OPR can be set and cleared individually. A
+bit is set by the address-triggered “SET OUTPUT PORT
+BITS” command (see Table 1) with the accompanying
+data, at the data bus, specifying the bits, within the OPR,
+to be set ( 1 = set, 0 = no change). A bit is cleared by the
+address triggered “CLEAR OUTPUT PORT BITS”
+command (see Table 71) with the accompanying data, at
+the data bus, specifying the bits to be reset (1 = cleared, 0
+= no change).
+39
+output)port pinis setto a logic“low”. And for every “O” that
+Cis presenton the.data bus, during this command, the state
+‘ofthe cortesponding.output port pin is unchanged.
+For example:/>, '&
+Suppose that théontent afte OPR are OPRI7:0] = [0, 0,
+0,0, 1,1, 1,4]. Reng the signe output port pins are
+as follows: % -
+[OP7, OP6, open oBkigea OP1, OPO] =[1,1, 1,1,
+0, 0, 0, 0]
+If we write the following toBoar Address 0E34¢;
+[D7,...,D0] =[1, 1, 1, 1, 0, 0, 0, 0]; the resulting state of the
+output port register bits follows:
+OPR{7:0] = [1, 1, 1, 1, 1, 1, 1, 1].
+Consequently, the state of the output port pins are as
+follows:
+[OP7, OP6, OP5, OP4, OP3, OP2, OP1, OPO] = [0, 0, 0, 0,
+0, 0, 0, 0]
+This example of the “SET OUTPUT PORT BITS”
+command is illustrated in Figure 14.
+TOMXR68C681
+I 4 4 4 a a a
+Initial OPR[7:0] | of of of of] 1}.1] 1] 1]
+Data Bus,D7-Do [1] 1]1]1]o] of of o] >|
+Final OPR[7:0] | 1 | fea ft} tft] 1]
+ve A
+FT FB “
+f
+aan “OG,
+State of Output Port Pins (OP7 - OPO)
+Li}+]+]i] ofof of oJ
+DUART Address O0Eh |
+Lo} of ofo} of of of oJ
+Figure 14. Illustration’‘of the: RET OUTPUT PORT BIT” Command and its
+Effect on the ee ror "Ye On the State of the Output Port Pins.
+Y
+In summary, for the “SET OUTPUT
+command;
+Dn = 0; results in no change for OPR[n], nor ag
+pin OPn.
+Dn = 1; results in OPR[n] = “1”, and output port pin,
+OPn = “0”
+F.1.2 CLEAR OUTPUT PORT BITS COMMAND
+The procedure for invoking this command is very similar
+to that for “SET OUTPUT PORT BITS COMMAND”;
+except that the user now writes to DUART address OF 16
+for [OP7,...,OPO].
+For every “1” that is “written” to this address, the
+corresponding bit in the OPR register is set to a logic “low”
+and the corresponding output port pin, OPn is set to a
+logic “high”. For every “0” that is written to this address,
+40
+thesstate of the corresponding OPR register bit, and in
+» turn’the state of the output port pin is unchanged.
+For example:
+~"Stippose-that, the contents of the Output Port Register,
+OPR=[1,1, 1y1,.1, 1, 1, 1]. Consequently, the state of the
+"Go ‘outputportpins ate;
+[OP?,,OP6LOP5, OP4) } OPS, OP2, OP1, OPO}=[0,0,0,0
+0, 0,O50 Dy e
+If we were To,write’ @D7,.Bor = [1, 1, 1, 1, 0, O, 0, O] to
+DUART addrés$0F*6 Ahe eg contents of the output
+port register willbe: Oy 4).
+OPRI7:0] = [0, 0;0, 0, 1, 1°AeA 0°
+Further, the resulting state ofthe-output port pins will be:
+[OP7, OP6, OP5, OP4, OP3, OP2, OP 1, OPO] =[1, 1, 1, 1,
+0, 0, 0, O]
+This example of the “SET OUTPUT PORT BITS
+COMMAND” commandis illustrated in Figure 15.
+TOMfe EXAR
+A 4 a a a a
+Initial OPR[7:0]
+CCPPEErT
+SISESSGe
+State of Output Port Pins (OP7 - OPO)
+Lo} of off} o} of oF
+Data Bus,D7-D0 [ 4]7]1][1]olo]o]o |] >>| ouartAdaressoFh |
+iy
+Final OPR[7:0] vol,o| ope. 1 | 1 | 1 | 1 |
+“So &%
+>
+y >»
+a td fat Ww
+aD
+@w HF
+Li] ]+]s fofo foo}
+y% * wd
+Figure 15. lllustratiotrof the “CLEAR'OUTPUT PORT BIT” Command and its
+Effect on the Output “onRegis % and/the State of the Output Port Pins.
+fa]
+[OP7, OP6, OP5, OP4, OP3, OP2, OP1, OPO] =[1, 1, 1,1,
+0, 1, 0, 1]
+In summary, for the “CLEAR OUTPUT PORT BITS”
+command;
+Dn = 0, results in no change for OPR[n] and no change in
+the state of the output port pin, OPn.
+Dn = 1, results in OPR[n] = 0, and sets the corresponding
+output port pin to a logic “1”.
+Virv20f fF Ff fF f f/f ff 7 7
+OoOA
+Fn
+FALoupakpon Configuration Register (OPCR)
+VS,
+The Soutport,pins can) be used as general purpose
+output pins,for they can beyconfigured to be used in
+alternate functions. “Table 151i lists the alternate functions
+of each of the ryt port pins. ““),°
+ag
+yy Vv 2
+TOMXR68C681 _ZEXAR
+A a a A A
+Output Port Alternate Function(s)
+OPO RTSA: Request-to-Send (RTS) output for channel A. Note: This output is Active Low for the RTS func-
+tion.
+OP1 RTSB: Request-to-Send (RTS) output for channel B. Note: This output is Active Low for the RTS func-
+tion.
+OP2 TXCA_16X Output: Channel A 16X Transmitter Clock Output:
+TXCA_1X Output: Channel A 1X Transmitter Clock Output.
+RXCA_1X: Output: Channel A 1X Receiver Clock Output.
+OP3 TXCB_1X Output: Channel B 1X Transmitter Clock Output:
+RXCB_1X Output: Channel B 1X Receiver Clock Output.
+C/T_1_RDY: The Counter/Timer Ready Output for C/T #1. Note: This output is an Open-Drain output
+when used as the Counter/Timer Ready Output.
+OP4 RXRDY/FFULL_A Output: Channel A Receiver Ready/FIFO Full Indicator. Note: This is an Open-
+Drain outputfortne, RXRDY/FFULL_A function.
+OP5 RXRDY/FFULL_BOutput: Channel B Receiver Ready/FIFO Full Indicator. Note: This is an Open-
+Drain outputfor:the RXRDY/FFULL_B function.
+OP6 TXRDY_A Outputyer ef Naar Ready Indicator. Thisis an Open-Drain output for the
+TXRDY A function:4.
+OP7 TXRDY_B Output: Chen Ma ismitter Ready Indicator. Thisis an Open-Drain output for the
+TXRDY _B wet Me (0,
+Table 15. stnthe Art con for the Output Port
+Many of the Alternate Functions of the various ere ar Yegted by writing the appropriate data to the OPCR.
+The bit format of this register follows. ~ hy
+‘6, A, 74,
+Bit 7 Bit 6 Bit 5 Bit4 > O Bit 3° wal Bit 2 Bit 1 | Bit 0
+OP7 OP6 OP5 OP4 7> On 4G7 OP3 Fo OP2
+0 = OPRI[7] 0 = OPR[6] 0=OPR[5] |0=OPR/4] 00 =OPRE) Oo, 00 = OPR[2]
+1 = TXRDYB 1 = TXRDYA 1 =RXRDY/ |1=RXRDY/ |01=C/T #7 Quine, 01 = TXCA (16X)
+FFULLB FFULLA 10 =TXCB(1%) 110 = TXCA (1X)
+11 =AWY,” 4 11 = RXCA (1X)
+‘%, Gy,
+Table 16. Output Port Configuration Register - OPC! Y. Ay
+‘Gy
+Note:
+OPCR only addresses the alternate functions for output port pins, OP7 - OP2. OPO and OP1 assume their RTS roles if either
+MR1n[7] = 1 or MR2n[5] = 1. Setting those mode register bits enables the RTS function. Otherwise, these two ports will only be
+general purpose output ports.
+G. SERIAL CHANNELS A and B
+Each serial channel of the DUART comprises a which the receiver and transmitter of each channel
+full-duplex asynchronous receiver and transmitter. The | operate independently, the DUART can be configured to
+two channels can independently select their operating | operate in various looping modes, which are useful for
+frequency (from the BRG, the C/T, or an external clock)as = local and remote diagnostics, as well as in a wake up
+well as operating mode. Besides the normal mode in mode used for multi-drop applications.
+424 EXAR BROSCGS'
+yo FEFEFTrC“(i‘(‘C S/S // LY
+In this section certain symbols will be used to denote e@ Clock Select Register (See Section D, Timing Con-
+certain aspects of the Transmitter and Receiver. The trol Block)
+definition of some of these symbols follows.
+TXDn - Transmitter (Serial) Data Output for Channel n G.1 Transmitter (TSR and THR)
+TXCn - Transmitter Clock Signal for Channel n
+RXDn - Receiver (Serial) Data Input for Channel n
+The transmitter accepts parallel data from the CPU and
+RXCn - Receiver Clock Signal for Channel n
+converts it to a serial bit stream where it is output at the
+This section of the data sheet discusses the resources TXDn pin, adding start, stop and optional parity bits as
+that are available to each channel. These resources are —_ required by the asynchronous protocol.
+listed below: , , . . .
+Each transmitter consists of a Transmit Shift register
+e Transmitter (Transmit Holding Register and Transmit (TSR) and a Transmit Holding Register (THR). The THR
+Shift Register) is actually a 1 byte FIFO. Figure 16 presents a simplified
+e Receiver (Receive Holding Regi er and Receive illustration of the TSR and THR. The CPU initiates the
+Shift Register) -~, @&> - transmission of serial data by writing character data to the
+AS S THR. The character will be loaded into and processed
+e Status Register —
+through the FIFO, until it reaches the TSR. During the
+e Mode Register "S.y O ry transition from the THR to the TSR, the character data is
+e Command Register (See Section Prepon serialized and is transmitted out of the chip via the TXDn
+Decoding) Ox : pin.
+“oS (e) “Cf
+Trane (rf Fningwe
+From data bus.
+Parallel Data from
+the CPU
+Ton Way RAY J
+Pen Taney Sri Register ———____y& TXDn
+Y On” yO y Outgoing
+» 72
+War “— Serial Data
+=! % | \
+bob dyl di
+Transmit Holding
+Register
+Figure 16. A Simplified Drawing depicting the Transmit Shift Regis-
+ter and the Transmit Holding Register.
+43XR68C681 fe” EXAR
+cx 4 4 a a a a
+Whenever a transmitter is idle or inactive, the TXDn
+output for that particular channel will be continuously
+marking (at a logic “high’). However, just prior to the
+transmission of a character, the transmitter alerts the
+receiver by generating a START bit. The START bit is
+basically the TXDn output toggling “low” for one bit period,
+following an idle period or the STOP bit of the preceding
+character. Immediately after transmission of the START
+Transmitter Idle
+or Stop Bit
+TXD / { 0 1 n >
+bit, the least significant bit of the character will be sent first
+followed by progressively more significant bits. If the
+communication protocol calls for it, the transmitter will
+send a “parity” bit between the most significant bit of the
+character and the STOP bit. Figure 17 presents the
+waveform (format) of the transmitter (TXDn) output. In
+this case, the transmitter is sending 5Byg¢, with 8-N-1
+protocol (8 bits per character, No-parity, 1-Stop Bit).
+73 y |
+A >, OL
+t %5 , 9 GY
+Start Bit ©.. Stop Bit
+Yel
+Figuré-47. + eautpOavetorm of the Transmitter
+“Whi B, sendi He5D46) a -N-1 protocol).
+The DUART can be programmed to generatev7sprilo) 6 G. E ecewe (RSR and RHR)
+request to the CPU by setting IMR[0O] and IMR[4}).for <«
+“Thefunctionofthe serial receiver is to receiver serial data channels A, and B, respectively. In this case, the DUART
+would generate an interrupt request anytime a transmitter at the“RXDrifiput; convert it to parallel data, where it can
+THR and TSR are empty of characters. The CPU can
+service this interrupt request by writing a character to the
+empty THR.
+The transmitter can be enabled or disabled via the
+command register (see Table 2 in Section B.2). If the
+command is issued to disable the transmitter, while there
+are still characters in the THR and TSR, the transmitter
+will continue transmitting all of the remaining data within
+the THR and TSR, until they are completely empty of
+characters. No new characters can be written to the THR
+once the DISABLE TRANSMITTER command has been
+issued.
+44
+e readsby the CPU. The receiver is also responsible for
+oGAoutinig (oy checking parity, if parity is being used.
+Thefeceiver Cohsists ¢ ofthe Receive Shift Register (RSR)
+and a ReGeive Holding Register (RHR). The RHR is, in
+essence, athree byté FIFO. The receiver receives data at
+the RXDn pin, where itis processed through the RSR.
+Afterwards, the data iis converted’to parallel format, andis
+transferred to theRHR. ThisCharacter iis then processed
+through the 3 bytes of FIFO. Ohée.the received character
+reaches the topofthe FIFO, it can be “popped” or read by
+the CPU; when it reads the RHR. Figure 18 depicts a
+simplified drawing of the receiver.
+TOMfe” EXAR er SSCGS!
+Receiver Clock (from Timing Block)
+Receive Shift Register
+Incoming RXDn >
+RXCn
+Serial Data
+To data bus
+To be read by the CPU
+WULdids
+>»
+y
+>
+Pr
+>
+P
+>
+Pr
+>
+P
+>
+P
+DN ~
+‘A > >
+ce A
+a (w)
+COI bn
+te 9
+Receive Holding
+Register
+Figure 2 Ro. <Leped Drawing of the Receiver Shift
+© Regis and/Receiver Holding Register
+Top OR
+The receiver functions by sensing the voltage"level at 1e 4 To verifythat the detected “low” level in the RXDn input
+RXDn input. When the far-end transmitter is idle, it¢7XD
+output (and consequently, the RXDn_ input) si
+continuously “marking”. During this period the receiver é
+inactive and is not receiving or processing any data:
+However, when the far-end transmitter sends the START
+bit, (with its TXDn output toggling “low’), a receiver clock,
+which is 16 times the baud rate (with the16x clock), will
+start sampling this START bit. If the receiver determines
+that its RXDn input is still “low” after its 7th sample, then
+the receiver hardware considers this signal to be a valid
+START bit. If the RXDn input is not “low” at the 7th
+sample, the receiver will ignore this downward pulse as
+“noise”. From this 7th sample on, the receiver will sample
+each successive bit at one bit-period intervals (1/baud
+rate) with the 1x clock. The purpose of this 16x clock is
+then two-fold.
+y rv 210 f Ff fF Ff f ff f/f ff TF,
+45
+‘A; “bit period.
+isindeed a START bit.
+\S2eTo establish the phase relationship between the 1x bit
+“Sampling clock, and the incoming serial data stream.
+Th@:ideaIs Qsample each data bitin the middle of its
+/ rp.
+Please note that if at6Xclockis selected for the receiver,
+over-Draping pgcedfe c occurs with each and every
+start bit.”
+The recei(Q far KoneiSeample(and receive) each
+bit of the characterthatfollows thé,START bit, at one-bit
+time intervals. Upoi receptionofthe ¢ Character’s MSB the
+receiver will check parity (if programmed) or will sample
+for the STOP bit. Ifthe receiver samples a mark condition
+at this time and the parity check (if any) was valid; a
+successful reception of the character is presumed; and
+the receiver will prepare to sense and oversample the
+occurrence of the START bit for the next character.
+TMXR68C681 4% EXAR
+Receiver Errors
+If the receiver does not sample a “mark”, at the presumed
+time of the STOP bit, a Framing Error (FE) is flagged by
+setting, SRn[6] =1. If, upon complete reception of the
+character, the subsequent parity check is incorrect, a Parity
+Error (PE) is flagged by setting SRn[5] = 1. If the RHR was
+full, and another character existed in the RSR; and if more
+data enters the DUART via the corresponding RXDn pin;
+then the character in the RSR will be overwritten, and a
+“Receiver Overrun Error’ (OE) condition will be flagged in
+the Status Register (SRn[4] = 1). This phenomenon
+obviously results in a loss of data.
+Finally if the RXDn input is held at the space condition for
+an entire character period, and no STOP bit was detected
+(STOP bit sampling resulted in a space); a Received
+Break condition (RB) is presumed; iis conditionis
+detected several things happen. . \o) y
+1. The “Received Break” condition flagged An the
+Status Register (SRn[7] = 1). ye Cis
+Ss
+2. The “Break” character is loaded into Te RR.
+once again be requested (if programmed) and flagged in
+the interrupt status register.
+The DUART can be programmed to generate an interrupt
+request to the CPU if a RXRDY (Receiver Ready) or a
+FFULL (FIFO Full) condition exists for either channel. A
+RXRDY condition exists when at least one character of
+data exists within the RHR, and is ultimately waiting to be
+“popped” and read by the CPU. The FFULL condition
+exists when the RHR is completely full and cannot accept
+any new characters from the RSR until the CPU has read
+or “popped” the FIFO. The user can select the interrupt
+request to occur due to either (but not both) the RXRDY or
+FFULL condition via the channel mode registers. These
+interrupts are enabled by setting IMR[1] and IMR[5] for
+channels A and B, respectively.
+Each channel is equipped with numerous other registers
+that are used to provide control and monitoring of these
+channels. Some of these registers were discussed in
+earlier sections of the data sheet. However, a detailed
+discussion of the remainder of these registers are
+However, no further datais receivedor loaded-into the2 presented in the following selection.
+RHR until the RXDn input returns to,A “mark”
+yf
+“C G3Mode Registers, MR1n and MR2n
+3. The corresponding “Delta Break” sero is *
+requested (if programmed) and flagged in the ido
+condition.
+status register.
+«The mode registers, allow the user to specify the protocol
+parameters that he/she would like the channel to run at.
+These .registers, also allow the user to configure the
+Once the RXDn input returns to the “mark” condition,~ Opuart channels) to engage in modem handshaking
+subsequent characters will be loaded into the RHR, and
+the corresponding “Delta Break” interrupt condition will
+techniques: »The bitsynin each of these registers are
+discussed iam
+“oO | ~y
+Ce. *L,
+Bit 7 Bit 6 Bit 5 Bit 4 Bit3 “4 Bit Lae “¢Bit1 =| —_Bito
+Rx RTS Rx Interrupt | Error Mode Parity Mode Parity Type.y -“Number of Bits
+Control Select Select Select ize “per Character
+0=No 0=RxRDY 0=Character 00 = With Parity 0 = Even aor 00=5
+1 = Yes 1=FFULL 1= Block 01 = Force Parity 1 = Odd : 01=6
+10 = No Parity 10=7
+11 = Multi-Drop Mode 11=8
+Table 17. The Bit Format for Mode Registers MR1A and MR1B
+46fe EXAR XR68C681
+MR1n for each channel is accessed when the channel’s
+MR pointer points to MR1. The pointer is set to MRin bya
+hardware RESET or by a “RESET MR POINTER”
+command invoked via the channel's command register.
+After any read or write to MR1, the MR pointer will
+automatically point to MR2.
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Channel Mode Tx RTS CTS Enable Bit Length
+Control Tx
+00 = Normal 0 =No 0=No 0 = 0.563 8 = 1.563
+01 = Auto Echo 1 = Yes 1 = Yes 1 = 0.625 9 = 1.625
+10 = Local Loop 2 = 0.688 A = 1.688
+11 = Remote Loop 3 = 0.750 B = 1.750
+4=0.813 C = 1.813
+5 = 0.875 D = 1.875
+6 = 0.938 E = 1.938
+DN 7 = 1.000 F = 2.000
+Y
+Table 18.5The Bit Format for Mode Registers MR2A and MR2B
+MR1n[7] - Receiver Request to Send Control.
+Ordinarily, RTS (Request to Send) is asserted or negated
+by invoking the “SET OUTPUT PORT BITS COMMAND).
+MR1n[5] - Error Mode Select
+This bit controls the operation of the three FIFO status bits
+(PE, FE, Received Break) for the Channel. If this bit is set
+or “CLEAR OUTPUT PORT BITS COMMANDOig the Zio “0”, this particular channel will operate in the
+appropriate manner. However, if MR1 n[7]' =is set then
+the receiver will have control over the negation of the.
+RTSn output. Specifically, setting this bit will allow the“
+receiver to negate RTSn if its RHR is full. This~‘flo
+control” technique is useful in preventing receiver overrt
+errors.
+Figure 24 presents a diagram which illustrates how a
+receiver-controlled request to send configuration would
+function.
+MR1n[6] - Receiver Interrupt Select
+This bit selects either the RXRDY status bit or the FFULL
+status bit of the channel to be used as the criteria for
+generating an interrupt request to the CPU, ISR[1] for
+channel A and ISR[5] for channel B.
+47
+Ww
+“Character” error mode. If this bits is set to “1”, this
+particular channel will operate in the “Block” error mode.
+In the ‘character mode these status bits apply only to the
+character that is currently at the top of the FIFO. In the
+block fmode¢these bits represent the cumulative logical
+©OR ofthe:statusfor all characters coming to the top ofthe
+FIFO since the last“RESET ERROR STATUS” command
+for the.channel.was issued.
+MR1n[4:3)Parity Mode Select
+If “WITH PARITY” orcSFORCE®PARITY” operation is
+programmed, a=parity bitvis added..to the transmitted
+characters and the receiver’performs a parity check on
+received characters. See SectipiyH.2 for description of
+Multi-Drop Mode operation.
+TOMXR68C681
+iI 49 4 4 a a a
+MR1n[2] - Parity Type Select
+This bit selects ODD or EVEN parity if “WITH PARITY
+MODE?’ is programmed and the state of the forced parity
+bit if the “FORCE PARITY” mode is programmed. In the
+multi-drop mode it selects the state of the A/D flag bit.
+This bit has no effect if “NO PARITY” is selected in
+MR1n[4:3].
+MR1n[1:0] - Bits per Character Select
+Selects the number of bits to be transmitted and received
+in the data field of the character. This does not include
+START, PARITY, and STOP bits. A
+Incoming RXDn
+Serial Data >
+Receive Holding
+Register
+4
+8
+A
+Vv
+To data bus
+(To be read by the CPU)
+te? EXAR
+Mode Register 2 (Channels A and B)
+MR2n for each channel is accessed when the channel’s
+MR Pointer points to MR2n, which occurs after any
+access to the channel's MR1 register. Subsequent reads
+or writes to MR2n does not change the contents of the MR
+pointer.
+MR2n[7:6] - Channel Mode Select
+Each Channel can operate in one of four modes.
+e Setting (MR2n[7:6] = 00 configures the channel to
+operate in the normal mode . In this mode, the re-
+ceiver and transmitter operate independently.
+Figure 19 presents a diagram depicting normal
+mode operation.
+TXDn
+4 Transmit Shift Register -———> Outgoing Serial
+Data
+Transmit Holding
+Register
+From data bus.
+(Parallel data from the CPU)
+Figure 19. A Block Diagram Depicting Normal Mode Operation
+48
+TOMfe” EXAR apply.
+x 49 49 4 a a as
+@ Setting (MR2n[7:6] = 01 places the channel in the
+automatic echo mode, which automatically re-trans-
+mits the received data. Figure 20 presentsa dia-
+gram depicting automatic echo mode operation.
+The following conditions apply while in this mode.
+1. Received data is transmitted on the channel’s TXD
+output.
+2. The receiver must be enabled but the transmitter need
+not be enabled.
+RXCn TXCn
+& _RXDn p—=+—¥o— ¥v TXDn
+Incoming +—————>) Receive. Shift Register —>| Transmit Shift Register- > Outgoing Serial
+Serial Data _ on Data
+x1S) Oy ~ Transmit Holding
+o ¢ (a i Register
+»
+Receive Holding “4 Ph oy
+Register YY. Ga s+
+an© y > p
+ws C
+V
+To data bus a CPU On ow)
+(To be read by the CPU) Cr on Y.
+Figure 20. A Block Diagram Depicting “Automatic Bmore rat ANY
+3. The channel’s TXRDY and TXEWMT status bits are
+inactive.
+4. The received parity is checked but is not generated for
+transmission. Thus, transmitted parity is as received.
+5. Character framing is checked but the stop bits are
+transmitted as received.
+6. Areceived break is echoed as received until the next
+valid start bit is detected.
+49
+7. CPU to receiver communications operates normally,
+but the CPU to transmitter link is disabled.
+Each DUART channel can be configured into one of
+two diagnostic modes.
+Local Loopback Mode
+This mode is selected by setting MR2n[7:6] =
+Figure 21 is a diagram depicting local loopback mode
+operation.
+TM
+TOMXR68C681 Z EXAR
+< Vcc
+TM
+TXCn
+RXDn NN Receive Shift Register |€ >| Transmit Shift Register —» TXDn
+VVVVVVVV
+> Transmit Holding
+Register
+Receive Holding A
+Register
+a6:
+4) "GF From data bus.
+(To be read by Ay) > . ©... (Parallel Data from CPU)
+Figure 21. A Block sua Rope sLaSayy gorda Mode” Operation
+In this mode: “@ DM,
+1. The transmitter output is internally connected to the 4. The channel's)RXDn inpat is ignored.
+receiver Input. 5. The transmitteris érabled-bu Up the received need not
+2. The transmit clock is used for the receiver be enabled:Sy) %O “",
+6. CPU to transmitter a y receiver communications
+3. The channel’s TXDn output is held marking (high). continue normally. Q,.
+©) _
+50% EXAR XR68C681
+Remote Loopback Mode
+This mode is selected by setting MR2n[7:6] = 11. Figure 22 presents a diagram depicting remote loopback mode
+operation.
+RXCn TXCn
+Incomin RXDn v y TXDn ;
+Serial Dara — >| Receive oyRegister Transmit Shift Register }#————» sen
+“4,
+% © yTM
+< Son
+a e) Transmit Holdin
+“4 : Vy) Register
+Receive Holding a Ce va
+Register = " Le
+“2 >. 7/ ¢
+4 TM wo) “Oy
+Note: The CPU has no seca pig Serial al Data curt Re ote Loopback Mode.
+6, be 7
+Figure 22. A Block Diagram Depicting Remote Loopback Mode” Operation
+‘DM,
+'®Y,
+In this mode: coneanp’ “be apropriate manner by the system
+software’ However, setting.MR2n[5] = 1 allows the
+channel trafsmnitter to negateyRTS automatically, one bit
+time after the charactersinthe TSA and THR have been
+2. Received data is not sent to the CPU and the error transmitted and are nowempty. "fr
+status conditions are not checked.
+1. Received data is transmitted on the channel’s TXDn
+output
+Figure 26 presents a diagram illustrate how a
+3. Parity and framing (stop bits) are transmitted as — transmitter-controlled request 40 send configuration
+received. would function.
+4. The receiver must be enabled. MR2n[4] - Clear to Send Control
+5. The received break is echoed as received until the _If this bit is a0, the channels CTSn input (IPO for channel
+next valid start bit is detected. A, or IP1 for channel B) has no effect on the transmitter. If
+the bit is a “1”, the transmitter will check the state of its
+MR2n[5] - Transmitter Request-to-Send Control CTSn input each time is it ready to send a character. If
+CTSn_ is low (or “true”), the character is transmitted. If
+Ordinarily, the RTS (Request to Send) output is asserted = CTSn is high (or negated), TXDn remains in the marking
+or negated by invoking the “SET OUTPUT PORT BITS _ state and the transmission of the next character is
+COMMAND” or “CLEAR OUTPUT PORT BITS _ delayed until CTSn goes low. Changes inthe CTSn input
+Firv20f fF Ff Ff f f ff 7/7 Ff
+51
+TOMXR68C681
+iI 4 4 a a a a
+while a character is being serialized do not affect
+transmission of that character. This phenomenon is
+further illustrated in Figure 24 and Figure 26
+MR2n[3:0] - Stop Bit Length
+This bit field programs the duration of the stop bits
+appended to each transmitted character. Stop bit
+duration of 9/16 to 1 bit time and 1 9/16 to 2 bit times, in
+increments of 1/16 bits can be programmed for character
+lengths of 6, 7 and 8 bits. For a5 bit character, the stop bit
+duration can be programmed from 1-1/16 to 2 bit times.
+If an external 1x clockis programmed for the transmitter
+clock (TXCn), MR2n[3] = 0 selects a\stop bit duration of
+one bit time and MR2n{[3] = 1 eS ration of two bit
+times for transmission. Yo)
+‘2 Jy
+The receiver only checks for mark Condition @t the center
+of the first stop bit (thatis, one bit timeafter the last data or
+parity bit is sampled) regardless of theeprogrammed
+transmitted stop bit length. Ifthe aS doés rn %, "G.
+4% EXAR
+a “mark” a “Frame Error” (FE) is flagged in the Status
+Register.
+G.4 Status Register, SRn
+The status register provides the user with status on the
+RHR and THR (receiver and transmitter FIFOs,
+respectively); and serves to provide the CPU with a
+measure of the quality of the reception of data by the
+receiver. FIFO status indicators are useful in polled
+systems and allows the CPU to check and see if the
+Transmitter is empty and/or is ready for data from the
+CPU. The FIFO status indicators also indicate whether or
+not the RHR has a character, which is waiting to be read
+by the CPU, or is full and incapable of receiving any more
+characters without an overrun. The transmitter and
+receiver FIFO status indicators are located in the lower
+nibble of the status register.
+The upper nibble of the status register alerts the user of
+any data reception errors. The bit-format of the Status
+Register and a discussion of each bit follows:
+Bit 7 Bit 6 Bit &,7% So -~ Bit 3 Bit 2 Bit 1 Bit 0
+. Aa’ oO
+Received Framing Parity Error |© val TXEMT TXRDY FFULL RXRDY
+Break Error Evror Wy Wy
+0=No 0=No 0=No O=NO . ky0=NO" 0=No 0 =No 0=No
+1 = Yes 1 = Yes 1 = Yes 1 = Yes(_ “Ts ya b>, 1 = Yes 1 = Yes 1 = Yes
+Table 19. The Bit Format of the Stétus Re Register’s "S'SRA and SRB
+SRn[7] Received Break
+This bit indicates that an all zero character of the
+programmed character length was received without a
+stop bit. Only a single FIFO position is occupied when a
+break is received. Additional transfers into the FIFO are
+inhibited until the RXD line returns to the marking state for
+at least half a bit time. This is defined as two successive
+edges of the internal or external 1x clock.
+When this bitis set, the channel’s “CHANGE IN BREAK
+STATUS’ bitin the ISRis set. The bit in the ISR is also set
+when the end of the break condition, as defined above, is
+detected.
+The chip’s break detect logic can detect breaks that begin
+in the middle of a character. However, the break must
+persist until the end of the next character time in order for it
+to be detected.
+52
+“ YW, «€>.
+Y,R
+If thei,0, My GFthe "mare has been set to
+“Character” Mode; his bit only applies to the character at
+the top of the RHR. This bit will be Cleared if the RXDn
+input is brought to a logic” “high” level, in the next
+character.
+If the “Error” mode has been set to “Block” mode, then this
+bit, once set will remain asserted until the “RESET
+ERROR STATUS” command has been invoked (please
+see Table 2).
+SRn[6] Framing Error
+Following reception of the character bits, and any
+associated parity bit, the receiver will check for a “mark”
+condition one bit-time following the last data or parity bit.
+This “mark” condition is the STOP bit. Ifthe receiver does
+TOMfe” EXAR XR68C681
+not detect a “mark” at this time, the bit is toggled “high”
+flagging the occurrence of a Frame Error (FE).
+If the error mode has been set to “Character” mode, this
+bit only applies to the character at the top of the RHR. If
+this bit is set for a given character, it will be cleared if the
+STOP bit is properly detected in the next character.
+If the “Error” mode has been set to “Block” mode, then this
+bit, once set will remain asserted until the “RESET
+ERROR STATUS” command has been invoked (please
+see Table 2). Please note that if the error mode is “Block”
+this bit, in the status register will remain set, for all
+subsequent characters, independent of the condition of
+these received characters, until the “RESET ERROR
+STATUS” command has been vole
+SRn[5] Parity Error
+‘>
+This bit is set when the “WITH gy OpyrORCE
+PARITY” modes are programmed and ‘ if, the
+corresponding character in the dataeee 0 ee
+with incorrect parity.
+| “Pr
+If the error mode has been set to -chater’Qe,this
+bit only applies to the character at the top ofthe RHRe If
+this bitis set for a given character, it will be cleared ifthe”,
+received parity is correct in the next character. 4
+Ifthe “Error” mode has beenset to “Block” mode, thenthis ©
+bit, once set will remain asserted until the “RESET.
+ERROR STATUS” command has been invoked (please
+see Table 2). Please note that if the error mode is “Block”
+this bit, in the status register will remain set, for all
+subsequent characters, independent of the condition of
+these received characters, until the “RESET ERROR
+STATUS” command has been invoked.
+SRn[4] Overrun Error
+If set, this bit indicates that one or more characters in the
+received data have been lost. It is set upon receipt of a
+new character when the FIFO is full and a character is
+already in the RSR waiting for an empty FIFO position.
+When this occurs, the character in the RSR is overwritten.
+Please note, that unlike the status register bits for FE
+(Framing Error), PE (Parity Error) and RB (Received
+Break), the OE (Overrun Error) indicator is always flagged
+on a “Block” error mode basis. The OE condition is never
+flagged on a character-to-character basis, and only
+cleared when the “RESET ERROR STATUS” command is
+invoked.
+yikv2i0 Ff fF Ff f f f ff f/f /
+53
+SRn[3] Transmitter Empty (TXEMT)
+This bit is set when the transmitter underruns. It is set
+after transmission of the last stop bit of a character and if
+there is no character in the THR or TSR awaiting
+transmission. This bit is cleared when the transmitter is
+disabled, or when the CPU writes a new character to the
+THR.
+SRn[2] Transmitter Ready (TXRDY)
+This bit, when set, indicates that the THR is empty and
+ready to accept a character from the CPU. The bit is
+cleared when the CPU writes a new character to the THR,
+and is set when that character is transferred to the TSR.
+TXRDY is set when the transmitter is initially enabled and
+is reset when the transmitter is disabled. Characters
+loaded into the THR while the transmitter is disabled will
+not be transmitted.
+SRn[1] FIFO Full (FFULL)
+This bit is set when a character is transferred from the
+“On to the RHR and the transfer causes it to become full
+yall three FIFO positions are occupied). It is reset
+whee the CPU reads the RHR. Ifa characteris waiting in
+¢the RSR because the FIFOis full, FFULL will not be reset
+aa) the_@7 the RHR.
+20 Receiver’Ready (RXRDY)
+This bit indicates that at least one character has been
+receivedrand is waiting in the FIFO to be read by the CPU.
+It is set whén.a character is transferred from the RSR to
+the RHR andiis clearéd with?the CPU reads the last
+character currently Jy fiom in theFIFO.
+Please note that’ Some of tHe ‘conditions that are flagged
+by the status register can also, be programmed to
+generate an interrupt request to the CPU. However, there
+are some conditions that are flagged by the status register
+that cannot be programmed to generate an interrupt.
+These conditions are listed below:
+e@ SRn{[6] - Framing Error
+e SRn{[5] -
+e@ SRn[4] - Overrun Error
+Therefore, if system level error-checking is not employed,
+the user is recommended to validate each character by
+checking the status register.
+Parity Error
+TOMXR68C681 Z EXAR
+H. SPECIAL MODES OF OPERATION
+H.1 RTS/CTS Handshaking H.1.1 Receiver-Controlled RTS/CTS Handshaking
+The DUART can be programmed to support RTS/CTS .
+handshaking, as a means of data flow control with other In this mode, the receiver has the ability to automatically
+devices. This section describes two options that the "egate the RTS output (to the transmitting device).
+DUART allows the user in implementing RTS/CTS Specifically, this mode allows the receiver to negate the
+Handshaking. Specifically, these options are: RTS signal if its RHR is full; and, is thereby, very effective
+in preventing receiver overrun errors. Figure 23 presents
+e Receiver-Controlled RTS/CTS Handshaking a diagram of an example illustrating the operation of the
+e Transmitter-Controlled RTS/CTS Handshaking receiver-controlled RTS configuration.
+yr,
+Fe | OWS fi
+Receiving Device “\. “f\., Transmitting Device
+Ws be 4
+7
+% —
+(Orv =6~e ” aa
+DD YA RXDA |< ‘s\ >——1 TXbDB
+4,» wo )
+TXDA 0,
+CTSA “se
+~~ GR
+To CPU
+“€ _ ry
+(ry %,.~¢
+FFULLA
+x
+ae y] “¢ Ve : 4 °
+RTSA 1e..
+<
+Y
+RXDA
+Figure 23. Block Diagram and Timing Sequence of Two DUARTs
+Connected in the Receiver-RTS Controlled Configuration.
+54fe” EXAR XR68C681
+Figure 23 shows two DUART devices, one_ labled
+“Receiving Device” and the other labled “Transmitting
+Device”. This example ignores the fact that the
+“Receiving Device” has a transmitter and that the
+“Transmitting Device” has a receiver. Further, this
+example, is using channel A of the “Receiving Device”
+and channel B of the “Transmitting Device’.
+The example starts with the assumption that the
+“Receiving Device” has been programmed such that
+MR1A[7] = 1. According to Section G.3, this results in
+programming the “Receiving Device” for receiver RTS
+control. Additionally, the “Transmitting Device” has been
+programmed such that MR2B/4] = 1. According to
+Section G.3, the transmitter of yehannel B of the
+“Transmitting Device” has now been’programmed to be
+under CTSB input control. In this example, the “Receiving
+Device” controls the RTSA output)signal.This output
+signal is fed directly into the CTSB inputofthetransmitting
+device. “Ve "YY,
+; - ee "Cx
+If RHRA of the “Receiving Device” is.full (as*depicted by
+indicator will toggle false. In this case, the FFULLA
+indicator is connected to some input port of the CPU. In
+response to the FFULLA toggling false, the CPU would
+interpret this “negative-edge” of FFULLA as an interrupt
+request. The CPU would service this “Interrupt” by
+“writing” [D7,...,D0] = [0, 0, 0, 0, 0, 0, 0, 1] to DUART
+address 0E;g. This action executes the “SET OUTPUT
+PORT COMMAND” and causes OPR(O] to toggle “high”
+and output port pin OPO (or RISA) to toggle “low”.
+Consequently, RTSA is now asserted.
+With the RTSA output of the “Receiving Device” being
+asserted the CTSA input of the “Transmitting Device” is
+now asserted as well, and data transmission from the
+“Transmitting Device” to the “Receiving Device” is now
+permitted.
+Figure 23 shows the RXDA input receiving data after
+RTSA has been asserted. However, in this example, this
+newly received character now causes RHRA of the
+“Receiving Device” to be full. The FFULLA indicator
+status is now asserted and RTSA (of the “Receiving
+the FFULLA output being at a logic shigh’) SRISA’ will, a
+automatically be negated by virtue “of the féceiverye Device”) is now automatically negated via the receiver
+controlled RTS features. Consequently, tHe chaninal.B “control over the RTS signal. Therefore, transmission
+transmitter of the “Transmitting Device” will havevits CTSB” from»channel B of the transmitting device is, once again,
+input negated and will not be permitted to transmit any, ye
+data to RXDA of the "Receiving Device". Ox 4 “Figure 24° presents a flow diagram illustrating an
+If the CPU reads (or “pops”) the RHRA of the receivi algorithm that could be used in implementing the
+device, RHRA will no longer be full, and the FFULLA Osco sonirewys RTS/CTS handshaking mode.
+yikv2i0 Ff fF Ff f f f ff f/f /
+55
+TOMXR68C681 Z EXAR
+For Receiving Device
+1
+MRI1AI7] =
+For Transmitting Device
+MR2B[7] = 1
+» START
+“a
+“ - ASSERT RTSA
+rite On Lh to QUART Address OEh
+this invorésthe“SET OUTPUT
+PORT BITSYCOMMAND?’ and sets
+the, Sypeut Port. Vpin, OPO to a logic
+yy “O”.) ¢C
+RTSA is Automatical
+Negated by Receiver “,
+Controlled RTS Functions :
+> VY,
+Figure 24. A Flow Diagram Depicting an A That bis be Used
+to Apply the Receiver-Controlled RTS/CTS:ee Mo We.
+Ge - y <\)
+H.1.2 Transmitter-Controlled RTS/CTS Handshaking
+In this mode, the transmitter now has the ability tonegate — this mode allows the Transmitter to negate the RTS
+the RTS output (to the Receiving Device). Specifically, signal, one bit period after emptying its THR and TSR.
+56fe” EXAR XR68C681
+Transmitting Device Receiving Device
+RTSA IP2
+(OPO) (RTS-in)
+CTSA le OP3
+(IPO) |~ (CTS-out)
+TXDA >| RXDB
+TXRDY_A
+(OP7)
+To CPU
+TXRDY_A a
+a A - — (~ We 2
+RTSA “} A Ys. [
+_ oO, _
+CTSA 4}, V0,
+“t_ RXDA -———>a FJ]. i
+a SL
+Figure 25. Block Diagram and/Timing Sequence of Two DUARTs Connected
+in the Transmitter-RTS Contipiied Configuration.
+Figure 25 shows two DUART devices, one /
+“Transmitting Device” and the other, “Receiving Device”
+This example starts with the assumption that th
+“Transmitter Device” has been programmed such that
+MR2A[5] = 1 which results in programming the
+“Transmitting Device” for Transmitter-RTS Control. This
+example further assumes that the “Transmitting Device”
+has been programmed such that MR2A[4] = 1. According
+to Section G.3, the transmitter of channel A of the
+“Transmitting Device” has now been programmed to be
+under CTSA input control.
+In the case of the “Receiving Device”, IP2 (RTS-in) has
+been programmed to generate an “Input Port Change of
+State” interrupt request to the CPU. The firmware for the
+interrupt service routines is written such that if the IP2
+input were to change and IPCR[2] = 0, the CPU would
+“write” [D7,..., DO] = [0, 0, 0, 0, 1, 0, 0, 0] to DUART
+address OEjg. In this step, the interrupt service routine
+would invoke the “SET OUTPUT PORT BITS
+COMMAND”, and in the process toggle OPR[3] to a logic
+“high” and the output port pin, OP3, (CTS-out) to a logic
+“low”. This would, in turn, assert the CTSA input of the
+57
+“Transmitting Device” and allow it to transmit data to the
+“Receiving Device”.
+Once channelAtransmitter has emptied both its THR and
+TSR of*data, it“wilk negate the RTSA output, via the
+“Transmitter-RTS Control” feature. When the RTSA
+outputofthe “Transmitting Device” is toggled “high”, the
+IP2 (RTS-in). is @lso toggled “high”, thereby generating
+another “Input Change.of Siai 2” interrupt request to the
+CPU. With IPGR1[2)<>4, t @’ likely interrupt service
+routine would be'to“Write” [D7,...,D0}, = [0, 0, 0, 0, 1, 0, 0,
+0] to DUART address OFy@/“ln this step, the Interrupt
+service routine would invoke’ the “CLEAR OUTPUT
+PORT BITS COMMAND”, and inthe process toggle OP3
+(CTS-out) “high”. This would in turn negate the CTSA
+input of the “Transmitting Device” and inhibit the
+transmission of data from the channel A of the
+“Transmitting Device’.
+Figure 26 presents a Flow Diagram which depicts an
+Algorithm that could be used to implement the
+transmitter-control RTS/CTS handshaking mode. Please
+note that the shaded blocks pertain to occurrences within
+the “Receiving Device”. Whereas the “White” blocks
+pertain to operation within the “Transmitting Device.”
+TOMXR68C681 YEXAR
+START
+ASSERT RTSA
+(Write 01H to DUART Address OEh)
+Vv
+CTSA INPUT IS ASSERTED.
+Data transmission is now permitted <
+>| Generate “Input Port Change of State”
+>| Interrupt (IP2) in Receiving Device
+, 4
+ly
+RTSA is Automatically Negated by Y
+Receiver Controlled RTS Function. “eC | VOY
+(OPO toggles “High”) ye
+TOGGLE OP3 (CTS_out) PIN
+“LOW”
+(Write O8h to DUART Address OEh)
+CTSA INPUT IS NEGATED. a7%. 9
+Yes
+Vv
+Data transmission is disabled.
+4
+Yes wy ae No
+TXRDY
+"O%.”
+| “HIGH”
+TOGGLE OP3 (CTS_out) PIN
+(Write 08h to DUART Address OFh)
+wy
+Pav’
+y - y ~
+Figure 26. A Flow Diagram Depicting an algortte (Frere 2Id be‘Uged to Realize
+the Transmitter-Controlled RTS/CTS Handshaking;Mode ZY,
+H.2 Multi-drop (8051 9 bit) Mode
+Each serial channel of the DUART can be configured to
+operate in a wake up mode useful for multi-drop or
+multiprocessor applications. This section will first present
+the concept of the multi-drop mode. Followed by, the
+function and procedure of operating the DUART in the
+multi-drop mode.
+8 | y) 4&
+~ SH.
+4
+Sy
+H.2.1 Concept of Multi-Drop Mode
+This mode is compatible with the serial “Nine bit Mode” of
+8051 family microcomputers. In this mode of operation a
+“master station’, connected to a maximum of 256 slave
+stations is possible, as depicted in Figure 27
+yrv20 ff fF Ff Ff Ff f ff 7 7
+TM
+TOMwe” EXAR
+LIE 4 4 4 a a a
+XRGSCES 1
+Master Device
+TXDn
+if
+Ut
+RXDn RXDn
+00h Oth
+RXDn RXDn
+02h FFh
+Slave Devices
+Figure or se ane Depicting the Concept of Multi-Drop Mode
+Gp
+oF (oy MSB} A/D
+Address/Data Bit
+Figure 28. Bit Format of Character Data Being Transmitted in
+“thy Multhspp
+“Ox
+The “Master Station” communicates to the “Slave
+Stations” by transmitting a character (typically a byte) with
+an “Address/Data” bit flag appended to the end of the
+character. This typically results in nine bits of data being
+transmitted for every character byte, as presented in
+Figure 28
+When the “Master Station” wants to transmit a block of
+data to one of several slaves, it first sends out an address
+byte that identifies the “Target Slave”. An address byte
+differs from a data byte in that the ninth bit is a “1” in an
+address byte and a “0” in a data byte.
+An address byte, however, interrupts all “Slaves” so that
+each can examine the received byte to test if it (the
+individual slave device) is being addressed. The receiver
+of the addressed slave will be enabled and will prepare for
+reception of the data bytes that follows. The slaves that
+were not addressed will leaves their receivers disabled,
+and will continue to ignore the data bytes that follows.
+Fv 210 f Ff Ff Ff Ff f/f fT
+59
+They will be intértupted again when the next address byte
+iSansmiited by theyMaster Device”.
+H.2. 2 BuART Mult-D Diop Operation
+A given chafinel \ within..the DUART is programmed into
+the multi-drop mode by.Setting MR4n[4:3] = “1, 1”. In this
+mode, a transmitted character consists of a START bit,
+the programmed number of:data bits, the Address/Data
+(A/D) flag bit; and the programmed,/STOP bit length. A/D
+= 0 indicates that the character is data, while A/D = 1
+identifies it as an address.
+Transmitter Operation During Multi-Drop Mode
+The user/CPU controls the state of the transmitted
+character by programming MRin[2] of the channel prior
+to loading the data bits into the THR. Setting MR1in[2] =
+“O” results in A/D = “O” and setting MR1n[2] = “1” results in
+A/D = “1”. Figure 29 presents a procedural flow diagram
+for transmitting characters (Address or Data), while in the
+multi-drop mode.
+TOMXR68C681
+| START |
+Invoke the “RESET MR
+POINTER’ command.
+(Write 1xh to appropriate
+Command Register)
+Set A/D Bit to “1”
+(Write xxxxx1xx to MR1n
+Poe
+“6Sy 73
+.
+nsmit, Naas.>
+Character.to SlaveDevice.
+(Write Character Q; THR).
+% EXAR
+Set A/D Bit to “O”
+(Write xxxxx0xx to MRin
+Register)
+Transmit Data Character
+to Slave Device.
+(Write Character to THRn)
+Are
+There more
+9, x ~ “~% Data Characters to
+Lp) : “fp Write to active
+Slave Device?
+7; Ay.
+Invoke the “RESET MR} 0
+POINTER” command. A. ¢ Y,
+(Write 1xh to aaa 7 (oe)» G&G No
+Command Register (oe; “Vy 4 2
+v aa ao
+“¢ CE
+cw .
+42
+Figure 29. A Flow Diagram Depicting a Procedure That Can/be Used to
+Transmit Characters in the Multi-Drop Mode. Da .
+Receiver Operation during Multi-Drop Mode
+When a channel has been programmed into the
+multi-drop mode, and the receiver has been disabled (a
+typical configuration), the receiver will load a character
+into the RHR and set the RXRDY indicator (and/or
+interrupt) if the A/D bit is “1” (Address flag). However, the
+character will be discarded if its A/D bit is “O” (Data flag).
+Therefore, in response to the RXRDY indicator, the CPU
+should then read the received character and determine if
+the address that it represents matches that of the CPU. If
+the addresses do match, (indicating that it is the “Target
+Slave”), then the CPU should enable the receiver, in
+Firv20 ff fF f Ff f f/f ff 7/7 Ff
+60
+ie
+W®\
+Y
+preparation for the subsequent blocks of data. Once the
+receiver has been enabled the receiver serial data will be
+processed as in normal operation. The received
+characters are accessible to the CPU by reading the
+RHR. The state of the A/D flag bit is available at SRn[5],
+the status register bit normally used to indicate “Parity
+Error’. Therefore, in conjunction with receiver each new
+character, the CPU should continue to monitor SRn{[5] in
+order to verify that it is a “O” (Data characters).Once the
+“Target CPU” detects a new address character, SRn[5]
+=“{”, it should compare this address with its own. If the
+wy
+ie,
+“FD ‘
+¢, Y an
+TM co
+TOMfe” EXAR ARGSCOE'
+x 4 4 a a a a
+addresses do not match, then this CPU is not the intended
+recipient of the next block of data, and now should disable
+the receiver. Figure 30 presents a flow diagram depicting
+a recommended procedure for handling received
+characters while in the multi-drop mode.
+| START |
+A~
+Fr
+Vv
+Receiver is Disabled
+Channel is Commanded
+into Multi-Drop Mode.
+MR1n[4:3] = [1, 1]
+A~
+vr
+hon 7
+No RXRDY Indicator’ ».
+been assetted ar
+Character from RHRn | #»>
+Vv
+Does
+Newly Received
+Address match
+CPU Address
+2
+Reject Character
+Receiver remains Disabled
+Enable Receiver
+(Write x2h to the
+Appropriate Channel
+Command Register)
+S ’
+On YG_-
+Aa.
+Read in Data Character
+from RHR.
+) » |“Gheck SRn[5]
+Readin Address wy nko Femme 7
+Figure 30. A Flow Diagram Depicting a Proceduré That Cah |
+be Used to Receive Charactersin the Multi PP“%,4,
+H.3 Standby Mode
+The DUART may be placed in a standby mode to
+conserve power when its operation is not required. Upon
+reset, the DUART will be in the “ACTIVE OPERATION”
+mode. A “SET STANDBY MODE” command issued via
+the channel Acommand register disables all clocks on the
+device except for the crystal oscillator, which significantly
+reduces the operating current. In the standby mode, the
+only functions which will continue to operate correctly are
+reading the input port, writing to the output port and
+invoking the “SET ACTIVE MODE” command. The latter,
+y Rev 210 ff fF Ff fF Ff f ff 7 Ff
+61
+e
+COR”
+Co .% }
+Whe, w
+also invoked via the channel A command register,
+restores the device to normal operation within 25¢s.
+Resetting the transmitters and receivers and writing OOh
+into the IMR (Interrupt Mask Register) before going into
+the standby mode, is recommended to prevent any
+spurious interrupts from being generated. The chip
+should be reprogrammed after the “SET ACTIVE MODE”
+command, since register contents are not guaranteed to
+remain stable during the standby mode. Active operation
+can also be restored via hardware reset.
+TOMXR68C681
+ix 4 4 a a a a
+I. PROGRAMMING
+Operation of theDUART is programmed by writing control
+words into the appropriate registers, while operational
+feedback is provided by status registers which can be
+read by the CPU. Register addressing is shown in
+Table 1. Ahardware reset clears the contents of the SRn,
+IMR, ISR, OPR, and OPCR registers and initializes the
+IVR to OF 1g. During operation, care should be exercised if
+the contents of control registers are to be changed, since
+certain changes may result in improper operation. For
+example, changing the number of bits per character while
+ty’ EXAR
+data is being received may result in reception of
+erroneous character. In general, changes to registers
+which control receiver or transmitter operation should be
+made only while the transmitter or receiver are disabled,
+and certain changes to the ACR should be made only
+when the C/T is stopped.
+Mode, command, clock select, and status registers are
+duplicated for each channel to provide total independent
+operation. Table 10 summarizes the bit assignments for
+each register.
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Rx RTS Rx Int Select | ErrorMpae Parity Mode Select Parity Select Number of Bits/Char.
+Control Oe “Oe .
+0 =No O=RXRDY | O=Charo 00 = With Parity 0 = Even 00=5
+1 = Yes 1=FFULL 1=Block {> _ 01 = Force Parity 1 = Odd 01=6
+py O*% 10 = No Parity 10=7
+“Ge AeMulti-Drop Mode 11=8
+5% &
+A yy fo,
+Table’20. Méde Registers 1: MR1A, MR1B
+— O - 0,
+Bit 7 Bit 6 Bit 5 “Up Bit4 Z| “Bit3 | Bit 2 Bit 1 Bit 0
+\o
+Channel Mode Tx RTS CTSEnable :D ~ Oye Stop Bit Length
+Control TX¢ eo \e “OO )
+: .%, ae _
+00 = Normal 0=No 0= NOI Oh =-0)563 8h = 1.563
+01 = Auto Echo 1 = Yes 1 = Yes O “e! h,= 0625. 9h = 1.625
+10 = Local Loop /, 2t= 0.688 >. Ah = 1.688
+11 = Remote Loop | 3h’="0.750(7 Bh = 1.750
+ees U Ch = 1.813
+0.875, “Q_. Dh = 1.875
+“Sp0.on 8 y. Eh = 1.938
+, Fh = 2.000 7h (1, =11,000 ———-- ;
+Table 21. Mode Register 2: MR2A, MR2B Ge
+S A
+Bit 7 Bit 6 Bit 5 Bit 4 Bit3 | Bit2 | Bit1 | Bito
+Receiver Clock Select Transmitter Clock Select
+See Table 6 See Table 6
+Table 22. Clock Select Registers: CSRA, CSRB
+yiiv20 ff Ff Ff f ff fy yf,
+62te EXAR
+_KR68C681 ay a yy ay
+Bit 7 | Bit 6 | Bit 5 | Bit 4 Bit 3 | Bit 2 Bit 1 | Bit 0 Miscellaneous Commands Enable / Disable Enable / Disable
+Transmitter Receiver
+See Text in Section B.2.
+00 = No Change 00 = No Change
+01 = EnableTx 01 = EnableRx
+10 = Disable Tx 10 = Disable Rx
+11 = Not Valid 11 = Not Valid
+(Do Not Use) (Do Not Use)
+Table 23. Command Registers: CRA, CRB
+Bit 7 Bit 6 ate Bit 4 Bit 3 Bit 2 Bit 1 Bit 0 Received Framing Parity Error Overrun TXEMT TXRDY FFULL RXRDY Break Error > ar Error
+0=No 0=No 0 =No» pp = No 0=No 0 =No 0 =No 0=No
+1 = Yes 1 = Yes 1 = Yes. %,= Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes
+9, “CR _
+weesS Registers: SRA, SRB
+“ee Bit 7 Bit 6 Bit 5 + , Bit WeW, VY Bit 3 | Bit 2 Bit 1 | Bit 0 OP7 OP6 OP5 ~ OP4 4oN CG _ OP3
+OP2 0=OPR[7] 0=OPRI6] 0=OPR[5] O=OPRM] 00-=OPRIS) 00 = OPR[2] 1=TXRDYB 1=TXRDYA 1=RXRDY/ 1= =RXRDY/, O12G/T #1-Output 01 = TXCA (16x) FFULLB FFULLATM) 10 = - TXCB (> 10 = TXCA (1X)
+a)= = RXCB (1X) C SS. 11 = RXCA (1X)
+Table 25. Output Port cute 6 opéR
+_ & Lp Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 — 9 AY Bita “¢ Bit 1 Bit 0 BRG Set Counter/Timer #1 Mode and Source Delta IP3 ~ Delta IP2 © a)le DeltaJP1 Delta IPO
+Select
+Interrupt Interrupt “|”. — Interrupt 0 = Set1 See Table 4 O = OFF O = OFF = OFF O = OFF
+1 = Set2
+1=ON 1=ON SON 1=ON
+Table 26. Auxilliary Control Register: ACR
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0 Delta IP3 Delta IP2 Delta IP1 Delta IPO IP3 IP2 IP1 IPO 0=No 0=No 0=No 0=No 0 = Low 0 = Low 0 = Low 0 = Low
+1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = High 1 = High 1 = High 1 = High
+Table 27. Input Port Configuration Register,IPCR
+TO
+MXR68C681
+A a A
+4% EXAR
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Input Port Delta Break RXRDY/ TXRDYB Counter #1 Delta Break RXRDY/ TXRDYA
+Change B FFULLB Ready A FFULLA
+0=No 0=No 0=No 0=No 0=No 0 =No 0 =No 0 =No
+1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes 1 = Yes
+Table 28. Interrupt Status Register, ISR
+Bit 7 Bit 6 Bit 5 Bit 4 Bit 3 Bit 2 Bit 1 Bit 0
+Input Port Delta Break RXRDY/ TXRDYB Counter #1 Delta Break RXRDY/ TXRDYA
+Change B FFULLB Ready A FFULLA
+0 = Off 0 = Off 0 = Off O = Off 0 = Off 0 = Off 0 = Off 0 = Off
+1 =On 1 =On >" 1 =On 1 =On 1=On 1=On 1 =On
+, “A
+‘Table 29. Interrupt Mask Register, IMR
+Bit 7 Bit 6 Bibs 5 GBit 4 Bit 3 Bit 2 Bit 1 Bit 0
+C/T(15) C/T(14) C/T er© le C/T( 2) C/T(11) C/T(10) C/T(9) C/T(8)
+Table SacouTineF Upper Byte Register, CTUR
+XY,
+%, % “7.
+Bit 7 Bit 6 Bit 5 U>Bit 4 TZ “Bit 3 Bit 2 Bit 1 Bit 0
+C/T(7) C/T(6) C/T(5) Cra), Ve CIT(3)e_ | C/T(2) C/T(1) C/T(0)
+6. % 27
+Table 31. Countering ot Byte Régister, CTLR
+YY,e “@
+D D‘
+Bit 7 Bit 6 Bit 5 Bit 4 — 3 YY, Bit2 Bit 1 Bit 0
+IVR(7) IVR(6) IVR(5) IVR(4) IVRG)_. DUR,> IVR(1) IVR(0)
+Table 32. Interrupt Vector Register: Alvi
+64
+TOM7% EXAR XR68C681
+a a
+yirv 20 f fF Ff fF f f ff f/f / TO)M
+65XR68C681 XZ EXAR
+ny a DT
+J. Timing Diagrams
+1 2.0V. 2.0V
+4.0V Test Levels
+J ogv4— ee TT
+Figure 31, Input and Output Levels for Timing Measurements
+O
+Note:
+AC testing inputs are driven at 0.4v tof ragic 0 0 —e 2.oe fora log logic “1” except for -40 to 85°C and -55 to 125°C, logic “1”shall be
+2.6V. Timing measurements are made i ®8V for Gg ba.2.0V for a logic“1”.
+Figure 32. Reset Timing
+Firv20 ff Ff f f f/f fy sy, TO)M
+664 EXAR XR68C681
+—>| <—_ ‘csc
+X1/CLK
+DO - D7
+DTACK
+VW “Y,.
+Figure 33. XR68C681 Read Cycle Timing / ~ &
+< . ~>
+yirv20f fF f ff Ff f/f ff / 777 TC)M
+67XR68C681 XZ EXAR
+ny a DT
+—> |< itcsc
+X1/CLK
+Al -A4
+RW
+DO - D7
+DTACK
+Firv20 ff Ff f f f/f fy sy, TO)M
+684 EXAR XRGSCGE!
+> \€ icsc
+X1/CLK
+SL
+—> |< iF
+Do - D7 VECTOR \}—
+<ADAL >\<-tCSD>
+DTACK
+tDAH
+Ge oO. |e war
+Figure 35. ints Timing
+/ ‘%, %
+Zs .)
+y yp> a ys
+@ ) AR 4
+ww, YY OS “ .
+4 .
+© . v% . )
+FN
+me |
+7 »
+) |
+yXR68C681
+a a YT
+fe” EXAR
+cs
+> i€ tPs > € tPH
+IPO - IP5 X
+RW or \ /
+cs /
+OPO - OP7 YQ * op DATA NEW DATA
+— > iPod |j<—
+igure 36. Port Timing
+ho taro
+RIW or , ¢ >.
+cs \ ¢7 Wa - Ay “2 q)
+4 —
+“elb Way
+INTR vw£6 ' ,)
+%
+Firv20 ff Ff f f f/f fy sy,
+Figure 37. Interrupt Timing
+TOM
+70we EXAR XR68C681
+C1:
+C2:
+R1:
+R2:
+10pF + (Stray < 5pF)
+10pF + (Stray < 5pF)
+100 Ohm
+100 Ohm RY
+C1 ——
+WW x:
+7 XR68C681
+R2
+Ml 4 >
+°-e)
+X1/CLK
+C/T CLK
+TXC
+ete roe 3.6864MHz
+rallel Resonant Crystal
+Figure 38. Clock Timing i, Von
+TOMXR68C681 7% EXAR
+LL
+1 Bit Time
+TMXC (1 or 16 Clocks)
+(Input) / \
+—?)| iTTMXD —
+<— tTCS
+TXC 2
+(1X Output) ~s “Te / \ / \
+4
+) -€ ‘6
+*) Figure)39. ransmitter Timing
+y
+SS %
+1X Input) SY Sd, Wa,
+7).
+<— tRXS — > tRXH —»} "Cg VI ~ “Ozy
+y V4 % e
+RXD 0 Neo
+£Za
+“ -~
+Figure 40. Receiver Timing
+Firv20 ff Ff f f f/f fy sy, TO)M
+72fe” EXAR
+x 4 4 a a a a
+ARGSCOS'
+44 LEAD PLASTIC LEADED CHIP CARRIER
+(PLCC)
+Rev. 1.00
+D
+|
+|
+_
+Seating Plane
+D1 45° x H2 40x r " Oooo ooo i f 21 44
+a
+c
+R
+| =" F
+2
+a
+DB6ooOOoL
+Te " 5 ri
+\ CW, ~ G&G —— 9 | |
+.
+Fe Dp
+&
+. | a?)
+ae
+Ne — A
+2p,
+SA Oo, A
+INCHES RAGLIMETERS: e,,
+SYMBOL MIN MAX MIN/ MAX: LeLh . 4,
+A 0.165 0.180 419 isz IO. § &2
+Ay 0.090 0.120 2,29 305 Ce “%
+Ap 0.020 --- 0.51 --- Lo.
+B 0.013 0.021 0.33 0.53 SY
+B; 0.026 0.032 0.66 0.81
+C 0.008 0.013 0.19 0.32
+D 0.685 0.695 17.40. 17.65
+D, 0.650 0.656 16.51 16.66
+Ds 0.590 0.630 14.99 16.00
+D3 0.500 typ. 12.70 typ.
+e 0.050 BSC 1.27 BSC
+H1 0.042 0.056 1.07 1.42
+H2 0.042 0.048 1.07 1,22
+R 0.025 0.045 0.64 1.14
+Note: The control dimension is the inch column
+yrv 210 f Ff Ff Ff f ff f/f 7 Ff
+73XR68C681 Z EXAR
+40 LEAD CERAMIC DUAL-IN-LINE
+(600 MIL CDIP)
+Rev. 1.00
+Mimo riririririririririririririfpiri rir.
+f 40 24
+)
+\_ 20 y,
+1
+uu bo bo Ud
+2
+| a |
+——<—$ —_ —— >
+Base
+Plane
+Seating L
+Plane
+are
+A, “GW “Dy
+INCHES ‘¥{5 MILLIMETERS >)
+SYMBOL | __MIN MAX __|°QIN “MAX %e
+A 0.100 0.225 a5. 572, | VY
+Ay 0.015 0.075 0.38 “K 1.91 ay ty
+B 0.014 0.026 0.36 066 [Qe Ye
+B, 0.045 0.065 1144. 1.65 | uO
+c 0.008 0.018 0.20. 0.46 Y
+D 1.990 2.090 50.55 53,09 -
+E; 0.550 0.610 13.97 15.49
+E 0.600 BSC 15.24 BSC
+e 0.100 BSC 2.54 BSC
+L 0.125 0.200 3.18 5.08
+or 0° 15° 0° 15°
+Note: The control dimension is the inch column
+Fv 20 f f ff Ff ff f/f 7 77
+74
+TOM% EXAR XR68C681
+%
+y 4 Y
+q , - y
+a
+\ .
+W fe I > § wr
+NOTICE “A, “Ae
+EXAR Corporation reserves the right to make changes to the produtscontaied in this publication in order to im-
+prove design, performance or reliability. EXAR Corporation assumes no-responsibility forthe use of any circuits de-
+scribed herein, conveys no license under any patent or other right, and makes, no representation that the circuits are
+free of patent infringement. Charts and schedules contained here in are only-for illustration purposes and may vary
+depending upon a user’s specific application. While the information in this publication has(been carefully checked;
+no responsibility, however, is assumed for inaccuracies.
+EXAR Corporation does not recommend the use of any of its products in life support applications where the failure or
+malfunction of the product can reasonably be expected to cause failure of the life support system or to significantly
+affect its safety or effectiveness. Products are not authorized for use in such applications unless EXAR Corporation
+receives, in writing, assurances to its satisfaction that: (a) the risk of injury or damage has been minimized; (b) the
+user assumes all such risks; (c) potential liability of EXAR Corporation is adequately protected under the circum-
+stances.
+Copyright 1999 EXAR Corporation
+Datasheet September 1999
+Reproduction, in part or whole, without the prior written consent of EXAR Corporation is prohibited.
+75

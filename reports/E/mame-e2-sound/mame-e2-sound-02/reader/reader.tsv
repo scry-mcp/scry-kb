@@ -1,0 +1,29 @@
+x1010-registers	x1010:register:0x00:write	1	ok	lines 24,26,27,28 give reg 0's bits (key, source select, repeat, divider) and 73 names the status field
+x1010-registers	x1010:register:0x00:write	2	ok	line 182 stores the byte at the register's offset: m_reg[offset] = data
+x1010-registers	x1010:register:0x00:write	3	ok	174-179: reg 0, bit 0 going 0 to 1, zeroes m_smp_offset and m_env_offset
+x1010-registers	x1010:register:0x00:write	4	ok	216-217: the playback runs under (reg->status & 1) != 0, commented Key On
+x1010-registers	x1010:register:0x00:write	5	over	"from the sample ROM" is in none of 27,219,245,252-253,280; 245 is only read_byte (true around: mame:src/devices/sound/x1_010.cpp:42)
+x1010-registers	x1010:register:0x00:write	6	ok	26 gives 0 repeat/1 once; 270,272-275 key off (status &= 0xfe) at delta >= 0x80
+x1010-registers	x1010:register:0x00:write	7	over	"before it steps a position" is in none of 24,218,226,256, which only shift frequency into freq (true around: mame:src/devices/sound/x1_010.cpp:230,248)
+x1010-registers	x1010:register:0x01:write	1	ok	30-31 give the two nibbles with L? and R?; 74 names the volume field
+x1010-registers	x1010:register:0x01:write	2	ok	68 defines VOL_BASE, 223-224 multiply each nibble by it, 246-247 scale the two outputs
+x1010-registers	x1010:register:0x01:write	3	ok	32 names Waveform No. under reg 1; 254 starts at (volume << 7) + 0x1000
+x1010-registers	x1010:register:0x01:write	4	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x02:write	1	ok	34 and 35 give both meanings (4.4 and 6.10), 75 names the field
+x1010-registers	x1010:register:0x02:write	2	over	"steps a 4.4 position": the step's definition (230) and the 4.4 name (34) are outside 226-229,238,248 (true around: mame:src/devices/sound/x1_010.cpp:34,230)
+x1010-registers	x1010:register:0x02:write	3	ok	35 and 37 name Lo/Hi 6.10; 256-257 combine them shifted by div
+x1010-registers	x1010:register:0x02:write	4	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x03:write	1	ok	37 and 76 name the pitch hi byte; 256 puts pitch_hi << 8 with frequency
+x1010-registers	x1010:register:0x03:write	2	ok	218 the divider, 256-257 freq into smp_step, 283 adds it to the position
+x1010-registers	x1010:register:0x03:write	3	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x04:write	1	over	"in the sample ROM" is in none of 39,221,245 (only read_byte) (true around: mame:src/devices/sound/x1_010.cpp:42)
+x1010-registers	x1010:register:0x04:write	2	ok	40 names the envelope time, 261 env_step = reg->start, 284 adds it to env_offs
+x1010-registers	x1010:register:0x04:write	3	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x05:write	1	ok	42 gives 0x100 - end over 0x1000 and names the PCM ROM; 222 shifts by 12
+x1010-registers	x1010:register:0x05:write	2	ok	240-243 key off (status &= 0xfe) when start+delta >= end
+x1010-registers	x1010:register:0x05:write	3	ok	43 names the envelope number, 259 env = end << 7, 277 reads m_reg[env + (delta & 0x7f)]
+x1010-registers	x1010:register:0x05:write	4	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x06:write	1	ok	44 says Reserved and 79 keeps reserve[2]
+x1010-registers	x1010:register:0x06:write	2	ok	line 182 stores the byte at the register's offset
+x1010-registers	x1010:register:0x07:write	1	ok	20 eight registers per channel, 45 Reserved, 79 reserve[2]
+x1010-registers	x1010:register:0x07:write	2	ok	line 182 stores the byte at the register's offset

@@ -1,0 +1,19 @@
+innova rc=0 TOTAL entries 15, items 501, open 0, faults 0
+final-check rc=0
+Traceback (most recent call last):
+  File "/Users/marcos/Code/scry-core-knowledge/.claude/kb/slice_complete.py", line 34, in <module>
+    if not kb_resolve.written(pair[0], pair[1], folder, merged_key=cover.get(pair)):
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marcos/Code/scry-core-knowledge/.claude/kb/kb_resolve.py", line 85, in written
+    return bool(covering(stem, merged_key, folder))
+                ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/marcos/Code/scry-core-knowledge/.claude/kb/kb_resolve.py", line 77, in covering
+    if e.get("key") and ".." in e["key"] and within(key, e["key"])]
+                                             ~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/marcos/Code/scry-core-knowledge/.claude/kb/kb_resolve.py", line 26, in within
+    klo, khi = _bounds(kp[-1])
+               ~~~~~~~^^^^^^^^
+  File "/Users/marcos/Code/scry-core-knowledge/.claude/kb/kb_resolve.py", line 16, in _bounds
+    return int(lo.split(":")[0], 0), int(hi.split(":")[0], 0)
+           ~~~^^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 0: 'innova'

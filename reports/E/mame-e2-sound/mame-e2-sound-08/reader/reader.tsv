@@ -1,0 +1,50 @@
+c352	c352:register:0x00:write	1	ok	206 indexes register 0 to vol_f; 143-144 send the high byte to ch0 and the low byte to ch1; 159 and 163 take ch0 with PHASEFL and ch1 on the Right output
+c352	c352:register:0x00:write	2	over	216-221 show read, COMBINE_DATA and store only; "the data" and the memory mask are the parameters at 200, register 0's mapping is 206 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x00:write	3	ok	0x18000 is bits 15 and 16 of the XOR of next_counter and counter; 143-144 ramp the two front levels; 116-118 step each by one toward val
+c352	c352:register:0x00:write	4	ok	190-191 return the stored word for offset < 0x100; 218 has the write read that same word first
+c352	c352:register:0x01:write	1	ok	207 indexes register 1 to vol_r; 145-146 send the high byte to ch2 and the low byte to ch3; 160 takes ch2 with PHASERL and 164 takes ch3 on the Right output
+c352	c352:register:0x01:write	2	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 1's mapping is 207 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x01:write	3	ok	141 tests bits 15 and 16; 145-146 ramp the two rear levels; 116-118 step each by one toward val
+c352	c352:register:0x02:write	1	ok	208 indexes register 2 to freq; 134 adds it to the counter inside the per-sample loop at 123; 136-138 bit 16 of the sum fetches; 149 keeps the low 16 bits
+c352	c352:register:0x02:write	2	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 2's mapping is 208 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x03:write	1	over	52-54 give the three bits and 132/234/251 use them; register 3's mapping is 209 and the 0x202 handler the two flags act in is 227, neither quoted (true around: c352.cpp:209,227)
+c352	c352:register:0x03:write	2	over	55-57 give the three names and 93/98 set LOOPHIST; that 93/98 sit in the loop branches is 90 and 95, and that the routine is the stream is 138, none quoted (true around: c352.cpp:90-99,138)
+c352	c352:register:0x03:write	3	ok	58-60 are bits 9-7 inverting phase; 159-160 use PHASEFL/PHASERL on out[0]/out[2]; 163-164 use PHASEFR on out[1]/out[3]
+c352	c352:register:0x03:write	4	ok	61-68 give bits 6-0 with their comments and 0x0003 twice, the second named loop backwards
+c352	c352:register:0x03:write	5	ok	61-65 step m_random and store it in sample under the noise bit; 63 says instead of sample
+c352	c352:register:0x03:write	6	ok	70-73 index m_mulawtab with s & 0xff; 357-367 and 379-380 fill 128 + 128 entries inside device_start
+c352	c352:register:0x03:write	7	over	154-155 interpolate with v.counter; that v.counter is the low 16 bits of the sum is 149, not quoted (true around: c352.cpp:149)
+c352	c352:register:0x03:write	8	over	77 (reverse clear) and 90-94 (link and loop) show the jump; "at wave_end" is 88 and registers 5 and 7 are 211/213, none quoted (true around: c352.cpp:88,211,213)
+c352	c352:register:0x03:write	9	over	77 and 95-99 show the loop; "at wave_end" is 88, "link clear" is the else of 90, the kept bank mask is 236 and register 7 is 213, none quoted (true around: c352.cpp:88,90,213,236)
+c352	c352:register:0x03:write	10	over	95-105 show loop clear and its three effects; "at wave_end" is the enclosing test at 88, not quoted (true around: c352.cpp:88)
+c352	c352:register:0x03:write	11	ok	77 requires loop and reverse; 80-86 toggle LDIR at wave_loop and wave_end and step by it
+c352	c352:register:0x03:write	12	ok	77 and 88 exclude the earlier branches, so with reverse set and loop clear 109 steps backward off wave_end
+c352	c352:register:0x03:write	13	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 3's mapping is 209 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x04:write	1	over	210 indexes register 4 to wave_bank and 236 shifts it above wave_start; "key on" is the test at 234 and register 5 is 211, neither quoted (true around: c352.cpp:234,211)
+c352	c352:register:0x04:write	2	over	77 and 90-98 show the two loop branches; "at wave_end" is 88, the bank kept is 236 and registers 7 and 5 are 213/211, none quoted (true around: c352.cpp:88,211,213,236)
+c352	c352:register:0x04:write	3	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 4's mapping is 210 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x05:write	1	over	211 indexes register 5 to wave_start and 236 ORs it under wave_bank << 16; "key on" is the test at 234 and register 4 is 210, neither quoted (true around: c352.cpp:234,210)
+c352	c352:register:0x05:write	2	over	77 and 90-93 show wave_start << 16 in the link-and-loop branch; "instead" contrasts its key-on use at 236, not quoted (true around: c352.cpp:236)
+c352	c352:register:0x05:write	3	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 5's mapping is 211 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x06:write	1	over	75-88 compare the low 16 bits of pos with wave_end; that wave_end is register 6 is 212, not quoted (true around: c352.cpp:212)
+c352	c352:register:0x06:write	2	ok	88 is the match; 77-84 the reverse turn; 88-99 the jump to wave_loop; 100-105 key off, busy cleared and sample 0
+c352	c352:register:0x06:write	3	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 6's mapping is 212 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x07:write	1	over	213 indexes register 7 to wave_loop and 95-99 put it in the low bits; "when the sample reaches wave_end" is 88, not quoted (true around: c352.cpp:88)
+c352	c352:register:0x07:write	2	over	77 and 90-93 show wave_loop under wave_start << 16; "register 5" rests on 211, not quoted (true around: c352.cpp:211)
+c352	c352:register:0x07:write	3	over	216-221 show read, COMBINE_DATA and store only; data and mem_mask are the parameters at 200, register 7's mapping is 213 and COMBINE_DATA's body is emumem.h:2754, none quoted (true around: c352.cpp:200-214; emumem.h:2754)
+c352	c352:register:0x200:write	1	ok	192-193 return m_control for offset 0x200; 107 declares u16 m_control with "control flags, purpose unknown"
+c352	c352:register:0x200:write	2	over	222-226 show the branch, COMBINE_DATA(&m_control) and a logerror naming data and mem_mask; the merge under the mask is the macro body at emumem.h:2754, not quoted (true around: emumem.h:2754)
+c352	c352:register:0x200:write	3	ok	192-193 return m_control for offset 0x200
+c352	c352:register:0x200:write	4	ok	401-408 is device_reset, 408 sets m_control to 0
+c352	c352:register:0x202:write	1	ok	227 is the 0x202 branch commented execute keyons/keyoffs; 232-234 loop over 32 voices testing KEYON; 251 tests KEYOFF
+c352	c352:register:0x202:write	2	ok	229-230 are the mem_mask != 0xffff return and the "16 bit only?" comment beside it
+c352	c352:register:0x202:write	3	over	236-243 do the six stores; "key on" is the test at 234, not quoted (true around: c352.cpp:234)
+c352	c352:register:0x202:write	4	over	245-246 zero the four curr_vol entries; "key on" is the test at 234, not quoted (true around: c352.cpp:234)
+c352	c352:register:0x202:write	5	ok	251-255 test KEYOFF, clear BUSY and KEYOFF and set counter to 0xffff
+c352	c352:register:0x202:write	6	ok	190-195 answer offset < 0x100 from the bank, 0x200 with m_control and every other offset, 0x202 included, with 0
+c352	c352:register:0x202:write	closed build 248-249	ok	248-249 is the log_pcm call under C352_LOG_PCM, defined (0) at 26
+c352	c352:register:0x202:write	closed structure 228	ok	228 opens the 0x202 block
+c352	c352:register:0x202:write	closed structure 235	ok	235 opens the KEYON block
+c352	c352:register:0x202:write	closed structure 250	ok	250 closes the KEYON block
+c352	c352:register:0x202:write	closed structure 256	ok	256 closes the for loop
+c352	c352:register:0x202:write	closed structure 257	ok	257 closes the 0x202 branch

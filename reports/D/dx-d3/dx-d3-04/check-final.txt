@@ -1,0 +1,3 @@
+bda rc=0 TOTAL entries 117, items 1374, open 0, faults 0
+final-check rc=0
+all entries written

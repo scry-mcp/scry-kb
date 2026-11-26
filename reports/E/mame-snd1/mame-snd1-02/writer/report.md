@@ -1,0 +1,1 @@
+Ese aviso es solo el de la espera de 150 segundos que dejé en segundo plano, y ya no hace falta. El trabajo estaba terminado: no hay nada pendiente más allá del informe final que ya envié.

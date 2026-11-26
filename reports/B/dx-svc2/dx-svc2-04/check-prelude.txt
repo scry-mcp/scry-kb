@@ -1,0 +1,2 @@
+int67 rc=0 TOTAL entries 32, items 891, open 0, faults 0
+xms not written (carried to the next slice)

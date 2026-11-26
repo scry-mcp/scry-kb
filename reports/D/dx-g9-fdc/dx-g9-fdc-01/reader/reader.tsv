@@ -1,0 +1,63 @@
+dictionary	entry	id	verdict	evidence
+fdc.json	fdc:register:0x00	row 1	ok	quote 597-600: read-only and monitors the interrupt pin and several disk interface pins, word for word
+fdc.json	fdc:register:0x00	row 2	over	quote 601-602 says "part of the register set"; "PS/2" is the section header only (true around: datasheet:82077SL.raw.txt:597-598)
+fdc.json	fdc:register:0x00	row 3	ok	quote 606-610: bit table gives INT PENDING 7 to DIR 0 and reset state 0 N/A 0 N/A 0 N/A N/A 0, so STEP 5, HDSEL 3 and DIR 0 are 0
+fdc.json	fdc:register:0x00	row 4	ok	quote 611-613: INT PENDING monitors the INTERRUPT pin, marked bits reflect cable drive signals independent of INVERT
+fdc.json	fdc:register:0x00	row 5	ok	quote 619-630: table gives DRQ at bit 6 and STEP at bit 5; 625-627 the inversion of bits 0-4, the DMA request and the step latch
+fdc.json	fdc:register:0x00	row 101	ok	2643-2646: case 0 returns only in FDC_MODE_PS2 and FDC_MODE_PS2_MODEL30 then breaks; 2678 returns ~(0UL), 0xFF
+fdc.json	fdc:register:0x00	row 102	ok	2447-2448: irq_pending 0x80, !drv2 0x40, !trk0 0x10, 0x04|0x02|0x01, nothing at 0x20 or 0x08
+fdc.json	fdc:register:0x00	row 103	ok	2442-2445: Model 30 returns irq 0x80, trk0 0x10, 0x08 and 0x01, nothing at 0x40 or 0x20
+fdc.json	fdc:register:0x00	agrees dosbox-x 1	vs	row 1 is an is row and owes no verdict; the three places also reuse 2447-2448, which closes row 4
+fdc.json	fdc:register:0x00	agrees dosbox-x 4	ok	2447-2448: bit 7 from irq_pending, bit 6 from drive presence, bit 4 from track 0, with no INVERT term
+fdc.json	fdc:register:0x01	row 1	ok	quote 631-632: read-only and monitors the state of several disk interface pins
+fdc.json	fdc:register:0x01	row 2	ok	quote 632-633: "part of the PS/2 register set, and is not accessible in PC-AT mode", the PS/2 word is in 632
+fdc.json	fdc:register:0x01	row 3	ok	quote 634-638: bits 7 and 6 are 1, 5 DRIVE SEL0, 4 and 3 TOGGLE, 2 WE, 1 and 0 MOT EN1/EN0
+fdc.json	fdc:register:0x01	row 4	ok	quote 652-653: bits 0, 1, 5 and 6 return the decoded drive selects, bits 2, 3 and 4 set by edges and cleared by a DIR read
+fdc.json	fdc:register:0x01	row 101	ok	2647-2648: case 1 returns only in the PS/2 modes then breaks; 2678 returns ~(0UL)
+fdc.json	fdc:register:0x01	row 102	ok	2461-2462: 0xC0, DOR bit 0 to 0x20, DOR 0x20 to 0x02, DOR 0x10 to 0x01, WRDATA/RDDATA/WE left 0
+fdc.json	fdc:register:0x01	row 103	ok	2455-2459: bits 6, 5, 1 and 0 set when the matching DOR select is inactive, bits 4-2 zero, no state kept
+fdc.json	fdc:register:0x01	agrees dosbox-x 1	vs	row 1 is an is row and owes no verdict; an emulator class here is one the row does not owe
+fdc.json	fdc:register:0x02	row 1	ok	quote 656-657: drive select and motor enable bits, a reset bit and a DMA GATE bit
+fdc.json	fdc:register:0x02	row 2	ok	quote 658-667: bits 7-4 MOT EN3-0, 1 and 0 DRIVE SEL; 663-665 one means active and only one select may be active
+fdc.json	fdc:register:0x02	row 3	ok	quote 674-677: enabled only in PC-AT and Model 30, low tristates INT and DRO and disables DACK and TC, no effect in PS/2
+fdc.json	fdc:register:0x02	row 4	ok	quote 682-685: clears the basic core and FIFO when LOCK is 0, set by a chip reset, held until the user clears it
+fdc.json	fdc:register:0x02	row 101	ok	2650-2651 returns digital_output_register unless FDC_MODE_XT, which falls to 2678 ~(0UL)
+fdc.json	fdc:register:0x02	row 102	ok	2595-2596: case 2 of fdc_baseio_w calls fdc->on_dor_change(val&0xFF)
+fdc.json	fdc:register:0x02	row 103	ok	1172-1175 toggles the IRQ on a change of 0x08; 2423-2424 the Model 30 DIR returns dma_enabled() in bit 3
+fdc.json	fdc:register:0x02	row 104	ok	1147-1150 resets when bit 2 clears; 795 in_reset is !(digital_output_register & 0x04)
+fdc.json	fdc:register:0x02	agrees dosbox-x 2	ok	1143-1144 store, 1161-1169 deselect old and select new drive, 1177-1185 motors from bits 7-4
+fdc.json	fdc:register:0x04	row 1	ok	quote 787-795: read-only, used for controlling command input and result output for all commands
+fdc.json	fdc:register:0x04	row 2	over	quote 796-805 gives the three functions; the bit numbers 7, 6 and 5 are the table at 788-790 (true around: datasheet:82077SL.raw.txt:788-790)
+fdc.json	fdc:register:0x04	row 3	over	quote 806-815 names COMMAND BUSY and DRV x BUSY but no positions; bits 4-0 are the table at 831-836 (true around: datasheet:82077SL.raw.txt:831-836)
+fdc.json	fdc:register:0x04	row 4	over	quote 687-699 describes the DSR but not that it shares the MSR address; the map at 583-584 has 100 R MSR and 100 W DSR (true around: datasheet:82077SL.raw.txt:583-584)
+fdc.json	fdc:register:0x04	row 5	ok	quote 726-727: S/W RESET behaves the same as DOR RESET except that this reset is self clearing
+fdc.json	fdc:register:0x04	row 101	ok	2653-2656 case 4 returns main_status(); 2598-2600 case 4 writes through set_data_rate
+fdc.json	fdc:register:0x04	agrees dosbox-x 2	ok	2400-2402: 0x80 from data_register_ready, 0x40 from data_read_expected, 0x20 from non_dma_mode
+fdc.json	fdc:register:0x04	agrees dosbox-x 3	ok	2403-2407: 0x10 busy_status and positioning 3-0 on 0x08 to 0x01
+fdc.json	fdc:register:0x04	agrees dosbox-x 4	agrees-no	2598-2600 and 1201-1205 show only the store; write-only rests on the read path to main_status (dosbox-x:src/hardware/floppy.cpp:2653-2656) and the timings on data_rate in step_ms and head_load_ms (663-671), neither cited
+fdc.json	fdc:register:0x04	agrees dosbox-x 5	agrees-no	2601-2606 and 676-692 show the DSR reset and on_reset; the DOR reset the row compares it to is the call at dosbox-x:src/hardware/floppy.cpp:1150 (1146-1151), not cited
+fdc.json	fdc:register:0x05	row 1	ok	quote 816-819: all command parameter information and disk data transfers go through the FIFO
+fdc.json	fdc:register:0x05	row 2	ok	quote 817-821: 16 bytes in size with programmable thresholds, transfers governed by ROM and 010 (RQM and DIO)
+fdc.json	fdc:register:0x05	row 3	ok	quote 820-821: data transfers are governed by the ROM and 010 bits in the Main Status Register
+fdc.json	fdc:register:0x05	row 101	over	2608-2617 and 2203-2210 show the command byte only; the parameter store is in_cmd[in_cmd_pos++] = b at 2381-2383 (true around: dosbox-x:src/hardware/floppy.cpp:2381-2383)
+fdc.json	fdc:register:0x05	row 102	ok	2657-2665 return ~(0UL) when not ready or expecting a write; 2667-2669 and 1235-1239 the result path
+fdc.json	fdc:register:0x05	agrees dosbox-x 3	ok	2657-2665: the read is gated on data_register_ready and data_read_expected, RQM and DIO
+fdc.json	fdc:register:0x07	row 0	ok	quote 866-869: read only in all modes, in PC-AT mode only bit 7 is driven
+fdc.json	fdc:register:0x07	row 1	ok	quote 866-872: tristated spans 869-870, bits 7-5 table follows
+fdc.json	fdc:register:0x07	row 2	over	quote 884-893 has DRATE SEL1-0 returning the rate but no positions; bits 2-1 are the table at 909-911 (true around: datasheet:82077SL.raw.txt:909-911)
+fdc.json	fdc:register:0x07	row 3	over	quote 894-896 gives HIGH DENS but not its position; the table at 909-911 puts HIGH DENS in bit 0 (true around: datasheet:82077SL.raw.txt:909-911)
+fdc.json	fdc:register:0x07	row 4	ok	quote 925-936: bits 6-4 return 0, bit 7 inverted, 3 from OMAGATE and 2 from NOPREC
+fdc.json	fdc:register:0x07	row 5	ok	quote 937-939: sets the datarate, is write only, in the PC-AT it is named the OSR
+fdc.json	fdc:register:0x07	row 101	ok	2425-2427: FDC_MODE_AT returns (dskchg ? 0x80 : 0) | 0x7F
+fdc.json	fdc:register:0x07	row 102	ok	2422-2424: bit 7 !dskchg, bit 3 dma_enabled(), bits 1-0 data_rate, bit 2 always 0
+fdc.json	fdc:register:0x07	agrees dosbox-x 2	ok	2428-2432: 0x78 in bits 6-3 and (data_rate & 3) << 1 in bits 2-1
+fdc.json	fdc:register:0x07	agrees dosbox-x 3	agrees-no	2428-2432 give 0 in bit 0 for data_rate 0 or 3; that 0 is 500 Kbps and 3 is 1 Mbps is only the field comment at dosbox-x:src/hardware/floppy.cpp:393, not cited
+fdc.json	fdc:register:0x07	agrees dosbox-x 5	agrees-no	2619-2621 and 1201-1205 show the write; that no read reaches the CCR rests on case 7 of fdc_baseio_r (dosbox-x:src/hardware/floppy.cpp:2670-2672), not cited
+fdc.json	fdc:register:0xBE	row 1	ok	2542-2546: the comment names PC-98 I/O 0BEh dual-use FD I/F mode and the handler follows it
+fdc.json	fdc:register:0xBE	row 2	ok	2548 stores val & 0x07; 2549-2550 log bit 0 as I/F, bit 1 as access, bit 2 as motor control; 741 motors always on when bit 2 is clear
+fdc.json	fdc:register:0xBE	row 3	ok	2561 returns 0x08u | (pc98_mode & 0x03u), so bit 3 fixed and bit 2 not returned
+fdc.json	fdc:register:0xBE	row 4	ok	1100-1105: the four handlers install only inside if (interface_index == 0)
+fdc.json	fdc:register:0x4BE	row 1	ok	2564: the comment names PC-98 I/O 4BEh 3-mode FD I/F (1.44MB) and that the drives do not do 1.44MB
+fdc.json	fdc:register:0x4BE	row 2	ok	2564-2568 the handler, 2570 its only store under if (val & 0x10)
+fdc.json	fdc:register:0x4BE	row 3	ok	2578: return 0xEEu | (pc98_mode144 & 1u)
+fdc.json	fdc:register:0x4BE	row 4	ok	1100-1105: the four handlers install only inside if (interface_index == 0)

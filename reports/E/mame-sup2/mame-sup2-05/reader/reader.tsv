@@ -1,0 +1,226 @@
+z80scc	z80scc:register:0x0B:read	1	ok	lines 8275-8279 say exactly what the row says, including the ESCC name
+z80scc	z80scc:register:0x0B:read	2	ok	lines 8280-8281 say a read returns an image of RR15 on NMOS/CMOS
+z80scc	z80scc:register:0x0B:read	3	ok	lines 8276-8279 give WR10 with the extended read option and the RR15 image otherwise
+z80scc	z80scc:register:0x0B:read	4	wrong	scc_register_read line 1668 and 1683 remap reg 11 to 15 before the switch, and 1676 sends it to m_wr10, so do_sccreg_rr11 (1605-1612) is never reached; RR11 returns do_sccreg_rr15's m_wr15 & 0xfa (1650), the RR15 image itself
+z80scc	z80scc:register:0x0C:read	1	ok	lines 8282-8284 say RR12 returns the WR12 lower byte
+z80scc	z80scc:register:0x0C:read	2	ok	lines 8282-8284 say a read returns the WR12 byte
+z80scc	z80scc:register:0x0C:read	agrees mame 2	ok	return m_wr12 at 1619 is the WR12 byte, and reg 12 is not remapped by scc_register_read
+z80scc	z80scc:register:0x0D:read	1	ok	lines 8293-8296 say RR13 returns the WR13 upper byte
+z80scc	z80scc:register:0x0D:read	2	ok	lines 8293-8296 say a read returns the WR13 byte
+z80scc	z80scc:register:0x0D:read	agrees mame 2	ok	return m_wr13 at 1627 is the WR13 byte, and reg 13 is not remapped
+z80scc	z80scc:register:0x0E:read	1	ok	lines 8308-8312 say RR14 reflects WR7 prime with extended read, else the RR10 image
+z80scc	z80scc:register:0x0E:read	2	ok	lines 8313-8314 say NMOS/CMOS returns an image of RR10
+z80scc	z80scc:register:0x0E:read	3	ok	lines 8309-8312 say WR7 prime with extended read and the RR10 image otherwise
+z80scc	z80scc:register:0x0E:read	agrees mame 3	ok	1637-1640 returns m_wr7p on bit 6 of m_wr7p for ESCC/85C30 and m_rr10 otherwise
+z80scc	z80scc:register:0x0F:read	1	ok	lines 8315-8318 say RR15 is WR15 with the two unused bits as 0
+z80scc	z80scc:register:0x0F:read	2	ok	lines 8315-8318 say the same
+z80scc	z80scc:register:0x0F:read	agrees mame 2	ok	1650 returns m_wr15 & 0xfa, clearing two bits of WR15
+z80scc	z80scc:register:0x0B:write	1	ok	lines 7423-7428 say WR11 is the Clock Mode Control register and list the same fields
+z80scc	z80scc:register:0x0B:write	2	ok	lines 7461-7467 give bit 7 as the RTxC XTAL/no-XTAL select with 0 TTL and 1 the amplifier
+z80scc	z80scc:register:0x0B:write	3	ok	lines 7467-7472 say the oscillator output is a clocking source, /SYNC forced zero, reset forces /NOXTAL
+z80scc	z80scc:register:0x0B:write	4	ok	lines 7473-7485 and Table 5-8 give D6-D5 as 00 RTxC, 01 TRxC, 10 SR (BRG, line 7457 prints BR Generator), 11 DPLL
+z80scc	z80scc:register:0x0B:write	5	ok	lines 7477-7479 say a hardware reset forces the receive clock from /RTxC
+z80scc	z80scc:register:0x0B:write	6	ok	lines 7486-7502 and Table 5-9 give D4-D3 the four sources the row lists
+z80scc	z80scc:register:0x0B:write	7	ok	lines 7494-7496 say a hardware reset selects /TRxC as the transmit clock source
+z80scc	z80scc:register:0x0B:write	8	ok	lines 7503-7510 give D2 as the pin direction, output at 1, input if a clock uses /TRxC
+z80scc	z80scc:register:0x0B:write	9	ok	lines 7509-7510 say the pin is an input when D2 is 0 and a reset forces D2 to 0
+z80scc	z80scc:register:0x0B:write	10	ok	lines 7511-7527 and Table 5-10 give the four output sources the row lists
+z80scc	z80scc:register:0x0B:write	11	ok	lines 7513-7516 say no signal if /TRxC sources a clock and D1-D0 ignored when D2 is 0
+z80scc	z80scc:register:0x0B:write	12	ok	lines 7520-7521 say a hardware reset selects the XTAL oscillator as output source
+z80scc	z80scc:register:0x0B:write	13	over	says MAME stores the field, but m_wr11 = data at 2081 is outside its quotes (true around: mame:src/devices/machine/z80scc.cpp:2081)
+z80scc	z80scc:register:0x0B:write	14	over	says MAME stores the field, but m_wr11 = data at 2081 is outside its quotes (true around: mame:src/devices/machine/z80scc.cpp:2081)
+z80scc	z80scc:register:0x0B:write	15	ok	2130-2141 is the D2 branch, logs each selection and writes no pin
+z80scc	z80scc:register:0x0B:write	16	ok	2130-2141 is the source branch, logs each selection and writes no pin
+z80scc	z80scc:register:0x0B:write	agrees mame 2	ok	2081 stores the byte; the bit-7 meaning is the document's and the store is the modelled part
+z80scc	z80scc:register:0x0B:write	agrees mame 5	ok	511-512 store 0x08 at hardware reset, whose D6-D5=00 is the /RTxC receive clock
+z80scc	z80scc:register:0x0B:write	agrees mame 7	ok	511-512 store 0x08, whose D4-D3=01 is the /TRxC transmit clock
+z80scc	z80scc:register:0x0B:write	agrees mame 9	ok	511-512 store 0x08, whose D2=0 makes /TRxC an input
+z80scc	z80scc:register:0x0B:write	agrees mame 12	ok	511-512 store 0x08, whose D1-D0=00 selects the XTAL oscillator
+z80scc	z80scc:register:0x0C:write	1	ok	lines 7528-7533 say WR12 is the lower byte of the BRG time constant
+z80scc	z80scc:register:0x0C:write	2	ok	lines 7531-7536 say the constant may be changed at any time, effective at the next load
+z80scc	z80scc:register:0x0C:write	3	ok	lines 7536-7540 advise disabling the BRG while WR12 and WR13 are loaded
+z80scc	z80scc:register:0x0C:write	4	ok	lines 7541-7550 give Time Constant = Clock Frequency / (2 x Desired Rate x BR Clock Period) - 2, flattened in the scan
+z80scc	z80scc:register:0x0C:write	5	ok	lines 7551-7558 label the bits TC4, TC5, TCB (TC6), TC7
+z80scc	z80scc:register:0x0C:write	agrees mame 5	ok	m_wr12 = data at 2163 stores the byte
+z80scc	z80scc:register:0x0D:write	1	ok	lines 7559-7563 say WR13 is the upper byte of the BRG time constant
+z80scc	z80scc:register:0x0D:write	2	ok	lines 7559-7563 say WR13 contains the upper byte of the time constant
+z80scc	z80scc:register:0x0D:write	3	ok	lines 7564-7572 label the bits TCB (TC8) through TC15
+z80scc	z80scc:register:0x0D:write	agrees mame 2	ok	m_wr13 = data at 2171 stores the byte
+z80scc	z80scc:register:0x0E:write	1	over	lines 7579-7581 say only 'some miscellaneous control bits'; 'for the transmitter and receiver' is not in them (true around: datasheet:SCC-UserManual-1992.raw.txt:7682-7699)
+z80scc	z80scc:register:0x0E:write	2	ok	lines 7613-7617 give D7-D5 as the DPLL command bits encoding eight commands
+z80scc	z80scc:register:0x0E:write	3	ok	lines 7615-7617 say a channel or hardware reset disables the DPLL, resets the latches, sets /RTxC and selects NRZI
+z80scc	z80scc:register:0x0E:write	4	ok	lines 7620-7621 say the Null command has no effect on the DPLL
+z80scc	z80scc:register:0x0E:write	5	ok	lines 7622-7625 say Enter Search Mode makes the DPLL search for a locking edge in the incoming stream
+z80scc	z80scc:register:0x0E:write	6	ok	lines 7660-7665 say both commands disable the DPLL, reset the latches and force a continuous Search mode
+z80scc	z80scc:register:0x0E:write	7	ok	lines 7666-7673 say BRG takes the DPLL clock from the BRG and /RTxC from the pin or the crystal oscillator
+z80scc	z80scc:register:0x0E:write	8	ok	lines 7674-7681 say FM forces FM and NRZI forces NRZI, also selected by a channel or hardware reset
+z80scc	z80scc:register:0x0E:write	9	ok	lines 7682-7692 say transmitted data is routed back to the receiver and TxD, /CTS and /DCD ignored as enables
+z80scc	z80scc:register:0x0E:write	10	ok	lines 7691-7692 say bit 4 is reset by a channel or hardware reset
+z80scc	z80scc:register:0x0E:write	11	ok	lines 7686-7690 say transitions on /CTS and /DCD still interrupt and the mode works with any except Loop
+z80scc	z80scc:register:0x0E:write	12	ok	lines 7693-7699 say Auto Echo connects TxD to RxD while the receiver listens to RxD and data is never seen
+z80scc	z80scc:register:0x0E:write	13	ok	lines 7698-7699 say bit 3 is reset by a channel or hardware reset
+z80scc	z80scc:register:0x0E:write	14	ok	lines 7700-7716 give D2 as the DTR/REQ function the row describes
+z80scc	z80scc:register:0x0E:write	15	ok	lines 7715-7716 say bit 2 is reset by a channel or hardware reset
+z80scc	z80scc:register:0x0E:write	16	ok	lines 7717-7724 give D1 as the BRG source, /RTxC or XTAL at 0 and PCLK at 1
+z80scc	z80scc:register:0x0E:write	17	ok	lines 7723-7724 say a hardware reset sets D1 to 0 selecting /RTxC
+z80scc	z80scc:register:0x0E:write	18	ok	lines 7725-7733 give D0 as the BRG enable with the two-count delay and the immediate disable
+z80scc	z80scc:register:0x0E:write	19	ok	lines 7732-7733 say bit 0 is reset by a hardware reset
+z80scc	z80scc:register:0x0E:write	20	wrong	line 2185 logs the null command as 'Null Command', not as not implemented, so 'each DPLL command' is false; 'stores the byte' is not in its quotes (m_wr14 = data at 2255)
+z80scc	z80scc:register:0x0E:write	21	over	'the DPLL is not modelled' is not shown by the reset masks at 513-516 and 1149-1150 (true around: mame:src/devices/machine/z80scc.cpp:2207-2238)
+z80scc	z80scc:register:0x0E:write	22	ok	1149-1150 mask with 0xc3 clearing D4 and 513-516 mask with 0xf0 then or 0x30, leaving m_wr14 = 0x30
+z80scc	z80scc:register:0x0E:write	agrees mame 12	ok	m_wr14 = data at 2255 stores D3; the row says the bit is stored and its purpose is the document's
+z80scc	z80scc:register:0x0E:write	agrees mame 14	ok	m_wr14 = data at 2255 stores D2; the row says the bit is stored
+z80scc	z80scc:register:0x0E:write	agrees mame 16	ok	m_wr14 = data at 2255 stores D1; the row says the bit is stored
+z80scc	z80scc:register:0x0E:write	agrees mame 18	ok	m_wr14 = data at 2255 stores D0; the row says the bit is stored
+z80scc	z80scc:register:0x0E:write	agrees mame 9	agrees-no	cites 1203-1206, which route the data back and to TxD, but show nothing ignoring /CTS or /DCD as enables: cts_w at 2597-2621 sets WR5_TX_ENABLE (2610) and dcd_w at 2634-2658 sets WR3_RX_ENABLE (2647), neither testing loopback
+z80scc	z80scc:register:0x0E:write	agrees mame 13	ok	1149-1150 mask m_wr14 with 0xc3, clearing D3 on the channel reset the hardware reset also runs
+z80scc	z80scc:register:0x0E:write	agrees mame 15	ok	1149-1150 mask m_wr14 with 0xc3, clearing D2
+z80scc	z80scc:register:0x0E:write	agrees mame 17	ok	513-516 mask m_wr14 with 0xf0, clearing D1
+z80scc	z80scc:register:0x0E:write	agrees mame 19	ok	513-516 mask m_wr14 with 0xf0, clearing D0
+z80scc	z80scc:register:0x0F:write	1	ok	lines 7734-7743 say WR15 is the External/Status Source Control register gated by WR1
+z80scc	z80scc:register:0x0F:write	2	ok	lines 7739-7742 say only conditions occurring after the controlling bit is set interrupt
+z80scc	z80scc:register:0x0F:write	3	ok	lines 7744-7746 give D2 and D0 reserved on CMOS, D2 on NMOS, written as 0
+z80scc	z80scc:register:0x0F:write	4	ok	lines 7758-7759 name bit 7 the Break/Abort interrupt enable
+z80scc	z80scc:register:0x0F:write	5	ok	lines 7760-7761 say bit 7 is set by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	6	ok	lines 7762-7763 name bit 6 the Transmit Underrun/EOM interrupt enable
+z80scc	z80scc:register:0x0F:write	7	ok	lines 7764-7765 say bit 6 is set to 1 by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	8	ok	lines 7766-7767 name bit 5 the CTS interrupt enable
+z80scc	z80scc:register:0x0F:write	9	ok	lines 7768-7769 say bit 5 is set by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	10	ok	lines 7770-7775 name bit 4 SYNC/Hunt with the change on /SYNC or in the Hunt bit
+z80scc	z80scc:register:0x0F:write	11	ok	lines 7774-7775 say bit 4 is set by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	12	over	the lines print 'OCO Interrupt Enable' and 'OCO pin' (OCR of DCD); 'DCD' is not in them (true around: datasheet:SCC-UserManual-1992.raw.txt:7941-7942, 'the DCD IE bit in WR15')
+z80scc	z80scc:register:0x0F:write	13	ok	lines 7778-7779 say bit 3 is set by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	14	ok	lines 7780-7786 give bit 2 as the Status FIFO enable holding up to ten frames
+z80scc	z80scc:register:0x0F:write	15	ok	lines 7788-7789 say bit 2 is reset to 0 by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	16	ok	lines 7793-7796 give bit 1 as the Zero Count interrupt on the BRG counter reaching 0
+z80scc	z80scc:register:0x0F:write	17	ok	lines 7796-7797 say bit 1 is reset by a channel or hardware reset
+z80scc	z80scc:register:0x0F:write	18	ok	lines 7798-7807 give bit 0 as the point-to-WR7-prime bit, ESCC only
+z80scc	z80scc:register:0x0F:write	19	ok	lines 7802-7807 say D0 remains set until cleared by a 0 or a reset and is reserved on NMOS/CMOS
+z80scc	z80scc:register:0x0F:write	20	over	'stores the byte' is not in the quoted 1554-1558 (m_wr15 = data at 2280); the logerror string and the return 0 are the row's other claims
+z80scc	z80scc:register:0x0F:write	21	ok	1997-2000 send a WR7 write to m_wr7p when D0 is set on an ESCC or 85C30 and to the sync pattern otherwise
+z80scc	z80scc:register:0x0F:write	22	over	line 2277 prints WR15NO; that it reads 'not implemented' is defined at 2265, outside the quotes (true around: mame:src/devices/machine/z80scc.cpp:2264-2265)
+z80scc	z80scc:register:0x0F:write	23	over	line 2276 prints WR15NO, defined as 'not implemented' at 2265, outside the quotes (true around: mame:src/devices/machine/z80scc.cpp:2264-2265)
+z80scc	z80scc:register:0x0F:write	24	over	2695-2696 hold only the condition and the opening brace; the interrupt is raised at 2700, and 2274 prints WR15NO, defined at 2265 (true around: mame:src/devices/machine/z80scc.cpp:2700 and 2265)
+z80scc	z80scc:register:0x0F:write	25	over	line 2271 prints WR15NO, defined as 'not implemented' at 2265, outside the quotes (true around: mame:src/devices/machine/z80scc.cpp:2264-2265)
+z80scc	z80scc:register:0x0F:write	26	over	line 2270 prints WR15NO, defined as 'not implemented' at 2265, outside the quotes (true around: mame:src/devices/machine/z80scc.cpp:2264-2265)
+z80scc	z80scc:register:0x0F:write	agrees mame 8	ok	m_wr15 = data at 2280 stores D5
+z80scc	z80scc:register:0x0F:write	agrees mame 12	ok	m_wr15 = data at 2280 stores D3
+z80scc	z80scc:register:0x0F:write	agrees mame 5	ok	1151 sets m_wr15 = 0xf8, D7 = 1
+z80scc	z80scc:register:0x0F:write	agrees mame 7	ok	1151 sets m_wr15 = 0xf8, D6 = 1
+z80scc	z80scc:register:0x0F:write	agrees mame 9	ok	1151 sets m_wr15 = 0xf8, D5 = 1
+z80scc	z80scc:register:0x0F:write	agrees mame 11	ok	1151 sets m_wr15 = 0xf8, D4 = 1
+z80scc	z80scc:register:0x0F:write	agrees mame 13	ok	1151 sets m_wr15 = 0xf8, D3 = 1
+z80scc	z80scc:register:0x0F:write	agrees mame 15	ok	1151 sets m_wr15 = 0xf8, D2 = 0
+z80scc	z80scc:register:0x0F:write	agrees mame 17	ok	1151 sets m_wr15 = 0xf8, D1 = 0
+z80scc	z80scc:register:0x0F:write	agrees mame 19	ok	1151 sets m_wr15 = 0xf8, D0 = 0, and a later write keeps whatever byte is written
+z80scc	z80scc:register:0x10:write	1	ok	lines 7082-7087 say WR7 prime is ESCC only and written at the WR7 address with WR15 D0 set
+z80scc	z80scc:register:0x10:write	2	ok	lines 7087-7090 say enabled features remain unless disabled and a reset leaves them intact
+z80scc	z80scc:register:0x10:write	3	ok	lines 7101-7102 say bit 7 is reserved, unused and written zero
+z80scc	z80scc:register:0x10:write	4	ok	lines 7103-7107 give D6 as the Extended Read Enable and the five registers read at RR9, RR4, RR5, RR14, RR11
+z80scc	z80scc:register:0x10:write	5	ok	lines 7111-7122 give bit 5 as the Transmit FIFO Interrupt Level the row describes
+z80scc	z80scc:register:0x10:write	6	ok	lines 7125-7131 give bit 4 as DTR/REQ timing, identical to W/REQ when set and 4TcPc when reset
+z80scc	z80scc:register:0x10:write	7	ok	lines 7132-7139 give bit 3 as the Receive FIFO Interrupt Level with the half-full trigger
+z80scc	z80scc:register:0x10:write	8	ok	lines 7136-7142 say a special condition interrupts as the character loads and RR1 is read before the data
+z80scc	z80scc:register:0x10:write	9	ok	lines 7146-7153 give bit 2 as /RTS deassertion at the last bit of the closing flag in SDLC with Flag-On-Underrun
+z80scc	z80scc:register:0x10:write	10	ok	lines 7154-7160 give bit 1 as Automatic EOM Reset, resetting the latch and presetting the CRC generator
+z80scc	z80scc:register:0x10:write	11	ok	lines 7162-7167 give bit 0 as Automatic Tx SDLC Flag, sending a flag before data
+z80scc	z80scc:register:0x10:write	12	vs	the sentence shows no difference from row 4: 1672-1678 do exactly the mapping the row describes; the departure is the extra WR15 D2 gate at z80scc.cpp:1664,1670, which is not cited
+z80scc	z80scc:register:0x10:write	13	over	'the document puts that level in D5' is right, but 1252-1256 test the constant WR7P_TX_FIFO_EMPTY, whose 0x04 is at z80scc.cpp:281, not cited (true around: mame:src/devices/machine/z80scc.cpp:281)
+z80scc	z80scc:register:0x10:write	14	over	'bit 0x04' rests on WR7P_TX_FIFO_EMPTY = 0x04 at z80scc.cpp:281, not in the quoted 1252-1256 (true around: mame:src/devices/machine/z80scc.cpp:281)
+z80scc	z80scc:register:0x10:write	15	over	the cited 1995-2001 is the WR7 write handler, not where the DTR timing would be read; the file's only m_wr7p reads are 1253, 1638, 1672, 1696, none for this feature (true around: mame:src/devices/machine/z80scc.cpp:1253,1638,1672,1696)
+z80scc	z80scc:register:0x10:write	16	over	the cited 1995-2001 is the WR7 write handler, not where the Rx FIFO level would be read; the file's only m_wr7p reads are 1253, 1638, 1672, 1696, none for this feature (true around: mame:src/devices/machine/z80scc.cpp:1253,1638,1672,1696)
+z80scc	z80scc:register:0x10:write	17	over	the cited 1995-2001 is the WR7 write handler, not where the EOM reset would be read; the file's only m_wr7p reads are 1253, 1638, 1672, 1696, none for this feature (true around: mame:src/devices/machine/z80scc.cpp:1253,1638,1672,1696)
+z80scc	z80scc:register:0x10:write	18	over	the cited 1995-2001 is the WR7 write handler, not where the SDLC flag would be read; the file's only m_wr7p reads are 1253, 1638, 1672, 1696, none for this feature (true around: mame:src/devices/machine/z80scc.cpp:1253,1638,1672,1696)
+z80scc-ports	z80scc:register:0x100:read	1	ok	lines 979-980 call /RD the read input, active low, indicating a read operation
+z80scc-ports	z80scc:register:0x100:read	2	ok	lines 979-980 say a read when the Z85X30 is selected
+z80scc-ports	z80scc:register:0x100:read	3	over	905-907 show the two bit decodes only; the call to the selected channel's read is at z80scc.cpp:917, not quoted (true around: mame:src/devices/machine/z80scc.cpp:917)
+z80scc-ports	z80scc:register:0x100:read	4	ok	903-918 decode the offset, return the channel's register and hold no /RD test
+z80scc-ports	z80scc:register:0x100:write	1	ok	line 984 calls /WR the write input, active Low
+z80scc-ports	z80scc:register:0x100:write	2	ok	lines 984-985 say the signal indicates a write operation when the Z85X30 is selected
+z80scc-ports	z80scc:register:0x100:write	3	over	925-927 show the two decodes only; the data or control writes are at z80scc.cpp:937-940, not quoted (true around: mame:src/devices/machine/z80scc.cpp:937-940)
+z80scc-ports	z80scc:register:0x100:write	4	ok	923-941 decode the offset, call the channel's data or control write and hold no /WR test
+z80scc-ports	z80scc:register:0x101:read	1	over	lines 982-983 give the gating only 'if the Z85X30 is the highest priority device requesting an interrupt'; the row states it unconditionally
+z80scc-ports	z80scc:register:0x101:read	2	ok	lines 981-983 include the highest-priority condition the row repeats
+z80scc-ports	z80scc:register:0x101:read	3	over	'the reverse of dc_ab_r' is a statement about 905-906, not in the quoted 948-950 (true around: mame:src/devices/machine/z80scc.cpp:905-906)
+z80scc-ports	z80scc:register:0x101:read	4	ok	946-961 decode, return the channel register and hold no interrupt acknowledge or /RD
+z80scc-ports	z80scc:register:0x101:write	1	ok	lines 986-987 say the CPU wants to write command bytes or data to the write registers
+z80scc-ports	z80scc:register:0x101:write	2	ok	lines 986-987 say the write reaches the Z85X30 write registers
+z80scc-ports	z80scc:register:0x101:write	3	over	'the reverse of dc_ab_w' is a statement about 925-926, not in the quoted 969-971 (true around: mame:src/devices/machine/z80scc.cpp:925-926)
+z80scc-ports	z80scc:register:0x101:write	4	ok	967-986 decode, call the channel's data or control write and hold no /WR test
+z80scc-ports	z80scc:register:0x102:read	1	ok	lines 975-976 call D7-D0 the bidirectional bus carrying data and commands to and from
+z80scc-ports	z80scc:register:0x102:read	2	ok	lines 975-976 say the lines carry data and commands from the Z85X30
+z80scc-ports	z80scc:register:0x102:read	4	ok	lines 1486-1488 say a read to RR8 is done in the pointer fashion or with D//C high
+z80scc-ports	z80scc:register:0x102:read	3	ok	2448 uses no offset and returns m_chanA->data_read()
+z80scc-ports	z80scc:register:0x102:read	unfollowed mame 2	ok	2448 returns m_chanA->data_read(), a call the callee table leaves engine
+z80scc-ports	z80scc:register:0x102:write	1	ok	lines 991-993 call D//C the select, high meaning data
+z80scc-ports	z80scc:register:0x102:write	2	ok	lines 991-994 say high means data being transferred and low a command
+z80scc-ports	z80scc:register:0x102:write	4	ok	lines 1489-1492 say a D//C-high write reaches the data registers independently of the pointer bits
+z80scc-ports	z80scc:register:0x102:write	3	ok	2449 uses no offset and calls m_chanA->data_write()
+z80scc-ports	z80scc:register:0x102:write	unfollowed mame 2	ok	2449 calls m_chanA->data_write, a callee the table leaves engine
+z80scc-ports	z80scc:register:0x103:read	1	ok	lines 988-989 say A//B selects the channel of the read or write
+z80scc-ports	z80scc:register:0x103:read	2	ok	lines 988-989 say the read occurs in the channel A//B selects
+z80scc-ports	z80scc:register:0x103:read	4	ok	lines 1504-1506 say a read cycle resets unknown pointer bits; the D//C-Low qualifier sits at 1507, past the quote
+z80scc-ports	z80scc:register:0x103:read	3	ok	2450 uses no offset and returns m_chanB->data_read(), so no A//B select
+z80scc-ports	z80scc:register:0x103:write	1	ok	line 990 says low on A//B selects channel B
+z80scc-ports	z80scc:register:0x103:write	2	ok	line 990 says low selects channel B
+z80scc-ports	z80scc:register:0x103:write	4	ok	lines 1507-1509 say after the pointer bits the channel is selected during the actual read or write
+z80scc-ports	z80scc:register:0x103:write	3	ok	2451 uses no offset and calls m_chanB->data_write(), so no A//B select
+z80scc-ports	z80scc:register:0x104:read	1	ok	lines 977-978 call /CE the chip enable selecting the Z85X30 for a read or write
+z80scc-ports	z80scc:register:0x104:read	2	ok	lines 1476-1482 give the two-step access, pointer set by a WR0 write then the D//C-low cycle
+z80scc-ports	z80scc:register:0x104:read	3	ok	lines 1478-1482 say the cycle with the pointer set accesses the desired register
+z80scc-ports	z80scc:register:0x104:read	agrees mame 3	agrees-no	1723-1733 hold the pointer clear, the mask and the call, but the pointer read is at 1719-1720 and the return of data at 1735, both outside; scc_register_read is engine
+z80scc-ports	z80scc:register:0x104:write	1	ok	lines 1483-1485 say the pointer bits reset at the cycle's end so the next control write is to WR0
+z80scc-ports	z80scc:register:0x104:write	2	ok	lines 1493-1496 say the reset makes WR0 and RR0 accessible in a single cycle
+z80scc-ports	z80scc:register:0x104:write	3	ok	lines 1493-1496 say the pointer bits are 0 unless set, allowing a single-cycle WR0 write
+z80scc-ports	z80scc:register:0x104:write	unfollowed mame 3	ok	2354 calls scc_register_write, the callee table's engine for the write
+z80scc-ports	z80scc:register:0x105:read	1	ok	lines 1497-1498 say WR0 holds three pointer bits
+z80scc-ports	z80scc:register:0x105:read	2	ok	lines 1497-1498 say the pointer bits allow access to the registers
+z80scc-ports	z80scc:register:0x105:read	agrees mame 2	agrees-no	1723-1733 hold the pointer clear and a masked call; the pointer read is at 1719-1720, outside, so the row's 'through the three pointer bits' is not shown by the cited lines
+z80scc-ports	z80scc:register:0x105:write	1	ok	lines 1499-1500 say a command may be written with the pointer bits
+z80scc-ports	z80scc:register:0x105:write	2	ok	lines 1500-1503 say Point High must accompany the pointer bits for 15-8 and precludes a command
+z80scc-ports	z80scc:register:0x105:write	3	ok	lines 1499-1503 say a command may accompany the pointer bits except for Point High to 15-8
+z80scc-ports	z80scc:register:0x105:write	unfollowed mame 3	ok	2354 calls scc_register_write, a callee the table leaves engine
+z80scc-ports	z80scc:register:0x106:read	1	ok	lines 1151-1153 say the Z80X30 addresses registers on AD7-AD0 latched by /AS
+z80scc-ports	z80scc:register:0x106:read	2	ok	lines 1153-1157 say the Shift Right/Shift Left bit in channel B WR0 controls which bits are decoded
+z80scc-ports	z80scc:register:0x106:read	3	ok	lines 1158-1159 say a hardware reset forces Shift Left, decoded from AD5-AD1
+z80scc-ports	z80scc:register:0x106:read	4	ok	lines 1159-1162 say Shift Right decodes AD4-AD0 and the shift bit is written by a command
+z80scc-ports	z80scc:register:0x106:read	5	ok	lines 1163-1168 say the address is on AD4-AD1 with the select on AD5 left and AD0 right
+z80scc-ports	z80scc:register:0x106:read	6	vs	the cited lines do exactly what row 2 says (846-850 branch on the shift-right bit and re-decode); no difference from row 2 appears, though the shift-left mapping at 834-836 (bit 4) departs from row 5's AD5 and is not named
+z80scc-ports	z80scc:register:0x106:write	1	ok	lines 996-999 call AD7-AD0 multiplexed lines carrying addresses and data or control
+z80scc-ports	z80scc:register:0x106:write	2	ok	lines 996-999 say the lines carry register addresses and data or control to and from
+z80scc-ports	z80scc:register:0x106:write	3	ok	882-895 send registers 2 and 9 to both channels and the rest to the selected channel
+z80scc-ports	z80scc:register:0x106:write	unfollowed mame 2	ok	890-893 call scc_register_write on the selected channel, a callee the table leaves engine
+z80scc-ports	z80scc:register:0x107:read	1	ok	lines 965-966 call /INTACK the acknowledge input, active low, a strobe
+z80scc-ports	z80scc:register:0x107:read	2	ok	lines 967-970 say the daisy chain is resolved and a vector encoded with the pending type returned
+z80scc-ports	z80scc:register:0x107:read	3	ok	lines 970-973 say with IEI high the vector goes on the bus when /RD is active
+z80scc-ports	z80scc:register:0x107:read	4	vs	official lines 968-970 speak of returning a vector encoded with the pending type, the subject of this note, so it is a differs against row 2 or 3 rather than an extra; also the m1_r call at 825 and the conditions at 600-601 are not among its quotes
+z80scc-ports	z80scc:register:0x107:read	agrees mame 3	agrees-no	825 returns z80daisy_irq_ack(), a callee the table leaves engine; nothing in the cited line shows the IEI condition, the /RD strobe or the vector
+z80scc-commands	z80scc:command:0x00..0x3F	1	ok	lines 6266-6269 give the 00 code as the null command with no effect on the SCC
+z80scc-commands	z80scc:command:0x00..0x3F	2	ok	line 6266 names the two bits the CRC Reset Codes 1 and 0
+z80scc-commands	z80scc:command:0x00..0x3F	agrees mame 1	ok	1844-1846 are the whole case: a LOGCMD and a break, storing nothing
+z80scc-commands	z80scc:command:0x40..0x7F	1	ok	lines 6270-6272 give the 01 code and say it initializes the receive CRC circuitry
+z80scc-commands	z80scc:command:0x40..0x7F	2	over	the row says 'except SDLC' but 6272 prints 'except SOLC', an OCR of the document's own SDLC (true around: datasheet:SCC-UserManual-1992.raw.txt:456,7080)
+z80scc-commands	z80scc:command:0x40..0x7F	3	over	the row says 'In SDLC mode' but 6277 prints 'in SOLC mode' (true around: datasheet:SCC-UserManual-1992.raw.txt:456,7080)
+z80scc-commands	z80scc:command:0x40..0x7F	4	ok	1847-1849 are the whole case: the log saying not implemented and a break, no state changed
+z80scc-commands	z80scc:command:0x80..0xBF	1	ok	lines 6278-6279 give the 10 code and say it initializes the CRC generator
+z80scc-commands	z80scc:command:0x80..0xBF	2	ok	lines 6279-6281 say it is usually issued in the initialization routine and after the CRC is transmitted
+z80scc-commands	z80scc:command:0x80..0xBF	3	ok	lines 6281-6283 say a Channel Reset does not initialize it and the command waits for the transmitter
+z80scc-commands	z80scc:command:0x80..0xBF	4	ok	lines 6284-6285 say on the ESCC it is not needed with Auto EOM Reset; the scan prints 01 for D1, which the WR7' section names at 7154
+z80scc-commands	z80scc:command:0x80..0xBF	5	ok	1850-1852 are the whole case: the log saying not implemented and a break
+z80scc-commands	z80scc:command:0xC0..0xFF	1	ok	lines 6286-6288 give the 11 code and say it controls the CRC transmission at the end
+z80scc-commands	z80scc:command:0xC0..0xFF	2	ok	lines 6288-6290 say a reset latch and a transmit underrun append the CRC
+z80scc-commands	z80scc:command:0xC0..0xFF	3	over	the row says 'In SDLC mode' but 6290 prints 'lnSOLC mode' (true around: datasheet:SCC-UserManual-1992.raw.txt:456,7080)
+z80scc-commands	z80scc:command:0xC0..0xFF	4	ok	lines 6409-6411 say the latch is set at the start and the command may be issued during a message
+z80scc-commands	z80scc:command:0xC0..0xFF	5	ok	lines 6411-6412 say a disabled transmitter leaves the latch reset by the command undone
+z80scc-commands	z80scc:command:0xC0..0xFF	6	ok	lines 6412-6416 give the interrupt with the bit reset in the two cases
+z80scc-commands	z80scc:command:0xC0..0xFF	7	ok	1853-1855 are the whole case: the log saying not implemented and a break
+z80scc-commands	z80scc:command:0x100	1	ok	lines 6417-6419 give code 000 as the Null command with no effect on the SCC
+z80scc-commands	z80scc:command:0x100	2	ok	line 6417 names the three bits that carry a command code
+z80scc-commands	z80scc:command:0x100	agrees mame 1	ok	1816-1818 are the whole case: a LOGCMD and a break, storing nothing
+z80scc-commands	z80scc:command:0x108	1	ok	lines 6420-6425 give the 001 code, the add of eight, WR8-WR15 and the Z85X30 use
+z80scc-commands	z80scc:command:0x108	2	ok	lines 6423-6427 say the command and the pointer are written together and the Z80X30 uses direct addressing
+z80scc-commands	z80scc:command:0x108	agrees mame 1	ok	1755-1759 guard on the Z85X3X variant and store m_wr0_ptrbits |= 8
+z80scc-commands	z80scc:command:0x110	1	ok	lines 6428-6432 describe the command re-enabling the latched RR0 bits
+z80scc-commands	z80scc:command:0x110	2	ok	lines 6433-6434 say the latch captures short pulses until the CPU reads the change
+z80scc-commands	z80scc:command:0x110	3	ok	lines 6435-6444 give the queueing rule the row states
+z80scc-commands	z80scc:command:0x110	4	vs	the sentence shows MAME doing row 1's job (1779 recomputes the latch with update_extint, 802-811 release it when no masked bit differs, 1780 re-checks the line), so no difference appears; a differs note needs the departure

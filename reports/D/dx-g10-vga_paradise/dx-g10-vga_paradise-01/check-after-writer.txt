@@ -1,0 +1,2 @@
+vga_paradise rc=0 TOTAL entries 9, items 525, open 0, faults 0
+writer-check rc=0

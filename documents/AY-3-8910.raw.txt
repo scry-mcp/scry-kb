@@ -1,0 +1,1928 @@
+AY-3-8910/8912
+PROGRAMMABLE
+SOUND GENERATOR
+DATA MANUAL
+ARCHITECTURE
+OPERATION
+INTERFACING
+MUSIC GENERATION
+SOUND EFFECTS GENERATION
+ELECTRICAL SPECIFICATIONS
+TABLE OF CONTENTS—PAGE 2
+FEBRUARY 1979
+«**"9*’ ~? r9 GESEPAl INSTRjMCS” COPPOLA’ I*.
+A. -'i1 -:' t- mr* two* -C *?Table of 1 introduction
+1 1 Description
+Contents 1 2 Features
+1
+3 Scope
+5
+6
+6
+2. ARCHITECTURE
+2 1 Basic Functional Blocks 7
+2
+1 1 Register Array 7
+2
+12 Sound Generating Blocks 10
+2
+13 I 'O Ports 10
+2.2 Pm Assignments . 12
+2.3 Pin Functions 13
+2.4 Bus Timing 15
+2.5 State Timing 16
+2.5.1 Address PSG Register Sequence 16
+2
+5 2 Write Data to PSG Sequence 17
+2 5 3 Read Data from PSG Sequence 17
+2.5
+4 Write to'Read from I/O Port Sequence 17
+3. OPERATION
+3 1 Tone Generator Control 18
+3
+2 Noise Generator Control . 20
+3
+3 Mixer Control—I/O Enable 21
+3.4 Amplitude Control 22
+3
+5 Envelope Generator Control 24
+3 5 i Envelope Period Control 24
+3 5 2 Envelope Shape 'Cycle Control 25
+3.6 I/O Port Data Store 20
+3 7 D A Converter Operation 29
+4. INTERFACING
+4 1 Introduction 32
+4.2 Clock Generation 33
+4
+3 Audio Output Interface 34
+4
+4- External Memory Access 35
+4
+5 Microprocessor/Mtcrocomputer Interface 36
+4
+6 Interfacing to the PIC 1650, 37
+46 1 Write Data Routine 37
+4 6 2 Read Data Routine 36
+4 6 3 Read ROM Routine -38
+4 7 Interfacing to the CP1600/1610 40
+4 7 1 Write Data Routine 40
+4 7 2 Read Data Routine 40
+4 8 Interfacing to the M6800 42
+4 8 1 Latch Address Routine 42
+482 Write Data Routine 42
+4 83 Read Data Routine 42
+4 9 Interfacing to the 8080 S100 Bus 44
+4.9 1 Latch Address Routine 44
+4 92 Write Data Routine 44
+4 9 3 Read Data Routine 44
+25. MUSIC GENERATION
+5.1 Note Generation 46
+5.2 Tune Entry/Playback 48
+5.3 Tune Variation 48
+5.3.1 Octave Shift 48
+5.3.2 Key 48
+5.3
+3 Tempo 48
+5.3 4 Chords 49
+5.4 Sound Variation 50
+5.4.1 Relative Channel Volume 50
+5.4.2 Decay 50
+5.4 3 Other Effects 50
+5.5 Applications 51
+5.5.1 Organ Envelope Generation 51
+5.5.2 Organ Rhythm Generation 52
+6. SOUND EFFECTS GENERATION
+6 1 Tone Only Effects 53
+6.2 Noise Only Effects 54
+6.3 Frequency Sweep Effects 55
+6.4 Multi-Channel Effects 56
+7. ELECTRICAL SPECIFICATIONS
+7.1 Maximum Ratings . 57
+7.2 Standard Conditions 57
+7.3 DC Characteristics 57
+7.4 AC Characteristics 58
+7.5 Package Outlines 60
+List of
+Illustrations
+Fig 1 Typical System Diagram 6
+Fig 2 PSG Block Diagram 8
+Fig 3 PSG Register Array 11
+Fig 4 AY-3-8910 Pm Assignments 12
+Fig. 5 AY-3-8912 Pin Assignments 12
+Fig. 6 Variable Amplitude Control 23
+Fig. 7 Envelope Shape/Cycle Control 26
+Fig. 8 Detail of Two Cycles of Fig 7 27
+Fig. 9 D/A Converter Output 29
+Fig 10 Single Tone with Envelope Shape Cycle Pattern 1000 30
+Fig 11 Single Tone with Envelope Shape'Cycle Pattern 1100 30
+Fig. 12 Single Tone with Envelope Shape'Cycle Pattern 1010 31
+Fig 13 Mixture of Three Tones with Fixed Amplitudes 31
+Fig. 14 System Block Diagram 32
+Fig. 15 Clock Generation 33
+Fig. 16 Audio Output Interface 34
+Fig 17 External Memory Access 35
+Fig. 18 Microprocessor/Microcomputer Interface 36
+Fig. 19 PIC 1650 ' AY-3-8910 System Example 39
+Fig. 20 CPI600/1 61 0/AY-3-8910 Interface 41
+Fig 21 M6800/AY-3-8910 Interface 43
+Fig 22 8080 S100 Bus/AY-3-8910 Interface 45
+Fig. 23 Equal Tempered Chromatic Scale 47
+Fig. 24 Chord Selection Chart 49
+Fig. 25 Organ Envelope Generation 51
+Fig, 26 Organ Rhythm Generation 52
+Fig. 27 European Siren Sound Effect Chart 53
+Fig. 28 Gunshot Sound Effect Chart 54
+Fig. 29 Explosion Sound Effect Chart 54
+3List of
+Illustrations
+(cont)
+Fig 30 Laser Sound Effect Chan 55
+Fig. 31 Whistling Bomb Sound Effect Chart 55
+Fig 32 Wolf Whistle Sound Effect Chart 56
+Fig 33 Race Car Sound Effect Chart 56
+Fig 34 Analog Channel Output Test Circuit 57
+Fig 35 Current to Voltage Convener 57
+Fig 36 Clock and Bus Signal Timing 58
+Fig 37 Reset Timing 58
+Fig 38 Latch Address Timing > 59
+Fig 39 Write Data Timing !
+59
+Fig 40 Read Data Timing : 59
+Fig 4T 40 Lead Dual In Line Packages 60
+Fig. 42 28 Lead Dual In Line Packages . 611 INTRODUCTION
+It is apparent that any microprocessor is capable of producing
+acceptable sounds with only a transducer if the processor has no
+other tasks to perform while the sound is sustained In real wor d
+microprocessor use. however, video games need refreshing, key-
+boards need scanning, etc. For example, in order to produce a single
+Channel of ninth octave C (8372 Hz) the signal needs attention every
+sixty microseconds. Software required to produce this simple effect
+and still perform other activities would in the least be very complex if
+not impossible. In the extreme, random noise requires periodic atten-
+tion even more frequently.
+This need for software-produced sounds without th® const
+f^
+attention of the processor is now satisfied with the availability of e
+General Instrument AY-3-8910 and AY-3-891 2 Programmable Sound
+Generators.
+1 1 The AY-9-8910'8912 Programmable Sound Generator (PSG) is a
+.
+.* Large Scale Integrated C.rcu.t wh.cn
+*
+npcrrintmn complex sounds under software control The AY-3-8910/8912
+description
+manufactured in GIs N-Channe! Ion Implant Process. OPera*'0"
+requires a single 5V power supply, a TTL compatible clock, and a
+microprocessor controller such as the Gl 16-bit CP1600/1610 or one
+of GI s PIC 1650 series of 8-bit microcomputers
+The PSG is easily interfaced to any bus oriented system its flexibility
+makes it useful in applications such as music synthesis^ sound
+effects generation, audible alarms, tone signalling and FSK modems
+The analog sound outputs can each provide 4 bits of l09a "^™‘c
+digital to analog conversion, greatly enhancing the dynamic range of
+the sounds produced
+in order to perform sound effects while allowing the processor to
+continue its other tasks, the PSG can continue toproducesound
+after the initial commands have been given by the control Processor
+The fact that realistic sound production often invokes m°ret
+J
+a"
+effect is satisfied by the three independently controllable channels
+available in the PSG
+All of the circuit control signals are digital in nature and intended to
+be provided directly by a microprocessor/microcomputer, inis
+means that one PSG can produce the full range of required sounds
+with no change in external circuitry Since the frequency res P°n®® °
+the PSG ranges from sub-audible at its lowest frequency to pos
+audible at its highest frequency, there are few sounds which are
+beyond reproduction with only the simplest electrical connectio
+Since most applications of a microprocessor/PSG
+require interfacing between the outside world and the
+sor. this facility has been designed into the PSG. The
+two general purpose 8-bit I'O ports and is supplied in a 40 leao
+package: the AY-3-8912 has one port and 28 leads.
+51.2
+Features
+Fun software control of sound generation
+Interfaces to most 8-bit and 16-bit microprocessors
+Three independently programmed analog outputs.
+Two 8-bit general purpose I/O ports (AY-3-8910)
+One 8-bit genera! purpose I/O port (AY-3-8912).
+Single ~5 Volt Supply.
+1.3
+Scope
+This Data Manual is intended to introduce the techniques needed to
+cause the AY-3-8910/8912 Programmable Sound Generator to per-
+form tn its intended fashion. All of the programs, programming, and
+hardware designs have been tested to ensure that the methods are
+practical rather than purely theoretical.
+Although the techniques described will produce powerful results, the
+range of sounds to be synthesized is so vast and the PSG capabilities
+so varied that this guide should be viewed merely as an introduction
+to the applications possibilities of the PSG.
+62 ARCHITECTURE
+2.1
+Basic
+Functional
+Blocks
+The AY-3-8910'8912 is a register oriented Programmable Sound
+Generator (PSG). Communication between the processor and the
+PSG is based on the concept of memory-mapped I/O. Control
+commands are issued to the PSG by writing to 16 memory-mapped
+registers Each of the 16 registers within the PSG is also readable so
+that the microprocessor can determine, as necessary, present states
+or stored data values.
+All functions of the PSG are controlled through its 16 registers which
+once programmed, generate and sustain the sounds, thus freeing the
+system processor for other tasks
+An internal block diagram of the PSG showing the various functional
+blocks and data flow is shown in Fig. 2.
+2.1.1 REGISTER ARRAY
+The principal element of the PSG is the array ot 1 6 read/write control
+registers. These 16 registers look to the CPU as a block of memory
+and as such occupy a 16 word block out of 1 .024 possible addresses
+The 10 address bits <8 bits on the common data/address bus, and 2
+separate address bits A8 and A9> are decoded as follows
+*A9 AS OA7 DA6 DA5 DA4 OA3 DA2 DAI DAO
+0 1 0 0 0 0 0 0 0 0
+THRU
+eDJ 0
+E|
+0
+EEEEEl
+A9 is
+not pro. decJ
+on tne AY-3-891 2
+HIGH
+ORDER
+(Chip Select!
+LOW
+OROER
+(Register
+The four low order address bits select one of the 16 registers (R0--
+R178). The six high order address bits function as ‘
+chip selects” to
+control the tri-state bidirectional buffers (when the high order
+address bits are "incorrect”, the bidirectional buffers are forced tc a
+high impedance state). High order address bits A9 A8 are fixed in the
+PSG design to recognize a 01 code; high order address bits DA7—
+DA4 may be mask-programmed to any 4-bit code by a special order
+factory mask modification Unless otherwise specified, address bits
+DA7--DA4 are programmed to recognize only a 0000 code, a vaua
+high order address latches the register adaress (me low drder 4 bits)
+inihe Register Address Latch/Decoder block. A latched address will
+remain valid until the receipt of a new address, enabling multiple
+reads and writes of the same register contents without the need for
+redundant re-addressing.82.1
+Basic
+Functional
+Blocks
+(cont)
+Conditioning of the Register Address Latch/Decoder and the Bidi-
+rectional Buffers to recognize the bus function required (inactive,
+latch address, write data, or read data) is accomplished by the Bus
+Control Decode block.
+The function of each of the 16 PSG registers and the data ftow of each
+register s contents are shown in context in Fig 2 and explained in
+detail in Section 3, "Operation". For reference purposes, the Register
+Array details are reproduced in Fig 3
+2.1.2 SOUND GENERATING BLOCKS
+The basic blocks in the PSG which produce the programmed sounds
+include:
+Tone Generators
+Noise Generator
+Mixers
+Amplitude Control
+Envelope Generator
+D/A Converters
+2.1.3 I/O PORTS
+Two additional blocks are shown in the PSG Block Diagram which
+have nothing directly to do with the production of sound—these are
+the two I/O Ports (A and B). Since virtually all uses of microproces-
+sor-based sound would require interfacing between the outside
+world and the processor, this facility has been included in the PSG.
+Data to/from the CPU bus may be read/written to either of two 8-bit
+I/O Ports without affecting any other function of the PSG. The I/O
+Ports are TTL-compatible and are provided with internal pull-ups on
+each pin. Both Ports are available on the AY-3-8910, only I/O Port A is
+available on the AY-3-8912.
+produce the basic square wave tone frequen-
+cies for each channel (A.B.C)
+produces a frequency modulated pseudo
+random pulse width square wave output,
+combine the outputs of the Tone Generators
+and the Noise Generator One for each chan-
+nel (A.B.C).
+provides the D/A Converters with either a
+fixed or variable amplitude pattern The fixed
+amplitude is under direct CPU control: the
+variable amplitude is accomplished by using
+the output of the Envelope Generator
+produces an envelope pattern which can be
+used to amplitude modulate the output of
+each Mixer.
+the three D/A Converters each produce up to
+a 16 level output signal as determined by the
+Amplitude Control.The AY-3-8910 is supplied in a 40 lead dual in-line package with the
+pin assignments as shown in Fig. 4. The AY-3-8912 is supplied in a 28
+lead dual m-lme package with the pin assignments as shown in Fig .5
+Fig 5 AY-3-8912 PIN ASSIGNMENTS
+Top View
+1223
+Pin Functions
+DA7—DAO (input/output/high impedance): pins30--37 (AY-3-8910)
+Data/Address 7—0: pins 21 --28 (AY-3-8912)
+These 8 lines comprise the 8-bit bidirectional bus used by the
+microprocessor to send both data and addresses to the PSG and to
+receive data from the PSG In the data mode. DA7—DAO correspond
+to Register Array bits B7--B0 In the address mode, DA3--DA0 select
+the register it (0— I7e)
+and DA7—DA4 in conjunction with address
+inputs A9 and A8 form the high order address (chip select).
+A8 (input): pin 25 (AY-3-8910)
+pin 17 (AY-3-8912)
+A9 (input): pin 24 (AY-3-8910)
+(not provided on AY-3-8912)
+Address 9, Address 8
+These "extra' address bits are made available to enable the position-
+ing of the PSG (assigning a 16 word memory space) in a total 1 .024
+word memory area rather than in a 256 word memory area as defined
+by address bits DA7—DAO alone If the memory size does not require
+the use of these extra address lines they may be left^unconnected as
+each is provided with either an on-chip pull down (A9) or pull-up (A8)
+resistor, in "noisy” environments, however, it is recommended that
+A9 and A8 be tied to an external ground and -r5V. respectively, if they
+are not to be used
+RESET (input): pm 23 (AY-3-8910)
+pin 16 (AY-3-8912)
+For initialization/power-on purposes, applying a logic "0" (ground)
+to the Reset pmwill reset all registers to "0" The Reset pm is provided
+with an on-chip pull-up resistor.
+CLOCK (input): pm 22 (AY-3-8910)
+pin 15 (AY-3-8912)
+This TTL-compatible input supplies the timing reference for the
+Tone. Noise and Envelope Generators.
+BDIR, BC2, BC1 (inputs): pins 27.28 29 (AY-3-8910)
+pins 18.19.20 (AY-3-8912)
+Bus DIRection. Bus Control 2.1
+These bus control signals are generated directly by Gl's CPI 600
+series of microprocessors to control all external and internal bus
+operations in the PSG. When using a processor other than the
+CP1600. these signals can be provided either by comparable bus
+signals or by simulating the signals on I/O lines of the processor. The
+PSG decodes these signals as illustrated in the following:
+132.3
+Pin Functions
+(cont)
+O <J <J
+C CD CD
+0 0 0
+0 C 1
+0 1 0
+0 1 1
+1 0 0
+1 0 1
+1 1 0
+1 1 1
+CP1600
+FUNCTION
+NACT
+ADAR
+IAB
+DTB
+BAR
+DW
+DWS
+INTAK
+PSG
+FUNCTION
+INACTIVE See 010 (IAB) below
+LATCH ADDRESS See in (INTAK) below
+INACTIVE Tbe PSG'CPU bus is inactive DAT—DAO
+are m a high impedance state
+READ FROM PSG This signal causes tne contents
+of the register which is currently addressed to
+appear on the PSG'CPU bus DA7—DAO are in the
+output mode
+LATCH ADDRESS See m (INTAK) below
+INACTIVE. See 010 (IAB) above
+WRITE TO PSG This signal indicates that the bus
+contains register data which should be latched into
+the currently addressed register DA7—DAO are in
+the input mode
+LATCH ADDRESS This signal indicates that the bus
+contains a regisier address which should be latchec
+in the PSG DA7-DA0 are in the input mode
+While interlacing to a processor other than the CPI 600 would simply
+require simulating the above decoding, the redundancies in the PSG
+functions vs. bus control signals can be used to advantage in that
+only four of the eight possible decoded bus functions are required by
+the PSG This could simplify the programming of the bus control
+signals to the following, which would only require that the processor
+generate two bus control signals (8DIR and BC1. with 8C2 tied to
++5V):
+5 o u
+O ID fi
+PSG
+FUNCTION
+0 1 0 INACTIVE
+0 1 1 READ FROM PSG
+1 1 0 WRITE TO PSG
+1 1 1 LATCH ADDRESS
+ANALOG CHANNEL A, B, C (outputs), pins 4. 3. 38 (AY-3-8910)
+pins 5. 4, 1 (AY-3-8912)
+Each of these signals is the output of its corresponding D/A
+Converter, and provides an up to IV peak-peak signal representing
+the complex sound waveshape generated by the PSG.
+IOA7—IOAO (input/output): pins 14--21 (AY-3-8910)
+pins 7--14 (AY-3-8912)
+IOB7--IOBO (input/output): pins 6--13 (AY-3-8910)
+(not provided on AY-3-8912)
+input/Output A7--A0, B7--B0
+Each of these two parallel input/output ports provides 8 bits of
+parallel data to'from the PSG/CPU bus from/to any external devices
+connected to the IOA or IOB pins. Each pin is provided with an on-
+chip putt-up resistor, so that when in the "input" mode, all pins will
+read normally high Therefore, the recommended method for scan-
+ning external switches, forexample. would beto ground the input bit
+142.4
+Bus Timing
+TEST 1: pin 39 (AY-3-8910)
+pin 2 (AY-3-8912)
+TEST 2: pm 26 (AY-3-8910)
+(not connected on AY-3-8912)
+These pins are for Gt test purposes only and should be left open—do
+not use as tie-points
+Vcc: pm 40 (AY-3-8910)
+pm 3 (AY-3-8912)
+Nominal -SVolt power supply to the PSG
+Vss :
+pin 1 (AY-3-8910)
+pin 6 (AY-3-8912)
+Ground reference for the PSG
+Since the PSG functions are controlled by commands from the
+system processor, the common data/address bus (DA7--DA0) re-
+quires definition as to its function at any particluar time This is
+accomplished by the processor issuing bus control signals, previ-
+ously described, defining the state of the bus: the PSG then decodes
+these signals to perform the requested task
+The conditioning of these bus control signals by the processor is the
+same as if the processorwere interacting with RAW ( 1 )
+the processor
+outputs a memory address: and (2) the processor either outputs or
+inputs data to/from the memory The memory- in this case is the
+PSG's array of 16 read/wri.te control registers
+The timing relationships in issuing the bus control signals relative to
+the data or address signals on the bus are reviewed in general in the
+following section, and in detail in Section 7. Electrical Specifications
+152.5
+State Timing
+While the state flow for many microprocessors can be somewhat
+involved for certain operations, the sequence of events necessary to
+control the PSG is simple and straightforward. Each of the three
+major state sequences (Latch Address. Write to PSG. and Read from
+PSG) consists of several operations (indicated below by rectangular
+blocks), defined bv the Dattern of bus control signals (BDIR, BC2
+BC1).
+INACTIVE Output INACTIVE
+OJTPlT
+AODRESS DATA INACT » l
+T
+me write data ,
+iL. PSG seouencp *
+i
+i
+|
+_ AdCress me read data
+^
+t'or PSG sequence
+The functional operation and relative timing of the PSG control
+sequences are described in the following paragraphs (in all exam-
+ples, BC2 has been assumed to be tied to logic "V . ~5V)
+2.5.1 ADDRESS PSG REGISTER SEQUENCE
+The "Latch Address " sequence is normally an integral part of the
+write or read sequences, but for simplicity is illustrated here as an
+individual sequence. Depending on the processor used the program
+sequence will normally require four principal microstates: (1) send
+NACT (inactive): (2) send INTAK (latch address). (3) put address on
+bus: (4) send NACT (inactive). [Note: within the timing constraints
+detailed in Section 7. steps (2) and (3) may be interchanged ]
+BOlR
+BC
+/
+/
+BUS
+CONTROL
+Oa:--oao
+N4CT V//Z\ intak NACT
+float f OUTPUT \J
+^
+address
+float
+162.5.2
+WRITE DATA TO PSG SEQUENCE
+The “Write to PSG" sequence which would normally follow immedi-
+ately after an address sequence, requires four principal microstates
+(1) send NACT (inactive). (2) put data on bus. (3) send DWS (writeto
+PSG), (4) send NACT (inactive)
+BUS
+Control
+OUTPUT data
+[TO PSG.
+2.5.3
+READ DATA FROM PSG SEQUENCE .
+As with the "Write to PSG" sequence, the "Read from PSG" sequence
+would also normally follow immediately after an address sequence
+The four principal microstates of the read sequence are (1) sena
+NACT (inactive). (2) send DTB (read from PSG): (3) read dataon bus.
+(4) send NACT (inactive).
+BUS
+CONTROL
+INPUT DATA
+(FROM PSGl
+2.5.4
+WRITE TO/READ FROM I/O PORT SEQUENCE
+Since the two I/O Ports (A and B) each have an 8-bit register assigned
+as a data store, writing to or reading from either port is identical to
+writing or reading to any other register Hence, the state sequences
+are exactly the same as described in the preceding paragraphs.3 OPERATION u
+Since all functions of the PSG are controlled by the host processor
+via a senes of register loads, a detailed description of the PSG
+operation can best be accomplished by relating each PSG function to
+the control of its corresponding register. The function ol creating or
+programming a specific sound or sound effect logically follows the
+control sequence listed:
+Section Operation Registers Function
+3.1 Tone Generator Control R0--R5 Program tone periods
+32 Noise Generator Control R6 Program noise period
+3.3 Miner Control R7 Enable tone and or noise
+on selected cnanneis
+34 Amplitude Control R10--R12 Select "tixed or envelope-
+variable amplitudes
+3 5 Envelope Generator
+Control
+R13-R15 Program envelope period
+and select envelope pattern
+3.1
+Tone Generator
+Control
+(Registers RO. R1. R2. R3. R4. R5)
+The frequency of each square wave generated by the three Tone
+Generators (one each tor Channels A, B. and C) is obtained in the
+PSG by first counting down the input clock by 16, then by further
+counting down the result by the programmed 12-bit Tone Period
+value. Each 12-bit value is obtained in the PSG by combining the
+contents of the relative Coarse and Fine Tune registers, as illustrated
+in the following
+Coarse Tune Fin* Tune
+Register Channel Register
+R1 A RO
+R3 B R2
+R5 C R4
+066 I es B4 B3 82 B1 60
+—^ —-i
+NOT
+USED
+B4 63 B2 61 60
+Lnk
+|
+B7 B6 BS B4 B3 B2 B BC
+1 l
+TP1T TP10 TP9 TP8 TP7
+E3 TPS
+saTP2 TP- TPO
+12-btt Tone Period (TP) to Tone Generator
+Note that the 12-bit value programmed in the combined Coarse and
+Fine Tune registers is a period value—the higher the value in the
+registers, the lower the resultant tone frequency.
+Note alsc that due to the design technique used in the Tone Period
+count-down, the lowest period value is 000000000001 (divide by 1)
+and the highest period value is 111111111111 (divide by 4 095io).
+18The equations describing the relationship between the desired
+output tone frequency and the input clock frequency and Tone
+Period value are
+(a) »t =
+16TP,,
+(D) TP, = 256CT c
+Where f T = desired tone frequency
+f clock = input clock frequency
+TP10 = decimal equivalent of the Tone Period
+bits TP11-TP0.
+CT,0 = decimal equivalent of the Coarse Tune
+register bits B3--B0 (TP11--TP8)
+FTio^decimat equivalent of the Fine Tune
+register bits B7—BO (TP7--TP0)
+Fron. ihe above equations it can be seen that the tone frequency can
+range from a low of (wherein: TP^^.OSSio) t0 a hl 9 h 0< ”’fc
+(wherein: TP,0 =1) Using a 2 MHz input clock, for example, would
+produce a range of tone frequencies from 30.5 Hz to 125 kHz
+To calculate the values for the contents of the Tone Period Coarse
+and Fine Tune registers, given the input clock and the desired output
+tone frequencies, we simply rearrange the above equations, yielding
+(a) TP,0 - (b) CTic - „„
+Example 1: N = 1kHz
+I clock = 2MHz
+TP,o =
+2x10
+,
+= 125 0
+I6(1*10’l
+Substituting this result into equation (D)
+rT FT,q _ 125
+° 10
+256 256
+CT,0 =0 = 0000 (B3--B0)
+FT,o = 125,o =01111101 (B7-B0)
+Example 2: 1i - 100Hz
+Iclock — 2MHz
+2x10*
+TP” * - 1250
+Substituting this result into equation (bl
+FTiq _ 1250 226
+CT,°
+256
+~ 256
+"
+256
+CTtc = = 0100 (B3--B0)
+FT.r = 226,0 = 11100010 (B7--B0)
+193.2
+Noise Generator
+Control
+The frequency of the noise source is obtained in the PSG by first
+counting down the input clock by 16. then by further counting down
+the result by the programmed 5-bit Noise Period value. This 5-bit
+value consists of the lower 5 bits (B4--B0) of register R6 as
+illustrated in the following:
+(Register R8) Noise Period
+Register R6
+b: 86 BS
+L^_ 83 Bi B BO
+NOT 5-bit Nots* P*nOd (NP|
+USED to Noise Generator
+Note that the 5-bit value in R1 1 is a period value—the higher the value
+in the register, the lower the resultant noise frequency Note also that,
+as with the Tone Period, the lowest period value is 00001 (divide by 1 ),
+the highest period value is 11111 (divide by 31,o)
+The noise frequency equation is:
+i _ tg.oc»
+* “ 16 NP,a
+Where f N = desired noise frequency
+fciocK = input clock frequency
+NPi 0 = decimal equivalent of the Noise Period
+register bits B4—BO.
+From the above equation it can be seen that the noise frequency can
+range from a low of ^j§£' (wherein: NP,o = 31 , o) to a high of -
+l6
+(wherein: NP,C = 1). Using a 2 MHz input clock, for example, would
+produce a range of noise frequencies from 4 kHz to 125 kHz
+To calculate the value for the contents of the Noise Period register,
+given the input clock and the desired output noise frequencies, we
+simply rearrange the above equation, yielding:
+203.3
+Mixer Control-
+1/0 Enable
+(Register R7)
+Register 7- is a multi-function Enable register which controls the
+three Noise/Tone Mixers and the two general purpose PO Ports
+The Mixers, as previously described, combine the noise and tone
+frequencies to each of the three channels. The determination of
+combining neither/either/both noise and tone frequencies on each
+channel is made by the state of bits B5~BO of R7
+The direction (input or output )
+of the two general purpose I/O Ports
+(IOA and IOB) is determined by the state of bits B7 and B6 of R7
+These functions are illustrated in the following
+Mixer Control-L'O Enable
+Register R7
+Noise Enable Truth Table: Tone Enable Truth Table:
+R7 Bits Noise Enabled R7 Bits Tone Enabled
+B5 B4 B3 on Channel B2 B1 BO on Channel
+0 0 0 C B A 0 0 0 c B A
+0 0 1 c B — 0 0 1 c B —
+0 1 0 c — A 0 1 0 c — A
+0 t 1 c — — 0 1 1 c — —
+1 0 0 — B A t 0 0 — B A
+1 0 1 — B — l 0 1
+- B —
+t 1 0 — — A 1 1 0 - — A
+1 1 1
+— - — 1 1 1 — — —
+I/O Port Truth Table
+R7 Bits I/O Port Status
+B7 B6 !OB IOA
+0 0 Input Input
+0 1 Input Output
+1 0 Output Input
+1 1 Output Output
+ROTE Disabling noise and tone does not turn off a channel Turning a
+channel off can only be accomplished by writing all zeroes into the
+corresponding Amplitude Control register. RIO. fill, or R12 (see
+Section 3 4)3.4 The amPlltuC)es of the signals generated by each of the three D/A
+Converters (one each for Channels A B. and C) ^determined by tfK
+contents of the lower 5 bits (B4--B0) of registers RIO. R11, and Rl2as
+illustrated in the following:
+Amplitude Control
+(Registers Rto. R1 1 , R12) Register « Channel
+RIO A
+R11 B
+Rl 2 C
+Amplitude
+Control
+ampi'iuOt 4 ?
+hA0C3> a
+The amplitude "mode" (bit M) selects either fixed level amplitude
+(M=0) or variable level amplitude (M=1 )
+It follows then that bits L3--
+LO. defining the value of a "fixed" level amplitude, are only active
+when M=0. When fixed level amplitude is selected, it is “fixed" only in
+the sense that the amplitude level is under the direct control of the
+system processor (via bits D3--D0). Varying the amplitude when in
+this "fixed" amplitude mode requires in each instance the direct
+intervention of the system processor via an address latch write data
+sequence to modify the D3—DO data
+When M=1 (select "variable" level amplitudes), the amplitude of each
+channel is determined by the envelope pattern as defined by the
+Envelope Generator's 4-bit output E3 E2 El EO.
+The amplitude "mode” (bit M) can also be thought of as an "envelope
+enable" bit: i e . when M=0 the envelope is not used, and when M= i
+the envelope is enabled. (A full description of the Envelope Gener-
+ator function follows in Section 3 5)
+22The full chart describing al
+Control is as follows:
+Amplitude Control
+Regiater a
+combinations of the 5-bit Amplitude
+Channel
+B7IB6 B5 B4 03 62 Bl BO
+mu M L3 L2 LI LO
+0 0 0 0 0
+0 1111
+1 X X X X
+(X=Don t Care)
+Amplitude
+Control
+Output
+0 0 0 0
+1 1 1.1
+E3 E2 El E0
+The amplitude is
+fined at i o* 16 levels
+as determined by
+L3 L2 LI L0
+The amplitude is
+variable at 16 levels
+as determined by the
+output of the
+Envelope Generator
+*The an leroes code is usea to turn a channe
+of
+Fig. 6 graphically illustrates a selection of variable level (envelope-
+controlled) amplitude where the 16 levels directly reflect the output
+of the Envelope Generator. A fixed level amplitude would correspond
+to only one of the levels shown, with the level'directly determined by
+the decimal equivalent of bits L3 L2 LI L0.
+Fig. 6 VARIABLE AMPLITUDE CONTROL (M=T) ——
+GRAP«iC BEPRESE’.rA- 1\ .
+TH£ vAv Jis Z z
+amputuce o.
+m
+*
+* — " i
+'
+V V
+93.5
+Envelope
+Generator
+Control
+(Registers Rt3. Rt4. 9115)
+To accomplish the generation of fairly complex envelope patterns,
+two independent methods of control are provided in the PSG. first it
+is possible to vary the frequency of the envelope using registers R 13
+and R 1 4; and second, the relative shape and cycle pattern of the
+envelope can be varied using register R15. The following paragraphs
+explain the details of the envelope control functions, describing first
+the envelope period control and then the envelope shape/cycle
+3.5.1 ENVELOPE PERIOD CONTROL (Registers RI3, Rt4)
+The frequency of the envelope is obtained in the PSG by first
+counting down the input clock by 256. then by further counting down the result by the programmed 16-bit Envelope Period value This
+6*bit value ts obtained in the PSG by combining the contents of the
+Envelope Coarse and Fine Tune registers, as illustrated in the
+Envelope Erwe^p*
+Coarse Tune . Fine Tune
+Reo.sier Ri4 Register p;3
+Note that the 16-bit value programmed in the combined Coarse and
+Fine Tune registers is a period value—the higher the value in the
+registers, the lower the resultant envelope frequency.
+Note also, that as with the Tone Period, the lowest period value is
+0000000000000001 (divide by 1); the highest period value is
+millfirmilll (divide by 65.535,0 ).
+The envelope frequency equations are
+(31 ft — fc
+256EP,o
+(b) EP,c =256CT,o-FT,0
+Where: fE = desired envelope frequency
+fcLOCK = input clock frequency
+EP, 0 = decimal equivalent of the Envelope
+Period bits EP15-EP0
+CT,0 = decimal equivalent of the Coarse Tune
+register bits B7--B0 (EP15-EP8)
+FT,0 =decimal equivalent of the Fine Tune
+register bits B7--B0 (EP7-EP0)
+From the above equation it can bee seen that the envelope frequency
+can range from a low of wrfw^r (wherein: EP,0=65.535,0 ) to a high
+0 256 (wherein: EP^^I ). Using a 2 MHz clock, for example, would
+produce a range of envelope frequencies from 0.12 Hz to 7812.5 Hz.To calculate the values for the contents of the Envelope Period
+Coarse and Fine Tune registers, given the input clock and the desired
+envelope frequencies, we rearrange the above equations, yielding
+(a) £P,o - ZTTT- (t» CT 10
+FT’° - EP-
+256* 256 256
+Example: l £ - 0 5 Hz
+fa.oc* = 2 MH2
+EP.o
+2»10*
+256(0 5)
+15.625
+Substituting this result into equation (&
+„ FT,C _ 15.625 _ J_ CT,c *
+256
+" 256 256
+CT,0 = 61.o =00111101 107-BO)
+FT, 0 = 9,o =00001001 (87-B0I
+3.5.2 ENVELOPE SHAPE/CYCLE CONTROL (Register R>5)
+The Envelope Generator further counts down the envelope fre-
+quency by 16. producing a 16-state per cycle envelope pattern as
+defined by its 4-bit counter output, E3 E2 El EO. The particular shape
+and cycle pattern of any desired envelope is accomplished by
+controlling the count pattern (count up/count down) of the 4-bit
+counter and by defining a single-cycle or repeat-cycle pattern
+This envelope shape/cycle control is contained in the lower 4 bits
+(B3--B0) of register R15. Each of these 4 bits controls a function in
+the envelope generator, as illustrated in the following
+Envelope Shape'Cycie
+Control Register (Rl5i
+BT
+l
+B6
+l
+e* B4 83 B2 6 •
+B?
+1 11 1i i
+NOT
+use:
+Function
+HO!C
+*- Aiiffnate
+Attaci,
+- Continue
+To
+Envetopt-
+Gene.ato,
+The definition of each function is as follows:
+Hold when set to logic “V. limits the envelope to one cycle.
+holding the last count of the envelope counter (E3--
+E0=0000 or 1111, depending on whether the envelope
+counter was in a count-down or count-up mode, respec-
+tively).
+Alternate when set to logic "1”. the envelope counter reverses
+count direction (up-down) after each cycle.
+NOTE wnen both the Hold bit and the Alternate bit are ones the
+envelope counter is reset to its initial count before holding35
+Envelope
+Generator
+Control
+(cont)
+Attack when set to logic "1", the envelope counter will count up
+(attack) from E3 E2 El E0 = 0000to E3 E2 El E0=1111:
+when set to logic "0". the envelope counter will count
+down (decay) from 1111 to 0000.
+Continue when set to logic "1 the cycle pattern will be as defined
+by the Hold bit; when set to logic
+”0
+", the envelope
+generator will reset to 0000 after one cycle and hold at
+that count.
+To further describe the above functions could be accomplished by
+numerous charts of the binary count sequence of E3 E2 El EO for
+each combination of Hold Alternate. Attack and Continue However
+since these outputs are used (when selected by the Amphtude
+Control registers) to amplitude modulate the output of the Mixers, a
+better understanding of their effect can be accomplished via a
+graphic representation of their value for each condition selected, as
+illustrated in Figs. 7 and 8
+Fig 7 ENVELOPE SHAPE CYCLE CONTROL
+*15 0!TS
+j
+03 02 Bt 00
+r
+A
+’
+C L
+C T
+H A l
+T T A
+|\n\nn\n\n\
+j/l/l/l/l/l/l/l/14/l
+— fr Urn— ft : The ENVfi-G^E PfO'OZ
+,r .saTiCN Of C.'
+26273 6
+I/O Port Data
+Store
+(Registers RIB. R17)
+Registers R16 and R17 function as intermediate data storage regis-
+ters between the PSG/CPU data bus (DA0--DA7) and the two I/O
+ports (IOA7—IOAO and IOB7--IOBO). Both ports are available in the
+AY-3-8910, only I/O Port A is available in the AY-3-8912. Using
+registers R16 and R17 for the transfer of I/O data has no effect at all
+on sound generation.
+To output data from the CPU bus to a peripheral device connected
+to I/O Port A would require only the following steps:
+1. Latch address R7 (select Enable register)
+2. Write data to PSG (setting B6 of R7 to "1")
+3. Latch address R16 (select IOA register)
+4. Write data to PSG (data to be output on I/O Port A)
+To input data from I/O Port A to the CPU bus would require the
+following:
+1. Latch address R7 (select Enable register)
+2. Write data to PSG (setting B6 to R7 to "0”)
+3 Latch address R16 (select IOA register)
+4 Read data from PSG (data from I/O Port A)
+Note that once loaded with data in the output mode, the data will
+remain on the I/O port(s) until changed either by loading different
+data, by applying a reset (grounding the Reset pin), or by switching to
+the input mode.
+Note also that when in the input mode, the contents of registers R16
+and/or R17 will follow the signals applied to the I/O port(s). However,
+transfer of this data to the CPU bus requires a “read operation as
+described above
+283.7
+D/A Converter
+Operation
+Fig. 9
+Since the primary use of the PSG is to produce sound for the highly
+imperfect amplitude detection mechanism of the human ear. the D/A
+conversion is performed in logarithmic steps with a normalized
+voltage range of from 0 to 1 Volt. The specific amplitude control of
+each of the three D/A Converters is accomplished by the three sets o*
+4-bit outputs of the Amplitude Control block, while the Mixer outputs
+provide the base signal frequency (Noise and/or Tone)
+Fig. 9 illustrates the D/A Converter output which would result if noise
+and tones were disabled and an envelope-controlled variable ampli-
+tude were selected.
+Figs. 10 through 13 illustrate other typical output waveforms
+D/A CONVERTER OUTPUT (ref. Fig. 6) ^ NORMALIZED
+VOLTAGEFig. 11 SINGLE TONE WITH ENVELOPE SHAPE'CYCLE PATTERN 1100
+(R15=14,, all other registers same as Fig. 10)
+3031Since the AY-3-8910/8912 PSG must be used with support compo-
+nents, interlacing to the circuit is an obvious requirement. The PSG is
+designed to be controlled by a microprocessor or microcomputer,
+and drive directly into analog audio circuitry. It provides the link
+between the computer and a speaker to provide sounds or sound
+effects derived from digital inputs.
+The following paragraphs provide examples and illustrations show-
+ing the ease with which an AY-3-8910/8912 Programmable Sound
+Generator may be utilized in a microprocessor/microcomputer
+system.
+4.1
+Introduction
+324.2
+Clock
+Generation
+An economical solution to providing a system clock is shown in Fig
+15. It consists of a 3.579545MHz standard color burst crystal, a
+CD4069 CMOS inverter, and a CD4013 to divide the color burst
+frequency in half The clock produced for the PSG runs at a
+1.7897725MHz rate Dependingon the microcomputer used, its clock
+should be selected within its specified value.
+Fig 15 CLOCK GENERATION
+334.3 ^'9- ^ illustrates the audio output connections to a commercially
+AllHin fliitmti
+ava,lable LM386 audio amplifier It shows channels A. B. and C
+MUUIU UUipUl summed together to enable complex waveforms to be composed and
+luterface
+amp,lfied through a single external amplifier. These channels may be
+individually amphlied through separate channels for more exotic
+sound systems.
+Each output channel is individually controlled by separate amplitude
+registers (RIO. R11, R12) and an enable register (R7; in the PSG
+Fig 16 AUDIO OUTPUT INTERFACE
+344.4
+External
+Memory
+Access
+Fig. 17
+The ROM or PROM shown connected to the PSG m Fig 17 illustrates
+an option for providing additional data information for processor
+support The two I/O registers within the PSG are used in this case to
+address the memory via I/O Port A (8 Bits) and read data from the
+memory via 10 Port B (8 Bits).
+An example of the bus control sequence to address and read an
+external memory connected to I< O ports A and B would be as follows
+(Assume Port A addresses and Port B reads)
+Bus Codes
+Bus Control BPIR BC2 BC1 Explanation of Bus Oala (DA7-DA0)
+Latch address t
+Write to PSG 1
+Latch address '
+Write to PSG i
+Latch address i
+Read from PSG 0
+1 1 OOOOOttt Latch R7 to program ! O Ports
+1 0 01000000 Set B7 B6 to 0 1 respectively
+1 1 00001110 Latch Rl6 to address memory
+1 0 00000001 Address data to memory
+1 1 OOOOiin Latch Pi7 to read memor,
+1 1 XXXXXXXX Memory data contamed I' R17
+NOT_ BC2 m the above Bus Codes may be permanent ), tied io - 5V tr- _s
+requiring only two Dus control lines tor all control operations nete* to
+Section 2 3 for a complete e*pianationi
+Also. RAM or EAROM may be used in place of the ROM or PROM
+shown by altering the program to use PORT B as an 1. 0. Port B then
+will be able to write data as an output and read data as an input
+EXTERNAL MEMORY ACCESS —
+r a i
+c a«
+pv*
+C-AA
+35In fig 18. the lines identified DA7--DAO are the input/output bus bits
+7—0 This 8 bit bus is used to pass all data and address information
+between the AY-3-8910/8912 and the system processor
+BCl. BC2 and BDIR are bus control signals generated by the
+processor to direct all bus operations These operations are identi-
+fied as Latch Address. Write to PSG. Read from PSG, and Inactive.
+The following Sections detail specific interfaces to several popular
+microprocessors/microcomputers
+Fig. 18 MICROPROCESSOR/MICROCOMPUTER INTERFACE — •sv
+4.5
+Microprocessor/
+Microcomputer
+Interface4.6
+Interfacing
+to the PIC 1650
+Fig. 19 shows the schematic of an AY-3-8910 demonstrator circuit.
+This configuration uses a PIC 1650 as the main controller in the
+circuit. The PIC 1650 is used to scan the keyboard, fetch data from
+the PROMs, write data to the AY-3-8910 and provide the timing for the
+AY-3-8910
+The interfacing is direct since the PIC 1650 and the AY-3-8910
+operate with compatible supplies and input/output voltages
+This particular schematic illustrates how a microcomputer with
+additional memory can produce a stand-alone music and sound
+effects circuit. The circuit as shown operates with manual keyboard
+selections.
+As Fig. 19 shows, the design for the interface connects directly to the
+output pins of the 1650 and the BC1. BC2. BDIR pins The software
+then has the responsibility of manipulating these signals to signal the
+PSG to perform the proper address latch, read or write operations
+The program routine in this section illustrates code which is used m a
+hand-held demonstrator unit. This demonstration unit illustrates the
+range of PSG capabilities, including music, sound effects and I/O
+control. Note that the generalized routines perform the address
+latching before every read for convenience.
+The "READ ROM" routine illustrates use of the generalized read and
+write routines to access the outside world through the PSG to read
+and write.
+4.6.1 WRITE DATA ROUTINE
+80 WRITE FROM 1650 TO 8910
+81 ADDRESS OF 8910 REG IN ADDRES
+82 DATA TO WRITE IN DATA *
+83 024 0066 WRIT1 MOVWF ADORES '
+84 025 1026 WRITE MOVF ADDRES W GET REGISTER NO
+es 026 0045 MOVWF IOA SET AODRESS
+86 027 1006 MOVF IOB.W GET PRESENT 80 BC2 BDlR ETC
+87 030 7370 ANDLW 370
+88 031 6404 IORLW 4 SET BAR
+89 032 0046 MOVWF lOB SEND BAR
+90 033 7370 ANDLW 370
+91 034 0046 MOVWF IOB SEND NACT
+92 035 1027 MOVF DATA W
+93 036 0045 MOVWF IOA PUT DATA ON D A PINS OF 8910
+94 037 1006 MOVF IOB.W
+95 040 7370 ANDLW 370
+96 041 6406 IORLW 6
+97 042 0046 MOVWF IOB SEND DWS
+98 043 7370 ANDLW 370 SET UP NACT
+99 044 0046 MOVWF IOB SEND NACT
+100 045 4000 RET RETURN TO CALLING ROUTINE
+374.6
+Interfacing
+to the PIC 1650
+(cont)
+4.6.2 READ DATA ROUTINE
+51 ADDRESS OF READ IN REGISTER ADDRES
+52 AFTER read input data in register data
+53
+C A
+entrance readi assumes that register njm in v.
+55 00-0 0066 readi MOVWF ADDRES BYPASS ADDDRESS STORE
+56 00’ 1026 READ MOVF ADDRES W GET REGISTER NO
+57 002 0045 MOVWF IOA MOVE TO 8910 D A F.NS
+58 0C3 1006 MOVF 10B.W GET PRESENT BCl BC2 BDiR
+59 004 6404 IORIW 4 SET BAR
+60 005 0046 MOVWF IOB SEND BAR
+61 006 7370 ANDLW 370
+62 007 0046 MOVWF IOB SEND NACT
+63 010 6377 MOVLW 377
+64 Oil 0045 MOVWF IOA SET FOR INPUT
+65 012 1006 MOVF IOB W
+66 013 7370 ANDLW 370
+67 014 6403 IORIW 3 SET DTB
+68 0*5 0046 MOVWF IOB SEND DTB
+69 016 1005 MOVF IOA W
+70 0'7 006' MOVWF DATA SAVE DATA
+71 020 1006 MOVF IOB W
+72 021 7370 ANDLW 370
+73 022 0046 MOVWF IOB SEND NACT
+74 023 400C RET RETURN TO CALLING RO'JTlI
+4.6.3 READ ROM ROUTINE
+106 AODRESS OF ROM IN W AT ENTRANCE NEXRO'.*
+107 ADDRESS OF ROM IN ROMAD AT ENTRANCE PGMRD
+108
+109 INCREMENTS ROMAD AFTER READ IF ROM ADDRESS
+100 CROSSES 256 BORDER MAKE UpPER Bank SE.ECT ’
+111
+112 USES B910 REG 16 FOR ADDRESS
+113 8910 REG 17 FOR INPUT DATA
+114 046 1030 NEXROM MOVF ROMAD V.
+115 047 006' ROMRD MOVWF DATA PU* ADDRESS
+116 050 6016 MOVLW 16 I 0 A ADDRESS
+117 051 0066 MOVWF ADDRES
+118 052 2306 BCF IOB 6 TURN ON ROM
+119 053 4425 CALL WRITE SEND TO IOA
+120 054 1266 INCF ADDRES TO IOB ADPRES5
+121 055 44C CALL READ GET DATA
+122 056 2706 BSF IOB 6 TURN OFF POM
+123 057 1770 INCFSZ ROMAD TO NEXT LOC
+124 060 4003 RET
+125 061 2646 BSF IOB 5 SE T high SELEC'
+126 062 4003 RET RETURN TO CAL- NG ROUTINE394.7
+Interfacing to the
+CP1600/1610
+As shown in Fig. 20, the wiring is direct between the AY-3-89 10 and a
+CP1600/1610 microprocessor The levels are compatible thus elimi-
+nating any need for level converters. Even the terminology between
+the IC's remains constant to provide simple-to-follow connections
+The CP1600/1610 acts as a controller m this configuration fetching
+data from ROM's contained elsewhere in the system. The CPI 600/
+1610 also acts as the bus controller developing the necessary timing
+for the AY-3-8910.
+4.7.1 WRITE DATA ROUTINE
+The program necessary to write to a selected register is as follows:
+MVI value, R0; move in value to be written
+MVO R0. Reg; write to register
+The routine to load all registers with the same value is as follows:
+MVil Reg 0, R4
+CLRR R0
+Here MVO@ R0, R4
+CMPI Reg 0 + 17. R4
+BLT Here
+4.7.2 READ DATA ROUTINE
+The routine to read from a selected register is as follows
+MVI Reg, R0; get data from reg in R0
+MVO R0. value: store in memory<n
+:»
+hi4.8
+Interfacing
+to the M6800
+An M6800 microprocessor can be interfaced with an AY-3-8910/8912
+through the addition of an M6820 PIA chip The I/O ports designated
+as PAO to PA7 are used as the 8 bit bus lines and I/O ports PBOto PB2
+are used as the bus control lines The software routines shown are
+used to control the latch address, write data, and read data functions
+for the AY-3-8910/8912
+4.8.1 LATCH ADORESS ROUTINE
+;AT ENTRY. B HAS ADDRESS VALUE
+Latch clra
+STAA 8005 :GET D DIR A
+LDAA #FF
+STAA 8004 ;OUTPUTS
+LDAA #4
+STAA 8005 ;GET PERIPHERAL A
+STAB 8004 ;FORM ADDR
+STAA 8006
+CLRA
+STAA 8006 ; LATCH ADDRESS
+RTS ;RETURN
+4.8.2 WRITE DATA ROUTINE
+:AT ENTRY. B HAD DATA VALUE
+WRITE STAB 8004 ;FORM DATA
+LDAA #6 ;DWS
+STAA 8006
+CLRA
+STAA 8006 :WRITE DATA
+RTS ;RETURN
+i
+4.8.3
+READ DATA ROUTINE
+;AFTER READ. B HAS READ DATA
+READ STA A 8005 ;GET D DIR
+STA A 8004 INPUTS
+LDAA #4
+STA A 8005 ;GET PERIPHERAL
+DECA
+STA A 8006 ;READ MODE
+LDA B 8004 ;READ DATA
+CLRA
+STA A 8006 iREMOVE READ MODE
+RTS ;RETURN434.9
+Interfacing
+to the 8080
+S100 Bus
+The-sample S100 bus design provides for reading and writing the
+PSG using onty an 8080 "IN" or "OUT" instruction to the proper
+address Another feature of the design is the provision for multiple
+PSG devices to be connected to a single bus. The system described is
+presently running two PSG's. one to each of two stereo channels
+As can be seen from the read and write routines in the illustrative
+program, the program overhead necessary to communicate with the
+PSG is minima!
+4.9.1
+LATCH ADDRESS ROUTINE
+PORTADDR EOU BOH ;ADDRESS TRANSFER PORT ADDRESS
+PORTDATA EQU 81H DATA TRANSFER PORT ADDRESS
+THIS ROUTINE WILL TRANSFER THE CONTENTS OF
+,8080 REGISTER C TO THE PSG AODRESS REGISTER
+PSGBAR MOV A C GET C IN A FOR OUT
+OUT PORTBAR ;SEND TO ADDRESS PORT
+RET
+4.9.2
+WRITE DATA ROUTINE
+ROUTINE TO WRITE THE CONTENTS OF 8000 REGISTER B
+TO THE PSG REGISTER SPECIFIED BY 8080 REGISTER C
+PSGWRITE CA^L
+MOV
+OUT
+RET
+PSGBAR ;GET ADDRESS LATCHED
+A B. ;GET VALUE IN A FOR TRANSFER
+PORTDATA PUT TO PSG REGISTEP
+4.9.3
+READ DATA ROUTINE
+.ROUTINE TO READ THE PSG REGISTER SPECIFIED
+BY THE 8080 REGISTER C AND RETURN THE DATA
+.IN 8080 REGISTER B
+PSGREAD CALL
+IN
+MOV
+RET
+PSGBAR
+PORTDATA .GET REGISTER DATA
+B.A GET IN TRANSFER REGISTER
+44455 MUSIC GENERATION
+The production of music involves the creation of series of frequen-
+cies which are pleasing to the human ear (setting critical evaluation
+aside). This involves essentially mathematical relationships, making
+the application ideal for digital devices. For example, the shifting up
+or down in octaves is a multiplication or division by a power of 2.
+which is a simple shift operation for most microprocessors.
+Another factor in music generation is "communication". The com-
+poser must be able to convey his tune ideas so that a musician or
+group of musicians can reproduce the composer s ideas —often on
+widely differing instruments. This concept involves "tuning the
+instruments to a standard set of frequencies and following a set
+rhythm pattern The tuning frequency most widely used is based on
+the third octave note "A" of 440Hz. the "Equal Tempered Chromatic
+Scale".
+Although it is easy to construct recognizable tunes using only one
+note at a time, the simultaneous sounding of more than one note to
+produce chords and counterpoint vastly increases the quality of the
+sound This feature is easily achieved in the PSG since three
+channels are provided, each independently programmable.
+Since notes are formed by sustaining a particular frequency tor a
+preset period of time at a varying amplitude, the PSG performs this
+function with a series of simple register loads The method used in
+many cases is to obtain register load values for first octave notes and
+to shift to the correct octave at playtime.
+The chart in Fig. 23 lists a full 8 octaves of notes from a low of Cl
+(32.703Hz) to a high of B8 (7902.080Hz) Assuming an input clock
+frequency of 1. 78977MHz (one half the standard "color" crystal
+frequency of 3 579545MHz) . and applying the formulas of Section 3 1
+for calculating Tone Period register load values, results in the
+register values shown. The nature of the PSG divider scheme
+produces a high degree of accuracy for low frequencies, less for high
+frequencies. This can be seen in the chart in the comparison of “ideal
+frequencies" and “actual frequencies . with the ideal frequencies
+being those of the Equal Tempered Chromatic Scale, and the actual
+frequencies being the "best fit” values from the formula calculation
+5.1
+Note Generation
+46ir _j ®{Nj«D'*CiONSNNO-(OtnM^mo^Nno^ - inoiOin^OtO^^Ow^n-OtfMOtnoj-OMfl
+Pk M (J
+•rt (\»-s(D»n^rg»“ONNa5 iOvmr\( rg-ooON^«)«)>D^^^^^^^^ r’nono((\wfvrgo((\'- —
+O w
+OrHMWtNfMWOJOJ’ oooooooooooooooooooooooooo
+JJJoOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO
+:s; r».
+«- Cr vr> O t tom * O 1
+incotna} 0 cvr«j(0 (7' 0 tv f
+i ^ <7> CT) f*' •- c\ncDC7)Qi£ii/)0
+I ft If) N --CDtintlEOfMUMfi
+rytt«f»<oO'-<or,
+)in(to»ntn(^n®fM - <r)«-**-<T>oco<oc£»D(p
+^0 ©Ctt^‘CO^-H(jM/)rjOt(\ ,
+tW(tgirO(0 ®on *- tD <j) ® tf>
+a3 if)Jcont»f)ftt^(¥)if)N(tO(fi<ooait comr^o^ t o w n o
+^no-CO) 0 (t(DO(V(MnNN ft C O * */) (TI n ^ 0*Ofs-Ou‘>c')<£>(mr**OW>a3 ir)cy^Q^<£)r')r-~ t Q ^
+<ttf)flO(t»oG>t<ofNj©ncotONt*"<nNNtf)t(6 <p-<onaMoai 50 fft(TKt^tNif)(Oc^o)ffi*- <n 2i‘n
+mioirtc£MOtf)Ns<D(DO>(f> 0 ’-'"Ojrl
+)ntif)iDN®w''‘fvDt«NO>»-fvtsO''-t<OOnjn©ft»nffit
+(\ WfviNfVfMf'j n o n n n t ^ tJf)tf)tf)»oc(fMONK
+21 CO eo CD (D CD t t -t <C '
+jZ t (OftiT t(6<DOQ<
+4 |U (trtnftft^CBOMCI
+Ml D r)tN(Mo»®
+O n ft in «n ft ift (j*
+i
+in 10 co <0
+OQtfMDVMNOfDi (Si <£) <J> CO D *- <7> <Ni f
+r-~ t n to in t a><
+(OOOO^^f'<^fvJ<CHp ,O riJ QOO'» t ® t ft rg M >» i
+i
+ft O w t) O) t nOOKDffiCDt OCVOO'(JMOOOn®®(Di
+0»DOOCJNa)®tt®«pC>s»-Qtiflf,
+'< K ® 0> «0 O 0'if)(tO(Ti'-int©(I)nK(ji*'tOCf'j
+PlfCnSniD^O^t t(On(Jitf)r)ft<t(tif)a)t*,
+i(T>Sh-<D>-s t t ^ Q ?*. r*. to ® <J) o •- -- <t n n t m <o *- cOO>orNjr^^«Dt^ oi »- <f) s <7^ *- ^ nMj)(ttf>a>rtipotfji
+«— r- *- — ^(tftryfyftctftofionntt t t»f)iOif)<D(OKrvs
+I
+iOmin*ntf)tfliniflU)inintf)©<OlC<£)<D!£!fOfO<0<D(£)«O^^Nr'r'^Nr-h-r-r-r-COOOeoao©(tl(C(n®a)iDiO
+o <
+o u
+(/>
+III
+Hit* * * * m* m»* ** **» »» ***0 O OOQOiiiU.u-OO<< 0aUtJOOuju-u.OO<< 03 UOOOujii.u.OC<< mpOOOujii.u.OO<<CD ~
+z ,
+‘
+<
+V. , tv > •
+>
+* “ ~ '
+•V. - ( 5
+-t .. V- • ••-•V •
+O
+— c.
+X
+C -J ifl^N^nMnncuxo^oip^iDinr-^minfOcw^Noii-N^mon^oifl^^inonoKiiflioiDCXM ^
+“2 g f) o li
+2
+q nntNnOfflinif)(DO(tio^fOn«*OKfO<fiNO»-(ttN»-tonsr)NtOio(tMflfMOfnn*-N«t (X
+E z ju
+S —
+^ UJ if)ctN^(to»OPi'-^«ot<t*-N(D»rtft'-ONh‘iot)tnn(tct'-oONsrv(oioif)ininiotttonn Jt
+fii ^
+f > (O (O m in in to t ttnnnnnrvftftMftrtft oooaooooooooooo
+<
+D
+KOI O cDn(tm**Mf*>N«w-niONg)OiMn(,)Nn'-<tN-(*)ffi®notntepnnKn«tninQtOiN^w ^ 2; ®m»-o)o«)twoaMDr)*-oo)onwwn(D(j)(M(Dn»-ffiKt*-(ngnd)tnina) 0)ftMDOain(jieio ll.
+S <c<flN«M<o(toi
+iOTa>(tKtonN t n(f)o«onot®iDMf)Mf)«aMf)'-o®i,)<oinNOMf)ttor)oai
+H 2 (t^ip«-f,M0 «-^®’-if) 0>fnN cvif^- (tcongnonoaxoifit t tinsor>fD'-<ono<j»wo«vif) 0 $; no nnnnt^ttif)if)in<oioiONN««(j)(r>oo-ftontio<DN« 0) 0 <t«t<DNai*-(ttNfyi-'tf6 » n
+< m *- »- ** h ^ h ^ t- p* ** •- «t cv tt <t <t ft <t n n n n r) t t t t ^
+. jt o © co •- ntO)9)r)QOm(pfo<oMpa)(O(D<ooooft(t<tt(t(O(0ipMCiootttot(t(t(ttgQO iSotOo»oint®^QNr)00)*-ooocn(rcjQtN-<j)n<o*‘'*^?Mf)go3t(tO(A(tfvn©500c® ^•N(os«fM©ftd)O»octNtcttNtf,
+)to>«oiot©u)©if)®©oio)0ooai©’-<fi'-io(t®O)no^«
+Jij^ct^©©«-D©®**i/)©*-ino»r)Nct^rtKr)OfDro©ioif) ,T ,*i?if)NOfo©*-Nn»-<j>0)ai-if>oion
+U u nf’ino t ^'»ininif>©<o©Khwa)®<y)(y)o*-^<\nn'*»f)©Kccnoctn^®K(3)»-ft^©ai*-t©0) * |y *-•»—»- - — ^i-^^^^^ctftrtftftrtttf'ioconntttt
+AC r~- V* >** l«, O, '
+U,' “
+Uri - o' <- ^ <-•
+r •> ^
+*u
+r .‘ - '
+* , ^ < •< ~
+>.: t- t -
+.
+ojftrsiraftftftftftftftftnnnnnDnnf’if^nn
+r* t B lit B B B B B B I B B a at B • •
+O OUQQuju. l»- 00<< CLO U0QiiJUiUiC)C<<CjaQQuiu-^00<<lDUUQQujiLUi00<<®
+i5.2
+Tune Entry/
+Playback
+53
+Tune Variations
+One of the methods of entering a composition into a computer
+memory would be to utilize a keyboard to pass number and
+alphabetic information concerning the composer s wishes An alter-
+nate method would be to scan a positional senes of switches (like a
+piano keyboard) to determine note, volume and duration data
+Since flexibility in tune entry is desired, it is important to allow the
+composer to specify certain constants of entry such as octave, pitch
+or tempo, and have these entries normalized to a known value.
+One of the significant features of a microcomputer based music
+player is the ability to modify the tune once it has been recorded
+Among the simpler variations are:
+5.3.1 OCTAVE SHIFT
+If an octave constant is added to the octave of the recorded note prior
+to storing the value in the PSG register, dynamic pitch changes can
+be obtained. The programming effect would be to shift one bit left for
+each lower octave and one bit right for each higher octave For
+example, the effect will be that a tune written to play on a piano will
+sound like bells if a multiple octave up modification is performed
+5.3.2 KEY
+One measure of the virtuosity of a musician is his ability to modify the
+"key or suboctave shift of a composition The logical description of
+key transposition is to shift each note up or down by a predetermined
+number of notes from the original. For example, a piece written in C
+and played in C# would have all C notes shifted to C#, C# shifted to D.
+etc. (Note that the case must be considered where B of one octave is
+shifted to C of the next higher octave )
+All of these operations require
+that the one of twelve note identification must be retained in the
+recorded representation
+5.3.3 TEMPO
+The duration of each recorded note is best expressed in terms of
+"ticks" of an overall "tempo clock" At playtime, the total duration can
+be obtained by programatically multiplying the individual note to
+“slow down" or speed up" the tune without changing the crucial time
+relationship between the notes. This can be accomplished by
+imbedding the note timing loops within the tempo timing loops for
+simple operation5.3.4 CHORDS
+There are certain combinations of notes which when played simul-
+taneously produce pleasant combinations. These chords can be
+easily formed from a base note by performing octave and key
+changes on two notes, which are played with the mam note These
+relationships are illustrated in Fig 24. which lists the various note
+constants which will produce musical chords, A chord with a
+particular quality may be formed by playing its root, a 3rd Minor or
+Major, and other notes from the chord chart For example, a C Major
+chord is farmed from C(-^2). E(—2). and G(-2).
+Fig. 24 CHORD SELECTION CHART '
+1
+(• *• V 4 - •
+—"H
+1
+,
+' » 2 i *
+-
+7 i
+?. ( 2
+* • 7 4 u • 2 \
+{
+r 2 < ; 4 4
+7 2 * *
+;
+• , 2 f
+• 2 > 7 .
+• -
+7 - * 1
+2
+*
+f f r 2 . i 2<
+•
+» .
+* A *
+" 4
+9
+i I r
+7 ^ i i ?i A 2 4 4 2
+l * i . , 4 A 4 A • 4 r 4 * ! 2- ‘
+• * * *'
+4 A • 4- ti 4 2, • 2
+,
+m 4 L* 4
+* * ;
+' 2 1 1 :
+A 4 C ?, c • 2
+• 2 - • -
+* 2
+A * i • 4 2
+* • 2 » .
+*
+t"
+- 4 -
+' *
+2
+L
+L ; 2 4 2
+**1
+495.4
+Sound Variation
+5.4.1
+RELATIVE CHANNEL VOLUME
+The independently programmable amplitude control for each chan-
+nel allows up to 16 levels if using the processor controlled amplitude
+mode (bit 4 of registers 10, n or 12—0). In the case of a
+decaying or steady note, when a note is played or '’fired”, a frequency
+may be set up in the coarse and fine tune registers and then an
+amplitude value placed in the respective register 10, 11 or 12. The
+value which is placed to play the tune can be an independent
+variable, allowing channels to play their respective melody lines with
+varying force.
+5.4.2 DECAY
+The main difference between a "piano” sound and an "organ” sound
+is the speed with which the note loses volume. If all of the notes can be
+decayed at a uniform rate, the automatic envelope generator can be
+set to produce a decaying waveform. Each of the three channels can
+have the same decay constant but differing playing times to simulate
+the same instrument with differing note-strike times.
+5.4.3 OTHER EFFECTS
+The addition of variable noise to any or all of the channels can
+produce modification effects such "breathing” with a wind instru-
+ment. Or noise can be used alone to produce a drum rhythm. The fact
+that the noise dominant frequencies are variable allows “synthesizer”
+type eflects with simple processor interaction.
+Other pleasing effects include vibrato and tremolo, the cyclical
+variation of the frequency and volume. Because an intelligent
+microprocessor is controlling the effect, they can be all keyed to the
+tune itself or to other external stimuli55
+Applications
+While many applications of the PSG in music generation are
+apparent, for instance in the area of toys ana games, other applica-
+tions are possible even in the area of high accuracy sophisticated
+musical instruments such as high-end electronic organs With tone
+frequencies generated from another source to meet the exacting
+requirements of organ operation, the PSG can be used as a complex
+envelope generator The PSG is also effective for generating bass
+notes and rhythms with percussion instruments, taking advantage of
+the PSG s high accuracy in producing low frequency notes The
+following paragraphs detail examples of these applications.
+5.5.1 ORGAN ENVELOPE GENERATION
+The envelope generation diagram shown in Fig. 25 illustrates how an
+AY-3-8910 can be configured to produce envelopes for organ
+voicing. All functions are controlled by a microcomputer
+The basis of this system consists of a master frequency generator
+with a string of dividers. This produces all frequencies for the
+keyboard. The microcomputer and the AY-3-8910 are actually used
+to replace the usual components of voicing filters that would
+ordinarily be used in an electronic organ
+The microcomputer shown isa Gl PIC 1650 controlled by inputs from
+the keyboard keyer circuit and a control switch matrix. The keyer
+inputs octave and key closure information to develop the envelope
+amplitude and duration for the note to be played. The control switch
+matrix can be used to control sustain and add other special effects
+The ROM shown connected to the AY-3-8910 is optional depending
+on the amount of data necessary for the microcorhputer
+The system shown here may also consist of multiple AY-3-8910 s. all
+controlled by a single microcomputer It represents an economical
+solution to developing voicing control with a minimum of compo-
+nents.
+Fig. 25 ORGAN ENVELOPE GENERATION5.5
+Applications
+(coni)
+5.5.2 ORGAN RHYTHM GENERATION
+The rhythm generation diagram (Fig. 26) illustrates a simplified
+version of how a microcomputer can be implemented with the AY-3-
+8910 to provide a percussion instrument section for an electronic
+organ
+The microcomputer used in this case could be a Gl PIC 1650 which
+can be internally programmed to drive a senes of AY-3-8910 s. all
+hardwired to an I/O port of the PIC. Each AY-3-8910 provides a
+separate output envelope and frequency of the instrument it is to
+synthesize
+The Rhythm Switch Matrix is used to select any preprogrammed
+rhythm pattern and tempo from the PIC The Instrument Select
+switches allow manual m/out selection of the 891 Os via the A8and A9
+address lines providing additional instrument sound variations
+These switches are intended to be user-selected and mounted in a
+convenient position on the instrument.
+In addition, optional ROMs couid be added to the P$G I/O ports,
+saving microcomputer ports, to provide extra rhythm length or
+number of patterns These ROMs could also be replaced by EAROMs
+to provide user rhythm programming from a modified Rhythm Switch
+Matrix The programmable rhythm feature could be used to add new
+or original user rhythms to update the instrument.
+Fig. 26 ORGAN RHYTHM GENERATION
+as required
+5 ?6 SOUND EFFECTS GENERATION
+6.1
+Tone Only
+Effects
+Fig 27
+One of the mam uses of the PSG is to produce non-mustcal sound
+effects to accompany visual action or as a feature in itself The
+following sections outline techniques and provide actual examples of
+some popular effects All examples are based on a 1 78977MHz PSG
+clock
+Many effects are possible using only the tone generation capability of
+the PSG without adding noise and without using the PSG's envelope
+generation capability. Examples of this type of effect would include
+telephone tone frequencies (two distinct frequencies produced
+simultaneously) or the European Siren effect listed in Fig 27 (two
+distinct fmiuencies sequentially produced).
+EUROPEAN SIREN SOUND EFFECT CHART
+Octal
+Register * Load Value Explanation
+Any not specified 000
+R0 376
+R1 000
+R7 0?6
+R1C 017
+Set Channel A Tone period to 2 27ms
+(440Hz )
+Enable Tone only on Channel A only
+Select maximum amplitude on Channel
+( Wait approximately 350ms before continuing
+RO 126 I Set Channel A Tone period to 5 346ms
+R1 001 )
+(187Hz)
+( Wait approximately 350ms before continuingj
+RIO 000 Turn off Channel A to end sound effect
+A6.2 Some of the more commonly required sounds require only the use of
+. noise and the envelope generator (or orocessor control of channel
+Only envelope if other cnanneis are using the envelope generator!
+ects =*amples of this, which can be seen in figs. 28 and 29. are gunshot
+and explosion In both cases pure noise is used with a decaying
+envelope. In the examples shown the only changes are in the length
+of the envelope as modified by the coarse tune register and in the
+noise period. Note that a significantly lower explosion can be
+obtained by using all three channels operating with the same
+parameters
+Fig 28 GUNSHOT SOUND EFFECT CHART ——— m
+Register •
+Octal
+Load Value
+Any not specified 000
+R6 017
+R7 007
+RIO 020 1
+R11 020
+R12 020 )
+R14 020
+R15 ooo
+Explanation
+Set Noise Denod to mid-value
+Enable Noise only on Channels A B C
+Select full amplitude range under direct
+control ot Envelope Generator
+Set Envelope period to 0 586 seconds
+Select Envelope "decay", one cycle only
+Fig. 29 EXPLOSION SOUND EFFECT CHART
+Register a
+Octal
+Load Value
+Any not specified 000
+R6 000
+R7 007
+R10 020 )
+R11 020
+R12 020 )
+R14 070
+R15 000
+Explanation
+Set Noise period to max value
+Enable Noise only on Channels ABC
+Select full amplitude range under
+direct control ot Envelope Generator
+Set Envelope period to 2 05 seconds
+Select Envelope decay . one cycle only&3
+Frequency
+Sweep Effects
+The Laser. Whistling Bomb. Woif Whistle, ana Race Car sounds in
+Figs 30 thru 33 all utilize frequency sweeping effects. In all cases
+they involve the increasing or decreasing of the values in the tone
+period registers with variable start, end, and time between frequency
+changes For example, the sweep speed of ’he Laser is much more
+rapid than the high gear accelerate in the race car. yet both use the
+same computer routine with differing parameters
+Other easily achievable results include “doppler and noise sweep
+effects. The sweeping of the noise clocking register (R6) produces a
+“doppler' effect which seems well suited for "space war type games
+Fig. 30 LASER SOUND EFFECT CHART
+Register •
+Octal
+Load Value Explanation
+Any not specified 000 —
+R7 076 Enable Tone only on Channel A om,
+RIO 017 Select maximum amplitude on Channel A
+R0 060 (start)
+[
+Sweep effect tor Channel A Tone period
+1 via a processor loop with approximately
+R0 160 (end) 1 3ms wait time between each step from 060
+RIO 000
+[ to 160 (0.429ms 2330Hz to i 0ms 1000Hz i
+Turn off Channel A to eno sound eheci
+Fig. 31 WHISTLING BOMB SOUND EFFECT CHART
+Octal
+Regiater • Load Value Explanation
+i not specified "000 —
+R7 076 Enable Tone or * on Channel A only
+RIO 017 Select maximum amp'itude on Channel A
+[
+Sweep effect tor Channel A Tone period via
+R0 060 (start) I
+a processor loop with approximately 25ms
+R0 300 (end) i wait time between each step trom 060 to 300
+1 (0 429ms/2330Hz •
+1 72ms 582Hz)
+After above loop is completed, follow with sequence in Fig 286.4
+Multi-Channel
+Effects
+Because of the independent architecture of the PSG. many rather
+complex effects are possible without burdening the processor For
+example, the Wolf Whistle effect In Fig. 32 shows two channels in use
+to add constant breath hissing noise to the three concentrated
+frequency sweeps of the whistle Once the noise is put on the
+channel, the processor only need be concerned with the frequency
+sweep operation
+Fig 32 WOLF WHISTLE SOUND EFFECT CHART
+Octal
+Register a Load Value Explanation
+Any not specified
+R6
+R7
+RIO
+fill
+RO
+RO
+000
+001
+056
+017
+Oil
+100 (start)
+040 (end)
+Set Noise period to minimum value
+Enable Tone on Channel A. Noise on Channel B
+Select maximum amplitude on Channel A
+Select lower amplitude on Channel B
+Sweep effect for Channel A Tone period via a
+processor loop with approximately 12ms
+wait time between each step from 100 to 040
+t (0.572ms '1748Hz to 0 286m$/3496Hz)
+f W*/f approximately 150ms before continuing)
+RO
+RO
+RO
+RO
+100 (start)
+060 (end)
+060 (start)
+150 (end)
+A processor loop with approximately 25ms
+wait time between each step from 100 fo 060
+(0 572ms/1 748Hz to 0 429ms/2331Hz)
+A processor loop with approximately 6ms
+wait time between each step from 060 to
+150 (0 429ms'2331Hz to 0.930ms '1075Hz
+R10
+R11
+000
+000 J
+Turn oh Channels A and B fo end effect
+Fig. 33 RACE CAR SOUND EFFECT CHART
+Register »
+Octal
+Load Value
+Any not specified ooo
+R3 017
+R7 074
+R10 017
+fill 012
+^Rl/RO 013/000 (start)
+•fll/RO 004/000 (end)
+R1/R0 011/000 (start)
+R1 'R0 003/000 (end)
+R1 'R0 006/000 (start)
+R1/R0 001/000 (end)
+R10 000
+R11 000
+Explanation
+Set Channel 6 Tone period to 34 33ms (29Hz)
+Enable Tones only on Channels A and B
+Select maximum amplitude on Channel A
+Select lower amplitude on Channel B
+(
+Sweep effect for Channel A Tone period via
+a processor loop with approximately 3ms wait
+time between each step from 013/000 to
+004/000 (25 17ms/39 7Hz to 9 15ms'l09 3Hz)
+(
+A processor loop with approximately 3ms
+wait time between each step from 011/000 to
+003/000 (20 6ms/48 5Hz to 6.67ms'145 6Hz).
+(
+A processor loop with approximately 6ms
+wait time between each step from 006 000 to
+001/000 (13 73ms/72.8Hz to 2.29ms/436 7Hz)
+1 Turn off Channels A and B to end effect
+'
+Decrement R1 'R0 as a whole number eg start at 013'000. then 012 '377
+then 012.376 etc
+567 ELECTRICAL SPECIFICATIONS
+7.1
+Maximum
+Ratings
+7.2
+Standard
+Conditions
+7.3
+DC
+Characteristics
+Fig. 34
+Storage Temperature 55° C to -150" C
+Operating Temperature 0°C to r40°C
+VCc and all other input and output
+voltages with respect to Vss —0 3V to +8.0V
+Exceeding these ratings could cause permanent damage to these devices
+F unctionai operation at these conditions is not implied —operating conditions
+are specified below
+Vcc = "f5V ±5Po
+Vss- GND
+Operating temperature: 0°C to +40C
+C
+Characteristic Sym Min. Typ* Max* Unit! Conditions
+All Inputs
+Logic 0 v„ 0 _ 06 ,
+V
+Logic "V V,H 24 — Vcc V
+All Outputs (except
+Analog Channel Outputs!
+Logic 0 V<x 0
+f
+0 5 V 1^=1 6 mA. 20pF
+Logic i Vo* 24 — Vcc V Iom=100^iA 20pF
+Analog Channel Outputs Vo :
+0 — 60 dB Test circuit Fig 34
+Power Supply Current Icc 1
+— 45 75 mA
+“Typical values are at i-25°C and nominal voltages
+ANALOG CHANNEL OUTPUT TEST CIRCUIT
+Fig. 35 CURRENT TO VOLTAGE CONVERTER
+577.4
+AC
+Characteristics
+Characteriitic Sym Min. Typ* Mai. Units
+Clock input
+Frequency f. 1 0 2 0 MHz
+Rise time t-
+— - 5C ns
+Fall time — — 50 ns
+Duty Cycle — 25 50 75 %
+But Signals (BDIR. BC2, BC1)
+Associative Delay Time te: 50 \
+ns
+Reset
+Reset Pulse Width tpyv 500 ns
+Reset to Bus Control Delay Time t*e 100 — — ns
+A9, AS. DA7-OAO (Address Mode)
+Address Setup Time t*£ 400 ns
+Address Hold Time tAH i
+100 — !
+— ns
+DA7-PA0 (Write Mode)
+Write Data Pulse Width
+|
+i
+totA I 500 _ 1000C ns
+Write Data Setup Time tos 50 — — ns
+Write Data Hold Time to*- 100 — — ns
+OA7-DAO (Read Mode)
+Read Data Access Time Uja 250 500 ns
+DA7~OAO (Inactive Mode)
+Tnstate Delay Time trs 100 200 ns
+* Typical values are at 25' C and nominal voltages
+Fic 26 CLOCK AND BUS SIGNAL TIMING —
+L
+aoiR
+BZ2 8C '
+9DIB
+BC2 8C ‘
+Fic 37 RESET TIMING
+BUS .
+CONTRS.
+DECODE
+r." CC’NTRC1
+.
+4 i; -I MAH
+i%;.uO'W. &•<£«
+VA^iO BUS S'GNAl
+58Fic, 3c LATCH ADDRESS TIMtNG
+BUS . . —
+CONTROi DON T CARE
+DECODE —————— DON • CA = E
+A9 AS
+DA7-DA0
+PREVIOUS
+STATE
+ADDRESS*
+’
+BUS CONTROL
+signals changing
+•_| [*— so ns MAX INCLUOING SKE'A
+••REFER TO PARAGRAPH 2 1
+FOR * DESCRIPTION OF
+VALID PSG AODRESSlNG
+*anv COMBINATION 0c BD'R BC2 k'
+W-iCh DECODE la'Ch ADDRESS
+BDIR BC2 BC
+Fig. 40 READ DATA TIMING
+BUS ..
+CONT RO- DON T CAR-
+DECODE —— READ FROM PSG’
+U-*- hJ
+DA7-OAO
+PREVIOUS
+STATE
+BJS CONTROL
+signals changing
+READ data
+V A D
+READ F P 1 R?G
+BDIR BC2 BCI
+594*-.
+7.5
+Package Outlines
+Fig. 41 40 LEAD DUAL IN LINE PACKAGES (for AY-3-8910)
+60Fig 42 28 LEAD DUAL IN LINE PACKAGES (tor AY-3-8912)
+CERAMIC

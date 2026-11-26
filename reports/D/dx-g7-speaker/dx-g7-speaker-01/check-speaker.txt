@@ -1,0 +1,3 @@
+ibm-pc:device:speaker: rows 24, quotes 43, items 354, open 0, owed elsewhere 17, faults 0
+official: official lines 104, owned by an entry 104, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 354, open 0, faults 0

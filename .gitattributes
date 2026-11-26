@@ -1,0 +1,14 @@
+# Byte-for-byte by default: the manifests record a SHA-256 per file, so a checkout must equal
+# the archived bytes. Only the files written here are text, and they are checked out as LF.
+* binary
+
+*.md text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.tsv text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+.gitattributes text eol=lf
+# Ralf Brown's release and the document captures keep their own line endings.
+sources/rbil61/** binary
+sources/mame0289.tar.gz filter=lfs diff=lfs merge=lfs -text

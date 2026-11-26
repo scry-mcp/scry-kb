@@ -1,0 +1,74 @@
+rf5c68	rf5c68:register:0x00:write	1	ok	517 gives OOOOH *ENV data memory; 518-519 the star note (per channel, via the control Reg bank); 665-666 name ENV data
+rf5c68	rf5c68:register:0x00:write	2	ok	668-670 say the ENV data multiplies the waveform data of the sounding channel to vary amplitude
+rf5c68	rf5c68:register:0x00:write	3	ok	671 says bit 7 is MSB and bit 0 LSB
+rf5c68	rf5c68:register:0x00:write	4	ok	517 places ENV data memory at 0000H; the row is the address map's write of that memory
+rf5c68	rf5c68:register:0x00:write	agrees mame 4	ok	226 chan.env = data (case 0x00 at 225); 227 break
+rf5c68	rf5c68:register:0x00:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x01:write	1	ok	516 and 637-638 place PAN data at 0001H; 655-656 split the output into L and R
+rf5c68	rf5c68:register:0x01:write	2	ok	657-658 make the higher four bits the R coefficient and the lower the L
+rf5c68	rf5c68:register:0x01:write	3	ok	516, 637-638 and 655-658 name the PAN byte at 0001H that the row says is written
+rf5c68	rf5c68:register:0x01:write	agrees mame 3	ok	230 chan.pan = data; 231 break
+rf5c68	rf5c68:register:0x01:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x01:write	closed layout 639-641	ok	639-641 are the bit diagram (7 6 ... MSB) of PAN data
+rf5c68	rf5c68:register:0x01:write	closed layout 659-664	ok	659-664 are the PAN coefficient diagram with the R and L labels
+rf5c68	rf5c68:register:0x02:write	1	ok	629-630 give the address counter read while the IC is sounding; 515 names the FDL memory
+rf5c68	rf5c68:register:0x02:write	2	ok	631-632 say arbitrary bits of FDL set an address increment per sampling time
+rf5c68	rf5c68:register:0x02:write	3	ok	642-650 are the FDL table with garbled exponents (7 z-4 ... 0 Z-U); the row's hedge names that
+rf5c68	rf5c68:register:0x02:write	4	ok	651-654 give the 2-7 + r8 example and the row keeps the doubtful-glyph hedge
+rf5c68	rf5c68:register:0x02:write	5	ok	515 and 612-613 place FDL data at 0002H; 629-632 describe the data written there
+rf5c68	rf5c68:register:0x02:write	6	ok	234 stores this write's data in step's low byte, 238 the 0x03 write's in its high byte; extra holds, region 629-633 and 642-654 never mention a 16-bit step
+rf5c68	rf5c68:register:0x02:write	agrees mame 5	ok	234 chan.step = (chan.step & 0xff00) | (data & 0x00ff); 235 break
+rf5c68	rf5c68:register:0x02:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x02:write	closed layout 633	ok	633 is a page separator line of the capture
+rf5c68	rf5c68:register:0x03:write	1	ok	614-615 give the address counter read while sounding; 514 names the FDH memory
+rf5c68	rf5c68:register:0x03:write	2	ok	618-626 are the FDH table (7 T ... 0 r 3); the row's hedge names the garbled exponents
+rf5c68	rf5c68:register:0x03:write	3	ok	627-628 give the 21 +2 deg = 3 example the row restates
+rf5c68	rf5c68:register:0x03:write	4	ok	514 and 610-611 place FDH data at 0003H; 614-617 describe the data written there
+rf5c68	rf5c68:register:0x03:write	agrees mame 4	ok	238 chan.step = (chan.step & 0x00ff) | ((data << 8) & 0xff00); 239 break
+rf5c68	rf5c68:register:0x03:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x04:write	1	ok	513 places LSL data memory at 0004H
+rf5c68	rf5c68:register:0x04:write	2	ok	607-609 say the stop data's lower address becomes LSL data and the waveform memory is read again
+rf5c68	rf5c68:register:0x04:write	3	ok	513 and 607-609 name the 0004H memory and the data written there
+rf5c68	rf5c68:register:0x04:write	agrees mame 3	ok	242 chan.loopst = (chan.loopst & 0xff00) | (data & 0x00ff); 243 break
+rf5c68	rf5c68:register:0x04:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x05:write	1	ok	512 places LSH data memory at 0005H
+rf5c68	rf5c68:register:0x05:write	2	ok	604-606 say the stop data's lower address becomes LSH data and the waveform memory is read again
+rf5c68	rf5c68:register:0x05:write	3	ok	512 and 604-606 name the 0005H memory and the data written there
+rf5c68	rf5c68:register:0x05:write	agrees mame 3	ok	246 chan.loopst = (chan.loopst & 0x00ff) | ((data << 8) & 0xff00); 247 break
+rf5c68	rf5c68:register:0x05:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x06:write	1	ok	511 and 601-603 make ST the higher eight bits of the read address of a channel that starts sounding
+rf5c68	rf5c68:register:0x06:write	2	ok	603 sets '00H' to the lower address of that starting channel
+rf5c68	rf5c68:register:0x06:write	3	ok	511 and 599-603 name the 0006H ST memory and the data write
+rf5c68	rf5c68:register:0x06:write	4	ok	251-252 update addr only when !chan.enable, so an enabled channel keeps it; extra holds, region 511 and 599-603 never speak of it
+rf5c68	rf5c68:register:0x06:write	agrees mame 3	ok	250 chan.start = data
+rf5c68	rf5c68:register:0x06:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x07:write	1	ok	510 names 0007H Control Reg; 521-522 give modes, bank addresses and bank channels
+rf5c68	rf5c68:register:0x07:write	2	ok	523 says it is a write-only register
+rf5c68	rf5c68:register:0x07:write	3	ok	528 names bit 7 ON/OFF; 539 starts sounding when set and stops when reset
+rf5c68	rf5c68:register:0x07:write	4	ok	540-541 say external memories are readable only when not sounding and restricted when it sounds
+rf5c68	rf5c68:register:0x07:write	5	ok	543-545 have bit 6 send bits 2-0 to the CBs when H and bits 3-0 to the WBs when L
+rf5c68	rf5c68:register:0x07:write	6	ok	549-564 give the CB table, 000 to 111 as channels 1 to 8
+rf5c68	rf5c68:register:0x07:write	7	ok	565-588 give the WBs table with memory No. 1 and 2
+rf5c68	rf5c68:register:0x07:write	8	over	"the bank value from bits 3 to 0" as the unconditional rule contradicts its own quote 544-545: bits 2-0 fill the CBs when MOD is H (true around: datasheet:RF5C68A.raw.txt:544)
+rf5c68	rf5c68:register:0x07:write	9	ok	279-282 are the whole read body; nothing in it tests m_enable, so the negation stands
+rf5c68	rf5c68:register:0x07:write	10	ok	289-293 are the whole write body; nothing in it tests m_enable
+rf5c68	rf5c68:register:0x07:write	agrees mame 3	agrees-no	256 stores bit 7 in m_enable only; the start/stop it promises is rf5c68.cpp:122-126 (sound_stream_update returns when !m_enable), not in the cited lines
+rf5c68	rf5c68:register:0x07:write	agrees mame 5	ok	257-260 branch on 0x40: m_cbank = data & 7, else m_wbank = (data & 0xf) << 12
+rf5c68	rf5c68:register:0x07:write	agrees mame 7	ok	259-260 store bits 3-0 shifted 12, the high address bits the doc's memory 1/2 split uses
+rf5c68	rf5c68:register:0x07:write	agrees mame 8	ok	256-260 store the sounding state, the bit-6 mode and the bits 3-0 bank value
+rf5c68	rf5c68:register:0x07:write	agrees mame 6	agrees-no	257-258 store m_cbank only; that the bank selects the internal memory accessed is rf5c68.cpp:217 (pcm_channel &chan = m_chan[m_cbank])
+rf5c68	rf5c68:register:0x07:write	closed decode 223	ok	223 switch (offset) dispatches the register writes
+rf5c68	rf5c68:register:0x07:write	closed layout 524-527	ok	524-527 are the control register's bit diagram (ON/OFF, MOD, WB3)
+rf5c68	rf5c68:register:0x07:write	closed layout 529-538	ok	529-538 are the bits 2-0 diagram (WB2/CB2, WB1..0)
+rf5c68	rf5c68:register:0x07:write	closed layout 546-548	ok	546-548 are page furniture lines (separator, copyright, maker)
+rf5c68	rf5c68:register:0x07:write	closed layout 551-552	ok	551-552 are the library stamp and the chip's name
+rf5c68	rf5c68:register:0x07:write	closed electrical 589-590	ok	589-590 have RAMC1B and RAMC2B select memory 1 and 2, an external memory's wiring
+rf5c68	rf5c68:register:0x07:write	closed layout 591	ok	591 is a page separator line of the capture
+rf5c68	rf5c68:register:0x08:write	1	ok	509, 667 and 672 make the 0008H register the start/stop of sounding for each channel
+rf5c68	rf5c68:register:0x08:write	2	ok	673-674 give the control register priority and valid this register only while it sounds
+rf5c68	rf5c68:register:0x08:write	3	ok	675 makes bit 0 respond to channel 1 and bit 7 to channel 8
+rf5c68	rf5c68:register:0x08:write	4	ok	672-675 have the register control start/stop of sounding for each channel
+rf5c68	rf5c68:register:0x08:write	5	ok	266 enable = ~(data bit); 267-268 return addr to start << 19 when disabled; extra holds, region 509/667/672-675 never speaks of polarity or the address
+rf5c68	rf5c68:register:0x08:write	agrees mame 3	ok	264-266 loop i 0..7 storing data bit i in channel i's enable, the bit-to-channel correspondence the row states
+rf5c68	rf5c68:register:0x08:write	agrees mame 4	ok	264-269 set enable for every channel and reset the address of a disabled one
+rf5c68	rf5c68:register:0x08:write	closed decode 223	ok	223 switch (offset) dispatches the register writes

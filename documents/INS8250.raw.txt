@@ -1,0 +1,1151 @@
+National
+Semiconductor
+INS8250, INS8250-B Universal
+Asynchronous Receiver/Transmitter
+General Description
+Each of these parts function as a serial data input/output
+interface in a microcomputer system. The system software
+determines the functional configuration of the UART via a
+TRI-STATE® 8-bit bidirectional data bus.
+The UART performs serial-to-parallel conversion on data
+characters received from a peripheral device or a MODEM,
+and parallel-to-serial conversion on data characters re­
+ceived from the CPU. The CPU can read the complete
+status of the UART. Status information reported includes
+the type and condition of the transfer operations being per­
+formed by the UART, as well as any error conditions (parity,
+overrun, framing, or break interrupt).
+The UART includes a programmable baud rate generator
+that is capable of dividing the timing reference clock input
+by divisors of 1 to (216-1), and producing a 16 X clock for
+driving the internal transmitter logic. Provisions are also in­
+cluded to use this 16 x clock to drive the receiver logic. The
+UART includes a complete MODEM-control capability and a
+processor-interrupt system. Interrupts can be programmed
+to the user’s requirements minimizing the computing re­
+quired to handle the communications link.
+National’s INS8250 universal asynchronous receiver trans­
+mitter (UART) is the unanimous choice of almost every PC
+and add-on manufacturer in the world. The INS8250 is a
+programmable communications chip available in a standard
+40-pin dual-in-line and a 44-pin PCC package. The chip is
+fabricated using N-channel silicon gate technology.
+Features
+■ Easily interfaces to most popular microprocessors.
+■ Adds or deletes standard asynchronous communication
+bits (start, stop, and parity) to or from serial data
+stream.
+■ Holding and shift registers eliminate the need for pre­
+cise synchronization between the CPU and the serial
+data.
+■ Independently controlled transmit, receive, line status,
+and data set interrupts.
+■ Programmable baud generator allows division of any in­
+put clock by 1 to (216 - 1) and generates the internal
+16 x clock.
+■ Independent receiver clock input.
+■ MODEM control functions (CTS, RTS, DSR, DTR, Rl,
+and DCD).
+■ Fully programmable serial-interface characteristics:
+— 5-, 6-, 7-, or 8-bit characters
+— Even, odd, or no-parity bit generation and detection
+— 1-, 1 or 2-stop bit generation
+— Baud generation (DC to 56k baud).
+■ False start bit detection.
+■ Complete status reporting capabilities.
+■ TRI-STATE TTL drive capabilities for bidirectional data
+bus and control bus.
+■ Line break generation and detection.
+■ Internal diagnostic capabilities:
+— Loopback controls for communications link fault
+isolation
+— Break, parity, overrun, framing error simulation.
+■ Fully prioritized interrupt system controls.
+Connection Diagram
+TO RS 232
+INTERFACE
+TL/C/9329-1
+4-3
+INS8250/INS8250-BINS8250/INS8250-B
+Table of Contents
+1.0 ABSOLUTE MAXIMUM RATINGS
+2.0 DC ELECTRICAL CHARACTERISTICS
+3.0 AC ELECTRICAL CHARACTERISTICS
+4.0 TIMING WAVEFORMS
+5.0 BLOCK DIAGRAM
+6.0 PIN DESCRIPTIONS
+6.1 Input Signals
+6.2 Output Signals
+6.3 Input/out Signals
+7.0 CONNECTION DIAGRAMS
+8.0 REGISTERS
+8.1 Line Control Registers
+8.2 Typical Clock Circuits
+8.3 Programmable Baud Generator
+8.4 Line Status Register
+8.5 Interrupt Indentification Register
+8.6 Interrupt Enable Register
+8.7 Modem Control Register
+8.8 Modem Status Register
+9.0 TYPICAL APPLICATIONS
+10.0 ORDERING INFORMATION
+11.0 RELIABILITY INFORMATION
+4-41.0 Absolute Maximum Ratings
+If Military/Aerospace specified devices are required,
+contact the National Semiconductor Sales Office/
+Distributors for availability and specifications.
+Temperature Under Bias 0°Cto + 70°C
+Storage Temperature - 65°C to +150°C
+All Input or Output Voltages
+with Respect to Vss - 0.5V to + 7.0V
+Power Dissipation 400 mW
+Note: Maximum ratings indicate limits beyond which perma­
+nentdamage mayoccur. Continuous operation at these lim­
+its is notintended and should be limited to those conditions
+specified under DC electrical characteristics.
+2.0 DC Electrical Characteristics
+Ta = 0°C to + 70°C, Vqc = +5V ±5%, Vss = 0V, unless otherwise specified.
+Symbol Parameter Conditions
+INS8250 INS8250-B
+Units
+Min Max Min Max
+V|LX Clock Input Low Voltage -0.5 0.8 -0.5 0.8 V
+VIHX Clock Input High Voltage 2.0 Vcc 2.0 Vcc V
+V|L Input Low Voltage -0.5 0.8 -0.5 0.8 V
+V|H Input High Voltage 2.0 Vcc 2.0 Vcc V
+V0L Output Low Voltage Iol = 1.6 mA on all (Note 1) 0.4 0.4 V
+VoH Output High Voltage Ioh = -1.0 mA (Note 1) 2.4 2.4 V
+ICC(AV) Avg. Power Supply
+Current (Vcc)
+VCC = 5.25V, Ta = 25°C
+No Loads on output
+SIN, DSR, DCD,
+CTS, Rl = 2.4V
+All other inputs = 0.4V
+80 80 mA
+IlL Input Leakage VCC = 5.25V, VSS = 0V
+All other pins floating.
+V|N = 0V, 5.25V
+±10 ±10 j u l A
+ICL Clock Leakage
+±10 ±10 j l l A
+•oz TRI-STATE Leakage VCC = 5.25V, VSS = 0V
+V0UT = 0V, 5.25V
+1) Chip deselected
+2) WRITE mode,
+chip selected
+±20 ±20 ju A
+Capacitance ta =25°c,vC c =vS s=ov
+Symbol Parameter Conditions Min Typ Max Units
+CxiN Clock Input Capacitance
+fc = 1 MHz
+Unmeasured pins
+returned to Vss
+15 20 PF
+CXOUT Clock Output Capacitance 20 30 PF
+ClN Input Capacitance 6 10 PF
+COUT Output Capacitance 10 20 PF
+Note 1: Does not apply to XOUT.
+4-5
+INS8250/INS8250-BINS8250/INS8250-B
+3.0 AC Electrical Characteristics ta = o-cto +7o°c,vcc = +sv ±5%
+Symbol Parameter Conditions
+INS8250 INS8250-B
+Units
+Min Max Min Max
+U ds Address Strobe Width 90 120 ns
+tAH Address Hold Time 0 60 ns
+U r RD/RD Delay from Address (Note 1) 110 110 ns
+Us Address Setup Time 110 110 ns
+*CH Chip Select Hold Time 0 60 ns
+tcs Chip Select Setup Time 110 110 ns
+tcsc Chip Select Output Delayfrom Select @100 pF loading (Note 1) 200 200 ns
+tCSR RD/RD Delay from Chip Select (Note 1) 110 110 ns
+tcss Chip Select Output Delay from Strobe 0 150 0 150 ns
+tcsw WR/WR Delay from Select (Note 1) 160 160 ns
+tDH Data Hold Time 60 100 ns
+*DS Data Setup Time 175 350 ns
+tHZ RD/RD to Floating Data Delay @100 pF loading (Note 3) 0 150 0 150 ns
+*MR Master Reset Pulse Width 10 10 fXS
+lRA Address Hold Time from RD/RD (Note 1) 50 50 ns
+tRC Read Cycle Delay 1735 1735 ns
+Ucs Chip Select Hold Time from TO/RD (Note 1) 50 50 ns
+*RD RD/RD Strobe Width 175 350 ns
+tRDA Read Strobe Delay 0 0 ns
+tRDD RD/RD to Driver Disable Delay @100 pF loading (Note 3) 150 250 ns
+tRVD Delay from RD/RD to Data @100 pF loading 250 300 ns
+*WA Address Hold Time from WR/WR (Note 1) 50 50 ns
+%C Write Cycle Delay 1785 1785 ns
+twcs Chip Select Hold Time from
+WR/WR
+(Note 1)
+50 50 ns
+tWDA Write Strobe Delay 50 50 ns
+tWR WR/WR Strobe Width 175 350 ns
+tXH Duration of Clock High Pulse External Clock (3.1 MHz Max.) 140 140 ns
+tXL Duration of Clock Low Pulse External Clock (3.1 MHz Max.) 140 140 ns
+RC Read Cycle = tAR + tpiw + *RC 2000 2205 ns
+WC Write Cycle = tpoA + tpow + twc 2100 2305 ns
+Baud Generator
+N Baud Divisor 1 216-1 1 216-1
+U hd Baud Output Positive Edge Delay 100 pF Load 250 250 ns
+tBLD Baud Output Negative Edge Delay 100 pF Load 250 250 ns
+Uw Baud Output Up Time fx = 3 MHz,-3,100 pF Load 330 330 ns
+t|_W Baud Output Down Time fx = 2 MHz,^2,100 pF Load 425 425 ns
+Receiver
+UlNT Delay from RD/RD
+(RD RBR or RD LSR)
+to Reset Interrupt
+100 pF Load
+1000 1000 ns
+tSCD Delayfrom RCLK to Sample Time 2000 2000 ns
+UlNT Delay from Stop to Set Interrupt 2000 2000 ns
+Note 1: Applicable only when ADS is tied low.
+Note 2: Charge and discharge time is determined by Vql. Vqh and the external loading.
+4-63.0 AC Electrical Characteristics ta = o-cto +7o°c,vC c = +sv ±5%(continued)
+Symbol Parameter Conditions
+INS8250 INS82C50-B
+Units
+Min Max Min Max
+Transmitter
+tHR Delay from WR/WR (WR THR)
+to Reset Interrupt
+100 pF Load
+1000 1000 ns
+t|R Delayfrom RD/RD (RD MR) to Reset
+Interrupt (THRE)
+100 pF Load 1000 1000 ns
+t|RS Delayfrom Initial INTR
+Reset to Transmit Start
+16 16
+BAUDOUT
+Cycles
+tsi Delay from Initial Write to Interrupt
+50 50
+BAUDOUT
+Cycles
+tss Delay from Stop to Next Start 1000 1000 ns
+tSTI Delay from Stop to Interrupt (THRE)
+8 8
+BAUDOUT
+Cycles
+Modem Control
+tMDO Delay from WR/WR (WR MCR) to
+Output
+100 pF Load
+1000 1000 ns
+tRIM Delay to Reset Interrupt from RD/RD
+(RD MSR)
+100 pF Load
+1000 1000 ns
+tSIM Delayto Set Interrupt from MODEM Input 100 pF Load 1000 1000 ns
+4.0 Timing Waveforms (All timings are referenced to valid 0 and valid 1)
+2.4V
+X IN
+0.4V
+External Clock Input (3.1 MHz Max.)
+Ui----►|-tXH
+7" V / X
+2.4V-
+(N 0TE1)
+0.4V-
+TL/C/9329-2
+Note 1: The 2.4V and 0.4V levels are the voltages that the inputs are driven to during AC testing.
+Note 2: The 2.0V and 0.8V levels are the voltages at which the timing tests are made.
+AC Test Points
+(N O T E2 )
+0 .8 V
+BAUDOUT Timing
+H
+baud O ut
+« bhd-H b -
+1BID~*,| I*- -»|
+^ r u u m i m
+— H h-—tB L D
+h-tBHD H h-^w
+k'LWb
+— H b-lB L D — ► ! b— *B H D
+bau d out ' ___________n
+[♦tH W*\
+b ’H w -b*------*iw— ► )
+n__n.
+BAUD OUT
+(tN, N> 3)
+-»j f-*— *B L 0 — |^—tB H D
+n ___
+HtH W =(N- 2 )X INC Y C L E S
+► ]t|.v »“ 2X 0 U TC Y C L E S TL/C/9329-4
+4-7
+INS8250/INS8250-BINS8250/INS8250-B
+4.0 Timing Waveforms (Continued)
+H --------- «A0S-----------H
+« \Z y ~
+f*--------«AS-------►!**♦{ IAH
+- - Z X a ,u olx=
+Write Cycle
+CSj.cs,,cs0
+| |«»—tcs ■■ »|--jtCH
+IX H X -
+L— «csc*
+^— less—
+—
+M tWA*
+-I----*
+H
+7 . __________i . _ _ .
+‘Applicable Only When ADS is Tied Low.
+X .X
+|«*-tos *]■*- «[
+X
+y
+Read Cycle
+U ---------- 'ADS------------*■!
+~\_x »AS-----»h -I tA H
+A2,Ai,Afl I X v ,u °IX ~
+D ATA
+D0-D7
+^ X _ X
+— tc s —► »CH -*----------*|< R A *
+^ VALID y )v A__________
+I r i -■— tRC S*— | | « tC3C*
+«*— 'CSS - * \
+I I I
+I
+I
+H
+I
+l ______
+|
+r *---------------*CS n *
+tAR
+y ee y
+w r.m
+■ ..... ^ .........................\
+J
+j-«---^-J 'R D D
+1
+*----► tR D D
+001s
+/
+«*- 'R V D -m \ \+*\ »H Z
+x4
+O R
+X
+‘Applicable Only When ADS is Tied Low.
+4-84.0 Timing Waveforms (Continued)
+Receiver Timing
+RCLK
+U IT
+— H h—ts c o
+LT
+(RECEIVER
+INPUT
+DATA)
+\ m , DATA BITS (5-1)
+y = y ^ \ r
+TL/C/9329-7
+Transmitter Timing
+WR.WR
+(WRTHR)
+(NOTE
+m r~ x
+\
+U «if
+,1
+. 1 ^ ’
+"\ySTARTJ DATA (B-8) ^ A R IT ^ / STOP ^ S T A R ^ ^
+1 ->ss»|
+-I
+A
+RD. RD
+(RDHR)
+(NOTE2)
+H,, R I*-
+/ 1 _ TL/C/9329-8
+MODEM Controls Timing
+WR.wr
+(WRMCR)
+(N O T E1)
+RTS. DTR. \
+fliJTl.oErn \
+/ \ ____
+0-----------I
+___r
+fTS.B5ff.IJU6
+INTERRUPT
+R D .r d
+(RDMSR)
+(NOTE2)
+J V
+s \
+^ 4 ■*------'SIM--------
+M
+\ __________/ TL/C/9329-9
+Note 1: See Write Cycle Timing
+Note 2: See Read Cycle Timing
+4-9
+INS8250/INS8250-BINS8250/INS8250-B
+5.0 Block Diagram
+TL/C/9329-10
+Note: Applicable pinout numbers are included within parenthesis.
+6.0 Pin Descriptions
+The following describes the function of all UART, pins.
+Some of these descriptions reference internal circuits.
+In the following descriptions, a low represents a logic 0 (0V
+nominal) and a high represents a logic 1 (+2.4V nominal).
+6.1 INPUT SIGNALS
+Chip Select (CSO, CS1, CS2), Pins 12-14: When CSO and
+CS1 are high and CS2 is low, the chip is selected. This
+enables communication between the UART and the CPU.
+The positive edge of an active Address Strobe signal latch­
+es the decoded chip select signals, completing chip selec­
+tion. If ADS is always low valid chip selects should stabilize
+according to the tcsw parameter.
+Read (RD, RD), Pins 22 and 21: When RD is high or RD is
+low while the chip is selected, the CPU can read status
+information or data from the selected UART register.
+Note: Only an active RD or RD input is required to transfer data from the
+UART during a read operation. Therefore, tie either the RD input permanent­
+ly low or the RD input permanently high, when it is not used.
+Write (WR, WR), Pins 19 and 18: When WR is high or WR
+is low while the chip is selected, the CPU can write control
+words or data into the selected UART register.
+Note: Only an active WR or WR input is required to transfer data to the
+UART during a write operation. Therefore, tie either the WR input perma­
+nently low or the WR input permanently high, when it is not used.
+Address Strobe (ADS), Pin 25: The positive edge of an
+active Address Strobe (ADS) signal latches the Register Se­
+lect (AO, A1, A2) and Chip Select (CSO, CS1, CS2) signals.
+Note: An active ADS input is required when the Register Select (AO, A1,A2)
+signals are not stable for the duration of a read or write operation. If not
+required, tie the ADS input permanently low.
+Register Select (AO, A1, A2), Pins 26-28: Address signals
+connected to these 3 inputs select a UART register for the
+CPU to read from or write to during data transfer. A table of
+registers and their addresses is shown below. Note that the
+state of the Divisor Latch Access Bit (DLAB), which is the
+most significant bit of the Line Control Register, affects the
+selection of certain UART registers. The DLAB must be set
+high by the system software to access the Baud Generator
+Divisor Latches.
+4-106.0 Pin Descriptions (Continued)
+DLAB A2 Ai A0 Register
+0 0 0 0 Receiver Buffer (read),
+Transmitter Holding
+Register (write)
+0 0 0 1 Interrupt Enable
+X 0 1 0 Interrupt Identification
+(read only)
+X 0 1 1 Line Control
+X 1 0 0 MODEM Control
+X 1 0 1 Line Status
+X 1 1 0 MODEM Status
+1 0 0 0 Divisor Latch
+(least significant byte)
+1 0 0 1 Divisor Latch
+(most significant byte)
+Register Addresses
+Master Reset (MR), Pin 35: When this input is high, it clears
+all the registers (except the Receiver Buffer, Transmitter
+Holding, and Divisor Latches), and the control logic of the
+UART. The states of various output signals (SOUT, INTR,
+OUT 1, OUT 2, RTS, DTR) are affected by an active MR
+input. (Refer to Table I.).
+Receiver Clock (RCLK), Pin 9: This input is the 16 x baud
+rate clock for the receiver section of the chip.
+Serial Input (SIN), Pin 10: Serial data input from the com­
+munications link (peripheral device, MODEM, or data set).
+Clear to Send (CTS), Pin 36: When low, this indicates that
+the MODEM or data set is ready to exchange data. The CTS
+signal is a MODEM status input whose conditions can be
+tested by the CPU reading bit 4 (CTS) of the MODEM Status
+Register. Bit 4 is the complement of the CTS signal. Bit 0
+(DCTS) of the MODEM Status Register indicates whether
+the CTS input has changed state since the previous reading
+of the MODEM Status Register. CTS has no effect on the
+Transmitter.
+Note: Whenever the CTS bit of the MODEM Status Register changes state,
+an interrupt is generated if the MODEM Status Interrupt is enabled.
+Data Set Ready (DSR), Pin 37: When low, this indicates
+that the MODEM or data set is ready to establish the com­
+munications link with the UART. The DSR signal is a
+MODEM status input whose condition can be tested by the
+CPU reading bit 5 (DSR) of the MODEM Status Register. Bit
+5 is the complement of the DSR signal. Bit 1 (DDSR) of the
+MODEM Status Register indicates whether the DSR input
+has changed state since the previous reading of the
+MODEM Status Register.
+Note: Whenever the DSR bit of the MODEM Status Register changes state,
+an interrupt is generated if the MODEM Status Interrupt is enabled.
+Data Carrier Detect (DCD), Pin 38: When low, indicates
+that the data carrier has been detected by the MODEM or
+data set. The DCD signal is a MODEM status input whose
+condition can be tested by the CPU reading bit 7 (DCD) of
+the MODEM Status Register. Bit 7 is the complement of the
+DCD signal. Bit 3 (DDCD) of the MODEM Status Register
+indicates whether the DCD input has changed state
+since the previous reading of the MODEM Status Register.
+DCD has no effect on the receiver.
+Note: Whenever the DCD bit of the MODEM Status Register changes state,
+an interrupt is generated if the MODEM Status Interrupt is enabled.
+Ring Indicator (Rl), Pin 39: When low, this indicates that a
+telephone ringing_signal has been received by the MODEM
+or data set. The W\ signal is a MODEM status input whose
+condition can be tested by the CPU reading bit 6 (Rl) of the
+MODEM Status Register. Bit 6 is the complement of the Rl
+signal. Bit 2 (TERI) of the MODEM Status Register indicates
+whether the W\ input signal has changed from a low to a
+high state since the previous reading of the
+MODEM Status Register.
+Note: Whenever the Rl bit of the MODEM Status Register changes from a
+high to a low state, an interrupt is generated if the MODEM Status
+Interrupt is enabled.
+Vcc> P >n 40: + 5V supply.
+Vss> Pin 20: Ground (OV) reference.
+6.2 OUTPUT SIGNALS
+Data Terminal Ready (DTR), Pin 33: When low, this in­
+forms the MODEM or data set that the UART is ready to
+establish a communications link. The DTR output signal can
+be set to an active low by programming bit 0 (DTR) of the
+MODEM Control Register to a high level. A Master Reset
+operation sets this signal to its inactive (high) state.
+Request to Send (RTS), Pin 32: When low, this informs the
+MODEM or data set that the UART is ready to exchange
+data. The RTS output signal can be set to an active low by
+programming bit 1 (RTS) of the MODEM Control Register. A
+Master Reset operation sets this signal to its inactive (high)
+state.
+Output 1 (OUT 1), Pin 34: This user-designated output can
+be set to an active low by programming bit 2 (OUT 1) of the
+MODEM Control Register to a high level. A Master Reset
+operation sets this signal to its inactive (high) state. In the
+XMOS parts this will achieve TTL levels.
+Output 2 (OUT 2), Pin 31: This user-designated output can
+be set to an active low by programming bit 3 (OUT 2) of the
+MODEM Control Register to a high level. A Master Reset
+operation sets this signal to its inactive (high) state. In the
+XMOS parts this will achieve TTL levels.
+Chip Select Out (CSOUT), Pin 24: When high, it indicates
+that the chip has been selected by active, CSO, CS1, and
+CS2 inputs. No data transfer can be initiated until the
+CSOUT signal is a logic 1. CSOUT goes low when the
+UART is deselected.
+Driver Disable (DDIS), Pin 23: This goes low whenever the
+CPU is reading data from the UART. It can disable or control
+the direction of a data bus transceiver between the CPU
+and the UART (see Typical Interface for a High Capacity
+Data Bus).
+Baud Out (BAUDOUT), Pin 15: This is the 16 x clock sig­
+nal from the transmitter section of the UART. The clock rate
+is equal to the main reference oscillator frequency divided
+by the specified divisor in the Baud Generator Divisor Latch­
+es. The BAUDOUT may also be used for the receiver sec­
+tion by tying this output to the RCLK input of the chip.
+4-11
+INS8250/INS8250-BINS8250/INS8250-B
+6.0 Pin Descriptions (Continued)
+Interrupt (INTR), Pin 30: This goes high whenever any one
+of the following interrupt types has an active high condition
+and is enabled via the IER: Receiver Line Status; Received
+Data Available; Transmitter Holding Register Empty; and
+MODEM Status. The INTR signal is reset low upon the ap­
+propriate interrupt service or a Master Reset operation.
+Serial Output (SOUT), Pin 11: This is the composite serial
+data output to the communications link (peripheral, MODEM
+or data set). The SOUT signal is set to the Marking (logic 1)
+state upon a Master Reset operation or when the transmit­
+ter is idle.
+7.0 Connection Diagrams
+Dual-ln-Line Package
+6.3 INPUT/OUTPUT SIGNALS
+Data (D7-D0) Bus, Pins 1- 8:This bus is comprised of eight
+TRI-STATE input/output lines. The bus provides bidirection­
+al communications between the UART and the CPU. Data,
+control words, and status information are transferred via the
+D7-D0 Data Bus.
+External Clock Input/Output (XiN, Xq u t ) Pins 16 and 17:
+These two pins connect the main timing reference (crystal
+or signal clock) to the UART. When a crystal oscillator or a
+clock signal is provided, it drives the UART via XIN (see
+typical oscillator network illustration).
+PCC Package
+TL/C/9329-18
+Order Number INS8250V-B
+See NS Package Number V44A
+Order Number INS8250N, INS8250N-B or
+INS8250N/A+
+See NS Package Number N40A
+TABLE I. UART Reset Functions
+Register/Signal Reset Control Reset State
+Interrupt Enable Register Master Reset OOOO 0000 (Note 1)
+Interrupt Identification Register Master Reset 00000 001
+Line Control Register Master Reset 0000 0000
+MODEM Control Register Master Reset OOOO 0000
+Line Status Register Master Reset 01100000
+MODEM Status Register Master Reset XXXX 0000 (Note 2)
+SOUT Master Reset High
+INTR (RCVR Errs) Read LSR/MR Low
+INTR (RCVR Data Ready) Read RBR/MR Low
+INTR (THRE) Read IIR/Write THR/MR Low
+INTR (Modem Status Changes) Read MSR/MR Low
+OUT 2 Master Reset High
+RTS Master Reset High
+dTr Master Reset High
+OUT 1 Master Reset High
+Note 1: Underlined bits are permanently low.
+Note 2: Bits 7-4 are driven by the input signals.
+4-128.0 Registers
+The system programmer may access any of the UART reg­
+isters summarized in Table II via the CPU. These registers
+control UART operations including transmission and recep­
+tion of data. Each register bit in Table II has its name and
+reset state shown.
+8.1 LINE CONTROL REGISTER
+The system programmer specifies the format of the asyn­
+chronous data communications exchange and sets the Divi­
+sor Latch Access bit via the Line Control Register (LCR).
+The programmer can also read the contents of the Line
+Control Register. The read capability simplifies system pro­
+gramming and eliminates the need for separate storage in
+system memory of the line characteristics. Table II shows
+the contents of the LCR. Details on each bit follow:
+Bits 0 and 1: These two bits specify the number of bits in
+each transmitted or received serial character. The encoding
+of bits 0 and 1 is as follows:
+Bit 1 BitO Character Length
+0 0 5 Bits
+0 1 6 Bits
+1 0 7 Bits
+1 1 8 Bits
+Bit 2: This bit specifies the number of Stop bits transmitted
+and recevied in each serial character. If bit 2 is a logic 0,
+one Stop bit is generated or checked in the serial data. If bit
+2 is a logic 1 when a 5-bit word length is selected via bits 0
+TABLE II. Summary of Registers
+Register Address
+Bit
+No.
+0 DLAB= 0 0 DLAB= 0 1DLAB= 0 2 3 4 5 6 0 DLAB= 1 1 DLAB= 1
+Receiver
+Buffer
+Register
+(Read
+Only)
+Transmitter
+Holding
+Register
+(Write
+Only)
+Interrupt
+Enable
+Register
+Interrupt
+Ident.
+Register
+(Read
+Only)
+Line
+Control
+Register
+MODEM
+Control
+Register
+Line
+Status
+Register
+MODEM
+Status
+Register
+Divisor
+Latch
+(LS)
+Division
+Latch
+(MS)
+RBR THR IER HR LCR MCR LSR MSR DLL DLM
+0 Data Bit 0
+(Note 1)
+Data Bit 0 Received
+Data
+Available
+“0” if
+Interrupt
+Pending
+Word
+Length
+Select
+BitO
+(WLSO)
+Data
+Terminal
+Ready
+(DTR)
+Data
+Ready
+(DR)
+Delta 0
+Clear
+to Send
+(DCTS)
+BitO Bit 8
+1 Data Bit 1 Data Bit 1 Transmitter
+Holding
+Register
+Empty
+Interrupt
+ID
+Bit (0)
+Word
+Length
+Select
+Bit 1
+(WLS1)
+Request
+to Send
+(RTS)
+Overrun
+Error
+(OE)
+Delta
+Data
+Set
+Ready
+(DDSR)
+Bit 1 Bit 9
+2 Data Bit 2 Data Bit 2 Receiver
+Line Status
+Interrupt
+ID
+Bit (1)
+Number of
+Stop Bits
+(STB)
+Out 1 Parity
+Error
+(PE)
+Trailing
+Edge Ring
+Indicator
+(TERI)
+Bit 2 Bit 10
+3 Data Bit 3 Data Bit 3 MODEM
+Status
+0 Parity
+Enable
+(PEN)
+Out 2 Framing
+Error
+(FE)
+Delta
+Data
+Carrier
+Detect
+(DDCD)
+Bit 3 Bit 11
+4 Data Bit 4 Data Bit 4 0 0 Even
+Parity
+Select
+(EPS)
+Loop Break
+Interrupt
+(Bl)
+Clear
+to
+Send
+(CTS)
+Bit 4 Bit 12
+5 Data Bit 5 Data Bit 5 0 0 Stick
+Parity
+0 Transmitter
+Holding
+Register
+(THRE)
+Data
+Set
+Ready
+(DSR)
+Bit 5 Bit 13
+6 Data Bit 6 Data Bit 6 0 0 Set
+Break
+0 Transmitter
+Shift
+Register
+Empty
+(TSRE)
+Ring
+Indicator
+(Rl)
+Bit 6 Bit 14
+7 Data Bit 7 Data Bit 7 0 0 Divisor
+Latch
+Access
+Bit
+(DLAB)
+0 0 Data
+Carrier
+Detect
+(DCD)
+Bit 7 Bit 15
+Note 1: Bit 0 is the least significant bit. It is the first bit serially transmitted or received.
+4-13
+INS8250/INS8250-BINS8250/INS8250-B
+8.0 Registers (Continued)
+and 1, one and a half Stop bits are generated. If bit 2 is a
+logic 1 when either a 6-, 7-, or 8-bit word length is selected,
+two Stop bits are generated. The Receiver checks the first
+Stop bit only, regardless of the number of Stop bits select­
+ed.
+Bit 3: This bit is the Parity Enable bit. When bit 3 is a logic 1,
+a Parity bit is generated (transmit data) or checked (receive
+data) between the last data word bit and Stop bit of the
+serial data. (The Parity bit is used to produce an even or odd
+number of 1s when the data word bits and the Parity bit are
+summed.)
+Bit 4: This bit is the Even Parity Select bit. When bit 3 is a
+logic 1 and bit 4 is a logic 0, an odd number of logic 1s is
+transmitted or checked in the data word bits and Parity bit.
+When bit 3 is a logic 1and bit 4 is a logic 1, an even number
+of logic 1s is transmitted or checked.
+Bit 5: This bit is the Stick Parity bit. When bits 3, 4 and 5 are
+logic 1 the Parity bit is transmitted and checked as a logic 0.
+If bits 3 and 5 are 1 and bit 4 is a logic 0 then the Parity bit is
+transmitted and checked as a logic 1. If bit 5 is a logic 0
+Stick Parity is disabled.
+Bit 6: This bit is the Break Control bit. It causes a break
+condition to be transmitted by the UART. When it is set to a
+logic 1, the serial output (SOUT) is forced to the Spacing
+(logic 0) state. The break is disabled by clearing bit 6 to a
+logic 0. The Break Control bit acts only on SOUT and has no
+effect on the transmitter logic.
+Note: This feature enables the CPU to alert a terminal in a computer com­
+munications system. If the following sequence is used no erroneous
+or extraneous characters will be transmitted because of the break.
+1. Load an all Os, pad character, in response to THRE.
+2. Set break after the next THRE.
+3. Wait for the transmitter to be idle, (TSRE= 1), and clear break when nor­
+mal transmission has to be restored.
+During the break, the Transmitter can be used as a character timer to accu­
+rately establish the break duration.
+Bit 7: This bit is the Divisor Latch Access Bit (DLAB). It must
+be set high (logic 1) to access the Divisor Latches of the
+Baud Generator during a Read or Write operation. It must
+be set low (logic 0) to access the Receiver Buffer, the
+Transmitter Holding Register, or the Interrupt Enable Regis­
+ter.
+TABLE 1 1 1 . Baud Rates Using 1.8432 MHz Crystal
+Desired
+Baud Rate
+Decimal
+Divisor Used
+to Generate
+16 x Clock
+Percent Error
+Difference Between
+Desired and Actual
+50 2304 —
+75 1536 —
+110 1047 0.026
+134.5 857 0.058
+150 768 —
+300 384 —
+600 192 —
+1200 96 —
+1800 64 —
+2000 58 0.69
+2400 48 —
+3600 32 —
+4800 24 —
+7200 16 —
+9600 12 —
+19200 6 —
+38400 3 —
+56000 2 2.86
+8.2 Typical Clock Circuits
+Typical Oscillator Networks
+Crystal RP RX2 Ct C2
+1.8-3.1 MHz 1 Mft 1.5k 10-30pF 40-60 pF
+TABLE IV. Baud Rates Using 3.072 MHz Crystal
+Desired
+Baud Rate
+Decimal
+Divisor Used
+to Generate
+16 x Clock
+Percent Error
+Difference Between
+Desired and Actual
+50 3840 —
+75 2560 —
+110 1745 0.026
+134.5 1428 0.034
+150 1280 —
+300 640 —
+600 320 —
+1200 160 —
+1800 107 0.312
+2000 96 —
+2400 80 —
+3600 53 0.628
+4800 40 —
+7200 27 1.23
+9600 20 —
+19200 10 —
+38400 5 —
+4-148.0 Registers (continued)
+8.3 PROGRAMMABLE BAUD GENERATOR
+The UART contains a programmable Baud Generator that is
+capable of taking any clock input from DC to 3.1 MHz and
+dividing it by any divisor from 1 to 216-1. The output fre­
+quency of the Baud Generator is 16 x the Baud [divisor #
+= (frequency input) 4* (baud rate x 16)]. Two 8-bit latches
+store the divisor in a 16-bit binary format. These Divisor
+Latches must be loaded during initialization in order to en­
+sure proper operation of the Baud Generator. Upon loading
+either of the Divisor Latches, a 16-bit Baud counter is imme­
+diately loaded.
+Tables III and IV provide decimal divisors to use with crystal
+frequencies of 1.8432 MHz and 3.072 MHz, respectively, for
+common baud rates. For baud rates of 38400 and below,
+the error obtained is minimal. The accuracy of the desired
+baud rate is dependent on the crystal frequency chosen.
+Using a division of 0 is not recommended.
+Note: The maximum operating frequency of the Baud Generator is 3.1 MHz.
+However, when using divisors of 3 and below, the maximum frequen­
+cy is equal to the divisor in MHz. For example, if the divisor is 1, then
+the maximum frequency is 1 MHz. In no case should the data rate be
+greater than 56k Baud.
+8.4 LINE STATUS REGISTER
+This 8-bit register provides status information to the CPU
+concerning the data transfer. Table II shows the contents of
+the Line Status Register. Details on each bit follow:
+Bit 0: This bit is the receiver Data Ready (DR) indicator. Bit
+0 is set to a logic 1 whenever a complete incoming charac­
+ter has been received and transferred into the Receiver
+Buffer Register. Bit 0 is reset to a logic 0 by reading the data
+in the Receiver Buffer Register.
+Bit 1: This bit is the Overrun Error (OE) indicator. Bit 1 indi­
+cates that data in the Receiver Buffer Register was not read
+by the CPU before the next character was transferred into
+the Receiver Buffer Register, thereby destroying the previ­
+ous character. The OE indicator is set to a logic 1 upon
+detection of an overrun condition and reset whenever the
+CPU reads the contents of the Line Status Register.
+Bit 2: This bit is the Parity Error (PE) indicator. Bit 2 indi­
+cates that the received data character does not have the
+correct even or odd parity, as selected by the even-parity-
+select bit. The PE bit is set to a logic 1 upon detection of a
+parity error and is reset to a logic 0 whenever the CPU reads
+the contents of the Line Status Register.
+Bit 3: This bit is the Framing Error (FE) indicator. Bit 3 indi­
+cates that the received character did not have a valid Stop
+bit. Bit 3 is set to a logic 1 whenever the Stop bit following
+the last data bit or parity bit is a logic 0 (Spacing level). The
+FE indicator is reset whenever the CPU reads the contents
+of the Line Status Register. The UART will try to resynchro­
+nize after a framing error. To do this it assumes that the
+framing error was due to the next start bit, so it samples this
+“start” bit twice and then takes in the “data” .
+Bit 4: This bit is the Break Interrupt (Bl) indicator. Bit 4 is set
+to a logic 1 whenever the received data input is held in the
+Spacing (logic 0) state for longer than a full word transmis­
+sion time (that is, the total time of Start bit + data bits +
+Parity -I- Stop bits). The Bl indicator is reset whenever the
+CPU reads the contents of the Line Status Register. Re­
+starting after a break is received, requires the SIN pin to be
+logical 1 for at least 1 /2bit time.
+Note: Bits 1through 4 are the error conditions that produce a Receiver Line
+Status interrupt whenever any of the corresponding conditions are
+detected and the interrupt is enabled.
+Bit 5: This bit is the Transmitter Holding Register Empty
+(THRE) indicator. Bit 5 indicates that the UART is ready to
+accept a new character for transmission. In addition, this bit
+causes the UART to issue an interrupt to the CPU when the
+Transmit Holding Register Empty Interrupt enable is set
+high. The THRE bit is set to a logic 1 when a character is
+transferred from the Transmitter Holding Register into the
+Transmitter Shift Register. The bit is reset to logic 0 when­
+ever the CPU loads the Transmitter Holding Register.
+Bit 6: This bit is the Transmitter Shift Register Empty
+(TSRE) indicator. Bit 6 is set to a logic 1 whenever the
+Transmitter Shift Register (TSR) is empty. It is reset to a
+logic 0 whenever a data character is transferred to the TSR.
+Bit 7: This bit is permanently set to logic 0.
+Note: The Line Status Register is intended for read operations only. Writing
+to this register is not recommended as this operation is only used for
+factory testing.
+TABLE V. Interrupt Control Functions
+Interrupt Identification
+Register
+Interrupt Set and Reset Functions
+Bit 2 Bit 1 BitO
+Priority
+Level
+Interrupt Type Interrupt Source Interrupt Reset Control
+0 0 1 — None None —
+1 1 0 Highest Receiver Line Status Overrun Error or
+Parity Error or Framing
+Error or Break Interrupt
+Reading the Line Status
+Register
+1 0 0 Second Received Data Available Receiver Data Available Reading the Receiver
+Buffer Register
+0 1 0 Third Transmitter Holding
+Register Empty
+Transmitter Holding
+Register Empty
+Reading the HR Register
+(if source of interrupt) or
+Writing into the Trans­
+mitter Holding Register
+0 0 0 Fourth MODEM Status Clear to Send or
+Data Set Ready or
+Ring Indicator or Data
+Carrier Detect
+Reading the MODEM
+Status Register
+4-15
+INS8250/INS8250-BINS8250/INS8250-B
+8.0 Registers (Continued)
+8.5 INTERRUPT IDENTIFICATION REGISTER
+In order to provide minimum software overhead during data
+character transfers, the UART prioritizes interrupts into four
+levels and records these in the Interrupt Identification Reg­
+ister. The four levels of interrupt conditions in order of priori­
+ty are Receiver Line Status; Received Data Ready; Trans­
+mitter Holding Register Empty; and MODEM Status.
+When the CPU accesses the HR, the UART freezes all inter­
+rupts and indicates the highest priority pending interrupt to
+the CPU. While this CPU access is occurring, the UART
+records new interrupts, but does not change its current indi­
+cation until the access is complete. Table II shows the con­
+tents of the M R. Details on each bit follow:
+Bit 0: This bit can be used in an interrupt environment to
+indicate whether an interrupt condition is pending. When bit
+0 is a logic 0, an interrupt is pending and the HR contents
+may be used as a pointer to the appropriate interrupt service
+routine. When bit 0 is a logic 1, no interrupt is pending.
+Bits 1 and 2: These two bits of the HR are used to identify
+the highest priority interrupt pending as indicated in Table V.
+Bits 3 through 7: These five bits of the HRare always logic0.
+8.6 INTERRUPT ENABLE REGISTER
+This register enables the four types of UART interrupts.
+Each interrupt can individually activate the interrupt (INTR)
+output signal. It is possible to totally disable the interrupt
+system by resetting bits 0 through 3 of the Interrupt Enable
+Register (IER). Similarly, setting bits of this register to a log­
+ic 1, enables the selected interrupt(s). Disabling an interrupt
+prevents it from being indicated as active in the HRand from
+activating the INTR output signal. All other system functions
+operate in their normal manner, including the setting of the
+Line Status and MODEM Status Registers. Table II shows
+the contents of the IER. Details on each bit follow.
+Bit 0: This bit enables the Received Data Available Interrupt
+when set to logic 1.
+Bit 1: This bit enables the Transmitter Holding Register
+Empty Interrupt when set to logic 1.
+Bit 2: This bit enables the Receiver Line Status Interrupt
+when set to logic 1.
+Bit 3: This bit enables the MODEM Status Interrupt when
+set to logic 1.
+Bits 4 through 7: These four bits are always logic 0.
+8.7 MODEM CONTROL REGISTER
+This register controls the interface with the MODEM or data
+set (or a peripheral device emulating a MODEM). The con­
+tents of the MODEM Control Register (MCR) are indicated
+in Table II and are described below. Table II shows the con­
+tents of the MCR. Details on each bit follow.
+Bit 0: This bit controls the Data Terminal Ready (DTR) out­
+put. When bit 0 is set to a logic 1, the DTR output i^ forced
+to a logic 0. When bit 0 is reset to a logic 0, the DTR output
+is forced to a logic 1.
+Note: The DTR output of the UART may be applied to an EIA inverting line
+driver (such as the DS1488) to obtain the proper polarity input at the
+succeeding MODEM or data set.
+Bit 1: This bit controls the Request to Send (RTS) output.
+Bit 1 affects the RTS output in a manner identical to that
+described above for bit 0.
+Bit 2: This bit controls the Output 1 (OUT 1) signal, which is
+an auxiliary user-designated output. Bit 2 affects the OUT 1
+output in a manner identical to that described above for bit 0.
+Bit 3: This bit controls the Output 2 (OUT 2) signal, which is
+an auxiliary user-designated output. Bit 3 affects the OUT 2
+output in a manner identical to that described above for bit 0.
+Bit 4: This bit provides a local loopback feature for diagnos­
+tic testing of the UART. When bit 4 is set to logic 1, the
+following occur: the transmitter Serial Output (SOUT) is set
+to the Marking (logic 1) state; the receiver Serial Input (SIN)
+is disconnected; the output of the Transmitter Shift Register
+is “looped back” into the Receiver Shift Register input; the
+four MODEM Control inputs (CTS, DSR, Rl, and PCD) are
+disconnected; and the four MODEM Control outputs (DTR,
+RTS, OUT 1, and OUT 2) are internally connected to the
+four MODEM Control inputs. In the diagnostic mode, data
+that is transmitted is immediately received. This feature al­
+lows the processor to verify the transmit-and received-data
+paths of the UART.
+In the diagnostic mode, the receiver and transmitter inter­
+rupts are fully operational. The MODEM Control Interrupts
+are also operational, but the interrupts’ sources are now the
+lower four bits of the MODEM Control Register instead of
+the four MODEM Control inputs. The interrupts are still con­
+trolled by the Interrupt Enable Register.
+Bits 5 through 7: These bits are permanently set to logic 0.
+8.8 MODEM STATUS REGISTER
+This register provides the current state of the control lines
+from the MODEM (or peripheral device) to the CPU. In addi­
+tion to this current-state information, four bits of the
+MODEM Status Register provide change information. These
+bits are set to a logic 1 whenever a control input from the
+MODEM changes state. They are reset to logic 0 whenever
+the CPU reads the MODEM Status Register.
+Table II shows the contents of the MSR. Details on each bit
+follow:
+Bit 0: This bit is the Delta Clear to Send (DCTS) indicator.
+Bit 0 indicates that the CTS input to the chip has changed
+state since the last time it was read by the CPU.
+Bit 1: This bit is the Delta Data Set Ready (DDSR) indicator.
+Bit 1 indicates that the DSR input to the chip has changed
+state since the last time it was read by the CPU.
+Bit 2: This bit is the Trailing Edge_of Ring Indicator (TERI)
+detector. Bit 2 indicates that the Rl input to the chip has
+changed from a low to a high state.
+Bit 3: This bit is the Delta Data Carrier Detect (DDCD) indi­
+cator. Bit 3 indicates that the DCD input to the chip has
+changed state.
+Note: Whenever bit 0, 1, 2, or 3 is set to logic 1, a MODEM Status Interrupt
+is generated.
+Bit 4: This bit is the complement of the Clear to Send (CTS)
+input. If bit 4 (loop) of the MCR is set to a 1, this bit is
+equivalent to RTS in the MCR.
+Bit 5: This bit is the complement of the Data Set Ready
+(DSR) input. If bit 4 of the MCR is set to a 1, this bit is
+equivalent to DTR in the MCR.
+Bit 6: This bit is the complement of the Ring Indicator (Rl)
+input. If bit 4 of the MCR is set to a 1, this bit is equivalent to
+OUT 1 in the MCR.
+Bit 7: This bit is the complement of the Data Carrier Detect
+(DCD) input. If bit 4 of the MCR is set to a 1, this bit is
+equivalent to OUT 2 in the MCR.
+4-169.0 Typical Applications
+4-17
+INS8250/INS8250-BINS8250/INS8250-B
+9.0 Typical Applications (Continued)
+Typical Interface for a
+High-Capacity Data Bus
+Typical Supply Current vs
+Temperature, Normalized
+TL/C/9329-17
+10.0 Ordering Information
+INS8250XX
+I_____ | /A+ = A+ RELIABILITY SCREENING
+---------- 1 N = PLASTIC PACKAGE
+TL/C/9329-19
+INS8250XX
+I
+N = PLASTIC PACKAGE
+V = PLASTIC LEADED CHIP CARRIER PACKAGE
+TL/C/9329-20
+11.0 Reliability Information
+Gate Count 2,000
+Transistor Count 4,500
+4-18

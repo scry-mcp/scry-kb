@@ -1,0 +1,1621 @@
+8251A
+PROGRAMMABLE COMMUNICATION INTERFACE
+• Synchronous and Asynchronous
+• Asynchronous Baud Rate-DC to 19.2K
+Operation Baud
+• Synchronous 5-8 Bit Characters;
+• Full-Duplex, Double-Buffered
+Internal or External Character Transmitter and Receiver
+Synchronization; Automatic Sync
+• Error Detection-Parity, Overrun and
+Insertion Framing
+• Asynchronous 5-8 Bit Characters;
+•Compatible with an Extended Range of
+Clock Rate-1, 16 or 64 Times Baud Intel Microprocessors
+Rate; Break Character Generation; 1,
+1Va, or 2 Stop Bits; False Start Bit • 28-Pln DIP Package
+Detection; Automatic Break Detect and
+• All Inputs and Outputs are TTL
+Handling Compatible
+• Synchronous Baud Rate-DC to 64K
+• Available In EXPRESS and Military
+Baud Versions
+The Intel® 8251A is the industry standard Universal Synchronous/Asynchronous Receiver/Transmitter
+(USARD, designed for data communications with Intel's.microprocessor families such as MCS-48, 80, 85, and
+iAPX-86, 88. The 8251A is used as a peripheral device and is programmed by the CPU to operate using
+virtually any serial data transmission technique presently in use (including IBM "bi-sync"). The USART accepts
+data characters from the CPU in parallel format and then converts them into a continuous serial data stream
+for transmission. Simultaneously, it can receive serial data streams and convert them into parallel data charac-
+ters for the CPU. The USART will Signal the CPU whenever it can accept a new character for transmission or
+whenever it has received a character for the CPU. The CPU can read the complete status of the USART at any
+time. These include data transmission errors and control signals such as SYNDET, TxEMPTY. The chip is
+fabricated using Intel's high performance HMOS technology.
+www.chipdocs.com
+TRANSMIT
+BUFFER T.D
+es___..J
+"
+IP ·51
+TRANSMIT
+CONTROL
+RECEIVE
+BUFFER
+(S,PI
+hE
+_TiC
+R.RDY
+/ INTERNAL
+DATA BUS
+RECEIVE R.C
+CONTROL
+_SYNDET
+205222-1
+Figure 1. Block Diagram
+2-1
+Be sure to visit ChipDocs web site for more information.
+0 1 0,
+OJ On
+R.O Vee
+GIllD R;c
+°4 OTR
+O~ RTS
+D~ DSR
+0, R£S[T
+r.;c CLK
+WR 1.0
+CS hEMPTY
+C/O CTS
+RO SYNOETI80
+R.ROY hRDY
+205222-2
+Figure 2. Pin Configuration
+November 1988
+Order Number: 205222-002intel~ 8251A
+FEATURES AND ENHANCEMENTS
+The 8251A is an advanced design of the industry
+standard USART, the Intel® 8251. The 8251A oper-
+ates with an extended range of Intel microproces-
+sors and maintains compatibility with the 8251. Fa-
+miliarization time is minimal because of compatibility
+and involves only knowing the additional features
+and enhancements, and reviewing the AC and DC
+specifications of the 8251A.
+The 8251 A incorporates all the key features of the
+8251 and has the following additional features and
+enhancements:
+• 8251 A has double-buffered data paths with sepa-
+rate I/O registers for control, status, Data In, and
+Data Out, which considerably simplifies control
+programming and minimizes CPU overhead.
+• In asynchronous operations, the Receiver de-
+tects and handles "break" automatically, reliev-
+ing the CPU of this task.
+• A refined Rx initialization prevents the Receiver.>
+from starting when in "break" state, preventing
+unwanted interrupts from a disconnected
+USART.
+• At the conclusion of a transmission, TxD line will
+always return to the marking state unless SBRK
+is programmed.
+• Tx Enable logic enhancement prevents a Tx Dis-
+able command from halting transmission until all
+data previously written has been transmitted. The
+logic also prevents the transmitter from turning
+off in the middle of a word.
+• When External Sync Detect is programmed, In-
+ternal Sync Detect is disabled, and an External
+Sync Detect status is provided via a flip-flop
+which clears itself upon a status read.
+• Possibility of false sync detect is minimized by
+ensuring that if double character sync is pro-
+grammed, the characters be contiguously detect-
+ed and also by clearing the Rx register to all ones
+whenever Enter Hunt command is issued in Sync
+mode.
+• As long as the 8251 A is not selected, the RD and
+WR do not affect the internal operation of the
+device.
+• The 8251A Status can be read at any time but the
+status update will be inhibited during status read.
+• The 8251A is free from extraneous glitches and
+has enhanced AC and DC characteristics, provid-
+ing higher speed and better operating margins.
+• Synchronous Baud rate from DC to 64K.
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-2
+FUNCTIONAL DESCRIPTION
+General
+The 8251A is a Universal Synchronous/Asynchro-
+nous Receiver/Transmitter designed for a wide
+range of Intel microcomputers such as 8048, 8080,
+8085, 8086 and 8088. Like other 110 devices in a
+microcomputer system, its functional configuration is
+programmed by the system's software for maximum
+flexibility. The 8251A can support most serial data
+techniques in use, including IBM "bi-sync".
+In a communication environment an interface device
+must convert parallel format system data into serial
+format for transmission and convert incoming serial
+format data into parallel system data for reception.
+The interface device must also delete or insert bits
+or characters that are functionally unique to the
+communication technique. In essence, the interface
+should appear "transparent" to the CPU, a simple
+input or output of byte-oriented system data.
+Data Bus Buffer
+This 3-state bidirectional, 8-bit buffer is used to inter-
+face the 8251A to the system Data Bus. Data is
+transmitted or received by the buffer upon execution
+of INput or OUTput instructions of the CPU. Control
+words, Command words and Status information are
+also transferred through the Data Bus Buffer. The
+Command Status, Data-In and Data-Out registers
+are separate, 8-bit registers communicating with the
+system bus through the Data Bus Buffer.
+This functional block accepts inputs from the system
+Control bus and generates control signals for overall
+device operation. It contains the Control Word Reg-
+ister and Command Word Register that store the
+various control formats for the device functional defi-
+nition.
+RESET (Reset)
+A "high" on this input forces the 8251 A into an
+"Idle" mode. The device will remain at "Idle" until a
+new set of control words is written into the 8251A to
+program its functional definition. Minimum RESET
+pulse width is 6 lev (clock must be running).
+A command reset operation also puts the device
+into the "Idle" state.intel~ 8251A
+D-Al'A .....
+..••'ilID&:' 'X.
+·'JWft~~····'
+Cs ___-----'
+CTS
+fiTS
+INTERNAL
+DATA BUS
+"
+TRANSMIT
+BUFfER
+IP ·SI
+TRANSMIT
+CONTROL
+RECEIVE
+BUFFER
+(S ,PI
+hD
+TxRDY
+hEMPTV
+he
+R"D
+R~RDY
+RECEIVE R"C
+CONTROL
+_SYNDETI
+8RKDET
+205222-3
+Figure 3. 8251A Block Diagram Showing Data Bus Buffer and Read/Write Logic Functions
+ClK (Clock)
+The ClK input is used to generate internal device
+timing and is normally connected to the Phase 2
+(TTL) output of the Clock Generator. No external in·
+puts or outputs are referenced to ClK but the fre-
+quency of ClK must be greater than 30 times the
+Receiver or Transmitter data bit rates.
+WR (Write)
+A "low" on this input informs the 8251A that the
+CPU is writing data or control words to the 8251A.
+RD (Read)
+A "low" on this input informs the 8251A that the
+CPU is reading data or status information from the
+8251A.
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-3
+C/D RD WR CS
+0 0 1 0 8251A DATA ---+ DATA BUS
+0 1 0 0 DATA BUS ---+ 8251A DATA
+1 0 1 0 STATUS ---+ DATA BUS
+1 1 0 0 DATA BUS ---+ CONTROL
+X 1 1 0 DATA BUS ---+ 3-STATE
+X X X 1 DATA BUS ---+ 3-STATE
+C/O (Control/Data)
+This input, in conjunction with the WR and RD in-
+puts, informs the 8251 A that the word on the Data
+Bus is either a data character, control word or status
+information.
+1 = CONTROl/STATUS; 0 = DATA.inial· 8251A
+CS (Chip Select)
+A "low" on this input selects the 8251A. No reading
+or writ!!!9. will occur unless the device is selected.
+Whe!!..9S is high, the Data Bus is in the float state
+and RD and WR have no effect on the chip.
+Modem Control
+The 8251A has a set of control inputs and outputs
+that can be used to simplify the interface to almost
+any modem. The modem control signals are general
+purpose in nature and can be used for functions oth-
+er than modem control, if necessary.
+OSR (Data Set Ready)
+The DSR input signal is a general-purpose, 1-bit in-
+verting input port. Its condition can be tested by the
+CPU using a Status Read operation. The OSR input
+is normally used to test modem conditions such as
+Data Set Ready.
+OTR (Data Terminal Ready)
+The DTR output signal is a general-purpose, 1-bit
+inverting output port. It can be set "low" by program-
+ming the ap~riate bit in the Command Instruction
+word. The OTR output signal is normally used for
+modem control such as Data Terminal Ready.
+RTS (Request to Send)
+The RTS output signal is a general-purpose, 1-bit
+inverting output port. It can be set "low" by program-
+ming the ap1>"QPriate bit in the Command Instruction
+word. The RTS output signal is normally used for
+modem control such as Request to Send.
+CTS (Clear to Send)
+A "low" on this input enables the 8251A to transmit
+serial data if the Tx Enable bit in the Command byte
+is set to a "one". If either a Tx Enable off or CTS off
+condition occurs while the Tx is in operation, the Tx
+will transmit all the data in the USART, written prior
+to Tx Disable command before shutting down.
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-4
+Transmitter Buffer
+The Transmitter Buffer accepts parallel data from
+the Data Bus Buffer, converts it to a serial bit stream,
+inserts the appropriate characters or bits (based on
+the communication technique) and outputs a com-
+posite serial stream of data on the TxD output pin on
+the falling edge of TxC. The transmitter will begin
+transmission upon being enabled if eTS = O. The
+TxD line will be held in the marking state immediate-
+ly upon a master Reset or when Tx Enable or CTS is
+off or the transmitter is empty.
+Transmitter Control
+The Transmitter Control manages ali activities asso-
+ciated with the transmission of serial data. It accepts
+and issues signals both externally and internally to
+accomplish this function.
+TxRDY (Transmitter Ready)
+This output signals the CPU that the transmitter is
+ready to accept a data character. The TxRDY output
+pin can be used as an interrupt to the system, since
+it is masked by TxEnable; or, for Polled operation,
+the CPU can check TxADY using a Status Read op-
+eration. TxRDY is automatically reset by the leading
+edge of WA when a data character is loaded from
+the CPU.
+Note that when using the Polled operation, the
+TxRDY status bit is notmasked by TxEnable, but will
+only indicate the Empty/Full Status of the Tx Data
+Input Register.
+TxE (Transmitter Empty)
+When the 8251A has no characters to send, the
+TxEMPTY output will go "high". It resets upon re-
+ceiving a character from CPU if the transmitter is
+enabled. TxEMPTY remains high when the transmit-
+ter is disabled. TxEMPTY can be used to indicate
+the end of a transmission mode, so that the CPU
+"knows" when to "turn the line around" in the half-
+duplex operational mode.
+In the Synchronous mode, a "high" on this output
+indicates that a character has not been loaded and
+the SYNC character or characters are about to be or
+are being transmitted automatically as "fillers". Tx
+EMPTY does not go low when the SYNC characters
+are being shifted out.in1:el® 8251A
+RESET ____
+DATA
+8US
+8UF FE R
+CLI< ______ READ/WRITE
+CI[)____ CONTROL
+lOGIC
+/ INTERNAL
+DATA BUS
+":':':' ,:.::.:.,"
+···tfi:~~il!ni·•..·•
+.·.·.·.COIlJ.rtIIOt:··:· .'.....' .." ...... "':::
+RECEIVE
+BUFFER
+(S ·PI
+hD
+hRDY
+hEMPTY
+t.t
+R.D
+R.RDY
+RECEIVE R.C
+CONTROL
+_ SYNDET/
+BRKDET
+205222-4
+Figure 4. 8251A Block Diagram Showing Modem and Transmitter Buffer and Control Functions
+TxC (Transmitter Clock)
+The Transmitter Clock controls the rate at which the
+character is to be transmitted. In the Synchronous
+transmission mode, the Baud Rate (1x) is equal to
+the TxC frequency. In Asynchronous transmission
+mode, the baud rate is a fraction of the actual TxC
+frequency. A portion of the mode instruction selects
+this factor; it can be 1, 1,116 or 1,164 the TxC.
+For Example:
+If Baud Rate equals 110 Baud,
+TxC equals 110Hz in the 1x mode.
+TxC equals 1.72 kHz in the 16x mode.
+TxC equals 7.04 kHz in the 64x mode.
+The falling edge of TxC shifts the serial data out of
+the 8251 A.
+Receiver Buffer
+The Receiver accepts serial data, converts this seri-
+al input to parallel format, checks for bits or charac-
+ters that are unique to the communication technique
+and sends an "assembled" character to the CPU.
+Serial data is input to RxD pin, and is clocked in on
+the rising edge of RxC.
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-5
+Receiver Control
+This functional block manages all receiver·related
+activities which consists of the following features.
+The RxD initialization circuit prevents the 6251A
+from mistaking an unused input line for an active low
+data line in the "break condition". Before starting to
+receive serial characters on the RxD line, a valid "1"
+must first be detected after a chip master Reset.
+Once this has been determined, a search for a valid
+low (Start bit) is enabled. This feature is only active
+in the asynchronous mode, and is only done once
+for each master Reset.
+The False Start bit detection circuit prevents false
+starts due to a transient noise spike by first detecting
+the falling edge and then strobing the normal center
+of the Start bit (RxD = low).
+Parity error detection sets the corresponding status
+bit.
+The Framing Error status bit is set if the Stop bit is
+absent at the end of the data byte (asynchronous
+mode).8251A
+RxRDY (Receiver Ready)
+This output indicates that the 8251 A contains a
+character that is ready to be input to the CPU.
+AxADY can be connected to the interrupt structure
+of the CPU or, for polled operation, the CPU can
+check the condition of RxRDY using a Status Read
+operation.
+RxEnable, when off, holds RxRDY in the Reset Con-
+dition. For Asynchronous mode, to set AxRDY, the
+Receiver must be enabled to sense a Start Bit and a
+complete character must be assembled and trans-
+ferred to the Data Output Register. For Synchronous
+mode, to set RxRDY, the Receiver must be enabled
+and a character must finish assembly and be trans-
+ferred to the Data Output Register.
+a Failure to read the received character from the Rx
+Data Output Register prior to the assembly of the
+next Rx Data character will set overrun condition er-
+ror and the previous character will be written over
+and lost. If the Rx Data is being read by the CPU
+'i
+/ INTERNAL
+DATA BUS
+when the internal transfer is occurring, overrun error
+will be set and the old character will be lost.
+RxC (Receiver Clock)
+The Receiver Clock controls the rate at which the
+character is to be received. In Synchronous Mode,
+the Baud Rate (1x) is equal to the·actual frequency
+of Rxe. In Asynchronous Mode, the Baud Rate is a
+fraction of the actual RxC frequency. A portion of the
+mode instruction selects this factor: 1, '116 or '164 the
+RxC.
+For Example:
+Baud Rate equals 300 Baud, if
+RxC equals 300 Hz in the 1x mode;
+RxC equals 4800 Hz in the 16x mode;
+RxC equals 19.2 kHz in the 64x mode.
+Baud Rate equals 2400 Baud, if
+RxC equals 2400 Hz in the 1x mode;
+RxC equals 38.4 kHz in the 16 mode:
+AxC equals 153.6 kHz in the 64 mode.
+TRANSMIT
+BUFFER
+(P ·S)
+TRANSMIT
+CONTROL
+TKD
+TxRDY
+TKEMPTV
+f"i"'C
+~ill088M0@l-.R~RDV
+RICC
+i::llillll'-SYNDETI Ii: BRKDET
+205222-5
+Figure 5. 8251A Block Diagram Showing Receiver Buffer and Control Functions
+2-6
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel· 8251A
+Data is sampled into the 8251A on the rising edge of
+Rxe.
+NOTE:
+In most communication systems, the 8251A will be
+handling both the transmission and reception oper-
+ations of a single link. Consequently, the Receive
+and Transmit Baud Rates will be the same. Both
+TxC and RxC will require identical frequencies for
+this operation and can be tied together and con-
+nected to a single frequency source (Baud Rate
+Generator) to simplify the interface.
+SYNDET (SYNC Detectl
+BRKDET Break Detect)
+This pin is used in Synchronous Mode for SYNDET
+and may be used as either input or output, program-
+mable through the Control Word. It is reset to output
+mode low upon RESET. When used as an output
+(internal Sync mode), the SYNDET pin will go "high"
+to indicate that the 8251A has located the SYNC
+character in the Receive mode. If the 8251 Ais pro-
+grammed to use double Sync characters (bi-sync),
+then SYNDET will go "high" in the middle of the last
+bit of the second Sync character. SYNDET is auto-
+matically reset upon a Status Read operation.
+When used as an input (external SYNC detect
+mode), a positive going Signal will cause the 8251A
+to start assembli~ata characters on the rising
+edge of the next RiC. Once in SYNC, the "high"
+input Signal can be removed. When External SYNC
+Detect is programmed, Internal SYNC Detect is dis-
+abled.
+BREAK (Async Mode Only)
+This output will go high whenever the receiver re-
+mains low through two consecutive stop bit se-
+quences (including the start bits, data bits, and parity
+bits). Break Detect may also be read as a Status bit.
+It is reset only upon a master chip Reset or Rx Data
+returning to a "one" state.
+\ ADDRESS BUS \
+Ao
+\ CONTROL BUS \
+I/O R I/O IN RESET ')2
+(TTL)
+\ DATA BUS \
+/";:.
+8
+V
+CID C! 0 7-00 RO INR RESET CLK
+8251A
+205222-6
+Figure 6. 8251A Interface to 8080 Standard System Bus
+2-7
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intel· 8251A
+DETAILED OPERATION DESCRIPTION
+General
+The complete functional definition of the 8251A is
+programmed by the system's software. A set of con-
+trol words must be sent out by the CPU to initialize
+the 8251A to support the desired communications
+format. These control words will program the: BAUD
+RATE, CHARACTER LENGTH, NUMBER OF STOP
+BITS, SYNCHRONOUS or ASYNCHRONOUS OP-
+ERATION, EVEN/ODD/OFF PARITY, etc. In the
+Synchronous Mode, options are also provided to se-
+lect either internal or external character synchroni-
+zation.
+Once programmed, the 8251 A is ready to perform its
+communication functions. The TxRDY output is
+raised "high" to signal the CPU that the 8251A is
+ready to receive a data character from the CPU. This
+output (TxRDy) is reset automatically when the CPU
+writes a character into the 8251A. On the other
+hand, the 8251A receives serial data from the MO-
+DEM or I/O device. Upon receiving an entire charac-
+ter, the RxRDY output is raised "high" to signal the
+CPU that the 8251A has a complete character ready
+for the CPU to fetch. RxADY is reset automatically
+upon the CPU data read operation.
+The 8251A cannot begin transmission until the Tx
+Enable (Transmitter Enable) bit is set in the Com-
+mand Instruction and it has received a Clear To
+Send (CTS) input. The TxD output will be held in the
+marking state upon Reset.
+CIO ~ 1
+cio = 1
+cio = 1
+CIO = 1
+CfD ·0
+cio = 1
+C/o = 0
+cio = 1
+MODE INSTRUCTION
+SYNC CHARACTER 1
+SYNC CHARACTER 2
+COMMAND INSTRUCTION
+DATA
+COMMAND INSTRUCTION
+DATA
+COMMAND INSTRUCTION
+}
+SYNC MODE
+ONLY·
+205222-7
+'The second sync character is skipped if mode instruction has
+programm&d the 8251A to single character sync mode. Both
+sync characters are skipped if mode instruction has programm&d
+the 8251A to asyne mode.
+Figure 7. Typical Data Block
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-8
+Programming the 8251A
+Prior to starting data transmission or reception. the
+8251 A must be loaded with a set of control words
+generated by the CPU. These control signals define
+the complete functional definition of the 8251A and
+must immediately follow a Reset operation (internal
+or external).
+The control words are split into two formats:
+1. Mode Instruction
+2. Command Instruction
+Mode Instruction
+This instruction defines the general operational
+characteristics of the 8251A. It must follow a Reset
+operation (internal or external). Once the Mode In-
+struction has been written into the 8251A by the
+CPU, SYNC characters or Command Instructions
+may be written.
+Command Instruction
+This instruction defines a word that is used to control
+the actual operation of the 8251 A.
+Both the Mode and Command Instructions must
+conform to a specified sequence for proper device
+operation (see Figure 7). The Mode Instruction must
+be written immediately following a Reset operation,
+prior to using the 8251 A for data communication.
+All control words written into the 8251A after the
+Mode Instruction will load the Command Instruction.
+Command Instructions can be written into the 8251A
+at any time in the data block during the operation of
+the 8251A. To return to the Mode Instruction format,
+the master Reset bit in the Command Instruction
+word can be set to initiate an internal Reset opera-
+tion which automatically places the 8251A back into
+the Mode Instruction format. Command Instructions
+must follow the Mode Instruction or Sync characters.
+Mode Instruction Definition
+The 8251A can be used for either Asynchronous or
+Synchronous data communication. To understand
+how the Mode Instruction defines the functional op-
+eration of the 8251A, the designer can best view the
+device as two separate components, one Asynchro-
+nous and the other Synchronous, sharing the same
+package. The format definition can be changed only
+after a master chip Reset. For explanation purposes
+the two formats will be isolated.intet 8251A
+NOTE:
+When parity is enabled it is not considered as one
+of the data bits for the purpose of programming
+word length. The actual parity bit received on the
+Rx Data line cannot be read on the Data Bus. In
+the case of a programmed character length of less
+than B bits, the least significant Data Bus bits will
+hold the data; unused bits are "don't care" when
+writing data to the 8251 A, and will be "zeros" when
+reading the data from the 8251A.
+Asynchronous Mode (Transmission)
+Whenever a data character is sent by the CPU the
+8251 A automatically adds a Start bit (low level) fol-
+lowed by the data bits (least significant bit first), and
+the programmed number of Stop bits to each char-
+acter. Also, an even or odd Parity bit is inserted prior
+to the Stop bit(s), as defined by the Mode Instruc-
+tion. The character is then transmitted as a serial
+data stream on the TxD output. The serial data is
+shifted out on the falling edge of TxC at a rate equal
+to 1, V,6. or Y64 that of the TxC, as defined by the
+Mode Instruction. BREAK characters can be contin-
+uously sent to the TxD if commanded to do so.
+When no data characters have been loaded into the
+B251A the TxD output remains "high" (marking) un-
+less a Break (continuously low) has been pro-
+grammed.
+Asynchronous Mode (Receive)
+The RxD line is normally high. A falling edge on this
+line triggers the beginning of a START bit. The validi-
+ty of this START bit is checked by again strobing this
+bit at its nominal center (16X or 64X mode only). If a
+low is detected again. it is a valid START bit, and the
+bit counter will start counting. The bit counter thus
+locates the center of the data bits, the parity bit (if it
+exists) and the stop bits. If parity error occurs, the
+parity error flag is set. Data and parity bits are sam-
+pled on the RxD pin with the rising edge of the fb(C.
+If a low level is detected as the STOP bit the Fram-
+ing Error flag will be set. The STOP bit signals the
+end of a character. Note that the r8C9iver requires
+only one stop bit, regardless of the number of stop
+bits programmed. This character is then loaded into
+the parallel 110 buffer of the B251A. The RxRDY pin
+is raised to Signal the CPU that a character is ready
+to be fetched. If a previous character has not been
+fetched by the CPU, the present character replaces
+it in the I/O buffer, and the OVERRUN Error flag
+IS2 IS, IEP IPEN Il21l1 I81 [ 8, I
+www.chipdocs.com
+L 8AUD RATE FACTOR
+0 1 0 1
+0 0 1 1
+SYNC
+~ 1)(' (6)(1 (64)(,
+MODE
+CHARACTER LeNGTH
+0 1 0 1
+0 0 1 1
+5 6 7 8
+BITS 81TS BITS BITS
+PARITY ENABLE
+1 ~ ENABLE o~ DISABLE
+EVEN PARITY GENERATION/CHE
+1 ~ EVEN 0 0
+000
+NUMBER Of STOP BITS
+0 1 0 1
+0 0 1 1
+INVALID 1 1'1, 2
+BIT BITS BITS
+(ONLYAFFECTS Tx; Rx
+NEVER REQUIRES MORE
+THAN ONE STOP Bm
+Figure 8. Mode Instruction Format, Asynchronous Mode
+2-9
+Be sure to visit ChipDocs web site for more information.
+CK
+205222-8intel.. 8251A
+is raised (thus the previous character is lost). All of
+the error flags can be reset by an Error Reset In-
+struction. The occurrence of any of these errors will
+not affect the operation of the 8251A.
+Once transmission has started, the data stream at
+the TxD output must continue at the TxC rate. If the
+CPU does not provide the 8251A with a data charac-
+ter before the 8251A Transmitter Buffers become
+empty, the SYNC characters (or character if in single
+SYNC character mode) will be automatically inserted
+in the TxD data stream. In this case, the TxEMPTY
+pin is raised high to Signal that the 8251 A is empty
+and SYNC characters are being sent out. TxEMPTY
+does not go low when the SYNC is being shifted out
+(see figure below). The TxEMPTY pin is internally
+reset by a data character being written into the
+8251A.
+Synchronous Mode (Transmission)
+The TxD output is continuously high until the CPU
+sends its first character to the 8251A which usually
+is a SYNC character. When the CTS line goes low,
+the first character is serially transmitted out. All char-
+acters are shifted out on the falling edge of TxC.
+Oata is shifted out at the same rate as the TxC.
+GENERATED
+TRANSMITTER OUTPUT
+DO 0,---- OK BY 8251A
+TKO MARKING
+RECEIVER INPUT
+R"D
+DOES NOT APPEAR
+000,----0.. ON THE DATA BUS
+t t t t
+~S_T_:'_~_T-A___O_A_T-4~B~IT_S~~____~
+PROGRAMMED
+CHARACTER
+LENGTH
+TRANSMISSION FORMAT
+CPU BYTE (5-8 BITS/CHARI
+DATA C~~RACTER
+ASSEMBLED SERIAL DATA OUTPUT (T..OI
+ST~
+BITS L
+ST~
+BriS L
+START
+BIT
+DATA CHARACTER STOP
+BITS
+I~------~----~~[J
+~
+____
+~
+______
+~
+,
+~
+______-L____
+~
+~
+~
+RECEIVE FORMAT
+SERIAL DATA INPUT (RxOI
+~____~___ O_A_T_A_C_H~AR~AC_T_E_R__~______~_~-4~~ )
+CPU BYTE (5-8 BITS/CHAR)'
+~, DATA CHA7ACTER
+°NOTE:
+If character length is defined as 5, 6, or 7 bits the unused bits are set to "zero"_
+Figure 9. Asynchronous Mode
+2-10
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+205222-9intel~ 8251A
+AUTOMATICALLY INSERTED BY USART
+I \
+TICD IDATA IDATA ISYNC 1 ISYNC 21 DATA I-----
+TxEMPTY ___~( '\\\\\'SSY~~~;'i:~':~'J'':~:
+NOMINAL CENTER Of LAST BIT
+Synchronous Mode (Receive)
+In this mode, character synchronization can be inter-
+nally or externally achieved. If the SYNC mode has
+been programmed, ENTER HUNT command should
+be included in the first command instruction word
+written. Data on the RxD pin is then sampled on the
+rising edge of Rxe. The content of the Rx buffer is
+compared at every bit boundary with the first SYNC
+character until a match occurs. If the 8251A has
+been programmed for two SYNC characters, the
+subsequent received character is also compared;
+when both SYNC characters have been detected,
+205222-10
+the USART ends the HUNT mode and is in charac-
+ter synchronization. The SYNDET pin is then set
+high, and is reset automatically by a STATUS READ.
+If parity is programmed, SYNDET will not be set until
+the middle of the parity bit instead of the middle of
+the last data bit.
+In the external SYNC mode, synchronization is
+achieved by applying a high level on the SYNDET
+pin, thus forcing the 8251A out of the HUNT mode.
+The high level can be removed after one RxC cycle.
+An ENTER HUNT command has no effect in the
+asynchronous mode of operation.
+IscsIESDI EP IPENIL21 Ll I0 I0 I
+NOTE:
+CHARACTER LENGTH
+0 1 0 1
+0 0 1 1
+5 6 7 8
+BITS BITS BITS BITS
+PARITY ENABLE
+(I = ENABLEI
+(0" DISABLEI
+EVEN PARITY GENERATION/CHEC
+1 = EVEN
+G= 000
+EXTERNAL SYNC OETECT
+I = SYNOET IS AN INPUT
+o= SVNDET IS AN OUTPUT
+SINGLE CHARACTER V S NC
+1 = SINGLE SYNC CHARACTER
+0" DOUBLE SYNC CHARACTER
+In external sync mode, programming double character sync wi" affect only the Tx.
+Figure 10. Mode Instruction Format, Synchronous Mode
+2-11
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+K
+205222-11intel~ 8251A
+Parity error and overrun error are both checked in
+the same way as in the Asynchronous Rx mode.
+Parity is checked when not in Hunt, regardless of
+whether the Receiver is enabled or not.
+The CPU can command the receiver to enter the
+HUNT mode if.synchronization is lost. This will also
+set all the used character bits in the buffer to a
+"one," thus preventing a possible false SYNDET
+caused by data that happens to be in the Rx Buffer
+at ENTER HUNT time. Note that the SYNDET F/F is
+reset at each Status Read, regardless of whether
+internal or external SYNC has been programmed.
+This does not cause the 8251 A to return to the
+HUNT mode. When in SYNC mode, but not in
+HUNT, Sync Detection is still functional, but only oc-
+curs at the "known" word boundaries. Thus, if one
+Status Read indicates SYNDET and a second
+Status Read also indicates SYNDET, then the pro-
+grammed SYNDET characters have been received
+since the previous Status Read. (If double character
+sync has been programmed, then both sync charac-
+ters have been contiguously received to gate a SYN-
+DET indication). When external SYNDET mode is
+selected, internal Sync Detect is disabled, and the
+SYNDET F/F may be set at any bit boundary.
+COMMAND INSTRUCTION
+DEFINITION
+Once the functional definition of the 8251A has
+been programmed by the Mode Instruction and the
+Sync characters are loaded (if in Sync Mode) then
+the device is ready to be used"for data communica-
+tion. The Command Instruction controls the actual
+operation of the selected format. Functions such as:
+Enable Transmit/Receive, Error Reset and Modem
+Controls are provided by the Command instruction.
+Once the Mode Instruction has been written into the
+8251A and Sync characters inserted, of necessary,
+then all further "control writes" (C/O = 1) will load a
+Command Instruction. A Reset Operation (internal or
+external) will return the 8251 A to the Mode Instruc-
+tion format.
+NOTE:
+Internal Reset on Power-up:
+When power is first applied, the 8251A may come up
+in the Mode, Sync character or Command format. To
+guarantee that the device is in the Command In-
+struction format before the Reset command is is-
+sued, it is safest to execute the worst-case initializa-
+tion sequence (sync mode with two sync charac-
+ters). Loadine..three OOHs consecutively into the de-
+vice with C/D = 1 configures sync operation and
+writes two dummy OOH sync characters. An Internal
+Reset command (40H) may then be issued to return
+the device to the "idle" state.
+CPU BYTES (5·8 BITS/CHAR)
+:' DATA CHARACTERS
+_ _ _ _ _..... 1-1 ----..I
+ASSEMBLED SERIAL DATA OUTPUT (TxD)
+www.chipdocs.com
+SYNC
+CHAR 1
+SYNC
+CHAR 2
+DATA CH::ACTERS
+~------~------~~--------~,I;~.--------~
+RECEIVE FORMAT
+SERIAL DATA INPUT IRKD)
+~----~----,------~, ~:--------~
+SYNC
+CHA~ 1
+SYNC
+CHAR 2
+DATA CHARACTERS
+~---~--------~-------~, ~,------~
+CPU BYTES 15-8 BITS/CHAR)
+r-----------4,1-1- - - - - - - -....
+DATA CHARACTERS
+.....-----~, l-'------...I
+Figure 11. Data Format. Synchronous Mode
+2-12
+Be sure to visit ChipDocs web site for more information.
+205222-128251A
+o~ 0 4
+IEH IR RTS ER SBRK( RKE OTR IT.EN
+I
+-
+NOTE:
+TRANSMIT ENABLE
+1 = enable
+0- disatJje
+DATA TERMINAL
+READY
+-
+"high" Will force DTR
+output to lerO
+RECEIVE ENABLE
+1 = enable
+0= disable
+SEND BREAK
+CHARACTER
+, = fo(ces TKO "low"
+o= noonal operation
+ERROR RESET
+, = reset error flags
+PE. DE. FE
+REOUEST TO SEND
+"high" Will 'orce ATS
+output to ll1FO
+INTERNAL RESET
+"high" return, 8251 A to
+Mode Instruction Format
+ENTER HUNT MODE"
+, - enable search 'or Sync
+Characters
+"(HAS NO EFFECTIN
+ASYNCMODE)
+205222-13
+Error Reset must be performed whenever RxEnable and Enter Hunt are programmed.
+Figure 12. Command Instruction Format
+STATUS READ DEFINITION
+In data communication systems it is often necessary
+to examine the "status" of the active device to as-
+certain if errors have occurred or other conditions
+that require the processor's attention. The 8251A
+has facilities that allow the programmer to "read"
+the status of the device at any time during the func-
+tional operation. (Status update is inhibited during
+status read.)
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+2-13
+A normal "read" command is issued by the CPU
+with C/O = 1 to accomplish this function.
+Some of the bits in the Status Read Format have
+identical meanings to external output pins so that
+the 8251A can be used in a completely polled or
+interrupt-driven environment. TxRDY is an excep-
+tion.intel· 8251A
+Note that status update can have a maximum delay of 28 clock periods from the actual event affecting the
+status.
+www.chipdocs.com
+0 ,
+OSR SYNDETI
+H DE PE T.EMPTY RMROY hRDY BRKDET
+I 1 1
+L.--
+Notel
+SAME DEFINITIONS AS 1/0 PINS
+PARITY ERROR
+The PE fla!! IS set when a parity
+error IS detected. It '5 reset by
+the ER btt of the Command
+Instructton. PE does not Inh,blt
+operation 01 the 8251 A
+OVERRUN ERROR
+The OE fla!!ls set when the CPU
+does not read a character helore
+the next one i>ecomes available
+It IS reset hy the ER hit of the
+Command Instruction. OE does
+not Inhibit operation 01 the 8251 A
+however. the previously OVf!trun
+character 15 lost
+FRAMING ERROR IAsync onlvl
+The FE fla!! tS set when a valid
+StGp bit 15 not detected at the
+end of every character It IS reset
+by the ER bit of th~ Command
+Instruction. FE does not Inhibit
+the operation of the 8251 A
+DATA SET READY Indicates
+that the OSR 15 at a zero level.
+I
+205222-14
+NOTE:
+1. TxRDY status bit has different meanings from the TxRDY output pin. The former is not conditioned by CfS and TxEN;
+the latter is conditioned by both CfS and TxEN.
+i.e. TxRDY status bit = DB Buffer Empty
+TxRDY pin out = DB Buffer Empty. (Ci'S = 0) • (TxEN = 1)
+Figure 13. Status Read Format
+2-14
+Be sure to visit ChipDocs web site for more information.8251A
+APPLICATIONS OF THE 8251A
+www.chipdocs.com
+8251A
+ADDRESS BUS
+CONTROL BUS
+DATA BUS
+I
+!
+r----' r
+I EIA TO TTL :. :
+I-----~~~~E~.I ... I-----+I--~
+BAUD RATE
+GENERATOR
+T"C .....--.......-~ CRT
+TERMINAL
+205222-15
+Figure 14. Asynchronou8 Serial Interface to CRT Terminal, Dc-9600 Baud
+ADDRESS BUS
+~----'II
+8251A
+T.Ct--......--I
+SYNDET 1-----+1
+SYNCHRONOUS
+TERMINAL
+OR PERIPHERAL
+DEVICE
+205222-16
+Figure 15. Synchronou81nterface to Terminal or Peripheral Device
+2-15
+Be sure to visit ChipDocs web site for more information.infel· 8251A
+APPLICATIONS OF THE 8251A (Continued)
+ASYNC
+MooeM
+BAUO
+RATE
+GENERATOR
+PHONE
+LINe
+INTER·
+FACE
+TELEPHONe
+LINE
+Figure 16. Asynchronous Interface to Telephone Lines
+SYNC
+MODEM
+PHONE
+LINE
+INTER·
+FACE
+TELEPHONE
+LINE
+Figure 17. Synchronous Interface to Telephone Lines
+NOTES:
+1. AC timings measured VOH = 2.0 VOL = 0.8, and with load circuit of Figure 18.
+2. Chip Select (CS) and Command/Data (C/D) are considered as Addresses.
+3. Assumes that Address is valid before AD !.
+205222-18
+205222-17
+4. This recovery time is for Mode Initialization only. Write Data is allowed only when TxADY = 1. Recovery Time between
+Writes for Asynchronous Mode is 8 tcy and for Synchronous Mode is 16 tcy.
+5. The TxC and RxC frequencies have the following limitations with respect to ClK: For 1x Baud Rate, fTx or fR)( ~
+1/(30 tcy): For 16x and 64x Baud Rate, fT)( or fRx ~ 1/(4.5 tcy). This applies to Baud Rates less than or equal to 64K Baud.
+6. Reset Pulse Width = 6 tcy minimum; System clock must be running during Reset.
+7. Status update can have a maximum delay of 28 clock periods from the event affecting the status.
+8. In external sync mode the tes spec. requires the ratio of the system clock (clock) to receive or transmit bit ratios to be
+greater than 34.
+9. A float is defined as the point where the data bus falls below a logic 1 (2.0V @ IOH limit) or rises above a logic 0 (0.8V @
+IOL limit).
+2-16
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.infel~ 8251A
+ABSOLUTE MAXIMUM RATINGS·
+Ambient Temperature Under Bias ......O·C to 70·C
+Storage Temperature .......... -65"C to +150·C
+Voltage on Any Pin
+with Respect to Ground.......... - 0.5V to +7V
+Power Dissipation ...........................1W
+NOTICE: This is a production'data sheet. The specifi-
+cations are subject to change without notice.
+•WARNING: Stressing the device beyondthe ''Ab$OIute
+Maximum Ratings" may cause permanent damage.
+These are strsss ratings only. Operation beyond the
+"Operating Conditions" is not recommended and ex-
+tended exposure beyond the "Op9Tsting Conditions"
+may affect dsviC8 reliability.
+D.C. CHARACTERISTICS TA = O·C to 70·C, Vee = 5.0V ±.10%, GNO = OV·
+Symbol Parameter Min Max Unit T••t Condition.
+VIL Input Low Voltage -0.5 0.8 V
+VIH Input High Voltage 2.0 Vee V
+VOL Output Low Voltage 0.45 V IOL == 2.2 rnA
+VOH Output High Voltage 2.4 V IOH = -400 IJ.A
+IOFL Output Float Leakage ±10 JA-A VOUT = Vee to 0.45V
+IlL Input Leakage ±10 JA-A VIN = Vee to 0.45V
+Ice Power Supply Current 100 rna All Outputs = High
+CAPACITANCE TA = 25·C, Vee = GNO = OV
+Symbol Parameter Min Max Unit Teat Condition.
+CIN Input Capacitance 10 pF fc = 1 MHz
+CliO 110 Capacitance 20 pF Unmeasured pins returned
+toGNO
+A.C. CHARACTERISTICS TA = O·C to 70·C, Vee = 5.0V ±10%, GND = OV·
+Bus Parameters (Note 1)
+READ CYCLE
+Symbol Parameter
+tAR Address Stable Before READ (CS, C/O)
+tRA Address Hold Time for READ (CS, C/O)
+tRR READ Pulse Width
+tRO Data Delay from READ
+tOF READ to Data Floating
+WRITE CYCLE
+Symbol Parameter
+tAW Address Stable Before WRITE
+tWA Address Hold Time for WRITE
+tww WRlfE: Pulse Width
+tow Data Set-Up Time for WRITE
+two Data Hold Time for WRITE
+tRV Recovery Time Between WRITES
+2-17
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+Min Max Unit Te.t Condition.
+0 ns (Note 2)
+0 ns (Note 2)
+250 ns
+200 ns 3, CL = 150 pF
+10 100 ns (Note 1,9)
+Min Max Unit T••t Condltlona
+0 ns
+0 ns
+250 ns
+150 ns
+20 ns
+6 lev (Note 4)infel· 8251A
+A.C. CHARACTERISTICS (Continued)
+OTHER TIMINGS
+Symbot Parameter Min Max Unit Test Conditions
+tCv Clock Period 320 1350 ns (Note 5, 6)
+t4> Clock High Pulse Width 120 ley-90 ns·
+t4> Clock Low Pulse Width 90 ns
+tR. tF Clock Rise and Fall Time 20 ns
+tOTx TxD Delay from Falling Edge of TxC 1 J.Ls
+fTx Transmitter Input Clock Frequency
+1x Baud Rate DC 64 kHz
+16x Baud Rate DC 310 kHz
+64x Baud Rate DC 615 kHz
+tTPW Transmitter Input Clock Pulse Width
+1x Baud Rate 12 ley
+16x and 64x Baud Rate 1 ley
+tTPD Transmitter Input Clock Pulse Delay
+1x Baud Rate 15 lev
+16x and 64x Baud Rate 3 lev
+fRx Receiver Input Clock Frequency
+1x Baud Rate DC 64 kHz
+16x Baud Rate DC 310 kHz
+64x Baud Rate DC 615 kHz
+tRPW Receiver Input Clock Pulse Width
+1)( Baud Rate 12 tcy
+16x and 64x Baud Rate 1 tcv
+tRPD Receiver Input Clock Pulse Delay
+1x Baud Rate 15 lev
+16x and 64x Baud Rate 3 tcy
+tTxROY TxRDY Pin Delay from Center of Last Bit 14 lev (Note 7)
+tTxADV CLEAR TxRDY J. from Leading Edge of WR 400 ns (Note 7)
+tAxRDV RxRDY Pin Delay from Center of Last Bit 26 ley (Note 7)
+tRxRDY CLEAR RxADY J. from Leading Edge of RD 400 ns (Note 7)
+tiS Internal SYNDET Delay from Rising
+26 ley (Note 7)
+EdgeofAiC
+tES External SYNDET Set-Up Time After
+16 lev tRPO-tCY ns (Note 7)
+Rising Edge of Rxe
+tTxEMPTY TxEMPTY Delay from Center of Last Bit 20 lev (Note 7)
+twc Control Delay from Rising Edge of
+8 lev
+(Note 7)
+WRITE (TxEn, DTR, RTS)
+tcR Control to READ Set-Up Time (DSR, "C'fS) 20 lev (Note 7)
+•NOTE:
+For Extended Temperature EXPRESS, use MIL 8251A electrical parameters.
+2-18
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.intet 8251A
+A.C. CHARACTERISTICS (Continued)
+TYPICAL a OUTPUT DELAY VS. 6. CAPACITANCE (pF)
++20r------.------~-------r----~
++10
+'" ,£
+>
+« ...J
+w
+0 0 ~
+::l
+IL
+~
+:::l
+0
+4
+-10
+-~~~L-~~----~-------L__--~
+-100 -50 o +50 +100
+.) CAPACITANCE (pF I
+205222-19
+A.C. TESTING INPUT, OUTPUT WAVEFORM A.C. TESTING LOAD CIRCUIT
+2.4==>e2.a 2.ax
+a.1 >TEST POINTS <0.1
+US '----
+205222-20
+AC Testing: Inputs are driven at 2.4V for a Logic "1" and O.45V
+for a Logic "0". Timing measurements are made at 2.0V for a
+Logic "1" and 0.8V for a Logic "0".
+WAVEFORMS
+SVSTEM CLOCK INPUT
+CLOCK ¢
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+8251A 1----....----00 OUT
+Cl = 150 pF
+205222-21
+Figure 18
+205222-22
+2-19&
+&
+&
+g..
+-<:i"
+c...
+o
+:;:
+<> o
+'"
+"" ..~
+!Oi ..~
+o
+:;;"
+~
+9
+-<:i"
+= o
+:;:
+&
+.. 0""
+~
+..~
+~
+'" ~
+..=> ~
+~
+'" ~
+g"
+~
+TRANSMITTER CLOCK AND DATA
+I- 'TPW -I- 'TPD ..I
+Tif (b MODEl
+~ (1alCMODEI
+Tx DATA
+--1 C'DTX 'D~X~ f=1,---_________
+X )( x= _ _----J 205222-23
+RECEIVER CLOCK AND DATA
+RIIDATA
+RxC (b MODE)
+RxC (16 MOOE)
+INT SAMPLING
+PULSE
+(RII SAUD COUNTER STARTS HEREI
+START 81T
+I- 'RPD ..I
+,. 'RPW --1 ,I
+DATA SIT
+_ 8 RlCC PERIODS _I_ 16 RIIC PERIODS 11611 MODEl _,
+(16x MODEl
+DATA SIT
+205222-24
+:e )It
+< m
+."
+0
+:u
+i:
+en
+- (")
+0
+:::l
+- :i" c: (I)
+.e,
+_.
+l8
+CD
+I\)
+<It
+..... ,..intel. 8251A
+WAVEFORMS (Continued)
+WRITE DATA CYCLE (CPU ---. USART)
+TxRDY ___---JI
+DATA IN 10.B.1
+DON'T CARE DON'T CARE
+c/O
+205222-25
+READ DATA CYCLE (CPU .- USART)
+1
+11"'_ROY CLEAR I
+IW -----------,I.J~tRR ... ~----
+DATA OUT 10.1.1
+r-tRD
+- rtDF
+___--=D:.:..:A:.:..:TA:..;..;...;FL::;:O;.:..A~T____+_(j DATA OUT ACTIVE DATA FLOAT
+em
+205222-26
+2-21
+www.chipdocs.com Be sure to visit ChipDocs web site for more information,infel· 8251A
+WAVEFORMS (Continued)
+WRITE CONTROL OR OUTPUT PORT CYCLE (CPU --+ USART)
+OTR,RTS -_===============================-~--~'.......-_-_-_- __ -_-_-_-_-_-_- (NOTE =11 ---A
+f-- twe =-l -------------,I--IWW-II-
+'\ t
+I_IIOW --- ::1two
+DATA IN (08.1 ------------------~f, ~~-------------- ~ ~
+1--- tAW ---I tWA
+C/O _________~t ~~_______
+-----------_----..1-..tAW --ir-IW_A _______
+'{---------'y
+READ CONTROL OR INPUT PORT (CPU +- USART)
+NOTES:
+OSR. eTS X (NOTE~21 __________~_ L ________________________________
+1_---ICR -~I I ________________________ ---- tRR - ~---------
+Rd I X
+~ 1--tRD ---
+DATA OUT
+(0.8.1
+c/o
+- tRAr
+--------~/! ~'----
+- \ tAR r-- - IRA ~
+-----------------~~~--------------~y--
+1. Twe includes the response timing of a control byte.
+2. TCR includes the effect of eTS on the TxENBL Circuitry.
+2-22
+www.chipdocs.com Be sure to visit ChipDocs web site for more information.
+205222-27
+205222-28&
+&
+&
+g..
+-<;'
+c...
+o
+:;:
+<> o
+'"
+"" ..~
+!Oi ..~
+0
+:;;-
+~
+9
+-<;'
+= 0
+:;:
+&
+.. 0-
+~
+..~
+~
+'" ~
+..=> ~
+~
+'" ~
+g"
+I\)
+I
+I\)
+(.0)
+TRANSMITTER CONTROL AND FLAG TIMING (ASYNC MODE)
+m
+T. EMPTY
+hREAOY
+(STATUS BIT)
+h READY
+(PIN)
+C/O
+w,
+T. DATA
+DATA CHAR 1 DATACHAR~
+Example Format = 7 Bit Character With Parity & 2 Stop Bits.
+RECEIVER CONTROL AND FLAG TIMING (ASYNC MODE)
+BfHA~lH1H.1
+J MMwtlPlil. ~ IUoHH'
+S' A t,,:\ f'1j; I
+U ..... lfHW... ffUiliOR
+ISTA1USBIT.
+A. flO""
+cO
+...,
+•..
+Jot. UATA
+~
+C~~~A2l
+t-- 'A.ROY
+~
+lOST
+rt
+Ad DATA
+\. /
+.",.FI.t" \lit. ER. A"
+------v-- lJ
+I
+"\J
+1 ~
+\.LU.l.llITI'""\.ll 11. II \. II
+_._..... _. - .. - - ---- - -_. -- ---
+Example Format = 7 Bit Character With Parity & 2 Stop Bits
+- -..
+BREAK
+'T.EMPTY
+DATA CHAR 3
+r--1.
+"\.J
+~
+- ~. -
+.. ii
+~
+r-
+l
+-
+,"",SBRK
+o.~N,.,.IIft.
+.. OATACHA'U
+-~ .....
+-. -
+..", - ~:c ~
+:;;0 '"
+205222-29
+'---.J \
+~ AliEn
+/
+j
+FhE .. E"flh
+205222-30
+~ < m
+"TI
+o :u
+i:
+CJ)
+o o
+3-
+:r c::
+CD
+a.
+-
+_.
+l"
+~
+CII
+.. ,.&
+&
+&
+g..
+-<:i"
+c...
+o
+:;:
+<> o
+'"
+"" ..~
+!Oi ..~
+o
+:;;"
+~
+9
+-<:i"
+= o
+:;:
+&
+.. 0""
+~
+..~
+~
+'" ~ ..=> ~
+~
+'" ~
+g"
+I\)
+~
+TRANSMITTER CONTROL AND FLAG TIMING (SYNC MODE)
+eft
+tx EMPTy
+T", ReADY
+1STATUS BIT!
+T. READY
+~"INI
+co
+Vi;
+r.OATA
+I'l r~ ~
+r~h
+r-
+r- ~
+'1 V~ ~ .r-
+\ f\ I 1\ J \ J
+W,DATA WrDATA Wr DATA VfrOA.rA
+~
+CHAR J CHAR'
+DATA S NC ATN DATA~ MARKING STATE CHAR 1 CHAR 2 CHAR I SYNC CHAR 2 CHAR J CHAR'
+.~
+"'\·I·I·B· 1·1,1,1·1·11·1·1·1>1·11·1·1·1>1· l·H·I·I·II·H·I·H - Ita. P.... ..... ..... .....
+~
+~r COMMA,..O
+SBRK
+W~OMMA'::! \\ I
+\\I,QATA
+SBRK CHAR ~
+MARll~~ STAff STAn STATE
+I "\ rj
+..
+Example Format = 5 Bit Character With Parity. 2 Sync Characters"
+1\ I
+,I
+DATA SVI'I.,C
+CHAR 'J CHAR III
+~'l'l' l·I'H'I·I,\oX' .... .... ,-
+205222-31
+:c ,.
+< rn
+'TI
+0
+:D
+i:
+en
+- ()
+0
+::J
+d:
+:::::J
+c:
+CD
+.e.
+_.
+l•
+CD
+N
+en ..... ,..&
+&
+&
+g..
+-<;'
+c...
+o
+:;:
+<> o
+'"
+"" ..~
+!Oi ..~
+o
+:;;"
+~
+9
+-<;'
+= o
+:;:
+&
+.. 0""
+~
+..~
+~
+'" ~
+..=> ~
+~
+'" ~
+g"
+I\)
+I
+I\)
+U1
+RECEIVER CONTROL AND FLAG TIMING (SYNC MODE)
+sv...m f
+IPINI NOJ! 1
+SYNDE T IS 81
+OVERRUN
+£ RROR IS 81
+R. RDY IPINI
+CD
+",
+R<;
+.--lV;.EH \
+RIIIEn
+-----v
+D01\i T
+CAR{
+'IS_
+SYNC SV1\iC
+CHAR 1 CHAR 2
+~.. .
+I ~
+li-
+it r\
+0~ J ,. Rd STATUS
+\ I 1\
+Ad DATA
+CHAA 1
+\l[J 1 DATA DATA
+CHAR 1 CHAR 2 CHAR J
+r ~OTEU~ ~
+J
+tES_
+--- IrI-~
+~
+JOATA CHAH 2 ~\
+LOST J
+~ ~L1 __ J
+J W, EAA Au Ad STATUS
+J\ I Rd STATUS \....
+1\ 1\ I Wr EH I.)
+Rd DATA Rd SYNC Rd DATA
+CHAR J CHAR 1
+\.....
+\~Y~ \.1\W' DATA DATA L1
+CHAR 1 SYNC CHAA 2 DON'T CARE CHAR 1 CHAR 2 ETC.
+R.OATA
+~)X·X:X'X'llXJX.r~'X1X'lll·xn'Il1'IJX'X~'X'I'X)X'lil1111X'X·Ia·l'X'X'X·f~·I·X·I·I·I·I·I·'I'I'I'X·[q.l·l' 'X'lcJllllX
+'TTTTln1TTT11JI,;';;,1,r,TlTlTlll I , .J'0......'
+R. CLOCK
+, ;. BEGINS
+JlI1f1Ilf WlJUl.M LE)(IT HUNT ~OOE
+SET SYNC OET E)(IT HUNT MODE I SET SVN OET ISTATUS BIn SET SYittOET ,STATUS BITI
+NOTES:
+1, Internal Sync, 2 Sync Characters, 5 Bits With Parity.
+2, External Sync, 5 Bits, With Parity,
+205222-32
+~
+~
+< m
+'TI
+o ::xJ
+i:
+m
+'§
+~
+:::J
+c:
+(!)
+B
+_.
+€: 8
+CD
+N
+01
+... ,..

@@ -1,0 +1,80 @@
+mpu401-commands	mpu401:command:0x00..0x2F	1	ok	the aa/bb/cc pairs (556-558) are followed in order by the record, play and real time bullets (559-562) and the combination note (563)
+mpu401-commands	mpu401:command:0x00..0x2F	2	ok	695-735 give each command's MIDI/PLAY/RECORD action and mark $00, $0C-$0F, $1C-$1F and $2C-$2F Do Not Use
+mpu401-commands	mpu401:command:0x00..0x2F	3	ok	740-741 say the starred codes are the most commonly used ones and the others usually not used alone
+mpu401-commands	mpu401:command:0x00..0x2F	4	ok	the table at 695-706 is each command's function, which is what the write row states
+mpu401-commands	mpu401:command:0x00..0x2F	5	ok	146-149 do the MIDI half and 152-170 the play half; 151 logs for val&0x20, which is bit 5
+mpu401-commands	mpu401:command:0x3F	1	over	the cites 813-815 say only 'the next command' and never name $3F (true around: MPU401-TRM.raw.txt:816)
+mpu401-commands	mpu401:command:0x3F	2	ok	816-821 give $3F UART mode, the simple UART role and direct MIDI bus access by the HOST
+mpu401-commands	mpu401:command:0x3F	3	ok	822-824 say to return use SYSTEM RESET ($FF) and the MPU-401 returns no ACK ($FE) in this one case
+mpu401-commands	mpu401:command:0x3F	4	ok	816-821 give $3F as UART mode; the write row states the same effect
+mpu401-commands	mpu401:command:0x3F	agrees dosbox-x 4	ok	279-282 store mpu.mode=M_UART at case 0x3f; 135 and 329 show the UART-mode command and data paths
+mpu401-commands	mpu401:command:0x8E	1	over	line 990 is only the name CONDUCTOR OFF; the command number $8E is in the column at 963 (true around: MPU401-TRM.raw.txt:959-991)
+mpu401-commands	mpu401:command:0x8E	2	over	line 990 is only the name; the $8E of the write row comes from the column at 963 (true around: MPU401-TRM.raw.txt:959-991)
+mpu401-commands	mpu401:command:0x8E	agrees dosbox-x 2	ok	189-191 store mpu.state.cond_set=false at case 0x8e, whose comment is Conductor
+mpu401-commands	mpu401:command:0x8F	1	over	line 991 is only the name CONDUCTOR ON; the command number $8F is in the column at 964 (true around: MPU401-TRM.raw.txt:959-991)
+mpu401-commands	mpu401:command:0x8F	2	ok	992-1000 say that with CONDUCTOR ON in PLAY mode the MPU-401 requests conductor data with MPU MESSAGE $F9
+mpu401-commands	mpu401:command:0x8F	3	ok	1001-1002 say CONDUCTOR ON should only be sent before CLEAR PLAY COUNTERS, hedge kept
+mpu401-commands	mpu401:command:0x8F	agrees dosbox-x 2	agrees-no	cited lines show cond_set and the $F9 request path (540-554, 604-611) but the PLAY-mode gate is mpu401.cpp:560-570, not cited: does only part
+mpu401-commands	mpu401:command:0x94	1	over	line 1035 is only CLOCK TO HOST OFF; $94 is in the number column 1020-1031 (true around: MPU401-TRM.raw.txt:1020-1035)
+mpu401-commands	mpu401:command:0x94	2	over	line 1035 names no command; the $94 of the write row comes from the column 1020-1031 (true around: MPU401-TRM.raw.txt:1020-1035)
+mpu401-commands	mpu401:command:0x94	agrees dosbox-x 2	ok	195-199 store mpu.clock.clock_to_host=false at case 0x94
+mpu401-commands	mpu401:command:0x95	1	over	line 1036 is only CLOCK TO HOST ON; $95 is in the number column 1020-1031 (true around: MPU401-TRM.raw.txt:1020-1036)
+mpu401-commands	mpu401:command:0x95	2	ok	1037-1038 say CLOCK TO HOST ($FD) is sent to the HOST at a rate determined by the $E7 command
+mpu401-commands	mpu401:command:0x95	agrees dosbox-x 2	ok	572-577 count to cth_rate and set req bit 13; 604-611 queue 0xf0+13=0xFD; 200-204 enable it on $95
+mpu401-commands	mpu401:command:0xA0..0xA7	1	ok	1074-1075 say $A0-$A7 request the PLAY COUNTER value of tracks 1-8
+mpu401-commands	mpu401:command:0xA0..0xA7	2	over	1074-1075 say only that the command requests the value; that it is sent back to the HOST is 1070-1073 (true around: MPU401-TRM.raw.txt:1070-1073)
+mpu401-commands	mpu401:command:0xA0..0xA7	3	ok	172-174 queue playbuf[val&7].counter only when cmask selects the track; cmask is the $ED mask (mpu401.cpp:352-355)
+mpu401-commands	mpu401:command:0xAB	1	ok	1076 says $AB requests the RECORD COUNTER then clears it
+mpu401-commands	mpu401:command:0xAB	2	over	1076 has the request and the clear but not that the value goes to the HOST (true around: MPU401-TRM.raw.txt:1070-1073)
+mpu401-commands	mpu401:command:0xAB	3	ok	232-235 queue MSG_MPU_ACK then 0 and return; no record counter is sent
+mpu401-commands	mpu401:command:0xAC	1	ok	1077-1079 give $AC, the VERSION byte in BCD and the $15 for 1.5 example
+mpu401-commands	mpu401:command:0xAC	2	ok	1078-1079 say the command returns a byte with the VERSION number in BCD
+mpu401-commands	mpu401:command:0xAC	agrees dosbox-x 2	agrees-no	236-239 queue MSG_MPU_ACK before MPU401_VERSION; the row names only the version byte and the region 1077-1079 has no ACK: does more
+mpu401-commands	mpu401:command:0xAD	1	ok	1080-1083 give $AD, 1 for A, 2 for B and 0 when there is no REVISION
+mpu401-commands	mpu401:command:0xAD	2	ok	1081-1083 say the command returns the revision byte and 0 if there is none
+mpu401-commands	mpu401:command:0xAD	agrees dosbox-x 2	agrees-no	240-243 queue MSG_MPU_ACK before MPU401_REVISION; the row names only the revision byte: does more
+mpu401-commands	mpu401:command:0xAF	1	ok	1084-1089 give $AF, the current TEMPO in BPM and the external source in MIDI or TAPE SYNC modes
+mpu401-commands	mpu401:command:0xAF	2	ok	1085 says the command returns the current TEMPO setting
+mpu401-commands	mpu401:command:0xAF	agrees dosbox-x 2	agrees-no	244-247 queue MSG_MPU_ACK before mpu.clock.tempo; the row names only the tempo: does more
+mpu401-commands	mpu401:command:0xB1	1	ok	1091-1093 reset RELATIVE TEMPO to 1/1, equivalent to $El $40 (OCR of $E1)
+mpu401-commands	mpu401:command:0xB1	2	ok	1092-1093 give the reset of RELATIVE TEMPO to the ratio 1/1
+mpu401-commands	mpu401:command:0xB1	agrees dosbox-x 2	ok	248-250 store mpu.clock.tempo_rel=0x40 at case 0xb1, the ratio 1/1 of the cited doc lines
+mpu401-commands	mpu401:command:0xB8	1	ok	1094-1100 clear the play counters of all tracks and the CONDUCTOR and the PLAY MAP before START PLAY
+mpu401-commands	mpu401:command:0xB8	2	ok	1101-1103 say not to use it to continue from the last stop, which remembers the old counter values
+mpu401-commands	mpu401:command:0xB8	3	ok	1094-1100 state the same clearing for the write row
+mpu401-commands	mpu401:command:0xB8	4	ok	253-257 send status 0xB0..0xBE with 0x7B 0x00; nothing in the region 1094-1103 speaks of all-notes-off, so extra holds
+mpu401-commands	mpu401:command:0xB8	agrees dosbox-x 3	ok	258-262 zero the eight playbuf counters and the condbuf counter; 264-267 clear the conductor request state and req_mask
+mpu401-commands	mpu401:command:0xB9	1	ok	1107-1112 and 1121-1122 send NOTE OFFs from the CHANNEL REFERENCE TABLES and clear their NOTE ONs, the PLAY TABLES and the PROGRAM CHANGE TABLE
+mpu401-commands	mpu401:command:0xB9	4	ok	1113-1120 say the command is necessary for WANT TO SEND DATA while PLAY is stopped or on inactive tracks
+mpu401-commands	mpu401:command:0xB9	2	over	the cites 1108-1112 and 1121-1122 never carry $B9; it is line 1107 (true around: MPU401-TRM.raw.txt:1107)
+mpu401-commands	mpu401:command:0xB9	3	ok	251-268 send all-notes-off on 0xB0..0xBE, zero the play counters, empty the buffers, and the whole case has no program change table
+mpu401-commands	mpu401:command:0xC2..0xC8	1	ok	1127-1130 select the internal TIMEBASE, one at a time, as the clock pulses the counters use per beat
+mpu401-commands	mpu401:command:0xC2..0xC8	2	ok	1131-1133 give 48, 72, 96, 120, 144, 168 and 192 for $C2 to $C8
+mpu401-commands	mpu401:command:0xC2..0xC8	3	ok	1134-1136 say a TIMEBASE of at least 96 is usually recommended for real time sequencer applications
+mpu401-commands	mpu401:command:0xC2..0xC8	4	ok	the table 1131-1133 is the value the write sets
+mpu401-commands	mpu401:command:0xC2..0xC8	agrees dosbox-x 4	ok	205-225 store 48, 72, 96, 120, 144, 168 and 192 at cases $C2 to $C8
+mpu401-commands	mpu401:command:0xD0..0xD7	1	ok	1142-1146 say the least significant 3 bits of the command number are the track number, 1 to 8
+mpu401-commands	mpu401:command:0xD0..0xD7	2	ok	1138-1141 expect a MIDI VOICE MESSAGE with no leading timing byte and the number of bytes MIDI defines
+mpu401-commands	mpu401:command:0xD0..0xD7	3	ok	1159-1161 require standard MIDI format and allow MIDI RUNNING STATUS for each track
+mpu401-commands	mpu401:command:0xD0..0xD7	4	ok	1162-1163 forbid the commands on ACTIVE TRACKS while the MPU-401 is playing
+mpu401-commands	mpu401:command:0xD0..0xD7	agrees dosbox-x 2	agrees-no	175-181 only set wsd, wsm, wsd_start and the channel; the byte expectation the row describes is mpu401.cpp:374-403, not cited: does only part
+mpu401-commands	mpu401:command:0xDF	1	ok	1174-1183 name $DF WANT TO SEND SYSTEM MESSAGE and the SYSTEM EXCLUSIVE or COMMON message to the MIDI OUT port
+mpu401-commands	mpu401:command:0xDF	2	over	the cites 1180-1185 do not carry $DF; it is line 1174 (true around: MPU401-TRM.raw.txt:1174)
+mpu401-commands	mpu401:command:0xDF	agrees dosbox-x 2	agrees-no	184-188 only set wsm and wsd_start; sending the message and ending it on EOX is mpu401.cpp:404-421, not cited: does only part
+mpu401-commands	mpu401:command:0xE0..0xEF	1	over	1191-1193 say only 'these commands'; $E0 and $EF are at 1194 and 1291 (true around: MPU401-TRM.raw.txt:1194-1291)
+mpu401-commands	mpu401:command:0xE0..0xEF	2	ok	1194-1196 give $E0 SET TEMPO of the internal clock in Beats Per Minute
+mpu401-commands	mpu401:command:0xE0..0xEF	3	ok	1197-1201, 1208 and 1230-1231 give $E1 temporary tempo, $40 as the 1/1 ratio and $E2 for the rate
+mpu401-commands	mpu401:command:0xE0..0xEF	4	ok	1232-1238 read in the capture's column order say $E4 sets MIDI clocks per metronome beep and 24 gives one per 1/4 note
+mpu401-commands	mpu401:command:0xE0..0xEF	5	ok	1238-1246 read in column order say $E6 sets beats per measure from clocks per beep, 1/4 notes and 4 giving four beats
+mpu401-commands	mpu401:command:0xE0..0xEF	6	ok	1247-1252 say $E7 sets internal clocks per CLOCK TO HOST, N being B divided by 4
+mpu401-commands	mpu401:command:0xE0..0xEF	7	over	the cites 1253-1254 say only 'the default value is 240'; the command $E7 is at 1247 (true around: MPU401-TRM.raw.txt:1247)
+mpu401-commands	mpu401:command:0xE0..0xEF	8	ok	1261-1264 set tracks 1-8 to PLAY from bits 0-7 and set a track OFF when its bit is 0
+mpu401-commands	mpu401:command:0xE0..0xEF	9	ok	1282-1285 set the tracks whose play counter values are sent when RECORD ON is sent while playing
+mpu401-commands	mpu401:command:0xE0..0xEF	10	ok	1290-1295 give $EE for channels 1-8 and $EF for 9-16 as bit-mapped on/off bytes
+mpu401-commands	mpu401:command:0xE0..0xEF	11	ok	1192-1193 expect one byte and 1195-1196 show it as the value the command sets
+mpu401-commands	mpu401:command:0xE0..0xEF	12	ok	335-337 clamp the value to 4..250 and 346 stores val>>2 as cth_rate
+mpu401-commands	mpu401:command:0xE0..0xEF	13	ok	339-343 and 348-365 store val in tempo_rel, tmask, cmask and in the low and high half of midi_mask; no byte is transformed
+mpu401-commands	mpu401:command:0xE0..0xEF	14	ok	366-371, the default the $E2, $E4 and $E6 commands reach, zero command_byte and set nothing
+mpu401-commands	mpu401:command:0xFF	1	ok	1320-1333 read in column order say RESET returns the MPU-401 to POWER-UP, clears switches and values to default and resets all buffers
+mpu401-commands	mpu401:command:0xFF	2	ok	1321-1324 and 1329-1333 give $FF RESET and the ACK ($FE) the MPU-401 returns
+mpu401-commands	mpu401:command:0xFF	3	ok	269-278 reset in both modes and return before the ACK in UART mode; 288 queues MSG_MPU_ACK

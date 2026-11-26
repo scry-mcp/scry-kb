@@ -1,0 +1,2 @@
+ppu2c0x rc=0 TOTAL entries 9, items 111, open 0, faults 0
+writer-check rc=0

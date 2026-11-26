@@ -1,0 +1,187 @@
+dictionary	entry	id	verdict	evidence
+vga_s3.json	0x3D5	row 1	ok	2572-2576 word for word: index at 3?4H, data at 3?5H, 3BX/3DX from bit 0 of 3C2H
+vga_s3.json	0x3D5	row 2	ok	2580-2583: the register is also an index to the S3 VGA, System Control and System Extension registers
+vga_s3.json	0x3D5	row 3	ok	2577-2587: a binary value, bits 7-0, indexing the CRTC register to access
+vga_s3.json	0x3D5	row 4	ok	2590-2598: the data port for the CRT controller register indexed by the CRTC address
+vga_s3.json	0x3D5	row 5	ok	2591-2594: Read/Write at 3?5H and the data port for the indexed register
+vga_s3.json	0x3D5	row 101	ok	690-691: svga.write_p3d5/read_p3d5 set to SVGA_S3_WriteCRTC/SVGA_S3_ReadCRTC
+vga_s3.json	0x3D5	agrees dosbox-x 4	ok	403 crtc(line_compare)=(uint8_t)val stores the written byte in the CRTC register the index names
+vga_s3.json	0x3D5	agrees dosbox-x 5	ok	483 return crtc(line_compare) returns the indexed register's byte
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 82-83	ok	the dosboxig.vga_reg_lockout guard and its bare return, structure
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 88	ok	switch(crtc(index)) is the dispatch, structure
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 401-402	ok	case 0x18 label and the engine call VGA_RenderOnDemandUpTo, structure
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 404	wrong	404 stores vga.config.line_compare, a store of chip state owed as a store or a row, not structure; row 4's agrees cites only 403
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 433	ok	the read switch(crtc(index)), structure
+vga_s3.json	0x3D5	closed dosbox-x:src/hardware/vga_crtc.cpp 160	wrong	160 stores vga.config.line_compare, a program-visible write; the why names an outside holder, so a parent closure, and unseen is for a debugger's listing
+vga_s3.json	0x3D5	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 2588-2589	ok	page header/footer of the 86C928 book, layout
+vga_s3.json	0x3C5	row 1	ok	2439-2442: index written to 3C4H, then read or write the data register at 3C5H
+vga_s3.json	0x3C5	row 2	ok	2453-2460: data port for the sequencer register the index names, bits 7-0 its data
+vga_s3.json	0x3C5	row 3	ok	2443-2452: bits 2-0 SEQ ADDRESS, bits 7-3 Reserved =0
+vga_s3.json	0x3C5	row 4	ok	2453-2460: Read/Write at 3C5H, data to the indexed sequencer register
+vga_s3.json	0x3C5	row 101	ok	692-693: svga.write_p3c5/read_p3c5 set to SVGA_S3_WriteSEQ/SVGA_S3_ReadSEQ
+vga_s3.json	0x3C5	unfollowed dosbox-x 4	ok	233-234 call svga.write_p3c5(seq(index),val,iolen), an engine the callee table does not follow; the lines establish nothing more
+vga_s3.json	0x3C5	closed dosbox-x:src/hardware/vga_seq.cpp 142	ok	a bare return, structure
+vga_s3.json	0x3C5	closed dosbox-x:src/hardware/vga_seq.cpp 145	ok	switch(seq(index)) is the dispatch, structure
+vga_s3.json	0x3C5	closed dosbox-x:src/hardware/vga_seq.cpp 235	ok	the else branch head, structure
+vga_s3.json	0x3C5	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 2461	ok	page footer, layout
+vga_s3.json	0x3C0	row 1	ok	3260-3268: the same address writes index and data, an internal AFF selecting
+vga_s3.json	0x3C0	row 2	ok	3269-3287: bits 4-0 ATTRIBUTE ADDRESS, bit 5 ENB PLT, bits 7-6 reserved
+vga_s3.json	0x3C0	row 101	over	694 only shows the null S3 hook; 'the standard VGA attribute controller handles the port' is not in it (true around: src/hardware/vga_attr.cpp:192-215, write_p3c0)
+vga_s3.json	0x3C0	agrees dosbox-x 2	ok	212-215: attr(index)=val&0x1F, and val&0x20 clears attr(disabled) so the palette is enabled
+vga_s3.json	0x3C0	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3288-3289	ok	page header/footer, layout
+vga_s3.json	0x3C1	row 1	ok	3290-3294: R: 3C1H/W: 3C0H, the data port for the indexed attribute register
+vga_s3.json	0x3C1	row 2	ok	3290-3298: R: 3C1H, and bits 7-0 ATTRIBUTE DATA
+vga_s3.json	0x3C1	row 101	over	695 only shows the null S3 read hook; that the standard controller returns the indexed register is not in it (true around: src/hardware/vga_attr.cpp:418-426, read_p3c1)
+vga_s3.json	0x3C1	agrees dosbox-x 2	ok	426 return attr(palette[attr(index)]) returns the byte of the indexed palette register
+vga_s3.json	0x24..0x26	row 1	ok	3021-3025: one description for indices 24H and 26H, read only, the attribute index and its AFF
+vga_s3.json	0x24..0x26	row 2	ok	3025-3031: bits 5-0 the index, bit 6 Reserved =0, bit 7 AFF inverted
+vga_s3.json	0x24..0x26	row 101	ok	436-438 returns (disabled?0:0x20)|(index&0x1F): low five bits, bit 5 when not disabled, bit 7 zero
+vga_s3.json	0x24..0x26	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) is the dispatch, structure
+vga_s3.json	0x30	row 1	ok	3593-3598: read only at index 30H, default 90H, chip ID and revision status
+vga_s3.json	0x30	row 2	ok	3596-3598: the byte is the chip ID and revision status
+vga_s3.json	0x30	row 3	ok	6989-6996: default E1H, and with EH in the upper nibble CR2D-CR2F give the chip ID
+vga_s3.json	0x30	row 101	ok	503-511: 0xe1 for Trio32+, 0xc0 for Vision864+, 0xb0 PCI / 0x90 ISA-EISA for 86C928
+vga_s3.json	0x30	agrees dosbox-x 3	vs	row 3 is an is row and owes no verdict; 504-505 also show only the E1 return, not the CR2D-CR2F half
+vga_s3.json	0x31	row 1	ok	3599-3604: read/write at 31H, default 00H, the named fields
+vga_s3.json	0x31	row 2	ok	3605-3619: bit 0 CPUA BASE, bit 1 SCRN 2.PG, bit 2 VGA 16B
+vga_s3.json	0x31	row 3	ok	3620-3622: bit 3 ENH MAP forces enhanced mapping
+vga_s3.json	0x31	row 4	ok	3623-3626: bits 5-4 STRT-ADR 17,16; CR51 bit 2 is bit 18
+vga_s3.json	0x31	row 5	ok	3627-3634: bit 6 HST OFF, bit 7 EXT BIOS C6000H-C67FFH, PD3 overrides
+vga_s3.json	0x31	row 101	vs	the display-start half is documented: row 4 quotes 3623-3626 'Bits 5-4 STRT-ADR 17,16'; extra is for what no official line speaks of
+vga_s3.json	0x31	agrees dosbox-x 2	ok	47 vga.s3.reg_31=(uint8_t)val stores the byte, bits 0-2 included
+vga_s3.json	0x31	agrees dosbox-x 3	ok	47 stores the byte, bit 3 included; its enhanced-mapping purpose is the document's
+vga_s3.json	0x31	agrees dosbox-x 4	ok	51 writes (val&0x30)<<12 into display_start: bits 16-17 from bits 5-4
+vga_s3.json	0x31	agrees dosbox-x 5	ok	47 stores the byte, bits 6-7 included
+vga_s3.json	0x31	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) is the write dispatch, structure
+vga_s3.json	0x31	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) is the read dispatch, structure
+vga_s3.json	0x31	closed dosbox-x:src/hardware/vga_s3.cpp 514	ok	return vga.s3.reg_31 is the read case's exit, structure
+vga_s3.json	0x35	row 1	ok	3728-3734: index 35H, default 00H, two lock bits and CPU-BASE-ADDRESS bits 3-0
+vga_s3.json	0x35	row 2	ok	3735-3746: bits 3-0 the CPU base in 64K units, bit 4 LOCK VTMG
+vga_s3.json	0x35	row 3	ok	3742-3765: the lock lists of bits 4 and 5, and bits 7-6 Reserved
+vga_s3.json	0x35	row 101	ok	70-77: return unless reg_lock1==0x48, reg_35=val&0xF0, the low nibble to bank_read/bank_write
+vga_s3.json	0x35	row 102	ok	516 returns reg_35|(bank_read&0xF); the register keeps CPU base bits 17-14 in bits 3-0, so the read departs
+vga_s3.json	0x35	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x35	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x35	closed dosbox-x:src/hardware/vga_s3.cpp 193-196	ok	the case 0x51 lines that write bank_read; parent to 0x51, an entry this slice does not write (owed)
+vga_s3.json	0x2D	row 1	ok	6966-6969: read only at 2DH, default SSH, the upper byte of the PCI device ID
+vga_s3.json	0x2D	row 2	ok	6970-6972: CHIP ID HIGH, bits 7-0
+vga_s3.json	0x2D	row 101	vs	a differs that shows no difference: 442-453 return 0x88 for the Trio, whose PCI ID low byte the same file returns as 0x11 at 482, so 0x88 is the upper byte line 6969 asks for
+vga_s3.json	0x2E	row 1	ok	6973-6976: read only at 2EH, default 10H Trio32 / 11H Trio64
+vga_s3.json	0x2E	row 2	ok	6977-6980: CHIP ID LOW, 10H for Trio32 or 11H for Trio64
+vga_s3.json	0x2E	row 101	vs	a differs that shows no difference: 479-483 return 0x10 for Trio32 and 0x11 for Trio64, exactly row 2's values
+vga_s3.json	0x2F	row 1	ok	6983-6985: read only at 2FH, default 'See description'
+vga_s3.json	0x2F	row 2	ok	6986-6988: REVISION LEVEL, bits 7-0
+vga_s3.json	0x2F	row 101	vs	a differs that shows no difference: 496-501 return 0x00 for the Trio and the quoted lines state no revision it departs from; 0x40 is the Trio64V+
+vga_s3.json	0x36..0x37	row 1	ok	3769-3773: 36H and 37H read only, default strapping, sampling PD bus pins 15-0
+vga_s3.json	0x36..0x37	row 2	ok	3774-3781: bits 1-0 system bus, bit 2 VGA ROM data bus width
+vga_s3.json	0x36..0x37	row 3	ok	3782-3790: bit 3 the C6000H-C67FFFH area of C0000H-C7FFFH, bit 4 the MEMCS16 range
+vga_s3.json	0x36..0x37	row 4	ok	3791-3796: bits 7-5 display memory size, 000/010/100/110/111 as said
+vga_s3.json	0x36..0x37	row 5	ok	3797-3807: bit 8 setup select or 86C805, bit 9 Always 1, bit 10 monitor ID extension
+vga_s3.json	0x36..0x37	row 6	ok	3811-3825: bit 11 NOWS/LOCA, bit 12 MEMCS16/DAC LOCA, bits 15-13 monitor type
+vga_s3.json	0x36..0x37	row 101	ok	517-520 return reg_36 and the constant 0x2b; 712-748 build reg_36 from memsize and fast page mode only
+vga_s3.json	0x36..0x37	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3808-3810	ok	page header/footer, layout
+vga_s3.json	0x38	row 1	ok	3826-3830: read/write at 38H, default 00H, 01xx10xx unlocks the S3 set
+vga_s3.json	0x38	row 2	ok	3826-3829: the lock byte stored, 01xx10xx unlocking
+vga_s3.json	0x38	row 101	ok	90 stores the byte; 70 returns unless reg_lock1==0x48, where the document unlocks on any 01xx10xx
+vga_s3.json	0x38	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x38	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x39	row 1	ok	3831-3836: read/write at 39H, default 00H, 101xxxxx unlocks
+vga_s3.json	0x39	row 2	ok	3832-3836: the lock byte stored, 101xxxxx unlocking
+vga_s3.json	0x39	row 101	over	92-94 and 523-524 show the store and the read; 'no check here gates the system control registers on it' needs the whole handler, where reg_lock2 is used only at 93 and 524 (true around: src/hardware/vga_s3.cpp:42-595)
+vga_s3.json	0x39	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x39	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x3A	row 1	ok	3840-3845: read/write at 3B?H index 3AH, default printed DOH, the named fields
+vga_s3.json	0x3A	row 2	ok	3846-3853: bits 1-0 REF-CNT, bit 2 ENB RFC
+vga_s3.json	0x3A	row 3	ok	3854-3863: bit 3 TOP MEM, bit 4 ENH 256, bit 5 HST DFW
+vga_s3.json	0x3A	row 4	ok	3864-3867: bit 6 Reserved =0, bit 7 ENS M16
+vga_s3.json	0x3A	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x3A	agrees dosbox-x 2	ok	96 vga.s3.reg_3a=(uint8_t)val stores the byte, bits 1-2 included
+vga_s3.json	0x3A	agrees dosbox-x 3	ok	96 stores the byte, bits 3-5 included
+vga_s3.json	0x3A	agrees dosbox-x 4	ok	96 stores the byte, bits 6-7 included
+vga_s3.json	0x3A	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x3A	closed dosbox-x:src/hardware/vga_s3.cpp 521-526	ok	the case 0x38/0x39/0x3a returns, exits; 525-526 is this entry's read case, structure
+vga_s3.json	0x3A	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3868-3870	ok	page header/footer, layout
+vga_s3.json	0x40	row 1	ok	3901-3906: read/write at 40H, default A4H, the named fields
+vga_s3.json	0x40	row 2	ok	3907-3913: bit 0 EN-A 8514, bit 1 SIG SEL
+vga_s3.json	0x40	row 3	ok	3914-3919: bit 2 WST CTL, bit 3 EWRT POST
+vga_s3.json	0x40	row 4	ok	3922-3937: bits 5-4 DEC-WAIT, bits 7-6 RD-WAIT
+vga_s3.json	0x40	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x40	agrees dosbox-x 2	ok	99 vga.s3.reg_40=(uint8_t)val stores the byte, bits 0-1 included
+vga_s3.json	0x40	agrees dosbox-x 3	ok	99 stores the byte, bits 2-3 included
+vga_s3.json	0x40	agrees dosbox-x 4	ok	99 stores the byte, bits 4-7 included
+vga_s3.json	0x40	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x40	closed dosbox-x:src/hardware/vga_s3.cpp 527-528	ok	case 0x40 and its return of reg_40, an exit, structure
+vga_s3.json	0x40	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3920-3921	ok	page header/footer, layout
+vga_s3.json	0x41	row 1	ok	3938-3945: read/write at 41H, default 00H, a BIOS flag users should not write
+vga_s3.json	0x41	row 2	ok	3941-3945: BIOS-FLAG-REGISTER-1, bits 7-0
+vga_s3.json	0x41	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x41	agrees dosbox-x 2	ok	102 vga.s3.reg_41=(uint8_t)val stores the byte
+vga_s3.json	0x41	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x41	closed dosbox-x:src/hardware/vga_s3.cpp 529-530	ok	case 0x41 and its return of reg_41, an exit, structure
+vga_s3.json	0x41	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3946-3948	ok	page header/footer, layout
+vga_s3.json	0x42	row 1	ok	3949-3956: read/write at 42H, default 00H, dot clock select, interlaced bit, reserved
+vga_s3.json	0x42	row 2	ok	3957-3980: bits 3-0 DOT-CLaCK-SELECT, effective at clock select 11, with the example table
+vga_s3.json	0x42	row 3	ok	3981-3985: bit 5 INTL MODE, bit 4 and bits 7-6 Reserved
+vga_s3.json	0x42	row 4	ok	3950: Read/Write Address 3?5H, Index 42H
+vga_s3.json	0x42	row 101	ok	531-532 return 0x0d, a constant
+vga_s3.json	0x42	row 102	ok	105-108: when (val^reg_42)&0x20, store and VGA_StartResize
+vga_s3.json	0x42	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x42	agrees dosbox-x 2	ok	106 and 108 store the byte in reg_42, bits 3-0 included
+vga_s3.json	0x42	agrees dosbox-x 3	ok	108 stores the byte, bit 5 included
+vga_s3.json	0x42	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x42	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 3986	ok	page footer, layout
+vga_s3.json	0x43	row 1	ok	3987-3992: read/write at 43H, default 00H, the named fields
+vga_s3.json	0x43	row 2	ok	3993-3999: bit 0 DCK EDG, bit 1 OLD RS2 unless CR55 bits 3-2 are 0,0
+vga_s3.json	0x43	row 3	ok	4000-4005: bit 2 OLD LSW8 unless CR51 bits 5-4 are 0,0, bit 3 64K CLR
+vga_s3.json	0x43	row 4	ok	4006-4012: bit 4 XEN to X148H, bits 6-5 Reserved, bit 7 HCTR X2
+vga_s3.json	0x43	row 101	ok	117-121 reg_43=val&~0x4 and bit 2 into scan_len bit 8; 534 returns reg_43|((scan_len>>6)&0x4)
+vga_s3.json	0x43	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x43	agrees dosbox-x 2	ok	117 stores the byte masked of bit 2, bits 0-1 included
+vga_s3.json	0x43	agrees dosbox-x 4	ok	117 stores the byte, bits 4-7 included
+vga_s3.json	0x43	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x43	closed dosbox-x:src/hardware/vga_s3.cpp 534	ok	the read case's composite return, an exit, structure
+vga_s3.json	0x43	closed dosbox-x:src/hardware/vga_s3.cpp 198-201	ok	the case 0x51 lines that write scan_len; parent to 0x51, an entry this slice does not write (owed)
+vga_s3.json	0x43	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 4013-4015	ok	page header/footer, layout
+vga_s3.json	0x45	row 1	ok	4016-4023: read/write at 45H, default 00H, the named fields
+vga_s3.json	0x45	row 2	ok	4024-4027: bit 0 HWGC ENB in Enhanced mode, bit 1 Reserved
+vga_s3.json	0x45	row 3	ok	4028-4035: bit 2 X2W stack 0-1, bit 3 X3W stack 0-2
+vga_s3.json	0x45	row 4	ok	4036-4042: bit 4 HWGC 1280 right storage, 4 or 8 bits per pixel
+vga_s3.json	0x45	row 5	ok	4043-4048: bit 5 ENB 485, effective only with CR55 bit 5, bits 7-6 Reserved
+vga_s3.json	0x45	row 6	ok	4017: Read/Write Address 3?5H, Index 45H
+vga_s3.json	0x45	row 101	ok	535-538 reset both stack pointers and return curmode|0xa0
+vga_s3.json	0x45	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x45	agrees dosbox-x 2	ok	130 vga.s3.hgc.curmode=(uint8_t)val stores the byte, bit 0 included
+vga_s3.json	0x45	agrees dosbox-x 3	ok	130 stores the byte, bits 2-3 included
+vga_s3.json	0x45	agrees dosbox-x 4	ok	130 stores the byte, bit 4 included
+vga_s3.json	0x45	agrees dosbox-x 5	ok	130 stores the byte, bit 5 included
+vga_s3.json	0x45	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x45	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 4049-4050	ok	page header/footer, layout
+vga_s3.json	0x46..0x47	row 1	ok	4051-4056: CR46/CR47 hold origin X, the high three bits in CR46, the low byte in CR47
+vga_s3.json	0x46..0x47	row 2	ok	4054-4056: bits 10-0 the X coordinate, bits 15-11 Reserved
+vga_s3.json	0x46..0x47	row 101	ok	134-139: val<<8 into originx bits 15-8 and val into bits 7-0, so all eight bits of CR46 and CR47
+vga_s3.json	0x46..0x47	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x48..0x49	row 1	ok	4057-4060: CR48/CR49 hold origin Y, the high three bits in CR48, the low byte in CR49
+vga_s3.json	0x48..0x49	row 2	ok	4061-4063: bits 10-0 the Y coordinate, and the X,Y position registered writing the high byte
+vga_s3.json	0x48..0x49	row 101	ok	140-145: val<<8 into originy bits 15-8 and val into bits 7-0, with no registration on the high-byte write
+vga_s3.json	0x48..0x49	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x4A	row 1	ok	4064-4073: three foreground registers, a CR45 read resets the pointer, each write increments it
+vga_s3.json	0x4A	row 2	ok	4067-4073: one byte at the stack pointer per write, the pointer incremented
+vga_s3.json	0x4A	row 3	ok	4065: Read/Write Address 3?5H, Index 4AH
+vga_s3.json	0x4A	row 101	ok	146-150: past the third entry fstackpos is set to 0 before the store
+vga_s3.json	0x4A	row 102	vs	a differs that shows no difference: 547-548 return the byte at the pointer without advancing, and the document increments on writes only (4071), so nothing departs from row 3
+vga_s3.json	0x4A	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x4A	closed dosbox-x:src/hardware/vga_s3.cpp 146-150	ok	the wrap and the store, beside the extra note 101, structure
+vga_s3.json	0x4A	agrees dosbox-x 2	agrees-no	148 stores at fstackpos; the row's 'and increments it' is 149 fstackpos++, not cited
+vga_s3.json	0x4A	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x4A	closed dosbox-x:src/hardware/vga_s3.cpp 535-538	ok	the CR45 read that resets the pointers, quoted by 0x45's note 101; parent to 0x45
+vga_s3.json	0x4A	closed datasheet:DB02-C_S3_86C928_GUI_Accelerator_Sep92.raw.txt 4074-4076	ok	page header/footer, layout
+vga_s3.json	0x4B	row 1	ok	4077-4085: three background registers, a CR45 read resets the pointer, each write increments it
+vga_s3.json	0x4B	row 2	ok	4080-4085: one byte at the stack pointer per write, the pointer incremented
+vga_s3.json	0x4B	row 3	ok	4078: Read/Write Address 3?5H, Index 4BH
+vga_s3.json	0x4B	row 101	ok	151-155: past the third entry bstackpos is set to 0 before the store
+vga_s3.json	0x4B	row 102	vs	a differs that shows no difference: 549-550 return the byte at the pointer without advancing, and the document increments on writes only (4083), so nothing departs from row 3
+vga_s3.json	0x4B	closed dosbox-x:src/hardware/vga_s3.cpp 44	ok	switch(reg) write dispatch, structure
+vga_s3.json	0x4B	closed dosbox-x:src/hardware/vga_s3.cpp 151-155	ok	the wrap and the store, beside the extra note 101, structure
+vga_s3.json	0x4B	agrees dosbox-x 2	agrees-no	153 stores at bstackpos; the row's 'and increments it' is 154 bstackpos++, not cited
+vga_s3.json	0x4B	closed dosbox-x:src/hardware/vga_s3.cpp 435	ok	switch(reg) read dispatch, structure
+vga_s3.json	0x4B	closed dosbox-x:src/hardware/vga_s3.cpp 535-538	ok	the CR45 read that resets the pointers, quoted by 0x45's note 101; parent to 0x45

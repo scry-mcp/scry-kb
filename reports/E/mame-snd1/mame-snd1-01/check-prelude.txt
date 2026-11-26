@@ -1,0 +1,7 @@
+ay8910-device rc=0 TOTAL entries 1, items 346, open 0, faults 0
+ay8910 rc=0 TOTAL entries 7, items 517, open 0, faults 0
+okim6295-device rc=0 TOTAL entries 1, items 134, open 0, faults 0
+okim6295 rc=0 TOTAL entries 2, items 253, open 0, faults 0
+okim6295-commands rc=1 TOTAL entries 2, items 184, open 2, faults 2
+msm5205-device rc=0 TOTAL entries 1, items 115, open 0, faults 0
+msm5205 rc=0 TOTAL entries 3, items 63, open 0, faults 0

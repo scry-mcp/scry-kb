@@ -1,0 +1,20 @@
+kbc8042	kbc8042:register:0xFF	1	ok	16093-16094 say the system issues Reset to start a program reset and a keyboard internal self-test, which is the sentence
+kbc8042	kbc8042:register:0xFF	2	ok	16095-16100 say ACK, then disabled from the Reset until ACK is accepted by raising the clock and data lines
+kbc8042	kbc8042:register:0xFF	3	ok	16101-16103 say reinitialized, BAT, then defaults to scan-code set 2
+kbc8042	kbc8042:register:0xFF	101	ok	624 queues 0xFA, 627 schedules KEYBOARD_ResetDelay with RESETDELAY 400 (line 45), 280 clears keyb.reset, 581-582 returns while it is set
+kbc8042	kbc8042:register:0xFF	102	over	quotes show 282-283 sending AA and 00 and 3005 scanset=1, but not the timer registration (627) nor that 3005 lies in KEYBOARD_Reset; true around: src/hardware/keyboard.cpp:627, 2983-3005
+kbc8042	kbc8042:register:0xFF	103	ok	451-453 reply FA AA 00; 455 AUX_Reset and 2955-2965 set samplerate 80, reporting false, scale21 false, resolution 1
+kbc8042	kbc8042:register:0xEC	1	ok	494 comment says reset wrap mode and 495 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xEC	2	ok	495 acknowledges with AUX|0xfa, 496 stores keyb.ps2mouse.mode=MM_REMOTE
+kbc8042	kbc8042:register:0xEB	1	ok	498 comment says read data and 499 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xEB	2	over	quotes stop at the guard 211-212; the packet's queueing and button bits (225-235) and that 200-212 lie in KEYBOARD_AUX_Event (188) are unquoted; true around: src/hardware/keyboard.cpp:188, 211-241
+kbc8042	kbc8042:register:0xEA	1	ok	506 comment says set stream mode and 507 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xEA	2	ok	507 acknowledges with AUX|0xfa, 508 stores keyb.ps2mouse.mode=MM_STREAM
+kbc8042	kbc8042:register:0xE9	1	ok	510 comment says status request and 511 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xE9	2	ok	511 acknowledges, 512-514 queue DevStatus, resolution and samplerate; 417-423 read the remote, reporting, scale21 and button bits
+kbc8042	kbc8042:register:0xE8	1	ok	516 comment says set resolution and 517 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xE8	2	ok	517 acknowledges, 518 sets aux_command=ACMD_SET_RESOLUTION linking to 557-562, 560 stores val&3 into resolution
+kbc8042	kbc8042:register:0xE7	1	ok	520 comment says set scaling 2:1 and 521 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xE7	2	ok	521 acknowledges with AUX|0xfa, 522 stores keyb.ps2mouse.scale21=true
+kbc8042	kbc8042:register:0xE6	1	ok	525 comment says set scaling 1:1 and 526 AUX|0xfa shows the auxiliary device's output
+kbc8042	kbc8042:register:0xE6	2	ok	526 acknowledges with AUX|0xfa, 527 stores keyb.ps2mouse.scale21=false

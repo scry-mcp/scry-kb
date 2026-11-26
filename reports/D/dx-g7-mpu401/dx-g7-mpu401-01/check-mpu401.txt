@@ -1,0 +1,9 @@
+mpu401:register:0x330: rows 11, quotes 20, items 43, open 0, owed elsewhere 4, faults 0
+mpu401:register:0x331: rows 9, quotes 15, items 25, open 0, owed elsewhere 0, faults 0
+mpu401:register:0x2A20..0x2A2F: rows 3, quotes 7, items 17, open 0, owed elsewhere 0, faults 0
+mpu401:register:0xC8D2: rows 4, quotes 13, items 6, open 0, owed elsewhere 0, faults 0
+mpu401:register:0xC9D2: rows 4, quotes 9, items 3, open 0, owed elsewhere 0, faults 0
+mpu401:register:0xE0D0: rows 4, quotes 5, items 15, open 0, owed elsewhere 0, faults 0
+mpu401:register:0xE0D2: rows 3, quotes 6, items 2, open 0, owed elsewhere 0, faults 0
+official: official lines 32, owned by an entry 24, closed in the dictionary 8, owned by an entry of another file 0, owned by none 0
+TOTAL entries 7, items 111, open 0, faults 0

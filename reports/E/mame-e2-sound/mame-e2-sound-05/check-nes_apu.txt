@@ -1,0 +1,24 @@
+nes_apu:register:0x4000:write: rows 8, quotes 16, items 3, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4004:write: rows 7, quotes 14, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4001:write: rows 7, quotes 14, items 3, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4005:write: rows 7, quotes 14, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4002:write: rows 3, quotes 6, items 5, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4006:write: rows 3, quotes 6, items 4, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4003:write: rows 4, quotes 11, items 7, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4007:write: rows 4, quotes 11, items 6, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4008:write: rows 5, quotes 15, items 5, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4009:write: rows 3, quotes 10, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400A:write: rows 4, quotes 10, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400B:write: rows 4, quotes 14, items 8, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400C:write: rows 6, quotes 9, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400D:write: rows 3, quotes 10, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400E:write: rows 5, quotes 14, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x400F:write: rows 3, quotes 6, items 5, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4010:write: rows 6, quotes 12, items 6, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4011:write: rows 3, quotes 5, items 3, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4012:write: rows 2, quotes 6, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4013:write: rows 2, quotes 6, items 2, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4015:write: rows 7, quotes 19, items 37, open 0, owed elsewhere 0, faults 0
+nes_apu:register:0x4015:read: rows 5, quotes 14, items 12, open 0, owed elsewhere 1, faults 0
+nes_apu:register:0x4017:write: rows 7, quotes 10, items 14, open 0, owed elsewhere 2, faults 0
+TOTAL entries 23, items 136, open 0, faults 0

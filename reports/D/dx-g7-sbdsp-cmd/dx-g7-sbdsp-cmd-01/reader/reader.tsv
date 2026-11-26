@@ -1,0 +1,160 @@
+sblaster-commands	sblaster:command:0x10	1	ok	SBHWPG.raw.txt 2263-2264 says 10h is 8-bit direct mode single-byte digitized sound output
+sblaster-commands	sblaster:command:0x10	2	ok	2265 gives Output 10h, bData
+sblaster-commands	sblaster:command:0x10	3	ok	2266 says output one byte unsigned digitized sound data to the DSP
+sblaster-commands	sblaster:command:0x10	4	ok	2266-2267 make the application responsible for the sampling rate
+sblaster-commands	sblaster:command:0x10	5	ok	2268-2272 give the send-command, send-byte, wait-and-repeat sequence
+sblaster-commands	sblaster:command:0x10	6	ok	2133-2143 show sc raised to 3 under 40 ms and dac.last_direct_dac=dsp.in.data[0]
+sblaster-commands	sblaster:command:0x10	7	over	(true around: src/hardware/sblaster.cpp 2129) the cited 2106-2117 stop at the 1 kHz cap; the mixer is set by chan->SetFreq at 2129
+sblaster-commands	sblaster:command:0x10	8	ok	2120-2129 program both ESS filter dividers from 22050 and call chan->SetFreq with the estimate
+sblaster-commands	sblaster:command:0x10	9	ok	2101-2103 log once while directdac_warn_speaker_off is set, then clear it (reset at 1480)
+sblaster-commands	sblaster:command:0x10	agrees dosbox-x 2	ok	2143 stores the command's one data byte
+sblaster-commands	sblaster:command:0x10	agrees dosbox-x 3	ok	2136 plays the byte as one uint8_t sample, which is the unsigned byte the row names
+sblaster-commands	sblaster:command:0x14	1	ok	2276-2277 say 14h is 8-bit single-cycle DMA output
+sblaster-commands	sblaster:command:0x14	2	ok	2278-2280 give the two parameter bytes and wLength as samples less 1
+sblaster-commands	sblaster:command:0x14	3	ok	2279 says unsigned sound by single-cycle DMA mode
+sblaster-commands	sblaster:command:0x14	agrees dosbox-x 3	agrees-no	"unsigned" is not in 2167-2168; sign=false and the m8 playback path are at 1362-1371 and 968-977
+sblaster-commands	sblaster:command:0x14	unfollowed dosbox-x 2	ok	2168 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x24	1	ok	2352 says 24h is 8-bit single-cycle DMA input
+sblaster-commands	sblaster:command:0x24	2	ok	2353-2355 give low then high byte and samples less 1
+sblaster-commands	sblaster:command:0x24	3	ok	2354 says unsigned input by single-cycle DMA mode
+sblaster-commands	sblaster:command:0x24	agrees dosbox-x 3	agrees-no	"unsigned" is not in 2150-2151; recording=true only, the sign argument is at 1362-1371
+sblaster-commands	sblaster:command:0x24	unfollowed dosbox-x 2	ok	2151 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x99	1	ok	2563-2564 say 99h is 8-bit high-speed single-cycle DMA input
+sblaster-commands	sblaster:command:0x99	2	ok	2565 gives Output 99h with no parameter
+sblaster-commands	sblaster:command:0x99	agrees dosbox-x 1	ok	2146-2153 set recording=true and prepare 8-bit single-cycle DMA with hispeed true
+sblaster-commands	sblaster:command:0x99	unfollowed dosbox-x 2	ok	2151 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x91	1	ok	2546-2547 title 91h as high-speed single-cycle input, which the row says the guide does
+sblaster-commands	sblaster:command:0x91	2	ok	2548 gives Output 91h
+sblaster-commands	sblaster:command:0x91	3	ok	2549-2550 say interrupt after a block of size set by 48h and exit of high-speed mode
+sblaster-commands	sblaster:command:0x91	4	ok	2161-2168 fall through from 0x91 to 0x14 and clear dma.recording, an output path
+sblaster-commands	sblaster:command:0x91	5	over	(true around: src/hardware/sblaster.cpp 194) 1364 shows data[0..1] used, not that 91h reads no byte and the buffer is stale; the 0x90 row of DSP_cmd_len_sb at 194 shows the zero length
+sblaster-commands	sblaster:command:0x91	6	ok	886-896 raise the IRQ then clear dsp.highspeed when not auto-init
+sblaster-commands	sblaster:command:0x91	unfollowed dosbox-x 2	ok	2168 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x98	1	ok	2555-2556 say 98h is 8-bit high-speed auto-init input
+sblaster-commands	sblaster:command:0x98	2	ok	2557 gives Output 98h
+sblaster-commands	sblaster:command:0x98	agrees dosbox-x 1	ok	2158-2159 set recording=true and prepare 8-bit auto-init DMA with hispeed true
+sblaster-commands	sblaster:command:0x98	unfollowed dosbox-x 2	ok	2159 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x90	1	ok	2532-2533 say 90h is 8-bit high-speed auto-init output
+sblaster-commands	sblaster:command:0x90	2	ok	2534 gives Output 90h
+sblaster-commands	sblaster:command:0x90	3	ok	2535-2536 say an interrupt after every block size set by 48h
+sblaster-commands	sblaster:command:0x90	4	ok	2537 says no other commands accepted in high-speed mode
+sblaster-commands	sblaster:command:0x90	5	ok	2538 says send a DSP reset to terminate
+sblaster-commands	sblaster:command:0x90	6	ok	2539-2541 say the reset terminates high-speed and restores prior parameters
+sblaster-commands	sblaster:command:0x90	7	ok	1805 gates the ignore on type != SBT_16 and no ESS and no Reveal SC400
+sblaster-commands	sblaster:command:0x90	8	ok	1511-1518 set 22050, time_constant 45, last_direct_dac 0x80
+sblaster-commands	sblaster:command:0x90	agrees dosbox-x 1	ok	2174-2175 clear recording and prepare 8-bit auto-init DMA with hispeed true
+sblaster-commands	sblaster:command:0x90	unfollowed dosbox-x 2	ok	2175 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x90	unfollowed dosbox-x 3	ok	2175 is the DMA call and shows nothing of the interrupt per block
+sblaster-commands	sblaster:command:0x2C	1	ok	2359 says 2Ch is 8-bit auto-init DMA input
+sblaster-commands	sblaster:command:0x2C	2	ok	2360 gives Output 2Ch
+sblaster-commands	sblaster:command:0x2C	3	ok	2361 says unsigned input by auto-init DMA mode
+sblaster-commands	sblaster:command:0x2C	agrees dosbox-x 3	agrees-no	"unsigned" is not in 2158-2159; recording=true only, the sign argument is at 1362-1371
+sblaster-commands	sblaster:command:0x2C	unfollowed dosbox-x 2	ok	2159 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x1C	1	ok	2309 says 1Ch is 8-bit auto-init DMA output
+sblaster-commands	sblaster:command:0x1C	2	ok	2310 gives Output 1Ch
+sblaster-commands	sblaster:command:0x1C	3	ok	2311 says unsigned output by auto-init DMA mode
+sblaster-commands	sblaster:command:0x1C	4	ok	2312-2313 say an interrupt after every block of size set by 48h
+sblaster-commands	sblaster:command:0x1C	5	ok	2314-2320 give the two ways to terminate at the end of the current block
+sblaster-commands	sblaster:command:0x1C	agrees dosbox-x 3	agrees-no	"unsigned" is not in 2174-2175; dma.recording=false only, the sign argument is at 1362-1371
+sblaster-commands	sblaster:command:0x1C	unfollowed dosbox-x 2	ok	2175 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x1C	unfollowed dosbox-x 4	ok	2175 is the DMA call and shows nothing of the interrupt per block
+sblaster-commands	sblaster:command:0x1F	1	ok	2327-2328 say 1Fh is 2-bit ADPCM auto-init output with reference byte
+sblaster-commands	sblaster:command:0x1F	2	ok	2329 gives Output 1Fh
+sblaster-commands	sblaster:command:0x1F	3	ok	2330-2331 say 2-bit ADPCM compressed data by auto-init DMA
+sblaster-commands	sblaster:command:0x1F	4	ok	2332-2335 name the 16h no-reference command for a last single-cycle block
+sblaster-commands	sblaster:command:0x1F	agrees dosbox-x 3	ok	2259-2261 set haveref, clear recording, prepare 2-bit auto-init DMA
+sblaster-commands	sblaster:command:0x1F	unfollowed dosbox-x 2	ok	2261 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x17	1	ok	2298-2299 say 17h is 2-bit ADPCM single-cycle output with reference byte
+sblaster-commands	sblaster:command:0x17	2	ok	2300-2303 give the two parameter bytes and bytes to transfer less 1
+sblaster-commands	sblaster:command:0x17	3	ok	2301-2302 say the first block, 2-bit ADPCM, single-cycle DMA
+sblaster-commands	sblaster:command:0x17	4	ok	2304 says subsequent blocks use the no-reference command
+sblaster-commands	sblaster:command:0x17	agrees dosbox-x 3	ok	2264-2268 set haveref and prepare 2-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x17	unfollowed dosbox-x 2	ok	2268 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x74	1	ok	2474-2475 say 74h is 4-bit ADPCM single-cycle output
+sblaster-commands	sblaster:command:0x74	2	ok	2476-2477 give the two parameter bytes and point to 16h
+sblaster-commands	sblaster:command:0x74	3	ok	2474-2477 say 4-bit ADPCM single-cycle output as 16h describes
+sblaster-commands	sblaster:command:0x74	agrees dosbox-x 3	ok	2235-2236 clear recording and prepare 4-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x74	unfollowed dosbox-x 2	ok	2236 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x75	1	ok	2482-2483 say 75h is 4-bit ADPCM single-cycle output with reference byte
+sblaster-commands	sblaster:command:0x75	2	ok	2484-2485 give the two parameter bytes and point to 17h
+sblaster-commands	sblaster:command:0x75	3	ok	2482-2485 say the first block of 4-bit ADPCM by single-cycle DMA
+sblaster-commands	sblaster:command:0x75	agrees dosbox-x 3	ok	2232-2236 set haveref and prepare 4-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x75	unfollowed dosbox-x 2	ok	2236 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x76	1	ok	2490-2491 say 76h is 3-bit ADPCM single-cycle output
+sblaster-commands	sblaster:command:0x76	2	ok	2492-2493 give the two parameter bytes and point to 16h
+sblaster-commands	sblaster:command:0x76	3	ok	2490-2493 say 3-bit ADPCM single-cycle output as 16h describes
+sblaster-commands	sblaster:command:0x76	agrees dosbox-x 3	ok	2242-2243 clear recording and prepare 3-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x76	unfollowed dosbox-x 2	ok	2243 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x77	1	ok	2498-2499 say 77h is 3-bit ADPCM single-cycle output with reference byte
+sblaster-commands	sblaster:command:0x77	2	ok	2500-2501 give the two parameter bytes and point to 17h
+sblaster-commands	sblaster:command:0x77	3	ok	2498-2501 say the first block of 3-bit ADPCM by single-cycle DMA
+sblaster-commands	sblaster:command:0x77	agrees dosbox-x 3	ok	2239-2243 set haveref and prepare 3-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x77	unfollowed dosbox-x 2	ok	2243 is the DMA call and shows nothing of the two wLength bytes
+sblaster-commands	sblaster:command:0x7D	1	ok	2506-2507 say 7Dh is 4-bit ADPCM auto-init output with reference byte
+sblaster-commands	sblaster:command:0x7D	2	ok	2508 gives Output 7Dh
+sblaster-commands	sblaster:command:0x7D	3	ok	2506-2509 say 4-bit ADPCM auto-init with reference, per 1Fh
+sblaster-commands	sblaster:command:0x7D	agrees dosbox-x 3	ok	2247-2249 set haveref and prepare 4-bit auto-init DMA
+sblaster-commands	sblaster:command:0x7D	unfollowed dosbox-x 2	ok	2249 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x7F	1	ok	2515-2516 say 7Fh is 3-bit ADPCM auto-init output with reference byte
+sblaster-commands	sblaster:command:0x7F	2	ok	2517 gives Output 7Fh
+sblaster-commands	sblaster:command:0x7F	3	ok	2515-2518 say 3-bit ADPCM auto-init, per 1Fh
+sblaster-commands	sblaster:command:0x7F	agrees dosbox-x 3	ok	2253-2255 set haveref and prepare 3-bit auto-init DMA
+sblaster-commands	sblaster:command:0x7F	unfollowed dosbox-x 2	ok	2255 is the DMA call and shows nothing of the parameter count
+sblaster-commands	sblaster:command:0x38	1	ok	2430 and 2432 say MIDI output to the port in non-UART mode
+sblaster-commands	sblaster:command:0x38	2	ok	2431 and 2434 give Output 38h then send MIDI data
+sblaster-commands	sblaster:command:0x38	3	ok	2432-2434 give the command-then-data sequence
+sblaster-commands	sblaster:command:0x38	4	ok	2178 sends only inside if (midi == true), so nothing reaches the port when off
+sblaster-commands	sblaster:command:0x38	unfollowed dosbox-x 2	unfollowed-no	2178 itself takes dsp.in.data[0] as the byte passed to MIDI_RawOutByte, which is the row
+sblaster-commands	sblaster:command:0x40	1	ok	2438 names 40h as set digitized sound transfer time constant
+sblaster-commands	sblaster:command:0x40	2	ok	2439 gives Output 40h, bTimeConstant
+sblaster-commands	sblaster:command:0x40	3	ok	2441-2444 give 65536 - 256000000/(channels*rate) and channels 1 or 2
+sblaster-commands	sblaster:command:0x40	4	ok	2445 says only the high byte is sent
+sblaster-commands	sblaster:command:0x40	5	ok	2185 calls ESSUpdateFilterFromSB, whose body at 1614-1621 reads freq and programs the dividers
+sblaster-commands	sblaster:command:0x40	agrees dosbox-x 2	ok	2182 stores the one data byte in timeconst
+sblaster-commands	sblaster:command:0x40	unfollowed dosbox-x 3	unfollowed-no	2181 shows the row's relation inverted, rate = 256000000/(65536-(data[0]<<8)), so it is established by the cited line
+sblaster-commands	sblaster:command:0x41	1	ok	2450 names 41h as set output sampling rate
+sblaster-commands	sblaster:command:0x41	2	ok	2451 gives high byte then low byte
+sblaster-commands	sblaster:command:0x41	3	ok	2452 says 5000 to 45000 Hz inclusive
+sblaster-commands	sblaster:command:0x41	4	ok	2453-2454 say no pre-multiplication for stereo
+sblaster-commands	sblaster:command:0x41	5	over	(true around: src/hardware/sblaster.cpp 1329 and 1394-1397) the cited 1330-1334 show the limit function only; that playback applies it is in DSP_PrepareDMA_Old at 1396
+sblaster-commands	sblaster:command:0x41	6	ok	2197-2199 clear freq_derived_from_tc and mirror freq into sb16_8051_mem[0x13] and [0x14]
+sblaster-commands	sblaster:command:0x41	unfollowed dosbox-x 2	unfollowed-no	2196 itself splits data[0] as high byte and data[1] as low byte, which is the row
+sblaster-commands	sblaster:command:0x42	1	ok	2459 names 42h as set input sampling rate
+sblaster-commands	sblaster:command:0x42	2	ok	2460 gives high byte then low byte
+sblaster-commands	sblaster:command:0x42	3	ok	2197-2199 clear freq_derived_from_tc and mirror freq into the SB16 memory bytes
+sblaster-commands	sblaster:command:0x42	unfollowed dosbox-x 2	unfollowed-no	2196 itself splits data[0] as high byte and data[1] as low byte, which is the row
+sblaster-commands	sblaster:command:0x48	1	ok	2465 names 48h as set DSP block transfer size
+sblaster-commands	sblaster:command:0x48	2	ok	2467-2468 give the interrupt after the block and wBlockSize as bytes less 1
+sblaster-commands	sblaster:command:0x48	3	ok	2466 gives low byte then high byte
+sblaster-commands	sblaster:command:0x48	4	ok	2469 says the command is used with high-speed and auto-init DMA
+sblaster-commands	sblaster:command:0x48	5	ok	2216 tests DSP_DMA_16, 2227-2228 warn on an odd count and halve it
+sblaster-commands	sblaster:command:0x48	agrees dosbox-x 3	ok	2204 builds the size from data[0] then data[1]<<8, plus 1
+sblaster-commands	sblaster:command:0x48	agrees dosbox-x 2	agrees-no	2204 shows only the size half; nothing cited shows the interrupt, which is raised in SB_OnEndOfDMA at 882-896
+sblaster-commands	sblaster:command:0x04	1	ok	1988-1990 store data[0] in ASP_mode under type == SBT_16
+sblaster-commands	sblaster:command:0x04	2	wrong	1995 and 1996 say bits 1 and 0 increment the memory index on write and read, so they do not only gate memory access
+sblaster-commands	sblaster:command:0x04	3	ok	2004-2006 return 0x88 for SBT_2, 0x7b for PRO1/PRO2, 0xff otherwise
+sblaster-commands	sblaster:command:0x04	4	over	(true around: src/hardware/sblaster.cpp 1988-1990) the SB16 guard is at 1988, outside the cited 1990
+sblaster-commands	sblaster:command:0x05	1	ok	2009 is the case with the comment SB16 ASP set codec parameter
+sblaster-commands	sblaster:command:0x05	2	ok	2010-2011 log the command and its two data bytes as unhandled
+sblaster-commands	sblaster:command:0x08	1	ok	2013-2020 return 0x10 for subcommand 03 when enable_asp is set
+sblaster-commands	sblaster:command:0x08	2	ok	2021-2022 return 0xFF when enable_asp is clear
+sblaster-commands	sblaster:command:0x08	3	ok	2024-2030 log the default subcommand and the non-SB16 card as unhandled
+sblaster-commands	sblaster:command:0x08	4	over	(true around: src/hardware/sblaster.cpp 2016-2020) the cited 2015-2016 show only that data[0] is a subcommand and case 0x03; the chip version is the log at 2017 and the return at 2020
+sblaster-commands	sblaster:command:0x0E	1	ok	2033-2035 store data[1] in ASP_regs[data[0]] under SBT_16 and enable_asp
+sblaster-commands	sblaster:command:0x0E	2	ok	2037-2041 take the memory path for 0x83 when (ASP_mode&0x88)==0x88 and reset the index on bit 2
+sblaster-commands	sblaster:command:0x0E	3	ok	2045-2048 write the RAM byte and advance the index when ASP_mode bit 1 is set
+sblaster-commands	sblaster:command:0x0E	4	ok	2050-2052 log not implemented and write nothing else
+sblaster-commands	sblaster:command:0x0E	5	ok	2055-2056 the other registers only log
+sblaster-commands	sblaster:command:0x0E	6	ok	2059-2060 log and ignore when ASP is not enabled
+sblaster-commands	sblaster:command:0x0E	7	ok	2062-2064 log unhandled on a non-SB16
+sblaster-commands	sblaster:command:0x0E	8	ok	2035 takes data[0] as the register and data[1] as the value
+sblaster-commands	sblaster:command:0x0F	1	ok	2067-2070 handle the command on SBT_16 regardless of enable_asp, as the comment at 2068 says
+sblaster-commands	sblaster:command:0x0F	2	ok	2071-2077 read the RAM byte into ASP_regs[0x83] when both mode bits are set
+sblaster-commands	sblaster:command:0x0F	3	ok	2080-2081 advance the index when ASP_mode bit 0 is set
+sblaster-commands	sblaster:command:0x0F	4	ok	2083-2085 put 0x10, the chip version, in ASP_regs[0x83] otherwise
+sblaster-commands	sblaster:command:0x0F	5	ok	2092 queues ASP_regs[data[0]] with DSP_AddData
+sblaster-commands	sblaster:command:0x0F	6	ok	2088-2089 the other register or disabled ASP only logs
+sblaster-commands	sblaster:command:0x0F	7	ok	2093-2094 log unhandled on a non-SB16
+sblaster-commands	sblaster:command:0x0F	8	ok	2089 reads data[0] as the register
+sblaster-commands	sblaster:command:0x15	1	ok	2165-2168 case 0x15 shares the 0x14 body, clearing recording and preparing 8-bit single-cycle DMA
+sblaster-commands	sblaster:command:0x15	2	over	(true around: src/hardware/sblaster.cpp 184 and 1364) the block size is taken from data[0..1] inside DSP_PrepareDMA_Old at 1364; the cited 2165-2168 only call it

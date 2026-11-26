@@ -1,0 +1,739 @@
+int13	ibm-pc:call:0x13/0x00	1	ok	line 1579 title says AH=00h reset
+int13	ibm-pc:call:0x13/0x00	2	ok	1581 DL = drive
+int13	ibm-pc:call:0x13/0x00	3	ok	1581 bit 7 set resets both
+int13	ibm-pc:call:0x13/0x00	4	ok	1582 AH = status
+int13	ibm-pc:call:0x13/0x00	5	ok	1583 CF clear if successful
+int13	ibm-pc:call:0x13/0x00	6	ok	1583 returned AH=00h
+int13	ibm-pc:call:0x13/0x00	7	ok	1584 CF set on error
+int13	ibm-pc:call:0x13/0x00	8	ok	1585 note recalibrate
+int13	ibm-pc:call:0x13/0x00	9	ok	1586-1588 master and slave respond
+int13	ibm-pc:call:0x13/0x00	10	over	line 489 shows switch(reg_ah) but not the case 0x0 label (true around: src/ints/bios_int13.cpp:489-490)
+int13	ibm-pc:call:0x13/0x00	11	ok	509-514: DL>=0x80 IDE reset plus recalibrate if IDE disk, else FLOPPY_INT13_Reset; differs from row 3 shown
+int13	ibm-pc:call:0x13/0x00	12	over	cited 515 and 67 show last_status = NoError / BadCommand, not 0x00 / 0x01 (true around: include/bios_disk.h:77-78); "stores no reg_ah" is a negation no cited line shows (true around: src/ints/bios_int13.cpp:490-518)
+int13	ibm-pc:call:0x13/0x00	13	ok	490-518 whole case body has no reg_ah store; no AH store after the switch (callees IDE/floppy reset not shown to touch AH)
+int13	ibm-pc:call:0x13/0x00	14	over	496-506 and 65-83 show CF set + last_status = BadCommand and the CF-clear exception; numeric 0x01 not in cited lines (true around: include/bios_disk.h:78)
+int13	ibm-pc:call:0x13/0x00	15	over	line 501 alone shows only if(machine!=MCH_PCJR && reg_dl<0x80) reg_ip++; "on those machines" (inactive drive, machine list, floppy 0/1 active) is at 496-500 (true around: src/ints/bios_int13.cpp:496-501)
+int13	ibm-pc:call:0x13/0x00	16	ok	508 is exactly that condition and increment
+int13	ibm-pc:call:0x13/0x00	17	ok	477 CALLBACK_SIF(true) with comment "unconditionally enable the interrupt flag"; extra OK (no official line on IF)
+int13	ibm-pc:call:0x13/0x00	18	ok	480-485 exact
+int13	ibm-pc:call:0x13/0x00	agrees dosbox-x 5	ok	516 CALLBACK_SCF(false) on success path
+int13	ibm-pc:call:0x13/0x00	agrees dosbox-x 2	ok	467 maps reg_dl to drivenum; 510 passes reg_dl to IDE reset
+int13	ibm-pc:call:0x13/0x00	unfollowed dosbox-x 8	ok	512 and 514 go through IDE_BIOS_DiskAccess / FLOPPY_INT13_Reset, engine callees, no cited line shows the seek
+int13	ibm-pc:call:0x13/0x00	unfollowed dosbox-x 9	ok	510 IDE_ResetDiskByBIOS is an engine callee; master/slave response not shown
+int13	ibm-pc:call:0x13/0x01	1	ok	1592 title
+int13	ibm-pc:call:0x13/0x01	2	ok	1594
+int13	ibm-pc:call:0x13/0x01	3	ok	1595
+int13	ibm-pc:call:0x13/0x01	4	ok	1596
+int13	ibm-pc:call:0x13/0x01	5	ok	1597
+int13	ibm-pc:call:0x13/0x01	6	ok	1598-1599
+int13	ibm-pc:call:0x13/0x01	7	ok	489 switch(reg_ah) and 519 case 0x1
+int13	ibm-pc:call:0x13/0x01	8	ok	521-528 read last_status only, no reg_dl in the body
+int13	ibm-pc:call:0x13/0x01	9	ok	519-528 whole case body, no reg_al store
+int13	ibm-pc:call:0x13/0x01	agrees dosbox-x 4	ok	523 CALLBACK_SCF(true) when last_status != NoError
+int13	ibm-pc:call:0x13/0x01	agrees dosbox-x 3	ok	526 CALLBACK_SCF(false) when NoError
+int13	ibm-pc:call:0x13/0x01	agrees dosbox-x 5	ok	522 and 525 store reg_ah
+int13	ibm-pc:call:0x13/0x02	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	17	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	18	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	19	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	20	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	21	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	22	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	23	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	24	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	25	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	26	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	27	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x02	28	ok	489 switch(reg_ah), 529-530 case 0x2 returns INT13_ReadSectors
+int13	ibm-pc:call:0x13/0x02	29	over	364 shows only reg_ah = 0xff (inactive drive is the if at 363, via driveInactive 65-83) and "last_status holds 0x01" needs BadCommand = 0x01 (true around: src/ints/bios_int13.cpp:363-366 and include/bios_disk.h:78)
+int13	ibm-pc:call:0x13/0x02	30	ok	433-447 whole error exit: reg_ah store 444, SCF 445, no reg_al; FLOPPY_INT13_Access and IDE funcs hold no reg_al (read src/hardware/floppy.cpp, ide.cpp)
+int13	ibm-pc:call:0x13/0x02	31	ok	same body 433-447 stores no reg_al, so no burst length
+int13	ibm-pc:call:0x13/0x02	32	ok	395-396 exact
+int13	ibm-pc:call:0x13/0x02	33	ok	409 passes reg_dh uncut to Read_Sector; 393-394 cylinder from reg_ch and reg_cl
+int13	ibm-pc:call:0x13/0x02	34	ok	393-394 hard disk ch|(cl&0xc0)<<2 is ten bits, floppy ch only; 409 DH is the head
+int13	ibm-pc:call:0x13/0x02	35	ok	427-431 loop writes exactly transfer_size bytes per sector with real_writeb, nothing after
+int13	ibm-pc:call:0x13/0x02	36	ok	341-347 exact (status BadCommand and reg_ah 0x01, CF set)
+int13	ibm-pc:call:0x13/0x02	37	over	350-360 do not show "mounted fixed DOS drive with no image": that condition is the if at 341-342 (true around: src/ints/bios_int13.cpp:341-360)
+int13	ibm-pc:call:0x13/0x02	38	over	the size limit 8192 as sector_buffer.size() needs line 370 (std::array of int13_max_sector_size), not cited (true around: src/ints/bios_int13.cpp:369-371)
+int13	ibm-pc:call:0x13/0x02	39	ok	383-390 exact
+int13	ibm-pc:call:0x13/0x02	40	over	"status 0x10" is DataError, whose value is not in cited lines 427-428, 433 (true around: include/bios_disk.h:85)
+int13	ibm-pc:call:0x13/0x02	41	over	"status 0x04" is SectorNotFound, value not in cited lines (true around: include/bios_disk.h:81); "fails" is the exit at 444-446, cited lines 433-437 stop before it (true around: src/ints/bios_int13.cpp:433-446)
+int13	ibm-pc:call:0x13/0x02	42	ok	397 and 141-148 exact
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 3	ok	404 loop to reg_al, Read_Sector, 429-430 copy of each sector
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 4	ok	334-338 AL zero is refused with BadCommand, AH 0x01, CF set; the extra AH and CF are in rows 29 and 10
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 5	ok	393-394 exact
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 7	ok	409 reg_dh handed to Read_Sector as head
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 8	agrees-no	392-393 show only the bit 7 half (is_hard_drive); "DL is the drive number" half is drivenum = GetDosDriveNumber(reg_dl) at 467, not cited (found: src/ints/bios_int13.cpp:467 and the call INT13_ReadSectors(drivenum) at 530)
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 9	ok	398-399 take ES and BX as buffer_segment/buffer_offset used at 430
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 10	ok	six error exits each CALLBACK_SCF(true)
+int13	ibm-pc:call:0x13/0x02	agrees dosbox-x 12	ok	453-455 NoError, reg_ah 0, SCF(false) at the success exit
+int13	ibm-pc:call:0x13/0x02	unfollowed dosbox-x 2	ok	408-413 only the Read_Sector engine call; the sector read itself is not shown
+int13	ibm-pc:call:0x13/0x02	unfollowed dosbox-x 16	ok	408-413 passes first_sector+sector_index to Read_Sector; whether it wraps to the next head is in the engine
+int13	ibm-pc:call:0x13/0x03	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	17	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	18	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	19	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x03	20	ok	489 switch(reg_ah), 531 case 0x3
+int13	ibm-pc:call:0x13/0x03	21	over	534 shows only reg_ah = 0xff; the "missing or inactive drive" condition is the if at 533 (true around: src/ints/bios_int13.cpp:533-534)
+int13	ibm-pc:call:0x13/0x03	22	ok	582-588 whole error exit: reg_ah, SCF(true), no reg_al; FLOPPY_INT13_Access holds no reg_al
+int13	ibm-pc:call:0x13/0x03	23	over	"a zero AL is not refused" is a negation over the whole case, but lines 537-542 and 554-568 are not cited (true around: src/ints/bios_int13.cpp:531-594)
+int13	ibm-pc:call:0x13/0x03	24	ok	557 exact
+int13	ibm-pc:call:0x13/0x03	25	ok	581 reg_dh uncut to Write_Sector as head; 556 cylinder from reg_ch and reg_cl
+int13	ibm-pc:call:0x13/0x03	26	ok	556 hard disk ch|(cl&0xc0)<<2, floppy ch; 581 DH as head
+int13	ibm-pc:call:0x13/0x03	27	over	"exceed 2048 bytes" needs sectbuf[2048] declared at line 461, not cited; 543 shows sizeof(sectbuf) (true around: src/ints/bios_int13.cpp:461)
+int13	ibm-pc:call:0x13/0x03	28	over	"clamped to 2048" needs sectbuf[2048] at line 461, not cited (true around: src/ints/bios_int13.cpp:461)
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 3	ok	567-569 reg_al as IDE write count and as the loop bound
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 5	ok	556 exact
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 7	ok	581 reg_dh handed to Write_Sector as head
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 8	agrees-no	556-557 show only the bit 7 decode; the drive selection from DL is drivenum = GetDosDriveNumber(reg_dl) at 467, not cited (found: src/ints/bios_int13.cpp:467)
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 9	ok	558 bufptr = reg_bx, 570-573 reads ES:bufptr into sectbuf
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 10	ok	533-536, 551-552 and 586-587 are error exits with CALLBACK_SCF(true)
+int13	ibm-pc:call:0x13/0x03	agrees dosbox-x 11	ok	590-593 success exit: reg_ah 0, SCF(false)
+int13	ibm-pc:call:0x13/0x03	unfollowed dosbox-x 2	ok	581 only the Write_Sector engine call; the write itself is not shown
+int13	ibm-pc:call:0x13/0x03	unfollowed dosbox-x 15	ok	581 passes rd_sect + i to Write_Sector; wrap to the next head, if any, is in the engine
+int13	ibm-pc:call:0x13/0x04	1	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	2	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	3	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	4	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	5	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	6	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	7	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	8	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	9	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	10	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	11	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	12	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	13	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	14	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	15	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	16	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	17	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	18	ok	doc row matches its rbil61 lines (row 18 omits the Epson subject of line 1763, closed as version)
+int13	ibm-pc:call:0x13/0x04	19	ok	489 switch(reg_ah), 595 case 0x04
+int13	ibm-pc:call:0x13/0x04	20	over	"access timing" is not in the cited lines, which only call FLOPPY_INT13_Access/INT13_IDEAccessCHS with Verify (true around: src/hardware/floppy.cpp:2739-2832, src/hardware/ide.cpp:2845-2851 where Read and Verify both go to media_access); also "returns AH 0x00 and CF clear whatever the sector holds" skips the 596-604 early exits
+int13	ibm-pc:call:0x13/0x04	21	over	"access timing" and "reads and verifies no sector" are about the callees, not shown by 622-632 (true around: src/hardware/floppy.cpp:2739-2832, src/hardware/ide.cpp:2845-2851)
+int13	ibm-pc:call:0x13/0x04	22	over	623 and 625 do not show "Only a floppy and an IDE disk" (the conditions at 622 and 624) nor "other drives ignore it" (negation needs 622-625 whole) (true around: src/ints/bios_int13.cpp:622-625)
+int13	ibm-pc:call:0x13/0x04	23	ok	623 passes reg_cl whole; 625 passes reg_cl & 63 to the IDE call
+int13	ibm-pc:call:0x13/0x04	24	wrong	"floppy ... use DH, whole, as the head": FLOPPY_INT13_Access begins with "(void)head;" (src/hardware/floppy.cpp:2741) and never reads it, so only the IDE call uses DH; also "other drives ignore it" is a negation not shown by 623 and 625
+int13	ibm-pc:call:0x13/0x04	25	ok	595-632 whole case, no ES or BX read in code (the reads at 608-609 sit inside the comment 607-621)
+int13	ibm-pc:call:0x13/0x04	26	ok	595-632 whole case stores no reg_al (628-629 are comments); callees hold no reg_al store
+int13	ibm-pc:call:0x13/0x04	27	over	623 and 625 pass reg_dh uncut, but "access timing" is not shown, and the floppy call discards head: (void)head at src/hardware/floppy.cpp:2741 (true around for the IDE half: src/ints/bios_int13.cpp:176-181)
+int13	ibm-pc:call:0x13/0x04	28	ok	625 cylinder is reg_ch | (reg_cl & 0xc0) << 2, DH passed as head
+int13	ibm-pc:call:0x13/0x04	29	over	"any other DL is not an active drive" needs the default of the switch (lines 59-60, returning 0x7f) and driveInactive 65-69, not cited (true around: src/ints/bios_int13.cpp:44-69)
+int13	ibm-pc:call:0x13/0x04	agrees dosbox-x 3	ok	596-599 AL zero refused with AH 0x01 and CF set
+int13	ibm-pc:call:0x13/0x04	agrees dosbox-x 9	ok	596-599 CALLBACK_SCF(true) on the AL zero error
+int13	ibm-pc:call:0x13/0x04	agrees dosbox-x 10	ok	626-630 reg_ah 0 then CALLBACK_SCF(false) (627-629 are comments)
+int13	ibm-pc:call:0x13/0x04	agrees dosbox-x 11	ok	597, 602 and 626 store reg_ah
+int13	ibm-pc:call:0x13/0x05	1	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	2	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	3	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	4	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	5	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	6	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	7	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	8	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	9	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	10	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	11	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	12	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	13	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	14	ok	doc row matches its rbil61 lines (rows 12 and 13 leave out the product named in the closed version lines 1781-1782)
+int13	ibm-pc:call:0x13/0x05	15	ok	489 switch(reg_ah), 633 case 0x05
+int13	ibm-pc:call:0x13/0x05	16	over	"No track is formatted" is a negation over the whole case, but only 635 and 641-642 are cited; "charges the access" is the timing in FLOPPY_INT13_Access (true around: src/ints/bios_int13.cpp:633-645, src/hardware/floppy.cpp:2739-2832)
+int13	ibm-pc:call:0x13/0x05	17	ok	633-645 whole case has no reg_al read; 642 passes count 0
+int13	ibm-pc:call:0x13/0x05	18	over	"other drives ignore it" is a negation not shown by 641-642 alone, and "access timing" is the callee (true around: src/ints/bios_int13.cpp:633-645, src/hardware/floppy.cpp:2739-2832)
+int13	ibm-pc:call:0x13/0x05	19	wrong	"a floppy drive uses DH, as the head given to the access timing": FLOPPY_INT13_Access starts with "(void)head;" (src/hardware/floppy.cpp:2741) and never reads it, so no drive uses DH
+int13	ibm-pc:call:0x13/0x05	20	ok	633-645 whole case has no ES or BX read
+int13	ibm-pc:call:0x13/0x05	21	over	637 shows only reg_ah = 0xff; "an inactive drive" is the if at 636 (true around: src/ints/bios_int13.cpp:636-637)
+int13	ibm-pc:call:0x13/0x05	22	ok	633-645 own lines never read INT 1Eh; remark: the callee reads dpt bytes 0,1,2,9,10 at floppy.cpp:2751-2755 but not sectors per track
+int13	ibm-pc:call:0x13/0x05	23	ok	633-645 whole case reads no buffer
+int13	ibm-pc:call:0x13/0x05	agrees dosbox-x 8	ok	636-639 driveInactive, reg_ah 0xff, SCF(true)
+int13	ibm-pc:call:0x13/0x05	agrees dosbox-x 9	ok	643-644 SCF(false), reg_ah 0
+int13	ibm-pc:call:0x13/0x05	agrees dosbox-x 6	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x06	1	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	2	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	3	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	4	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	5	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	6	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	7	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	8	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	9	ok	doc row matches its rbil61 lines (row 1 and 2 leave out the (XT,PORT) tag of the title)
+int13	ibm-pc:call:0x13/0x06	10	ok	489 switch(reg_ah), 646 case 0x06
+int13	ibm-pc:call:0x13/0x06	11	over	"Nothing is formatted and no flag is set ... then returns" is a negation over the whole case but only 648 and 654-655 are cited (true around: src/ints/bios_int13.cpp:646-656)
+int13	ibm-pc:call:0x13/0x06	12	over	650 shows only reg_ah = 0xff; the inactive-drive condition is the if at 649 (true around: src/ints/bios_int13.cpp:649-650)
+int13	ibm-pc:call:0x13/0x06	13	over	"only for an inactive drive" is closed-world over the case and 649 is not cited (true around: src/ints/bios_int13.cpp:646-656)
+int13	ibm-pc:call:0x13/0x06	14	ok	646-656 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x06	15	ok	646-656 whole case has no reg_ch read
+int13	ibm-pc:call:0x13/0x06	16	ok	646-656 whole case has no reg_cl read
+int13	ibm-pc:call:0x13/0x06	17	ok	646-656 whole case has no reg_dh read
+int13	ibm-pc:call:0x13/0x06	18	ok	646-656 whole case has no reg_dh or cylinder read
+int13	ibm-pc:call:0x13/0x06	agrees dosbox-x 7	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x07	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x07	11	ok	489 switch(reg_ah), 657 case 0x07
+int13	ibm-pc:call:0x13/0x07	12	over	negation over the whole case but only 659 and 665-666 are cited (true around: src/ints/bios_int13.cpp:657-667)
+int13	ibm-pc:call:0x13/0x07	13	over	661 shows only reg_ah = 0xff; the inactive-drive condition is the if at 660 (true around: src/ints/bios_int13.cpp:660-661)
+int13	ibm-pc:call:0x13/0x07	14	over	"only for an inactive drive" is closed-world over the case and 660 is not cited (true around: src/ints/bios_int13.cpp:657-667)
+int13	ibm-pc:call:0x13/0x07	15	ok	657-667 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x07	16	ok	657-667 whole case has no ES or BX read
+int13	ibm-pc:call:0x13/0x07	17	ok	657-667 whole case has no reg_ch read
+int13	ibm-pc:call:0x13/0x07	18	ok	657-667 whole case has no reg_cl read
+int13	ibm-pc:call:0x13/0x07	19	ok	657-667 whole case has no reg_dh read
+int13	ibm-pc:call:0x13/0x07	20	ok	657-667 whole case has no reg_dh or cylinder read
+int13	ibm-pc:call:0x13/0x07	agrees dosbox-x 8	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x08	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	17	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	18	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	19	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	20	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	21	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	22	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	23	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	24	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	25	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	26	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	27	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	28	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	29	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	30	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x08	31	ok	489 switch(reg_ah), 668 case 0x08
+int13	ibm-pc:call:0x13/0x08	32	over	"A missing drive" is the if driveInactive at 669, not cited, and "AH 0x07" needs DriveParamFailed = 0x07 (true around: src/ints/bios_int13.cpp:669-670, include/bios_disk.h:84)
+int13	ibm-pc:call:0x13/0x08	33	over	[every] over active drives and "hard disks too": 698 alone shows the store; the inactive early exit and the absence of any branch on DL bit 7 before it are at 669-698 (true around: src/ints/bios_int13.cpp:669-698)
+int13	ibm-pc:call:0x13/0x08	34	ok	715-718 exact
+int13	ibm-pc:call:0x13/0x08	35	ok	715-718 hard disk (tmpcyl>>2)&0xc0, floppy tmpsect&0xff only
+int13	ibm-pc:call:0x13/0x08	36	ok	721-726 hard disk images 2.., 743-745 floppy images 0 and 1 (else of 721, structure line 727)
+int13	ibm-pc:call:0x13/0x08	37	over	"not limited to two" needs the bound of the loop at 724, MAX_DISK_IMAGES, which is not cited (true around: include/bios_disk.h:440)
+int13	ibm-pc:call:0x13/0x08	38	over	"no fixed disk parameter table is read" is a negation over the case and only 701-712 are cited (true around: src/ints/bios_int13.cpp:668-747)
+int13	ibm-pc:call:0x13/0x08	39	over	"reported as 0" is not in 701 and 703: the else-decrements are 702 and 704 and the stores of CH and DH are 714 and 719 (true around: src/ints/bios_int13.cpp:701-719)
+int13	ibm-pc:call:0x13/0x08	40	over	720 shows only the store of NoError; "0x00" is include/bios_disk.h:77 and "a later AH=0x01 returns" is the case at 519-528 (true around: src/ints/bios_int13.cpp:519-528, 720)
+int13	ibm-pc:call:0x13/0x08	41	over	47-58 and 467 show the mapping, not "any other DL is not an active drive": default 59-60 and driveInactive 65-69 (true around: src/ints/bios_int13.cpp:44-69)
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 5	agrees-no	692-693 store DriveParamFailed into reg_ah; the 07h value is include/bios_disk.h:84, not cited (found: include/bios_disk.h:84)
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 4	ok	694-695 SCF(true) on the error exit
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 6	ok	747 SCF(false) at the success exit
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 7	ok	697 reg_ax = 0x00 clears AH
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 8	ok	697 reg_ax = 0x00 clears AL
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 10	agrees-no	714 stores the low eight bits of tmpcyl; that tmpcyl is the maximum cylinder (count less one) is line 702 (found: src/ints/bios_int13.cpp:701-714)
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 13	agrees-no	719 stores tmpheads; that it is the maximum head (count less one) is line 704 (found: src/ints/bios_int13.cpp:703-704, 719)
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 14	ok	721-726 and 743-745 store the image counts into reg_dl
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 15	agrees-no	734-737 show the floppy half (reg_di and ES set from floppyparm0); "floppies only" needs the hard disk branch that leaves ES:DI alone, 721-726 (found: src/ints/bios_int13.cpp:721-726)
+int13	ibm-pc:call:0x13/0x08	agrees dosbox-x 22	ok	706-712 subtract Get_Reserved_Cylinders from the maximum cylinder
+int13	ibm-pc:call:0x13/0x08	unfollowed dosbox-x 28	ok	698 GetBiosType is an engine callee; the 360K..1.44M values are not shown
+int13	ibm-pc:call:0x13/0x08	unfollowed dosbox-x 29	ok	698 same callee, 05h value not shown
+int13	ibm-pc:call:0x13/0x08	unfollowed dosbox-x 30	ok	698 same callee, 06h and 10h values not shown
+int13	ibm-pc:call:0x13/0x0C	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x0C	11	ok	489 switch(reg_ah), 749 case 0x0C
+int13	ibm-pc:call:0x13/0x0C	12	over	"The sector in CL is not read" is a negation over the case; 758 shows only the literal 1 and reg_cl & 0xc0 (true around: src/ints/bios_int13.cpp:749-762)
+int13	ibm-pc:call:0x13/0x0C	13	ok	750-755 exit with reg_ah 0x01 and no AH store for an inactive hard disk; 760 reg_ah 0x00
+int13	ibm-pc:call:0x13/0x0C	14	vs	"only an IDE hard disk gets a seek, any other active drive succeeds" departs from official row 2 (the call seeks the hard disk) with a faked success, so it is differs row 2, and "a DL below 0x80 fails" speaks of row 7 (DL is hard disk 80h or 81h)
+int13	ibm-pc:call:0x13/0x0C	15	over	47-58 show the mapping; "any other DL is not an active drive" needs 59-60 and 65-69, and "accepted" is the test at 750 (true around: src/ints/bios_int13.cpp:44-69, 750)
+int13	ibm-pc:call:0x13/0x0C	agrees dosbox-x 3	ok	758 passes reg_ch as the low eight bits of the cylinder
+int13	ibm-pc:call:0x13/0x0C	agrees dosbox-x 5	ok	758 passes (reg_cl & 0xc0) << 2 as the high cylinder bits
+int13	ibm-pc:call:0x13/0x0C	agrees dosbox-x 6	ok	758 passes reg_dh as the head
+int13	ibm-pc:call:0x13/0x0C	agrees dosbox-x 8	ok	753-755 SCF(true) and return on the error exit
+int13	ibm-pc:call:0x13/0x0C	agrees dosbox-x 9	ok	759-761 SCF(false) at the success exit
+int13	ibm-pc:call:0x13/0x0C	unfollowed dosbox-x 2	ok	758 IDE seek via INT13_IDEAccessCHS, an engine callee
+int13	ibm-pc:call:0x13/0x11	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x11	7	ok	489 switch(reg_ah), 763 case 0x11
+int13	ibm-pc:call:0x13/0x11	8	vs	sentence is right but a fixed answer (AH 0x00, CF clear for any drive, including one that is not there) is observable in place of row 3's CF set on error, so it is differs row 3, not absent
+int13	ibm-pc:call:0x13/0x11	9	vs	"Only an IDE hard disk is recalibrated; any other DL succeeds" departs from official row 6 (the call seeks the drive to cylinder 0) and row 3 (CF set on error) with a faked success: differs, not extra
+int13	ibm-pc:call:0x13/0x11	10	over	47-58 show the mapping only; "accepted" and "any other DL is not an active drive" need the default 59-60 and driveInactive 65-69, and this case never calls driveInactive (true around: src/ints/bios_int13.cpp:44-69, 764-768)
+int13	ibm-pc:call:0x13/0x11	agrees dosbox-x 4	ok	767 SCF(false)
+int13	ibm-pc:call:0x13/0x11	agrees dosbox-x 5	ok	766 reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x11	unfollowed dosbox-x 6	ok	764-765 IDE_BIOS_DiskAccess with Recalibrate is an engine callee; the seek to cylinder 0 is not shown
+int13	ibm-pc:call:0x13/0x15	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x15	13	ok	489 switch(reg_ah), 769 case 0x15
+int13	ibm-pc:call:0x13/0x15	14	over	"AH 0x07" needs DriveParamFailed = 0x07 (include/bios_disk.h:84); "when an image is mounted / none is" are the tests at 772 and 796-797, not cited (true around: src/ints/bios_int13.cpp:772-814, include/bios_disk.h:84)
+int13	ibm-pc:call:0x13/0x15	15	over	"with images mounted" and "with none" are the tests at 772 and 796-798, not cited, and a hard disk vs floppy in the no-image branch is the if at 798 (true around: src/ints/bios_int13.cpp:772-808)
+int13	ibm-pc:call:0x13/0x15	16	over	47-58 show the mapping, not "any other DL is not an active drive": default 59-60 and driveInactive 65-69 (true around: src/ints/bios_int13.cpp:44-69)
+int13	ibm-pc:call:0x13/0x15	agrees dosbox-x 4	ok	795 and 809 SCF(false) on both success exits
+int13	ibm-pc:call:0x13/0x15	agrees dosbox-x 5	ok	787-790 and 799-800 store the type code into reg_ah
+int13	ibm-pc:call:0x13/0x15	agrees dosbox-x 7	ok	788 and 800 store 2 or 1 by int13_disk_change_detect_enable (and BiosType >= 2 at 788)
+int13	ibm-pc:call:0x13/0x15	agrees dosbox-x 9	ok	774-777 DriveParamFailed into AH, SCF(true)
+int13	ibm-pc:call:0x13/0x15	agrees dosbox-x 10	ok	811-813 store 0xff in AH and SCF(true) on the unavailable drive
+int13	ibm-pc:call:0x13/0x16	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x16	11	ok	489 switch(reg_ah), 817 case 0x16
+int13	ibm-pc:call:0x13/0x16	12	over	"maps to no drive" needs the default 59-60 and driveInactive 65-69, and "AH 0x80" needs Timeout = 0x80 (true around: src/ints/bios_int13.cpp:44-69, include/bios_disk.h:89)
+int13	ibm-pc:call:0x13/0x16	13	over	"AH 0x00" is last_status = NoError at 833-834 (value at include/bios_disk.h:77) and "no change flagged" is the if at 826 not cited (true around: src/ints/bios_int13.cpp:825-836, include/bios_disk.h:77)
+int13	ibm-pc:call:0x13/0x16	14	over	"AH 0x06" is DiskChanged at 828 and 839, value at include/bios_disk.h:83, not cited (true around: include/bios_disk.h:83)
+int13	ibm-pc:call:0x13/0x16	agrees dosbox-x 5	ok	828-830 DiskChanged into AH, SCF(true) when the change flag was set
+int13	ibm-pc:call:0x13/0x16	agrees dosbox-x 7	agrees-no	821-823 store Timeout into AH; the 80h value is include/bios_disk.h:89 and "not ready or not present" is the driveInactive test at 820 (found: src/ints/bios_int13.cpp:820, include/bios_disk.h:89)
+int13	ibm-pc:call:0x13/0x16	agrees dosbox-x 9	ok	827 clears imageDiskChange after reporting it
+int13	ibm-pc:call:0x13/0x17	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x17	10	ok	489 switch(reg_ah), 849 case 0x17
+int13	ibm-pc:call:0x13/0x17	11	over	"makes the next sector read fail": 427 and 433-437 show the killRead test and its clearing, the failing exit is 444-446 (true around: src/ints/bios_int13.cpp:433-446)
+int13	ibm-pc:call:0x13/0x17	12	ok	849-854 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x17	13	ok	849-854 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x17	14	ok	849-854 own lines have no reg_dl read (the preamble reads it at 466-467)
+int13	ibm-pc:call:0x13/0x17	15	vs	a fixed answer (AH 0x00, CF clear) is observable in place of row 6's CF set on error: differs row 6, not absent
+int13	ibm-pc:call:0x13/0x17	agrees dosbox-x 7	ok	853 SCF(false)
+int13	ibm-pc:call:0x13/0x17	agrees dosbox-x 8	ok	852 reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x41	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x41	17	ok	489 switch(reg_ah), 855 case 0x41
+int13	ibm-pc:call:0x13/0x41	18	over	[only] closed-world over DL: 47-58 do not show the switch default (lines 59-60, 0x7f); "needs an active image" is 856 driveInactive (true around: src/ints/bios_int13.cpp:44-69, 856)
+int13	ibm-pc:call:0x13/0x41	19	ok	864-866 whole refusal branch stores no reg_ah; 480-485 disabled extensions return AH 0xFF and CF set
+int13	ibm-pc:call:0x13/0x41	20	vs	the CF-set half agrees with row 4 (CF set when extensions are not supported); only the AH 0xFF half differs, and that is row 5 (already row 19), so this differs shows no difference from row 4
+int13	ibm-pc:call:0x13/0x41	21	ok	855-866 whole case, only CX store is reg_cx=0x1 at 860
+int13	ibm-pc:call:0x13/0x41	22	ok	855-866 whole case, only CX store is reg_cx=0x1 at 860
+int13	ibm-pc:call:0x13/0x41	23	ok	855-866 whole case, only AH store is reg_ah=0x1 at 858
+int13	ibm-pc:call:0x13/0x41	24	ok	855-866 whole case has no reg_dh store
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 2	ok	856 tests reg_bx == 0x55aa for the success branch 857-862
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 6	ok	861 SCF(false)
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 7	ok	859 reg_bx=0xaa55
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 8	ok	858 reg_ah=0x1 with comment 1.x
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 11	ok	860 stores reg_cx
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 13	ok	860 reg_cx=0x1 sets bit 0 with comment AH=42h-44h,47h,48h
+int13	ibm-pc:call:0x13/0x41	agrees dosbox-x 16	ok	860 reg_cx=0x1 leaves bits 3-15 zero
+int13	ibm-pc:call:0x13/0x42	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x42	16	ok	489 switch(reg_ah), 867-868 case 0x42 returns INT13_ExtendedReadSectors
+int13	ibm-pc:call:0x13/0x42	17	over	273 shows only reg_ah = last_status; "0x80 for oversize sectors" needs 268-272 (condition and Timeout = 0x80 at include/bios_disk.h:89); "refused packet" is 238-240 and "inactive drive" is 260 (true around: src/ints/bios_int13.cpp:238-275)
+int13	ibm-pc:call:0x13/0x42	18	over	"On error" is the test at 303, and "data was copied despite a data error" is data_transferred at 294-295, none cited (true around: src/ints/bios_int13.cpp:294-308)
+int13	ibm-pc:call:0x13/0x42	19	ok	107-112 refuse any size other than 0x10 or reserved other than 0 with a warning and return false; 238-244 turn it into AH 0x01 and CF set
+int13	ibm-pc:call:0x13/0x42	20	over	"no maximum applied" is a negation that no cited line shows (true around: src/ints/bios_int13.cpp:232-330)
+int13	ibm-pc:call:0x13/0x42	21	over	114-118 return false; the "fails with AH 0x01" is 238-244, not cited (true around: src/ints/bios_int13.cpp:238-244)
+int13	ibm-pc:call:0x13/0x42	22	over	105-112 return false; the "refused with AH 0x01" is 238-244, not cited (true around: src/ints/bios_int13.cpp:238-244)
+int13	ibm-pc:call:0x13/0x42	23	ok	246-248 exact
+int13	ibm-pc:call:0x13/0x42	24	over	"With a valid packet" is the test at 238-239, not cited (true around: src/ints/bios_int13.cpp:238-257)
+int13	ibm-pc:call:0x13/0x42	25	over	the 8192 bound as sector_buffer.size() needs line 267 (std::array of int13_max_sector_size), not cited; the oversize test at 268 shows sector_buffer.size() (true around: src/ints/bios_int13.cpp:266-268)
+int13	ibm-pc:call:0x13/0x42	26	over	"status 0x04" is SectorNotFound (value at include/bios_disk.h:81), and "fails" is the exit at 316-319 (true around: src/ints/bios_int13.cpp:303-319)
+int13	ibm-pc:call:0x13/0x42	27	over	"status 0x10" is DataError (value at include/bios_disk.h:85) and "before the read fails" is the exit at 303-319 (true around: src/ints/bios_int13.cpp:294-319)
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 3	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 4	ok	235-236 ds:si, 98-103 packet fields read from it, 120 return true
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 5	ok	328-329 SCF(false), return
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 6	ok	326-327 NoError and reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x42	unfollowed dosbox-x 2	ok	284-285 Read_AbsoluteSector is an engine callee; the read itself is not shown
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 7	ok	242, 262-263, 274, 318-319 SCF(true) on the error exits
+int13	ibm-pc:call:0x13/0x42	agrees dosbox-x 12	agrees-no	101-102 read the buffer words but "offset 04h" needs 98-100 (size, reserved, count) and the start of the copy offset is buffer_offset = packet.buffer_offset at 281 (found: src/ints/bios_int13.cpp:98-102, 281)
+int13	ibm-pc:call:0x13/0x43	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x43	15	ok	489 switch(reg_ah), 869 case 0x43
+int13	ibm-pc:call:0x13/0x43	16	ok	869-913 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x43	17	ok	869-913 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x43	18	ok	869-913 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x43	19	ok	869-913 whole case has no reg_al read
+int13	ibm-pc:call:0x13/0x43	20	ok	869-913 whole case has no reg_al read; the write at 899 and the success exit 910-911
+int13	ibm-pc:call:0x13/0x43	21	over	871, 879 and 903 are bare stores; "inactive drive" is the test at 870 and "refused packet or zero count" is 877-878, not cited (true around: src/ints/bios_int13.cpp:870-880)
+int13	ibm-pc:call:0x13/0x43	22	ok	900-906 whole write-error exit: AH, SCF(true), no store to the packet (the packet is a local struct)
+int13	ibm-pc:call:0x13/0x43	agrees dosbox-x 8	ok	877 passes SegValue(ds) and reg_si to ReadDiskAddressPacket
+int13	ibm-pc:call:0x13/0x43	agrees dosbox-x 9	ok	911 SCF(false)
+int13	ibm-pc:call:0x13/0x43	agrees dosbox-x 10	ok	910 reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x43	agrees dosbox-x 11	ok	872-873, 880-881 and 904-905 SCF(true) on the error exits
+int13	ibm-pc:call:0x13/0x43	agrees dosbox-x 7	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x43	unfollowed dosbox-x 2	ok	899 Write_AbsoluteSector is an engine callee; the write itself is not shown
+int13	ibm-pc:call:0x13/0x44	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x44	10	ok	489 switch(reg_ah), 914 case 0x44
+int13	ibm-pc:call:0x13/0x44	11	over	"Nothing is verified" is a negation over the case and "charged the access time" is the comment at 920 and the callee; only 921-927 are cited (true around: src/ints/bios_int13.cpp:914-928)
+int13	ibm-pc:call:0x13/0x44	12	over	"only for an IDE hard disk, and then only to charge the access time" is a closed-world claim over the whole case, 914-920 and 926-928 not cited (true around: src/ints/bios_int13.cpp:914-928)
+int13	ibm-pc:call:0x13/0x44	13	over	916 is a bare store; "an inactive drive" is the test at 915 (true around: src/ints/bios_int13.cpp:915-916)
+int13	ibm-pc:call:0x13/0x44	14	ok	914-928 whole case writes no guest packet (packet is a local struct)
+int13	ibm-pc:call:0x13/0x44	agrees dosbox-x 5	ok	927 SCF(false)
+int13	ibm-pc:call:0x13/0x44	agrees dosbox-x 6	ok	926 reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x44	agrees dosbox-x 7	ok	917-918 SCF(true) and return
+int13	ibm-pc:call:0x13/0x44	agrees dosbox-x 3	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x47	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x47	10	ok	489 switch(reg_ah), 929 case 0x47
+int13	ibm-pc:call:0x13/0x47	11	over	931 and 937 are bare stores; "inactive drive" is the test at 930 and "refused packet" is 936 (true around: src/ints/bios_int13.cpp:930-937)
+int13	ibm-pc:call:0x13/0x47	12	vs	"only an IDE hard disk gets a seek; any other active drive succeeds" departs from official rows 2 and 9 (the call seeks to the packet's block) with a faked success: differs row 2, not extra
+int13	ibm-pc:call:0x13/0x47	agrees dosbox-x 4	ok	936 hands SegValue(ds) and reg_si to ReadDiskAddressPacket
+int13	ibm-pc:call:0x13/0x47	agrees dosbox-x 5	ok	945 SCF(false)
+int13	ibm-pc:call:0x13/0x47	agrees dosbox-x 6	ok	943-944 NoError and reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x47	agrees dosbox-x 7	ok	932-933 and 938-939 SCF(true) and return
+int13	ibm-pc:call:0x13/0x47	agrees dosbox-x 3	ok	467 drivenum from reg_dl
+int13	ibm-pc:call:0x13/0x47	unfollowed dosbox-x 2	ok	941-942 IDE seek through IDE_BIOS_DiskAccess, an engine callee
+int13	ibm-pc:call:0x13/0x47	unfollowed dosbox-x 9	ok	941-942 same engine callee; whether it returns before the seek completes is not shown
+int13	ibm-pc:call:0x13/0x48	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	17	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	18	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	19	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	20	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	21	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	22	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	23	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	24	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	25	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	26	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	27	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	28	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	29	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	30	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	31	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	32	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	33	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	34	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x48	35	ok	489 switch(reg_ah), 948 case 0x48
+int13	ibm-pc:call:0x13/0x48	36	over	[only] closed-world over DL: 47-58 do not show the switch default (lines 59-60, 0x7f); "needs an active image" is 951 (true around: src/ints/bios_int13.cpp:44-69)
+int13	ibm-pc:call:0x13/0x48	37	over	952 and 961 are bare stores; "inactive drive" is the test at 951 and "buffer size below 0x1A" is 960 (true around: src/ints/bios_int13.cpp:951-961)
+int13	ibm-pc:call:0x13/0x48	38	wrong	"A size of 30 or less gets 0x1A": a size below 0x1A fails at 960-963 (if (bufsz < 0x1A) { reg_ah = 0xff; CALLBACK_SCF(true); return }) and gets nothing; only 0x1A to 0x1E gets 0x1A
+int13	ibm-pc:call:0x13/0x48	39	ok	959-966 exact (below 0x1A fails; above 0x1E becomes 0x1E; 0x1A to 0x1E becomes 0x1A)
+int13	ibm-pc:call:0x13/0x48	40	ok	978-979 low dword capped at 0x0FFFFFFF unless int13_enable_48bitLBA, high dword stored only with it
+int13	ibm-pc:call:0x13/0x48	41	ok	980 stores the literal 512 at offset 0x18
+int13	ibm-pc:call:0x13/0x48	42	ok	948-986 whole case, stores reach offsets 0x00 to 0x1D only, none at 0x1E
+int13	ibm-pc:call:0x13/0x48	43	ok	948-986 whole case, no store from offset 0x1E
+int13	ibm-pc:call:0x13/0x48	44	ok	948-986 whole case, no store from offset 0x1E
+int13	ibm-pc:call:0x13/0x48	45	ok	948-986 whole case, no store from offset 0x1E
+int13	ibm-pc:call:0x13/0x48	46	ok	948-986 whole case, no store from offset 0x1E
+int13	ibm-pc:call:0x13/0x48	47	ok	948-986 whole case, no store from offset 0x1E
+int13	ibm-pc:call:0x13/0x48	48	ok	948-986 whole case, the only store at offset 0x02 is 0x0003
+int13	ibm-pc:call:0x13/0x48	49	ok	948-986 whole case, the only store at offset 0x02 is 0x0003
+int13	ibm-pc:call:0x13/0x48	50	ok	948-986 whole case, the only store at offset 0x02 is 0x0003
+int13	ibm-pc:call:0x13/0x48	51	ok	948-986 whole case, the only store at offset 0x02 is 0x0003
+int13	ibm-pc:call:0x13/0x48	52	ok	948-986 whole case, the only store at offset 0x02 is 0x0003
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 3	ok	957-958 take ds and reg_si as the buffer used by the stores at 973-982
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 4	ok	985 SCF(false)
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 5	ok	984 reg_ah = 0x00
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 6	ok	973-982 stores fill the buffer
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 7	ok	953-954 and 962-963 SCF(true) and return
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 11	ok	973 stores bufsz at offset 0x00
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 12	ok	974 stores the flags word at offset 0x02
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 26	ok	974 0x0003 has bit 0 set, comment DMA boundary errors handled
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 27	ok	974 0x0003 has bit 1 set, comment C/H/S valid
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 33	ok	974 0x0003 has bits 15-7 clear
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 13	agrees-no	975 stores tmpcyl at offset 4 but "physical cylinders" is whatever IDE_GetPhysGeometry or Get_Geometry return, engine callees not followed at 969-970 (those calls belong in an unfollowed closure)
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 14	agrees-no	976 stores tmpheads at offset 8 with no line showing that it is the physical head count (it comes from the geometry calls at 969-970)
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 15	agrees-no	977 stores tmpsect at offset 0x0C with no line showing that it is the physical sectors per track (it comes from the geometry calls at 969-970)
+int13	ibm-pc:call:0x13/0x48	agrees dosbox-x 18	ok	981-982 store 0xFFFFFFFF at offset 0x1A when bufsz >= 0x1E, comment no EDD information
+int13	ibm-pc:call:0x13/0x4B	1	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	2	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	3	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	4	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	5	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	6	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	7	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	8	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	9	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	10	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	11	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	12	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	13	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	14	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	15	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	16	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	17	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	18	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	19	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	20	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	21	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	22	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	23	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	24	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	25	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	26	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	27	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	28	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	29	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	30	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	31	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	32	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	33	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	34	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	35	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	36	ok	doc row matches its rbil61 lines
+int13	ibm-pc:call:0x13/0x4B	37	ok	489 switch(reg_ah), 987 case 0x4B
+int13	ibm-pc:call:0x13/0x4B	38	ok	987-1025 whole case: AL <= 1 fills the packet and returns, nothing ends an emulation
+int13	ibm-pc:call:0x13/0x4B	39	over	"it fills the packet" and "terminating nothing" are the body 991-1009 and a negation over the case; only 990 and 1010-1012 are cited (true around: src/ints/bios_int13.cpp:987-1025)
+int13	ibm-pc:call:0x13/0x4B	40	ok	989 test of reg_dl == 0x7F or the no-emulation number; 1020-1023 else exit AH 0xff and CF set
+int13	ibm-pc:call:0x13/0x4B	41	ok	989 and 1020-1023, same lines and sentence as row 40
+int13	ibm-pc:call:0x13/0x4B	42	over	"Only AH is stored" is a closed-world claim over the whole case (no reg_al store) and the success and failure conditions are 989-990, none cited (true around: src/ints/bios_int13.cpp:987-1025)
+int13	ibm-pc:call:0x13/0x4B	43	over	same as row 42 (true around: src/ints/bios_int13.cpp:987-1025)
+int13	ibm-pc:call:0x13/0x4B	44	ok	1003 phys_writed(p + 0x04,0)
+int13	ibm-pc:call:0x13/0x4B	45	ok	1004 phys_writew(p + 0x0A,0)
+int13	ibm-pc:call:0x13/0x4B	46	ok	987-1025 whole case: offset 0x08 gets IDE_Interface & 1 at 997 or 0 at 1001, no other store there
+int13	ibm-pc:call:0x13/0x4B	47	ok	987-1025 whole case: offset 0x01 stored once at 993 as 0 plus 0x40
+int13	ibm-pc:call:0x13/0x4B	48	ok	993 stores at most 0x40, so bit 7 is never set
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 5	ok	991 p from SegValue(ds) and reg_si
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 13	ok	991 p from SegValue(ds) and reg_si
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 6	ok	1011 SCF(false)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 14	ok	1011 SCF(false)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 7	agrees-no	1016-1017 and 1022-1023 set CF, but "the drive will still be in emulation mode" is not shown: no line says emulation state is left alone (found: 987-1025 whole case holds no state change)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 15	ok	1016-1017 and 1022-1023 SCF(true) and return
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 9	agrees-no	992-1003 fill offsets 0x00 to 0x08 only; the rest of the packet (0x0A to 0x12) is stored at 1004-1009, not cited (found: src/ints/bios_int13.cpp:1004-1009)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 17	agrees-no	992-1003 fill offsets 0x00 to 0x08 only; the rest of the packet (0x0A to 0x12) is stored at 1004-1009, not cited (found: src/ints/bios_int13.cpp:1004-1009)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 11	agrees-no	1003-1012 store the packet and return success but do not show that AL is 01h, the AL <= 1 test is at 990 (found: src/ints/bios_int13.cpp:990)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 18	agrees-no	991-1002 show only the packet filling; "does not terminate the emulation" is a negation over the whole case and "same as AX=4B00h" needs 990 (found: src/ints/bios_int13.cpp:987-1025)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 19	ok	992 stores 0x13 at offset 0
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 20	ok	993 stores the media type byte at offset 1
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 32	ok	993 low nibble 0 with comment no emulation
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 34	ok	993 bits 5-4 are 0
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 35	ok	993 stores bit 6 (0x40) when INT13_ElTorito_IDEInterface >= 0 (closed on the store)
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 21	ok	994 stores INT13_ElTorito_NoEmuDriveNumber at offset 2
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 22	ok	996 and 1000 store the controller number at offset 3
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 24	ok	997 stores IDEInterface & 1 at offset 8 for IDE, 1001 stores 0
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 27	ok	1005 stores 0 at offset 0x0C
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 28	ok	1006 stores 0 at offset 0x0E
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 29	ok	1007 stores 0 at offset 0x10
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 30	ok	1008 stores 0 at offset 0x11
+int13	ibm-pc:call:0x13/0x4B	agrees dosbox-x 31	ok	1009 stores 0 at offset 0x12
+int15	ibm-pc:call:0x15/0x06	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x06	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x06	3	ok	6653-6654 Amstrad test and switch(reg_ah), 6695 case 0x06
+int15	ibm-pc:call:0x15/0x06	4	ok	6698-6699 CALLBACK_SCF(false); no official line speaks of CF (9570-9572)
+int15	ibm-pc:call:0x15/0x06	5	over	6705-6708 show the main switch and its case 0x06 log, but "on any machine the call also reaches" it needs the Amstrad block to fall out without a return after 6695-6699 (true around: src/ints/bios.cpp:6653-6708)
+int15	ibm-pc:call:0x15/0x06	agrees dosbox-x 2	ok	6697 reg_bx = 0x0001
+int15	ibm-pc:call:0x15/0x24	1	ok	6705 switch(reg_ah), 6709-6710 case 0x24 and switch(reg_al)
+int15	ibm-pc:call:0x15/0x24	2	ok	6710 switch (reg_al)
+int15	ibm-pc:call:0x15/0x24	3	over	"An AL of 4 or more" needs the cases 0 to 3 at 6711-6730, not cited; 6731-6732 show only the default and the goto (true around: src/ints/bios.cpp:6709-6732); the rest (error log, AH 0x86, CF, ZF) is exact at 7605-7612
+int15	ibm-pc:call:0x15/0x24/0x00	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	3	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	4	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	5	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	6	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	7	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	8	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	9	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x00	10	ok	6705, 6709-6710 case 0x24 and switch(reg_al), 6711 case 0
+int15	ibm-pc:call:0x15/0x24/0x00	11	ok	6711-6715 whole case: only AH 0 and SCF(false); the emulator models no error condition here
+int15	ibm-pc:call:0x15/0x24/0x00	12	ok	6711-6715 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x00	13	ok	6711-6715 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x00	14	ok	6711-6715 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x00	agrees dosbox-x 3	ok	6714 SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x00	agrees dosbox-x 4	ok	6713 reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x00	unfollowed dosbox-x 2	ok	6712 MEM_A20_Enable(false) is an engine callee; the gate change is not shown
+int15	ibm-pc:call:0x15/0x24/0x01	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	3	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	4	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	5	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	6	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	7	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	8	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	9	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x01	10	ok	6705, 6709-6710 case 0x24 and switch(reg_al), 6716 case 1
+int15	ibm-pc:call:0x15/0x24/0x01	11	ok	6716-6720 whole case: only AH 0 and SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x01	12	ok	6716-6720 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x01	13	ok	6716-6720 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x01	14	ok	6716-6720 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x01	agrees dosbox-x 3	ok	6719 SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x01	agrees dosbox-x 4	ok	6718 reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x01	unfollowed dosbox-x 2	ok	6717 MEM_A20_Enable(true) is an engine callee; the gate change is not shown
+int15	ibm-pc:call:0x15/0x24/0x02	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	3	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	4	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	5	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	6	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	7	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	8	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	9	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	10	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x02	11	ok	6705, 6709-6710 case 0x24 and switch(reg_al), 6721 case 2
+int15	ibm-pc:call:0x15/0x24/0x02	12	ok	6721-6725 whole case: only AH 0 and SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x02	13	ok	6721-6725 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x02	14	ok	6721-6725 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x02	15	ok	6721-6725 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x02	agrees dosbox-x 3	ok	6724 SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x02	agrees dosbox-x 4	ok	6723 reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x02	agrees dosbox-x 10	ok	6722 reg_al = MEM_A20_Enabled() ? 0x1 : 0x0
+int15	ibm-pc:call:0x15/0x24/0x02	agrees dosbox-x 2	ok	6722 reads the gate state with MEM_A20_Enabled()
+int15	ibm-pc:call:0x15/0x24/0x03	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	3	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	4	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	5	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	6	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	7	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	8	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	9	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	10	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	11	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	12	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	13	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	14	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0x24/0x03	15	ok	6705, 6709-6710 case 0x24 and switch(reg_al), 6726 case 3
+int15	ibm-pc:call:0x15/0x24/0x03	16	ok	6726-6730 whole case: only AH 0 and SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x03	17	ok	6726-6730 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x03	18	ok	6726-6730 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x03	19	ok	6726-6730 whole case stores only reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 3	ok	6729 SCF(false)
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 4	ok	6728 reg_ah = 0
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 10	ok	6727 stores reg_bx = 0x3
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 11	ok	6727 0x3 has bit 0 set, comment keyboard (closed on the store)
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 12	ok	6727 0x3 has bit 1 set, comment 0x92 (closed on the store)
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 13	ok	6727 0x3 leaves bits 14-2 clear
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 14	ok	6727 0x3 leaves bit 15 clear (closed on the store)
+int15	ibm-pc:call:0x15/0x24/0x03	agrees dosbox-x 2	ok	6727 stores the support bitmap in BX
+int15	ibm-pc:call:0x15/0xC0	1	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	2	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	3	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	4	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	5	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	6	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	7	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	8	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	9	ok	doc row matches its rbil61 lines
+int15	ibm-pc:call:0x15/0xC0	10	ok	6705 switch(reg_ah), 6735 case 0xC0
+int15	ibm-pc:call:0x15/0xC0	11	ok	6735-6740 whole case: AH 0 and SCF(false), never sets CF; the emulator supports the call
+int15	ibm-pc:call:0x15/0xC0	12	over	"Every machine type gets the table": lines 6736-6739 store ES and BX with no machine test, but the table behind biosConfigSeg is built only under "if (!IS_PC98_ARCH)" (src/ints/bios.cpp:10660) and "if (biosConfigSeg != 0)" (10663), with initial value 0 (line 199); whether a PC-98 machine reaches this case was not established (true around: src/ints/bios.cpp:10658-10664)
+int15	ibm-pc:call:0x15/0xC0	13	over	"Every machine type gets the table": lines 6736-6739 store ES and BX with no machine test, but the table behind biosConfigSeg is built only under "if (!IS_PC98_ARCH)" (src/ints/bios.cpp:10660) and "if (biosConfigSeg != 0)" (10663), with initial value 0 (line 199); whether a PC-98 machine reaches this case was not established (true around: src/ints/bios.cpp:10658-10664)
+int15	ibm-pc:call:0x15/0xC0	14	over	10662 shows ROMBIOS_GetMemory with three arguments, but "no address asked" is the default of a fourth parameter and "at BIOS init" is the enclosing function, neither shown (true around: src/ints/bios.cpp:10658-10663, declaration of ROMBIOS_GetMemory)
+int15	ibm-pc:call:0x15/0xC0	agrees dosbox-x 3	ok	6739 SCF(false)
+int15	ibm-pc:call:0x15/0xC0	agrees dosbox-x 4	ok	6736-6737 ES = biosConfigSeg, BX = 0
+int15	ibm-pc:call:0x15/0xC0	agrees dosbox-x 5	ok	6738 reg_ah = 0
+int15	ibm-pc:call:0x15/0xC0	agrees dosbox-x 6	ok	6736-6739 clear CF and return the table in ES:BX without a machine test

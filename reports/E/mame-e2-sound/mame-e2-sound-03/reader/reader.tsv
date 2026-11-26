@@ -1,0 +1,30 @@
+k007232	k007232:register:0x00:write	1	ok	124-125 give reg_index 0 for offset 0 and channel 0; 129 names case 0 the step LSB; 131 takes m_wreg[0] as low and BIT(m_wreg[1],0,4)<<8 as the step's top
+k007232	k007232:register:0x00:write	2	ok	111 stores m_wreg[offset]; 129-133 recompute channel.step from m_wreg[reg_index] and m_wreg[reg_index+1], which are registers 0 and 1 here
+k007232	k007232:register:0x01:write	1	ok	131 takes BIT(m_wreg[1],0,4)<<8 as the step's high part; 132 names bits 4-5 the frequency divider not implemented
+k007232	k007232:register:0x01:write	2	ok	111 stores m_wreg[offset]; 130-133 run the same step recomputation from m_wreg[0] and m_wreg[1]
+k007232	k007232:register:0x02:write	1	ok	138 builds channel.start as m_wreg[2] | m_wreg[3]<<8 | BIT(m_wreg[4],0)<<16, so register 2 is its low byte
+k007232	k007232:register:0x02:write	2	ok	111 stores the byte; 134-139 rebuild channel.start from the three bytes for the writes to 2, 3 or 4
+k007232	k007232:register:0x03:write	1	ok	138 shifts m_wreg[3] eight bits into channel.start, the middle byte
+k007232	k007232:register:0x03:write	2	ok	111 stores the byte; 135-139 rebuild channel.start from the three bytes
+k007232	k007232:register:0x04:write	1	ok	138 takes BIT(m_wreg[4],0)<<16, one bit alone at position sixteen of channel.start
+k007232	k007232:register:0x04:write	2	ok	111 stores the byte; 136-139 rebuild channel.start from the three bytes
+k007232	k007232:register:0x05:write	1	over	"starts the sample" is not in 124-125,138,140-141, which only call start(); the effect and its pcmlimit condition are start()'s body (true around: mame:src/devices/sound/k007232.cpp:151-155)
+k007232	k007232:register:0x05:write	2	ok	141 calls start(reg_index?1:0); 151-155 set play, addr=start and counter=0x1000 under channel.start < m_pcmlimit
+k007232	k007232:register:0x05:write	3	over	182-190 show the side-effects test, the start() call and return 0; "starts the channel" is start()'s effect, outside them (true around: mame:src/devices/sound/k007232.cpp:151-155)
+k007232	k007232:register:0x06:write	1	ok	124-125 give channel 1 and reg_index 6 for offset 6; 129 names case 0 the step LSB; 131 takes m_wreg[6] as low and m_wreg[7] bits 0-3 as the top
+k007232	k007232:register:0x06:write	2	ok	111 stores the byte; 124 selects m_channel[1]; 129-133 recompute step from m_wreg[6] and m_wreg[7]
+k007232	k007232:register:0x07:write	1	ok	131 takes BIT(m_wreg[7],0,4)<<8 as the step's high part; 132 names bits 4-5 the frequency divider not implemented
+k007232	k007232:register:0x07:write	2	ok	111 stores the byte; 124 selects m_channel[1]; 130-133 recompute the step from registers 6 and 7
+k007232	k007232:register:0x08:write	1	ok	138 builds channel.start as m_wreg[8] | m_wreg[9]<<8 | BIT(m_wreg[10],0)<<16
+k007232	k007232:register:0x08:write	2	ok	111 stores the byte; 124 selects m_channel[1]; 134-139 rebuild channel.start from registers 8, 9 and 10
+k007232	k007232:register:0x09:write	1	ok	138 shifts m_wreg[9] eight bits into channel.start, the middle byte
+k007232	k007232:register:0x09:write	2	ok	111 stores the byte; 135-139 rebuild channel.start from the three bytes
+k007232	k007232:register:0x0A:write	1	ok	138 takes BIT(m_wreg[10],0)<<16, one bit alone at position sixteen of channel.start
+k007232	k007232:register:0x0A:write	2	ok	111 stores the byte; 136-139 rebuild channel.start from the three bytes
+k007232	k007232:register:0x0B:write	1	over	"starts the sample" is not in 124-125,138,140-141, which only call start(1); the effect and its pcmlimit condition are start()'s body (true around: mame:src/devices/sound/k007232.cpp:151-155)
+k007232	k007232:register:0x0B:write	2	ok	141 calls start(reg_index?1:0); 151-155 set play, addr=start and counter=0x1000 under channel.start < m_pcmlimit
+k007232	k007232:register:0x0B:write	3	over	182-190 show the test, the start() call for offset 11 and return 0; "starts the channel" is start()'s effect, outside them (true around: mame:src/devices/sound/k007232.cpp:151-155)
+k007232	k007232:register:0x0C:write	1	over	113-116 show the offset-12 branch, its comment and the handler call; "the board's" and "the driver wires" are the bind accessor and a driver, neither quoted (true around: mame:src/devices/sound/k007232.h:17, mame:src/mame/konami/tmnt.cpp:912)
+k007232	k007232:register:0x0C:write	2	ok	111 stores m_wreg[offset]; 116 passes the same data to m_port_write_handler
+k007232	k007232:register:0x0D:write	1	over	"the sound stream tests" is in none of 120,221,236-239,241-245; the enclosing sound_stream_update is line 216 (true around: mame:src/devices/sound/k007232.cpp:216)
+k007232	k007232:register:0x0D:write	2	over	111 stores the byte and 118-121 show the statement-less branch, but "the stream reads" needs the enclosing function, line 216 (true around: mame:src/devices/sound/k007232.cpp:216)

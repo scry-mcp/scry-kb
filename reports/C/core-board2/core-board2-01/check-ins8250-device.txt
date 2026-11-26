@@ -1,0 +1,3 @@
+chip:device:ins8250: rows 18, quotes 23, items 133, open 0, owed elsewhere 6, faults 0
+official: official lines 47, owned by an entry 47, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 133, open 0, faults 0

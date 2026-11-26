@@ -1,0 +1,262 @@
+int15	0x15/0x4F	1-10	ok	doc rows match rbil61 INTERRUP.C 3628-3646 lines quoted
+int15	0x15/0x4F	11	ok	place: case 0x4f at bios.cpp 6741 in switch 6705
+int15	0x15/0x4F	12	ok	absent: whole case 6741-6744 has no read of AL
+int15	0x15/0x4F	13	ok	absent: whole case 6741-6744 has no read of CF
+int15	0x15/0x4F	14	ok	absent: whole case has no store of AL
+int15	0x15/0x4F	15	vs	absent row but the same lines show CALLBACK_SCF(true) at 6743, a fixed CF=1 answer a program observes in its place; should be differs
+agrees	0x15/0x4F	agrees dosbox-x 4	ok	CALLBACK_SCF(true) 6743 sets CF
+int15	0x15/0x83	1-11	ok	doc rows match rbil61 INTERRUP.C 5427-5441
+int15	0x15/0x83	12	ok	place: case 0x83 at 6745
+int15	0x15/0x83	13	vs	extra but official line 5442 'IBM AT 1984/1/10 BIOS ignores AL and always performs subfunction 00h' speaks of AL values outside 00/01; sentence is true by 6747,6754-6766
+int15	0x15/0x83	14	vs	place class but sentence says where CX:DX and ES:BX are stored (6759-6761), not how the entry is reached
+int15	0x15/0x83	15	over	'not for an invalid command' is a negation with only 6754-6757 quoted (true around: bios.cpp 6745-6768)
+int15	0x15/0x83	16	ok	absent: whole case 6745-6768 never stores AH=0x86
+agrees	0x15/0x83	agrees dosbox-x 2	ok	6762-6766 arms active flag and RTC, CF clear
+agrees	0x15/0x83	agrees dosbox-x 3	ok	6759-6761 stores CX:DX as count
+agrees	0x15/0x83	agrees dosbox-x 4	ok	6760 stores ES:BX pointer
+agrees	0x15/0x83	agrees dosbox-x 5	ok	6747-6752 AL=1 clears active flag
+agrees	0x15/0x83	agrees dosbox-x 6	ok	6756 SCF(true) on busy error
+agrees	0x15/0x83	agrees dosbox-x 7	ok	6754-6757 busy gives CF set
+agrees	0x15/0x83	agrees dosbox-x 10	ok	6751 and 6766 SCF(false)
+int15	0x15/0x84	1-14	ok	doc rows match rbil61 INTERRUP.C 5451-5466
+int15	0x15/0x84	15	ok	place: case 0x84 at 6769
+int15	0x15/0x84	16	ok	extra: else branch 6801-6803 holds only LOG; no official line speaks of other DX
+int15	0x15/0x84	17	ok	6792-6796 else-if joystick 1 enabled sets AX=BX=0, CX/DX from joystick 1
+int15	0x15/0x84	18	over	quote 6775-6779 shows only the else arm; DX==0 and the neither-enabled test are 6770-6772 (true around: bios.cpp 6770-6779)
+int15	0x15/0x84	19	ok	6775-6779 and 6797-6803 show CF set when neither enabled and only a LOG on unknown DX
+int15	0x15/0x84	20	ok	absent: whole case 6769-6804 stores AH only through whole-AX stores 6777,6782,6793,6798
+agrees	0x15/0x84	agrees dosbox-x 2	ok	6770-6774 DX==0 reads port 0x201 into AL, CF clear
+agrees	0x15/0x84	agrees dosbox-x 3	ok	6773 AL=IO_ReadB(0x201)&0xf0
+agrees	0x15/0x84	agrees dosbox-x 4	ok	6780-6791 DX==1 stores positions
+agrees	0x15/0x84	agrees dosbox-x 5	ok	6782 AX=X of joystick 0
+agrees	0x15/0x84	agrees dosbox-x 6	ok	6783 BX=Y of joystick 0
+agrees	0x15/0x84	agrees dosbox-x 7	ok	6785 CX=X of joystick 1
+agrees	0x15/0x84	agrees dosbox-x 8	ok	6786 DX=Y of joystick 1
+agrees	0x15/0x84	agrees dosbox-x 11	ok	6774,6791,6796 SCF(false)
+agrees	0x15/0x84	agrees dosbox-x 13	ok	6798 AX=BX=CX=DX=0 when neither enabled
+int15	0x15/0x86	1-8	ok	doc rows match rbil61 INTERRUP.C 5579-5590
+int15	0x15/0x86	9	ok	place: case 0x86 at 6805
+int15	0x15/0x86	10	vs	place class but sentence says where CX:DX and the wait pointer are stored (6813-6815), not how the entry is reached
+int15	0x15/0x86	11	ok	6819-6830 log error if masked without option; 6836-6851 warn and unmask with option
+int15	0x15/0x86	12	ok	6835 while count, 6853 CALLBACK_Idle
+agrees	0x15/0x86	agrees dosbox-x 2	ok	6813-6815 stores CX:DX as count
+agrees	0x15/0x86	agrees dosbox-x 3	ok	6855 SCF(false) after the wait loop
+agrees	0x15/0x86	agrees dosbox-x 4	ok	6809 SCF(true)
+agrees	0x15/0x86	agrees dosbox-x 5	ok	6807-6810 active wait gives CF set
+agrees	0x15/0x86	agrees dosbox-x 6	ok	6808 AH=0x83 stored
+int15	0x15/0x87	1-26	ok	doc rows match rbil61 INTERRUP.C 5602-5641
+int15	0x15/0x87	27	ok	place: case 0x87 at 6858
+int15	0x15/0x87	28	ok	6858-6875 MEM_BlockCopy on PhysPt, A20 enabled 6861 and restored 6868, no protected mode switch in the case
+int15	0x15/0x87	29	ok	6869-6872 limits set to 0xFFFF; no official line speaks of it
+int15	0x15/0x87	30	ok	absent: whole case 6858-6875 has no compare of CX
+int15	0x15/0x87	31	ok	absent: whole case has no CF=1 path
+int15	0x15/0x87	32	ok	6864 reads 0x17 as bits 24-31; no read of 0x16 in the case
+int15	0x15/0x87	33	ok	6865 reads 0x1F as bits 24-31; no read of 0x1E
+int15	0x15/0x87	34-38	ok	absent: whole case stores AH only as 0 at 6867
+int15	0x15/0x87	39-42	ok	absent: whole case reads only 0x12-0x15,0x17,0x1A-0x1D,0x1F
+int15	0x15/0x87	43	ok	6864 dword at 0x12 masked 0x00FFFFFF drops byte 0x15
+int15	0x15/0x87	44	ok	6865 dword at 0x1A masked 0x00FFFFFF drops byte 0x1D
+agrees	0x15/0x87	agrees dosbox-x 2	ok	6862-6866 bytes=CX*2 used by MEM_BlockCopy
+agrees	0x15/0x87	agrees dosbox-x 4	ok	6863 data=ES:SI forms the table pointer read at 6864-6865
+agrees	0x15/0x87	agrees dosbox-x 6	ok	6873 SCF(false)
+agrees	0x15/0x87	agrees dosbox-x 7	ok	6867 AX=0 stores AH
+agrees	0x15/0x87	agrees dosbox-x 11	ok	6867 AH=0
+agrees	0x15/0x87	agrees dosbox-x 19	ok	6864 reads 24-bit source at 0x12 low byte first (plus byte 0x17 which note 32 states)
+agrees	0x15/0x87	agrees dosbox-x 23	ok	6865 reads 24-bit destination at 0x1A
+int15	0x15/0x88	1-12	ok	doc rows match rbil61 INTERRUP.C 5652-5671
+int15	0x15/0x88	13	ok	place: case 0x88 at 6876
+int15	0x15/0x88	14	over	'read at startup' is not in the quoted lines 10626-10629 (true around: bios.cpp 10625-10629, 'Setup extended memory size' block); the 64MB cap is only the comment at 6877
+int15	0x15/0x88	15	ok	6878 and 7769-7772 show the zeroing; no official line speaks of it
+int15	0x15/0x88	16	ok	absent: whole case 6876-6881 has only SCF(false)
+int15	0x15/0x88	17-19	ok	absent: whole case stores AX only from size_extended
+agrees	0x15/0x88	agrees dosbox-x 2	ok	6880 SCF(false)
+agrees	0x15/0x88	agrees dosbox-x 3	ok	6878 AX=size_extended
+int15	0x15/0x89	1-22	ok	doc rows match rbil61 INTERRUP.C 5681-5707
+int15	0x15/0x89	23	ok	place: case 0x89 at 6882
+int15	0x15/0x89	24	ok	6884-6885 BH to 0x21 after 0x10 to 0x20; BL to 0xA1 after 0x10 to 0xA0
+int15	0x15/0x89	25	ok	same lines 6884-6885
+int15	0x15/0x89	26	ok	6891-6893 DS/ES/SS selectors, 6898 CPU_JMP 0x30; no FS/GS store in the whole case
+int15	0x15/0x89	27	ok	absent: whole case has no AH=0xFF and no test of A20 (6886)
+int15	0x15/0x89	28	ok	absent: whole case has no CF=1
+int15	0x15/0x89	29-30	ok	absent: whole case reads table only at 0x08,0x10
+int15	0x15/0x89	31	ok	6895 SP+=6, 6896 SetFlags(0,FMASK_ALL)
+unfollowed	0x15/0x89	unfollowed dosbox-x 16	ok	6888 CPU_LGDT reads table+0x8 but loading the GDT register is the engine's
+unfollowed	0x15/0x89	unfollowed dosbox-x 17	ok	6889 CPU_LIDT same
+agrees	0x15/0x89	agrees dosbox-x 4	ok	6887-6889 table=ES:SI used for GDT and IDT
+agrees	0x15/0x89	agrees dosbox-x 18	ok	6891 DS=0x18
+agrees	0x15/0x89	agrees dosbox-x 19	ok	6892 ES=0x20
+agrees	0x15/0x89	agrees dosbox-x 20	ok	6893 SS=0x28
+unfollowed	0x15/0x89	unfollowed dosbox-x 21	ok	6898 CPU_JMP to selector 0x30: loading CS is the engine's
+unfollowed	0x15/0x89	unfollowed dosbox-x 9	ok	6890 CPU_SET_CRX effect is the engine's
+unfollowed	0x15/0x89	unfollowed dosbox-x 10	ok	6898 alone does not show the address; ret is set at 6894
+agrees	0x15/0x89	agrees dosbox-x 7	ok	6896 flags cleared
+agrees	0x15/0x89	agrees dosbox-x 8	ok	6897 AX=0
+int15	0x15/0x8A	1-2	ok	doc rows match rbil61 INTERRUP.C 5798-5800
+int15	0x15/0x8A	3	ok	place: case 0x8A at 6901
+int15	0x15/0x8A	4	ok	6908 SCF(false); no official line speaks of CF
+agrees	0x15/0x8A	agrees dosbox-x 2	ok	6903-6907 total pages*4 minus 1024 into DX:AX
+int15	0x15/0x90	1-16	ok	doc rows match rbil61 INTERRUP.C 5853-5884
+int15	0x15/0x90	17	ok	case 0x90 at 6911 falls into 0x91 label 6912 sharing the body
+int15	0x15/0x90	18-21	ok	absent: whole body 6911-6915 reads no AL, ES, BX, CF and has no CF=1
+agrees	0x15/0x90	agrees dosbox-x 6	ok	6913 SCF(false)
+agrees	0x15/0x90	agrees dosbox-x 7	ok	6914 AH=0
+agrees	0x15/0x90	agrees dosbox-x 13	ok	6913-6915 AH=0 and CF clear
+int15	0x15/0x91	1-7	ok	doc rows match rbil61 INTERRUP.C 5886-5894
+int15	0x15/0x91	8	over	6912 alone does not show the shared body with case 0x90, which is the label at 6911 (true around: bios.cpp 6911-6915)
+int15	0x15/0x91	9-11	ok	absent: body 6912-6915 reads no AL, ES, BX, CF
+agrees	0x15/0x91	agrees dosbox-x 5	ok	6914 AH=0
+agrees	0x15/0x91	agrees dosbox-x 7	ok	6913-6915 CF clear and AH=0
+int15	0x15/0xC3	1-9	ok	doc rows match rbil61 INTERRUP.C 7025-7035
+int15	0x15/0xC3	10	ok	place: case 0xc3 at 7094
+int15	0x15/0xC3	11-15	ok	whole case 7094-7097 stores AH=0x86 and CF set without reading AL or BX
+int15	0x15/0xC3	16	ok	7095-7096 always AH=0x86 and CF set
+int15	0x15/0xC3	17	vs	absent but the same lines 7095-7096 return a fixed AH=0x86 with CF set in place of the success path, an observable answer; should be differs
+int15	0x15/0xC3	18	ok	absent: whole case has no NMI raise
+int15	0x15/0xC4	1-7	ok	doc rows match rbil61 INTERRUP.C 7038-7046
+int15	0x15/0xC4	8	ok	place: case 0xc4 at 7098
+int15	0x15/0xC4	9-12	ok	whole case 7098-7101 only logs and sets CF
+int15	0x15/0xC4	13	ok	7099-7100 log and SCF(true)
+int15	0x15/0xC4	14	ok	absent: whole case has no DX store
+int15	0x15/0xC2/0x00	1-12	ok	doc rows match rbil61 INTERRUP.C 6876-6893
+int15	0x15/0xC2/0x00	13	ok	6916 case 0xc2, 6950 en_bios_ps2mouse, 6952-6953 case 0x00
+int15	0x15/0xC2/0x00	14	ok	6954,6961,6972-6975 else arm stores CF set and AH=1
+int15	0x15/0xC2/0x00	15-17	ok	absent: whole case 6953-6976 never stores AH 2,3,4
+unfollowed	0x15/0xC2/0x00	unfollowed dosbox-x 2	ok	6955-6957 only calls into keyboard/mouse engine
+unfollowed	0x15/0xC2/0x00	unfollowed dosbox-x 3	ok	6962,6967-6969 only calls into engine
+agrees	0x15/0xC2/0x00	agrees dosbox-x 4	ok	6964 SCF(true) on failed enable
+agrees	0x15/0xC2/0x00	agrees dosbox-x 5	ok	6958,6963,6970 store AH
+agrees	0x15/0xC2/0x00	agrees dosbox-x 7	ok	6958-6959 and 6970-6971 AH=0 with CF clear
+unfollowed	0x15/0xC2/0x00	unfollowed dosbox-x 12	ok	6962 failure condition is inside Mouse_SetPS2State engine
+int15	0x15/0xC2/0x01	1-10	ok	doc rows match rbil61 INTERRUP.C 6895-6911
+int15	0x15/0xC2/0x01	11	ok	6916,6950,6952,6977 reach case 0x01
+int15	0x15/0xC2/0x01	12	ok	absent: whole case 6977-6989 has only SCF(false)
+int15	0x15/0xC2/0x01	13	ok	6988 AH=0, no other AH store in the case
+int15	0x15/0xC2/0x01	14	ok	6978,6983 write 0xFF,0xF6; keyboard.cpp 448-461 ChangeMouseReportRate(100)+AUX_Reset; 2959-2965 rate 80 res 1 scale21 false reporting false
+int15	0x15/0xC2/0x01	15	ok	6982 LOG_MSG, 6986 KEYBOARD_AUX_LowerIRQ
+agrees	0x15/0xC2/0x01	agrees dosbox-x 4	ok	6987 SCF(false)
+agrees	0x15/0xC2/0x01	agrees dosbox-x 5	ok	6981 reg_bx=0x00aa stores BH=0
+agrees	0x15/0xC2/0x01	agrees dosbox-x 6	ok	6981 BL=0xAA
+int15	0x15/0xC2/0x02	1-5	ok	doc rows match rbil61 INTERRUP.C 6914-6925
+int15	0x15/0xC2/0x02	6	ok	6916,6950,6952,7025 reach case 0x02
+int15	0x15/0xC2/0x02	7	ok	7026 call with reg_bh, 7029 clamp to 6, 7027 tbl[6]=200
+int15	0x15/0xC2/0x02	8	ok	absent: whole case 7025-7034 only SCF(false)
+int15	0x15/0xC2/0x02	9	ok	7033 AH=0 only AH store in the case
+agrees	0x15/0xC2/0x02	agrees dosbox-x 2	ok	7026 passes BH as the rate
+agrees	0x15/0xC2/0x02	agrees dosbox-x 3	ok	7027,7029-7030 tbl 10..200 indexed by BH written to AUX
+int15	0x15/0xC2/0x03	1-5	ok	doc rows match rbil61 INTERRUP.C 6928-6939
+int15	0x15/0xC2/0x03	6	ok	6916,6950,6952,7035 reach case 0x03
+int15	0x15/0xC2/0x03	7	ok	7037 AUX_Write(reg_bh&3); no official line speaks of the mask
+int15	0x15/0xC2/0x03	8	ok	absent: whole case 7035-7041 only SCF(false)
+int15	0x15/0xC2/0x03	9	ok	7040 AH=0 only AH store
+agrees	0x15/0xC2/0x03	agrees dosbox-x 2	ok	7037 BH low bits sent as the resolution
+unfollowed	0x15/0xC2/0x03	unfollowed dosbox-x 5	ok	7036-7037 only calls KEYBOARD_AUX_Write (engine); what the device does with the value is not shown
+int15	0x15/0xC2/0x04	1-5	ok	doc rows match rbil61 INTERRUP.C 6941-6946
+int15	0x15/0xC2/0x04	6	ok	6916,6950,6952,7042 reach case 0x04
+int15	0x15/0xC2/0x04	7	ok	7044 LowerIRQ, 7045 LOG_MSG of BH; no official line speaks of it
+int15	0x15/0xC2/0x04	8	ok	absent: whole case 7042-7049 only SCF(false)
+int15	0x15/0xC2/0x04	9	ok	7048 AH=0 only AH store
+agrees	0x15/0xC2/0x04	agrees dosbox-x 4	ok	7047 SCF(false)
+agrees	0x15/0xC2/0x04	agrees dosbox-x 5	ok	7043 BH=KEYBOARD_AUX_GetType()
+int15	0x15/0xC2/0x05	1-6	ok	doc rows match rbil61 INTERRUP.C 6948-6954
+int15	0x15/0xC2/0x05	7	ok	6916,6950,6952,6990 reach case 0x05
+int15	0x15/0xC2/0x05	8	ok	7014 writes 0xF6; keyboard.cpp 457-461 and 2955-2965 give rate 80 res 1 scale21 false reporting false
+int15	0x15/0xC2/0x05	9	ok	6991 accepts BH 3..4; else arm 7020-7023 AH=2 CF clear
+int15	0x15/0xC2/0x05	10	ok	6991 and 7020-7023 CF clear, AH=2
+int15	0x15/0xC2/0x05	11	over	quote 7017-7018 and 7021-7022 does not show the valid-BH test or the else (6991, 7020) the sentence relies on (true around: bios.cpp 6991-7023)
+agrees	0x15/0xC2/0x05	agrees dosbox-x 2	ok	7013 Mouse_PS2SetPacketSize(reg_bh)
+int15	0x15/0xC2/0x06	1-12	ok	doc rows match rbil61 INTERRUP.C 6957-6978
+int15	0x15/0xC2/0x06	13	ok	6916,6950,6952,7050 reach case 0x06
+int15	0x15/0xC2/0x06	14	ok	keyboard.cpp 200-202 store l,r,m from buttons; 421-423 put m<<2, r<<1, l<<0
+int15	0x15/0xC2/0x06	15	over	quote shows stores at 464,488,522,2956-2969 but not that the status is built from them (418-423) nor which handlers or mouse events store the buttons (true around: keyboard.cpp 195-202, 418-423, 460-490, 520-523)
+int15	0x15/0xC2/0x06	16	over	quote shows 536 and 560 stores but not the AUX set-rate and set-resolution commands or that the values come back (true around: keyboard.cpp 427, 431, 530-537, 556-561)
+int15	0x15/0xC2/0x06	17	ok	7059-7060 LowerIRQ, ClrBuffer; 7063-7067 scaling path CF clear AH=0
+agrees	0x15/0xC2/0x06	agrees dosbox-x 2	ok	7051-7061 branch BH==0 reads status
+agrees	0x15/0xC2/0x06	agrees dosbox-x 3	ok	7056 BX=DevStatus, keyboard.cpp 418-423 builds it
+agrees	0x15/0xC2/0x06	agrees dosbox-x 4	ok	7057 CX=Resolution, keyboard.cpp 427 returns resolution
+agrees	0x15/0xC2/0x06	agrees dosbox-x 5	ok	7058 DX=SampleRate, keyboard.cpp 431 returns samplerate
+agrees	0x15/0xC2/0x06	agrees dosbox-x 11	ok	keyboard.cpp 418-420 puts scale21 at bit 4 and reporting at bit 5 (stored bits)
+agrees	0x15/0xC2/0x06	agrees dosbox-x 12	ok	keyboard.cpp 418 bit 6 set by remote mode
+unfollowed	0x15/0xC2/0x06	unfollowed dosbox-x 6	ok	7064 is a KEYBOARD_AUX_Write call (engine) with computed value
+unfollowed	0x15/0xC2/0x06	unfollowed dosbox-x 7	ok	7064 same call
+agrees	0x15/0xC2/0x06	agrees dosbox-x 8	ok	7069 SCF(true) in else arm
+agrees	0x15/0xC2/0x06	agrees dosbox-x 9	ok	7070 AH=1
+int15	0x15/0xC2/0x07	1-8	ok	doc rows match rbil61 INTERRUP.C 6980-7004
+int15	0x15/0xC2/0x07	9	ok	6916,6950,6952,7073 reach case 0x07
+int15	0x15/0xC2/0x07	10	over	'This case only hands ES and BX' is contradicted by 7075-7076 in the same case (CF and AH stores); only the address handling is meant (true around: bios.cpp 7073-7077)
+int15	0x15/0xC2/0x07	11	ok	absent: whole case 7073-7077 only SCF(false)
+int15	0x15/0xC2/0x07	12	ok	7076 AH=0 only AH store
+agrees	0x15/0xC2/0x07	agrees dosbox-x 2	ok	7074 call; mouse.cpp 340-347 store ES:BX or cancel on 0:0
+int15	0x15/0xC2	1	ok	place: case 0xc2 at 6916
+int15	0x15/0xC2	2	ok	6950 if en_bios_ps2mouse, 6952 switch(reg_al); source emulator, no official region
+int15	0x15/0xC2	3	over	quote 7085-7092 shows only the else arm; the condition en_bios_ps2mouse is 6950 and the else pairs at 7084-7085 (true around: bios.cpp 6950, 7083-7092)
+int15	0x15/0xC2	4	ok	7078-7082 default arm LOG_MSG, SCF(true), AH=1
+int15	0x15/0x53/0x00	1-22	ok	doc rows match rbil61 INTERRUP.C 3731-3778
+int15	0x15/0x53/0x00	23	ok	7102 case 0x53, 7103 if APMBIOS, 7118 switch reg_al, 7119 case 0x00
+int15	0x15/0x53/0x00	24	over	function name ISAPNP_Cfg_Reset is not in the quoted lines 2173-2174, 2192-2199 (true around: bios.cpp 2150)
+int15	0x15/0x53/0x00	25	ok	absent: whole case 7119-7126 never reads BX
+int15	0x15/0x53/0x00	26	over	'with apmbios unset' is the if at 7103 and the else at 7544-7545, not in the quote 7545-7553 (true around: bios.cpp 7103, 7543-7553)
+int15	0x15/0x53/0x00	27	over	same: apmbios-unset condition is not in quote 7545-7548 (true around: bios.cpp 7103, 7543-7548)
+int15	0x15/0x53/0x00	28-29	ok	absent: 7123 builds CX from bits 0 and 1 only
+int15	0x15/0x53/0x00	30-31	ok	absent: whole case 7119-7126 never stores AH 6 or 9
+int15	0x15/0x53/0x00	32	over	same: apmbios-unset condition is not in quote 7545-7553 (true around: bios.cpp 7103, 7543-7553)
+agrees	0x15/0x53/0x00	agrees dosbox-x 3	ok	7125 SCF(false)
+agrees	0x15/0x53/0x00	agrees dosbox-x 4	ok	7120 AH=1
+agrees	0x15/0x53/0x00	agrees dosbox-x 5	ok	7121 AL=minor version
+agrees	0x15/0x53/0x00	agrees dosbox-x 6	ok	7122 BX=0x504d
+agrees	0x15/0x53/0x00	agrees dosbox-x 7	ok	7123 CX=flags
+agrees	0x15/0x53/0x00	agrees dosbox-x 11	ok	7123 bit0 prot16 bit1 prot32
+int15	0x15/0x53/0x01	1-6	ok	doc rows match rbil61 INTERRUP.C 3780-3788
+int15	0x15/0x53/0x01	7	ok	7102,7103,7118,7127 reach case 0x01
+int15	0x15/0x53/0x01	8	ok	7128-7137 AH 0x86 and 0x09; 7149 and 1651-1655 give 02/05/07 by connect mode on the already-connected arm
+int15	0x15/0x53/0x01	9	ok	7142-7146 store connect mode REAL, PowerButtonClicks=0, both resume flags false
+agrees	0x15/0x53/0x01	agrees dosbox-x 2	ok	7134-7137 BX != 0 gives AH=9 CF set
+agrees	0x15/0x53/0x01	agrees dosbox-x 3	ok	7139-7141 SCF(false) on first connection
+agrees	0x15/0x53/0x01	agrees dosbox-x 4	ok	7131,7136,7150 SCF(true)
+agrees	0x15/0x53/0x01	agrees dosbox-x 6	agrees-no	7152 APM_BIOS_connected_minor_version=0 is after both arms of if(!apm_realmode_connected) (7139-7151), so it also runs on the already-connected error return; the row says on connection only
+int15	0x15/0x53/0x02	1-14	ok	doc rows match rbil61 INTERRUP.C 3791-3818
+int15	0x15/0x53/0x02	15	ok	7102,7103,7118,7154 reach case 0x02
+int15	0x15/0x53/0x02	16	over	'at configuration time' is not in lines 2231-2234; they sit in ISAPNP_Cfg_Reset (true around: bios.cpp 2150, 2231-2234)
+int15	0x15/0x53/0x02	17	ok	7172 AX and 7174 CX both INT15_apm_pmentry>>16
+int15	0x15/0x53/0x02	18	ok	7177-7181 connect mode PROT16, PowerButtonClicks=0, both resume flags false
+agrees	0x15/0x53/0x02	agrees dosbox-x 2	ok	7161-7165 BX != 0 gives AH=9 CF set
+agrees	0x15/0x53/0x02	agrees dosbox-x 3	ok	7166-7171 SCF(false) on first connection
+agrees	0x15/0x53/0x02	agrees dosbox-x 4	ok	7172 AX=pmentry>>16
+agrees	0x15/0x53/0x02	agrees dosbox-x 5	ok	7173 BX=offset
+agrees	0x15/0x53/0x02	agrees dosbox-x 7	ok	7175 SI=0xFFFF
+agrees	0x15/0x53/0x02	agrees dosbox-x 8	ok	7176 DI=0xFFFF
+agrees	0x15/0x53/0x02	agrees dosbox-x 9	ok	7158,7163,7185 SCF(true)
+agrees	0x15/0x53/0x02	agrees dosbox-x 14	agrees-no	7187 APM_BIOS_connected_minor_version=0 follows both arms of if(!apm_realmode_connected) (7166-7186), so it also runs on the already-connected error return; row says on connection
+agrees	0x15/0x53/0x02	agrees dosbox-x 10	ok	7157,7162,7184 store AH 06,09 and the already-connected code
+int15	0x15/0x53/0x03	1-15	ok	doc rows match rbil61 INTERRUP.C 3821-3851
+int15	0x15/0x53/0x03	16	ok	7102,7103,7118,7189 reach case 0x03
+int15	0x15/0x53/0x03	17	over	'at configuration time' is not in lines 2231-2234; they sit in ISAPNP_Cfg_Reset (true around: bios.cpp 2150, 2231-2234)
+int15	0x15/0x53/0x03	18	ok	7209 AX and 7211 CX both INT15_apm_pmentry>>16
+int15	0x15/0x53/0x03	19	ok	7209 AX and 7212 DX both INT15_apm_pmentry>>16
+int15	0x15/0x53/0x03	20	ok	7215-7219 connect mode PROT32, PowerButtonClicks=0, both resume flags false
+agrees	0x15/0x53/0x03	agrees dosbox-x 2	ok	7198-7202 BX != 0 gives AH=9 CF set
+agrees	0x15/0x53/0x03	agrees dosbox-x 3	ok	7203-7205 SCF(false) on first connection
+agrees	0x15/0x53/0x03	agrees dosbox-x 4	ok	7209 AX=pmentry>>16
+agrees	0x15/0x53/0x03	agrees dosbox-x 5	ok	7210 EBX=offset
+agrees	0x15/0x53/0x03	agrees dosbox-x 8	ok	7213 ESI=0xFFFFFFFF gives SI=0xFFFF
+agrees	0x15/0x53/0x03	agrees dosbox-x 9	ok	7214 DI=0xFFFF
+agrees	0x15/0x53/0x03	agrees dosbox-x 10	ok	7195,7200,7223 SCF(true)
+agrees	0x15/0x53/0x03	agrees dosbox-x 15	agrees-no	7225 APM_BIOS_connected_minor_version=0 follows both arms of if(!apm_realmode_connected) (7203-7224), so it also runs on the already-connected error return; row says on connection
+agrees	0x15/0x53/0x03	agrees dosbox-x 11	ok	7194,7199,7222 store AH 08,09 and the already-connected code
+int15	0x15/0x53/0x04	1-5	ok	doc rows match rbil61 INTERRUP.C 3854-3859
+int15	0x15/0x53/0x04	6	ok	7102,7103,7118,7227 reach case 0x04
+int15	0x15/0x53/0x04	7	over	quote 7241 shows only the assignment; 'when it reaches its end, whether or not connected' needs the structure 7227-7242 (true around: bios.cpp 7227-7242)
+agrees	0x15/0x53/0x04	agrees dosbox-x 2	ok	7228-7232 BX != 0 gives AH=9 CF set
+agrees	0x15/0x53/0x04	agrees dosbox-x 3	ok	7233-7236 SCF(false) and connected flag cleared
+agrees	0x15/0x53/0x04	agrees dosbox-x 4	ok	7230,7239 SCF(true)
+agrees	0x15/0x53/0x04	agrees dosbox-x 5	ok	7229 AH=9, 7238 AH=3
+int15	0x15/0x53/0x05	1-9	ok	doc rows match rbil61 INTERRUP.C 3862-3878
+int15	0x15/0x53/0x05	10	ok	7102,7103,7118,7243 reach case 0x05
+int15	0x15/0x53/0x05	11	ok	7267-7275 CPU_HLT only with IF set and decoder not HLT_Decode; no SCF(false) in 7243-7276
+int15	0x15/0x53/0x05	12	ok	7245 AH=3 when not connected; no AH=0x0B in the whole case
+agrees	0x15/0x53/0x05	agrees dosbox-x 3	ok	7246 SCF(true)
+int15	0x15/0x53	1	ok	place: case 0x53 at 7102
+int15	0x15/0x53	2	over	function name ISAPNP_Cfg_Reset is not in the quoted lines 2173-2174, 2192-2199, 2231-2232 (true around: bios.cpp 2150)
+int15	0x15/0x53	3	ok	7103 if APMBIOS, 7118 switch(reg_al)
+int15	0x15/0x53	4	ok	7106-7115 AL 5 counted, logged when PIC_FullIndex passes next report (+1000), other calls logged each time
+int15	0x15/0x53	5	over	apmbios-unset condition (7103) and the else at 7543-7545 are not in quote 7545-7553 (true around: bios.cpp 7103, 7543-7553)
+int15	0x15/0x53	6	ok	7533-7542 default arm: LOG_MSG, AH=3 if not connected else AH=0x0C, SCF(true)

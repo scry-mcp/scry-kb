@@ -1,0 +1,6538 @@
+TEXAS INSTRUMENTS
+9900
+TMS9918A/TMS9928A/TMS9929A
+Video Display Processors
+" MICROPROCESSOR SERIES"IMPORTANT NOTICES
+Texas Instruments reserves the right to make changes at
+any time in order to improve design and to supply the best
+product possible.
+Tl cannot assume any responsibility for any circuits shown
+or represent that they are free from patent infringement.
+Copyright © 1982
+Texas Instruments IncorporatedTABLE OF CONTENTS
+SECTION PAGE
+1. INTRODUCTION 2.00.00 cc cece cece eee eee b eben eee be een bnnsbeeetttnevanvnnnnes 1-1
+1.1 Description 2.0. tenn eee een tbe ease bee b bebe bee eees enn eeneeennas 1-1
+1.2 Features 0c nn nee nen en eee etek abe b eee bere b ede epee bbe yb Eyes 1-1
+1.3 Typical Applications 2.00.0. eee eee e bene eee bey e tent bbenens 1-2
+1.4 Acronyms and Glossary 2.000600 ce en ee een eee ea eben e bebe Eee eben ebb bebe nens 1-3
+2. ARCHITECTURE «22000. .ccceecceee reeee een eee eeee eueeeveaeennes cence nena tenereee2-1
+2.7 CPU Interface. en nn enn End Hn ene DED Ese EEE TEER EEE DEE REED HEDGES 2-1
+2.1.1 CPU Interface Control Signals ..0. 00... ccc ce cent tye e eee nb en epee teneeetnnennees 2-1
+2.1.2 CPU Write to VDP Register 20.000 ccc ccc cece ect e teen eee b beet ane aenebtynybeeane 2-1
+2.1.3 CPU Write to VRAM ooo ccc cee nn nn nen en eee ceca teen ene e eben ebb Ebates 2-3
+2.1.4 CPU Read from VDP Status Register 2.00.0. 0 000 cnn e etn tee bent e tenets 2-4
+2.1.5 CPU Read from VRAM ..0 0.0 cn ee nee ee ete e ney bends bee eee bebe bebe bene ben ens 2-4
+2.1.6 VDP interrupt 0000 cn nee e eee n dee ene e ence eb ee een bee b ene b etn b EE Ebene 2-5
+2.1.7 VDP Initialization 000000 cee ene ete ese eens ees e been a renee ee eetera ern eatebenee2-5
+2.2 Write-Only Registers... 0... ce een enn need cere tent n eee tn en enbntn veges 2-5
+2.2.1 RegisterO.. 0. een tenn ee cee beeen eye nnn e peep be ebeteeeereybneenes 2-5
+2.2.2 Register1... cc ne tne nee een ence eens eaten bree epee cen ee eter r ener bbeneeates 2-5
+2.2.3 Register 2.0.0. cette nee eben ett e ee eer bene beeen nets veer eeennee 2-7
+2.2.4 Register3. 00.0 e cece tence nec ave enn eben eennestveeetnntereneebnneenas 2-7
+2.2.5 Register 4.0... ccc cece nee e tence nee e eee en evry eevbnsbenteeeereereeterenenes2-7
+2.2.6 Register 5.0 ce nee cnn ened tet eb beeen eee e sede et teten nee nenaene 2-7
+2.2.7 Register6. 00.0. ee eee e een e teen e cent bebe evap etbneeenntepnreeeneeenes 2-7
+2.2.8 Register] 00.0 e eee e cena n ee nee eee yee eee tebe eentessuaeaeenaenas 2-7
+2.2.9 Setup Values for VDP Registers 2 through 6... 0.0.0.0. cc cee eee et ett e een eeenneees 2-7
+2.3 Status Register 2... ce nee cen ee dee bebe eben e ene eeeebeeyeetteanennes 2-11
+2.3.4 Interrupt Flag (F) 000. ee een cen een eee bree ete bbb tbe eneeenaee 2-11
+2.3.2 Coincidence Flag {C} 0... cece eee nbn e ee bene e ence bbe t ener eeeeeeenenee2-13
+2.3.3 Fifth Sprite Flag (56S) and Number .......0..0. 00000 c ccc ccc cece ence cence beste teneeeetennnes 2-11
+2.4 Video Display Modes 2.00.00 ccc ce nee n ete n bee vee een ee en eee beep beeen eennes 2-12
+2.4.1 Graphics |Mode 0000. e ene bred eee ener este eb beet eet enunn eens2-17
+2.4.2 Graphics il Mode 0.0... cence eee cence eee e ete teeter eben beeen ees 2-19
+2.4.3 Multicolor Mode... ce ence ee eee ence been abet ent e tenn eberanenee 2-21
+2.4.4 Text Mode. 0000 cn een be cence eek beens eee bese b bet net enn ences 2-23
+2.4.5 Sprites 00 cc cee ee ee eee nee eben ede k eben beget bebe bette eebneneeenes2-25
+2.4.6 A Step-by-Step Approach to Create Patterns and Sprites ..........00.000.000 00 cc cece eee nee eee2-29
+3. VDP INTERFACES AND OPERATION..........0..0 00.00 c cece cc eee eee reenter beeen ena eees 3-1
+3.1 VDP/VRAM Interface. .0 00. een cn ene een eee cee e eee sree nee E Seb b Err E aes 3-1
+3.1.1 VRAM Interface Control Signals 20.0.0... 00. ccc cere ee nee ener eer e trees 3-1
+3.1.2 VRAM Memory Types ..00 00060 ce cece ee eee e tener en be renee e eet b EER Deeb nents 3-1
+3.1.3 VDP to DRAM Address Connections ...0.00000.0000 0c en nee etn trees 3-1
+3.2 VRAM Memory Address Derivation ......0..00.00.000 00 c cece ce en ee cece nnn REED Dennen eens 3-3
+3.3. VRAM Addressing Example ......0.00 000000 cc ccc ccc cece eee eee e need NEE DEED DRE e Een EES 3-4
+3.4 Monitor interfaces 000 center e tenner een eter nent tener nena n eee 3-5
+3.4.1 TMS9918A Monitor interface... 00000 ccc en eee nee e teen nee etter e ee neeaes 3-5
+3.4.2 TMS9928A/9929A Monitor Interface 0.0. cc eee tnt eent nett aen3-6
+3.5 TMSS9918A External VDP Operation ....0 00 cc nn eee eee etter nnn ene eet enas 3-7
+3.6 Oscillator and Clock Generation ©2000. ene ben need eee e te teeter ene etae3-8
+3.6.1 TMS9918A Color Phase Generation... 0.0.0. ee tenet ene e nee3-8
+3.86.2 Video Sync and Control Generation . 2.00.66. ee eee eee c cette nee eens 3-8TABLE OF CONTENTS (continued)
+SECTION PAGE
+3.7 VDP Terminal Assignments ....000 000.0 nen cece even ce ceceneeneatetetenentnveebbbrbereeees 3-9
+3.7.1 TMS9918A Terminal Assignments ......6 066 ccc ccc eee rece tence ene nee an ent nyttnnees 3-9
+3.7.2 TMSS9928A/9929A Terminal Assignments... 006.000... e cece eee eee eect eee eee e essa eee es 3-14
+3.7.3 TMS9918A/992BA/9929A Crystals . 6... ccc cc cece cece ccc ae ae eveuueneneenretbnnbneneg 3-12
+4. DEVICE APPLICATIONS 20.00.00 c ccc cece cee eee e cent ene tbben beens ebetebrebnbebbrebns 4-1
+4.1 VDP to TMS9900 interface 0.0... c ccc cece cece eee e eee ee ne btn bbb ebb bbb bbb bbb bebe. 4-1
+4.2 TMS9918A/9928A/99294 Interface... 0... ec ec cee cnc cece cece cece ne eetneeevebentbbbbibnnes
+4.2.1 TM990 (TMS99184/9928A/9929A) Parts List... 0000 cece eee cece cece cere ceebbeeeeeees 4-4
+4.2.2 Composite Video Output . 0000000 ccc ccc n ence tee e bebe bebe bbb bbb bbb b been bbbcr sees 4-4
+4.2.3 Oscillator and Timing 2.0.00. e cece cee v aes b tebe b eee eeabentnnnbevenrens 4-4
+4.2.4 VRAM Connections 0.000. c en ne cee ene renee erecta esbebeetbbbtetbtbbnrncy 4-5
+4.3 VDP Initialization 00000 e ence ete e ete ebb eset bbb bbc b bbb bbbbbbbbbbbbbee. 4-5
+4.4 Typical Software Program . 0.0... ccc cece eee eect eect need ees e tb enbab ten tb bbbibbebbecgs 4-6
+AAD Gomerab. ccc eee e tee teen eee e ees n eben bbe evn bende bb bbb ebb bb bb bbb es 4-6
+4.5 TMS9900 Software SubRoutines 0000.00. c cece ccc e esau esa eteuetauebertnctptnnpenennnns 4-6
+5. TMS9918A/9928A/9929A ELECTRICAL SPECIFICATIONS . 00.0.0... 000 cc ccc ccccccccceusucecececes 5-1
+5.1 Absolute Maximum Ratings 0.0.0.0 0000 c ceca eee n eee eeseeneer ete eeuenetetttanecsereeres 5-1
+5.2 Recommended Operating Conditions .. 2.00000. c ccc cece cee n sec e ec ccceccceeeceeubeeenccl, 5-1
+5.3 Electrical Characteristics... 0.0.00 n ccc e ete e tence ersten cee bbb breve nbebbbbbc sce. 5-2
+5.4 Timing Requirements . 000.0... ccc cece eee c eens tet t beans eect bet bbe eb bbb bb bbe lle 5-4
+5.5 Switching Characteristics .00 00010 e ec e cece tenet eye cent ebb ebb ebebbbb bb bbbbb pce. 5-5
+LIST OF APPENDICES
+APPENDIX
+PAGE
+A ASCH Character Set 0. cence cece eee enn ends tence ened bbb tree bbb bbb bbb bbb bebbb ress A-1
+B Choosing VRAM Memory «00... ccc r cece een e eee e nett bebe ebb bb bbb bebe bbb bbb bbb bebe. B-1
+Cc Pattern and Screen Worksheets 0.00000 ccc cree cece cee e sane eet eeup eben et bb ebnb bbb tbr becs C-1FIGURE
+1-1
+2-1
+2-2
+2-3
+2-4
+2-5
+2-6
+2-7
+2-8
+2-9
+2-10
+2-11
+2-12
+2-13
+2-14
+2-15
+2-16
+2-17
+2-18
+2-19
+2-20
+2-21
+3-1
+3-2
+3-3
+3-4
+3-5
+3-6
+4-1
+4-2
+4-3
+4-4
+4-5
+5-1
+5-2
+5-3
+5-4
+5-5
+5-6
+5-7
+5-8
+5-9
+LIST OF ILLUSTRATIONS
+PAGE
+System Block Diagram 2... 600 e eben een ebb bn tbh ent ebnssenbrtenneteeneees 1-2
+VDP Block Diagram . 2.0 en nen nnn en DEED bebe ene eben ene e bn tyenes 2-2
+VDP to CPU Interface 200... e eee bene ebb b ebb b eee eben bbb eeeeeyenae2-3
+VDP Registers ©... ec EEE EEE DEERE EE Ede EEL EE ee eb bee bn e bb Eee eee nas 2-6
+VDP Display Planes (Definition)... 000000 cence en eee eben bebe ere enn bate bbe vbbtbbnnes 2-12
+VDP Display Planes (First 32 Planes) 2.00000 nen ener ee een eed een een bebe been es 2-13
+TMS9928A/8929A Signal Waveforms for Multiple VDP Operation..........0.0..00 000002 cee cee eee eens2-14
+Using Color Difference Signals to Mix External Color Difference Type Source ... 0.6.26. ccc cece eee ee 2-15
+Using Color Difference Signals to Mix External Video Sources «0.0.0.0... 00.0 ne cent n tenes 2-15
+Pattern Graphics Name Table Mapping ......0... 0000. c ccc cece eee cece e ree eee eee bebe enter been renee 2-17
+Graphics | Mode Mapping. 0.20.00... 00 0c ccc cece eee teen renee eb d eRe Ed eee b debe Ebb bre EGE ns 2-18
+Pattern Display Mapping ..... 0.60000 ne nen een OnE E EE DE eden EdD b ED ebb Ets 72-18
+Graphics ft Mode Mapping ........0.0.0 0.0 cc cece cee eee tebe bee ene beens ede yb y ye bbb een Et ebb SED EEE 2-20
+Pattern Display Mapping... 00.0.0 nee eee eee bee e bebe eee bebe bbb Ebb b bebe Nes 2-21
+Multicolor List Mapping 0.2.0.0... 6c nen een eee eee need eee e ebb ee Deen eb EE De EEE E ERD Ebb GS 2-21
+Multicolor Block Display .. 0.000000 ence eee erence cent ene ee bebe beeen ete ebeeprbtebbanen 2-22
+Multicolor Mode Mapping .......0.... 0.0. c cc ccc ccc ce ence eee nee ete eres e beet cena renee evaterenees 2-23
+Text Mode Name Table Pattern Positions ........00.000 000. c cece ccc crete etree eee nescence rnb ebbeeens 2-23
+Mapping of VRAM into the Pattern Plane in Text Mode ..........0.000.00 0000 ccc cnet e cence eee tenn teeees2-24
+Sprite Attribute Table Entry... 00.0. etn cee n eee b ebb bebe tener neces ree teneeennees 2-25
+Sprite Mapping... 2.0... cc nnn eee ee ee bee e ebb bb eee eee tebe ener etetebbnnanies 2-26
+Size 1 Sprite Mapping ..... 0. eee eee e eben bee ede b bebe eb eee eeepc cece e een bene eens 2-28
+VRAM Interface ©... ene eee e ene e bene cee eee bebe bec e bebe nna tteeeennaes 3-2
+VDP-VRAM Memory Allocation 20.00.0000. eee een nee c been d dere bend bbe eee tna 3-5
+Composite Video Pull-Down Circuit 2.0.00... ccc e ene b ene e ee beeen been b tena ttnneeens 3-5
+Use of TMS9828A/9929A with Different Monitors...........0. 00000 ccc eee e tenet e ene eeneeens 3-6
+Cascading Two TMSS918A VDPs «206. n cance enn ee eben ete en seenet ebaeeene3-7
+Cascading Two TMS9918A/9929A VDPs 000. cece cee ence nn eet bene bbe e ebb bt enbt tenn eens 3-7
+Minimum System Interface to TMS9900 «0... cece ccc ence e cece bebe cubesetbtreryrveerbentnes 4-1
+TMS9918A/9928A/9929A Interface... 0. cece eee e cnc c tere e ent uegsubnenerbretybeceteennns 4-2
+TM990 (TMS9918A/9928A/9929A) Demo Board ........0.00.0 000. c cece cece cece teen cvetpeetetetveetvenees 4-3
+RF Modulator Connection «0.000000. ccc cece cece cece net n teu eebtespabevbetbbetrentrvtbtbtnvaes 4-4
+External Frequency Source 0.00.66 ccc cece cere cae e cent bene este euebtntenetbertrtttbebennaes 4-5
+VDP Register Initialization Procedure ©2000... oo cece cence cue ete scene su eenesenetbevebtettbtetbeynnes 4-5
+Load Circuit for COMVID (All Devices) and R-Y, Y, B-Y Switching Characteristics (TMS9928A/9929A) ............. 5-9
+Load Circuits for All Outputs Except COMVID, R-Y, Y, BrYoo oo. o ccc ccc ccc ccc cc vce ct eeeeenreuteutsveabbetneens 5-9
+CPU-VOP Write Cycle (All Devices) 0.66 c cece cee c cece ye btn eb ebb bb tbe cette ebibeeeney 5-10
+CPU-VDP Read Cycle (All Devices)... 000 c cece ence ener b ebb vse been ett tn ee ennns 5-10
+VRAM White Cycle... cece cence ec ene eee e ene e tenet ne bbb by ebb edn EE D been bbb bern es 5-11
+VRAM Read Cycle 0. ccc cn nnn eee eee ne EEE EEE EEE EEE DEFER EEE EE eR EERE EES 5-11
+External Clock Timing Waveform «000.00... 0c c ccc ccc ccc cee cece nese tree eet etty rent ebebetnteetnrtenees 5-12
+TMS9918A COMVID Horizontal Timing 0.000. ecnr ene c ebenett ebeneeebeens 5-12
+TMS9918A Vertical Timing ©. 02.0. c ccc cece ceca een e tne t eter tee sn tee tbetntretnreetres 5-12FIGURE
+5-10
+5-11
+5-12
+5-13
+TABLE
+2-1
+2-3
+2-4
+3-1
+3-2
+3-3
+4-1
+LIST OF ILLUSTRATIONS (continued)
+PAGE
+TMS9928A/9929A Y Horizontal Timing 00.00.0000 e ccc cece etn cnet beeen ents ter nsbeeeeneuceeunenes 5-13
+TMS9928A/9929A R-Y Horizontal Timing....... 06.0 ent eee se nen ebb ne bebe bebe ened 5-13
+TMS9928A/9929A B-Y Horizontal Timing. .......000 0000 ccc cece cece cece e eee e tenet bee cenneerrteneereteeens 5-14
+TMS9929A Vertical Timing 0.00.00 060 e nee e need beet b ee ened bce t eee ete eb tenes 5-14
+LIST OF TABLES
+PAGE
+CPU/VDP Data Transfers 0000 cence eee e rece eee been beeen eeennecenbreenbreennretns 2-3
+Memory Access Delay Times 2.200006 ne ne nn nee eben beeen eee e ed nb ent EEO yee E ge 2-4
+Color Assignments. 00.000 cc cee nee eee eee reed ne cnet eect eens enbeetbnntenenevenanes 2-17
+Graphics | Mode Color Table 000000 e ete ent n eee e eb been eeu enenaetebnerybbterbate 2-19
+Sprite Pattern Formats 2.00.60 cee eee ence ebb ne ree cyte bbe e nnd t eben bbenenents 2-25
+VDP to DRAM Address Connections ......0.00...00000 cece tence eee enn enn e beret v es enetbnevetbbbennryes 3-1
+Pattern Graphics Address Location Tables. 00.0.0... ccc cece eee te ence cece vba eebeeeeeanenbneneeae 3-3
+Screen Display Parameters ©... 00.00 ee ence nen e ene eyed db ee bbb bbe eEe eb bb rb EeS 3-8
+VDP Port Addresses for Figure 4-1 000 ccc reenact ee eee eee suey ces e ey baee eee eebeneyenees4-1
+vi1.7
+1.2
+INTRODUCTION
+Description
+The TMS9918A/9928A/9929A video display processors (VDP) are N-channel MOS LSI devices used in video systems
+where data display on a raster-scanned home color television set or color monitor is desired. These devices generate all
+necessary video, control, and synchronization signals and also control the storage, retrieval, and refresh of display data in
+the dynamic screen refresh memory. The interfaces to the microprocessor, refresh memory, and the TV require a minimum
+of additional electronics for the TMS9918A.
+In Section 1.4, there is a list of acronyms and a glossary of terms used in this manual.
+The TMS9928A/9929A VDPs are functionally identical to the TMS9918A except that the NTSC color encoding circuitry
+has been removed and replaced with luminance and color difference signals. The TMS9918A is pin-for-pin compatible
+with the TMS9928A/9929A, except for three pins, the composite video output, the external video input and the CPU
+clock output. These pins are replaced with the Black/White luminance and composite sync (Y) output and two color dif-
+ference pins, Blue (B-Y) and Red (R-Y)} outputs, respectively, The color difference outputs allow the user to generate Red-
+Green-Blue (R-G-8) drive for direct color gun control, or composite video for use with NTSC or PAL video color monitor.
+However, to connect these three outputs to a R-G-B or monitor requires additional R-G-B or encoder circuitry.
+The TMS9918A/9928A have a 525-line format for U.S. televisions while the TMS9929A has a 625-line format for use
+with the European PAL system.
+The VDP has four video display modes: Graphics |, Graphics tt, Multicolor and Text mode. The Text mode provides twenty-
+four 40-character rows in two colors and is intended to maximize the capacity of the TV screen to display alphanumeric
+character. The Multicolor mode provides an unrestricted 64 x 48 color-dot display employing 15 colors plus transparent.
+The Graphics | mode provides a 256 x 192 pixel display for generating pattern graphics in 15 colors plus transparent. The
+Graphics II mode is an enhancement of Graphics | mode, allowing it to generate more complex color and pattern displays.
+The four video display modes are described in detail in Section 2.4.
+The video display consists of 35 planes: external VDP, backdrop, pattern plane, and 32 Sprite Planes. The planes are ver-
+tically stacked with the external VDP being the bottom or innermost plane. The backdrop plane is the next plane followed
+by the pattern plane that contains Graphics | and Graphics Ii patterns with the 32 Sprite Planes as the top planes.
+The TMS9918A/9928A/9929A VDPs use either a 4K, 8K, or 16K-type low-cost dynamic memory (TMS4027,
+TMS4108, TMS4116) for storage of the display parameters.
+The TMS9918A, TMS9928A, and TMS99294A interface identically to the host microprocessor making them software
+compatible. Thus, all references to VDP in this document apply to all three devices, except where noted.
+FEATURES
+@ = Single-chip solution for interfacing color TVs (excluding Random-Access Memory (RAM) and Radio Frequency (RF)
+modulator (TMS9918A only}
+256 x 192 resolution on TV screen
+15 unique colors plus transparent
+General 8-bit bidirectional interface to Central Processor Unit (CPU}
+Direct wiring to 4K, 8K, or 16K dynamic RAM memories
+Automatic and transparent refresh of dynamic RAMs
+Multiple VOP systerns capability
+External VDP input capability (TMS9918A only)
+Composite video output (TMS9918A only)
+Unique planar representation for 3D simulation
+Standard 40-pin package
+Color difference outputs allow RGB drive — TMS9928A/9929A
+1-11.3 TYPICAL APPLICATIONS
+Color computer terminals
+Home computers
+Drafting/design aids
+Teaching aids
+Industrial process monitoring
+Home educational systems
+Animation aids
+European 625-line TV (TMS9929A only)
+The following example of a typical application may help introduce the user to the TMS9918A VDP. Figure 1-1 is a block
+diagram of a typical application. Each of the concepts presented in the example is described more fully in later sections of
+this manual.
+TMS9S18A
+ORIVE
+CIRCUITRY
+— VIDEO MONITOR
+TMS9918A/ — HOME TV WITH VIDEO INPUT
+NY 9928A/9929A
+SELECT LOGIC ADDRESS BUS J
+ub ay! CON
+CONTROL | | ) @————, _TMS9928A/9929A
+CPU
+RAM
+VIDEO ENCODER uw ye 1S
+Oo 14
+J INT =o Ig 3
+cpu cpu
+ROM an a ~ VIDEO MONITOR
+TMS9918A/ ~ HOME TV WITH VIDEO INPUT
+9928A/9929A
+vop
+| f | | | @———____j _TMS9928A/99294
+DATA BUS | RGB ENCODER
+— RGB MONITOR
+DYNAMIC TMS9918A/
+RAM 99284/ = RE
+{VRAM} 7 99294
+DRIVE/VIDEO MODULATOR
+ENCODER
+~ HOME TY WITHOUT
+VIDEO INPUT
+FIGURE 1-1 — SYSTEM BLOCK DIAGRAM
+The VDP basically has three interfaces: CPU, color monitor, and dynamic refresh RAM (VRAM), the contents of which
+define the TV image. The TMS9918A also has eight write-only registers and a read-only status register.
+The VDP communicates with the CPU via an 8-bit bidirectional data bus. Three control lines, decoded from the CPU
+address and enable lines, determine interpretation of the bus. Through the bus, the CPU can write to VRAM, read from
+VRAM, write to VDP registers, and read the VDP status. The VDP also generates an interrupt signal after every refresh of
+the TV display.
+The dynamic RAM interface consists of direct wiring of eight 4K x 1, 8K x 1, or 16K x 1 dynamic RAS/CAS-type
+RAMs to the VDP. The amount of RAM required is dependent upon the features selected for use in the application.
+The interface to the monitor can consist of either wiring the TMS9918A's composite video output pin (suitably buffered)
+to the input of a color or black-and-white monitor, or using an appropriate RF modulator to feed the signal into a TV anten-
+na terminal. The TMS9928A/9923A require additional encoder circuitry to interface to a RGB or to a composite video
+monitor.
+1-2The VDP operates in four modes, and each one can affect the way the VRAM is mapped onto the television screen. In
+Graphics | and If modes, characters are mapped onto the screen in 8 x 8 pixel blocks, yielding 24 lines of 32 blocks (pat-
+tern positions) each. in Text mode, there are 24 lines of 40 blocks, each of which is 6 x 8 pixels. in Multicolor mode, there
+are 48 lines of 64 blocks, each of which is composed of 4 x 4 picture elements (pixeis}, all of one solid color. In addition to
+these, sprites can be superimposed onto the television image in Graphics |, Il, and Multicolor mode. Furthermore, signals
+entering the TMS9918A through the external VDP input can be used as a background to the TMS9918A.
+ACRONYMS AND GLOSSARY ,
+B-Y
+CIMVID
+(Composite Video)
+CAS
+CPU
+csr
+csw
+CPUCLK
+GROMCLK
+LSB
+LSI
+MOS
+Mhz
+MSB
+NTSC
+PAL
+Pixel
+RAM
+RAS
+RASTER
+RF
+R-G-B
+ROM
+R/W
+R-Y
+Sprite
+VDP
+VRAM
+Y
+Blue color difference output
+Contains luminance, chrominance and all sync pulse necessary for horizontal and vertical timing
+Column Address Strobe
+Central Processor Unit
+CPU from VDP read select
+CPU to VDP write select
+XTAL — 3
+XTAL — 24
+Least Significant Bit
+Large Scale Integration
+Metal Oxide Semiconductor
+Megahertz
+Most Significant Bit
+National Television Standards Committee which specifies television signal standards for the USA
+Phase Alternating Line
+Picture Element — the smallest point on the TV screen that can be independently controlled.
+Random-Access Memory
+Row-Address Strobe
+The area in which an image is reproduced
+Radio Frequency
+Red-Green-Biue
+Read-Only Memory
+Read/Write
+Red color difference output
+An object whose pattern is relative to a specified X,Y coordinate and whose position can therefore
+be controlled by that coordinate with a positional resolution of one pixel
+Video Display Processor
+Video RAM; refers to the dynamic RAMs that connect to the VDP and whose contents define the TV
+image
+Black/white luminance and composite sync2.1
+ARCHITECTURE
+The TMS9918A video display processor (VDP) is designed to provide a simple interface between a microprocessor and a
+raster-scanned color television. The TMS9928A/9929A VDPs are designed as a simple interface between a
+microprocessor, and R-G-B monitor or video encoder which produces the video for a video monitor. Figure 2-1 is a block
+diagram of the major portions of the VDP architecture interfaces to the VDP, CPU, VRAM, and color television.
+CPU INTERFACE
+The VDP interface to the CPU using an 8-bit bidirectional data bus, three control lines, and an interrupt is shown in Figure
+2-2. Through this interface the CPU can conduct four operations:
+(1) Write data bytes to VRAM
+(2) Read data bytes from VRAM
+(3) Write to one of the eight VDP write-only registers
+(4) Read the VDP Status Register.
+Each of these operations requires one or more data transfers to take place over the CPU/VDP data bus interface. The
+interpretation of the data transfer is determined by the three control lines of the VDP.
+NOTE
+The CPU can communicate with the VDP simultaneously and asynchronously with the
+VDP‘s TV screen refresh operations. The VDP performs memory management and allows
+periodic intervals of CPU access to VRAM even in the middle of a raster scan.
+CPU Interface Contro! Signals
+The type and direction of data transfers are controlled by the CSW, CSR, and MODE inputs. CSW is the CPU to VDP write
+select. When it is active (low), the eight bits on CD0-CD7 are strobed into the VDP. CSR is the CPU from VDP read select.
+When itis active (low), the VDP outputs eight bits on CD0-CD7 to the CPU. CSW and CSR should never be simultaneous-
+ly low at the same time. If both are low, the VDP outputs data on CDO-CD7 and latches in invalid data.
+MODE determines the source or destination of a read or write data transfer. MODE is normally tied to a CPU low order
+address line (A14 for TMS9900).
+CPU Write to VOP Register
+The VOP has eight write-only registers and one read-only status register. The write-only registers control the VDP opera-
+tion arid determine the way in which VRAM is allocated. The status register contains interrupt, sprite coincidence and fifth
+sprite status flags.
+Each of the eight VDP write-only registers can be loaded using two 8-bit data transfers from the CPU. Table 2-1 describes
+the required format for the two bytes. The first byte transferred is the data byte, and the second byte transferred controls
+the destination. The MSB of the second byte must be a 1. The next four bits are Os, and the lowest three bits make up the
+destination register number. The MODE input is high for both byte transfers.
+To rewrite the data in an internal register after a byte of data has already been loaded, the status register must be read so
+that internal CPU interface logic is reinitialized and will accept the next byte as data and not as a register destination. This
+situation may be encountered in interrupt-driven program environments. Whenever the status of VDP write parameters is
+in question, this procedure should be used.
+NOTE
+The CPU address is destroyed by writing to the VDP register.WVHSOVIC 1D018 ddA — L-2 aYNDl
+a. Y¥OTOD #3481934 | HINO NMOOG
+“ o* aLiuds Ma i ASIMS ‘ “ Liwd | pe 3ittas
+S
+< Adin = =
+ga a, « voto) ‘O3¥ LAIMS WLNO NMOO a ©
+ag 9 es eens Pd c# aLluds pe ALIuds €* 2ituas 3 a
+od
+33 =e Zeke J <2 s 31907 z& be z
+K O3GIA 3h r yO109 LJ “OFM AdIHS “aLNO NMOG ort &
+a 1z a | a
+~ ‘ >» 2 =
+o LOagiA ‘ s Woo ] wadoo30 & F 1 wO109 “O34 LalHS “WAND NMOG ©
+3 HOT09 £8 ba BL tedS 2* ALtuds ie anus
+2 | eam ES _!
+ee 3
+hoxoa-— g tJ yo109 ‘ay LaIHS
+sna x00] S aNNOWoNOVE I t= 31l u ds Lea i
+fz iwix) a y viva w31sioay
+WASAuo O onrodsou os K “Add snavas
+ZHW 6 OL | i t -
+— 4 | HOLY) <
+3uvaWwOo ret 5
+OX1LNOD TOW¥LNOD ONY a
+#« a ee vid wid yOovuLans 78 2
+J aLiHdS ae re bw 9 5 =
+| Hidls z3 es az 4> fi o ae ad a
+ee | aDWEOLS go ° =8 wainnoo a asw K =
+waeWnN be wwinozion 5 a
+« prod autias <
+xe ue ‘s é gs es A a x b xe ¥31NN09 ssauaav Ss
+aw cr dé. SNe Viva/Ss3sudoy Wy WOILHBA gas a Ma - /S as
+° YOUANOD VA¥O JOHANOD way Cae Am ptf] ssayoov ONVIRWOD Nr
+ONY MOy
+3 {Pp 4¢ GP 4P 42 4h qh
+we
+o ar ivy
+ZF 2 w 5 Be ge af wf f.« 3
+a Waxd at LInw 3a $a Ea ae a5 zo ee Eos ze
+26 viva/ssaudav 2g zo aE ¥6 39 “go ae Zs ve 3008
+arid «3 ee oF ¢ Sm Qk ce Fa aae g w Oo 9 a
+3DuWHD ae
+} ge uso (£0) Sindino ssayaav
+EGCEEIOGEN rr MSO
+=
+JOu.LNOD
+22INT <————— STATUS
+REGISTERS
+SCREEN
+ADDRESS & CONTROL
+REGISTERS
+DATA CPU
+Do- D7 ADDRESS
+8 REGISTER
+Le VRAM
+READ DATA
+REGISTER
+WRITE DATA
+REGISTER
+SR snemcanamion’
+CSW ——ef CONTROL
+MODE ~~
+FIGURE 2-2 — VDP TO CPU INTERFACE
+2.1.3 CPU Write to VRAM
+The CPU transfers data to the VRAM through the VDP using a 14-bit autoincrementing address register. The address
+register setup requires 2-byte transfers. A 1-byte transfer is then required to write the data to the addressed VRAM byte.
+The address register is then autoincremented. Sequential VRAM writes require only 1-byte transfers since the address
+register is already set up. During setup of the address register, the two MSBs of the second address byte must be 0 and 1
+respectively. MODE is high for both address transfers and low for the data transfer. CSW is used in all transfers to strobe
+the 8 bits into the VDP. See Table 2-1.
+TABLE 2-1 — CPU/VDP DATA TRANSFERS
+BIT aa
+csw | GSR | MODE
+OPERATION ft) 1 2 3 4 5 6 7
+WRITE TO VDP REGISTER
+BYTE 1 DATA WRITE Do Dy Dz D3 D4 Ds Dg D7 0 1 1
+BYTE 2 REGISTER SELECT 1 ) 0 0 0 RSg RS RSg i) 1 1
+WRITE TO VRAM
+BYTE 1 ADDRESS SETUP Ag A? Ag Ag Ain Aqd Aq2 AGB Q i :
+BYTE 2 ADDRESS SETUP 6 1 Ag AY Ag Ag Ag As 0 i 1
+BYTE 3 DATA WRITE Do Dy Dg Dg De Dg Dg D7 9 1 9
+READ FROM VDP REGISTER
+BYTE 1 DATA READ Do iy D2 D3 O04 Dg Og D7 1 o 1
+READ FROM VRAM
+BYTE 1 ADDRESS SETUP Ag Ay Ag Ag Aigo Ay Ate A413 ) 1 1
+BYTE 2 ADDRESS SETUP 0 0 Ag Ay Ag Ag Ag AS 0 1 |
+BYTE 3 DATA READ Do 0, Oo D3 Og Dg 0g 07 1 9 9
+2-3CPU Read from VDP Status Register
+The CPU can read the contents of the status register with a single-byte transfer. MODE is high for the transfer. CSR is used
+to signal the VDP that a read operation is required.
+CPU Read from VRAM
+The CPU reads from the VRAM through the VDP using the autoincrementing address register. A 1-byte transfer is then re-
+quired to read the data from the addressed VRAM byte. The address register is then autoincremented. Sequential VRAM
+data reads require only a 1-byte transfer since the address register is already set up. During setup of the address register,
+the two MSBs of the second address byte must be 0. By setting up the address this way, a read cycle to VRAM is initiated
+and read data will be available for the first data transfer to the CPU. (See Table 2-1). MODE is high for the address byte
+transfers and Jow for the data transfers. The VDP requires approximately 8 microseconds to fetch the VRAM byte follow-
+ing the last data transfer and 2 microseconds following address setup.
+The CPU interacts with VRAM memory through the VDP. The amount of time necessary for the CPU to transfer a byte of
+data to or from VRAM memory can vary from 2 to 8 microseconds. Once the VDP has been told to read or write a byte of
+data to or from VRAM it takes approximately 2 microseconds until the VDP is ready to make the data transfer. In addition
+to this 2 microsecond delay, the VDP must wait for a CPU access window: i.e., the period of time when the VDP is not
+occupied with memory refresh or screen display and is available to read or write data.
+The worst case time between windows occurs during the Graphics | or Graphics Il mode when sprites are being used. Dur-
+ing the active display, CPU windows occur once every 16 memory cycles giving a maximum delay of 6 microseconds (a
+memory cycle takes about 372 nanoseconds). In the Text mode the CPU windows occur at least once out of every three
+memory cycies or a worst case delay of about 1.1 microseconds. Finally, in the Multicolor mode, CPU windows occur at
+least once out of every four memory cycles.
+lf the user needs to access memory in 2 microseconds, two situations occur where the time waiting for an access window
+is effectively zero. Both of these are independent of the display mode being used.
+The first situation occurs when the biank bit of register 1 is 0. With this bit low, the entire screen will show only border
+color and the VDP does not have to wait for a CPU access window at any time.
+The second situation occurs when the VDP is in the vertical refresh mode. The VDP issues an interrupt output at the end of
+each active area. This signal indicates that the VDP is entering the vertical refresh mode and that for the next 4.3
+milliseconds there is no waiting for an access window. If the user wants the CPU to access memory during this interval, it is
+necessary for the controlling CPU to monitor the interrupt output of the VDP (the CPU can either poll this output or use it
+as an interrupt input).
+The program that monitors the interrupt output must allow for its own delays in responding to the interrupt signal and
+recognize how much time it has left during the 4300 microsecond refresh period. The CPU must write a 1 to the interrupt
+enable bit of Register 1 in order to enable the interrupt for each frame, and then read the status register each time an inter-
+rupt is issued to clear the interrupt output. A summary of these delay times is presented in Table 2-2.
+TABLE 2-2 — MEMORY ACCESS DELAY TIMES
+VDP TIME WAITING FOR TOTAL
+CONDITION MODE DELAY AN ACCESS WINDOW TIME
+Active Display Area Text 2 us O- 1.1 us 2-3.1 us
+Active Display Area Graphics 2 us 0 - 5.95 us 2-8ys
+Lu
+4300 ys after Vertical All 2 us 0 ys 2 us
+Interrupt Signal
+Register | All 2us 0 us 2 ys
+Blank Bit 0
+Active Display Area Multicolor 2 us 0 - 1.5 us 2 - 3.5 us
+2-42.2
+2.2.1
+2.2.2
+VDP Interrupt
+The VDP iNT output pin is used to generate an interrupt at the end of each active-display scan, which is about every 1/60
+second for the TMS9918A/9328A and 1/50 second for the TMS9929A. The INT output is active when the Interrupt
+Enable bit (iE) in VDP Register 1 is a 1 and the F bit of the status register is a 1. Interrupts are cleared when the status
+register is read.
+VDP Initialization
+The VDP is externally initialized whenever the RESET input is active (low) and must be held low for a minimum of 3
+microseconds. The external reset synchronizes all clocks with its falling edge, sets the horizontal and vertical counters to
+known states, and clears VDP registers 0 and 1. The video display is automatically blanked since the BLANK bit in VDP
+register 1 becomes a0. The VDP, however, continues to refresh the VRAM even though the display is blanked. While the
+RESET fine is active, the VDP does not refresh the VRAM.
+WRITE-ONLY REGISTERS
+The eight VDP write-only registers are shown in Figure 2-3. They are loaded by the CPU as described in Section 2.1.2.
+Registers 0 and 1 contain flags to enable or disable various VDP features and modes. Registers 2 through 6 contain values
+that specify starting locations of various sub-blocks of VRAM. The definitions of these sub-blocks are described in Section
+2.4. Register 7 is used to define backdrop and text colors.
+Each register is described in the following paragraphs.
+Register 0
+Register 0 contains two VDP option control bits. All other bits are reserved for future use and must be Os.
+BIT6 M3 (mode bit 3) (see Section 2.3.2 for table and description)
+BIT 7 External VDP enable/disable
+0 disables external VDP input
+1 enables external VDP input
+NOTE
+Enabling bit 7 in the TMS9928A/9929A causes A-Y and B-Y to go to the sync level only
+when all planes in front of the pixel under question are transparent.
+Register 1 (contains 8 VDP option control bits)
+BIT O 4/16K selection
+0 selects 4027 RAM operation
+1 selects 4108/4116 RAM operation
+BIT 1 BLANK enable/disable
+0 causes the active display area to blank
+1 enables the active display
+Blanking causes the display to show border color only
+BIT 2 lE Unterrupt Enable)
+0 disables VDP interrupt
+1 enables VDP interrupt
+BIT 3,4 M1, M2 (mode bits 1 and 2)
+Mi, M2 and M3 determine the operating mode of the VOP:
+M1 M2 M3
+0 0 0 Graphics | mode
+0 9 1 Graphics I! mode
+0 1 0 Multicolor Mode
+1 0 0 Text mode
+BIT 5 ReservedBIT 6 Size (sprite size select)
+0 selects Size 0 sprites (8 x 8 bit)
+1 selects Size 1 sprites (16 x 16 bits)
+BIT 7 MAG (Magnification option for sprites)
+0 selects MAGO sprites (1X)
+1 selects MAG1 sprites (2X)
+REGISTER
+STATUS
+(READ-ONLY)
+MSB LSB
+0 o f) 0 0 0 M3 EV
+4/16K PBLANKE 1E M1 M2 0 size | MAG
+T Y Y
+° 0 0 0 NAME TABLE BASE ADDRESS
+ri i l
+T T T T t T
+COLOR TABLE BASE ADDRESS
+lL l L i i L
+0 0 0 @ 0 PATTERN GENERATOR
+BASE ADDRESS,
+T T T T T T
+r) SPRITE ATTRIBUTE TABLE BASE ADDRESS
+L n L i i ]
+SPRITE PATTERN
+GENERATOR BASE
+6 0 0 0
+° ADORESS
+i l
+LU 1 ' ' T
+TEXT COLOR TEXT COLORG/BACKDROP COLOR
+I 1 n i i
+qT 7 t '
+F 5S c FIFTH SPRITE NUMBER
+L lk i i
+FIGURE 2-3 — VDP REGISTERS
+2-62.2.3
+2.2.4
+2.2.5
+2.2.6
+2.2.7
+2.2.8
+2.2.9
+Register 2
+Register 2 defines the base address of the Name Table sub-block. The range of its contents is fram 0 to 15. The contents of
+the register form the upper 4 bits of the 14-bit Name Table addresses; thus the Name Table base address is equal to
+(Register 2} *400(hex).
+Register 3
+Register 3 defines the base address of the Color Table sub-block. The range of its contents is from 0 to 255. The contents
+of the register form the upper 8 bits of the 14-bit Color Table addresses; thus the Color Table base address is equal to
+(Register 3) *40(hex).
+Register 4
+Register 4 defines the base address of the Pattern, Text or Multicolor Generator sub-block. The range of its contents is 0
+through 7. The contents of the register form the upper 3 bits of the 14-bit Generator addresses; thus the Generator base
+address is equal to (Register 4) *800(hex).
+Register 5
+Register 5 defines the base address of the Sprite Attribute Table sub-block. The range of its contents is from 0 through
+127. The contents of the register form the upper 7 bits of the 14-bit Sprite Attribute Table addresses; thus the base
+address is equal to (Register 5) *80(hex).
+Register 6
+Register 6 defines the base address of the Sprite Pattern Generator sub-block. The range of its contents is 0 through 7.
+The contents of the register form the upper 3 bits of the 14-bit Sprite Pattern Generator addresses; thus the Sprite Pattern
+Generator base address is equal to (Register 6) *800(hex).
+Register 7
+The upper 4 bits of Register 7 contain the color code of color 1 in the Text mode. The lower 4 bits contain the color code
+for color 0 in the Text mode and the backdrop color in all modes.
+Setup Values for VDP Registers 2 through 6.
+VRAM TABLE ADDRESSING
+Register 2 in the VDP contains the starting address for the Name Table sub-block.
+R2 * 400(16) = START ADDRESS
+R2 ADDRESS
+00 0000
+01 0400
+02 0800
+03 0COO — MAXIMUM NUMBER FOR 4K RAMS
+04 1000
+05 1400
+06 1800
+07 1C00
+08 2000
+09 2400
+0A 2800
+OB 2C00
+oc 3000
+OD 3400
+OE 3800
+OF 3C00 — MAXIMUM NUMBERRegister 3 in the VDP contains the starting address for the Color Table.
+(R3) * 40(16) STARTING ADDRESS
+START START START
+R3 ADDRESS R3 ADDRESS R3 ADDRESS
+00 0000 28 0A00 50 1400
+01 0040 29 0A40 51 1440
+02 0080 2A 0A80 52 1480
+03 o0ca 2B OACO 53 14C0
+04 0700 2c oBoo 54 1500
+05 0140 2D 0B40 55 1540
+06 0180 2E 0B80 56 1580
+07 01co aF OBCO 57 15CO
+08 0200 30 ocoo 58 1600
+09 0240 31 0c40 59 1640
+0A 0280 32 ocso 5A 1680
+08 02C0 33 occo 5B 16CO
+0c 0300 34 ob00 5C 1700
+oD 0340 35 0D40 5D 1740
+OE 0380 36 oD80 5E 1780
+OF 03CO 37 oDCco 5F 17CO
+10 0400 38 OE00 60 1800
+11 0440 39 OE40 61 1840
+12 0480 3A oO£80 62 1880
+13 04CO 3B OECO 63 18CO
+14 0500 3c OFOO 64 1900
+15 0540 3D OF 40 65 1940
+16 0580 3E OF80 66 1980
+17 osco 3F OFCO* 67 19CO
+18 0600 40 1000 68 1A00
+19 0640 41 1040 69 1A40
+1A 0680 42 1080 6A 1A80
+1B O6CO 43 10C0 6B 1ACO
+1c 0700 44 1100 6c 1B00
+1D 0740 45 1140 6D 1B40
+1E 0780 46 1180 6E 1B80
+1F 07C0 47 110 6F 1BCO
+20 0800 48 1200 70 1C00
+21 0840 49 1240 71 1€40
+22 0880 4A 1280 72 1C80
+23 o8co 4B 12CO 73 1CCO
+24 0900 4c 1300 74 1D00
+25 0940 4D 1340 75 1D40
+26 0980 4E 1380 76 1D80
+27 asco 4F 13C0 77 1DCO
+“Maximum number for 4K RAMS
+2-8{R3)* 4046) STARTING ADDRESS (Concluded)
+START START START
+R3 ADDRESS R3 ADDRESS R3 ADDRESS
+78 1E00 A6 2980 D3 34CO
+79 1€40 AT 29C0 D4 3500
+7A 1E80 A8 2A00 D5 3540
+7B 1£CO AQ 2A40 D6 3580
+7C 1F00 AA 2A80 D7 35C0
+7D 1£40 AB 2ACO D8 3600
+7E 1F80 AC 2800 D9 3640
+7e 1FCO AD 2B40 DA 3680
+80 2000 AE 2880 DB 36C0
+81 2040 AF 2BCO DC 3700
+82 2080 B0 2C00 DD 3740
+83 20C0 B1 2C40 DE 3780
+84 2100 B2 2c80 DF 37C0
+85 2140 B3 2CCo EO 2800
+86 2180 B4 2D00 E1 3840
+87 2100 BS 2D40 E2 3880
+88 2200 B6 2D80 E3 38C0
+89 2240 B7 2DC0 E4 3900
+8A 2280 BS 2E00 ES 3940
+8B 22C0 Bg 2E40 E6 3980
+8C 2300 BA 2E80 E7 39C0
+8D 2340 BB 2ECO Eg 3A00
+8E 2380 BC 2F00 Eg 1A40
+8F 23C0 BD 2F40 EA 3A80
+90 2400 BE 2F80 EB 3ACO
+91 2440 BF 2FCO EC 3B00
+92 2480 co 3000 ED 3B40
+93 24C0 C1 3040 EE 3B80
+94 2500 c2 3080 EF 3BCD
+95 2640 c3 30C0 FO 3c00
+96 2580 C4 3100 FA 3C40
+97 25C0 C5 3140 F2 3C80
+os nas c6 3180 F3 3CCO
+oA 3680 C7 31C0 F4 2D00
+9B >6CO cB 3200 F5 3D40
+9C 2700 c9 3240 F6 3D80
+9p 3740 CA 3280 F7 3DC0
+o£ 5780 CB 32C0 Fg 3E00
+OF 37C0 cc 3300 F9 3E40
+AO 2800 cD 3340 FA 3E80
+Al 3840 CE 3380 FB 3ECO
+A2 2880 CF 33C0 FC 3F00
+A3 28C0 DO 3400 FD 3F40
+A4 2900 D1 3440 FE 3F80
+AS 2940 D2 3480 FF 3FCO
+2-9Register 4 in the VDP contains the starting address for the Pattern Generator Sub-block.
+(R4) * 800(1g) = START ADDRESS
+START
+R4 ADDRESS
+00 0000
+01 0800 — Max # for 4K RAMS
+02 1000
+03 1800
+04 2000
+05 2800
+06 3000
+07 3800 — Max # for 16K RAMS
+Register 5 in the VDP contains the starting address for the Sprite Attribute Table.
+(R5) * 80(16) = START ADDRESS
+START START START START
+RS ADDRESS R5 ADDRESS RS ADDRESS R5 ADDRESS
+00 0000 21 1080 40 2000 60 3000
+01 0080 22 1100 a1 2080 61 3080
+02 0400 23 1180 42 2100 62 3100
+03 0180 24 1200 43 2180 63 3180
+04 0200 25 1280 44 2200 64 3200
+05 0280 26 1300 45 2280 65 3280
+06 0300
+07 0380 27 1380 46 2300 66 3300
+08 0400 28 1400 47 2380 67 3380
+09 0480 29 1480 48 2400 68 3400
+OA 0500 2A 1500 49 2480 69 3480
+0B 0580 2B 1580 4A 2500 6A 3500
+oc 0600 2c 1600 4B 2580 6B 3580
+oD 0680 2D 1680 4c 2600 6C 3600
+OE 0700 9E 1700 4D 2680 6D 3680
+OF 0780 2F 1780 4E 2700 6E 3700
+10 0800 30 1800 AF 2780 6F 3780
+1 0880 34 1880 50 2800 70 3800
+12 0900 39 1900 51 2880 71 3880
+13 0980 33 1980 52 2900 72 3900
+14 oACO 34 1A00 53 2980 73 3980
+15 OA80 64 2A00 74 3A00
+16 0800 35 1A80 55 2A80 75 3A80
+17 0B80 36 1800 56 2800 76 3B00
+18 ocoo 37 1B80 57 2880 77 3B80
+19 ocso 38 1C00 58 2c00 78 3C00
+1A opoo 39 1080 59 2C80 79 3C80
+1B oD80 3A 1D00 5A 2D00 7A 3D00
+1c OE00 3B 1D80 5B 2080 7B 3D80
+1D oE8O 3c 1E00 5C 2E00 7c 3E00
+1E OFOO 3D 1E80 5D 2E80 7D 3E80
+1F OF80* 3E 1FOO 5E 2F00 7E 3F00
+20 1000 3F 1F80 5E 2F80 7F 3F80
+*Maximum number for 4K RAMS
+2-102.3
+2.3.1
+2.3.2
+2.3.3
+Register 6 contains the value for the starting address of the Sprite Pattern Generator sub-block.
+STARTING ADDRESS = R6 *<800
+START
+R6 ADDRESS
+00 0000
+01 0800 — Max # for 4K DRAMS
+02 1000
+03 1800
+04 2000
+05 2800
+06 3000
+07 3800 — Max # for 16K RAMS
+STATUS REGISTER
+The VDP has a single 8-bit status register that can be accessed by the CPU. The status register contains the interrupt pend-
+ing flag, the sprite coincidence flag, the fifth sprite flag, and the fifth sprite number, if ane exists. The format of the status
+register is shown in Figure 2-3 and is discussed in the following paragraphs.
+The status register may be read at any time to test the F, C, and 5S status bits. Reading the status register will clear the
+interrupt flag, F. However, asynchronous reads will cause the frame flag (F) bit to be reset and therefore missed. Conse-
+quently, the status register should be read only when the VDP interrupt is pending.
+Interrupt Flag (F)
+The F status flag in the status register is set to 1 at the end of the raster scan of the last line of the active display. It is reset
+to a0 after the status register is read or when the VDP is externally reset. If the Interrupt Enable bit in VDP Register 1 is
+active (1}, the VDP interrupt output (INT) will be active (low) whenever the F status flag is a 1.
+Note that the status register needs to be read frame by frame in order to clear the interrupt and receive the new interrupt of
+the next frame.
+Coincidence Flag {C)
+The C status flag in the status register is set to a 1 if two or more sprites coincide, Coincidence occurs if any two sprites on
+the screen have one overlapping pixel. Transparent colored sprites, as well as those that are partially or cornpletely off the
+screen, are also considered. Sprites beyond the Sprite Attribute Table terminator (D016) are not considered. TheC flag is
+cleared to a 0 after the status register is read or the VDP is externally reset. The status register should be read immediately
+upon powerup to ensure that the coincidence flag is reset.
+The VOP checks each pixel position for coincidence during the generation of the pixel regardless of where it is located on
+the screen. This occurs every 1/60th of a second for the TMS9918A and TMS9928A and every 1/50th of a second for the
+TMS99239A. Thus, when moving sprites more than one pixel position during these intervals, it is possible for the sprites to
+have multiple pixels overlapping or even to have passed completely over one another when the VDP checks for coin-
+cidence.
+Fifth Sprite Flag (5S) and Number
+The 5S status flag in the status register is set to a 1 whenever there are five or more sprites on a horizontal line (lines 0 to
+192) and the frame flag is equal to a 0. The 55 status flag is cleared to a O after the status register is read or the VDP is
+externally reset. The number of the fifth sprite is placed into the lower 5 bits of the status register when the 55 flag is set
+and is valid whenever the 5S flag is 1. The setting of the fifth sprite flag will not cause an interrupt.
+2-112.4 VIDEO DISPLAY MODES
+The VDP displays an image on the screen that can best be envisioned as a set of display planes sandwiched together.
+Figure 2-4 shows the definition of each of the planes. Objects on planes closest to the viewer have higher priority. In cases
+where two entities on two different planes are occupying the same spot on the screen, the entity on the higher priority
+plane will show at that point. For an entity on a specific plane to show through, all planes in front of that plane must be
+transparent at that point. The first 32 planes (Figure 2-5) each may contain a single sprite. The areas of the Sprite Planes,
+outside of the sprite itself, are transparent. Since the coordinates of the sprite are in terms of pixels, the sprite can be posi-
+tioned and moved about very accurately. Sprites are available in three sizes: 8 x 8 pixels, 16 x 16 pixels, and 32 x 32
+pixels.
+Behind the Sprite Planes is the Pattern Plane. The Pattern Plane is used for textual and graphics images generated by the
+Text, Graphics |, Graphics fl, or Multicolor modes. Behind the Pattern Plane is the backdrap, which is larger in area than
+the other planes so that it forms a border around the other planes. The last and lowest priority plane is the External VDP
+Plane. its image is defined by the external VDP input pin which allows the TMS9918A to mix the external video signal
+internal to the chip,
+This mixing must occur outside of the chip for the TMS9928A and TMS9929A. This is achieved through the color dif-
+ference outputs swinging to a special level (sync level is shown in Figure 2-6) not used by the color difference signals in
+normal operation. This occurs when bit 7 of Register 0 is set high. External mixing circuitry is required to detect this change
+in the level of the color difference signals and then switch from the VDP signals to an external source's signals (see Figures
+2-7 and 2-8).
+VDP CHIP
+BLACK
+EXTERNAL
+a VDP INPUT
+e
+° BACKDROP (SOLID COLOR)
+PATTERNS
+(CHARACTER-ORIENTED}
+I
+f
+i
+i
+|
+i
+BACKDROP \
+—_—- -~O
+al
+SPRITES
+(OBJECT-ORIENTED}*
+FIGURE 2-4 — VDP DISPLAY PLANES (DEFINITION)
+2-12(S3NV1d Ze 1Su13) SaNWId AW1dSIG dGA ~ &t aNd
+1.
+v
+0 ALIWdS
+“>
+w w
+° La Ltu ds
+é ALldds
+£ 311d
+b aL lud s
+S 3Lldds
+9 3Ltdds
+\> 2 311udS
+<> 8 AL IW dS
+l€ Jila ds
+IN V Id
+OOLLINW
+NYdLLWd
+INV 1d dO uaN OV E
+dQA TW NY3 LX3
+2-13V WHITE
+Y
+V BLACK
+V SYNC
+V WHITE
+R-Y
+V BLACK
+DETECTION
+V SYNC LEVEL
+V WHITE
+B-Y
+V BLACK ——
+ee DETECTION
+VsYNC —— | LEVEL
+| i
+NORMAL OPERATIONS =| REGISTER o!vop SELECTED EXT VIDEO SIGNALS
+;BIT7HIGH 'REGISTERO I| SELECTED REGISTER O,
+! IBIT 7 Low | BIT 7 HIGH
+l { !
+* ONLY PRESENT IN TMS9929A ' ! "
+FIGURE 2-6 — TMS9928A/9929A SIGNAL WAVEFORMS FOR MULTIPLE VDP OPERATION
+2-14TMS9928A
+TMS9929A
+“> SELECTED R-Y
+~~ SELECTED B-Y
+——p SELECTED Y
+VREF OW
+EXT
+R-Y
+< EXT
+B-Y SOURCE
+“S oe — TMS9928A/
+4 Y 9929A
++
+FIGURE 2-7 — USING COLOR DIFFERENCE SIGNALS TO MIX EXTERNAL COLOR DIFFERENCE TYPE SOURCE
+“Gh
+COLOR
+R-Y
+TMS9928A B-Y
+TMS9929A e >
+Y
+>
+VREF
+Oh
+VIDEO
+ENCODER
+VDP
+VIDEO
+[>
+SELECTED
+VIDEO
+EXTERNAL
+VIDEO
+FIGURE 2-8 — USING COLOR DIFFERENCE SIGNALS TO Mix EXTERNAL VIDEO SOURCES
+2-15The backdrop consists of a single color used for the display borders and as the default color for the active display area. The
+default color is stored in the VDP Register 7. When the backdrop color register contains the transparent code, the
+backdrop automatically defaults to black if the external VDP mode is not selected.
+The 32 Sprite Planes are used for the 32 sprites in the Multicolor and Graphics modes. They are not used in the Text mode
+and are automatically transparent. Each of the sprites can cover an8 x 8,16 x 16, or32 x 32 pixel area on its plane. Any
+part of the plane not covered by the sprite is transparent. All or part of each sprite may also be transparent. Sprite 0 is on
+the outside or highest plane, and sprite 31 is on the plane immediately adjacent to Pattern Plane. Whenever a pixel in a
+Sprite Plane is transparent, the color of the next plane can be seen through that plane. If, however, the sprite pixel is non-
+transparent, the colors of the lower planes are automatically replaced by the sprite color.
+There is also a restriction on the number of sprites on a line. Only four sprites can be active on any horizontal line. Addi-
+tional sprites on a line will be automatically made transparent for that line. Only those sprites that are active on the display
+will cause the coincidence flag to set. The VDP status register provides a flag bit and the number of the fifth sprite
+whenever this occurs. The Pattern Plane is used in the Text, Multicolor, and Graphics modes for display of the graphic pat-
+terns of characters. Whenever a pixel on the Pattern Plane is nontransparent, the backdrop color is automatically replaced
+by the Pattern Plane color. When a pixel in the Pattern Plane is transparent, the backdrop color can be seen through the
+Pattern Plane.
+The VDP has four video color display modes that appear on the Pattern Plane: Graphics | mode, Graphics | mode, Text
+mode, and Multicolor mode. Graphics | and Graphics {f modes cause the Pattern Plane to be broken up into groups of 8 x
+8 pixels, called pattern positions. Since the full image is 256 x 192 pixels, there are 32 x 24 pattern positions on the
+screen in the Graphics modes.
+In Graphics | mode, 256 possible patterns may be defined for the 768 pattern positions with two unique colors allowed for
+each line of a pattern definition. Thus, all 15 colors plus transparent may be used in a single pattern position.
+In Text mode, the Pattern Plane is broken into groups of 6 x 8 pixels, called text positions. There are 40 x 24 text posi-
+tions on the screen in this mode. In Text mode, sprites do not appear on the screen and two colors are defined for the
+entire screen by VDP Register 7.
+In Multicolor mode, the screen is broken into a grid of 64 x 48 positions, each of which is a4 x 4 pixel. Within each posi-
+tion, one unique color is allowed.
+The VDP registers define the base addresses for several sub-blocks within VRAM. These sub-blocks form tables which are
+used to produce the desired image on the TV screen. The Sprite Pattern Generator Tabie and the Sprite Attribute Table are
+used to form sprites. The contents of these tables must all be provided by the microprocessor. Animation is achieved by
+altering the contents of VRAM in real time.
+The VDP can display the 15 colors shown in Table 2-3. The VDP colors also provide eight different gray levels for displays
+on monochrome television; the luminance value in the table indicates these levels, 0.00 being black and 1.00 being white.
+All other values in the table are expressed as percentages of the white/black voltage swing.
+NOTE
+The gray levels differ slightly for the TMS9918A when compared to the
+TMS9928A/9929A.
+Whenever all planes are of the transparent color at a given point, and external video is not
+selected, the color shown at that point will be black.
+2-162.4.1
+TABLE 2-3 - COLOR ASSIGNMENTS
+TMS9918A TMS99284/9929A
+COLOR COLOR LUMINANCE CHROMINANCE COLOR
+HEX (DC) (AC VALUE) DIFFERENCE
+VALUE Y R-Y¥ B-Y
+0 TRANSPARENT 0.00 - - - -
+1 BLACK 0.00 - 0.00 47 47
+2 MEDIUM GREEN -53 53 53 O7 .20
+3 LIGHT GREEN 67 40 .67 17 27
+4 DARK BLUE .40 60 40 4 1.00
+5 LIGHT BLUE 53 53 53 43 93
+6 DARK RED .47 47 47 83 30
+7 CYAN 67 60 73 0.00 70
+8 MEDIUM RED 53 -60 53 93 27
+9 LIGHT RED .67 60 .67 93 .27
+A DARK YELLOW 73 47 73 57 .07
+B LIGHT YELLOW 80 33 80 57 17
+c DARK GREEN 46 47 47 13 23
+D MAGENTA 53 40 53 73 67
+E GRAY 80 - .80 47 47
+F WHITE 1.00 - 1.00 47 47
+~ BLACK LEVEL 0.00 ~ 0.00 47 47
+- COLOR BURST 0.00 40 0.00 47(28A) 1(2BA)
+73(29A) 2(29A)
+- SYNC LEVEL ~0.40 “ ~.46 47 47
+- EXTERNAL VIDEO ~ - 0.00 7 47
+~ LEVEL ~ ~ 0.00 -.46 ~.46
+Graphics | Mode
+The VDP is in Graphics | mode when M1, M2, and M3 bits in VOP registers 1 and 0 are zero. When in this mode the Pat-
+tern Plane is divided into a grid of 32 colurnns by 24 rows of pattern positions as shown in Figure 2-9). Each of the pattern
+positions contains 8 x 8 pixel. The tables in VRAM used to generate the Pattern Plane are the Pattern Generator, Name,
+and Color Tables which require 2848 VRAM bytes. Figure 2-9 illustrates the mapping of these tables into the Pattern
+Plane. Less memory is required if all 256 possible pattern definitions are not required. The tables can be overlapped to
+reduce the amount of VRAM needed for pattern generation. Examples of VRAM memory allocation are provided in Section
+3.3.
+ROW 6
+ROW 1
+ROW 22
+ROW 23
+FIGURE 2-9 — PATTERN GRAPHICS NAME TABLE MAPPING
+0 1 ° 30 31
+°
+32 33 62 63
+e Py
+e ACTIVE DISPLAY AREA Ld
+e s
+704 705 734 735
+e he
+736 737 eee 766 767
+2-17PATTERN POSITION 0
+BASE ADDRESS 0 PATTERN POSITION 1
+1 PATTERN
+; 2 POSITION 31
+1
+2 BASE
+PATTERN
+ADDRESS meeTtON
+N er 8M PATTERN =M— o 24 POSITIONS
+7) ays 7 KB BYTES) ~
+766
+767 i
+PATTERN 2048 PATTERN PLANE PATTERN
+NAME TABLE POSITION
+2047
+767
+PATTERN
+GENERATOR TABLE
+= (M/8) Fooroni [COLORof—
+31
+PATTERN
+CULOR TABLE
+FIGURE 2-10 — GRAPHICS | MODE MAPPING
+The Pattern Generator Table contains a library of patterns that can be displayed in the pattern positions. It is 2048 bytes
+long and is arranged into 256 patterns, each of which is 8 bytes long, yielding 8 x 8 bits. All of the 1s in the 8-byte pattern
+can designate one color (color 1), while all the Os can designate another color (color 0).
+The full 8-bit pattern narne is used to select one of the 256 pattern definitions in the Pattern Generator Table. The table is a
+2048-byte block in VRAM beginning on a 2-kilobyte boundary. The starting address of the table is determined by the
+generator base address in VOP Register 4. The base address forms the three MSBs of the 14-bit VRAM address for each
+Pattern Generator Table entry. The next 8 bits indicate the 8-bit name of the selected pattern definition. The lowest 3 bits
+of the VRAM address indicate the row number within the pattern definition.
+There are 8 bytes required for each of the 256 possible unique 8 = 8 pattern definitions. The first byte defines the first row
+of the pattern, and the second byte defines the second row. The first bit of each of the eight bytes defines the first column
+of the pattern. The remaining rows and columns are similarly defined. Each bit entry in the pattern definition selects one of
+the two colors for that pattern. A 7 bit selects the color code (color 1) contained in the most significant 4 bits of the cor-
+responding color table byte. A 0 bit selects the other color code (color 0). An example of pattern definition mapping is pro-
+vided in Figure 2-11.
+COLUMN BIT
+ROW/BYTE (PATTERN) (PATTERN DEFINITION)
+Oo 1 2 3 4 *§& 0 1 2 3 4 56 6 7
+0 c c Cc ¢c ¢ 0 1 1 41 41 4 0 «0
+1 c 0 0 00 0 1 0 0
+2 c 0 0 0 090 1 0 0
+3 Ooan ORE ORE© 0 0 1 141 1 41 0 0
+4 c 000 0 0 1 0 0
+5 c 0 0 0 0 0 1 0 90
+6 c Cc Cc Cc ¢ oO 11 141 41 1 0 90
+7 0 0 0 0 0 0 0 0
+NOTES: VOP ragister 7 entry: 7146.
+Color code 7 is cyan (signified above by ‘C*).
+Color code 1 is black (signified above by a space).
+Bit O is the most significant bit of each data byte.
+FIGURE 2-11 — PATTERN DISPLAY MAPPING
+2-182.4.2
+The color of the 1s and Os is defined by the Pattern Color Table that contains 32 entries, each of which is 7 byte long. Each
+entry defines two colors: the most significant 4 bits of each entry define the color of the 1s, and the least significant 4 bits
+define the color of the Os. The first entry in the color table defines the colors for patterns 0 ta 7; the next entry for patterns
+8 to 15, and so on. (See Table 2-4 for assignments.) Thus, 32 different pairs of colors may be displayed simultaneously.
+The Pattern Name Tabie is located in a contiguous 768-byte block in VRAM beginning on a 1-kilobyte boundary. The start-
+ing address of the Name Table is determined by the 4-bit Name Table base address field in VDP Register 2. The base
+address forms the upper 4 bits of the 14-bit VRAM address. The lower 10 bits of the VRAM address are formed from the
+row and column counters. An example of pattern name table addressing is given in Section 3.3.
+TABLE 2-4 — GRAPHICS t MODE COLOR TABLE
+Byte No. Pattern No, Byte No. Pattern No.
+0 0..7 16 128.135
+1 8..15 7 136.143
+2 16.23 18 144,161
+3 24.31 19 152.159
+4 32..39 20 160..167
+5 40..47 21 168..175
+6 48..55 22 176.183
+7 56..63 23 184,.191
+8 64..71 24 192..199
+3 72..79 25 280..207
+10 80..87 26 208..215
+1 88..95 27 216.223
+12 96..103 238 224..231
+3 104.141 29 232,.239
+14 112,.119 30 240.247
+1§ 120..127 31 248-255
+Each byte entry in the Name Table is either the name of or the pointer to a pattern definition in the Pattern Generator Tabie.
+The upper 5 bits of the 8-bit name identify the color group of the pattern. There are 32 groups of 8 patterns. The same two
+colors are used for all eight patterns in a group; the color codes are stored in the VDP Color Table. The Color Table is
+located in a 32-byte clock in VRAM beginning on a 64-byte boundary. The table starting address is determined by the 8-bit
+Color Table base address in VDP Register 3. The base address forms the upper 8 bits of the 14-bit Color Table entry VRAM
+address. The next bit is a 0 and the lowest 5 bits are equal to the upper 5 bits of the corresponding Name Table entries.
+Since the tables in VRAM have their base addresses defined by the VDP registers, a complete switch of the values in the
+tables can be made by simply changing the values in the VDP registers. This is especially useful when one wishes to time-
+slice between two or more screens of graphics.
+When the Pattern Generator Table is joaded with a pattern set, manipulation of the Pattern Name Table contents can
+change the appearance of the screen. Alternatively, a dynamically changing set of patterns throughout the course of a
+graphics session is easily accomplished since all tables are in VRAM. A total of 2848 VRAM bytes are required for the Pat-
+tern, Name, Color and Generator tables. Less memory is needed if all 256 possible pattern definitions are not required; the
+tables can be overlapped to reduce the amount of VRAM needed for pattern generation. Examples of VRAM memory
+allocation are provided in Section 3.3. ;
+Graphics lf Mode
+The VDP is in the Graphics 11 mode bits (M1 = 0, M2 = 0 and M3 = 1). The Graphics ff mode is similar to Graphics | mode
+except it allows a larger library of patterns so that a unique pattern generator entry may be made for each of the 768 (32 x
+24) pattern positions on the video screen. Additionally, more color information is included in each 8 x 8 graphics pattern.
+Thus, two unique colors may be specified for each byte of the 8 x 8 pattern. A larger amount of VRAM (12 kilobytes) is
+required to implement the full usage of the Graphics I! mode.
+Like Graphics | mode, the Graphics I! mode Pattern Name Table contains 768 entries which correspond to the 768 pattern
+positions on the display screen. Because the Graphics | mode pattern names are only8 bits in length, a maximum of 256
+pattern definitions may be addressed using the addressing scheme discussed in Section 2.4.10. Graphics || mode,
+however, segments the display screen into three equal parts of 256 pattern positions each and also segments the Pattern
+2-19Generator Tabie into three equal blocks of 2048 bytes each. Pattern definitions in the first third of the display screen cor-
+respond to pattern positions in the upper third. Likewise, pattern definitions in the second and third blocks of the Pattern
+Generator Table correspond to the second and third areas of the Pattern Plane.
+The Pattern Name Table is also segmented into three blocks of 256 names each so that names found in the upper third
+reference pattern definitions are found in the upper 2048 bytes in Pattern Generator Table. Similarly, the second and third
+blocks reference pattern definitions in the second 2048-byte block and third-2048 byte block, respectively. Thus, if 768
+patterns are uniquely specified, an 8-bit pattern name will be used three times, once in each segment of the Pattern Name
+Table. The Pattern Generator Table falls on 8-kilobyte boundaries and may be focated in the upper or lower half of 16K
+memory based on the MSB of the pattern generator base in VDP Register 4. The LSBs must be set to all 1s.
+The Color Table is also 6144 bytes long and is segmented into three equal blocks of 2048 bytes. Each entry in the Pattern
+Color Table is 8 bytes which provides the capability to uniquely specify color 1 and color 0 for each of the 8 bytes of the
+corresponding pattern definition. The addressing scheme is exactly like that of the Pattern Generator Table except for the
+location of the table in VRAM. This is controlled by the loading of the MSB of the color base in VDP Register 3. The LSBs
+must be set to all 1s.
+Figure 2-12 illustrates the Graphics Il mode mapping scheme. Note that pattern names, P1, P2, and P3, correspond to pat-
+tern generator entries in the three blocks of the Pattern Generator Table. Note also how these three names map to the
+display screen. Figure 2-13 is an example of a Pattern Generator and Pattern Color Table entry.
+PATTERN 2M1
+(@ BYTES)
+PATTERN POSITION 0
+PATTERN
+2047 PATTERN POSITION 1 POSITION
+2048 [ ‘¥ a
+PATTERN FH [td ie
+ry (8 BYTES) hi} PATTERNposition
+4095 PATTERN
+Nt Pt = 4096 [he position
+255
+28s PATTERN 2M3 Je PATTERN POSITION 256
+———— ie BYTES) y-—\ PATTERN POSITION
+286 oe2}e~ pis
+6143 PATTERN
+N2 P2 [Che rosrtion
+PATTERN GENERATOR 511
+P eae |_ MO" PATTERN POSITION 512
+611 1s a\g.. PATTERN POSITION
+512 ‘| 0 oa 2 od “ng
+PATTERN
+= PATTERN 461 [e- hedHION
+N3 ig BYTES)
+PATTERN PLANE
+2087
+767 2048
+PATTERN NAME PATTERN #M2
+TABLE (8 BYTES)
+4095
+4096 4
+PATTERN 2M3
+(8 BYTES)
+6143
+PATTERN COLOR
+TABLE
+FIGURE 2-12 ~ GRAPHICS 1] MODE MAPPING
+2-20ROWO
+2.4.3
+~ ~ Oo om & WN
+o + 0 0 0 060 6 1
+0 869 1 0006 1 «06
+o 0 9 + 6 1060 6
+0 60 @ 0 1606 0
+o0 0 0 0 10 06 86
+0 0 0 0 16 0 0
+o 8@ 60 0 1060 6 86
+o 0 6 0 416 6 9
+PATTERN GENERATOR
+TABLE ENTRY
+Multicolor Mode
+vn aun wvnw.rTr wz @
+_
+on on wow DO DO wD @
+onmawmwmnnn @
+oD mnnaow ww
+oD nm omeoeoa w
+PATTERN
+onmonononewendoyw w
+on omwmnonese oO
+own o Be @2 wo DW
+0 3.4 7
+1 (BLACK) B (LT. YELLOW)
+7 (CYAN) B (LT. YELLOW)
+C (GREEN) B (LT. YELLOW)
+E (GRAY) B (LT. YELLOW)
+8 (MED. RED) | B (LT. YELLOW)
+5 (LT. BLUE) B (LT. YELLOW)
+6 (DK. RED) 6B (LT. YELLOW)
+D {MAGENTA}; 8 (LT. YELLOW)
+PATTERN COLOR
+TABLE ENTRY
+FIGURE 2-13 — PATTERN DISPLAY MAPPING
+0 ROW
+aw Oo om £& W WD
+The VDP is in Multicolor mode when mode bits M1 = 0, M2 = 1, and M3 = Q. Multicolor mode provides an unrestricted
+64 x 48 color square display. Each color square contains a 4 x 4 block of pixels. The color of each of the color squares
+can be any one of the 15 video display colors plus transparent. Consequently, all 15 colors can be used simultaneously in
+the Multicolor mode. The Backdrop and Sprite Pianes are still active in the Multicolor mode.
+The Multicolor Name Table is the same as that for the graphics modes, consisting of 768 name entries, although the name
+no longer points to a color list. Color is now derived from the Pattern Generator Table. The name points to an 8-byte seg-
+ment of VRAM in the Pattern Generator Table.
+Only 2 bytes of the 8-byte segment are used to specify the screen image. These 2 bytes specify four colors, each color oc-
+cupying a4 x 4-pixel area. The 4 MSBs of the first byte define the color of the upper left quarter of the multicolor pattern;
+the LSBs define the color of the upper right quarter. The second byte similarly defines the lower left and right quarters of
+the multicolor pattern. The 2 bytes thus map into an 8 = 8-pixel multicolor pattern. (See Figure 2-14).
+COLORA | COLOR B
+COLORC | COLORD
+2 BYTES FROM
+PATTERN GENERATOR TABLE
+2 PIXELS
+jo——— 8 PIXELS ———>f
+TT, 8
+MULTICOLOR PATTERN
+FIGURE 2-14 — MULTICOLOR LIST MAPPING
+2-21The location of the 2 bytes within the 8-byte segment pointed to by the name is dependent upon the screen position where
+the name is mapped. For names in the top row (names 0-31), the 2 bytes are the first two within the groups of 8-byte
+segments pointed to by the names. The next row of names (32-63) uses the bytes 3 and 4 within the 8-byte segments. The
+next row of names uses bytes 5 and 6 while the last row of names uses bytes 7 and 8. This series repeats for the remainder
+of the screen.
+For example, referring to Figure 2-15 if Name Table entry 0 {pattern position 0) multicolor block #N {name = N), the
+multicolor pattern displayed will be an 8 x 8-pixel block consisting of colors A, B, C, and D which comprise the first two
+bytes of the Multicolor Table. lf, however, name #N is located in Name Table entry 33, (Pattern position 33), the colors
+displayed will be colors E, F, G, and H as specified by bytes 3 and 4 of the multicolor block pointed to. by the name.
+Likewise, pattern positions which fie in rows 2 and 3 would cause colors |, J, K, L and colors M, N, O, P, respectively, to
+be displayed. Thus, it can be seen that the color displayed from the multicolor generator block is dependent upon pattern
+position on the screen. Figure 2-16 illustrates the Multicolor mode mapping scheme.
+VIDEO DISPLAY VRAM
+COLOR [COLOR
+PROWS 0, 4, 8, 12, 16, 20
+COLOR [COLOR
+c D
+4
+COLOR [COLOR
+E F 2 E F
+} ROWS 1,5, 9, 13, 17,21
+3 COLOR [COLOR
+G H G H
+<
+COLOR [coLtor
+\ J 4 ; F
+} ROWS 2,6, 10, 14, 18, 22
+cotor [coor
+K t 5 K t
+g {coLor |coLor
+p ROWS 3, 7, 11, 15, 19, 23
+7 [COLOR [COLOR
+° P ° Pp
+rd
+MSB LSB
+MULTICOLOR BLOCK #N GENERATOR BLOCK #N
+2 SQUARES WIDE
+8 SQUARES HIGH B BYTES
+FIGURE 2-15 — MULTICOLOR BLOCK DISPLAY
+2-222.4.4
+Aj 8 | rowo c [o
+0 0 COLUMN 0
+ROW 0 7
+Ai 8! rowo
+clo
+NAME
+Ei TE Row1
+—e | F GiH
+ROW 1
+8 BYTES G | 4 tid | Rowe
+KIL
+MIN | ows
+O|PF
+767 ROW 23 2047 l |
+KT] ROW 2
+PATTERN NAME PATTERN GENERATOR
+TABLE TABLE VIDEO DISPLAY
+M | Nt Row o lp 3
+BYTES POINTED TO
+BY NAMES
+FIGURE 2-16 — MULTICOLOR MODE MAPPING
+The mapping of VRAM contents to screen image is simplified by using duplicate names in the Name Table since the series
+of bytes used within the 8-byte segment specifies a2 x 8 color square pattern on the screen as a straightforward transla-
+tion from the 8-byte segment in VRAM pointed to by the common name.
+When used in this manner, 768 bytes are still used for the Narne Table and 1536 bytes are used for the color information in
+the Pattern Generator Table (24 rows x 32 columns x 8 bytes/pattern position}. Thus, a total of 1728 bytes in VRAM are
+required. It should be noted that the tables begin on even 1K and 2K boundaries and are therefore not contiguous. An ex-
+ample of multicolor VRAM memory allocation is given in Section 3.3.
+Text Mode
+The VOP is in Text made when mode bits M1 = 1, M2 = 0, and M3 = 0. In this mode, the screen is divided into a grid of
+40 text positions across and 24 down. (See Figure 2-17). Each of the text positions contains 6 pixels across and 8 pixels
+down. The tables used to generate the Pattern Plane are the Pattern Name Table and the Pattern Generator Table. There
+can be up to 256 unique patterns defined at any time. The pattern definitions are stored in the Pattern Generator Table in
+VRAM and can be dynamically changed. The VRAM contains a Pattern Name Table which maps the pattern definition into
+each of the 960 pattern cells on the Pattern Plane (Figure 2-18). Sprites are not available in Text mode.
+0 1 eo ee a 39
+eo ¢ 6
+40 a 78 79
+° ° ° ° °
+ee ACTIVE DISPLAY AREA oe
+oe ee
+880 681 o18 a
+eee
+920 921 968 369
+e e e
+FIGURE 2-17 — TEXT MODE NAME TABLE PATTERN POSITIONS
+2-22As with the Graphics modes, the Pattern Generator Table contains a library of text patterns that can be displayed in the text
+positions. It is 2048 bytes long and is arranged in 256 text patterns, each of which is 8 bytes long. Since each text position
+on the screen is only 6 pixels across, the least significant 2 bits of each text pattern are ignored, yielding 6 x 8 bits in each
+text pattern. Each 8-byte block defines a text pattern in which all the 1s in the text pattern take on one color when
+displayed on the screen, while all the Os take on another color. These colors are chosen by loading VDP Register 7 with the
+color 1 and color 0 in the left and right nibbles. respectively (see Section 2.2).
+a TEXT POSITION 0
+1 = 40 POSITIONS — i; POSITION 39
+0 2
+1
+2
+TEXT
+POSITION
+N M aM ee ed Oe 24 POSITIONS
+ome? TEXT
+968 PATTERN qc
+959
+M
+PATTERN
+2046
+NAME TABLE 2047 TEXT POSITION 959
+PATTERN
+GENERATOR
+TABLE
+COLOR 1 COLOR QO
+VDP REGISTER 7
+FIGURE 2-18 — MAPPING OF VRAM INTO THE PATTERN PLANE IN TEXT MODE
+In the Text mode, the Pattern Name Table determines the position of the text pattern on the screen as shown in Figure
+2-18. There are 960 entries in the Pattern Name Table, each 1 byte long. There is a one-to-one correspondence between
+text pattern positions on the screen and entries in the Pattern Name Table (40 x 24 = 960). The first 40 entries corre-
+spond to the top row of text pattern positions on the screen, the next 40 to the second row, and so on. The value of an
+entry in the Pattern Name Table indicates which of the 256 text patterns is to be placed at that spot on the Pattern plane.
+The Pattern Name Table is located in a contiguous 960-byte block in VRAM, beginning on a 1-kilobyte boundary. The
+starting address of the name table is determined by the 4-bit name table base address field in VDP Register 2. The base
+address forms the upper 4 bits of the 14-bit VRAM address. The lower 10 bits of the VRAM address point to 1 of 960 pat-
+tern cells. The name table is organized by rows. An example of Pattern Name Table addressing is given in Section 4.
+Each byte entry in the name table is the pointer to a pattern definition in the Pattern Generator Table. The same two colors
+are used for all 256 patterns; the color codes are stored in VDP Register 7.
+As the name implies, the Text mode is intended mainly for textual applications, especially those in which the 32 patterns-
+per-line in Graphics modes is insufficient. The advantage is that eight more patterns can be fitted onto one line; the disad-
+vantages are that sprites cannot be used, and only two colors are available for the entire screen,
+With care, the same text pattern set that is used in Text mode can be also used in Graphics | mode. This is done by ensur-
+ing that the least significant 2 bits of all the character patterns are 0. Thus, a switch from Text mode to Pattern mode
+results in a stretching of the space between characters, and a reduction of the number of characters per line from 40 to 32.
+As with the Graphics Modes, once a character set has been defined and piaced into the Pattern Generator, updating the
+Pattern Name Table will produce and manipulate textual material on the screen.
+The full 8-bit pattern name is used to select 1 of the 256 pattern definitions in the pattern generator table. The table is a
+2048-byte block in VRAM, beginning on a 2-kilobyte boundary. The starting address of the table is determined by the
+generator base address in VDP Register 4. The base address forms the 3 MSBs of the 14-bit VRAM address for each Pat-
+tern Generator Table entry. The next 8 bits are equal to the 8-bit name of the selected pattern definition. The lowest 3 bits
+of the VRAM address are equal to the row number within the pattern definition.
+There are 8 bytes required for each of the 256 possible unique 6 x 8 pattern definitions. The first byte defines the first row
+of the pattern, and the second byte defines the second row. The least significant 2 bits in each byte are not used. However,
+it is strongly recommended that these bits be Os. Each bit entry in the pattern definition selects one of the two colors for
+2-242.4.5
+that pattern. A 1 bit selects the color code (color 1) contained in the most significant 4 bits of VDP Register 7. A 0 bit
+selects the other color code (color 0) which is in the least significant 4 bits of the same VDP Register. Figure 2-18 is an ex-
+ample of pattern definition mapping.
+A total of 3008 VRAM bytes are required for the Pattern Name Generator Tables. Less memory is required if all 256 possi-
+ble pattern definitions are not required; the tables can be overlapped to reduce the amount of VRAM needed for pattern
+generation. Examples of VRAM memory allocation are provided in Section 3.3.
+Sprites
+The video display can have up to 32 sprites on the highest priority video planes. The sprites are special animation patterns
+which provide smooth motion and multilevel pattern overlaying. The location of a sprite is defined by the top left-hand cor-
+ner of the sprite pattern. The sprite can be easily moved pixel-by-pixel by redefining the sprite origin. This provides a simple
+but powerful method of quickly and smoothly moving special patterns. The sprites are not active in the Text mode. The 32
+Sprite Planes are fully transparent outside of the sprite itself.
+The sub-blocks in VRAM that define sprites are the Sprite Attribute Table (see Figure 2-19) and the Sprite Generator Table
+(see Section 4.4), These tables are similar to their equivalents in the pattern realm in that the Sprite Attribute Table
+specifies where the sprite goes on the screen, while the Sprite Generator Table describes what the sprite looks like. Sprite
+Pattern formats are given in Table 2-5.
+BIT
+0 1 2 3 4 5 6 7
+9 VERTICAL POSITION
+1 HORIZONTAL POSITION
+BYTE
+2 NAME
+3 EARLY
+CLocK 0 Qa 0 COLOR CODE
+BIT
+FIGURE 2-19 — SPRITE ATTRIBUTE TABLE ENTRY
+TABLE 2-5 — SPRITE PATTERN FORMATS
+SIZE MAG AREA RESOLUTION BYTES/PATTERN
+0 0 8x8 single pixel 8
+1 0 16 x 16 single pixel 32
+is] 1 16 x 16 2 x 2 pixels 8
+7 1 32 x 32 2 x 2 pixels 32
+Figure 2-20 illustrates the manner in which the VRAM tables map into the existence of sprites on the display. Since there
+are 32 sprites available for display, there are 32 entries in the Sprite Attribute Table. Each entry consists of four bytes. The
+entries are ordered so that the first entry corresponds to the sprite on the sprite 0 plane, the next to the sprite on the sprite
+1 plane, and so on. The Sprite Attribute Table is 4 x 32 = 128 and is located in a contiguous 128-byte block in VRAM,
+beginning on a 128-byte boundary.
+2-25The starting address of the table is determined by the 7-bit Sprite Attribute Table base address in VDP Register 5. The base
+address forms the upper 7 bits of the 14-bit VRAM address. The next 5 bits of the VRAM address are equal to the sprite
+number. The lowest 2 bits select 1 of the 4 bytes in Sprite 2 Attribute Table entry for each sprite. Each table entry contains
+4 bytes which specify the sprite position, sprite pattern name, and color, as shown in Figure 2-19.
+VRAM
+SCREEN
+SPRITE PATTERN
+MAP
+~~
+SPRITE
+GENERATOR
+TABLE
+wi
+SPRITE
+ATTRIBUTE
+TABLE
+FIGURE 2-20 — SPRITE MAPPING
+The first two bytes of each entry of the Sprite Attribute Table determine the position of the sprite on the display. The first
+hyte indicates the vertical distance of the sprite from the top of the screen, in pixels. It is defined such that a value of —1
+puts the sprite butted up at the top of the screen, touching the backdrop area. The second byte describes the horizontal
+displacement of the sprite from the left edge of the display. A value of 0 butts the sprite up against the left edge of the
+backdrop. Note that all measurements are taken from the upper left pixel of the sprite.
+When the first two bytes of an entry position a sprite so it overlaps backdrop, the part of the sprite that is within the
+backdrop is displayed normally. The part of the sprite that overlaps the backdrop is hidden from view by the backdrop. This
+allows the animator to move a sprite into display from behind the backdrop.
+The displacement in the first byte is partially signed, in that values for vertical displacement between —31 and 0 (E116 to
+0) allowa sprite to bleed-in from the top edge of the backdrop. Similarly, horizontal displacement values in the vicinity of
+255 allow a sprite to bleed-in from the right side of the screen. To allow sprites to bleed-in from the left edge of the
+backdrop, a special bit in the third byte of the Sprite Attribute Table entry is used.
+Byte 3 of the Sprite Attribute Table entry contains the pointer to the Sprite Generator Table that specifies what the sprite
+should look like. This is an 8-bit pointer to the sprite patterns definition, the Sprite Generator Table. The sprite name is
+similar to that in the Graphics Modes.
+Byte 4 of the Sprite Attribute Table entry contains the color of the sprite in its lower 4 bits (see Table 2-3 for color
+assignments). The MSB is the Early Clock (EC) bit. When set to 0, this bit does nothing. When set to 1, the horizontal
+position of the sprite is shifted to the left by 32 pixels. This allows a sprite to bleed-in from the left edge of the backdrop.
+Values for horizontal displacement (byte 2 in the entry) in the range 0 to 32 cause the sprite to overlap with the left-hand
+border of the backdrop.
+The Sprite Generator Table is a maximum of 2048 bytes long beginning on the 2-kilobyte boundaries. It is arranged into
+256 blocks of 8 bytes each. The third byte of the Sprite Attribute Table entry, then specifies which 8-byte block to use to
+specify a sprite’s shape. The 1s in the Sprite Generator cause the sprite to be defined at the point; Os cause the transparent
+color to be used. The starting address of the table is determined by the sprite generator base address in VDP Register 6.
+The base address forms the 3 MSB of the 14-bit VRAM address. The next 8 bits of the address are equal to sprite name,
+and the last 3 bits are equal to the row number within the sprite pattern. The address formation is slightly modified for
+SIZE, sprites.
+There is a maximum limit of four sprites that can be displayed on one horizontal line. If this rule is violated, the four highest-
+priority sprites on the line are displayed normally. The fifth and subsequent sprites are not displayed on that line. Further-
+more, the fifth-sprite bit in the VDP status register is set to a 1, and the number of the violating fifth sprite is loaded into the
+status register (see Section 2.3).
+2-26Larger sprites than 8 x 8 pixels can be used if desired. The MAG and SIZE bits in VDP register 1 are used to select the
+various options described in the following paragraphs.
+MAG = 0,S/ZE =0: No options chosen
+MAG = 1,SIZE=0 The Sprite Generator Table uses 8 bytes to describe the sprite: however, each bit in the
+Sprite Generator maps into 2 x 2 pixels on the TV screen, effectively doubling the size of
+the sprite to 16 x 16.
+MAG =0,SIZE =1: The Sprite Generator Table uses 31 bytes to define the sprite shape; the result isa 16 =
+16-pixel sprite. The mapping of the 32 bytes into the sprite image is as shown in Figure
+2-21. Mapping is still 1 bit to 1 pixel.
+MAG = 1,SIZE = 1: Same as MAG = 0, SIZE = 1 except each bit now maps into a2 x 2-pixel area, yielding a
+32 x 32 sprite.
+The VDP provides sprite coincidence checking. The coincidence status flag in the VDP status register is set to a 1
+whenever two active sprites have 1 bits at the same screen location.
+Sprite processing is terminated if the VDP finds a value of 208 (D016) in the vertical position field of any entry in the Sprite
+Attribute Table. This permits the Sprite Attribute Table to be shortened to the minimum size required: it also permits the
+user to blank out part or all of the sprites by simply changing one byte in VRAM.
+A total of 2176 VRAM bytes are required for the Sprite Name and Pattern Generator Tables, Significantly less memory is
+required if all 256 possible sprite pattern definitions are not required. The Sprite Attribute Tabie can also be shortened as
+described in the preceding paragraph, The tables can be overlapped to reduce the amount of VRAM required for sprite
+generation. Examples of VRAM memory allocation are provided in Section 3.3.
+2-27VRAM
+GENERATOR TABLE
+BLOCK
+BYTE
+00
+oO}
+02 PATTERN
+03 FOR SCREEN DISPLAY
+o4 QUADRANT A
+06
+068
+0? QUADRANT | QUADRANT
+A c
+08
+09 QUADRANT | QUADRANT
+BA PATTERN 8 o
+6B FOR
+oC QUADRANT 8B
+oD
+Oe SPRITE PATTERN
+oF
+SIZE}
+16x16 (MAGO}
+32x32 (MAGI)
+10
+W PATTERN
+12 FOR
+13 QUADRANT C
+14
+15
+16
+7
+18
+49
+1A PATTERN
+1B FOR
+1c QUADRANT D
+10
+1E
+1F
+FIGURE 2-21 — SIZE 1 SPRITE MAPPING
+2-282.4.6 A Step-by-Step Approach to Create Patterns and Sprites
+PATTERNS
+1. Use an 8 x 8 pattern similar to that in Figure A. Each small square represents one pixel on the screen.
+FIGURE A
+2. Fill in the blocks to create your text character or graphics pattern. Examples of the letter A and an ARROW are
+shown in Figures B and C.
+FIGURE B FIGURE C
+NOTE
+If these patterns are to be used in the Text mode, (40 patterns per line}, the pattern should
+be inside a left-justified 6 x 8 block like the A shown in Figure B. If all of the Text patterns
+are inside this 6 x 8 block, they can be used for Text and Graphics 1 and 2 modes.
+2-29Assign 1s to the filled-in areas and 0s to the blanks. Then convert the 1s and Os to their hexadecimal equivalents, as
+shown in Figure D.
+= 00100000 = 20/16)
+= 01010000 = 50(4¢6)
+= 10001000 = 88(76)
+= 10001000 = 88(76)
+= 11111000 = F814)
+= 10001000 = 88/16)
+= 10001000 = 88/16)
+= 00000000 = 00(16)
+= 00(16)
+= 00(16)
+= 04(16)
+= 06(16)
+= FF(16)
+= 06(16)
+= 04(16)
+= 00(16)
+= 80(16)
+= €0(16)
+= 80(16)
+= C0(16)
+= 80(16)
+= €0(16)
+= 80(16)
+= FC(16)
+FIGURE D4. Now place the eight bytes defining the pattern into the Pattern Generator Table. Assume the Pattern Generator
+Table sub-biock is located at 800, g and the arrow pattern is to be named 00, & Then place the eight pattern bytes as
+follows:
+800
+801
+802
+803
+805
+807
+808
+809
+80A
+808
+soc
+80D
+80E
+80F
+810
+900
+901
+902
+903
+904
+905
+907
+908
+AOS
+Ad
+AOA
+AOB
+Aoc
+AOD
+AGE
+04
+06 PATTERN
+FF NAME 00
+06
+ag
+PATTERN
+? NAME 01
+00
+00
+00
+00 PATTERN
+00 ? NAME 20
+00
+00
+00
+a4
+2/88
+PATTERN
+88 NAME 41
+F8
+88
+8&8
+NOTE
+When using text in your applications, you can place the eight bytes of the text character in
+its ASCII number location.
+? = 3F
+An ate
+B= 4216
+C= 4346
+Etc.
+This simplifies writing text to the screen. Simply write the ASCII name directly to the Pattern Name Table.
+A space character is shown in Pattern Generator Table position 20, and A is shown in pattern name 41,
+2-31SPRITES
+1. Determine whether to use 8 x 8 or 16 x 16 sprite patterns. Then use the appropriate work pattern, as shown in
+Figures E and F.
+FIGURE E FIGURE F
+2. Fill in the blocks to create your sprite pattern. Examples are shown in Figures G and H.
+FIGURE G FIGURE H
+2-323. Next encode the sprite patterns as in the Pattern Section. The 8 x 8 sprite encodes exactly as the 8 x 8 pattern, but
+the 16 x 16 sprite encodes as shown in Figure J.
+OF = = FF
+1F = = FE
+30 = = 00
+30=
+=
+3F= = FO
+3F = = Fg
+3F = = F8
+3F = = F8
+= 81 3F = = F8
+742 3F = = FB
+= 24 IF = £8
+=18 00 = n48
+=18 00 = = 48
+= 24 00 = -48
+= 42 FF = = FB
+= 84 FF = = FO
+FIGURE I FIGURE J
+Break the 16 x 16 block pattern into four 8 x 8 patterns. Next, encode the 8 x 8 patterns starting in the upper left
+corner, then do the lower left, upper right, and lower right.
+2-334.
+000
+001
+002
+003
+004
+005
+006
+007
+008
+009
+00A
+00B
+oc
+00D
+O0E
+OOF
+010
+Place the 8 bytes for 8 x 8 sprites or 32 bytes for 16 x 16 sprites in the Sprite Generator Table. Assuming the sprite
+generator table is located at location 0000, Figures K and L show how the tables should look for 8 x 8 and 16 x 16
+sprites.
+8X8
+81
+42
+24
+18
+18
+24
+42
+81
+>
+FIGURE K
+SPRITE
+NAME 00
+SPRITE
+? NAME 01
+000
+001
+002
+003
+004
+005
+006
+007
+008
+OOA
+00B
+oc
+00D
+O0E
+OOF
+010
+011
+012
+013
+014
+015
+016
+017
+018
+O1A
+01B
+omc
+01D
+O1E
+O1F
+020
+16 X 16
+OF
+1F
+30
+30
+3F
+3F
+3F
+3F
+UPPER LEFT
+CORNER
+3F
+3F
+1F
+00
+FF
+FF
+LOWER
+LEFT
+CORNER
+FF
+FF
+00
+FO
+F8
+F8
+F8
+UPPER
+RIGHT
+CORNER
+F8
+F8
+18
+18
+18
+F8
+FO
+xX
+FIGUREL
+LOWER
+RIGHT
+CORNER
+nel
+ee
+>
+>
+oo
+SPRITE
+NAME 00
+SPRITE
+NAME 04
+16 x 16 sprite patterns start in the table with the byte from the upper left-hand corner. Then start with the upper
+right, going toward the lower right.3.1
+3.1.1
+3.1.2
+3.1.3
+VDP INTERFACES AND OPERATION
+VDP/VRAM INTERFACE
+The VDP can access up to 16,384 bytes of VRAM using a 14-bit VRAM address, The VDP fetches data from the VRAM in
+order to process the video image described later. The VDP also stores data in or reads in data from the VRAM during a
+CPU-VRAM data transfer. The VDP automatically refreshes the VRAM.
+VRAM Interface Control Signals
+The VDP-VRAM interface consists of two 8-bit data buses (RDO-RD7 unidirectional, ADO-AD7 bidirectional) and three
+control lines, as shown in Figure 3-1. The VRAM outputs data to the VDP on the VRAM read data bus (RDO-RD7). The
+VDP outputs both the address and data to the VRAM over the VRAM address/data bus (ADO-AD7). The VRAM row
+addressis output when RASis active (low). The column address is output when CAS is active (low). Datais output to the
+VRAM when R/Wis active (low).
+VRAM Memory Types
+The VDP can use 4027-type 4K, 4108-type 8K, or 4116-type 16K dynamic RAMs. The 4/16K bit in VDP register 1 is a0
+for 4027-type RAMs and a 1 for 4108- and 41 16-type RAMs. There is a minor difference between the way 4027s and
+4108/41 16s are wired to the VOP. In the 4027, all CE pins are tied to ground. in the 4108/4116 the AG lines on the 4116
+and 4108 (the same pin as CE on 4027's) are all tied to AD1 on the TMS9918A. A jumper can be used to select the VRAM
+type.
+VDP to DRAM Address Connections
+The VDP can be easily connected to either the 4027 or 4116 DRAMs. However, due to different pin numbering standards,
+it is possible to connect the VDP to the DRAMs incorrectly. Table 3-1 shows the recommended way to connect a VDP to
+either DRAM. Other DRAMs, such as the single + 5 V supply type, can also be used by following the 4K or 16K columns in
+Table 3-1.
+TABLE 3-1 — VDP TO DRAM ADDRESS CONNECTIONS
+4116 4027
+VoP or 16K or 4K
+ADO DATA ONLY DATA ONLY
+AD1 AG DATA ONLY
+AD2 A5 AS
+AD3 A4 A4
+AD4 A3 AB
+AD5 A2 A2
+AD6 Al Al
+AD?7 AO AG
+When connecting the data ports together, ensure that corresponding RAMs {assuming 8 by 7 DRAMs) are properly con-
+nected to the corresponding input or output of the VDP. For example, ADO of the corresponding input or output D input
+of the RAM, and RDO of the VDP should connect to the Q output of the same RAM. The same is true for all AD and RD
+corresponding pins for each of the eight DRAMs.
+NOTE
+CDO is the MSB of the CD bus; CD7 is the LSB.
+ADO is the MSB of the AD bus: AD7 is the LSB.
+RDO is the MSB of the RD bus; RD? is the LSB.
+RAMs have the reverse convention.
+AD7 is the MSB of the AD bus, and ADO is the LSB.
+Therefore, AD7 of the VDP connects to AD of the 4716, and AD1 connects to A6. Data
+coming into the VOP on CDO goes to VRAM on ADO and returns to the VDP on RDO.
+3-1TMS9918A/9928A/9929A
+VIDEO DISPLAY PROCESSOR
+re| RAS RAS
+CAS CAS ~N
+R/W Ww o
+RD? Q =
+RDG AD7 D t
+RD5 /, as A0-A6
+RD4 Y x
+RD3 °
+RD2 ®
+RD1 ®
+RDO e
+AD7 RAS
+AD6 CAS ~
+ADS Ww te
+AD4 dn] Q =
+AD3 m NK—Ab2 D =
+AD2 » x A0-A6
+AD1 N eee|
+ADO
+RAS
+CAS
+W %
+\ 5 OS \ AD1 D 5
+a A0-A6
+nw
+RAS
+CAS
+W 4
+D zt
+N A0-A6
+FIGURE 3-1 — VRAM INTERFACE
+3-23.2 VRAM MEMORY ADDRESS DERIVATION
+Table 3-2 summarizes the VRAM address derivation for all VDP modes of operation. Section 4 of this manual contains
+examples of how typical VRAM addresses are computed by the VDP.
+TABLE 3-2 — PATTERN GRAPHICS ADDRESS LOCATION TABLES
+GRAPHICS I MODE ADDRESS LOCATION
+ADDRESS TYPE |0 {1{2]}3|4]5[6] 7] 8 | 9|s0[11| 12/13 COMMENTS
+1) PATTERN NTS PATTERN NAME TABLE BASE (VDP REG2}
+NAME ROW PATTERN POSITION
+ADDRESS COLUMN
+2) PATTERN COLS PATTERN COLOR TABLE BASE (VDP REG3)
+COLOR 0 ALWAYS "0" IN BIT B
+ADDRESS NAME (0-4) FIVE MOST SIGNIFICANT BITS OF NAME
+3) PATTERN PGB PATTERN GENERATOR BASE (VDP REG4)
+GENERATOR NAME ALL 8 BITS OF NAME
+ADDRESS XXX THREE LSB’S FORM PATTERN ROW POSITION
+GRAPHICS li MODE ADDRESS LOCATION
+aporess Tyee [0/1] 2/3/4/5/6/7| @| 9]10/11/12/13 COMMENTS
+1) PATTERN NTS PATTERN NAME TABLE BASE (VDP REG2)
+NAME ROW PATTERN POSITION ROW
+ADDRESS COLUMN _ PATTERN POSITION COLUMN
+2} PATTERN 1] PATTERN COLOR TABLE BASE MSB (VDP REGS)
+COLOR XX TWO MSB FROM VERTICAL COUNTER
+ADDRESS NAME ALL 8 BITS OF NAME
+XXX COLOR TABLE BYTE/LINE
+3) PATTERN PATTERN NAME TABLE BASE MSB (VDP REG4)
+GENERATOR XX TWO MSB FROM VERTICAL COUNTER
+ADDRESS NAME ALL 8 BITS OF NAME
+XXX PATTERN GENERATOR BYTE/LINE NUMBER
+TEXT MODE ADDRESS LOCATION
+ADDRESS TYPE o|1 [2|3 [4[s[6[7] 8[9frojrtfi2fis COMMENTS
+TEXT MODE NTB PATTERN NAME TABLE BASE (VDP REG2)
+NAME ADDRESS TEXT POSITION EQUAL (TEXT POSITION ROW # TIMES 40) PLUS
+(TEXT POSITION COLUMN NUMBER)
+TEXT MODE PGB PATTERN GENERATOR BASE (VDP REG4)
+PATTERN NAME NAME
+ADDRESS XXX BYTE/LINE NUMBER
+3-3TABLE 3-2 — PATTERN GRAPHICS ADDRESS LOCATION TABLES (CONTINUED)
+SPRITE ADDRESS LOCATION
+appress Tyee [0[1[2[3[4/5[6[7[8[9|t0[11/12 [13 COMMENTS
+SPRITE SAB SPRITE ATTRIBUTE TABLE BASE (VDP REGS)
+ATTRIBUTE SPRITE SPRITE NUMBER
+ADDRESS XX ATTRIBUTE NUMBER:
+00 FOR VERTICAL POSITION
+01 FOR HORIZONTAL POSITION
+10 FOR NAME
+11 FOR TAG (EARLY CLOCK AND COLOR)
+SIZE = 0 SPGB SPRITE PATTERN GENERATOR BASE (VDP REG4)
+SPRITE PATTERN NAME NAME ATTRIBUTE OF SPRITE
+GENERATOR XXX THREE LSB’S GIVE BYTE/LINE NUMBER
+SIZE =1 seca | SPRITE PATTERN GENERATOR BASE (VDP REG4)
+SPRITE PATTERN [NAME (0-5) SIX MSB OF NAME
+GENERATOR XXXKK SIZE = 1 SPRITE BYTE NUMBER (SEE FIGURE 4-4)
+MULTICOLOR ADDRESS LOCATION
+appress Tyee | 0[1[2]3/4/5[6/7[8[9[ 10/11[12/13 COMMENTS
+4) MULTICOLOR NTB NAME TABLE BASE (VDP REG2)
+NAME ROW PATTERN POSITION ROW
+ADDRESS COLUMN PATTERN POSITION COLUMN
+5) MULTICOLOR PGB PATTERN GENERATOR BASE (VDP REG4)
+COLOR NAME NAME FROM NAME FETCH
+GENERATOR XXX THREE L$B’S FORM BYTE/SQUARE ROW
+ADDRESS
+3.3
+The TMS9918A/9928A operates at 262 lines per frame and approximately 60 frames per second in a noninterlaced mode
+of operation. The TMS9928A operates at 313 lines per frame and approximately 50 frames per second in a noninterlaced
+mode of operation.
+VRAM ADDRESSING EXAMPLE
+A typical application might require up to 256 unique 8 x 8 patterns with no more than 2 colors per pattern and up to 32
+8 « 8 sprites.
+These conditions dictate in which mode the VDP is to be used. The sprite requirement and the 8 x 8 pattern blocks
+eliminate the text and multicolor modes, respectively. This leaves only the Graphics | and Graphics ll modes, and since two
+colors per block are all that are necessary, Graphics | is employed due to its ease of use.
+Figure 3-2 shows a memory map that allows these functions to fit into a 4K memory area.
+Register values for Figure 3-2 are as follows:
+Register 0
+Register 7
+Register 2
+Register 3
+Register 4
+Register 5
+Register 6
+Register 7
+= 00 External VDP disabled, M3 = 0
+= CO 16K DRAM selected, Blank = 1, Graphics 1 mode selected, SIZE = 0, MAG = 0
+01 Name Table Start Address @ > 400
+08 Color Table Start Address @ > 0200
+01 Pattern Generator Start Address @ > 800
+= 02 Sprite Attribute Table Start Address > 100
+= 00 Sprite Pattern Generator Start Address @> 0000
+= XX Determined by user.
+3-4ococ If the same application required 16 x 16 bit sprites, then the
+SPRITE P. memory map could be modified as follows:
+GENERATOR ea evies NS ymap
+TABLE OOF 0000
+0100 SPRITE 32 18 X 16 SPRITES
+SPRITE 32 SPRITES X 4 BYTES GENERATOR 32 SPR X 32 BYTES
+ATTRIBUTE - BO BYTES TABLE carr 7 1024 BYTES
+TABLE o17E
+PATTERN 0400 0180 NAME 24 LINES X 32 CHAR
+UNUSED TABLE = 768 CHAR
+OFF OGFF
+COLOR 0200 SPRITE 9700 32 SPRITES X 4 BYTES TABLE 32 BYTES
+ATTRIBUTE = 128 BYTES
+o21F
+TABLE 073F
+0220 0740 UNUSED COLOR
+O3FF SABLE 32 BYTES
+0400 ;
+PATTERN 24 LINES X 32 CHARACTERS O75F
+TABLE = 768 BYTES UNUSED 0760
+O6FF
+0700 0800
+UNUSED PATTERN 256 PATTERNS X 8 BYTES
+O7FF GENERATOR EACH = 2048 BYTES
+TTERN 0800 SUB-BLOCK OFFF PA 256 PATTERNS X 8 BYTES/PATTERN GENERATOR 2
+er eLoGe 2048 BYTES
+OFFF
+3.4
+3.4.1
+FIGURE 3:2 — VDP-VRAM MEMORY ALLOCATION
+MONITOR INTERFACES
+TMS9918A Monitor interface
+The composite video output signal from the TMS9918A drives a color monitor. This signal incorporates all necessary
+horizontal and vertical synchronization signals as well as 'uminance and chrominance information. in monitor applications,
+the requirements of the monitor should be studied to determine if the VDP can be connected directly to it. The internal out-
+put buffer device on the composite video pin is a source-follower MOS transistor that requires an external pull-down
+resistor to Vs as shown in Figure 3-3. Typically a 330-ohm resistor is recommended to provide a 1.9-volt synchronization
+level. The los!resistor (RL) defines the sharpness of the edges on the video signals. A lower resistor value gives faster fall
+times and a sharper picture.
+In some cases, it may be necessary to provide a simple interface circuit to match the VDP output voltages with the monitor
+specifications. To drive a standard television that is not outfitted with a composite video input, the signal can be run into
+the television antenna terminals by using an appropriate RF modulator on the VDP output. Take care to ensure a proper
+match between VDP, RF modulator, and TV.
+Vec
+TMS9918A - VDP |
+COMPOSITE VIDEO OUTPUT
+_
+Rext 330 2 TYP
+FIGURE 3-3 — COMPOSITE VIDEO PULL-DOWN CIRCUIT
+3-53.4.2 TMS99284/9929A Monitor Interface
+The Y, R-Y and B-Y output signals require external encod
+cuitry is required to drive R-G-B color monitors. The Y
+chronization signals as well as luminance while the R-Y a
+and are used in the NTSC and PAL systems to modulat
+these pins are source-follower MOS transistors that req
+A 330 ohm resistor is recommended.
+er Circuitry to drive a video color monitor; an R-G-B matrix cir.
+output signal contains all necessary horizontal and vertical syn.
+ind B-Y signais contain the unmodulated chrominance information
+two carriers in quadrature, The internal output buffer devices on
+uire an external pull-down resistor to Vgg- as shown in Figure 3-4,
+VDP CRYSTAL
+40H
+_ B R-Y
+i a0
+vpP E a RGB
+TMsg928A/o920, — B-Y + ENCODER/
+470 DRIVER
+> ‘
+= B ~ ¥ (OPTIONAL) Ree MONITOR
+470
+BURST CRYSTAL
+VDP CRYSTAL (4.43 MH, TMS9929A) PAL
+10.738 MHz (adjustable) color (3.58 MHz TMS9928A) NTSC
+rn |B R-Y
+470
+COMPOSITE
+= VIDEO VIDEO
+~ BY ENCODER/
+470
+7 E Fy)
+VIDEO MONITOR
+470
+‘er
+-
+NOTE: The LM1889 is typically used in the video encoder circuitry,
+FIGURE 3-4 — USE OF TMS9928A/9929A WITH DIFFERENT MONITORS
+3-63.5 TMS9918A EXTERNAL VDP OPERATION
+The external VDP interface allows cascading multiple VDPs. Figures 3-5 and 3-6 illustrate cascading two VDPs. Note that
+the VDPs must be reset by a common reset source to assure synchronization on an open loop basis. This reset source
+should have fast edges so that rise and fall times are less than 30 ns. Occasionally, synchronization is not obtained after
+reset, in which case, reset should be reapplied.
+The video matching circuit ensures that the video signal of external VDP is biased correctly and of the proper amplitude.
+This ensures the luminance levels of the external and VDP colors are matched and external VDP video does not bleed
+through into the composite video output of the first VDP. The internal circuit assures that a perfect match results if the
+external video is of the same amplitude as the composite video of the VDP and its dc level is increased by a MOS threshold
+voltage (typically 0.7 volts). This adjustment can be varied to change the relative luminance levels of the two video signals
+and thus modify the picture appearance.
+XTAL 10.738635 MHz
+—
+-_
+XTAL1 XTAL2 XTAL1 XTAL2
+TMS9918A TMS9918A
+Martie TO MONITOR COMVID -——3TM] MATCHING --———-—-Be1 EXTVDP COMVID}-—3>
+CIRCUIT OR RF MONITOR
+RESET/SYNC RESET/SYNC
+t i FROM RESET
+SOURCE
+FIGURE 3-5 — CASCADING TWO TMS9918A VDPs
+XTAL 10.738635 MHz
+=e
+EXT MODE
+voP LAY ag FY J VDF
+MASTER SLA
+B-Y DETECT B-Y (EXTERNAL)
+po AND ———— SOURCE
+SELECT
+Y Y
+RESET/SYNC l ] l RESET/SYNC
+RY BY Y
+(SELECTED)
+FROM
+RESET
+SOURCE
+3-7
+FIGURE 3-6 — CASCADING TWO TMS9918A/9929A VOPs3.6
+3.6.1
+3.6.2
+For the External VDP input plane to be visible, the External VDP Enable bit in VDP Register 0 (EXVID) should be set to a 1,
+The backdrop color (VDP Register 7, lower 4 bits} should be set to transparent (0). For the external VDP plane to show
+through at a given spot on the screen, the pattern color at that spot should be transparent, and all sprites should not be in
+the way (alternatively, a sprite that was in the way could be made transparent in color). Note that the external VDP feature
+can be used in either Graphics |, Graphics Il, Text, or Multicolor mode.
+OSCILLATOR AND CLOCK GENERATION
+The VDP is designed to operate with a 10.738635 (+ 0.005) MHz crystal input to generate the required internal clock
+signals. A fundamental-frequency parallel-mode crystal is the frequency reference for the internal clock oscillator, which is
+the master time base for all system operations. This master clock is divided by two to generate the pixel clock (5.3 MHz)
+and by three to provide the CPUCLK (3.58 MHz for TMS9918A only). The GROMCLK is developed from the master clock
+frequency divided by 24 (3.58 MHz for TMS9928A only).
+TMS9918A Color Phase Generation
+The 10.7 + MHz master clock and its complement generate an internal six-phase 3.579545 MHz (+ 10 Hz) clock to pro-
+vide the video color signals and the color burst reference used in developing the composite video output signal. While the
+VOP signals are not exact equivalents to the standard NTSC colors, the differences can easily be adjusted with the color
+and tint controls of the target color monitor.
+Video Sync and Control Generation
+Decoding the outputs of the horizontal and vertical counters generates the horizontal and vertical control signals. The pixel
+clock drives the horizontal counter which in turn increments the vertical counter.
+Table 3-3 gives the relative count values of the screen display parameters. Within the active display area during Graphics }
+mode, the three LSBs of the horizontal counter address the individual picture elernent of each pattern displayed. Also, dur-
+ing the vertical active display period, the three LSBs of the vertical counter address each individual line in the 8 x 8 pat-
+terns. The Graphics jl, Multicolor and Text modes use the counters similarly.
+The TMS9918A/9929A operates at 262 lines per frame and approximately 60 frames per second in a noninterlaced mode
+of operation. The TMS9929A operates at 313 lines per frame and approximately 50 frames per second in a noninterlaced
+mode of operation.
+TABLE 3-3 — SCREEN DISPLAY PARAMETERS
+PARAMETER PIXEL CLOCK CYCLES
+PATTERN OR
+TEXT
+HORIZONTAL MULTICOLOR
+HORIZONTAL ACTIVE DISPLAY 256 240
+RIGHT BORDER 16 25
+RIGHT BLANKING 8 8
+HORIZONTAL SYNC 26 2
+LEFT BLANKING 2 2
+COLOR BURST 14 14
+LEFT BLANKING 8 8
+LEFT BORDER 13 19
+342 342
+VERTICAL LINE
+VERTICAL ACTIVE DISPLAY 192
+BOTTOM BORDER 24
+BOTTOM BLANKING 3
+VERTICAL SYNC 3
+TOP BLANKING 13
+TOP BORDER 27
+2623.7 VDP TERMINAL ASSIGNMENTS
+3.7.1 TMS9918A Terminal Assignments
+SIGNATURE TERMINAL VO DESCRIPTION
+XTALI, __
+XTAL2 40,39 I 10.7 + MHz crystal inputs* RAS qj 40 1 XTAL2
+CAS 2 39 D XTAL1
+CPUCLK 38 18] VDP color burst frequency clock. AD7 Q 3 38 0 CPUCLK
+Typically not used on the ADG6 G4 37 [1 GROMCLK
+TMS9918A, this is the color burst AOS Q 5 36 0 COomVID
+frequency clock. AD4 6 35 [Pf EXTVDP
+AD3 G7 34 1 RESET/SYNC
+GROMCLK 37 16) VDP output clock = XTAL/24. AD2 8 33 D Vcc
+Typically not used. ADI 99 32 | RDO
+ADO q 10 31 9 RO1
+COMVID 36 (3) Composite video output for the R/W Qn 30 P RD2
+TMS9918A. Vgg Q 12 29 RDS
+MODE {J 13 2D RO
+EXTVOP 35 1/0 On the TMS9918A, this is the exter- CSW q 14 27 b RDS
+nal VDP input. CSR Q 15 26 D RD6
+INT 9 16 26 D RD?
+RESET/ CD? 1 17 24 D CDO
+SYNC 34 I The RESET pin is a trilevel input pin. CO6 Q 18 23 co1
+When it is below 0.8 volts, RESET C©D5 q 19 22 PcbD2
+initializes the VDP. When it is above ©D4 q_20 21 pcpo3
+9 volts, RESET is the synchronizing
+input for external video.
+Vcc 33 ! +5 volt supply
+ROO MSB 32 | VRAM read data bus
+RD1 31 |
+RD2 30 |
+RD3 29 i
+RD4 28 {
+RDS 27 i
+RD6 26 I
+RD7 25 {
+CDO MSB 24 1/0 CPU data bus; (CDO) is the most significant bit
+co1 23 1/0
+Cb2 22 0
+Cb3 21 748)
+cb4 20 0
+Cd5 19 VO
+CD6 18 1/0
+CD07 LSB 17 VO
+INT 16 fs) CPU interrupt output.
+CSR 15 1 CPU-VDP read strobe
+csw 14 1 CPU-VDP write strobe
+MODE 13 i CPU interface mode select; usually a processor address line
+*
+*
+When driven externally, both inputs must be driven.
+The least significant address bit {AD7} is wired to AO of the dynamic RAMs. Likewise, AD6 is wired to A1 of the RAMs.
+Care must be exercised in assuring proper orientation of the TMS 9918A address outputs to the dynamic RAM address in-
+puts.
+3-9TMS9918A Terminal Assignments (continued)
+SIGNATURE TERMINAL vo DESCRIPTION
+Vss 12 ! Ground References
+RW 1 fe) VRAM write strobe
+ADO MSB 10 (8) VRAM address/data bus (multiplexed high and low order
+VRAM address and output data bytes)
+ADt 9 (¢) ADO is the most significant bit and is used only for data and
+not for addressing. **
+AD2 8 0
+AD3 7 Q
+AD4 6 fe)
+ADS 5 0
+ADG6 4 0
+AD7 3 fo)
+CAS 2 re) VRAM column address strobe
+RAS 1 re) VRAM row address strobe
+* When driven extarnalty, both inputs must be driven.
+** The least significant address bit (AD7} is wired to AO of the dynamic RAMs. Likewise, AD6 is wirad to Al of the RAMs.
+Care must be exercised in assuring proper orientation of the TMS 9918A address outputs to the dynamic RAM address in-
+puts.
+3-103.7.2 TMS9928A/9829A Terminal Assignments
+SIGNATURE TERMINAL 1/0 DESCRIPTION
+XTAL1,
+XTAL2 40,39 i 10.7 + MHz crystal inputs* RAS qy 40 P xTAL2
+CAS {2 39D XTAL1
+R-Y 38 0 VDP color burst frequency clock. On AD7 3 3 DRY
+the TMS9928A/9929A, this is the AD6 4 37 D GROMCLK
+R-Y color difference output. AD5 9 5 3H Y
+AD4 06 30 BY
+GROMCLK 37 0 VDP output clock = XTAL/24. AD3 q 7 34D RESET/SYNC
+Typically not used. AD2 J 8 33 Yee
+ADI Os 32 D RDO
+Y 36 Oo Composite video output. On the ADO G 10 31D RDI
+TMS9928A/9929A, this is the Y RW Oo 30 D RO2
+(black/white luminance and com- Vsg Q 12 29 0 RDS
+posite sync) output. MODE q 13 28 D RDA
+CSW go 14 27 D RDS
+B-Y 35 vo External VDP input. On the CSR q 15 26 P ROG
+TMS9928A/9929A, this is the B-Y INT G16 28 DRO?
+color difference output. co7 gv 24 1 CDO
+cD6 {18 23 0co1
+RESET/ cds g 19 22 Pcb2
+SYNC 34 i The RESET pin is a trilevel input pin. cO4 q 20 21 Pco3
+When it is below 0.8 volts, RESET
+initializes the VDP. When it is above
+9 volts, RESET is the synchronizing
+input for external video.
+Vec 33 | +5 volt supply
+RDO MSB 32 i VRAM read data bus
+RD1 31 |
+RD2 30 |
+RD3 28 i
+RD4 28 i
+RDS 27 1
+RDS 26 i
+R07 25 |
+CDO MSB 24 1/0 CPU data bus; (CD0) is the most significant bit
+CDi 23 1/0
+cb2 22 V0
+Cb3 21 /0
+Cco4 20 1/0
+CDS 19 7/0
+CD6 18 v0
+CD7 LSB 7 0
+int 16 is) CPU interrupt output.
+CSR” 15 I CPU-VDP read strobe
+CSW 14 { CPU-VDP write strobe
+MODE 13 | CPU interface mode select: usually a processor address line
+*
+When driven externally, both inputs must be driven.
+** The least signiticant address bit (AD7) is wired to AO of the dynamic RAMs. Likewise, AD6 is wired to Al of the RAMs.
+3-11SIGNATURE TERMINAL 1/0 DESCRIPTION
+Vss 12 | Ground References
+R/W 1 is) VRAM write strobe
+ADO MSB 10 (é) VRAM address/data bus {multiplexed high and low order
+VRAM address and output data bytes)
+AD1 9 is) ADO is the most significant bit and is used only for data and
+not for addressing.**
+AD2 8 is)
+AD3 7 ie]
+AD4 6 .e)
+AD5 5 [e)
+AD6 4 12]
+AD7 3 fe)
+CAS. 2 oO VRAM row address strobe
+RAS” 1 oO VRam row address strobe
+*
+When driven externally, both inputs must be driven.
+** The least significant address bit (AD7} is wired to AO of the dynamic RAMs. Likewise, AD6 is wired to Al of the RAMs.
+3.7.3 TMS9918A/9928A/9929A Crystals
+Crystats far the TMS9918A/9928A/9929A can be purchased fram the following:
+NOK
+10080 North Wolfe Rd
+Suite 220
+Cuppertino, CA 95014
+Telephone:
+(408)255-0831
+Telex: 352057
+CTS Knights, Inc.
+400 Reiman Ave
+Sandwich, lil 60548
+Telephone:
+(815)786-8411
+3-124.1
+DEVICE APPLICATIONS
+This section describes the hardware and software interface between a TMS9918A/9928A/9929A VDP and a TMS9900
+microprocessor. Some considerations in the use of the VDP for text and graphics applications are also described.
+VDP TO TMS9900 INTERFACE
+The circuit shown in Figure 4-1 illustrates a very simple interface between a TMS9900 microprocessor and a
+TMS9918A/9928A/9929A. In this circuit, the VDP 8-bit data bus is connected to the 8 MSBs of the TMS9900 16-bit
+data bus. For mode selection, A14 of the TMS9900 is connected to the mode input pin. Read and write signals to the VDP
+are as follows:
+CSR =A0*A13*DBIN
+CSW =A0*WE
+AO it
+A13 p> CSR
+DBIN
+TMS9918A VDP
+TMS9900 CPU
+Al4 MODE
+cD7 CD7
+D6 D6
+D5 D5
+p4 D4
+D3 D3
+D2 D2
+D1 D1
+cbDo cpDo
+FIGURE 4-1 — MINIMUM SYSTEM INTERFACE TO TMS9900
+DBIN and WE are signals from the TMS9900 which indicate direction flow on the data bus. DBIN is high when the CPU is
+attempting to do a read data operation, while WE is low when the CPU is outputting data onto the data bus.
+Ad is used as a VDP select signal. Thus, the VDP is activated whenever the CPU is reading or writing data in the upper half
+of its address space (> 8000 and above}. All addresses above > 8000 then become VOP port addresses. However, in a
+more sophisticated design, more decoding of the address lines would be done to select only those unique addresses
+required by the VDP. The purpose of A13 and decoding logic is to generate unique addresses for read and write operations
+and to block out the read data operation that occurs on the TMS9900 before a write data operation. Without this blockout
+logic, a pulse on the CSR input would occur before any desired pulsing of the CSW input, thus causing unwanted opera-
+tion of the VDP. Referring to Table 4-1 and Figure 4-1, the following port addresses can be defined.
+TABLE 4-1 — VDP PORT ADDRESSES FOR FIGURE 41
+OPERATION csw CSR MODE PORT
+Write data to VRAM 0 1 0 >8000
+Write address to VRAM 0 F 1 >8002
+or Write to VDP register
+Read data from VRAM 1 9 8 >8004
+Read VDP status 1 0 1 >8006
+414.2 TMS9918A /9928A,/9929A INTERFACE
+Figures 4-2 and 4-3 show the hardware components necessary to make the VDP operate with a typical TM990 16-bit bus
+application. The CPU can be connected as shown to any general-purpose 8-bit data bus and control signals that work with
+most microprocessors. The VDP interface timing is similar to that of static memories and occupies eight unique memory
+address locations within the CPU memory address space.
+D3 {29
+AB a 3410 “Ye co bz [20
+A128 <— aM co RDIL3t 1 ATIB <—
+BOARD SEL <-— t us r
+MEMEN 6 “—
+ry a roo “ie ne ° 4116 a 46 “ie 4116 uz MSB
+= mone °F? 4° acoeay ° ne ry? Al4aR <— ‘ 2 7
+8 ue Tms9918.4/ & PERE tiw¥
+.
+TMS9926A/
+WEB < ; TMS9929A
+3 api
+DBING «pd ADI.
+2 u10
+DIRSEL <-—
+a3 [2
+cPu Apa}6
+INTERFACE 5
+——-#o00 toes
+23)co1 norte
+22] coz 07
+DATA anne hy D3 C753 6
+ous Y fens SL CDs ai {it
+aa lbjepe RW
+EES 9 2 fo]
+“ye “ye 16 4? ante =P ane a ave 4
+Use u
+VO RESET «<# RESET Apa}28 dG 40 —4o 4a
+ct
+k SO) KTAL? «aps {2?
+C3 ed
+a a A? }26
+<i 2 cOMVID
+38" 8 36
+14 COMPOSITE 4 !
+> VIDEG (TMS9918A ONLY)
+i } 47011
+td ’ AY SW 5%
+ti ;
+phy =
+! if ¥
+t ! nn S7 ee! i > TO ENCODER (99284/99294 ONLY)
+fe eee ee tne nv me oe BY Ly
+FIGURE 4-2 — TMS9918A/9928A/9929A INTERFACE
+42TM990 BUS ——==+
+P1 U1 £] +5V
+57 >- AO 2.3 1 U6
+a | ra
+age U1
+58 > Al 4s 6 U6 4
+59 > A2 6—\ 7 8 U6 4,
+Min y R4 2) @ 4
+60 > A3 OM, 2 $ we 13, U6 ,,
+ui 7 R5 12)@
+“
+Mu R62) @
+62> AS a >8 i 6 74
+, y R7 .5] @ |
+u2 — +5
+63 > AG 2ny3 ers
+“ M0 R89 BOARD
+64> A7 aN 5 | une <7 SELECT
+w
+RO 12
+u2 —
+a
+“v2 i 7, {R10 2
+66 > Ag 10 \9 e's
+- — R11_5 U2 —~
+67> A10 2M ews:
+a
+U2 “yo R128 9
+AN 14.\13 Cw * A11B 68> ee od
+U3
+69 >— 42 ae
+A12B
+U3
+70 >= 413 a5 A13B
+Al4 ~ 7 n> ss Al4B
+we U3
+10 9 WEB
+78> “> 2
+ve
+32> DBIN a DBINE
+U3
+80> MEMEN 14 > MEMENB
+U4
+33 > ps Jie 1AaL3 DOB
+“
+34> D9 10)2B 2a14 1B
+35> 010 913B 3A,5 2B <
+x D11 8148 4al6 D3B
+36> >
+1 us TLS DIRSEL 5
+37> D12 11f1B 1AL3 Dae
+38> p13 1o}28 2Al4 D5B >
+39> D4 9138 3A15 068
+a
+10> D15 gh4ep 4alé6 p78
+11g 3
+FIGURE 4-3 — TM990 (TMS9918A/9928A/9929A) DEMO BOARD
+4-34.2.1 TM990 (TMS9978A /9928A/9929A) Parts List
+U1,2,3 74LS367
+U45 74LS$243
+U6,7,8 74LS266
+u9 74L8138
+U10 74.S00
+ull TMS9918A/9928A/9929A
+U12-19 TMS4116
+C1,2 33 pF
+Y1 10.738635 MHz Crystal
+SWw1-3 4-position DIP Switches
+R1 470 2 5% 1/4 W
+R2-R13 Bourns XXXX or equivalent
+NOTE: All power supply pins of each IC should be bypassed with a .1yF capacitor.
+4.2.2
+4.2.3
+Composite Video Output
+The TMS9918A composite video output pin (36), is driven by a source-follower MOS transistor that requires an external
+pull-down resistor to Veg. A 470-ohm resistor is typically used to provide a 1.9 volt peak-to-peak signal on the output.
+This output will drive most color directly, although in some cases it may be necessary to provide a simple interface circuit to
+match the monitor's input requirements. If a color video monitor is not available, an RF modulator can be used to drive the
+antenna terminals of a standard color television, as shown in Figure 4-4.
+TMS9918A
+cuimmunenmennamninee can
+VIDEO RF TO ANTENNA
+COMVID -————|_in TERMINALS OF
+COLOR TV
+FIGURE 4-4 — RF MODULATOR CONNECTION
+Oscillator and Timing
+The TMS9918A/9928A/39239A internal timing generation is controlled by a self-contained oscillator and timing circuits. A
+10.738635 (+ 0.005%) MHz fundamental-frequency parallel-mode crystal is used to drive the basic oscillator frequency.
+C1 and C2 are load capacitors for the parallel-resonant crystal. C1 and C2 values may be varied slightly to obtain more
+accuracy in timing and color generation and also to compensate for stray capacitance on the PC board. Typical values for
+C1 and C2 range between 15 pF and 39 pF. A trimmer capacitor with a value of 5 pF to 50 pF may also be used instead of
+Ci and adjusted to provide proper colors to the video monitor.
+The VOP may also be operated with an external oscillator source. The VOP connections for this external source are shown
+in Figure 4-5.
+4-44.2.4
+4.3
+4700 4702
+Vv
+XTAL 1
+TMS9918A/9928A/9929A
+[>o > XTAL 2
+FIGURE 4-5 — EXTERNAL FREQUENCY SOURCE
+There may bea slight color shift or a complete color loss in applications of RF modulators if there are mismatches in
+voltages levels or impedances between the VDP and the RF modulator. See Figure 3-4 for the TMS9928A/9929A inter-
+face.
+VRAM Connections
+The VRAM used in Figure 4-2 are 4116-type dynamic RAMs that meet the specifications in Section 5.
+Addressing of the VRAM is done through the address bus and the memory control lines, AD1-AD7 and RAS, CAS, and
+WR, respectively.
+Data written to the VRAM is also sent over the address bus. ADO is a MSB, and AD7 is the LSB. Data written from the
+VRAM is brought into the VDP via the read data bus, RDO-RD7. The TMS9918A automatically refreshes the VRAM with
+no interaction necessary from the host CPU.
+Note that address 0 (ADO) and data 0 (DO) are the MSBs for the TMS9918A and all other TMS9900 family members. The
+VRAM pin designations (AO and DO) referenced in the data manual are shown as being the LSBs to be consistent with
+4116-type dynamic RAM data sheets.
+VDP INITIALIZATION
+After powerup and proper reset timing, the VRAM allocation backdrop color and type of dynamic RAM need to be loaded
+into the VDP registers.
+The values to be loaded can be calculated by using the examples and tables shown in Appendix A. The following flowchart
+(Figure 4-6) shows a procedure for loading all eight VDP registers. Setting 4.4 contains a typical TMS9900 software pro-
+gram designed to work on the demo board, shown in Figure 4-3.
+SETUP ADDRESS OF VOP IN
+HOST SYSTEM
+r'
+FETCH DATA FROM SYSTEM MEMORY
+AND WRITE TO VDP
+4
+WRITE REGISTER NO, TO
+vbP
+4
+INCREMENT REGISTER NO. ANO
+INCREMENT TABLE POINTER
+EIGHT REGISTERS
+CONTINUE
+FIGURE 4-6 — VDP REGISTER INITIALIZATION PROCEDURE
+4544
+4.4.1
+TYPICAL SOFTWARE PROGRAM
+Generai
+This program initializes the TMS9918A and loads the Pattern Generator with the upper case character set. it then loads the
+color table, clears the screen and prints a sign-on message. After initialization, a user program address can be inserted at
+location 0044.
+DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982.
+PAGE 9682
+9081 IDT 'DEMO9918'
+6682 gee AORG >8988
+8083 9888 VRAMW EQU >980@ ADDRESS TO WRITE DATA TO VRAM
+9984 9802 VDPW EQU >9082 ADDRESS TO. WRITE DATA TO VDP
+TT 9694 VRAMR EQU >9004 ADDRESS TO READ DATA FROM VRAM
+e806 9896 VDPR £QU >9086 ADDRESS TO READ VDP STATUS REGISTER
+*
+0008 REREREREREREEREEREEREEEREREKEREREEKEEKEEREEEEREKRREERARAKAKEKKEKEKKN
+o09 * INITIALIZE THE 9918 WITH THE FOLLOWING:
+1 *
+9811 * REG @ = 68 EXT VID OFF, GRAPH 2 OPP
+8012 *
+0013 * REG 1 = 62 4116, INT DIS, VID ON, GRAPH 1
+9014 * SIZE 1, MAG OFF
+8815 *
+8616 * REG 2 = @1 NAME TABLE SUB BLOCK @>408
+9017 *
+oars * REG 3 = 88 COLOR TABLE SUB BLOCK @>206
+.! *
+0020 * REG 4 = 81 PATTERN GEN SUB BLOCK @>8a0
+5
+#022 * REG 5 = 06 SPRITE NAME TAB SUB BLK @>308
+862 *
+9024 * REG 6 = @@ SPRITE PATT GEN SUB BLK @>098
+0825 *
+9026 * REG 7 = 97 BACKDROP COLOR IS CYAN
+*
+#028 TIT I TTT TI TST TTT TILT TIT T TTT TI TIS TTL TTT LITT I TTT TTT TTT iti
+9929 *
+9036 *
+9031 * NOTE
+9632 * THIS SOFTWARE ASSUMES THAT THE DATA. BUS OF THE
+9933 * TMS9918A IS CONNECTED TO THE LEAST SIGNIFICANT
+9034 * BYTE OF THE TMS990@, WITH D7 AS THE MOST
+9035 * SIGNIFICANT BIT AND D15 AS THE LEAST SIGNIFICANT
+0036 * BIT
+8937 *
+9838 *
+0039 6980 6281 INIT LI R1,VDPW VDP WRITE ADDRESS
+9082 9802
+8048 9004 2202 LI R2,SUTA "SET UP TABLE" ADDRESS
+8866 GaBB :
+0041 9808 9283 LI R3,>88 ADDRESS OF FIRST VDP REGISTER
+800A O88
+@042 O80C C472 LP@L MOV *R2+,*R1 GET DATA FROM MEM, SEND TO 9918
+9043 BOGE C443 MOV R3,*R1 SEND REG# TO 9918
+8044 6819 0583 INC R3 INCREMENT REGISTER COUNT
+8045 6812 6283 CI R3,>88 ALL REGS LOADED?
+8014 e688
+0046 GG16 16FA SNE LP@l NO,GO AGAIN
+8047 *
+0048 *
+9049 * LOAD PROGRAM LOADS THE TEXT PATTERNS FROM
+9058 * A TABLE IN MEMORY TO THE PATTERN GENERATOR
+0651 * SUB-BLOCK IN VRAM.
+0052 * ASCII >28 TO >5F ARE INCLUDED IN THIS TABLE.
+6054 *
+8955 8618 6261 LPGl LI R1,VRAMW ADDRESS TO WRITE DATA TO VRAM
+901A 9600
+46DEMO9918
+6956
+6857
+8658
+0859
+0066
+6861
+0862
+0063
+6064
+0865
+G066
+0067
+8068
+8069
+6076
+6671
+6872
+9073
+6874
+0875
+6076
+6877
+0078
+8879
+0088
+8882
+0882
+6883
+8084
+8685
+6986
+6087
+9088
+6689
+6096
+0091
+9092
+8893
+8094
+9895
+8896
+0097
+9998
+8699
+8198
+9191
+@81c
+861E
+0828
+8622
+0824
+8826
+9828
+802A
+882C
+O02E
+8836
+8032
+0834
+62936
+9838
+883A
+863C
+O83E
+0040
+0842
+0044
+0046
+0848
+OB4A
+884C
+OB4E
+8858
+8852
+8854
+8856
+6858
+S85A
+985C
+8O5E
+G68
+6962
+0664
+8066
+8668
+OG6A
+OB6C
+BB86E
+0076
+SDSMAC 3.4.8 81.117
+6282
+9062
+9293
+98CH
+6204
+6288
+8205
+4900
+C485
+86C5
+C445
+D173
+86C5
+C445
+6604
+16FB
+6291
+9808
+8282
+9882
+8203
+4204
+0284
+OG5F
+C483
+8285
+e808
+C444
+86905
+16FD
+6281
+9080
+8282
+9082
+6283
+4406
+C483
+0282
+6306
+6263
+68208
+C443
+8662
+LPG2
+*
+LI
+LI
+LI
+LI
+MOV
+SWPB
+MOV
+MOVB
+SWPB
+MOV
+DEC
+JNE
+R2,VDPW
+R3, PATT
+R4,512
+R5,>4988
+R5,*R2
+R5
+R5,*R1
+*R3+,R5
+R5
+R5,*R1
+R4
+LPG2
+15:45:22 MONDAY, SEP 27, 1982.
+PAGE #003
+ADDRESS TO WRITE TO VDP
+MEM ADDR OF PATTERNS
+64 CHAR X 8 BYTES - 512 BYTES
+ADDRESS TO LOAD PATS IN VRAM
+SEND LSB OF VRAM ADDRESS TO VDP
+REVERSE BYTES
+SEND DATA TO VRAM
+GET BYTE FROM MEM
+REVERSE BYTES
+SEND DATA TO VRAM
+ALL DONE YET?
+NO, GO AGAIN
+IE TIT I ITE He He te IC IT TTT TTT RT TKI TI ERATION IATA A
+LOAD COLOR TABLE *
+* ee HH
+LCTL
+*
+LI
+LI
+LI
+LI
+MOV
+LI
+MOV
+DEC
+JNE
+THIS ROUTINE LOADS THE COLOR TABLE FOR THE
+TEXT PATTERNS JUST ENTERED,
+R1, VRAMW
+R2,VDPW
+R3 ,>4264
+R4,>5F
+R3,*R2
+R5,8
+R4,*R1
+R5
+LCTL
+ADDRESS TO WRITE DATA TO VRAM
+ADDRESS TO WRITE TO VDP
+START ADDRESS OF TEXT COLOR TABL
+CHARACTERS WILL BE BLUE ON WHITE
+SEND LSB OF VRAM ADDRESS TO VDP
+LOAD COUNT VALUE, 64CHAR/8 = 8
+SEND COLOR INFO TO VRAM
+TABLE LAODED YET?
+NO, GO AGAIN
+RAEKKEERKKEREKEKEREKREREKEEEREEEERERAEKEEEEKEREKEEKEEKKKK KKK
+*
+* e+ He He
+CSL1
+LI.
+LI
+LI
+MOV
+LI
+LI
+MOV
+DEC
+CLEAR SCREEN
+THIS ROUTINE CLEARS THE SCREEN BY WRITING A SPACE
+CHARACTER (ASCII >28) TO ALL LOCATIONS IN THE
+NAME TABLE.
+RL, VRAMW
+R2,VDPW
+R3,>44098
+R3,*R2
+R2,768
+R3,>26
+R3,*R1
+R2
+47
+ADDRESS TO WRITE DATA TO VRAM
+ADDRESS TO WRITE TO VDP
+START ADDRESS IN NAME TABLE
+SEND MSB OF VRAM ADDRESS TO VDP
+#OF POSITIONS ON SCREEN
+ASCII SPACE CHAR
+SEND SPACE TO SCREEN
+ARE ALL LOCATIONS CLEAR?DEHO9918 SDSMAC 3.4.9 81.117 15:45:22 MONDAY, SEP 27, 1982.
+PAGE 0604
+6182 0072 16FD JNE CSL1 NO, GO AGAIN
+818 *
+ies RHEE EERE RRRREREREERERERRREREREREEERREEKEREREE
+6185 * PRINT SIGN ON MESSAGE
+8106 * AND BRANCH TO USERS PROGRAM
+6187 *
+6198 *
+9189 6674 8291 LI Rl, VRAMW ADDRESS TO WRITE DATA TO VRAM
+0976 9808
+8118 8878 6282 LI R2,VDPW ADDRESS TO WRITE TO VDP
+O67A 9862
+8111 @87C 92983 LI R3,>4496 POSITION OF MESSAGE ON SCREEN
+BO7TE 4406
+9112 8088 C483 MOV R3,*R2 SEND MSB OF VRAM ADDRESS TO VDP
+6113 8682 86C3 SWPB R3 REVERSE BYTES
+6114 8084 C483 MOV R3,*R2 SEND MSB OF VRAM ADDRESS TO VDP
+9115 @086 8283 LI R3 ,MSGO ADDRESS OF SIGN ON MESSAGE
+0088 @89E
+9116 068A 64C4 PRNT CLR R4 CLEAR RECEPTION REGISTER
+8117 8@8C D113 MOVB *R3,R4 GET A BYTE OF TEXT
+6118 OO8E 0284 cI R4,>FFO0 IS IT THE EOM CHARACTER?
+8890 FFOO
+8119 9692 1393 JEQ DONE YES, GOTO NEXT PROGRAM SEGMENT
+8120 88694 86C4 SWPB R4 REVERSE BYTES
+@121 6896 C444 MOV R4,*R1 SEND CHAR TO VRAM
+6122 9098 19F8 JMP PRNT GET NEXT CHARACTER
+0123 O89A 8460 DONE B @DONE INSERT BRANCH TO USERS PROGRAM
+OO9C OO9A
+0124 * AT THIS POINT
+0125 BO9E 54 MSGO TEXT 'TEXAS INSTRUMENTS TMS9918'
+OO 9F 45
+OBAG 58
+O@AlL 41
+BOA2 53
+O8A3 28
+OBA4 49
+OOA5 4E
+OOA6 53
+OOAT 54
+OBA8 52
+ODA9 55
+OGAA 4D
+OOAB 45
+@GAC 4E
+@GAD 54
+OOAE 53
+GOAF 20
+OGBE 54
+@GBL 4D
+60B2 53
+90B3 39
+G@B4 39
+O9BS 31
+@OBE 38
+0126 90B7 FF BYTE >FF
+8127 O8B8 EVEN
+8128 *
+g129 RRR IRE RIE INET REE KERR ERE ERIER THREE RERERREEREREEARE
+6130 * THIS TABLE CONTAINS THE VALUES FOR
+131 * INITIALIZING THE REGISTERS IN THE S918A
+48DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982.
+PAGE 0865
+0132 *
+6133 60B8 628 SUTA BYTE >80
+0134 88B9 82 BYTE >62
+0135 SOBA 81 BYTE >61
+8136 8OBB 88 BYTE >08
+6137 @@BC 61 BYTE >61
+6138 8OBD G6 BYTE >66
+8139 OBE o@ BYTE >@6
+0148 OOBF 07 BYTE >07
+6141 *
+6142 RRR RIKI RK III IKKE REE KEE REE REE REI ERE REEERERREEREKEN
+6143 * 9918A TEXT PATTERNS
+6144 *
+6145 * THESE PATTERNS FROM A 5X7 CHARACTER IN THE
+6146 * 8X8 PATTERN BLOCK THAT IS UPPER AND LEFT
+6147 * JUSTIFIED
+0148 *
+6149 O@@CO 8028 PATT DATA >0000 CHARACTER SPACE ASCII 286
+9158 80C2 8860 DATA >8608
+8151 66C4 9980 DATA >8000
+6152 60C6 8008 DATA >80098
+8153 68C8 28628 DATA >2928 CHARACTER ! ASCII 21
+0154 BOCA 2826 DATA >28286
+8155 B8CC 2689 DATA >2886
+8156 B8CE 20666 DATA >26098
+6157 O8D@ 5850 DATA >5058 CHARACTER * ASCII 22
+8158 @6D2 5688 DATA >5000
+6159 68D4 6886 DATA >60086
+8160 @@8D6 6890 DATA >6600
+0161 86D8 5858 DATA >50598 CHARACTER # ASCII 23
+8162 GODA F852 . DATA >F858
+8163 608DC F856 DATA >F856
+9164 BODE 5088 DATA >5808
+0165 O0Ed 2678 DATA >2878 CHARACTER $ ASCII 24
+0166 BOE2 AGT DATA >A976
+0167 OOE4 28Fe DATA >28F8
+0168 BEG 2008 DATA >2800
+8169 28E8 CEC8 DATA >COCB CHARACTER $% ASCII 25
+0178 OBEA 1828 DATA >1628
+9171 6BEC 4698 DATA >4698
+G172 OOEE 1888 DATA >1808
+9173 OGFO 40AG DATA >48A0 CHARACTER & ASCII 26
+0174 OBF2 AB4B DATA >A046
+6175 OOF4 A898 DATA >A890
+0176 OOFE 6880 DATA >6880
+O177 OOF8 2826 DATA >2020 CHARACTER ! ASCII 27
+0178 G@OFA 2808 DATA >2080
+0179 BOFC 8000 DATA >68006
+0188 GOFE 80090 DATA >00098
+6181 6108 28486 DATA >2648 CHARACTER ( ASCII 28
+6182 6182 8886 DATA >80 886
+0183 6184 8848 DATA >8048
+6184 G166 2668 DATA >2008
+0185 9168 2610 DATA >2916 CHARACTER ) ASCII 29
+6186 610A 8808 DATA >0868
+8187 619C 8818 DATA >8818
+0188 G10E 2088 DATA >26800
+0189 @119 28A8 DATA >20A8 CHARACTER * ASCII 2A
+6190 @112 7626 DATA >7828
+0191 6114 70aA8 DATA >70A8
+49DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982,
+PAGE 6096
+0192 6116 2666 DATA >2888
+8193 8118 8826 DATA >8828 CHARACTER + ASCII 2B
+8194 @11A 20F8 DATA >2G6F8
+8195 @11C 2828 DATA >2828
+0196 B1llE 0860 DATA >8888
+8197 8128 86B8 DATA >8089 CHARACTER , ASCII 2C
+0198 6122 6000 DATA >8806
+6199 8124 2026 DATA >2028
+Q200 0126 4089 DATA >4080
+0261 6128 9098 DATA >8068 CHARACTER ~ ASCII 2p
+0202 612A GOOFS DATA >6OF8
+0283 G12C BH08 DATA >8680
+0204 B12E 4890 DATA >0006
+8285 6138 60008 DATA >8088 CHARACTER . ASCII 2E
+8206 8132 0806 DATA >8088
+6287 0134 86086 DATA >80898
+6208 8136 2088 DATA >2888
+6289 8138 8668 DATA >8868 CHARACTER / ASCII 2F
+0210 813A 1028 DATA >1828
+9211 613c 4082 DATA >4088
+8212 @13E 8980 DATA >8088
+6213 6146 70988 DATA >7088 CHARACTER 8 ASCII 39
+@214 8142 98A8 DATA >98A8
+@215 0144 C888 DATA >C888
+9216 6146 7006 DATA >7888
+0217 6148 2068 DATA >2866 CHARACTER 1 ASCII 31
+0218 B14A 2828 DATA >28208
+8219 614C 2626 DATA >2828
+B228 B14E 7008 DATA >7008
+0221 0150 7988 DATA >7888 CHARACTER 2 ASCII 32
+@222 6152 88390 DATA >8838
+0223 8154 4080 DATA >4888
+6224 8156 F886 DATA >F898
+8225 6158 F808 DATA >F888 CHARACTER 3 ASCII 33
+0226 G15A 1636 DATA >1838
+0227 615C 0888 DATA >8888
+6228 O15E 7899 DATA >7609
+0229 6160 1630 DATA >1038 CHARACTER 4 ASCII 34
+0230 8162 5990 DATA >5698
+8231 6164 F819 DATA >F810
+6232 8166 1998 DATA >1606
+8233 8168 F88O DATA >F888 CHARACTER 5 ASCII 35
+0234 @16A FOG8 DATA >F@d8
+6235 816C 6888 DATA >8@888
+9236 B16E 7608 DATA >7688
+8237 8178 3848 DATA >3848 CHARACTER 6 ASCII 36
+0238 6172 8BFB DATA >88F@
+6239 8174 8888 DATA >8888
+6249 9176 7690 DATA >7886
+0241 6178 F868 DATA >F8@8 CHARACTER 7 ASCII 37
+§242 G17A 19829 DATA >1828
+8243 B17C 4040 DATA >40486
+0244 O17E 48600 DATA >4608
+0245 0180 7888 DATA >7888 CHARACTER 8 ASCII 38
+9246 0182 8870 DATA >8878
+8247 0184 8888 DATA >8888
+8248 6186 7008 DATA >7668
+0249 6188 7888 DATA >7888 CHARACTER 9 ASCII 39
+8258 818A 8878 DATA >8878
+@251 618C 0816 DATA >088186
+410DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982.
+PAGE 8887
+8252 G18E EOO9 DATA >E@@D
+6253 8190 90090 DATA >8@0298 CHARACTER : ASCII 3A
+6254 9192 2980 DATA >2008
+9255 6194 2000 DATA >2988
+0256 8196 G809 DATA >8068
+@257 9198 9000 DATA >8600 CHARACTER ; ASCII 3B
+6258 619A 2066 DATA >28098
+8259 819C 2820 DATA >2026
+9260 B19E 4068 DATA >4808
+@261 G1Aa 1926 DATA >18298 CHARACTER < ASCII 3c
+0262 O1A2 4980 DATA >40 88
+0263 B1A4 4920 DATA >4828
+6264 @1A6 1996 DATA >1988
+9265 B1A8 60606 DATA >8086 CHARACTER = ASCII 3D
+0266 B1AA F888 DATA >F860
+0267 ®B1AC F880 DATA >F8@@
+8268 G1lAE 8008 _ DATA >6880
+6269 B1BO 4020 DATA >4626 CHARACTER > ASCII 3E
+0278 61B2 1908 DATA >1888
+6271 61B4 10206 DATA >1628
+0272 B1B6 4009 DATA >4806
+0273 B1B8 7088 DATA >7@88 CHARACTER ? ASCII 3F
+0274 @1BA 1028 DATA >1020
+0275 B1BC 2008 DATA >2898
+0276 OB1BE 2600 DATA >2800
+8277 B1C8 7088 DATA >7888 CHARACTER @ ASCII 48
+0278 ®1C2 A&B8 DATA >A8B8
+6279 81C4 BOBS DATA >B@8O
+8288 @1C6 7806 DATA >7860
+6281 81C8 2858 DATA >2858 CHARACTER A ASCII 41
+0282 B1CA 8888 DATA >8888
+8283 @1CC F888 DATA >F888
+8284 @1CE 8880 DATA >8868
+6285 @1D0 F888 DATA >F@88 CHARACTER B ASCII 42
+0286 61D2 88FO DATA >88F@
+6287 @1D4 8888 DATA >8888
+6288 O1D6 FORD DATA >FO08
+8289 81D8 7688 DATA >7888 CHARACTER C ASCII 43
+0290 O1DA 8089 DATA >8088
+0291 O1DC 8888 DATA >8688
+0292 B1DE 7088 DATA >7860
+6293 B1EO FOBS DATA >F@88 CHARACTER D ASCII 44
+0294 B1E2 8888 DATA >8888
+6295 B@1E4 8888 DATA >8888
+6296 G1lE6 FORE DATA >FOO9
+0297 @1E8 F888 DATA >F889¢ CHARACTER E ASCII 45
+0298 B1EA 80FB DATA >80F@
+8299 B1EC 8980 DATA >80 88
+0388 B1EE F808 DATA >F880
+0301 G1FO F880 DATA >F8&88 CHARACTER F ASCII 46
+6382 BIF2 80FS DATA >86F@
+0383 B1F4 8089 DATA >8888
+0304 G1F6 8890 DATA >8888
+6305 O1F8 7888 DATA >788@ CHARACTER G ASCII 47
+0306 O1FA 8086 DATA >88 88
+9307 O1FC 9888 DATA >9888
+0308 B1FE 7860 DATA >78890
+6369 8200 888s DATA >8888 CHARACTER H ASCII 48
+8318 6262 88F8 DATA >88F8
+9311 0264 8888 DATA >8888
+411DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982.
+PAGE 8668
+0312 8206 8888 DATA >8868
+6313 82808 7020 DATA >7028 CHARACTER I ASCII 49
+0314 826A 2826 DATA >2828
+9315 @20C 2820 DATA >2028
+§316 820E 7898 DATA >7008
+8317 8218 6888 DATA >8888 CHARACTER J ASCII 4A
+6318 8212 8888 DATA >98088
+0319 9214 8888 DATA >8888
+8328 8216 7906 DATA >7088
+$321 8218 8898 DATA >8898 CHARACTER K ASCII 4B
+§@322 @21A AGCE DATA >ABCO
+B323 @21C AB9e DATA >AB98
+0324 G@21E 8886 DATA >8808
+8325 6228 8988 DATA >80886 CHARACTER L ASCII 4C€
+0326 €222 8089 DATA >8688
+8327 6224 8880 DATA >80 88
+0328 9226 F88B DATA >F80@
+9329 8228 88D8 DATA >88D8 CHARACTER M ASCII 4D
+8330 922A A8A8 DATA >A8A8
+0331 822C 8888 DATA >8888
+0332 822E 8888 DATA >8808
+§333 8230 8888 DATA >8888 CHARACTER N ASCII 45
+6334 @232 C8A8 DATA >C8A8
+0335 $234 9888 DATA >9888
+6336 6236 8895 DATA >8808
+0337 8238 7688 DATA >7888 CHARACTER O ASCII 4F
+0338 023A 8888 DATA >8888
+8339 823C 8888 DATA >8888
+8348 823E 7868 DATA >7889
+0341 8248 F888 DATA >F688 CHARACTER P ASCII 58
+0342 8242 88FO DATA >88F9
+0343 8244 8689 DATA >8888
+0344 0246 88068 DATA >8888
+0345 6248 7688 DATA >7088 CHARACTER Q ASCII 51
+0346 824A 8888 DATA >8888
+9347 @24C AB98 DATA >A89@
+6348 B24E 6888 DATA >6808
+0349 6258 FE88 DATA >F@88 CHARACTER R ASCII 52
+9350 8252 88Fe DATA >88F@
+0351 8254 Ag98 DATA >A096
+0352 6256 8800 DATA >8806
+6353 8258 7888 DATA >7088 CHARACTER S ASCII 53
+0354 825A 8876 DATA >8076
+8355 @25C 9888 DATA >8888
+6356 025E 7089 DATA >7066
+6357 8260 F826 DATA >F826 CHARACTER T ASCII 54
+0358 9262 2026 DATA >2028
+0359 8264 2826 DATA >2626
+0368 8266 2666 DATA >2908
+6361 8268 8888 DATA >8888 CHARACTER U ASCII 55
+8362 @26A 8888 DATA >8888
+8363 @26C 8888 DATA >8888
+6364 826E 7000 DATA >70608
+8365 @278 8888 DATA >8888 CHARACTER V ASCII 56
+0366 0272 8888 DATA >8888
+8367 6274 8850 DATA >8858
+6368 86276 2000 DATA >2008
+0369 0278 8888 DATA >8888 CHARACTER W ASCII 57
+8376 G27A 88A8 DATA >88A8
+0371 @27C A&D8 DATA >A8D8
+4-12DEMO9918
+0372
+6373
+0374
+0375
+8376
+0377
+0378
+6379
+0388
+8361
+6382
+6383
+9384
+6385
+6386
+6387
+9388
+8389
+9390
+9391
+9392
+9393
+9394
+6395
+6396
+9397
+0398
+0399
+0406
+9491
+0482
+9403
+B4G4
+6485
+9406
+6487
+6408
+8489
+8416
+6411
+8412
+8413
+6414
+6415
+8416
+0417
+6418
+6419
+@429
+8421
+9422
+8423
+0424
+6425
+8426
+6427
+9428
+8429
+0436
+6431
+B27E
+8288
+8282
+0284
+9286
+6288
+G28A
+628C
+O28E
+8296
+0292
+6294
+6296
+9298
+629A
+929C
+029E
+0 2A0
+02A2
+@2A4
+O02A6
+82A8
+O2AA
+@2AC
+O2AE
+62B8
+02B2
+62B4
+62B6
+§2B8
+O2BA
+82BC
+O2BE
+82C0
+62C2
+92C4
+92C6
+82C8
+62CA
+@2CC
+82CE
+82D8
+62D2
+62D4
+02D6
+02D8
+62DA
+8 2DC
+82DE
+02E0
+02E2
+O2E4
+9256
+02E8
+O2EA
+82EC
+@2EE
+62F0
+P2F2
+O2F4
+SDSMAC 3.4.6 81.117
+8806
+8888
+56208
+5488
+8880
+8888
+5828
+2828
+2880
+F888
+1826
+4088
+F808
+F8CO
+cocg
+coce
+F860
+0886
+40 26
+1688
+8868
+F818
+1818
+1818
+F888
+0800
+2958
+8808
+0868
+0888
+8808
+9600
+F808
+4026
+1880
+QORO
+6008
+8900
+7888
+F888
+8888
+6208
+FO48
+7048
+FOGG
+8008
+7888
+8086
+7889
+6880
+FO48
+4848
+FEGS
+8860
+FO8S
+E886
+FOGD
+8008
+FREE
+EO 88
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+>8808
+>8888
+>5828
+>5888
+>8808
+>8888
+>5826
+>2028
+>2600
+>F8B8
+>1020
+>408 88
+>F 800
+>F8CB
+>COCOH
+>CBCB
+>F 888
+>0088
+>4026
+>1608
+>0060
+>F818
+>1818
+>1818
+>F 886
+>8006
+>2058
+>8800
+>6860
+>B008
+>B000
+>8000
+>F8O0
+>4020
+>1888
+>b00@
+>8060
+>8808
+>7088
+>F888
+>8898
+>8980
+>FO48
+>7848
+>F OOO
+>8086
+>7888
+>88 88
+>7808
+>08998
+>FO48
+>4848
+>FOOB
+>B0B8
+>F O88
+>EG 8A
+>F OOD
+>8000
+>F O88
+>EO 88
+4-13
+15:45:22 MONDAY, SEP
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+27, 1982.
+x ASCII
+XY ASCII
+v4 ASCII
+[ ASCII
+ASCII
+] ASCII
+ASCII
+~ ASCII
+ASCII
+a ASCII
+b ASCII
+c ASCII
+d ASCII
+e ASCII
+£ ASCII
+58
+59
+5A
+5B
+5c
+5D
+5E
+SF
+68
+61
+62
+63
+64
+65
+66
+PAGE 6869DEMO9918 SDSMAC 3.4.8 81.117 15:45:22 MONDAY, SEP 27, 1982,
+PAGE 8018
+0432 82F6 8880 DATA >8098
+0433 O2F8 88088 DATA >8088 CHARACTER g ASCII 67
+0434 92FA 7886 DATA >7886
+6435 O62FC BES8 DATA >B888
+0436 @2PE 7608 DATA >7268
+0437 86368 9066 DATA >8088 CHARACTER h ASCII 68
+8438 83082 8888 DATA >8888
+0439 0394 F888 DATA >F888
+0440 0386 88a¢e DATA >8860
+0441 8388 9800 DATA >@088 CHARACTER i ASCII 69
+0442 O30A F826 DATA >F828
+0443 838C 2629 DATA >2828
+6444 8306 FeaD DATA >F868
+0445 9316 0606 DATA >@080 CHARACTER j ASCII 6A
+6446 0312 7826 DATA >7028
+6447 @314 26A9 DATA >26A8
+0448 6316 EOOO DATA >E008
+6449 6318 Dabo DATA >@888 CHARACTER k ASCII 6B
+0456 @31A 98aAB DATA >9BAG
+0451 @31c Agcé DATA >AOCE
+6452 O31B 9000 DATA >9600
+6453 9320 8000 DATA >868@ CHARACTER 1 ASCII 6C
+6454 8322 8686 DATA >868¢
+9455 9324 8680 DATA >868@
+0456 6326 FEED DATA >F898
+0457 6328 90008 DATA >8680 CHARACTER m ASCII 6D
+9458 632A 88D8 DATA >88D8
+6459 832C A888 DATA >A888
+6466 832E 888 DATA >880¢
+6461 6338 9990 DATA >8008 CHARACTER n ASCII 6E
+8462 6332 88C8 DATA >88C8
+6463 0334 A898 DATA >A898
+0464 6336 B800 DATA >8808
+6465 6338 9060 DATA >0088 CHARACTER o ASCII 6F
+6466 833A F888 DATA >F888
+0467 633c 8888 DATA >8888
+8468 633E F880 DATA >F808
+8469 0348 9209 DATA >8068 CHARACTER p ASCII 78
+6470 6342 FEBS DATA >F@88
+9471 9344 FO8D DATA >FO8E
+0472 0346 8sbbo DATA >8088
+0473 0348 gaaa DATA >0066 CHARACTER q ASCII 71
+0474 O34A F888 DATA >F888
+6475 834C A898 DATA >A89@
+9476 @346 E009 DATA >EGO8
+8477 8358 9000 DATA >G080 CHARACTER r ASCII 72
+#478 8352 F888 DATA >F888
+0479 8354 F8AO DATA >F8A@
+0480 6356 9080 DATA >9008
+0481 6358 9008 DATA >9060 CHARACTER gs ASCII 73
+8482 @35A 7882 DATA >7880
+0483 935c 7868 DATA >7008
+8484 @35E FODe DATA >FOGS
+9485 6369 ga00 DATA >@068 CHARACTER t ASCII 74
+8486 8362 F828 DATA >F826
+8487 06364 2620 DATA >2026
+8488 8366 2000 DATA >20060
+6489 6368 geee DATA >8686 CHARACTER u ASCII 75
+0496 836A 8888 DATA >8888
+6491 836C 8888 DATA >8888
+414DEMO9918
+9492 8365
+8493 0378
+8494 8372
+9495 0374
+8496 0376
+8497 9378
+8498 037A
+8499 837C
+0500 0375
+9581 4386
+9562 86382
+0563 6384
+0504 0386
+6565 0388
+8506 838A
+6587 9838C
+65898 0385
+6589 9390
+9516 0392
+0511 6394
+0512 8396
+8513 8398
+9514 839A
+9515 @39C
+0516 839E
+0517 63A8
+9518 83A2
+8519 63A4
+9528 O3A6
+9521 83A8
+6522 O3AA
+@523 @3AC
+0524 83AE
+6525 @3Be
+6526 83B2
+8527 93B4
+0528 @3B6
+9529 83B8
+0538 63BA
+8531 83BC
+8532 B3BE
+8533
+NO ERRORS,
+SDSMAC 3.4.8 81.117
+7608
+8508
+8888
+SBAR
+4080
+8098
+8888
+A8D8
+8808
+8600
+8860
+2869
+8868
+0000
+8858
+2828
+2886
+9806
+P8106
+2049
+F8O0
+3849
+26C0
+2848
+3888
+4028
+1888
+1628
+4906
+E918
+2618
+2816
+EOS
+4BA8
+1866
+8886
+8888
+A856
+A856
+A856
+A8DD
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+NO WARNINGS
+>7808
+>8908
+>8888
+>98AB
+>4096
+78606
+>8888
+>A8D8
+>8800
+>8000
+>8860
+>2868
+>88068
+>B8806
+>8858
+>2028
+>2880
+>B008
+>F818
+>2046
+>F 806
+>3849
+>20CB
+>2048
+>3 806
+>4826
+>1888
+>1626
+>4800
+>EG16
+>2818
+>201¢6
+>EBO8
+>40A8
+>1869
+>6608
+>8888
+>A858
+>A856
+>A85@
+>A808
+415
+15:45:22 MONDAY, SEP
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+CHARACTER
+27, 1982.
+Vv ASCII
+w ASCII
+x ASCII
+y ASCII
+z ASCII
+ASCII
+ASCII
+ASCII
+ASCII
+ASCII
+76
+77
+78
+79
+7A
+7B
+7c
+7D
+JE
+TF
+PAGE 66114.5 TMS9900 SOFTWARE SUBROUTINES
+NOTE: Before using any of the line drawing subroutines, the “Load Line Drawing Patterns” subroutine must be executed.
+PATTERN
+00
+PATTERN
+03
+PATTERN
+06
+= 00
+= 00
+= FF
+=00
+= 00
+= 18
+=18
+=18
+= 18
+= 18
+=18
+=18
+=18
+PATTERN
+01
+PATTERN
+04
+416
+=18
+=18
+=18
+=F8
+= FS
+= 00
+= 00
+PATTERN
+02
+PATTERN
+05
+ui
+2
+oe
+= 00
+= 00
+=F8
+=F8
+=18
+= 18
+=18
+=1F
+=1F
+= 00
+= 00SEGNENTS SDSMAC 3.4.9 81.117 13:36:55 TUESDAY, SEP 21, 1982.
+PAGE @002
+0601 IDT 'SEGMENTS'
+6002 REKKEKKKEAKKREEKEREKEEAM EEK EEE KEKE KKK EEK
+6003
+G004 * TMS9918A SUBROUTINES *
+0005 * *
+0006 RHR EKER EREKE EKER aK KEKE AERA AKI
+6007 9000 VRAMN EQU >980@ ADDRESS TO WRITE DATA TO VRAH
+6008 9082 VDPW EQU >°98602 ADDRESS TO WRITE DATA TO VDP
+0609 9064 VRAMR EQU »>9004 ADDRESS TO READ DATA PRON VRAM
+0610 9066 VDPR EQU >9066 ADDRESS TO READ STATUS FRON VDP
+Oo1LL HK HERE I KEKE HR KEE EEE EKER EERE KIER KEE KE KEKE KKEEEKEKEKEN
+0012 *
+6013 * LOAD LINE DRAWING PATTERNS *
+gai4 * *
+6015 * REGISTERS USED: *
+9016 *
+6017 * REG 1 = RESERVED *
+6618 * REG 2 = RESERVED *
+0019 * REG 3 = ADDRESS OF PATTERN GENERATOR *
+6026 * REG 4 = PATTERN LOCATION IN NENORY *
+6621 * REG 5 = COLORS OF DRAWING PATTERNS *
+6622 * (USER DEFINED) *
+0023 RRR KKK KEK HS HIRE HI ERIE IEEE KEE
+6024 *
+9025 *
+6626 866806 6201 LI R1, VRANW ADDRESS TO WRITE DATA TO VRAH
+5002 9006
+9927 8804 6202 Lt R2,VDPY APPRESS TO WRITE TO VDP
+0066 9002
+6028 6068 06203 LI R3,>4808 ADDRESS IN PATT GEN FOR PATT @
+000A 4860
+6029 O00c 0264 LI R4,PATD DRAWING PATTERNS LOCATED IN NEN
+O00E OO2E'
+6930 6016 C483 HOV RB, FR2 SEND HSB OF VRAM ADDRESS TO VDP
+6031 6932 86C3 SUPB R3 REVERSE BYTES
+6932 6014 C483 NOV R3,*R2 SEND LSB OF VRAM ADDRESS TO VDP
+6933 9616 6263 LI Rn3,56 7 PATTERNS xX 8 BYTES EACH
+9918 0038
+0634 O@G1A D474 LLD MNOVB *R4+,*R1 SEND BYTE TO VRAHN
+€935 0681c 6603 DEC R3 DECRENENT BYTE COUNT
+0936 GO1F 16FD JNE LLD1 IP WOT DONE, GET NEXT BYTE
+6037 0628 68203 LI R3,>42600 ADDRESS OF COLOR TABLE
+022 4200
+6938 0624 C483 NOV R3,*R2 SEND LSB OF VRAM ADDRESS TO VDP
+6939 690926 66C3 SUPB R3 REVERSE BYTES
+6646 0628 C483 NOV. R3,*R2 SEND tISBH OF VRAM ADDRESS TO VDP
+6041 @O2A C445 HOV R5,¥*R1 SEND COLOR BYTE TO VRAIN
+6942 082c 045B GB *R1l RETURN TO CALLING PROGRAI!
+6043 *
+9044 a
+6045 * PATTERNS FOR LINE DRAWING
+0046 *
+6947 *
+0048 G02h 0006 PaATD DATA >GOGC PATTER 86
+6649 0630 OGFF DATA >OGFF
+0056 9032 FFOO DATA >FFOO
+0951 6634 o990 DATA >6066
+6052 6636 1818 DATA >1818 PATTERN O01
+0053 0038 1818 DATA >1818
+6054 003A 1818 DATA >1818
+4-17SEGNENTS
+8055
+0056
+6957
+8058
+BO59°
+8966
+0661
+C062
+6963
+6064
+9065
+C866
+6067
+CU6&
+6069
+O976
+6971
+6072
+£073
+D074
+8075
+5976
+O077
+G078
+G979
+O080
+C881
+C582
+0683
+C084
+oH8S
+COE
+GO87
+CG88
+CN89
+GOS9
+GOS]
+6692
+0093
+0994
+0955
+9896
+0997
+O99§
+6099
+8166
+S191
+5192
+G193
+693C
+O53E
+6648
+0042
+8044
+6046
+6648
+O64A
+OG4C
+O04E
+6058
+6852
+0054
+6056
+0058
+OO5A
+BO5C
+QO5E
+O660
+8062
+an64
+G066
+Adée
+OOGA
+go6C
+OO6E
+CO7G6
+0072
+C074
+6076
+5878
+OO7A
+B27C
+OS7E
+OC8E
+0082
+SDSNAC 3.4.0 81.117
+1818
+6006
+OOFSs
+F818
+1818
+O600
+SO1F
+1F18
+1818
+1818
+18Fé
+PSO
+0060
+1818
+1&1lF
+1FOO
+o0c0
+1818
+i8FF
+FF18
+1818
+6201
+9000
+6202
+9062
+C203
+4009
+C483
+06C3
+C483
+DOF4
+06C3
+C443
+G605
+16F5
+O45B
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+DATA
+RL
+R2
+R3
+R4
+RS
+float nou
+et Fe eee FESS SH H HH KE
+LI
+LI
+LI
+HOV
+SWPB
+HOV
+HOVE
+SITPB
+HOV
+DEC
+JNE
+B
+LDPL
+>1818
+>O 066
+>OOF8
+>F818
+>1818
+>6008
+>OO1F
+>1LF18
+>1818
+>1818
+>18F8
+>F SOD
+>OOC9
+>1818
+>181F
+>LFES
+>GBE6
+>1818
+>18FF
+>FFI18
+>1818
+LOAD SPRITES SUBROUTINE
+REGISTERS USED:
+RESERVED
+RESERVED
+ADDRESS OF S
+MENORY ADDRESS OF SPRITE TABLE (USER DEF)
+NONBER OF BYTES TO TRANSFER (USER DEF)
+RL, VRAEN
+R2,VDPU
+R3,>4006
+R3,*R2
+R3
+R3,*h2
+*Rn44+,R3
+R3
+RS
+LDPL
+*R11
+4-18
+13:36:55 TUESDAY, SEP 21, 1982.
+PAGE 9963
+PATTERN 62
+PATTERN 63
+PATTERN 64
+05 PATTERN
+PATTERN 6
+HK IKK KKK RE K KE REE KIKI KIRKE KI K ERE ERK EERE KEE EKEKE EK
+PRITE TABLE IN VRAM
+eee eee Ee He He OE
+ERE REE EERE EERE KERRIER RERKEEKEKKREEREEEKREAK KR KK
+ADDRESS TO WRITE DATA TO VRAM
+ADDRESS TO WRITE TO VDP
+ADDRESS OF SPRITE TABLE IN VRAN
+SEND LSB OF VRAN ADDRESS TO VDP
+REVERSE BYTES
+SEND MSB OF VRAN ADDRESS TO VDP
+GET BYTE OF DATA FRON NEN
+REVERSE BYTES
+SEND DATA TO VRAH
+ARE WE DONE YET?
+iO, GO AGAIN
+YES, RETURN TO CALLING PROGRAIISEGMENTS
+8105
+6106
+6187
+6188
+9109
+6119
+6111
+8112
+8113
+6114
+6115
+8116
+6117
+6118
+6119
+6126
+g121
+@122
+8123
+9124
+g125
+0126
+9127
+9128
+6129
+6130
+6131
+§132
+§133
+8134
+G135
+9136
+G@137
+0138
+0139
+G14¢
+0141
+6142
+6143
+G144
+6145
+6146
+6147
+0148
+8149
+6156
+8151
+6152
+0153
+6154
+6155
+6156
+6157
+6684
+6086
+GH88
+OB8A
+008C
+O08E
+0990
+8892
+6094
+0096
+HD98
+009A
+O69C
+BOOE
+OOAS
+OOA2
+OGA4
+O06
+BHA8
+AOAA
+BOAC
+OGAE
+BOBE
+8OB2
+§OB4
+GOBE
+GOBS
+SDSMAC 3.4.9 81.117
+82081
+9000
+6202
+9062
+6283
+4400
+C483
+f6C3
+C483
+8202
+0306
+$263
+0026
+C443
+0662
+16FD
+045B
+0201
+9000
+8262
+9962
+C483
+66C3
+C483
+DOB4
+1363
+N6C2
+13:36:55 TUESDAY, SEP 21, 1982.
+PAGE 0604
+HERE KEI KI MIE KERE REE ERR REE ERR ERR EER EEE ERASERS EKKKES
+*
+*
+*
+* REGISTERS USED:
+*
+* Rl = RESERVED
+* R2 = RESERVED
+* R3 =
+*
+*
+*
+*
+CLSC LI R1,VRAHW
+LI R2,VDPW
+LI R3,>4408
+HOV R3,*R2
+SVPB R3
+NOV R3,*R2
+LI R2,768
+LI R3,>20
+CsLl MOV R3,*R1
+DEC R2
+JHE CS8L1
+B *R11
+*
+CLEAR SCREEN SUBROUTINE —
+START ADDRESS ON SCREEN
+et et +e ee He FF
+KRKEEKREEEKRAKIREEREKREE RIK ERK KK EKER EEREREEKEEKKEREKKIKRKES
+ADDRESS TO WRITE DATA TO VRAM
+ADDRESS TO WRITE TO VDP
+START LOCATION OF THE NANE TABLE
+SEND LSB OF VRAM ADDRESS TO VDP
+REVERSE BYTES
+SEND NSB OF VRAM ADDRESS TO VDP
+#OF POSITIONS ON SCREEN
+ASCIT SPACE CHAR
+SEND SPACE CHAR TO VRAM
+ARE ALL LOCATIONS CLEAR?
+NO, GO AGAIN
+YES, RETURN TO CALLING PROGRAM
+RRR IIIT KEI III KIKI KEKE KEE ERKAKEKRKEKK KKK KRACK
+%
+PRNT LI R1,VRANW
+Li R2,VDPW
+MOV R3,*R2
+SWUPB R3
+HOV R3,*R2
+PRL HOVB *R4+,R2
+JEQ PRL2
+SWPB R2
+419
+PRINT MESSAGE SUBROUTINE
+AND BRANCH T0 USERS PROGRAM
+STARTING ADDRESS OF MESSAGE IN NAME
+TABLE (USER DEFINED)
+KEHORY ADDRESS OF MESSAGE (USER DEFINED)
+NOTE: END MESSAGE STRING WITH A BYTE 00
+KEEKKEREKEKKEKREEK KE KEKKEKKEEEEEKEEKEEEKKEKEKEEKEKKERKKAKKAKESK
+*
+*
+*
+* REGISTERS USED:
+*
+* Rl = RESERVED
+* R2 = RESERVED
+* R3 =
+*
+* R4 =
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*&
+*
+*
+*
+*
+*&
+*
+*
+*
+*
+*
+*
+ADDRESS TC WRITE DATA TO VRAI
+ADDRESS TO WRITE TO VDP
+SEND LSB OF VRAH ADDRESS TO VDP
+REVERSE BYTES
+SEND NSB OF VRAN ADDRESS TO VDP
+GET BYTE OF TEXT FROM NEM
+IF ZERO, THEN END OF HESS
+INDEX BYTE INTO POSITIONSEGNENTS
+6158
+6159
+6166
+8161
+0162
+6163
+6164
+165
+8166
+6167
+8168
+6169
+6176
+$171
+6172
+6173
+G174
+6175
+0176
+6177
+6178
+0179
+0186
+6181
+6182
+9183
+9184
+0185
+0186
+06187
+6188
+8189
+6190
+#191
+$192
+9193
+6194
+6195
+£196
+6197
+0198
+C199
+0206
+6281
+6202
+8283
+6204
+0295
+9206
+6207
+§208
+G209
+0219
+OOBA
+6 OBC
+SOBE
+OOCO
+80C2
+86C4
+OG6C6
+86C8
+GBCA
+86CC
+OOCE
+O9DO
+§0D2
+gep4
+OOD6
+OOD8
+GODA
+OHDC
+OODE
+COEG
+OGE2
+OOE4
+O06
+O0E8
+OOEA
+BOEC
+OOEE
+OOFG
+SDSMAC 3.4.8 81.117
+C442
+LGFB
+645B
+0261
+9066
+6202
+9862
+C483
+86C3
+C483
+8202
+0620
+C442
+0583
+0283
+4706
+LAFS
+04583
+0291
+9006
+8202
+9602
+C483
+96C3
+C483
+0202
+60920
+6203
+NOV R2,*R1
+JMNP PRLI
+PRL2 B *R11
+*
+*
+13:36:55 TUESDAY, SEP 21, 1982,
+PAGE 8065
+SEND CHAR TO VRAM
+GET NEXT CHAR
+RETURN TO CALLING PROGRAM
+FRI I IRI III III IIIT IE IIIT MIKE ETIKKIKEIARAR EIA
+*
+*
+*
+* REGISTERS USED:
+*
+* Rl = RESERVED
+* R2 = RESERVED
+* R3 =
+*
+*
+*
+*
+HRA EEEREEE EERE KIER HE KEKE GEEK EKEEKEKEKKEKKEKEK
+*
+EEOS LI R1, VRAMW
+LI R2,VDPU
+HOV R3,*R2
+SWPB R3
+MOV R3,*R2
+LI R2,>26
+EES1 MOV R2,*R1
+INC R3
+cI R3 ,>47080
+JL EESI
+B *R11
+*
+BRASE TO END OF SCREEN SUBROUTINE
+ADDRESS IN NAME TABLE TO START ERASURE
+(USER DEFINED), R3 MUST BE EQUAL TO
+OR GREATER THAN >44686, AND MUST BE LESS
+THAN OR EQUAL TO >46FF
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+ADDRESS TO WRITE DATA TO VRAL
+ADDRESS TO WRITE TO VDP
+SEND LSB OF VRAMN ADDRESS TO VDP
+REVERSE BYTES
+SEND NSB OF VRAM ADDRESS TO VDP
+LOAD R2 WITH 'SPACE' CHAR
+SEND ‘SPACE' TO SCREEN
+INCREMENT CHAR COUNT
+ARE WE AT THE END OF SCREEN
+IF NOT GO AGAIN
+YES, RETURN TO CALLING PROGRAM
+RERKKEKEEEKEKEKEKEEEREER EERE EI KERIKEKE REE EEK KEEEEEKEEEKKER
+*
+*
+*
+* REGISTERS USED:
+*
+* Rl = RESERVED
+* R2 = RESERVED
+* R3 =
+*
+*
+*
+*
+ERLM LI Rl, VRANW
+LI R2,VDPW
+NOV R3,*R2
+SUPB R3
+MOV R3,*R2
+LI R2,>26
+LI R3,32
+42
+ERASE LINE SUB
+STARTING ADDRESS IN LINE IN NAME
+TABLE TO BE ERASED (USER DEFINED)
+HRT IK RK IK RR IRI KREINER IRIN EIT IRR EKER ARK
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+ADDRESS TO WRITE DATA TO VRAN
+ADDRESS TO WRITE TO VDP
+SEND LSB OF VRAH ADDRESS TO VDP
+REVERSE BYTES
+SEND NSB OF VRAMN ADDRESS TO VDP
+LOAD R2 WITH 'SPACE' CHAR
+LOAD R3 WITH # OF POSTIONSSEGNENTS
+G21)
+8212
+6213
+0214
+0215
+6216
+6217
+§218
+6219
+6225
+0221
+G222
+6223
+6224
+G225
+6226
+6227
+0228
+0229
+82308
+6231
+9232
+§ 233
+0234
+6235
+0236
+0237
+6238
+6239
+0240
+G24)
+C242
+06243
+S244
+6245
+0246
+0247
+0248
+8249
+9256
+0251
+0252
+8253
+8254
+0255
+C256
+9257
+8256
+§259
+12606
+6261
+0262
+0263
+OOF2
+OBF4
+OOF6
+OGF8
+BOFA
+OOFC
+BOFE
+0106
+8162
+0104
+0106
+5108
+810A
+610C
+8164
+6110
+g112
+g114
+8116
+9118
+GLl1A
+S11C
+O11E
+8126
+§122
+0124
+0126
+8128
+G12A
+612¢c
+O12E
+8136
+€132
+§134
+6136
+0138
+513A
+013C
+§13E
+0148
+6142
+6144
+6146
+6148
+SDSNAC 3.4.8 81.117
+9626
+C442
+6683
+16FD
+045B
+G201
+90608
+0262
+9602
+C483
+g6C3
+C483
+06C3
+C189
+9226
+6001
+C446
+c1c4
+M6 47
+1364
+C189
+C446
+8607
+16FD
+C189
+6226
+0965
+C446
+C203
+c1cs
+0647
+130C
+C189
+8226
+8063
+6228
+BO2¢
+C488
+06C8
+C488
+H6C8
+C846
+0607
+16F7
+ERL1 Nov
+DEC
+JNE
+B
+R2,*R1
+R3
+ERL1
+*R1i
+13:36:55 TUESDAY, SEP 21, 1982.
+PAGE 8806
+SEND ‘SPACE' CAHR TO NAME TABLE
+DECREMENT CHAR COUNT
+IF NOT DONE, GO AGAIN
+LONE, RETURN TO CALLING PROG
+KHER REE KRHA EEK EAAKEEEKKEKKK KKK KKK RK
+DRAW A HORIZ LINE
+REGISTERS USED:
+os]
+ee
+Ce |
+# OF HORIZ POSITIONS
+# OF VERT POSITIONS
+PATTERN # OFFSET
+*
+*
+*
+*
+*
+ADDRESS OF UPPER LEFT CORNER *
+*
+*
+*
+*
+* RAK IKK TKK KKK HK SKK He i De I Se HH I III IIT KIKI IKARIA HI
+OF ee Oe ob OF Ob Ok OF ob Ob OR OF
+a
+WwW
+DBOX LI
+LI
+HOV
+SUPB
+Nov
+SWPB
+HOV
+AI
+Nov
+NOV
+DECT
+JEQ
+NOV
+DBLL HOV
+DEC
+JNE
+DRBL2 10V
+AI
+nov
+NOV
+MOV
+DECT
+JEO
+HOV
+DBL3 AI
+Hov
+SPB
+HOV
+SPB
+Nov
+JNE
+R1,>9069
+R2,>9692
+R3,*R2
+R3
+R3,*R2
+R3
+RO,R6
+R6,>01
+R6,*R1
+R4,R7
+R7
+DBL2
+R9,R6
+né6,*R1
+R?
+DBL1
+RS, RE
+RG6,>85
+R6,*R1
+R3,R8
+R5,R7
+R7
+DBL4
+R6,>03
+R8 ,>26
+RB, FR2
+R8
+R8,*R2
+RE
+R6,R1
+R?
+DBL3
+421
+ADDRESS OF DATA TO 9918
+ADDRESS OF ADDRESSES TO 9918
+SEND LSB OF ADDRESS TO 9918
+REVERSE BYTES
+SEND MSB OF ADDRESS TO 9918
+REVERSE BYTES
+GET OFFSET
+POINT TO UPPER LEFT CORNER PATTE
+SEND IT TO THE 9918
+STORE NORIZ COUNT IN TEMP REG
+DETERMINE (LENGTH - CORNERS)
+NO LENGTH OTHER THAN CORNERS
+PATTERN 60 + OPFSET
+SEND LINE SEGNENT TO 9918
+DEC LINE COUNT
+NOT DONE YET, GO AGAIN
+GET OFFSET
+POINT TO UPPER RIGHT CORNER
+SEND If TO 9918
+SEND ADDRESS OF UPPER LEFT TO TE
+SEND VERT COUNT TO TENP
+DETERNINE (HEIGTH - CORNERS)
+NO HEIGTH OTHER THAN CORNERS
+GET OFFSET
+POINT TO VERT LINE PATTERN
+INC VERT POSITION BY 1 CHAR
+SEND ADDRESS TO 9918
+REVERSE RYTES
+SEND ADDRESS TO 9918
+REVERSE BYTES
+SEND VERT LINE SEGMENT TO 9918
+DECRENENT VERT COUNT
+NOT DONE YET, GO AGAINSEGMENTS
+6264
+6265
+0266
+6267
+6268
+6269
+8276
+0271
+8272
+6273
+6274
+6275
+6276
+9277
+0278
+0279
+6286
+9281
+§282
+6283
+8284
+8285
+0286
+0287
+6288
+6289
+6298
+0291
+8292
+0293
+6294
+0295
+06296
+0297
+6298
+§299
+0309
+6301
+03082
+8303
+8304
+6305
+0316
+6307
+6368
+6399
+0316
+6311
+6312
+8313
+6314
+$315
+6316
+O14A
+61 4Cc
+O14E
+0158
+8152
+6154
+8156
+6158
+G15A
+815C
+@1l5E
+8169
+6162
+6164
+§166
+0168
+O16A
+616C
+O16E
+8176
+6172
+9174
+0176
+8178
+817A
+017¢
+8175
+0186
+8182
+6184
+0186
+6188
+O18A
+818C
+B138E
+6190
+6192
+0194
+0196
+6198
+819A
+G19C
+G19E
+O1AS
+B1A2
+O1A4
+G1AG
+OLA8
+SDSMAC 3.4.8 81.117
+8228
+6026
+C488
+B6CB8
+CO88
+66C8
+C189
+0226
+8602
+C446
+c1c4
+C647
+1304
+C189
+C446
+6607
+16FD
+c189
+9226
+6004
+C446
+c1ics
+06 47
+1312
+c1c4
+6607
+C263
+A297
+C189
+0226
+H0683
+c1cs
+6647
+8228
+6826
+C488
+06C8&
+C488
+86C8
+C446
+6667
+16F7
+645B
+6201
+90695
+8292
+9602
+9263
+DBL4 AI
+NOV
+SWPB
+MOV
+SWPB
+HOV
+AI
+HOV
+HOV
+DECT
+JEQ
+NOV
+DBL5 HOV
+DEC
+INE
+DBL6 HOV
+AI
+HOV
+Nov
+DECT
+JEOQ
+NOV
+DEC
+HOV
+A
+HOV
+Al
+NOV
+DECT
+DBL7 AI
+HOV
+SUPB
+HOV
+SVIPB
+HOV
+DEC
+JHE
+DBL8 B
+*
+*
+R8,>28
+R8,*R2
+R8
+R8,R2
+R8
+R9,R6
+R6,>62
+R6,*R1
+R4,R7
+R7
+DBL6
+R9,R6
+R6,*R1
+R7
+DBL5
+R9,RG
+R6,>04
+R6,*R1
+R5,R7
+R7
+DBL8&
+R4,R7
+R?
+R3,R8
+R7,R8
+R9,R6
+R6 ,>63
+R5,R7
+R7
+R8,>20
+R8,*R2
+R8
+R8 , *R2
+R8
+R6,*R1
+R7
+DBL7
+*RI1
+13:36:55 TUESDAY, SEP 21, 1982.
+PAGE 69607
+INC VERT POSITION BY 1 CHAR
+SEND ADDRESS TO 9918A
+REVERSE BYTES
+SEND ADDRESS TO 9918
+REVERSE BYTES
+GET OFPSET
+POINT TO LOWER LEFT CORNER PATT
+SEND IT TO 9918
+SEND HORIZ COUNT TO TEMP
+DETERMINE (HORIZ ~ CORNERS)
+NO HORIZ OTHER THAN CORNERS
+GET OFPSET
+SEND HORIZ PATTERN TO 9918
+DECREMENT HORIZ COUNT
+IF NOT DONE, GO AGAIN
+GET OFPSET
+POINT TO LOWER RIGHT PATTERN
+SEND PATTERN TO 9918
+STORE VERT COUNT IN TEMP
+DECREMNENT VERT COUNT
+IF NO VERT SEGNENTS, DONE
+STORE HORIZ COUNT IN TENP
+DECREMENT HORIZ COUNT
+STORE ADDRESS OF UPPER LEFT COR
+FIND UPPER RIGHT CORNER LOCATION
+GET OFFSET
+POINT TO VERTICAL LINE PATTERN
+STORE VERT COUNT IN TENP
+DETERNINE (HEIGHT ~ CORNERS)
+INCREMENT VERT POSITION BY 1 CHA
+SEND ADDRESS TO 9918
+REVERSE BYTES
+SEND ADDRESS TO 9918
+REVERSE BYTES
+SEND PATTERN TO 9918
+DECREMENT VERT COUNT
+IF NOT DONE, GO AGAIN
+SUB DONE RETURN TO CALLING PROG
+HIRI IKK KK KKK HIKE KK IRE IKKE IKE KI IKE II KKK EERE KEE REE EEKE
+*
+R4
+ee FF He
+KKK KEK KEKE EEK KEE EERE EEK EEK EEKKEEAKKKKKKK KR KK KKEKEK
+*
+LDTC LI
+LI
+LI
+LOAD TEXT COLORS SUBROUTINE
+= COLORS POR TEXT CHARACTERS
+REGISTERS USED:
+R1,>9800
+R2,>9802
+R3,>4264
+422
+*
+*
+*
+*
+*
+*
+*
+*
+ADDRESS FOR TEXT COLORS IN 9916SEGHENTS
+6317
+9318
+6319
+6326
+6321
+0322
+6323
+0324
+325
+8326
+0327
+0328
+8329
+03306
+0331
+G332
+8333
+§334
+§335
+8336
+6337
+6338
+5339
+0346
+9341
+8342
+0343
+O1AA
+@1AC
+@1AE
+81B0
+01B2
+§1B4
+01B6
+0188
+O1BA
+B1BC
+O1BE
+81C9
+H1C2
+NO ERRORS,
+SDSMAC 3.4.68 81.117
+4294
+C483
+66C3
+C483
+C444
+6602
+16FD
+0455
+C483
+D6C3
+C483
+H6C3
+C445
+MOV
+SWPB
+HOV
+LCLI HOV
+DEC
+JNE
+*
+R3,*R2
+R3
+R3, *R2
+R4,*R1
+R2
+LCLI
+*RII1
+13:36:55 TUESDAY, SEP 21, 1982.
+PAGE 06
+SEND ADDRESS TO 9918
+REVERSE BYTES
+8 COLOR CHAR X 8 TEXT/CHAR =
+SEND WORD TO $918
+DECREMENT COUNT
+IF NOT DONE, GO AGAIN
+DONE, RETURN TO CALLING PROG
+RERKEEKEEKREREKEEEKREEUEREEEREREREKEREKREEERKEREREKREEKRKERKKKAAKEK
+*
+*
+*
+*
+*
+* R3
+* R4
+* RO
+*
+KRKIKEHKEKHEEKE KEKE KEKE KEREREREKREEREKEEEEEREKKEKKKKKK
+*
+DVLN MOV
+“oo
+SWPB
+HOV
+SWPB
+NOV
+END
+NO WARNINGS
+DRAW A VERTICAL LINE SUB
+ADDRESS ON SCREEN
+# OF POSITIONS
+PATTERN OFFSET
+R3,*R2
+R3
+R3,*R2
+R3
+R5,*R1
+REGISTERS USED:
+423
+*
+*
+*
+*
+*
+*
+*
+*
+*
+*
+SEND ADDRESS TO 9918
+REVERSE BYTES
+SEND ADDRESS TO 9918
+REVERSE BYTES
+SEND PATTERN TO 9918
+88
+645.1
+6.2
+TMS9918A/99284 /992SA ELECTRICAL SPECIFICATIONS
+ABSOLUTE MAXIMUM RATINGS OVER OPERATING FREE-AIR TEMPERATURE RANGE
+(unless otherwise noted)*
+Supply voitage, Vee we nee Eee net eee Ee Cees tenet been enene -—0.3 to20V
+Allinput voltages 2.0.0.0. e rene nent nner h nee eet b eee renee eneeees -0.3 to20V
+Output voltage 2... ee ee enn nde ene eee kee geet tte e eterna -2to7V
+Continuous power dissipation .......0.00 0.000 eeet teen eee eee enn eens 1.3W
+Operating free-air temperature range ©... 6. cee nen eet e eet e een nee enenennas 0°C to 70°C
+Storage temperature range 6.0... cee eee enn e nett ene nett e nen aeeaas ~55°C to + 150°C
+*Stresses beyond those listed under Absolute Maximum Ratings may cause permanent damage to the device. This is a stress rating only
+and functional operation of the device at these or any other conditions beyond those indicated in the Recommended Operating Conditions
+section of this specification is not implied. Exposure to absolute maximum rated conditions for extended periods may affect device reliabili-
+ty.
+RECOMMENDED OPERATING CONDITIONS*
+PARAMETER MIN NOM MAX UNIT
+Supply voltage, Vcc 4.75 §.25 Vv
+Supply voltage, Vss 0 Vv
+SYNC active 10 12 v
+Input Voltage, Vj,
+RESET active 0.6 Vv
+RESET/SYNC pin
+SYNC and RESET inactive 3 6 Vv
+XTAL1, XTAL2 2.75 Vv
+High-level input, Vip
+All other inputs 2.2 Vv
+Input voltage, Vj, SYNC level 2.6 Vv
+EXT VDP pin White level 3.7 v
+(TMS9918A only) Black level 3 V
+Low-level input
+voltage, Vit 0.8 Vv
+Operating free-air
+temperature, TA 0 70 °C
+* All voltage values are with respect to Vss.
+5-15.3 ELECTRICAL CHARACTERISTICS OVER FULL RANGES OF RECOMMENDED OPERATING CONDITIONS
+(unless otherwise noted)
+TMS9918A /9928A /9929A
+PARAMETER TEST CONDITIONS | MIN TYP+ MAX unit |
+High-level RAS, CAS, R/W 2.7 3.4
+VOH loH = 400 pA Vv
+output All other 2.4 3.2
+voltage outputs
+Low-level CPU data lo. = 1.2mA 0.3 0.6
+VoL
+v
+output DRAM lor = 800 pA 0.6
+voltage interface
+loz Off-state output current high-level voltage Vo = 5.26 V 1 100 HA
+applied, DO-D7 outputs
+IOZL. Off-state output current high-level voltage Vo = 0.4V 1 ~100 pA
+applied, DO-D7 outputs
+tH High-level input current Vv; = 5.25 V,
+all other pins at 10 pA
+OV
+Nit. Low-level input current Vi = 0V,
+All other pins at -10 pA
+OV
+TMS9918A Only (Figure 5-1}
+PARAMETER TEST CONDITIONS MIN NOM MAX UNIT
+Vwhite Video voltage level of white, COMVID 2.8 3.0 3.2V
+Vblack Video voltage level of black (blank), RL = 4702
+COMVID
+2.1 2.3 2.5V
+Vsyne Video voltage level of sync, COMVID 1.85 2.0 2.1V
+t All typical values are at Vcc = 5.25 V, Ta = 28°C,
+5-25.3 ELECTRICAL CHARACTERISTICS OVER FULL RANGES OF RECOMMENDED OPERATING CONDITIONS
+(unless otherwise noted) (Continued)
+TMS9928A/9929A Only (Figure 5-1)
+PARAMETER TEST CONDITIONS MIN NOM MAX} UNIT
+Vwhite Video voltage fevel of white, Y, R-Y, B-Y 2.5 3 3.6 Vv
+outputs
+Volack Video voltage jevel of black (blank), Y, Ry = 470 Q 1.6 2.3 2.5 Vv
+R-Y, B-Y outputs
+Vsyne Video voltage level of sync, Y output 1.2 1.8 2 v
+TMS9929A Only
+PARAMETER TEST CONDITIONS MIN TYP MAX | UNIT
+Ves Color burst video voltage level with respect R-Y output 0.25 Vv
+to V no color
+Vneg Color burst video voltage level with respect B-Y output -0.25 Vv
+to V no color
+TMS9918A/9928A /9929A (Figure 5-2)
+PARAMETER TEST CONDITIONS MIN NOM MAX] UNIT
+Video voltage difference, white-black, Y, 0.7 1.0 Vv
+R-Y, B-Y outputs
+lec Average supply current from Vcc Ta = 25°C 200 250 mA
+B0-D7
+input unmeasured 20
+Cj capacitance All other f=11 MHz, pins 10 pF
+inputs aov 10
+unmeasured
+Co Output capacitance f = 11 MHz, pins 20 pF
+arov
++ All typical values are at Vcc = 5.25 V, Ta = 25°C.
+5-35.4 TIMING REQUIREMENTS OVER FULL RANGES OF RECOMMENDED OPERATING CONDITIONS
+(TMS9918A/9928A /9929A)
+CPU - VDP interface (Figures 5-3 and 5-4)
+PARAMETER MIN NOM MAX UNIT
+tsu(A-RL) Address setup time before CSR low 0 ns
+teulA-WL} Address setup time before CSW low 30 ns
+th(WL-A) Address hold time after CSW low 30 ns
+tsu(D-WH)} Data setup time before CSW high 100 ns
+thiWH-D) Data hoid time after CSW high 30 ns
+twiWL) Pulse width, CSW low 200 ns
+twiCS-H1) Pulse width, chip select high 8 ys
+(requesting memory access)
+twiCS-H2) Pulse width, chip select high 2 ys
+(not requesting memory access)
+VDP-VRAM Interface (Figure 5-5 and 5-6)
+PARAMETER MIN NOM MAX UNIT
+te Memory read or write cycle time 372 ns
+tsu(D-CH) input data setup time before CAS high 60 ns
+thiCH-D) input data hold time after CAS high 0 ns
+External Ciock Source (Figure 5-7)
+PARAMETER MIN TYP MAX UNIT
+i i
+{
+fext External source frequency 10.738098 MHz
+10.738635
+10.739172
+ty/te External source rise/fall time 10 15 ns
+twH External source high-level pulse width 42 47 52 ns
+tWwEe External source low-level pulse width 42 47 52 ns
+tpD External source phase delay from XTAL1 42 47 52 ns
+falling edge to XTAL2 falling edge
+5-45.5 SWITCHING CHARACTERISTICS OVER FULL RANGE OF RECOMMENDED OPERATING CONDITIONS
+(TMS9918A/9928A/S9829A)}
+CPU-VOP Interface
+PARAMETER TEST CONDITIONS | MIN TYP MAX UNIT
+TA(CSR) Data access time from CSR low 100 150 ns
+tpvx Data disable time after CSR high 65 100 ns
+tPVx,A Data invalid time from address
+changes C= 300 pF 0 ns
+fCPUCLK CPU clock output clock frequency
+(fext + 3) 3.4 3.58 3.76 MHz
+fGROMCLK GROM clock output clock frequency
+(fext + 24) 425.12 447.5 469.88 kHz
+VDP-VRAM Interface (Figures 5-5 and 5-6)
+PARAMETER TEST CONDITIONS MIN TYP MAX UNIT
+tw Pulse width, CAS high 80 100 120 ns
+twiCL) Pulse width, CAS low 220 230 250 ns
+twiRH) Pulse width, RAS high 100 125 150 ns
+tw(RL) Pulse width, RAS low 190 210 230 ns
+tw(W) Pulse width, write pulse 170 190 210 ns
+tCA-CL Delay time, column address to CAS CL = 50 PF -10 -2 ns
+low
+tRA-RL Delay time, row address to RAS tow 25 45 65 ns
+td-WL Delay time, data to R/W low 4) 6 20 ns
+tWH-CL Delaytime, R/W high to CAS low 25 50 75 ns
+tw-CH Delay time, R/W low to CAS high 120 140 160 ns
+tw-RH Delaytime, R/Wiowto RAS high 60 75 90 ns
+5-55.5 SWITCHING CHARACTERISTICS OVER FULL RANGE OF RECOMMENDED OPERATING CONDITIONS
+(TMS9918A/9928A /9929A) (Continued)
+TMS9918A Composite video output (Figures 5-8 and 5-9)
+PARAMETER TEST CONDITIONS MIN TYP MAX UNIT
+tCL-CA Column address valid after CAS low 45 65 85 ns
+tRL-RA Row address valid after RAS low 20 25 30 ns
+tRL-CA Column address valid after RAS tow 95 110 130 ns
+tcL-D Data valid after CAS low 240 260 280 ns
+tRL-D Data valid after RAS low Ci. = 50 pF 95 110 125 ns
+tWL-D Data valid after R/W low 135 165 195 ns
+tCH-WL Read command valid after CAS high 0 ns
+tcL-w Write command valid after CAS tow 270 290 310 ns
+tCH-RL Delay time, CAS highto RAS low 45 65 ns
+tCL-RH Delay time, CAS low to RAS high 150 170 190 ns
+tRL-CL Delay time, RAS low to CAS low 30 40 50 ns5.5 SWITCHING CHARACTERISTICS OVER FULL RANGE OF RECOMMENDED OPERATING CONDITIONS
+(TMS9918A /9928A /9929A) (Continued)
+TMS9918A Composite video output (Figures 5-8 and 5-9)
+PARAMETER TEST CONDITIONS {| MIN TYP MAX UNIT
+ttl Fall time, Vplack to Vsync 10 ns
+tw(HS) Pulse width, horizontal sync 4.84 us
+trl Rise time, Veync to Vblack 20 ns
+tHS-CD Delay time, sync to color burst 372 ns
+twiCB) Width, color burst 261 us
+tcB-LB Delay time, color burst to left border 1.49 us
+R, = 470 2
+tr2 Rise time, Vplack to Vwhite 60 ns
+C,, = 150 pF
+tw(LB) Left border video width 2.42 us
+t2 Fall time, Vwhite to Vblack 110 ns
+tw(AD} Width of active display area 47 68 us
+twiRB) Right border video width 2.79 us
+tRB-HS Delay time, right border to horizontal us
+sync 1.49 ps
+tVFB Vertical front blanking 191.1 us
+tvs Vertical sync 191.1 us
+VvBB Vertical back blanking 828 us
+tABA Active plus border area time 18.8 ms
+NOTE: Fall times depend on external pull-down resistor
+5-75.5 SWITCHING CHARACTERISTICS OVER FULL RANGE OF RECOMMENDED OPERATING CONDITIONS
+(TMS9918A /9928A /9929A} (Continued)
+TMS9928A/9929A Y, R-Y, 8-Y outputs (Figures 5-10 through 6-13)
+PARAMETER TEST CONDITIONS {| MIN TYP MAX UNIT
+tf3 Fall time, Vptackto Vsyne 100 ns
+twiHSi) Pulse width, horizontal sync 4.84 us
+tr3 Rise time, Vsyne tO Vblack 150 ns
+tw(BP) Width, back porch 4.47 us
+twiLB) Width, left border 2.8 ys
+tw(P) Pulse width, pixel 186.24 ns
+tw(horz) Width, horizontal line 63.695
+twiADI) Width, active display area 47.67
+tr4 Rise time, Viplack t0 Vwhite 75 ns
+tr4 Fall time, Vwhite to Vblack 50 ns
+twi(RBI) Width, right border 2.42 us
+twiFP) Width, front porch 1.49 us
+R, = 4702
+5 Rise time, V no color to V pos CB 150 ns
+Cy = 18 pF
+twiCB1} Pulse width, pos color burst 2.6 HS
+tf5 Fall time, V pos CB to V no color 100 ns
+tw(CB-LBI) Delay time, pos CB to left border 1.49 ys
+tf6 Fall time, V no color to V neg CB 100 ns
+tré Rise time, V neg CB te V no color 150 ns
+twiVSl)) Pulse width, vertical syne 465 ns
+tVFBI Vertical front blanking 191.09 us
+tvst Vertical syne 191.09 ps
+tVBBI Vertical back blanking 828.04 us
+tABAI Active area plus border area total 18.70 mS
+Vertical time 19.91 mS
+NOTE: Fall times depend on external pull-down resistor.FIGURE 5-1 — LOAD CIRCUIT FOR Comvip (ALL DEVICES) AND R-Y, Y,
+B-Y SWITCHING CHARACTERISTICS (TMS9928A/9929A)
+Vi
+Ri WHERE VL = 1.95 v
+FROM OUTPUT TEST POINT
+UNDER TEST
+CL
+T RL = 1.1kQ FOR
+CL = 300 pF CD BUS
+RL = 1.6kQ2 FOR
+CL = 50 pF DRAM INTERFACE
+FIGURE 5-2 — LOAD CIRCUITS FOR ALL OUTPUTS EXCEPT COMVID, R-Y, Y, B-Y
+5-9WRITE CYCLE
+esa \ twiWL) A
+| |
+I | | |
+| | |
+i
+teu(A-WL) | fot thea) |
+|
+|
+DATA
+| |
+tsu(D-WH) i PF thiwi-p)
+FIGURE 5-3 -- CPU-VDP WRITE CYCLE FOR TMS9918A/99284/9929A
+READ CYCLE
+55 |
+—— 55 : MODE | ! |
+| 5 | taiant feo vx Ap j~—
+| 56 |
+| 7 | DATA VALID DATA |
+| \ rc
+ad
+je+—>}—aicsa) le—tovx —|
+NOTE: Ali measurements are made at 10% and 90% points.
+FIGURE 5-4 — CPU-VDP READ CYCLE FOR TMS9918A/9928A/9929A
+5-10t
++ -
+twiRL) —o! he tw(RH) ———o —- {
+RAS ' i 4
+te TRL-CL-e] i \
+\s } tf;
+te tRL-cA 1-4 { \
+a tCL-RH _ \
+' ; ro tcH- RL ——____—_—__»
+— 1 ‘ ! be. ; tw(CH) —oi
+CAS t be————+— twiCL) —ol 7
+; ON fo: K { 7 i
+tca-cL —TM ooltCL-CA . t i
+had Tt T~tRL-D “jl H 1
+{ ! ad + tOL-D ~ | i !
+'RA-RL—fo—Phemt—tRL-RA ‘ Po { 1
+{
+wo 0Sor KOS HONE : 1 ty patw. tHAD a
+! j twL-D ' 1!
+' ! a i!
+_ | WH-CL ~!
+RW +
+! 7 La
+_— tCL-D —>i
+FIGURE 5-5 — VRAM WRITE CYCLE
+i te aa
+_. | ke twiRL) —_—» ' ‘wiRH)
+RAS 1 J
+letRL-ce— i \
+i
+hO—tRL-CA+— be tCH-RL_
+—_— ' ——-tCL-RH yet
+CAS \— i twiCL) wa \
+t i i)
+oe tRA-RL ‘ i twiCH) -»|
+on) ee tCL-ca
+tRL-RAl —teot— beef tCA-CL {
+; \/ VVVVVVVVVA/VJA\/
+ADO-AD? ) ROW 4 AA XKAKAKAXK KK KK KD
+> tCH-WL
+Riv main Va¥ AVAVAVAVAVAVAVAVAVATAVAVAVAVAVAY,
+tsu{D-CH} po——enl
+1 keel th(CH-D)
+; VAVAVAVAV AW AWAVAVAVAVAVAVAVAY, {vata | J\/
+RDO -RO7 .0.9.4,9;4:0.4.4.0:0.04.0.9,4 DATA 4.4:
+NOTE: Alf measurements are made at 10% and 90% points.
+FIGURE 5-6 — VRAM READ CYCLE
+5-11“| le rool |ae _
+va ——b — —— — 275V
+VE O8V
+|
+be— tpp ——o
+NOTE: All measurements are made at 10% and 90% points.
+FIGURE 5-7 — EXTERNAL CLOCK TIMING WAVEFORM
+VIE eee me ae tee ee ns
+‘ ‘oP —e|be—ta1
+——— — I] — —- |}- I
+VBLACK (| {
+_——_——o 1 | ol }p— tR2—#4 a be—tez
+VsYNC— —— ———* | tce-te—ef i win | |
+fo—twitsi—el | | tl j-- tw(AD) tt tRe-Hs
+tHS-CB | | |
+twica)—el {\
+tr2
+FIGURE 5-8 — TMS9918A COMVID HORIZONTAL TIMING
+| i ! '
+_ rf tveB >
+ja— tvs—} ———_ —
+LINENO. 242 243 250 251 m2) 1 2 3
+"| | - |
+VERTICAL VERTICAL
+ENDBOTTOM~—=s [| FRONT j VERTICAL | BACK { START TOP
+BORDER | BLANKING SYNC | BLANKING* i BORDER
+*Color burst output suppressed
+FIGURE 5-9 — TMS9918A VERTICAL TIMING
+5-12ONIWIL TWLNOZIHOH A-H W6Z66/VEZEESIL — LL-S 3HNDIE
+NBZGSSINL 84 105 USSQY,
+—mmnaee INAS
+iaw)%4 K181-89) "24 begs | | .
+(au ai (ia)y | et (199) ene _— en alll ee nee seme come oe am «= NOWTSA
+| I / 47 +
+~ | | >| Les IY
+|
+| | | a - - | beg S4
+7 HY YO109 ON,
+py (19) (1871) %y j-peg———>]
+[at (45) my | <——_———_ (!av)%) —_—__—_—_p | l - (da)% ———of _ | i
+i |
+| |
+|
+/ ate > th
+~ aa 1
+ry ( |
+IY
+iT
+I ]
+jl
+< (ZHOH)TMy >|
+5-13SONIWHL WWOLLYSA V6Z66SINL — EL-G 2UNDIS
+passaiddns 3ndyno ysing 40/05,
+»ONDINVTE | sONDINY 19 | |
+waquOE yova | *ONAS { INOS | 4aquoa
+dOl LUVLS TWOLLHRA WOILYAA 4) a youaA WOLLO8 Na
+z zoe toe | 00 ez! 162 o6z sez | vez £62
+miei . AU JUL ——* -—"' S4A3
+DNIWLL TVWLNOZIHOH A-@ V6766/VEZEESINL — ZL-S ZHNDI
+ONASA
+‘ate — at (a7) "4 —, -- LL eee ce ee ae eee NOV ISA,
+|
+| \
+| |
+|
+a me ome omen LSU HOTS DANA
+HO109 ONA
+-< 944 | lee — 9h
+ee ee eee ee
+5-146.1
+MECHANICAL DATA
+TMS9918 40-PIN PLASTIC DUAL-IN-LINE PACKAGE
+<a 2,090 (53,3) MAX
+eee g iT one Veen 5oo) oe|| coe anes 3 some Fam came 4 sont ms Ys Y te
+EITHER )
+INDEX
+SOOO SSS
+—+@) & 0.600 + 0.010 &
+(15,24 » 0,26)
+6.020 (0,51)
+MIN
+L_
+bi
+0.200 (5,08) MAX 105 ~~ SEATING PLANE —g—
+.125 (3,17) MIN
+90 0.014 + 0.003 0 9.018 + 0.003
+|
+(0,279 » oorer tr (0,457 0,076) 1 ft |
+| b+0.033 (0,84) MIN
+PIN SPACING 0.100 (2,54) T.P.
+9.095 (2,42)
+(See Note b}
+0.055 (1,39)
+=
+6.060 (1,52) NOM
+NOTES: a. All linear dimensions are in inches and parenthetically in millimeters. Inch dimensions goven. b. Each pin centerline is located within 0,010 (0.25) of its true longitudinal position,
+6.2 TMS9918 40-PIN CERAMIC DUAL-IN-LINE PACKAGE
+k
+2.020 (84.3) MAX
+ee OM cn WONon eeMO ou ae nO
+INDEX
+ooT a)
+9.600 + 0.010
+{15.24 * 9.26)
+9.026 (0.50) MIN
+SEATING U
+8.018 > 6.003
+(0.46 * 0.08) |ie
+0.010 (0.25) NOM —Bijq——
+PIN SPACING 0.100 (2.54) TP.
+(See Note b) 0.050 + 0.010
+(1.27 + 0.26}
+@.185 (4.70) MAX
+©.160 + 0.030 (3.81 + 0.77}
+He
+Pp 9.032 (0.81) NOM
+m-—— 6.056 + 0.020
+(9.275051)
+NOTES: a. Afl linear dimensions are in inches and parenthetically in millimeters, Inch dimensions goven. b, Each pin centerline is located within 0,010 (0.25) of its true longitudinal position.
+6-1APPENDIX A
+ASCIil CHARACTER SET
+Software programs apply to all three VDPs (TMS9918A/9928A/9929A).This appendix contains the diagrams and software listing of an upper and lower case ASCII character set. The character
+matrix is 5 X 7 in the 8 X 8 pixel block. These characters are left-justified so they can be used in the text (6 X 8 pixels)
+mode.
+PATTERN
+20
+PATTERN
+24
+PATTERN
+28
+PATTERN
+ac
+PATTERN
+30
+PATTERN
+34
+= 00
+=00
+=00
+=00
+= 00
+= 20
+=78
+= AQ
+=70
+= 28
+= FO
+= 20
+= 00
+=20
+=
+=8
+=20
+= 00
+= 00
+= 00
+= 40
+=70
+= 88
+= 98
+= A&
+= 38
+= 88
+= 70
+=00
+=10
+= 39
+= 66
+=F8
+=10
+= 00
+PATTERN
+21
+PATTERN
+25
+PATTERN
+PATTERN
+PATTERN
+PATTERN
+= 20
+= 20
+= 20
+=00
+= 20
+=00
+=O
+= C8
+=10
+=20
+=40
+=98
+=18
+=00
+= 20
+=10
+=08
+=08
+=08
+=20
+=00
+= 00
+= FB
+=00
+= 2
+= 60
+= 20
+= 20
+=20
+= 20
+=70
+= 00
+= FB
+= 80
+= FO
+= 08
+= 08
+= 88
+= 70
+=00
+A-2
+PATTERN
+22
+PATTERN
+PATTERN
+2A
+PATTERN
+2e
+ta
+PATTERN
+32
+PATTERN
+36
+=50
+= 50
+= 60
+= 00
+=o
+= 00
+= 00
+= 40
+= AO
+= AO
+=40
+=A8
+=90
+= 88
+=00
+= As
+=70
+= 2
+=70
+= As
+=20
+=00
+=O0
+= 00
+= 00
+=20
+=00
+=
+= 88
+= 08
+= 30
+= AQ
+= 80
+= FR
+= 00
+= 38
+= 40
+= 88
+=70
+= 00
+PATTERN
+23
+PATTERN
+27
+PATTERN
+PATTERN
+2F
+PATTERN
+33
+PATTERN
+= 50
+= 60
+=F8
+=50
+=F
+~50
+= 50
+~00
+=20
+=2
+=20
+=00
+=00
+«00
+=00
+=00
+=00
+=20
+=20
+=F8
+=20
+=20
+=00
+=00
+=0
+=08
+=10
+=20
+=40
+= 80
+=00
+=00
+=FS
+= 08
+=10
+“30
+= 08
+= 88
+=70
+= 00
+= FR
+=08
+=10
+=20
+=40
+=40
+=40
+=00PATTERN
+38
+=70
+=88
+=70
+= 83
+= 83
+=70
+= 00
+PATTERN
+3c
+= 40
+= 20
+= 46
+= 80
+= 40
+=20
+= 40
+PATTERN
+40
+= 00
+=70
+= Ags
+= 88
+= 86
+=78
+= 00
+PATTERN
+“4
+= FO
+= 88
+= FO
+=00
+PATTERN
+48
+PATTERN
+ac
+= 88
+= 88
+= 88
+= FS
+= 98
+= 88
+= 88
+= 88
+= 3
+= FB
+PATTERN
+3s
+PATTERN
+PATTERN
+41
+PATTERN
+45
+PATTERN
+49
+= 88
+= 88
+=78
+= 08
+=10
+= EO
+=00
+= 00
+=
+= Fa
+=00
+= FQ
+= 00
+=00
+=00
+= 20
+= 60
+= 88
+=88
+= FS
+= 88
+= 88
+=00
+=F8
+= 80
+= FO
+= 80
+=F8
+=00
+= 70
+= 20
+= 20
+= 20
+= 20
+20
+=70
+=00
+PATTERN
+4D
+= 88
+=D8
+= AS
+=A8
+= 388
+= 88
+= 88
+=00
+PATTERN
+3A
+PATTERN
+3€
+PATTERN
+42
+|
+PATTERN
+46
+PATTERN
+4a
+PATTERN
+4
+=00
+=06
+=20
+=00
+=00
+= 40
+= 20
+= 10
+= 08
+=10
+= 20
+=40
+00
+= 88
+= 88
+= FO
+=88
+= 88
+=FO
+= 00
+= F&
+= Fo
+= 80
+= 30
+= 80
+=00
+= 08
+=08
+= 08
+=08
+= 88
+=70
+= 00
+= 88
+= 88
+= cs
+=AB
+=98
+=00
+PATTERN
+3B
+=00
+=00
+= 20
+=20
+= 20
+= 40
+=00
+PATTERN
+3F
+PATTERN
+43
+PATTERN
+47
+PATTERN
+4B
+=70
+= 88
+-10
+= 20
+«20
+“00
+=20
+=00
+=70
+= 88
+= 80
+= 80
+= 80
+= 88
+=70
+=00
+=78
+= 80
+= 80
+=98
+= 88
+=78
+=00
+= $8
+= 90
+= AO
+=O
+= AO
+=90
+= 88
+= 00
+PATTERN
+4F
+=70
+= 88
+=70
+=00PATTERN
+50
+PATTERN
+54
+PATTERN
+58
+PATTERN
+5c
+PATTERN
+60
+PATTERN
+= Fo
+= 88
+= 88
+= FO
+=30
+80
+=8
+=00
+= Fe
+=20
+=20
+=20
+=00
+= 88
+= 88
+= 50
+= 20
+= 50
+= 38
+= 88
+= 00
+=00
+=20
+=40
+=08
+=00
+=00
+= 40
+=10
+=00
+=06
+= 00
+=00
+PATTERN
+51
+PATTERN
+PATTERN
+58
+beat
+PATTERN
+5D
+foal
+PATTERN
+=70
+=88
+=88
+= 88
+= AB
+=90
+=68
+=00
+= 88
+=88
+=88
+=88
+= 88
+= 88
+=70
+=00
+= 88
+= 88
+= 60
+=20
+=20
+=20
+= 20
+=00
+=F8
+=18
+=18
+=18
+= 18
+= FB
+=00
+=70
+=F8
+cape.
+=00
+PATTERN
+65
+tie
+“00
+#00
+= FO
+=-90
+=E0
+= 90
+= FO
+=00
+A-4
+PATTERN
+52
+ee
+PATTERN
+PATTERN
+Pal
+PATTERN
+a
+PATTERN
+PATTERN
+i o a
+= FO
+= 88
+= 88
+=FO
+=A0
+=90
+= 88
+=00
+= 88
+= 88
+= 88
+= 88
+=88
+= 50
+=20
+=00
+= FS
+=08
+=19
+=20
+=40
+= 80
+= Fg
+=00
+= 00
+=00
+=20
+=580
+= 88
+=00
+=00
+=00
+= 00
+= 00
+= FO
+=48
+=70
+=48
+=Fo
+=00
+PATTERN
+= PATTERN
+PATTERN
+r
+PATTERN
+5F
+PATTERN
+PATTERN
+67
+=70
+=38
+= 80
+=70
+=08
+= 88
+= 70
+=00
+= 88
+= 88
+= 88
+=A8
+= AS
+= D8
+= 88
+= FB
+=O
+=Co
+=o
+=O
+=F8
+= 00
+= 00
+=00
+=00
+=00
+=00
+= FR
+=78
+=00
+«00
+=78
+= 80
+= 68
+= 88
+=70
+=00PATTERN
+68
+PATTERN
+6c
+PATTERN
+10
+= 00
+= 88
+= 88
+=FS
+= 38
+=88
+=00
+=00
+=90
+= 80
+= 80
+= 80
+= 80
+= Fe
+=00
+= FG
+= 88
+= FG
+= 80
+= 80
+=00
+PATTERN
+74
+PATTERN
+78
+PATTERN
+7
+= 00
+= 00
+= 88
+= 60
+=20
+= 60
+= 88
+=
+240
+= 20
+= 40
+= 08
+=10
+=40
+PATTERN
+&9
+PATTERN
+6D
+PATTERN
+7"
+PATTERN
+75
+PATTERN
+79
+PATTERN
+7D
+=F8
+=20
+=20
+= FB
+= 00
+= 00
+=00
+= a8
+= DB
+= AB
+= 88
+= 88
+=00
+=00
+=00
+=F&
+=88
+= A8
+=90
+= EO
+= 88
+= 88
+= 88
+=88
+=70
+=00
+= 00
+=00
+= 88
+= 50
+= 20
+=20
+=20
+=00
+= EO
+=10
+=20
+=18
+=20
+=10
+=€0
+A-5
+PATTERN
+6A
+PATTERN
+6E
+PATTERN
+72
+PATTERN
+76
+PATTERN
+7A
+PATTERN
+7E
+=00
+=00
+=70
+=20
+=20
+=A0
+=£0
+=00
+=00
+=00
+= 88
+Ce
+=A8
+=98
+= 88
+=00
+=90
+=00
+= Fg
+= 83
+=FB
+=A0
+=90
+=00
+=00
+=00
+= 88
+= 88
+=90
+=AD
+=4a0
+=00
+=00
+= 00
+= FS
+=10
+=20
+=40
+2 FS
+=00
+=40
+= AB
+#10
+=00
+=00
+=00
+=00
+=00
+PATTERN
+6B
+PATTERN
+oF
+PATTERN
+73
+PATTERN
+77
+PATTERN
+7B
+PATTERN
+7F
+=00
+=00
+=90
+= AO
+=o
+= AO
+=90
+=00
+=00
+=00
+=78
+= 80
+=70
+=08
+= FO
+=00
+=00
+=00
+= 88
+=A8
+= D8
+=88
+=00
+= 38
+=40
+=20
+=Co
+=20
+=40
+=38
+=00
+=AB
+= 50
+=A8
+= 50
+=A8
+=50
+=A8
+=00APPENDIX B
+CHOOSING VRAM MEMORY
+When choosing the VRAM memory, the user must take into consideration the propagation delay times of the system in addition to
+the access time of the memory and data setup time of the VDP.
+After the VDP outputs a low level signal on RAS, thereis a 8 delay time (t ) for this low level to reach the VRAM memory:
+thereis a similar delay (ty A )) for a signal output on the CAS pin to reac! acl ins SYRAM memory. Finally, thereis a delay {ty
+for data output by the memory to reach the VDP. These delays (shown in Figure 81) depend on the length of the wires euaatah,
+VOP and memory, and on the capacitive load being driven.
+data)’
+Valid data appearing on RDO-RD7 is strobed into the VOP when CAS is brought high. Therefore, the memory chosen must it have
+fast enough access times, tar) and tarcy 8° that valid datais present on RDO-RD7 when a positive transition occurs on CAS.
+For 16-K memories from Texas instruments (TMS4116-XX), the times, teicL and ty alc)’ can vary, but their sum is equal to tain)
+(taycL + tac) = tarry) Thus, when ta(RAS) 2 ‘acasy the limiting access time is tar)’
+After the memory receives a negative transition on the RAS input, the memory access time, ta(R)’ must be fast enough so that
+valid datais present on RDO-RD7 when CAS goes high (see Figure B2). The equation for this jis:
+tar-ct * Swer 7 tar) * tatdatad + tsuto-cH)
+Under worst case conditions, this equation can be used to find out how much time is allowed for system delays using different
+memories.
+TABLE B-1 — WORST CASE TIMING FOR VOP.
+MEMORIES SYSTEM DELAYS
+twCL 230 ns MIN
+tRE-CL 40 ns MIN
+tsu(D-CH) 60 ns MAX
+If the values from Table B1 are placed in the equation, we find (tercut twe) VDP MIN 2 [(t
+tar) MEM *+toup-cH VOP MAX]
+a(RAS) * tajdatay’ SYS +
+210 ns - tar) MEM MAX 2 [ tarasy * tatdatay! SYS MAX
+TABLE B-2 — DRAM SYSTEM DELAYS
+PART NO. ta(R) SYSTEM DELAYS
+4116-15 150 ns 60 ns MAX
+4116-20 200 ns 10 ns MAX
+4116-25 250 ns ~40 ns MAX
+From the data given here, the VDP will work with both -15 and -20 TMS4116 dynamic RAMs provided the system delays are small
+enough. The VDP does not meet the ta specifications for the -25 TMS4116 and is unable to use the -25 under worst case condi-
+tions. The VDP has been verified to work with both -15 and -20 TMS4116s in a system application. Note that in addition to the
+equation derived above, that all memory timing requirements must be met as specified in a memory data book.RAS +> i
+VDP CAS --> | VRAM
+9918A/ MEMORY
+9928A/ ei Tox r
+In paraie 9929A RDO |e ‘ p
+RD7 1¢ 4+—
+FIGURE B-1 — MEMORY CONFIGURATION SHOWING DELAY TIMES
+VDP RAS i" twiRL) .
+TIMING \ yj
+| |
+|
+|
+CAS + ie tw(CL) —
+: i ALCL
+| | | { L
+{ i eefF DATA i | <I
+|
+| |
+| ! td(DATA) re tsu(D-CH)
+| |
+| |
+— ! |
+VRAM RAS | | |
+TIMING | \ | | /
+| | |
+| It ta(RAS) ¢—1_ | |
+|
+oA 14
+14 \ i
+| 1 /
+- td(CAS) |
+l
+| A DATA <
+letRL cL ¢—§ta(c}9|
+feces conte wine sere wanee vee emnene west aunt wettest eter
+FIGURE B-2 — RELATIVE TIMING OF VRAM TO VDP
+B-2APPENDIX C
+PATTERN AND SCREEN WORKSHEETSPATTERN
+NAME
+Cc-2
+PTTL TTT PLT TdPATTERN
+NAME
+c-3
+PITT TT PLT TdTEXAS
+INSTRUMENTS
+Post Office Box 1443 * Houston, Texas 77001 .
+MPO10A Semiconductor Group Printed in U.S.A.
+November 1982

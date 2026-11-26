@@ -1,0 +1,15 @@
+ide:register:0x1F0: rows 7, quotes 11, items 22, open 0, owed elsewhere 2, faults 0
+ide:register:0x1F1: rows 12, quotes 15, items 80, open 0, owed elsewhere 0, faults 0
+ide:register:0x1F2: rows 6, quotes 8, items 65, open 0, owed elsewhere 0, faults 0
+ide:register:0x1F3: rows 7, quotes 9, items 44, open 0, owed elsewhere 0, faults 0
+ide:register:0x1F4: rows 6, quotes 8, items 48, open 0, owed elsewhere 0, faults 0
+ide:register:0x1F5: rows 7, quotes 9, items 52, open 0, owed elsewhere 0, faults 0
+ide:register:0x1F6: rows 14, quotes 15, items 83, open 0, owed elsewhere 3, faults 0
+ide:register:0x1F7: rows 18, quotes 19, items 123, open 0, owed elsewhere 1, faults 0
+ide:register:0x3F6: rows 8, quotes 9, items 45, open 0, owed elsewhere 0, faults 0
+ide:register:0x3F7: rows 8, quotes 8, items 27, open 0, owed elsewhere 0, faults 0
+ide:register:0x430: rows 3, quotes 6, items 4, open 0, owed elsewhere 0, faults 0
+ide:register:0x432: rows 4, quotes 5, items 7, open 0, owed elsewhere 0, faults 0
+ide:register:0x435: rows 3, quotes 4, items 5, open 0, owed elsewhere 0, faults 0
+official: official lines 245, owned by an entry 242, closed in the dictionary 3, owned by an entry of another file 0, owned by none 0
+TOTAL entries 13, items 605, open 0, faults 0

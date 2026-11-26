@@ -1,0 +1,335 @@
+xms	ibm-pc:call:0x43/0x00	1	ok	INTERRUP.L 6012 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x00	2	ok	INTERRUP.L 6014 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x00	3	ok	INTERRUP.L 6015 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x00	4	ok	INTERRUP.L 6016-6018 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x00	5	ok	src/ints/xms.cpp 499 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 2	agrees-no	500 stores XMS_VERSION; the BCD split (AH major, AL minor) is the value 0300h at xms.cpp 44, not cited
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 3	ok	src/ints/xms.cpp 501 cited; the places do the row
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 4	ok	src/ints/xms.cpp 502 cited; the places do the row
+xms	ibm-pc:call:0x43/0x01	1	ok	INTERRUP.L 6022 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	2	ok	INTERRUP.L 6024-6025 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	3	ok	INTERRUP.L 6026-6028 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	4	ok	INTERRUP.L 6029 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	5	ok	src/ints/xms.cpp 504 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	6	over	511-519 show the minimum test only; the FFFFh case is in no cited line, and 505-506 refuse first when the HMA is in use, so "any DX at or above it takes the HMA" holds only when it is free (true around: xms.cpp 504-525)
+xms	ibm-pc:call:0x43/0x01	7	ok	src/ints/xms.cpp 522-524, src/ints/xms.cpp 71 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	8	ok	src/ints/xms.cpp 505-510, src/ints/xms.cpp 72 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x01	agrees dosbox-x 3	ok	src/ints/xms.cpp 508, src/ints/xms.cpp 518-519, src/ints/xms.cpp 523 cited; the places do the row
+xms	ibm-pc:call:0x43/0x01	agrees dosbox-x 4	ok	src/ints/xms.cpp 509, src/ints/xms.cpp 514, src/ints/xms.cpp 524 cited; the places do the row
+xms	ibm-pc:call:0x43/0x02	1	ok	INTERRUP.L 6035 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x02	2	ok	INTERRUP.L 6037-6039 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x02	3	ok	INTERRUP.L 6040 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x02	4	ok	src/ints/xms.cpp 527 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x02	5	ok	src/ints/xms.cpp 529-533 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x02	agrees dosbox-x 2	ok	src/ints/xms.cpp 534, src/ints/xms.cpp 537, src/ints/xms.cpp 542 cited; the places do the row
+xms	ibm-pc:call:0x43/0x02	agrees dosbox-x 3	ok	src/ints/xms.cpp 538, src/ints/xms.cpp 543 cited; the places do the row
+xms	ibm-pc:call:0x43/0x03	1	ok	INTERRUP.L 6044 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	2	ok	INTERRUP.L 6046-6048 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	3	ok	INTERRUP.L 6049 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	4	ok	src/ints/xms.cpp 546 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	5	ok	src/ints/xms.cpp 548-553 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	6	ok	src/ints/xms.cpp 555, src/ints/xms.cpp 419, src/ints/xms.cpp 409-412 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x03	agrees dosbox-x 2	ok	src/ints/xms.cpp 555 cited; the places do the row
+xms	ibm-pc:call:0x43/0x04	1	ok	INTERRUP.L 6053 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	2	ok	INTERRUP.L 6055-6057 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	3	ok	INTERRUP.L 6058 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	4	ok	src/ints/xms.cpp 557 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	5	ok	src/ints/xms.cpp 559-564 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	6	ok	src/ints/xms.cpp 566, src/ints/xms.cpp 409-412 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x04	agrees dosbox-x 2	ok	src/ints/xms.cpp 566 cited; the places do the row
+xms	ibm-pc:call:0x43/0x04	agrees dosbox-x 3	ok	src/ints/xms.cpp 566 cited; the places do the row
+xms	ibm-pc:call:0x43/0x05	1	ok	INTERRUP.L 6062 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	2	ok	INTERRUP.L 6064-6066 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	3	ok	INTERRUP.L 6067 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	4	ok	INTERRUP.L 6068 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	5	ok	src/ints/xms.cpp 568 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	6	ok	src/ints/xms.cpp 569, src/ints/xms.cpp 419, src/ints/xms.cpp 409-412 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x05	agrees dosbox-x 2	ok	src/ints/xms.cpp 569 cited; the places do the row
+xms	ibm-pc:call:0x43/0x06	1	ok	INTERRUP.L 6072 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x06	2	ok	INTERRUP.L 6074-6076 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x06	3	ok	INTERRUP.L 6077 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x06	4	ok	src/ints/xms.cpp 571 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x06	5	ok	src/ints/xms.cpp 572, src/ints/xms.cpp 409-412 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x06	agrees dosbox-x 2	ok	src/ints/xms.cpp 572 cited; the places do the row
+xms	ibm-pc:call:0x43/0x06	agrees dosbox-x 3	ok	src/ints/xms.cpp 572 cited; the places do the row
+xms	ibm-pc:call:0x43/0x07	1	ok	INTERRUP.L 6081 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x07	2	ok	INTERRUP.L 6083-6085 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x07	3	ok	INTERRUP.L 6086 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x07	4	ok	src/ints/xms.cpp 574 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x07	agrees dosbox-x 2	ok	src/ints/xms.cpp 575 cited; the places do the row
+xms	ibm-pc:call:0x43/0x07	agrees dosbox-x 3	ok	src/ints/xms.cpp 576 cited; the places do the row
+xms	ibm-pc:call:0x43/0x08	1	ok	INTERRUP.L 6090 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	2	ok	INTERRUP.L 6092 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	3	ok	INTERRUP.L 6093 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	4	ok	INTERRUP.L 6094 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	5	ok	INTERRUP.L 6095 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	6	ok	INTERRUP.L 6096 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	7	ok	src/ints/xms.cpp 578 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	8	ok	src/ints/xms.cpp 580-581 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 3	agrees-no	579-580 store only the cap; EAX is filled by XMS_QueryFreeMemory, an engine the table leaves unfollowed (the same call at 0x43/0x88 row 2 is closed unfollowed)
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 4	agrees-no	579 and 581 store only the cap; EDX is filled by XMS_QueryFreeMemory, the engine 0x43/0x88 row 5 leaves unfollowed
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 5	ok	src/ints/xms.cpp 579 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	1	ok	INTERRUP.L 6100 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	2	ok	INTERRUP.L 6102 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	3	ok	INTERRUP.L 6103-6106 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	4	ok	INTERRUP.L 6105 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	5	ok	INTERRUP.L 6107 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	6	ok	src/ints/xms.cpp 591 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	7	ok	src/ints/xms.cpp 594, src/ints/xms.cpp 234-235, src/ints/xms.cpp 76 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 2	ok	src/ints/xms.cpp 594 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 3	ok	src/ints/xms.cpp 594 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 4	ok	src/ints/xms.cpp 595 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	1	ok	INTERRUP.L 6111 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0A	2	ok	INTERRUP.L 6113 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0A	3	ok	INTERRUP.L 6114-6116 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0A	4	ok	INTERRUP.L 6117 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0A	5	ok	src/ints/xms.cpp 597 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 2	ok	src/ints/xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 3	ok	src/ints/xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 4	ok	src/ints/xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	1	ok	INTERRUP.L 6121 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	2	ok	INTERRUP.L 6123 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	3	ok	INTERRUP.L 6124-6126 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	4	ok	INTERRUP.L 6127 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	5	ok	INTERRUP.L 6128-6130 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	6	ok	src/ints/xms.cpp 600 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 2	ok	src/ints/xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 3	ok	src/ints/xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 4	ok	src/ints/xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	1	ok	INTERRUP.L 6134 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	2	ok	INTERRUP.L 6136 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	3	ok	INTERRUP.L 6137-6138, INTERRUP.L 6140 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	4	ok	INTERRUP.L 6139 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	5	ok	INTERRUP.L 6141 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	6	ok	src/ints/xms.cpp 603 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	7	ok	src/ints/xms.cpp 606, src/ints/xms.cpp 608-610 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 2	ok	src/ints/xms.cpp 605 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 3	ok	src/ints/xms.cpp 607 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 4	ok	src/ints/xms.cpp 609-610 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 5	ok	src/ints/xms.cpp 606 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	1	ok	INTERRUP.L 6147 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0D	2	ok	INTERRUP.L 6149 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0D	3	ok	INTERRUP.L 6150-6153 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0D	4	ok	INTERRUP.L 6153 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0D	5	ok	src/ints/xms.cpp 613 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 2	ok	src/ints/xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 3	ok	src/ints/xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 4	ok	src/ints/xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	1	ok	INTERRUP.L 6157 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	2	ok	INTERRUP.L 6159 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	3	ok	INTERRUP.L 6160-6161, INTERRUP.L 6165 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	4	ok	INTERRUP.L 6162 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	5	ok	INTERRUP.L 6163 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	6	ok	INTERRUP.L 6164 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	7	ok	INTERRUP.L 6166 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	8	ok	src/ints/xms.cpp 616 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	9	ok	src/ints/xms.cpp 618 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 2	ok	src/ints/xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 3	ok	src/ints/xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	unfollowed dosbox-x 4	ok	src/ints/xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	unfollowed dosbox-x 5	ok	src/ints/xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 6	agrees-no	618 only masks EDX; the block size is written by XMS_GetHandleInformation, the engine rows 4 and 5 are unfollowed for
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 7	ok	src/ints/xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	1	ok	INTERRUP.L 6172 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	2	ok	INTERRUP.L 6174 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	3	ok	INTERRUP.L 6175 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	4	ok	INTERRUP.L 6176-6178 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	5	ok	INTERRUP.L 6179 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	6	ok	src/ints/xms.cpp 623 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 2	ok	src/ints/xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 3	ok	src/ints/xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 4	ok	src/ints/xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 5	ok	src/ints/xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	1	ok	INTERRUP.L 6183 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	2	ok	INTERRUP.L 6185 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	3	ok	INTERRUP.L 6186-6187, INTERRUP.L 6190 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	4	ok	INTERRUP.L 6188 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	5	ok	INTERRUP.L 6189, INTERRUP.L 6192 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	6	ok	INTERRUP.L 6191 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	7	ok	INTERRUP.L 6193 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	8	ok	INTERRUP.L 6194-6195 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	9	ok	INTERRUP.L 6196-6198 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	10	ok	src/ints/xms.cpp 626 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	11	ok	src/ints/xms.cpp 641-644, src/ints/xms.cpp 657-660 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 2	ok	src/ints/xms.cpp 646-647 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 3	ok	src/ints/xms.cpp 628, src/ints/xms.cpp 634, src/ints/xms.cpp 648, src/ints/xms.cpp 651 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 4	ok	src/ints/xms.cpp 649 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 5	agrees-no	636 and 654 are both failure paths; the success path at 647-649 never writes reg_dx, so the "actual size on success" half is not cited (DX keeps the requested size, which DOS_AllocateMemory allocates exactly)
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 6	ok	src/ints/xms.cpp 629, src/ints/xms.cpp 635, src/ints/xms.cpp 652, src/ints/xms.cpp 653 cited; the places do the row
+xms	ibm-pc:call:0x43/0x11	1	ok	INTERRUP.L 6202 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	2	ok	INTERRUP.L 6204 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	3	ok	INTERRUP.L 6205-6207 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	4	ok	INTERRUP.L 6208 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	5	ok	INTERRUP.L 6209-6210 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	6	ok	src/ints/xms.cpp 663 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	7	ok	src/ints/xms.cpp 675-676, src/ints/xms.cpp 86 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	8	ok	src/ints/xms.cpp 664-666, src/ints/xms.cpp 70 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x11	agrees dosbox-x 2	ok	src/ints/xms.cpp 670 cited; the places do the row
+xms	ibm-pc:call:0x43/0x11	agrees dosbox-x 3	ok	src/ints/xms.cpp 671, src/ints/xms.cpp 671, src/ints/xms.cpp 675 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	1	ok	INTERRUP.L 6242 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	2	ok	INTERRUP.L 6244 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	3	ok	INTERRUP.L 6245 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	4	ok	INTERRUP.L 6246-6247 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	5	ok	INTERRUP.L 6248 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	6	ok	src/ints/xms.cpp 678 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x88	unfollowed dosbox-x 2	ok	src/ints/xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	agrees dosbox-x 3	ok	src/ints/xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	agrees dosbox-x 4	ok	src/ints/xms.cpp 680 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	unfollowed dosbox-x 5	ok	src/ints/xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	1	ok	INTERRUP.L 6254 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	2	ok	INTERRUP.L 6256 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	3	ok	INTERRUP.L 6257-6258, INTERRUP.L 6260 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	4	ok	INTERRUP.L 6259 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	5	ok	INTERRUP.L 6261 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	6	ok	src/ints/xms.cpp 583 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x89	unfollowed dosbox-x 2	unfollowed-no	588 hands reg_edx to XMS_AllocateMemory, an input for this `in EDX` row; entry 0x43/0x09 closes the same line agrees
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 3	ok	src/ints/xms.cpp 588 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 4	ok	src/ints/xms.cpp 589 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 5	ok	src/ints/xms.cpp 588 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	1	ok	INTERRUP.L 6265 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	2	ok	INTERRUP.L 6267 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	3	ok	INTERRUP.L 6268-6269, INTERRUP.L 6273 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	4	ok	INTERRUP.L 6270 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	5	ok	INTERRUP.L 6271 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	6	ok	INTERRUP.L 6272 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	7	ok	INTERRUP.L 6274 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	8	ok	src/ints/xms.cpp 682 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 2	unfollowed-no	684 passes reg_dx as the handle, an input for the `in DX` row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 3	ok	src/ints/xms.cpp 687 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 4	ok	src/ints/xms.cpp 684 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 5	ok	src/ints/xms.cpp 686 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 6	ok	src/ints/xms.cpp 684 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 7	ok	src/ints/xms.cpp 685 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	1	ok	INTERRUP.L 6279 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	2	ok	INTERRUP.L 6281 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	3	ok	INTERRUP.L 6282 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	4	ok	INTERRUP.L 6283-6285 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	5	ok	INTERRUP.L 6286 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	6	ok	src/ints/xms.cpp 620 quoted, and the sentence restates them
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 2	ok	src/ints/xms.cpp 621 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	unfollowed dosbox-x 3	unfollowed-no	621 passes reg_ebx as the new size, an input for the `in EBX` row
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 4	ok	src/ints/xms.cpp 621 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 5	ok	src/ints/xms.cpp 621 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE	1	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1194 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE	2	ok	src/ints/ems.cpp 1194-1198 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE	3	ok	src/ints/ems.cpp 1199 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE	4	ok	src/ints/ems.cpp 1374-1377 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE	5	ok	src/ints/ems.cpp 1197, src/ints/ems.cpp 1376 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE	6	ok	src/ints/ems.cpp 1725-1726, src/ints/ems.cpp 2048 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	1	ok	INTERRUP.P 7388 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	2	ok	INTERRUP.P 7390 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	3	ok	INTERRUP.P 7392 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	4	ok	INTERRUP.P 7393 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	5	ok	INTERRUP.P 7391, INTERRUP.P 7394 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	6	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1200 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	7	ok	src/ints/ems.cpp 1201-1208 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 2	ok	src/ints/ems.cpp 1203 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 5	ok	src/ints/ems.cpp 1203, src/ints/ems.cpp 1206 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 3	ok	src/ints/ems.cpp 1204 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 4	ok	src/ints/ems.cpp 1204 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	1	ok	INTERRUP.P 7398 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	2	ok	INTERRUP.P 7400 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	3	ok	INTERRUP.P 7401-7403 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	4	ok	INTERRUP.P 7404, INTERRUP.P 7407 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	5	ok	INTERRUP.P 7405 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	6	ok	INTERRUP.P 7406 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	7	ok	INTERRUP.P 7408-7410 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	8	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1209 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	9	wrong	1225 maps the last of the 256 entries (ct=0xff) to (ct-0xff)*0x10+0x1100 = page 0x110, physical 0x110000; only 255 entries are identity, not the whole first megabyte
+int67	ibm-pc:call:0x67/0xDE/0x01	10	ok	src/ints/ems.cpp 1230-1238 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	11	ok	src/ints/ems.cpp 1243-1254 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x01	12	over	2048 only stores the callback in vcpi.pm_interface; the "returned" part is reg_ebx=(vcpi.pm_interface&0xffff) at ems.cpp 1256, not cited (true around: ems.cpp 1256)
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 2	ok	src/ints/ems.cpp 1215 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 3	ok	src/ints/ems.cpp 1246-1254 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 4	agrees-no	1257 is the success half only; the nonzero failure AH for DE01h is stored at ems.cpp 1197 (vcpi disabled), not cited
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 5	ok	src/ints/ems.cpp 1241 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 6	ok	src/ints/ems.cpp 1256 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x02	1	ok	INTERRUP.P 7422 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x02	2	ok	INTERRUP.P 7424, INTERRUP.P 7426 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x02	3	ok	INTERRUP.P 7425 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x02	4	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1260 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x02	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x02	agrees dosbox-x 3	ok	src/ints/ems.cpp 1261 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x03	1	ok	INTERRUP.P 7429 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	2	ok	INTERRUP.P 7431, INTERRUP.P 7433 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	3	ok	INTERRUP.P 7432 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	4	ok	INTERRUP.P 7434 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	5	ok	INTERRUP.P 7435-7436 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	6	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1264 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x03	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x03	agrees dosbox-x 3	ok	src/ints/ems.cpp 1265 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x04	1	ok	INTERRUP.P 7439 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	2	ok	INTERRUP.P 7441, INTERRUP.P 7443 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	3	ok	INTERRUP.P 7442 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	4	ok	INTERRUP.P 7444-7445 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	5	ok	INTERRUP.P 7446-7447 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	6	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1268 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	7	ok	src/ints/ems.cpp 1273-1274 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x04	agrees dosbox-x 2	ok	src/ints/ems.cpp 1272, src/ints/ems.cpp 1274 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x04	agrees dosbox-x 3	ok	src/ints/ems.cpp 1271 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x05	1	ok	INTERRUP.P 7450 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x05	2	ok	INTERRUP.P 7452 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x05	3	ok	INTERRUP.P 7453-7455 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x05	4	ok	INTERRUP.P 7456-7457 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x05	5	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1278 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x05	unfollowed dosbox-x 2	unfollowed-no	1279 hands (reg_edx>>12) to MEM_ReleasePages, an input for the `in EDX` row
+int67	ibm-pc:call:0x67/0xDE/0x05	agrees dosbox-x 3	agrees-no	the cited store 1280 is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x06	1	ok	INTERRUP.P 7460 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	2	ok	INTERRUP.P 7462 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	3	ok	INTERRUP.P 7463-7464, INTERRUP.P 7466 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	4	ok	INTERRUP.P 7465 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	5	ok	INTERRUP.P 7466 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	6	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1282 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	7	ok	src/ints/ems.cpp 1287-1291 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	8	ok	src/ints/ems.cpp 1292-1295 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	9	ok	src/ints/ems.cpp 1302-1304 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 2	ok	src/ints/ems.cpp 1287-1288 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 3	ok	src/ints/ems.cpp 1294, src/ints/ems.cpp 1307 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 4	ok	src/ints/ems.cpp 1300, src/ints/ems.cpp 1304 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x07	1	ok	INTERRUP.P 7469 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x07	2	ok	INTERRUP.P 7471 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x07	3	ok	INTERRUP.P 7472 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x07	4	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1310 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x07	agrees dosbox-x 2	ok	src/ints/ems.cpp 1311 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x07	agrees dosbox-x 3	ok	src/ints/ems.cpp 1312 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0A	1	ok	INTERRUP.P 7489 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	2	ok	INTERRUP.P 7491, INTERRUP.P 7494 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	3	ok	INTERRUP.P 7492 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	4	ok	INTERRUP.P 7493 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	5	ok	INTERRUP.P 7495 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	6	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1314 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	7	ok	src/ints/ems.cpp 1725-1726 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 3	ok	src/ints/ems.cpp 1315 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 4	ok	src/ints/ems.cpp 1316 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	1	ok	INTERRUP.P 7498 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	2	ok	INTERRUP.P 7500 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	3	ok	INTERRUP.P 7501 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	4	ok	INTERRUP.P 7502 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	5	ok	INTERRUP.P 7503-7504 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	6	ok	INTERRUP.P 7505-7508 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	7	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1319 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	8	ok	src/ints/ems.cpp 1320 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	9	ok	src/ints/ems.cpp 1725-1726 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 2	ok	src/ints/ems.cpp 1321 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 3	ok	src/ints/ems.cpp 1322 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 5	agrees-no	the cited store 1323 is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x0C	1	ok	INTERRUP.P 7511 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	2	ok	INTERRUP.P 7513-7514 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	3	ok	INTERRUP.P 7515 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	4	ok	INTERRUP.P 7516 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	5	ok	INTERRUP.P 7517 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	6	ok	INTERRUP.P 7518-7519 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	7	ok	INTERRUP.P 7520 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	8	ok	INTERRUP.P 7520 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	9	ok	INTERRUP.P 7521-7529, INTERRUP.P 7530-7538 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	10	ok	INTERRUP.P 7543-7548 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	11	ok	src/ints/ems.cpp 1006, src/ints/ems.cpp 1195, src/ints/ems.cpp 1199, src/ints/ems.cpp 1325 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	12	ok	src/ints/ems.cpp 1326 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	13	ok	src/ints/ems.cpp 1351-1353 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	14	ok	src/ints/ems.cpp 1369-1370 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	15	ok	src/ints/ems.cpp 1371 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	16	ok	src/ints/ems.cpp 1325-1373 quoted, and the sentence restates them
+int67	ibm-pc:call:0x67/0xDE/0x0C	unfollowed dosbox-x 2	unfollowed-no	1331-1337 read the register block at reg_esi (mem_readd(reg_esi), +4, +8, +0x0c, +0x0e, +0x10), an input for the `in ESI` row; the cited 1348-1349 are CPU_SET_CRX on CR0 and CR3 and touch no ESI
+int67	ibm-pc:call:0x67/0xDE/0x0C	unfollowed dosbox-x 5	ok	src/ints/ems.cpp 1356-1359 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0C	agrees dosbox-x 7	ok	src/ints/ems.cpp 1361-1364 cited; the places do the row

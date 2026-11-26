@@ -1,0 +1,3 @@
+int16 not written (carried to the next slice)
+int1a not written (carried to the next slice)
+final-check rc=0

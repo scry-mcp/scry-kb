@@ -1,0 +1,17 @@
+innova:register:0x00..0x01: rows 4, quotes 5, items 16, open 0, owed elsewhere 2, faults 0
+innova:register:0x02..0x03: rows 4, quotes 4, items 16, open 0, owed elsewhere 2, faults 0
+innova:register:0x04: rows 9, quotes 12, items 110, open 0, owed elsewhere 2, faults 0
+innova:register:0x05: rows 4, quotes 4, items 26, open 0, owed elsewhere 2, faults 0
+innova:register:0x06: rows 4, quotes 6, items 22, open 0, owed elsewhere 2, faults 0
+innova:register:0x07..0x0D: rows 8, quotes 11, items 68, open 0, owed elsewhere 2, faults 0
+innova:register:0x0E..0x14: rows 9, quotes 9, items 71, open 0, owed elsewhere 2, faults 0
+innova:register:0x15..0x16: rows 4, quotes 4, items 18, open 0, owed elsewhere 4, faults 0
+innova:register:0x17: rows 4, quotes 6, items 32, open 0, owed elsewhere 3, faults 0
+innova:register:0x18: rows 4, quotes 7, items 25, open 0, owed elsewhere 2, faults 0
+innova:register:0x19: rows 5, quotes 6, items 18, open 0, owed elsewhere 2, faults 0
+innova:register:0x1A: rows 5, quotes 6, items 12, open 0, owed elsewhere 2, faults 0
+innova:register:0x1B: rows 5, quotes 5, items 25, open 0, owed elsewhere 3, faults 0
+innova:register:0x1C: rows 8, quotes 9, items 26, open 0, owed elsewhere 3, faults 0
+innova:register:0x1D..0x1F: rows 5, quotes 8, items 16, open 0, owed elsewhere 2, faults 0
+official: official lines 224, owned by an entry 221, closed in the dictionary 3, owned by an entry of another file 0, owned by none 0
+TOTAL entries 15, items 501, open 0, faults 0

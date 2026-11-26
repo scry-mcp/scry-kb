@@ -1,0 +1,589 @@
+; - SAA1099
+MICROPROCESSOR CONTROLLED STEREO SOUND GENERATOR
+FOR SOUND EFFECTS AND MUSIC SYNTHESIS
+GENERAL DESCRIPTION
+The SAA1099 is a monolithic integrated circuit designed for generation of stereo sound effects and
+music synthesis.
+Features
+@ Six frequency generators
+eight octaves per generator
+256 tones per octave
+Two noise generators
+Six noise/frequency mixers
+Twelve amplitude controllers
+Two envelope controllers
+Two 6-channel mixers/current sink analogue output stages
+TTL input compatible
+Readily interfaces to 8-bit microcontroller
+Minimal peripheral components
+Simple output filtering
+Applications
+® Consumer games systems
+@ Home computers
+@ Electronic organs
+@ Arcade games
+® Toys
+@ Chimes/alarm clocks
+QUICK REFERENCE DATA
+Supply voltage (pin 18) Vpp _ typ. 5B V
+Supply current (pin 18) lop typ. 70 mA
+Reference current (pin 6) l ref typ. 250 pA
+Total power dissipation Prot 500 mW
+Operating ambient temperature range Tamb Oto+70 °C
+PACKAGE OUTLINE
+18-lead DIL; plastic (SOT 102).
+November 1986 413SAA1099
+“wieuBeIp yOO]g | “Bl
++
++ LY3TIOWLNOS |*#—) H3TIOULNOO | , wax § HOLVHIN3D
+3dO13AN3 4+ FOnLngny AONANOSUS
++ ; (ZHI Pp) HOLVYSNaD
+govls |e S101 < — yooig | ¥ indino INdLNO | euro
+wou TP aN HSTIOHLNOD waxivy P HOLVHANAD Saye
+: waxin {* 30nd AONSNOH4 9A2190 |
++ t | ssajsiBei asiou
+‘ pue Aguanbay 07
+a HATIOWULNOD € HOLVHANSOD
+ganingwy [ * 7 7 BSxiN AONSNOHS
+% to
+660LVVS | HOLVHENID
+3SION «
+ZL
+ot
++ aT
+DHSTIOULNGO [+— Y3TIOUINCO | , Haxiw @ YOLVYANED JNM ¢ EL
++ 3dOT3ANS +4 30nindny AONANOFY FZ
+‘ It < 4 «<_
+« —a
+S9VLS
++_— H3TIOHINOD | HOLVHENSDS
+indino 4 : unaino goninawy [oo Baxi AONANOSHY
+uaxiw | + al S «
+HITIONLNOO 0 HOLVHANSD
+< goninanwy | uaXW AONSNOSH4 HOLW4 HOlWT J
+jonuee
+apnyjdue wou 4 | a
+| 0 HOLVHINIO i sng Bep snq ssai p pe 3SION
+HOLVHINSD |
+YOVLG + [ y « >
+if Sf OID07
+. | TONLNOD
+SEEEI@I: ¥a44n8 Hasina 4344Ng i
+ry - * &
+9 6 gL Z € Zz i
+(dA ASt) ¥
+494, SS, qq, xOvLG ov so uM
+419
+4a
+9a
+sa
+’G indu: snq
+ae,
+<a p
+‘Gd
+0a
+414 November | (Microprocessor controlled stereo sound generator SAA1099
+for sound effects and music synthesis
+PINNING
+PIN DESIGNATION
+1
+10-17
+18
+AO
+OUTR
+OUTL
+lref
+DTACK
+CLK
+wri U 118] Yop
+cs| 2 171 D7
+ao! 3 [16] 06
+outr [4 15] 05
+ouTt [5] saaiogs [14] D4
+‘ref | 6 131 D3
+DTACK| 7 12} D2
+CLK | 8 11} 01
+Vsg [9 | [10] Do
+7290786
+Fig, 2 Pinning diagram.
+Write Enable: active LOW input which operates in conjunction with CS and
+AO to allow writing to the internal registers.
+Chip Select: active LOW input to identify valid WR inputs to the chip. This
+input also operates in conjunction with WR and AQ to allow writing to the
+internal registers.
+Control/Address select: input used in conjunction with WR and CS to load
+data to the control register (AO = 0) or the address buffer (AQ = 1).
+Right channel output: a 7-level current sink analogue output for the ‘right’
+component. This pin requires an external load resistor.
+Left channel output: a 7-level current sink analogue output for the ‘left’
+component. This pin requires an external toad resistor.
+Reference current supply: used to bias the current sink outputs.
+Data Transfer Acknowledge: open drain output, active LOW to acknowledge
+successful data transfer. On completion of the cycle DTACK is set to inactive.
+Clock: input for an externally generated clock at a nominal frequency of
+8 MHz.
+Ground: 0 V.
+Data: Data bus input.
+Power supply: + 5 V typical.
+November 1986 415SAA1099
+FUNCTIONAL DESCRIPTION
+The following sections provide a detailed functional description of the SAA1099 as shown in the block
+diagram, Fig. 1.
+Frequency generators
+Six frequency generators can each select one of 8 octaves and one of 256 tones within an octave.
+A total frequency range of 31 Hz to 7,81 KHz is available. The outputs may also control noise or
+envelope generators, All frequency generators have an enable bit which switches them on and off,
+making it possible to preselect a tone and to make it inaudible when required. The frequency
+generators may be synchronized using the frequency reset bit.
+The frequency ranges per octave are:
+Octave Frequency range
+31 Hz to 61 Hz
+61 Hz te 122 Hz
+122 Hz to 244 Hz
+245 Hz to 488 Hz
+489 Hz to 977 Hz
+978 Hz to 1,95 kHz
+1,96 kHz to 3,91 kHz
+3,91 kHz to 7,81 kHz
+“SOO h WON - ©
+Noise generators
+The two noise generators both have a programmable outout. This may be a software controlled noise
+via one of the frequency controlled generators or one of three pre-defined noises. There is no tone
+produced by the frequency generator when it is controlling the noise generator. The noise produced is
+based on double the frequency generator output, i.e. a range of 61 Hz to 15,6 kHz.
+In the event of a pre-defined noise being chosen, the output of noise generator 0 can be mixed with
+frequency generator 0, 1 and 2; and the output of noise generator 1 can be mixed with frequency
+generator 3, 4 and 5. In order to produce an equal level of noise and tone outputs (when both are
+mixed) the amplitude of the tone is increased. The three pre-defined noises are based ona clock
+frequency of 7,8 kHz, 15,6 kHz or 31,25 kHz.
+Noise/frequency mixers
+Six noise/frequency mixers each with four selections
+@ Channel off
+@ Frequency only
+® Noise only
+®@ Noise and frequency
+Each mixer channel has one of the frequency generator outputs fed to it, three channels use noise
+generator O and the other three use noise generator 1.
+Amplitude controllers
+Each of the six channel outputs from the mixer is split up into a right and left component giving
+effectively twelve amplitude controllers. An amplitude of 16 possible levels is assigned to each of the
+twelve signals. With this configuration a stereo effect can be achieved by varying only the amplitude
+component. The moving of a sound from one channel to the other requires, per tone, only one update
+of the amplitude register contents.
+When an envelope generator is used, the amplitude levels are restricted. The number of levels available
+is then reduced to eight. This is achieved by disabling the least significant bit (LSB) of the amplitude
+control.
+416 November 1986Microprocessor controlled stereo sound generator SAA1099
+for sound effects and music synthesis
+Envelope controllers
+Two of the six tone generators are under envelope control. This applies to both the left and right
+outputs from the tone generator.
+The envelope has the following eight possible modes:
+@ Amplitude is zero
+Single attack
+Single decay
+Single attack-decay (triangular)
+Maximum amplitude
+Continuous attack
+Continuous decay
+® Continuous attack-decay
+The timing of the envelope controllers is programmable using one of the frequency generators (see
+Fig. 1). When the envelope mode is selected for a channel its control resolution is halved for that
+channel from 16 levels to 8 levels by rounding down to the nearest even level.
+There is also the capability of controlling the ‘right’ component of the channel with inverse of the
+‘left’ component, which remains as programmed,
+A direct enable permits the start of an envelope to be defined, and also allows termination of an
+envelope at any time. The envelope rate may be controlled by a frequency channel (see Fig. 1), or by
+the microprocessor writing to the address buffer register. If the frequency channel controlled is OFF
+(NE = FE = Q) the envelope will appear at the output, which provides an alternative ‘non-square’ tone
+capability. In this event the frequency will be the envelope rate, which provided the rate is from the
+frequency channel, will be a maximum of 1 kHz. Higher frequencies of up to 2 kHz can be obtained
+by the envelope resolution being halved from 16 levels to 8 levels. Rates quoted are based on the input
+of a 8 MHz clock.
+Six-channel mixers/current sink analogue output stages
+Six channels are mixed together by the two mixers allowing each one to control one of six equally
+weighted current sinks, to provide a seven level analogue output.
+Command/control select
+In order to simplify the microprocessor interface the command and control information is multiplexed.
+To select a register in order to control frequencies, amplitudes, etc. the command-register has to be loaded.
+The contents of this register determines to which register the data is written in the next control-cycle.
+If a continuous update of the control-register is necessary, only the control-information has to be
+written (the command-information does not change).
+lf the command/control select (AQ) is logic 0, the byte transfer is control; if AQ is logic 1, the byte
+transfer is command.
+Interface to microprocessor
+The SAA1099 is a data bus based I/O peripheral. Depending on the value of the command/control
+signal (AQ) the CS and WR signals control the data transfer from the microprocessor to the SAA1099.
+The data-transfer-acknowledge (DTACK) indicates that the data transfer is completed. When, during
+the write cycle, the microprocessor recognizes the DTACK, the bus cycle will be completed by the
+processor.
+November 1986 417SAA1099
+RATINGS
+Limiting values in accordance with the Absolute Maximum System (1EC 134)
+Supply voltage (pin 18) VopD —0,3to +7,5 V
+Maximum input voltage VI —0,3to +7,5 V
+at Vpp = 4,5 to 5,5 V Vi —0,5to +7,5 V
+Maximum output current lo max. 10 mA
+Total power dissipation Prot 500 mW
+Storage temperature range T stg —55 to +125 °C
+Operating ambient temperature range Tamb Oto +70 °C
+Electrostatic handling* Ves ~—1000 to + 1000 V
+* Equivalent to discharging a 250 uF capacitor through a 1 kQ series resistor.
+418 November 1986Microprocessor controlled stereo sound generator
+for sound effects and music synthesis
+VE
+D.C. CHARACTERISTICS
+Vpp = 5 V + 10%; Tamb = 0 to 70 °C; unless otherwise specified
+SAA1099
+parameter symbol min. typ. max, unit
+Supply
+Supply voltage Vppb 4,5 5,0 5,5 V
+Supply current lop — 70 100 mA
+Reference current (note 1) let 100 250 400 HA
+INPUTS
+Input voltage HIGH VIH 2,0 _ 6,0 Vv
+Input voltage LOW VIL —0,5 ~ 0,8 V
+Input leakage current *lyy _ _ 10 HA
+Input capacitance Cy _ _ 10 pF
+OUTPUTS
+DTACK {open drain; note 2)
+Output voltage LOW
+at lop, = 3,2 mA VOL 0 ~ 0,4 V
+Voltage on pin 7 (OFF state) V7.9 03 |- 6,0 V
+Output capacitance (OFF state) Co ~~ ~ 10 pF
+Load capacitance Ch ~ ~ 150 pF
+Output leakage current (OFF state) —ILO ~ _ 10 BA
+Audio outputs (pins 4 and 5)
+With fixed |,o¢ (note 3)
+One channel on low ret 90 _ 120 %
+Six channels on 196/6xl ref 85 _ 110 %
+With Ire = 250 pA; Ry = 1,5 kQ (+ 5%)
+One channel on loWret 90 _ 110 %
+Six channels on 196/6x| rat 85 - 105 %
+Output current one channel on lo1 225 - 275 BHA
+Output current six channels on los 1,3 _ 1,6 mA
+With resistor supplying |-e¢ (note 4)
+Output current one channel on 101 150 - 350 LA
+Output current six channels on log 0,9 —- 1,9 mA
+Load resistance Ri 600 — - Q
+D.C. leakage current all channels off —-ILo _ — 10 HA
+Maximum current difference between
+left and right current sinks (note 5) + lOmax — _ 15 %
+Signal-to-noise ratio (note 6) S/N _ tbf - dB
+November 1986 419SAA1099
+A.C. CHARACTERISTICS
+Vpp =5 V # 10%; Tamb = 0 to 70 °C; timing measurements taken at 2,0 V for a logic 1 and 0,8 V
+for a logic 0 unless otherwise specified (see waveforms Figs 3 and 4)
+parameter symbol! min. typ. max, unit
+Bus interface timing (see Fig. 3)
+AO set-up time to CS fall tasc 0 — — ns
+CS LOW to WR fall tesw 30 _ — ns
+AO set-up time to WR fall tasw 50 _ _ ns
+WR LOW time twee 100 - — ns
+Data bus valid to WR rise tasw 100 _ _ ns
+DTACK fall delay from WR fall (note 7) tpoFW 0 — 85 ns
+AO hold time from WR HIGH tAHW 0 _ _ ns
+CS hold time from WR HIGH tcHW 0 ~ ~ ns
+Data bus hold time from WR HIGH tpHw 0 ~ _ ns
+DTACK rise delay from WR HIGH toRW 0 _ 100 ns
+Bus cycle time (note 8) tcy 4tcLk | - _
+Bus cycle time (note 9) tey 16tcLK | — -
+Clock input timing (see Fig. 4)
+Clock period tCLK 120 125 255 ns
+Clock LOW time tLow 55 — - ns
+Clock HIGH time tHIGH 55 _ — ns
+Notes to the characteristics
+1.
+2.
+3.
+On Om oI
+Using an external constant current generator to provide a nominal lraf or external resistor
+connected to Vpp.
+This output is short-circuit protected to Vpp and Vgg.
+Measured with I-ef a constant value between 100 and 400 yA; load resistance (R__) allowed to match
+E12 (5%) in all applications via:
+Ry =0,6 [lpo¢]“! 16 [peg] “5 + 12%
+. Measured with Rre¢ = 10 kQ (+ 5%) connected between Iref and Vpp; R, = 1,5 kQ (+ 5%); OUTR
+and OUTL short-circuit protected to Vss.
+. Left and right outputs must be driven with identical configuration.
+. Sample tested value only.
+. This timing parameter only applies when no wait states are required; otherwise parameter is invalid.
+. The minimum bus cycle time of four clock periods is for loading all registers except the amplitude
+registers.
+. The minimum bus cycle time of 16 clock periods is for loading the amplitude registers. In a
+system using DTACK it is possible to achieve minimum times of 500 ns. Without DTACK the
+parameter given must be used.
+420 November 1986Microprocessor controlled stereo sound generator SAA1099
+for sound effects and music synthesis
+a
+AO xNO
+~—tasc—} i«<tcsw > ~« tAHW |
+~« Tasw \~« twe ~ tcHw
+«| Tasw ~| toHW >|
+—»| tDEW j= [en YY
+OTACK \ l/
+7287811
+Fig. 3 Bus interface waveforms.
+an
+CLK _, a \
+hat TCLK 7287812
+Fig. 4 Clock input waveform.
+November 1986 421SAA1099
+APPLICATION INFORMATION
+Device operation
+The SAA1099 uses pulse width modulation to achieve amplitude and envelope levels. The twelve
+signals are mixed in an analogue format (6 ‘left’ and 6 ‘right’) before leaving the chip. The amplitude
+and envelope signals chop the output at a minimum rate of 62,5 kHz, compared with the highest tone
+output of 7,81 kHz. Simple external low-pass filtering is used to remove the high frequency components.
+Rates quoted are based on the input of a 8 MHz clock.
+A data bus based write only structure is used to load the on-board registers. The data bus is used to
+load the address for a register, and subsequently the data to that register. Once the address is loaded
+multiple data loads to that register can be performed.
+The selection of address or data is made by the single address bit AO, as shown in register maps Table 1
+and Table 2.
+The bus control signals WR and CS are designed to be compatible with a wide range of microprocessors,
+a DTACK output is included to optimise the interface with an S68000 series microprocessor. In most
+bus cycles DTACK will be returned immediately, this applies to all register address load cycles and all
+except amplitude data load cycles, With respect to amplitude data, a number of wait cycles may need
+to be performed, depending on the time since the previous amplitude load. DTACK will indicate the
+number of required waits.
+Register description (see Tables 2 and 3)
+The amplitudes are assigned with ‘left’ and ‘right’ components in the same byte, on a channel by
+channel basis. The spare locations that are left between blocks of registers is to allow for future
+expansion, and should be written as zero’s. The tone within an octave is defined by eight bits and the
+octave by three bits. Note that octaves are paired (0/1, 2/3 etc.). The frequency and noise enables are
+grouped together for ease of programming. The controls for noise ‘colour’ (clock rate) are grouped
+in one byte.
+The envelope registers are positioned in adjacent locations. There are two types of envelope controls,
+direct acting controls and buffered controls. The direct acting controls always take immediate effect,
+and are:
+®@ Envelope enable (reset)
+@ Envelope resolution (16/8 level)
+The buffered controls are acted upon only at the times shown in Fig. 5 and control selection of:
+® Envelope clock source
+@ Waveform type
+@ Inverted/non-inverted ‘right’ component
+Table 1 External memory map
+select data bus inputs operations
+AO D7 | D6 | D5 | D4} D3 | D2] D1 | Do|
+0 D7 D6 D5 D4 D3 D2 D1 DO, | data for internal registers
+1 x x x A4 A3 A2 Al AO internal register address
+Where X = don’t care state.
+422 November 1986Microprocessor controlled stereo sound generator
+for sound effects and music synthesis
+SAA1099
+Table 2 Interna! register map
+register data bus inputs operations
+address | D7 D6 D5 |D4 D3 D2 D1 DO
+00 ARO3 | ARO2} ARO1! AROO; ALO3 |} ALO2 |ALO1 |ALOO | amplitude 0 right channel;
+left channel
+01 1 1 1 1 1 1 1 1 amplitude 1 right/left
+02 2 2 2 2 2 2 2 2 amplitude 2 right/left
+03 3 3 3 3 3 3 3 3 amplitude 3 right/left
+04 4 4 4 4 4 4 4 4 amplitude 4 right/left
+05 5 5 5 5 5 5 5 5 amplitude 5 right/left
+06 Xx x Xx X xX x Xx Xx
+07 x x Xx x X X X x
+08 FQ7 FO6 |FO5 ;FO4 |FO3 | FO2 | FO1 FOO | frequency of tone 0
+09 1 1 1 1 1 1 1 1 frequency of tone 1
+0A 2 2 2 2 2 2 2 2 frequency of tone 2
+OB 3 3 3 3 3 3 3 3 frequency of tone 3
+0c 4 4 4 4 4 4 4 4 frequency of tone 4
+OD F57 F56 | F55 F54 |F53 F52 F51 F50 | frequency of tone 5
+OE Xx Xx x Xx Xx x x x
+OF 4 x x x 4 x x x
+10 x 012 | 011 010 |X 002 | 001 000 ‘| octave 1; octave 0
+11 x 032 | 031 030 |X 022 | 021 020 | octave 3; octave 2
+12 x 052 | 051 050 |X 042 =| 041 040 ‘| octave 5; octave 4
+13 Xx x x Xx x x x x
+14 x x FE5 |; FE4 |FE3 | FE2 | FE1 FEQ | frequency enable
+15 Xx X NE5 |NE4 |NE3 |NE2 |NE1 | NEO | noise enable
+16 Xx x Ni1 |N10 [|X x NO1 |NOO_ | noise generator 1;
+noise generator 0
+17 x x x Xx x Xx x 4
+18 EQ7 |X E05 | £04 (|E03 | £02 |€E01 EOO | envelope generator 0
+19 E17 |X E15 |&14 |€13 |€12 |€11 E10 | envelope generator 1
+1A xX x x x X Xx x x
+1B x ‘ x x x x x x {| frequency reset (all channels)
+1C x x x x x x RST | SE i {sound enable (all channels)
+1D x x Xx Xx Xx Xx xX x
+1E x Xx Xx Xx x x Xx x
+1F x x x Xx Xx x x Xx
+Where:
+All don't cares (X) should be written as zero’s.
+00 to 1F block of registers repeats eight times in the block between addresses 00 to FF (full internal
+memory map).
+November 1986 423SAA1099
+APPLICATION INFORMATION (continued)
+Table 3 Register description
+bit description
+ARn3; ARn2; 4 bits for amplitude control
+ARn1; ARnO of right channel
+(n = 0,5) 0000 minimum amplitude (off)
+111 1° maximum amplitude
+ALn3; ALn2; 4 bits for amplitude control
+ALn1; ALnO of left channel
+(n = 0,5) 0000 minimum amplitude (off)
+11°11 maximum amplitude
+Fn7 to Fn0 8 bits for frequency control
+(n = 0,5) of the six frequency generators
+00000000 lowest frequency
+11111111 highest frequency
+On2; Ont; OnO 3 bits for octave control
+(n = 0,5) 000 lowest octave (31 Hz to 61 Hz)
+001 (61 Hz to 122 Hz)
+010 (122 Hz to 244 Hz)
+011 (245 Hz to 488 Hz)
+100 (489 Hz to 977 Hz)
+10 1 (978 Hz to 1,95 kHz)
+110 (1,96 kHz to 3,91 kHz)
+1 11 highest octave (3,91 kHz to 7,81 kHz)
+FEn frequency enable bit (one tone per generator)
+(n = 0,5) FEn = 0 indicates that frequency ‘n’ is off
+NEn noise enable bit (one tone per generator)
+(n = 0,5) NEn = 0 indicates that noise ‘n’ is off
+Nn1;Nn0 2 bits for noise generator control.
+(n = 0,1) These bits select the noise generator rate (noise ‘colour’)
+Nni NnO clock frequency
+0 0 31,3 kHz
+0 1 15,6 kHz
+1 0 7,6 kHz
+1 1 61 Hz to 15,6 kHz (frequency generator 0/3)
+424 November 1986Microprocessor controlled stereo sound generator SAA10389
+for sound effects and music synthesis
+bit description
+En7;
+En5 to EnO 7 bits for envelope control
+(n= 0,1) EnOd
+0 left and right component have the same envelope
+1 right component has inverse of envelope that is applied to left
+component
+En2 Ent
+m
+Ww
+zero amplitude
+maximum amplitude
+single decay
+repetitive decay
+single triangular
+repetitive triangular
+single attack
+repetitive attack
+-e- =§ Oo" -$ O°?
+—-O- 0-0-0
+m
+>
+4 bits for envelope control (maximum frequency = 977 Hz)
+3 bits for envelope control (maximum frequency = 1,95 kHz)
+m
+ol
+internal envelope clock (frequency generator 1 or 4)
+external envelope clock (address write pulse)
+m
+“O35 HW- 03 -p- 05 7-" - O0D0053
+~
+reset (no envelope control)
+envelope control enabled
+SE SE sound enable for all channels
+(reset on power-up to 0)
+0 all channels disabled
+1 all channels enabled
+RST Reset signa! to all frequency generators
+0 all generators enabled
+1 all generators reset and synchronized
+Note
+All rates given are based on the input of a 8 MHz clock.
+November 1986 425SAA1099
+APPLICATION INFORMATION (continued)
+En3 En2 En End
+o oO 0
+0 oO 1
+0 1 O
+Oo 1 1
+1 Oo 9Q
+1 QO 1
+426 November 1986
+envelope generator inactive envelope generator active
+(En? = 0) (En7 =1)
+a 4 5
+0
+le (1) | } |
+(3)
+7 1. ¥ (9)
+jae (1) | 4 4
+(4) (4) (4)
+7, (2)
+" V fm
+[+ (1) | 1 |
+(3)
+Y 9)
+A
+0
+ja (1) >| j t f
+(4) (4) (4)
+(2)
+0
+jane (1) A atl
+(3)
+Y i)
+4
+0
+Lat (1) = 4
+(4)
+Y
+(2)
+° Wo
+[ne (1) |
+(3)
+y
+(2)
+Y Fi )
+MALO MOA LEE}. le }
+Die (4) (4) (4}
+yy (2)
+’
+t , n
+ein) (4) (4) (4) 7787813
+Fig. 5 Envelope waveforms.Microprocessor controlled stereo sound generator
+for sound effects and music synthesis
+SAA1099
+Notes to Fig. 5
+(1) The level at this time is under amplitude control only (En7 = 0: no envelope).
+(2) When the generator is active (En7 = 1) the maximum level possible is 7/8ths of the amplitude level.
+(3) After position (3) the buffered controls will be acted upon when loaded.
+(4) At positions (4) the buffered controls will be acted upon if already loaded.
+(5) Waveforms ‘a’ to ‘h’ show the left channel (EnO = 0; left and right components have the same
+left channel
+output
+right channel
+output
+envelope).
+Waveform ‘i’ shows the right channel (En0 = 1; right component inverse of envelope applied to
+left).
+Yoo
+CLOCK R R
+GENERATOR ref by yee OUTPUT
+OUTPUT AMPLIFIER
+FILTERS
+v
+Y memmeeemmmanibececemee
+CLK (8 MHz) OUTL
+aa +—»—4 g 18 65 — >
+CDS WR, J,
+DTACK
+tt 7
+SAA1N99
+OUTPUT
+DO ta D7 41010 17 AMPLIFIER
+CPU AO OUTR .
+13 9 g 4 1} > ind
+Cs
+ADDRESS
+Exp pein :
+l
+i
+Fig. 6 Typical application circuit diagram.
+7290787
+November 1986 427This datasheet has been downloaded from:
+www.DatasheetCatalog.com
+Datasheets for electronic components.

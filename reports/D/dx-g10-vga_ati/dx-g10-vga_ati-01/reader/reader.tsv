@@ -1,0 +1,16 @@
+vga_ati	vga_ati:register:0x1CE	1	ok	63-65 store ati_state.index, 59-61 return it, 105-106 install ATIExtIndex handlers at 0x1ce; names come from the ATIExt* function names and the file's own "ATI extended" log
+vga_ati	vga_ati:register:0x1CE	2	ok	59-61 `return ati_state.index;`, 106 registers ATIExtIndex_Read as the 0x1ce read handler; index is uint8_t (line 53)
+vga_ati	vga_ati:register:0x1CE	3	ok	64 `ati_state.index = (uint8_t)val;` truncates to the low byte
+vga_ati	vga_ati:register:0x1CE	4	ok	105-106 inside SVGA_Setup_ATI register ATIExtIndex_Write and ATIExtIndex_Read at 0x1ce
+vga_ati	vga_ati:register:0x1CF	1	ok	67-77 and 79-89 switch on ati_state.index with 0xBB the only case, 107-108 install the data handlers
+vga_ati	vga_ati:register:0x1CF	2	ok	69-70 return input_status_register for 0xBB; 71-76 default logs and returns 0
+vga_ati	vga_ati:register:0x1CF	3	ok	81-83 store `(uint8_t)val`; 88 LOG runs after the switch, so every write logs
+vga_ati	vga_ati:register:0x1CF	4	ok	107-108 inside SVGA_Setup_ATI register ATIExtData_Write and ATIExtData_Read at 0x1cf
+vga_ati	vga_ati:register:0x1CF	closed 100 parent	ok	line 100 is held by row 4 of the named owner vga_ati:register:0xBB, which quotes it
+vga_ati	vga_ati:register:0xBB	1	ok	54 `input_status_register = 0; /* index 0xBB */`, 69 `case 0xBB: /* Input status register */`
+vga_ati	vga_ati:register:0xBB	2	ok	70 `return ati_state.input_status_register;`
+vga_ati	vga_ati:register:0xBB	3	ok	82 `ati_state.input_status_register = (uint8_t)val;`
+vga_ati	vga_ati:register:0xBB	4	ok	100 `ati_state.input_status_register = 0x05/*multisync monitor*/;` inside SVGA_Setup_ATI
+vga_ati	vga_ati:register:0xBB	5	ok	103 `if (vga.mem.memsize >= (512*1024)) ... |= 0x20; /* 512KB, not 256KB, of RAM */`
+vga_ati	vga_ati:register:0xBB	closed 68 structure	ok	line 68 is the switch's decode line `switch (ati_state.index) {`, closed as structure
+vga_ati	vga_ati:register:0xBB	closed 80 structure	ok	line 80 is the switch's decode line `switch (ati_state.index) {`, closed as structure

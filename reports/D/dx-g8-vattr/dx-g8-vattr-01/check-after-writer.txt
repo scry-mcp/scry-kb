@@ -1,0 +1,2 @@
+vattr rc=0 TOTAL entries 8, items 353, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,3 @@
+ymopl-device rc=0 TOTAL entries 2, items 569, open 0, faults 0
+ym3812 rc=0 TOTAL entries 14, items 1380, open 0, faults 0
+ymf262 rc=0 TOTAL entries 25, items 2385, open 0, faults 0

@@ -1,0 +1,5 @@
+sega315_5124-device rc=0 TOTAL entries 1, items 60, open 0, faults 0
+sega315_5124 rc=0 TOTAL entries 6, items 289, open 0, faults 0
+sega315_5124-regs rc=0 TOTAL entries 12, items 393, open 0, faults 0
+sega315_5313-device not written (carried to the next slice)
+sega315_5313 not written (carried to the next slice)

@@ -1,0 +1,335 @@
+xms	ibm-pc:call:0x43/0x00	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x00	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x00	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x00	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x00	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 2	agrees-no	500 stores XMS_VERSION; the BCD split (AH major, AL minor) is the value 0300h at xms.cpp 44, not cited
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 3	ok	xms.cpp 501 cited; the places do the row
+xms	ibm-pc:call:0x43/0x00	agrees dosbox-x 4	ok	xms.cpp 502 cited; the places do the row
+xms	ibm-pc:call:0x43/0x01	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	6	over	511-519 show the minimum test only; the FFFFh case is in no cited line, and 505-506 refuse first when the HMA is in use, so "any DX at or above it takes the HMA" holds only when it is free (true around: xms.cpp 504-525)
+xms	ibm-pc:call:0x43/0x01	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x01	agrees dosbox-x 3	ok	xms.cpp 508, xms.cpp 518-519, xms.cpp 523 cited; the places do the row
+xms	ibm-pc:call:0x43/0x01	agrees dosbox-x 4	ok	xms.cpp 509, xms.cpp 514, xms.cpp 524 cited; the places do the row
+xms	ibm-pc:call:0x43/0x02	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x02	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x02	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x02	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x02	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x02	agrees dosbox-x 2	ok	xms.cpp 534, xms.cpp 537, xms.cpp 542 cited; the places do the row
+xms	ibm-pc:call:0x43/0x02	agrees dosbox-x 3	ok	xms.cpp 538, xms.cpp 543 cited; the places do the row
+xms	ibm-pc:call:0x43/0x03	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x03	agrees dosbox-x 2	ok	xms.cpp 555 cited; the places do the row
+xms	ibm-pc:call:0x43/0x04	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x04	agrees dosbox-x 2	ok	xms.cpp 566 cited; the places do the row
+xms	ibm-pc:call:0x43/0x04	agrees dosbox-x 3	ok	xms.cpp 566 cited; the places do the row
+xms	ibm-pc:call:0x43/0x05	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x05	agrees dosbox-x 2	ok	xms.cpp 569 cited; the places do the row
+xms	ibm-pc:call:0x43/0x06	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x06	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x06	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x06	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x06	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x06	agrees dosbox-x 2	ok	xms.cpp 572 cited; the places do the row
+xms	ibm-pc:call:0x43/0x06	agrees dosbox-x 3	ok	xms.cpp 572 cited; the places do the row
+xms	ibm-pc:call:0x43/0x07	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x07	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x07	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x07	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x07	agrees dosbox-x 2	ok	xms.cpp 575 cited; the places do the row
+xms	ibm-pc:call:0x43/0x07	agrees dosbox-x 3	ok	xms.cpp 576 cited; the places do the row
+xms	ibm-pc:call:0x43/0x08	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 3	agrees-no	579-580 store only the cap; EAX is filled by XMS_QueryFreeMemory, an engine the table leaves unfollowed (the same call at 0x43/0x88 row 2 is closed unfollowed)
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 4	agrees-no	579 and 581 store only the cap; EDX is filled by XMS_QueryFreeMemory, the engine 0x43/0x88 row 5 leaves unfollowed
+xms	ibm-pc:call:0x43/0x08	agrees dosbox-x 5	ok	xms.cpp 579 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 2	ok	xms.cpp 594 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 3	ok	xms.cpp 594 cited; the places do the row
+xms	ibm-pc:call:0x43/0x09	agrees dosbox-x 4	ok	xms.cpp 595 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0A	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0A	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0A	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0A	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 2	ok	xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 3	ok	xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0A	agrees dosbox-x 4	ok	xms.cpp 598 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 2	ok	xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 3	ok	xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0B	agrees dosbox-x 4	ok	xms.cpp 601 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 2	ok	xms.cpp 605 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 3	ok	xms.cpp 607 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 4	ok	xms.cpp 609-610 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0C	agrees dosbox-x 5	ok	xms.cpp 606 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0D	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0D	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0D	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0D	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 2	ok	xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 3	ok	xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0D	agrees dosbox-x 4	ok	xms.cpp 614 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	9	ok	row as printed
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 2	ok	xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 3	ok	xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	unfollowed dosbox-x 4	ok	xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	unfollowed dosbox-x 5	ok	xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 6	agrees-no	618 only masks EDX; the block size is written by XMS_GetHandleInformation, the engine rows 4 and 5 are unfollowed for
+xms	ibm-pc:call:0x43/0x0E	agrees dosbox-x 7	ok	xms.cpp 617 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 2	ok	xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 3	ok	xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 4	ok	xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x0F	agrees dosbox-x 5	ok	xms.cpp 624 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	9	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	10	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	11	ok	row as printed
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 2	ok	xms.cpp 646-647 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 3	ok	xms.cpp 628, xms.cpp 634, xms.cpp 648, xms.cpp 651 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 4	ok	xms.cpp 649 cited; the places do the row
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 5	agrees-no	636 and 654 are both failure paths; the success path at 647-649 never writes reg_dx, so the "actual size on success" half is not cited (DX keeps the requested size, which DOS_AllocateMemory allocates exactly)
+xms	ibm-pc:call:0x43/0x10	agrees dosbox-x 6	ok	xms.cpp 629, xms.cpp 635, xms.cpp 652, xms.cpp 653 cited; the places do the row
+xms	ibm-pc:call:0x43/0x11	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x11	agrees dosbox-x 2	ok	xms.cpp 670 cited; the places do the row
+xms	ibm-pc:call:0x43/0x11	agrees dosbox-x 3	ok	xms.cpp 671, xms.cpp 671, xms.cpp 675 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x88	unfollowed dosbox-x 2	ok	xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	agrees dosbox-x 3	ok	xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	agrees dosbox-x 4	ok	xms.cpp 680 cited; the places do the row
+xms	ibm-pc:call:0x43/0x88	unfollowed dosbox-x 5	ok	xms.cpp 679 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x89	unfollowed dosbox-x 2	unfollowed-no	588 hands reg_edx to XMS_AllocateMemory, an input for this `in EDX` row; entry 0x43/0x09 closes the same line agrees
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 3	ok	xms.cpp 588 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 4	ok	xms.cpp 589 cited; the places do the row
+xms	ibm-pc:call:0x43/0x89	agrees dosbox-x 5	ok	xms.cpp 588 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	7	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	8	ok	row as printed
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 2	unfollowed-no	684 passes reg_dx as the handle, an input for the `in DX` row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 3	ok	xms.cpp 687 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 4	ok	xms.cpp 684 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 5	ok	xms.cpp 686 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	unfollowed dosbox-x 6	ok	xms.cpp 684 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8E	agrees dosbox-x 7	ok	xms.cpp 685 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	1	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	2	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	3	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	4	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	5	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	6	ok	row as printed
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 2	ok	xms.cpp 621 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	unfollowed dosbox-x 3	unfollowed-no	621 passes reg_ebx as the new size, an input for the `in EBX` row
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 4	ok	xms.cpp 621 cited; the places do the row
+xms	ibm-pc:call:0x43/0x8F	agrees dosbox-x 5	ok	xms.cpp 621 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 2	ok	ems.cpp 1203 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 5	ok	ems.cpp 1203 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 3	ok	ems.cpp 1204 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x00	agrees dosbox-x 4	ok	ems.cpp 1204 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	8	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	9	wrong	1225 maps the last of the 256 entries (ct=0xff) to (ct-0xff)*0x10+0x1100 = page 0x110, physical 0x110000; only 255 entries are identity, not the whole first megabyte
+int67	ibm-pc:call:0x67/0xDE/0x01	10	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	11	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x01	12	over	2048 only stores the callback in vcpi.pm_interface; the "returned" part is reg_ebx=(vcpi.pm_interface&0xffff) at ems.cpp 1256, not cited (true around: ems.cpp 1256)
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 2	ok	ems.cpp 1215 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 3	ok	ems.cpp 1246-1254 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 4	agrees-no	1257 is the success half only; the nonzero failure AH for DE01h is stored at ems.cpp 1197 (vcpi disabled), not cited
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 5	ok	ems.cpp 1241 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x01	agrees dosbox-x 6	ok	ems.cpp 1256 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x02	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x02	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x02	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x02	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x02	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x02	agrees dosbox-x 3	ok	ems.cpp 1261 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x03	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x03	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x03	agrees dosbox-x 3	ok	ems.cpp 1265 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x04	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x04	agrees dosbox-x 2	ok	ems.cpp 1272 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x04	agrees dosbox-x 3	ok	ems.cpp 1271 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x05	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x05	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x05	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x05	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x05	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x05	unfollowed dosbox-x 2	unfollowed-no	1279 hands (reg_edx>>12) to MEM_ReleasePages, an input for the `in EDX` row
+int67	ibm-pc:call:0x67/0xDE/0x05	agrees dosbox-x 3	agrees-no	the cited store 1280 is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x06	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	8	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	9	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 2	ok	ems.cpp 1287-1288 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 3	ok	ems.cpp 1294 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x06	agrees dosbox-x 4	ok	ems.cpp 1300 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x07	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x07	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x07	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x07	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x07	agrees dosbox-x 2	ok	ems.cpp 1311 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x07	agrees dosbox-x 3	ok	ems.cpp 1312 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0A	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 2	agrees-no	the cited store is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 3	ok	ems.cpp 1315 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0A	agrees dosbox-x 4	ok	ems.cpp 1316 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	8	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	9	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 2	ok	ems.cpp 1321 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 3	ok	ems.cpp 1322 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0B	agrees dosbox-x 5	agrees-no	the cited store 1323 is the success half; the nonzero failure AH is stored at ems.cpp 1197 when vcpi.enabled is false, not cited
+int67	ibm-pc:call:0x67/0xDE/0x0C	1	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	2	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	3	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	4	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	5	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	6	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	7	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	8	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	9	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	10	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	11	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	12	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	13	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	14	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	15	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	16	ok	row as printed
+int67	ibm-pc:call:0x67/0xDE/0x0C	unfollowed dosbox-x 2	unfollowed-no	1331-1337 read the register block at reg_esi (mem_readd(reg_esi), +4, +8, +0x0c, +0x0e, +0x10), an input for the `in ESI` row; the cited 1348-1349 are CPU_SET_CRX on CR0 and CR3 and touch no ESI
+int67	ibm-pc:call:0x67/0xDE/0x0C	unfollowed dosbox-x 5	ok	ems.cpp 1356-1359 cited; the places do the row
+int67	ibm-pc:call:0x67/0xDE/0x0C	agrees dosbox-x 7	ok	ems.cpp 1361-1364 cited; the places do the row

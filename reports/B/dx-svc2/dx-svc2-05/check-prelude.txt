@@ -1,0 +1,2 @@
+int67 rc=0 entries 44, items 1353, open 0, faults 0 (my 12 VCPI entries written)
+xms rc=0 entries 22, items 369, open 0, faults 0

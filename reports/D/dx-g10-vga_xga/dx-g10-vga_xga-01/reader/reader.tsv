@@ -1,0 +1,159 @@
+vga_xga	vga_xga:register:0x8100..0x8102	1	over	4390 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8100..0x8102	2	ok	8039-8044: writing defines the vertical screen coordinate at which the first pixel will be drawn
+vga_xga	vga_xga:register:0x8100..0x8102	3	ok	4439: y value in the low word and x value in the high word
+vga_xga	vga_xga:register:0x8100..0x8102	4	ok	8045: Bits 11-0 CURRENT V-POSITION
+vga_xga	vga_xga:register:0x8100..0x8102	5	ok	8060-8065: writing defines the horizontal coordinate at which the first pixel will be drawn
+vga_xga	vga_xga:register:0x8100..0x8102	6	ok	8066: Bits 11-0 CURRENT X-POSITION
+vga_xga	vga_xga:register:0x8100..0x8102	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 3	ok	2492-2496: cury=val&0x0fff and, on len==4, curx=(val>>16)&0x0fff
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 2	ok	2494: xga.cury=(uint16_t)(val&0x0fff)
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 4	ok	2494: mask 0x0fff keeps bits 11-0
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 5	ok	2497-2499: case 0x8102 stores xga.curx
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 5	ok	2498: xga.curx=(uint16_t)(val&0x0fff)
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 6	ok	2498: mask 0x0fff keeps bits 11-0
+vga_xga	vga_xga:register:0x8104..0x8106	1	over	4391 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8104..0x8106	2	ok	8050-8052: starting pixel vertical position for the second of two edges
+vga_xga	vga_xga:register:0x8104..0x8106	3	ok	8053: Bits 11-0 CURRENT V-POSITION 2
+vga_xga	vga_xga:register:0x8104..0x8106	4	ok	2503-2504: cury2=val&0x0fff and, on len==4, curx2=high word; an addition no region line states as a dword write
+vga_xga	vga_xga:register:0x8104..0x8106	5	ok	8071-8073: starting pixel horizontal position for the second of two edges
+vga_xga	vga_xga:register:0x8104..0x8106	6	ok	8074: Bits 11-0 CURRENT X-POSITION 2
+vga_xga	vga_xga:register:0x8104..0x8106	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8104..0x8106	agrees dosbox-x 2	ok	2503: xga.cury2=(uint16_t)(val&0x0fff)
+vga_xga	vga_xga:register:0x8104..0x8106	agrees dosbox-x 3	ok	2502-2503: under the Trio64 guard, cury2=val&0x0fff
+vga_xga	vga_xga:register:0x8104..0x8106	agrees dosbox-x 6	ok	2507-2510: case 0x8106 under the Trio64 guard stores curx2
+vga_xga	vga_xga:register:0x8104..0x8106	agrees dosbox-x 5	ok	2509: xga.curx2=(uint16_t)(val&0x0fff)
+vga_xga	vga_xga:register:0x8108..0x810A	1	over	4392 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8108..0x810A	2	ok	8081-8085: top of the destination rectangle, ending position of a line, axial step constant
+vga_xga	vga_xga:register:0x8108..0x810A	3	ok	8112-8116: left side of the destination rectangle, ending position of a line, diagonal step constant
+vga_xga	vga_xga:register:0x8108..0x810A	4	ok	8086 and 8117: Bits 11-0 DESTINATION V-POSITION and X-POSITION
+vga_xga	vga_xga:register:0x8108..0x810A	5	ok	8092 and 8121: Bits 13-0 LINE PARAMETER AXIAL and DIAGONAL STEP CONSTANT
+vga_xga	vga_xga:register:0x8108..0x810A	6	ok	2515-2516: desty=val&0x3FFF and, on len==4, destx=high word; an addition no region line states as a dword write
+vga_xga	vga_xga:register:0x8108..0x810A	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 4	ok	2512-2517: desty and, on len==4, destx stored, masks 0x3FFF
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 4	ok	2518-2520: case 0x810a stores xga.destx=val&0x3fff
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 2	ok	2515: xga.desty=(uint16_t)(val&0x3FFF)
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 3	ok	2519: xga.destx=(uint16_t)(val&0x3fff)
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 5	ok	2515: mask 0x3FFF covers bits 13-0
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 5	ok	2519: mask 0x3fff covers bits 13-0
+vga_xga	vga_xga:register:0x810C..0x810E	1	over	4393 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x810C..0x810E	2	ok	8097-8099: ending vertical position of the second edge, axial step constant 2
+vga_xga	vga_xga:register:0x810C..0x810E	3	ok	8100: Bits 11-0 V-COORDINATE 2
+vga_xga	vga_xga:register:0x810C..0x810E	4	ok	2525-2526: desty2=val&0x3FFF and, on len==4, destx2=high word; an addition no region line states as a dword write
+vga_xga	vga_xga:register:0x810C..0x810E	5	ok	8128-8130: ending horizontal position of the second edge, diagonal step constant 2
+vga_xga	vga_xga:register:0x810C..0x810E	6	ok	8131: Bits 11-0 X-COORDINATE 2
+vga_xga	vga_xga:register:0x810C..0x810E	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x810C..0x810E	agrees dosbox-x 2	ok	2525: xga.desty2=(uint16_t)(val&0x3FFF)
+vga_xga	vga_xga:register:0x810C..0x810E	agrees dosbox-x 3	ok	2524-2525: under the Trio64 guard, desty2 stored
+vga_xga	vga_xga:register:0x810C..0x810E	agrees dosbox-x 6	ok	2529-2532: case 0x810e under the Trio64 guard stores destx2
+vga_xga	vga_xga:register:0x810C..0x810E	agrees dosbox-x 5	ok	2531: xga.destx2=(uint16_t)(val&0x3fff)
+vga_xga	vga_xga:register:0x8110	1	over	4394 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8110	2	ok	8136-8137: initial error term for solid and textured line draws
+vga_xga	vga_xga:register:0x8110	3	ok	8142: Bits 13-0 LINE PARAMETER/ERROR TERM
+vga_xga	vga_xga:register:0x8110	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8110	agrees dosbox-x 3	ok	2534-2536: case 0x8110 stores ErrTerm with mask 0x3FFF
+vga_xga	vga_xga:register:0x8110	agrees dosbox-x 2	ok	2535: xga.ErrTerm=(uint16_t)(val&0x3FFF)
+vga_xga	vga_xga:register:0x8120	1	over	4397 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8120	2	ok	8406: Bits 31-0 BACKGROUND COLOR
+vga_xga	vga_xga:register:0x8120	3	ok	2538-2540: xga.backcolor=(uint16_t)val keeps the low 16 bits
+vga_xga	vga_xga:register:0x8120	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8124	1	over	4398 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8124	2	ok	8423: Bits 31-0 FOREGROUND COLOR
+vga_xga	vga_xga:register:0x8124	3	ok	2541-2543: xga.forecolor=(uint16_t)val keeps the low 16 bits
+vga_xga	vga_xga:register:0x8124	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8128	1	over	4399 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8128	2	ok	8439-8441: bit i set lets bitplane i be updated
+vga_xga	vga_xga:register:0x8128	3	ok	2544-2546: xga.writemask=(uint16_t)val keeps planes 16-31 off
+vga_xga	vga_xga:register:0x8128	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x812C	1	over	4400 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x812C	2	ok	8456-8458: bit i set makes bitplane i a data source
+vga_xga	vga_xga:register:0x812C	3	ok	2547-2549: xga.readmask=(uint16_t)val keeps planes 16-31 unselectable
+vga_xga	vga_xga:register:0x812C	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8134..0x8136	1	over	4402 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8134..0x8136	2	ok	8498-8502: MIX-TYPE selects the logical operation between the new and the bitmap colour
+vga_xga	vga_xga:register:0x8134..0x8136	3	ok	8514-8518: CLR-SRC 00/01/10/11 = background, foreground, CPU data, display memory
+vga_xga	vga_xga:register:0x8134..0x8136	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8134..0x8136	agrees dosbox-x 2	ok	2550-2554: backmix=low word, foremix=(val>>16) on len==4
+vga_xga	vga_xga:register:0x8134..0x8136	agrees dosbox-x 2	ok	2555-2557: case 0x8136 stores foremix
+vga_xga	vga_xga:register:0x8134..0x8136	agrees dosbox-x 3	ok	2550-2554: the same words keep CLR-SRC bits 6-5
+vga_xga	vga_xga:register:0x8134..0x8136	agrees dosbox-x 3	ok	2555-2557: case 0x8136 stores the foreground mix word
+vga_xga	vga_xga:register:0x8138..0x813A	1	over	4403 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8138..0x813A	2	ok	8546: top of the clipping rectangle, the lowest Y value drawn
+vga_xga	vga_xga:register:0x8138..0x813A	3	ok	8547: Bits 11-0 CLIPPING TOP LIMIT
+vga_xga	vga_xga:register:0x8138..0x813A	4	ok	8552: left side of the clipping rectangle, the lowest X value drawn
+vga_xga	vga_xga:register:0x8138..0x813A	5	ok	8553: Bits 11-0 CLIPPING LEFT LIMIT
+vga_xga	vga_xga:register:0x8138..0x813A	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8138..0x813A	agrees dosbox-x 3	ok	2558-2562: y1=val&0x0fff, x1=(val>>16)&0x0fff on len==4
+vga_xga	vga_xga:register:0x8138..0x813A	agrees dosbox-x 2	ok	2560: xga.scissors.y1=val&0x0fff
+vga_xga	vga_xga:register:0x8138..0x813A	agrees dosbox-x 5	ok	2564: xga.scissors.x1=val&0x0fff
+vga_xga	vga_xga:register:0x8138..0x813A	agrees dosbox-x 4	ok	2564: xga.scissors.x1=val&0x0fff
+vga_xga	vga_xga:register:0x813C..0x813E	1	over	4404 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x813C..0x813E	2	ok	8560: bottom of the clipping rectangle, the highest Y value drawn
+vga_xga	vga_xga:register:0x813C..0x813E	3	ok	8561: Bits 11-0 CLIPPING BOTTOM LIMIT
+vga_xga	vga_xga:register:0x813C..0x813E	4	ok	8566: right side of the clipping rectangle, the highest X value drawn
+vga_xga	vga_xga:register:0x813C..0x813E	5	ok	8567: Bits 11-0 CLIPPING RIGHT LIMIT
+vga_xga	vga_xga:register:0x813C..0x813E	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x813C..0x813E	agrees dosbox-x 3	ok	2566-2570: y2=val&0x0fff, x2=(val>>16)&0x0fff on len==4
+vga_xga	vga_xga:register:0x813C..0x813E	agrees dosbox-x 2	ok	2568: xga.scissors.y2=val&0x0fff
+vga_xga	vga_xga:register:0x813C..0x813E	agrees dosbox-x 5	ok	2572: xga.scissors.x2=val&0x0fff
+vga_xga	vga_xga:register:0x813C..0x813E	agrees dosbox-x 4	ok	2572: xga.scissors.x2=val&0x0fff
+vga_xga	vga_xga:register:0x8140	1	over	4405 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8140	2	ok	8580-8584: DT-EX-SRC bits 7-6 select the mix register
+vga_xga	vga_xga:register:0x8140	3	ok	8590-8596: DST-BASE bits 2-0 are the destination base address
+vga_xga	vga_xga:register:0x8140	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8140	agrees dosbox-x 2	ok	2574-2578: pix_cntl=low word, keeping bits 7-6
+vga_xga	vga_xga:register:0x8140	agrees dosbox-x 3	ok	2577: control2=high word &0x0fff, keeping bits 2-0
+vga_xga	vga_xga:register:0x8144	1	over	4406 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8144	2	ok	8617-8621: DEST-BA bits 1-0 are the destination base address
+vga_xga	vga_xga:register:0x8144	3	ok	8666-8667: READ-REG-SEL bits 2-0 determine what a read of BEE8H returns
+vga_xga	vga_xga:register:0x8144	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8144	agrees dosbox-x 2	ok	2579-2583: control1=val&0xffff, keeping bits 1-0
+vga_xga	vga_xga:register:0x8144	agrees dosbox-x 3	ok	2582: read_sel=(val>>16)&0x7, bits 2-0
+vga_xga	vga_xga:register:0x8148..0x814A	1	over	4407 names the ALT address only; "packed" is the column header (true around: datasheet:S3-Trio64.raw.txt:4386-4389)
+vga_xga	vga_xga:register:0x8148..0x814A	2	ok	8539: height for rectangles, image transfers, BitBLTs and PatBLTs
+vga_xga	vga_xga:register:0x8148..0x814A	3	ok	8540-8541: rectangle height, value = number of pixels - 1
+vga_xga	vga_xga:register:0x8148..0x814A	4	ok	8159-8161: length of the major axis for lines, width for rectangles
+vga_xga	vga_xga:register:0x8148..0x814A	5	ok	8162-8163: rectangle width / line parameter max, pixels along the major axis - 1
+vga_xga	vga_xga:register:0x8148..0x814A	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 3	ok	2584-2588: MIPcount=val&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 2	ok	2586: xga.MIPcount=val&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 5	ok	2587: MAPcount=(val>>16)&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 5	ok	2589-2591: case 0x814a stores MAPcount=val&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 4	ok	2587: xga.MAPcount=(val>>16)&0x0fff
+vga_xga	vga_xga:register:0x8180	1	ok	9183-9186: streams registers only by MMIO, Primary Stream Control at 8180H
+vga_xga	vga_xga:register:0x8180	2	ok	9193-9201: PSIDF is bits 26-24 and lists RGB-8 and RGB-16 among its values
+vga_xga	vga_xga:register:0x8180	3	ok	9203-9214: PSFC is bits 30-28 and lists 2X stretch among its values
+vga_xga	vga_xga:register:0x8180	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8180	agrees dosbox-x 2	ok	2599-2604: psidf=(val>>24)&7, bits 26-24
+vga_xga	vga_xga:register:0x8180	agrees dosbox-x 3	ok	2602: psfc=(val>>28)&7, bits 30-28
+vga_xga	vga_xga:register:0x8184	1	ok	9223-9224: Color/Chroma Key Control at 8184H
+vga_xga	vga_xga:register:0x8184	2	ok	9230-9232: bits 7-0, 15-8 and 23-16 are the lower bounds of V/Cr, U/Cb and Y
+vga_xga	vga_xga:register:0x8184	3	ok	9233-9241: RGB CC bits 26-24 compare 1 to 8 bits of RGB
+vga_xga	vga_xga:register:0x8184	4	ok	9243-9249: KC bit 28 enables colour/chroma keying for modes other than KRGB-16
+vga_xga	vga_xga:register:0x8184	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8184	agrees dosbox-x 2	ok	2606-2609: b_lb, g_lb, r_lb stores from bits 7-0, 15-8, 23-16
+vga_xga	vga_xga:register:0x8184	agrees dosbox-x 3	ok	2610: ckctl_rgb_cc=(val>>24)&7, bits 26-24
+vga_xga	vga_xga:register:0x8184	agrees dosbox-x 4	ok	2611: ckctl_kc=(val>>28)&1, bit 28
+vga_xga	vga_xga:register:0x8190	1	ok	9253-9254: Secondary Stream Control (MM8190), Read/Write Address S190H
+vga_xga	vga_xga:register:0x8190	2	ok	9260-9262: bits 11-0 DDA horizontal accumulator, signed
+vga_xga	vga_xga:register:0x8190	3	ok	9265-9273: SDIF is bits 26-24, the input data format
+vga_xga	vga_xga:register:0x8190	4	ok	9276-9281: SFC is bits 30-28, the filter characteristics
+vga_xga	vga_xga:register:0x8190	5	over	9263 says "this field" (the DDA accumulator) only; the general sentence needs 9274 and 9282, which repeat it for SDIF and SFC (true around: datasheet:S3-Trio64VPlus.raw.txt:9274,9282)
+vga_xga	vga_xga:register:0x8190	6	ok	2614-2622: dda_haccum, sdif and sfc stored in the case body with no VSYNC deferral
+vga_xga	vga_xga:register:0x8190	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8190	agrees dosbox-x 2	ok	2616-2618: accum=val&0xFFF and sign-extended
+vga_xga	vga_xga:register:0x8190	agrees dosbox-x 3	ok	2619: ssctl_sdif=(val>>24)&7, bits 26-24
+vga_xga	vga_xga:register:0x8190	agrees dosbox-x 4	ok	2620: ssctl_sfc=(val>>28)&7, bits 30-28
+vga_xga	vga_xga:register:0x8194	1	ok	9286-9287: Chroma Key Upper Bound (MM8194)
+vga_xga	vga_xga:register:0x8194	2	ok	9293-9295: bits 7-0, 15-8 and 23-16 are the upper bounds of V/Cr, U/Cb and Y
+vga_xga	vga_xga:register:0x8194	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8194	agrees dosbox-x 2	ok	2623-2629: b_ub, g_ub, r_ub stores from bits 7-0, 15-8, 23-16
+vga_xga	vga_xga:register:0x8198	1	ok	9297-9298: Secondary Stream Stretch/Filter Constants (MM8198)
+vga_xga	vga_xga:register:0x8198	2	ok	9304-9306: bits 10-0 K1, value = window width - 1
+vga_xga	vga_xga:register:0x8198	3	ok	9313-9316: bits 26-16 K2, value = WO-W1, a signed value
+vga_xga	vga_xga:register:0x8198	4	ok	9311 and 9317: both fields take effect only at the next VSYNC
+vga_xga	vga_xga:register:0x8198	5	ok	2647-2650: k1 and k2 stored at once, no VSYNC deferral
+vga_xga	vga_xga:register:0x8198	6	ok	2634-2637: regmask 0xFFF on ViRGE/VX, 0x7FF on earlier cards
+vga_xga	vga_xga:register:0x8198	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 is switch(port), the dispatch of XGA_Write
+vga_xga	vga_xga:register:0x8198	closed dosbox-x:src/hardware/vga_xga.cpp 2631-2637	ok	2631-2637: guard and regmask locals inside case 0x8198
+vga_xga	vga_xga:register:0x8198	agrees dosbox-x 2	agrees-no	2647 stores val&regmask, but regmask is a variable set to 0x7FF at 2634-2637; the 11 bits are not in the cited line
+vga_xga	vga_xga:register:0x8198	agrees dosbox-x 3	agrees-no	2648-2650 shift and sign-extend by regmask, whose 11-bit value is set at 2634-2637; not in the cited lines

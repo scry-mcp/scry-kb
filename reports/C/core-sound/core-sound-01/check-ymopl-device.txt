@@ -1,0 +1,4 @@
+chip:device:ym3812: rows 20, quotes 21, items 291, open 0, owed elsewhere 14, faults 0
+chip:device:ymf262: rows 23, quotes 26, items 278, open 0, owed elsewhere 15, faults 0
+official: official lines 100, owned by an entry 100, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 2, items 569, open 0, faults 0

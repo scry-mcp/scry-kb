@@ -1,0 +1,28 @@
+speaker	ibm-pc:device:speaker	1	ok	PORTS.A:6878 says "0042 RW PIT counter 2, cassette & speaker (XT, AT, PS/2)"; sentence says exactly that.
+speaker	ibm-pc:device:speaker	2	ok	PORTS.A:6892 "0043 RW PIT mode port, control word register for counters 0-2"; sentence matches.
+speaker	ibm-pc:device:speaker	3	ok	PORTS.A:6893-6895 "must be followed immediately by performing the corresponding action to the counter registers (40h-42h), else the system may hang".
+speaker	ibm-pc:device:speaker	4	ok	PORTS.A:6911-6913 "10 counter 2 select", "11 (8253) reserved", "(8254) read back counter"; sentence matches.
+speaker	ibm-pc:device:speaker	5	ok	PORTS.A:6928-6936 lists modes 0-5 exactly as the sentence names them.
+speaker	ibm-pc:device:speaker	6	ok	PORTS.A:7001-7006: "KB controller port B control register", "system control port for compatibility with 8255", "PPI 8255 (XT only)".
+speaker	ibm-pc:device:speaker	7	ok	PORTS.A:7239-7240 "1 speaker data enable", "0 timer 2 gate to speaker enable"; sentence matches.
+speaker	ibm-pc:device:speaker	8	ok	PORTS.A:7247 "5 mirrors timer 2 output condition", 7251 "1 speaker data status", 7252 "0 timer 2 clock gate to speaker status".
+speaker	ibm-pc:device:speaker	9	ok	8254.raw.txt:180-186 "state of the 8254 is undefined. The Mode, count value, and output of all Counters are undefined. Each Counter must be programmed before it can be used."
+speaker	ibm-pc:device:speaker	10	ok	8254.raw.txt:527-535 OUT initially low until count reaches zero then high; "GATE e 1 enables counting", "GATE has no effect on OUT".
+speaker	ibm-pc:device:speaker	11	ok	8254.raw.txt:558-574 retriggerable one-shot, OUT low on the trigger clock for N CLK cycles, "GATE has no effect on OUT".
+speaker	ibm-pc:device:speaker	12	ok	8254.raw.txt:580-595 divide-by-N, OUT low for one CLK pulse when count reaches 1, "If GATE goes low during an output pulse, OUT is set high immediately".
+speaker	ibm-pc:device:speaker	13	ok	8254.raw.txt:610-640 square wave, OUT low for the remainder after half expires, "If GATE goes low while OUT is low, OUT is set high immediately".
+speaker	ibm-pc:device:speaker	14	ok	8254.raw.txt:665-670 odd count loads initial count minus one, decrements by two, one CLK after expiry OUT goes low and the Counter is reloaded.
+speaker	ibm-pc:device:speaker	15	ok	8254.raw.txt:683-689 OUT low for one CLK pulse when the initial count expires, triggered by writing the count, "GATE has no effect on OUT".
+speaker	ibm-pc:device:speaker	16	ok	8254.raw.txt:708-723 triggered by a rising edge of GATE, OUT low for one CLK pulse after expiry, "GATE has no effect on OUT".
+speaker	ibm-pc:device:speaker	17	ok	pcspeaker.cpp:718-726 "// PIT initially in mode 3 at ~903 Hz", pit_mode=3, pit_output_level=1, pit_max from 1320; row 9 leaves the state undefined, so the class is differs.
+speaker	ibm-pc:device:speaker	18	ok	pcspeaker.cpp:411-413 output low on the mode 0 count, 178-189 output high at expiry, 539-553 gate-off switch falls to default doing nothing for mode 0; class differs vs row 10.
+speaker	ibm-pc:device:speaker	19	ok	pcspeaker.cpp:423-428 mode 2 low at start, 213-241 the rate generator loop, 539-553 the gate-off default does nothing for mode 2; class differs vs row 12.
+speaker	ibm-pc:device:speaker	20	ok	pcspeaker.cpp:445-446 pit_new_max=k*cntr and pit_new_half=pit_new_max/2 with no parity branch; differs vs row 14.
+speaker	ibm-pc:device:speaker	21	over	"the gate is not read" is not what the lines show: pcspeaker.cpp:539 reads the gate ("else if (!spkr.pit_clock_gate_enabled)") and mode 4 falls to default (549-551); the lines show the gate has no effect, not that it is unread.
+speaker	ibm-pc:device:speaker	22	ok	pcspeaker.cpp:462-468 default returns before "spkr.pit_mode = mode;" at 468, so mode 5 leaves the previous mode stored; differs vs row 16.
+speaker	ibm-pc:device:speaker	23	ok	keyboard.cpp:727-728 bits 3-0 read back from port_61_data, bit 5 = TIMER_GetOutput2() || (port_61_data&1)==0, so gate clear forces it to 1; differs vs row 8.
+speaker	ibm-pc:device:speaker	24	ok	pcspeaker.cpp:430-439 clamps cntr to spkr.minimum_counter before use; no line of the official region speaks of a minimum count, so extra is right.
+speaker	ibm-pc:device:speaker	agrees dosbox-x 7	ok	keyboard.cpp:740-748 sets gate2 on bit 0 and speaker data on bit 1, pcspeaker.cpp:510-511 stores both; the read-write effect of row 7 is done.
+speaker	ibm-pc:device:speaker	agrees dosbox-x 11	ok	pcspeaker.cpp:301-306 mode stored and output high, 415-421 count armed, 517-526 trigger sets output low and reloads, 202-211 output high at expiry.
+speaker	ibm-pc:device:speaker	agrees dosbox-x 13	ok	pcspeaker.cpp:445-455 half loaded and counting started, 243-261 output toggled at the half, 544-548 low gate forces output high.
+speaker	ibm-pc:device:speaker	agrees dosbox-x 11 nothing	ok	pcspeaker.cpp:541-543 is the whole mode 1 case of the gate-off switch and stores nothing, so the gate level leaves mode 1 alone as row 11 says.

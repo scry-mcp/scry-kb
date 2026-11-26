@@ -1,0 +1,4 @@
+vga_ati:register:0x1CE: rows 4, quotes 8, items 4, open 0, owed elsewhere 0, faults 0
+vga_ati:register:0x1CF: rows 4, quotes 8, items 17, open 0, owed elsewhere 0, faults 0
+vga_ati:register:0xBB: rows 5, quotes 6, items 7, open 0, owed elsewhere 0, faults 0
+TOTAL entries 3, items 28, open 0, faults 0

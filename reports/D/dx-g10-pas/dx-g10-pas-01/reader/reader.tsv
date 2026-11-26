@@ -1,0 +1,287 @@
+dictionary	entry	row	verdict	evidence
+pas	pas:register:0x9A01	1	ok	6087-6091: the later models relocate their I/O so several boards share a PC
+pas	pas:register:0x9A01	2	ok	6092-6104: diagram puts OPL3 FM at 388, MIDI 1788, SCSI 5388, config F388
+pas	pas:register:0x9A01	3	ok	6106: the original used 388h through 38Bh
+pas	pas:register:0x9A01	4	ok	6111-6114: 256 locations, four recommended
+pas	pas:register:0x9A01	5	ok	6116: reset before a new base is accepted
+pas	pas:register:0x9A01	6	ok	6117-6121: two bytes at 9A01h, the ID BCh-BFh then the base >> 2
+pas	pas:register:0x9A01	7	ok	6122-6128: the example writes BCh, then 388h >> 2
+pas	pas:register:0x9A01	8	ok	6129-6130: can be followed for the next three boards
+pas	pas:register:0x9A01	P	ok	977: wr_9a01 installed at 0x9a01 in the non-original init branch (961)
+pas	pas:register:0x9A01	Q	ok	932-938: first write stores the ID, the base only when board_id == 0xbc
+pas	pas:register:0x9A01	R	ok	878-887: case 0x8000 resets, sets base = new_base, reinstalls the ports
+pas	pas:register:0x9A01	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 6105	ok	6105 is the table caption: layout
+pas	pas:register:0x9A01	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 6115	ok	6115 is a page header: layout
+pas	pas:register:0x801	1	ok	925-926 name the interrupt status register
+pas	pas:register:0x801	2	ok	927-931: the ISR reads it for the cause
+pas	pas:register:0x801	3	ok	932-936: clipping set to 1, reset to 0 after use
+pas	pas:register:0x801	4	ok	941-955: D6 reset state, reserved on the newer boards
+pas	pas:register:0x801	5	ok	956-966: D5 left/right in stereo, 0 in mono
+pas	pas:register:0x801	6	ok	967-974: D4 MIDI interrupt active
+pas	pas:register:0x801	7	ok	976-985: D3 buffer count, cleared by writing 0
+pas	pas:register:0x801	8	ok	986-996: D2 rate timer, cleared by writing 0
+pas	pas:register:0x801	9	ok	997-1007: D1 right FM, redefined on the newer boards
+pas	pas:register:0x801	10	wrong	1013 reads "Reset this bit by acknowledging the interrupt"; the sentence makes the acknowledgement the effect of resetting the bit
+pas	pas:register:0x801	11	ok	979-980 and 989-990: writing 0 clears D3 and D2
+pas	pas:register:0x801	A	ok	734 masks 0x20, so D5 always reads 0
+pas	pas:register:0x801	B	over	810 gates the unmute clear on orig, the note states it unconditionally
+pas	pas:register:0x801	C	ok	457 raises, 483 sets or clears the flag, 526 clears 0x08 and 0x20
+pas	pas:register:0x801	D	over	the condition is at 607: midi_stat bits 0x18 (output) or 0x04 (input) with the UART direction, not "the UART has data"; 608 is only the store (true around: dosbox-x:src/hardware/pas.cpp 606-610)
+pas	pas:register:0x801	E	vs	647 clears only 0x10 and 715 all; neither shows what D6 (0x40) reports, so the note shows no departure from row 4
+pas	pas:register:0x801	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 946	ok	946 is a page header: layout
+pas	pas:register:0x801	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 947-948	ok	a pointer to the AudioFilter register: see-also
+pas	pas:register:0x801	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 975	ok	975 is a page header: layout
+pas	pas:register:0x801	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1008	ok	1008 is a page header: layout
+pas	pas:register:0x801	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens the read switch: structure
+pas	pas:register:0x801	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens the write switch: structure
+pas	pas:register:0x2401	1	ok	741: case 0x2401, commented board revision
+pas	pas:register:0x2401	2	ok	741 returns 0x00 with no type condition
+pas	pas:register:0x2401	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens the read switch: structure
+pas	pas:register:0x802	1	ok	1854-1855 name the register
+pas	pas:register:0x802	2	ok	1856-1858: counters, interrupts, mute, reset, filtering
+pas	pas:register:0x802	3	ok	1859-1866: D7 enables the sample buffer count register
+pas	pas:register:0x802	4	ok	1867-1874: D6 enables the sample rate timer register
+pas	pas:register:0x802	5	ok	1875-1885: enabled mixes every source, disabled only the PC speaker
+pas	pas:register:0x802	6	ok	1886-1899: six rates and the 20 Hz low end
+pas	pas:register:0x802	7	ok	1856-1858: set the counter, mute and filter bits
+pas	pas:register:0x802	A	ok	735 returns the stored audiofilt
+pas	pas:register:0x802	B	ok	810-814: orig D5 rise clears, D6/D7 rises reload, the flips cleared
+pas	pas:register:0x802	D	ok	809 and 816-818: sync first, then the filter and channel updates
+pas	pas:register:0x802	C	ok	712: the board reset clears audiofilt
+pas	pas:register:0x802	agrees dosbox-x 7	ok	815 stores val into audiofilt, which is the write
+pas	pas:register:0x802	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1879	ok	1879 is a page header: layout
+pas	pas:register:0x802	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x802	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0xC00	1	ok	1900-1901 name the register
+pas	pas:register:0xC00	2	ok	1902-1904: read from the ADC
+pas	pas:register:0xC00	3	ok	1902-1904: write to the DAC, all eight bits together
+pas	pas:register:0xC00	4	ok	1905-1907: direct mode transfers only
+pas	pas:register:0xC00	A	ok	755 and both switch blocks hold no 0x0c00 case, so every type returns 0xff
+pas	pas:register:0xC00	B	ok	825-827: the shared case stores nothing
+pas	pas:register:0xC00	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 is a case block: structure
+pas	pas:register:0xC00	closed dosbox-x:src/hardware/pas.cpp 825-827	ok	825-827 is a case block: structure
+pas	pas:register:0xC02	1	ok	1909-1910 name the register
+pas	pas:register:0xC02	2	ok	1911-1912: manages PCM and DMA, configures the mixer connections
+pas	pas:register:0xC02	3	ok	1914-1920: D7 enables DMA and precedes the DMA controller
+pas	pas:register:0xC02	4	ok	1925-1927: D6 enables PCM, sample timer first
+pas	pas:register:0xC02	5	ok	1935-1939: D5 stereo with left then right, or mono
+pas	pas:register:0xC02	6	ok	1944-1949: D4 DAC or ADC
+pas	pas:register:0xC02	7	ok	1951-1958: D3 left to left
+pas	pas:register:0xC02	8	ok	1959-1966: D2 right to left
+pas	pas:register:0xC02	9	ok	1968-1975: D1 left to right
+pas	pas:register:0xC02	10	ok	1976-1983: D0 right to right
+pas	pas:register:0xC02	11	over	1911-1913 do not enumerate the five bits; they are the quoted bit lines of rows 3-10 (true around: datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1914-1983)
+pas	pas:register:0xC02	12	ok	1913: a reset clears all bits
+pas	pas:register:0xC02	A	ok	737 returns the stored pcm_ctrl
+pas	pas:register:0xC02	B	over	"D6 starts the PCM machine" rests on PAS_Running (368-370) and the mono/stereo use of D5 on PAS_Tick (471), neither cited (true around: dosbox-x:src/hardware/pas.cpp 368-370, 471)
+pas	pas:register:0xC02	agrees dosbox-x 12	ok	523-528 sets pcm_ctrl = 0, every bit cleared
+pas	pas:register:0xC02	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1934	ok	1934 is a page header: layout
+pas	pas:register:0xC02	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1967	ok	1967 is a page header: layout
+pas	pas:register:0xC02	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0xC02	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x803	1	ok	877-878 name the register
+pas	pas:register:0x803	2	ok	879-880: enables feature interrupts, reports the revision
+pas	pas:register:0x803	3	ok	881-886: D7-D5 read-only revision
+pas	pas:register:0x803	4	ok	887-892: D4 MIDI enable
+pas	pas:register:0x803	5	ok	893-900: D3 sample buffer count enable
+pas	pas:register:0x803	6	ok	902-909: D2 sample rate timer enable
+pas	pas:register:0x803	7	ok	910-917: D1 right FM, redefined on the newer boards
+pas	pas:register:0x803	8	ok	918-923: D0 left FM; the settings table prints D O
+pas	pas:register:0x803	9	ok	887-923: one quote per enable bit
+pas	pas:register:0x803	A	ok	736 returns irq_ena on the original, with 0x20 on the others
+pas	pas:register:0x803	B	ok	715: the board reset clears irq_ena and irq_stat
+pas	pas:register:0x803	agrees dosbox-x 9	ok	819-824 sets irq_ena = val & 0x1f, the five enables
+pas	pas:register:0x803	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 901	ok	901 is a page header: layout
+pas	pas:register:0x803	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x803	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x803	closed dosbox-x:src/hardware/pas.cpp 810	ok	line 810 is held by note B of pas:register:0x802
+pas	pas:register:0x1000	1	ok	1984-1985 name the register
+pas	pas:register:0x1000	2	ok	1986-1989: a sample, then a wait of the programmed period
+pas	pas:register:0x1000	3	ok	1990-1992: all 16 bits written
+pas	pas:register:0x1000	4	ok	1993-1994: stereo loads half the mono interval
+pas	pas:register:0x1000	5	ok	1996-2000: 1,193,180 / rate, 22,050 gives 54
+pas	pas:register:0x1000	6	ok	2001-2004: select at 138Bh, B8Ah gate to 0
+pas	pas:register:0x1000	A	ok	551-567 returns the latch value by the control word read mode
+pas	pas:register:0x1000	B	ok	570 renders the audio before the reload changes
+pas	pas:register:0x1000	C	ok	739 and 839 share one arm passing off & 3 to the timer
+pas	pas:register:0x1000	agrees dosbox-x 3	ok	569-583 builds the 16-bit reload from the written bytes
+pas	pas:register:0x1000	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 1995	ok	1995 is a page header: layout
+pas	pas:register:0x1000	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x1000	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x1000	closed dosbox-x:src/hardware/pas.cpp 591-596	ok	591-596 are held by note A of pas:register:0x1003
+pas	pas:register:0x1001	1	ok	2005-2006 name the register
+pas	pas:register:0x1001	2	ok	2007-2010: 16-bit byte count, halved on a 16-bit channel
+pas	pas:register:0x1001	3	ok	2007-2012: on zero a buffer count interrupt is generated
+pas	pas:register:0x1001	4	ok	2013-2016: select at 138Bh, B8Ah gate to zero
+pas	pas:register:0x1001	A	ok	450-460: one count per DMA transfer (450), gated and fired only with PCM_ENA and INT_PCM (456)
+pas	pas:register:0x1001	B	ok	739 and 839 share one arm passing off & 3
+pas	pas:register:0x1001	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x1001	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x1002	1	ok	2045-2046 name the register
+pas	pas:register:0x1002	2	ok	2047-2050: shadows the PC speaker timer
+pas	pas:register:0x1002	3	ok	2051-2054: eight bits at once, an 8253 in all six modes
+pas	pas:register:0x1002	A	ok	839 passes the value to the counter write; 532-540 return reload for n = 2
+pas	pas:register:0x1002	B	ok	739 and 839 share one arm passing off & 3
+pas	pas:register:0x1002	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x1002	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x1003	1	ok	2055-2056 name the register
+pas	pas:register:0x1003	2	ok	2057-2059: enables, read/write modes, generator modes, binary or BCD
+pas	pas:register:0x1003	3	ok	2060-2068: D7 and D6 select one of the three timers
+pas	pas:register:0x1003	4	ok	2070-2078: D5 and D4 enable 16-bit, least significant byte first; the lines are scrambled
+pas	pas:register:0x1003	5	ok	2079-2087: prose and table give the two modes to opposite timers
+pas	pas:register:0x1003	6	ok	2088-2090: D0 BCD, binary normal
+pas	pas:register:0x1003	7	ok	2057-2059 and 2060-2068: select a timer and set its modes
+pas	pas:register:0x1003	A	ok	585-602: n == 3 returns, val bit 0 is never read, rw and mode stored
+pas	pas:register:0x1003	B	ok	840 passes the control byte to PAS_PITControl
+pas	pas:register:0x1003	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 2069	ok	2069 is a page header: layout
+pas	pas:register:0x1003	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens the write switch: structure
+pas	pas:register:0x1400	1	ok	3478-3479 name the register
+pas	pas:register:0x1400	2	ok	3480-3482: (N+1)/2 ms
+pas	pas:register:0x1400	3	ok	3483-3486: wraps from zero to 255, enabled by D0 of the control register
+pas	pas:register:0x1400	4	ok	3494-3495: optional, for special interrupts
+pas	pas:register:0x1400	5	ok	3488-3493: D7-D0 as a group, FFh 128 ms, 01h 1 ms
+pas	pas:register:0x1400	A	over	859-865 is one arm; "no arm handles 0x1400" needs the whole write switch, and no cited line names an MV101 (true around: dosbox-x:src/hardware/pas.cpp 853-927)
+pas	pas:register:0x1400	B	ok	859-865: stores midi_ctrl, direction from bits 4-2
+pas	pas:register:0x1400	C	over	627 returns ym_ivr; the 7-5 placement is at 655 and 662, and 618 also sets bits 3-1 (true around: dosbox-x:src/hardware/pas.cpp 618, 655-662)
+pas	pas:register:0x1400	D	ok	616-621: ORs 0x0e into the vector, 0x80 into the status
+pas	pas:register:0x1400	E	ok	645-651: ym_ivr = ym_isr = 0
+pas	pas:register:0x1400	F	ok	866-876: the other three arms
+pas	pas:register:0x1400	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 3487	ok	3487 is a page header: layout
+pas	pas:register:0x1400	closed dosbox-x:src/hardware/pas.cpp 626	ok	626 is a switch or branch line: structure
+pas	pas:register:0x1400	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1400	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1401	1	ok	3496-3497 name the register
+pas	pas:register:0x1401	2	ok	3498-3500: read-only, 2 ms steps, reset by the prescale write
+pas	pas:register:0x1401	3	ok	3501-3506: wrap to zero or equal the compare time
+pas	pas:register:0x1401	4	ok	3507-3512: the document sets D7-D0 as a group, FFh 128 ms, 01h 1 ms
+pas	pas:register:0x1401	5	ok	3498-3499: a read gives the current MIDI time
+pas	pas:register:0x1401	A	ok	759 returns midi_ctrl; 628 returns ym_rgr
+pas	pas:register:0x1401	B	ok	641-653: stores ym_rgr, ym_idx from bits 0-3, resets from 0x80 to 0x00
+pas	pas:register:0x1401	C	ok	859-865: stores midi_ctrl, direction from bits 4-2
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 626	ok	626 is a switch or branch line: structure
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 640	ok	640 is a switch or branch line: structure
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 753-756	ok	753-756 is a switch or branch line: structure
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 758	ok	758 is a switch or branch line: structure
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1401	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1402	1	ok	3514-3515 name the register
+pas	pas:register:0x1402	2	ok	3516-3518: FIFOs, bytes in bursts
+pas	pas:register:0x1402	3	ok	3519-3520: a read retrieves from the receiver FIFO
+pas	pas:register:0x1402	4	ok	3519-3526: a write sends to the transmitter FIFO
+pas	pas:register:0x1402	A	ok	626-635 returns ym_isr on the original; 760-769 return 0 unless the 0xAA echo
+pas	pas:register:0x1402	B	ok	866-869 stores and sends in output mode; 673-676 keep the original data at 0x1802
+pas	pas:register:0x1402	C	ok	616-621 and 645-651: status 0x80 set, status and vector cleared
+pas	pas:register:0x1402	closed dosbox-x:src/hardware/pas.cpp 753-756	ok	753-756 is a switch or branch line: structure
+pas	pas:register:0x1402	closed dosbox-x:src/hardware/pas.cpp 758	ok	758 is a switch or branch line: structure
+pas	pas:register:0x1402	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1402	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1403	1	ok	3527-3528 name the register
+pas	pas:register:0x1403	2	ok	3529-3532: echo, FIFO resets and the five interrupt enables
+pas	pas:register:0x1403	3	ok	3534-3541: D7 echo, default 1
+pas	pas:register:0x1403	4	ok	3542-3549: D6 resets the output FIFO pointer
+pas	pas:register:0x1403	5	ok	3550-3557: D5 resets the input FIFO pointer; its table prints D6
+pas	pas:register:0x1403	6	ok	3558-3564: D4 half-empty interrupt
+pas	pas:register:0x1403	7	ok	3566-3572: D3 empty interrupt
+pas	pas:register:0x1403	8	ok	3573-3579: D2 input data available
+pas	pas:register:0x1403	9	ok	3580-3587: D1 compare time
+pas	pas:register:0x1403	10	ok	3588-3594: D0 timestamp on FFh to 00h
+pas	pas:register:0x1403	11	ok	3529-3532: sets the echo, FIFO reset and enable bits
+pas	pas:register:0x1403	A	ok	859-865 on the Plus; 654-659 clears ym_isr on the original
+pas	pas:register:0x1403	B	ok	759 returns midi_ctrl; 625-636 has no 0x1403 case, so 0xff
+pas	pas:register:0x1403	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 3533	ok	3533 is a page header: layout
+pas	pas:register:0x1403	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 3565	ok	3565 is a page header: layout
+pas	pas:register:0x1403	closed dosbox-x:src/hardware/pas.cpp 640	ok	640 is a switch or branch line: structure
+pas	pas:register:0x1403	closed dosbox-x:src/hardware/pas.cpp 753-756	ok	753-756 is a switch or branch line: structure
+pas	pas:register:0x1403	closed dosbox-x:src/hardware/pas.cpp 758	ok	758 is a switch or branch line: structure
+pas	pas:register:0x1403	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1403	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1800	1	ok	3596-3597 name the register
+pas	pas:register:0x1800	2	ok	3598-3603: the frame error, two overruns and five interrupts; clear by 0; errors cannot be disabled
+pas	pas:register:0x1800	3	ok	3604-3609: D7 frame error
+pas	pas:register:0x1800	4	ok	3610-3615: D6 output FIFO overrun
+pas	pas:register:0x1800	5	ok	3616-3621: D5 input FIFO overrun
+pas	pas:register:0x1800	6	ok	3623-3628: D4 half-empty interrupt
+pas	pas:register:0x1800	7	ok	3629-3634: D3 empty interrupt; its table prints D4
+pas	pas:register:0x1800	8	ok	3635-3640: D2 input data available; its table prints D4
+pas	pas:register:0x1800	9	ok	3641-3647: D1 compare time; its table prints D4
+pas	pas:register:0x1800	10	ok	3648-3653: D0 timestamp; its table prints D4
+pas	pas:register:0x1800	11	ok	3600-3601: clear a status bit by writing 0
+pas	pas:register:0x1800	A	ok	870-873 stores and re-evaluates; 606-610 the bits 0x18/0x04 condition; 660-664 and 616-621 the original
+pas	pas:register:0x1800	B	ok	770 returns midi_stat; 630 returns 0xc0 for index 5
+pas	pas:register:0x1800	C	ok	760-768: an input-mode read clears 0x04
+pas	pas:register:0x1800	closed datasheet:PASTECH-DeveloperToolkitReference.raw.txt 3622	ok	3622 is a page header: layout
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 626	ok	626 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 640	ok	640 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 753-756	ok	753-756 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 758	ok	758 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1800	closed dosbox-x:src/hardware/pas.cpp 644	ok	line 644 is held by note B of pas:register:0x1401
+pas	pas:register:0x1801	1	ok	3655-3656 name the register
+pas	pas:register:0x1801	2	ok	3657-3663: the two four-bit counts
+pas	pas:register:0x1801	3	ok	3664-3674: output space, 0 means 0 or 16, write 15 at a time
+pas	pas:register:0x1801	4	ok	3714-3721: received count, 0 means 0 or 16
+pas	pas:register:0x1801	5	ok	3657-3663: the two four-bit counts
+pas	pas:register:0x1801	A	ok	771 returns fifo_stat; 874-876 store it; 629-633 the original register value
+pas	pas:register:0x1801	B	ok	665-672: register 8 holds the timer high byte; 0x80 starts it
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 626	ok	626 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 640	ok	640 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 753-756	ok	753-756 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 758	ok	758 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 853-856	ok	853-856 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 858	ok	858 is a switch or branch line: structure
+pas	pas:register:0x1801	closed dosbox-x:src/hardware/pas.cpp 644	ok	line 644 is held by note B of pas:register:0x1401
+pas	pas:register:0x403	1	ok	789-791: case 0x0403 calls PAS_MV508Write for the PAS 16
+pas	pas:register:0x403	2	ok	789-791: the call is guarded by the PAS 16 type
+pas	pas:register:0x403	3	ok	343-359: bit 7 sets the index, else the masked value into bank 0, 1 or 2
+pas	pas:register:0x403	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens the write switch: structure
+pas	pas:register:0x800	1	ok	733 and 792: the read and write cases of the mixer port
+pas	pas:register:0x800	2	ok	733: audio_mixer on the PAS 16, 0xff otherwise
+pas	pas:register:0x800	3	ok	792-802: PAS 16 stores unless bit 0; others drive the serial mixer
+pas	pas:register:0x800	4	ok	283-293 and 330-339: IDENT, CLOCK, DATA, STROBE, bit 7 an address
+pas	pas:register:0x800	5	ok	694-698: the type decides the loop start; block k = 2 is base + 0x800 for every type
+pas	pas:register:0x800	6	ok	946-953 sets the type at init; 954-959 the original power-up byte
+pas	pas:register:0x800	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x800	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0xC01	1	ok	825: the case is shared with 0x0c00, the second byte of the pair
+pas	pas:register:0xC01	2	ok	825-827: the shared case stores nothing and returns
+pas	pas:register:0xC01	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens the write switch: structure
+pas	pas:register:0x4000	1	ok	742: case 0x4000, the field timeout_count
+pas	pas:register:0x4000	2	ok	742 returns timeout_count
+pas	pas:register:0x4000	3	ok	842 stores val unchanged
+pas	pas:register:0x4000	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x4000	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x4001	1	ok	743: case 0x4001, the field timeout_status
+pas	pas:register:0x4001	2	ok	743 returns timeout_status
+pas	pas:register:0x4001	3	ok	843 stores val & 0x7f
+pas	pas:register:0x4001	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x4001	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0x7C01	1	ok	744: case 0x7c01, the field enhancedscsi
+pas	pas:register:0x7C01	2	ok	744 returns enhancedscsi & ~0x01
+pas	pas:register:0x7C01	3	ok	844 stores val unchanged
+pas	pas:register:0x7C01	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0x7C01	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0xBC00	1	ok	745: case 0xbc00, the field waitstates
+pas	pas:register:0xBC00	2	ok	745 returns waitstates
+pas	pas:register:0xBC00	3	ok	845 stores val unchanged
+pas	pas:register:0xBC00	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0xBC00	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0xBC02	1	ok	746: case 0xbc02, the field prescale_div
+pas	pas:register:0xBC02	2	ok	746 returns prescale_div
+pas	pas:register:0xBC02	3	ok	846-850: sync, store the divider, update the channel
+pas	pas:register:0xBC02	4	ok	372-376: 1008000 or 441000 divided by the divider, gated by sys_conf[0] bit 1
+pas	pas:register:0xBC02	5	ok	711: the board reset sets prescale_div = 0
+pas	pas:register:0xBC02	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens a switch: structure
+pas	pas:register:0xBC02	closed dosbox-x:src/hardware/pas.cpp 788	ok	788 opens a switch: structure
+pas	pas:register:0xEC03	1	ok	747-748: the operation mode comment and the two return values
+pas	pas:register:0xEC03	2	ok	748: 0x0f on the PAS 16, 0x07 otherwise
+pas	pas:register:0xEC03	3	ok	694-698 and 946-953: the type is set at init and used by the install loop
+pas	pas:register:0xEC03	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens the read switch: structure
+pas	pas:register:0xFC00	1	ok	749: case 0xfc00, commented board model
+pas	pas:register:0xFC00	2	ok	749: 0x0c on the PAS 16, 0x01 otherwise
+pas	pas:register:0xFC00	3	ok	694-698 and 946-953: the type is set at init and used by the install loop
+pas	pas:register:0xFC00	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens the read switch: structure
+pas	pas:register:0xFC03	1	ok	750: the master mode comment and the two return values
+pas	pas:register:0xFC03	2	ok	750: 0x31 on the PAS 16, 0x11 otherwise
+pas	pas:register:0xFC03	3	ok	694-698 and 946-953: the type is set at init and used by the install loop
+pas	pas:register:0xFC03	closed dosbox-x:src/hardware/pas.cpp 732	ok	732 opens the read switch: structure

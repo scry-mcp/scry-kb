@@ -1,0 +1,15 @@
+SLICE: mame-e2-sound-07, dictionary `k054539` (Konami 054539 PCM registers), emulator source only. The dictionary is at `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-e2-sound/pkg/knowledge_rows/k054539.json`; the slice's files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-e2-sound/mame-e2-sound-07/`.
+
+WRITTEN: 17 entries, all listed ids: `k054539:register:0x00..0x02:write` … `0x22F:write`, one per listed key. 43 rows, all notes of MAME (`vs: extra`: 18 `is`, 18 `write`, 2 `when`, 2 `read`, `bit 5`, `bits 2-3`, `bit 7`), 85 quotes, 28 closures. Three listed keys (`0x003`, `0x004`, `0x005`) are spelled with a redundant leading zero; the rows tool's canonical key is `0x03`, `0x04`, `0x05`, so `merged.tsv` records each listed key against the entry that holds it, and `slice_complete` now says `all entries written`.
+
+NOT WRITTEN: none.
+
+CHECK: `k054539` rc=0 with `--partial` and rc=0 without it — `TOTAL entries 17, items 127, open 0, faults 0`. One audit run (read-only, sonnet) produced four findings, all of one kind: a sentence naming a purpose or effect its quotes did not carry ("keeps the last sample", "for the reverb send", "analog input's", "a level in the pan table"). I read each against the source; all four stood, and I fixed each by quoting the lines that carry the missing part, which is why the check is green afterwards.
+
+DOCUMENTS: none found and none added. MAME's header cites no document, only "Amuse"; konami.com and konami.co.jp hold no chip page; bitsavers answered 403 and has no Konami folder; archive.org holds game manuals and a System 16 chip list, no datasheet; a datasheetarchive search returned emulator trees. The five results are in the dictionary's `searched`; the dictionary is `source: emulator`. No NEEDS-OCR: nothing to OCR. `candidates.md`'s line pointers all hold against the source.
+
+OLD ENTRY WRONG: no old dictionary exists for this chip, and the local model's candidate table disagreed with nothing.
+
+QUESTIONS: two rules I believe wrong, neither of which blocks a written row now. First, `slice_complete` matches a listed single key by exact text while the rows tool canonicalises keys (`0x003` becomes `0x03`), so a correctly written entry is reported missing and the only way to satisfy it is a `merged.tsv` line, which the mandate describes for a range covering several keys rather than for a spelling. Second, `unseen` is documented for "a debugger's own listing"; I used it on `init_chip`'s clearing of the bank and the data pointer, lines no register can reach, because the only other way to close them was a region over `init_chip` that would have owed rows for the whole chip start.
+
+CALLEES: five decisions added, none changed. `mame:keyon` and `mame:keyoff` are `writes` (their bodies store 0x22c), `mame:m_apan_cb` and `mame:m_timer_handler` are `engine` (board callbacks), `mame:regupdate` is `none:accessor`. The header's `engine` list gained `from_hz`, `adjust`, `m_apan_cb` and `m_timer_handler`.

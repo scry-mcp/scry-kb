@@ -1,0 +1,163 @@
+upd1990a-device	chip:device:upd1990a	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	5	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	6	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	7	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	8	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	9	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	10	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	11	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	12	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	13	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	14	over	'3-bit command mode' is not in lines 331-332 (true around: datasheet:uPD4990A.raw.txt:330-332, 'Commands input from C0, C1, and C2 pins')
+upd1990a-device	chip:device:upd1990a	15	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	16	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	17	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	18	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	19a	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	19	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	20	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	21	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	22	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	23	ok	sentence matches its quoted datasheet line(s)
+upd1990a-device	chip:device:upd1990a	25	ok	sentence matches the cited mame lines
+upd1990a-device	chip:device:upd1990a	26	ok	sentence matches the cited mame lines
+upd1990a-device	chip:device:upd1990a	27	vs	sentence is right, class is not: official line 480 ('In the test mode, data is output to the DATA OUT pin regardless of OUT ENBL') speaks of DATA OUT in test mode, so this is differs/agrees on row 19, not extra
+upd1990a-device	chip:device:upd1990a	24	ok	sentence matches the cited mame lines
+upd1990a-device	chip:device:upd1990a	agrees mame 21	agrees-no	upd1990a.cpp 159-165 show only the carry loop of test_tick; the 8192 Hz rate of the second counter is set at 353-354 (div 4.0 for TYPE_4990A, from_hz(clock()/div)), not cited
+upd1990a-device	chip:device:upd1990a	agrees mame 11	ok	closure holds: cited lines do what the row says
+upd1990a-device	chip:device:upd1990a	agrees mame 19	ok	closure holds: cited lines do what the row says
+upd1990a-device	chip:device:upd1990a	agrees mame 17	ok	closure holds: cited lines do what the row says
+upd1990a-device	chip:device:upd1990a	agrees mame 22	ok	closure holds: cited lines do what the row says
+upd1990a-device	chip:device:upd1990a	unfollowed mame 7	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-device	chip:device:upd1990a	unfollowed mame 9	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-device	chip:device:upd1990a	unfollowed mame 23	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a	upd1990a:register:0x00	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x00	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x00	3	ok	sentence matches the cited mame lines
+upd1990a	upd1990a:register:0x00	4	ok	sentence matches the cited mame lines
+upd1990a	upd1990a:register:0x01	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x01	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x01	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x01	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x01	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x01	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x01	agrees mame 4	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x02	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x02	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x02	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x02	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x02	5	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x02	6	over	lines 194-195 and 365 show the rising-edge test and the m_stb store but no latch of a command (latch is at 198-204, true around: upd1990a.cpp:197-204); also arguably vs, official line 274 speaks of latching with STB
+upd1990a	upd1990a:register:0x02	7	ok	sentence matches the cited mame lines
+upd1990a	upd1990a:register:0x02	8	ok	sentence matches the cited mame lines
+upd1990a	upd1990a:register:0x02	9	ok	sentence matches the cited mame lines
+upd1990a	upd1990a:register:0x02	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x02	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x02	agrees mame 4	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x03	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x03	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x03	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x03	6	over	line 453 says 'In this mode'; 'serial command transfer mode' is the referent from lines 447-449 (true around: datasheet:uPD4990A.raw.txt:447-453)
+upd1990a	upd1990a:register:0x03	7	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x03	4	over	lines 380-381 show only the rising-edge test; 'shifts' is not in the cited lines and happens only when m_c == MODE_SHIFT (true around: upd1990a.cpp:385-404); also arguably vs, official line 314 speaks of CLK as the shift clock
+upd1990a	upd1990a:register:0x03	5	vs	sentence is right, class is not: official line 320 (data_out_r row 2, same dictionary) says DATA OUT is the data output of the shift register, which is the subject of this extra
+upd1990a	upd1990a:register:0x03	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x03	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x03	agrees mame 6	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x04	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x04	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x04	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x05	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x05	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x05	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x05	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x06	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x06	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x06	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x07	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x07	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x07	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a	upd1990a:register:0x08	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x08	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x08	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a	upd1990a:register:0x09	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x09	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a	upd1990a:register:0x09	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x00	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x00	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x00	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x00	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x00	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x01	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x01	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x01	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x01	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x01	5	over	line 491 is a table row (REGISTER SHIFT ... 32 Hz) and does not say 'In test mode' (true around: datasheet:uPD4990A.raw.txt:479-491, test-mode section and table intro 488-489)
+upd1990a-commands	upd1990a:command:0x01	6	over	line 491 does not say 'In test mode' (true around: datasheet:uPD4990A.raw.txt:479-491)
+upd1990a-commands	upd1990a:command:0x01	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x01	unfollowed mame 5	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x02	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	5	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	6	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	7	over	lines 396-397 give only the codes [0,0,0] [0,0,1] [0,1,1] and their serial forms; the names Register Hold, Register Shift, Time Read come from lines 376, 383, 401 (true around: datasheet:uPD4990A.raw.txt:376,383,401)
+upd1990a-commands	upd1990a:command:0x02	8	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	9	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	11	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x02	10	over	lines 261-269 call set_time with m_time_counter[5] but show no 3-bit condition; 'even with the 3-bit command' rests on max_shift at 257 (true around: upd1990a.cpp:257-269)
+upd1990a-commands	upd1990a:command:0x02	unfollowed mame 5	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x02	agrees mame 4	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x02	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x02	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x02	unfollowed mame 6	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x02	agrees mame 11	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x03	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x03	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x03	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x03	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x03	5	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x03	7	over	line 493 is a table row (TIME READ ... 32 Hz) and does not say 'In test mode' (true around: datasheet:uPD4990A.raw.txt:479-493)
+upd1990a-commands	upd1990a:command:0x03	8	over	line 493 does not say 'In test mode' (true around: datasheet:uPD4990A.raw.txt:479-493)
+upd1990a-commands	upd1990a:command:0x03	6	ok	sentence matches the cited mame lines
+upd1990a-commands	upd1990a:command:0x03	agrees mame 2	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x03	agrees mame 3	ok	closure holds: cited lines do what the row says
+upd1990a-commands	upd1990a:command:0x03	unfollowed mame 7	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x04	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x04	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x04	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x04	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x04	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x04	unfollowed mame 3	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x05	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x05	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x05	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x05	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x05	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x05	unfollowed mame 3	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x06	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x06	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x06	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x06	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x06	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x06	unfollowed mame 3	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x07	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x07	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x07	3	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x07	4	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x07	5	ok	sentence matches the cited mame lines
+upd1990a-commands	upd1990a:command:0x07	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x07	unfollowed mame 4	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x08	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x08	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x08	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x09	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x09	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x09	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone
+upd1990a-commands	upd1990a:command:0x0A	1	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x0A	2	ok	sentence matches its quoted datasheet line(s)
+upd1990a-commands	upd1990a:command:0x0A	unfollowed mame 2	ok	closure holds: cited call goes through the engine and no cited line shows the behaviour alone

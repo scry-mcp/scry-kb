@@ -1,0 +1,349 @@
+int2f	ibm-pc:call:0x2F/0x15/0x0F	1	ok	cited rbil61:INTERRUP.K 6122 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	2	ok	cited rbil61:INTERRUP.K 6124 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	3	ok	cited rbil61:INTERRUP.K 6125-6127 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	4	ok	cited rbil61:INTERRUP.K 6128 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	5	ok	cited rbil61:INTERRUP.K 6129 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	6	ok	cited rbil61:INTERRUP.K 6130 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	7	ok	cited rbil61:INTERRUP.K 6131 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	8	ok	cited rbil61:INTERRUP.K 6131-6132 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	9	ok	cited rbil61:INTERRUP.K 6133 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	10	ok	cited rbil61:INTERRUP.K 6133-6134 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	11	ok	cited rbil61:INTERRUP.K 6140-6145 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	12	ok	cited rbil61:INTERRUP.K 6146-6149 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	13	ok	cited rbil61:INTERRUP.K 6150-6153 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	14	ok	cited rbil61:INTERRUP.K 6154-6159 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	15	ok	cited rbil61:INTERRUP.K 6160-6162 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	16	ok	cited rbil61:INTERRUP.K 6167-6168 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	17	ok	cited rbil61:INTERRUP.K 6169 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	18	ok	cited rbil61:INTERRUP.K 6170 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	19	ok	cited rbil61:INTERRUP.K 6171-6172 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	20	ok	cited rbil61:INTERRUP.K 6173-6175 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	21	ok	cited rbil61:INTERRUP.K 6176 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	22	ok	cited rbil61:INTERRUP.K 6177 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	23	ok	cited rbil61:INTERRUP.K 6178 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	24	ok	cited rbil61:INTERRUP.K 6179-6180 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	30	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1488; dosbox-x:src/dos/dos_mscdex.cpp 1563 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	25	over	line 915 stores 00 08 at 05h; that 0x0800 is the block size and not a block count is not in the quote (true around: src/dos/dos_mscdex.cpp:939 'dirSize -= 2048;')
+int2f	ibm-pc:call:0x2F/0x15/0x0F	26	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 911; dosbox-x:src/dos/dos_mscdex.cpp 924-925 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	27	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 908-926 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	28	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 842 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1565; rbil61:INTERRUP.K 6124 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1565; rbil61:INTERRUP.K 6125-6127 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1565; rbil61:INTERRUP.K 6129 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 8	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1566; rbil61:INTERRUP.K 6131-6132 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 7	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1567; rbil61:INTERRUP.K 6131 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 9	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1487; rbil61:INTERRUP.K 6133 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 10	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 930; dosbox-x:src/dos/dos_mscdex.cpp 1566; rbil61:INTERRUP.K 6133-6134 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 11	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 928; rbil61:INTERRUP.K 6140-6145 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 12	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 928; rbil61:INTERRUP.K 6146-6149 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 13	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 928; rbil61:INTERRUP.K 6150-6153 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 14	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 928; rbil61:INTERRUP.K 6154-6159 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 15	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 928; rbil61:INTERRUP.K 6160-6162 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 16	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 913-914; rbil61:INTERRUP.K 6167-6168 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 19	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 917-919; rbil61:INTERRUP.K 6171-6172 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 20	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 920-922; rbil61:INTERRUP.K 6173-6175 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 21	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 923; rbil61:INTERRUP.K 6176 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 18	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 925; dosbox-x:src/dos/dos_mscdex.cpp 916-925; rbil61:INTERRUP.K 6170 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x0F	agrees dosbox-x 22	agrees-no	924 copies only min(readBuf[0x20],38) name bytes into writeBuf[0x18] (911 leaves writeBuf unset), so no NUL and no zero-fill: the 38-byte field is not the ASCIZ name row 22 promises; the missing fill would sit beside 924
+int2f	ibm-pc:call:0x2F/0x15/0x10	1	ok	cited rbil61:INTERRUP.K 6183 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	2	ok	cited rbil61:INTERRUP.K 6185 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	3	ok	cited rbil61:INTERRUP.K 6186 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	4	ok	cited rbil61:INTERRUP.K 6187-6189 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	5	ok	cited rbil61:INTERRUP.K 6190-6192 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	6	ok	cited rbil61:INTERRUP.K 6193-6194 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	7	ok	cited rbil61:INTERRUP.K 6195-6196 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	8	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1488; dosbox-x:src/dos/dos_mscdex.cpp 1570 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	9	over	1035-1036 make the status DONE only when dinfo.lastResult was true (zeroed at src/dos/dos_mscdex.cpp:359, set true at 1050), so 'still reported done' holds from the second request on, not for the first
+int2f	ibm-pc:call:0x2F/0x15/0x10	10	over	1020-1021 show only the guard; that every valid request is sent and no nesting is counted is the body at src/dos/dos_mscdex.cpp:1023-1027, not in the quote (true around: src/dos/dos_mscdex.cpp:1023-1027)
+int2f	ibm-pc:call:0x2F/0x15/0x10	11	over	0x0F is not in the quote: 1572 stores DOSERR_INVALID_DRIVE (true around: include/dos_inc.h:461 '#define DOSERR_INVALID_DRIVE 15')
+int2f	ibm-pc:call:0x2F/0x15/0x10	12	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 554-563; dosbox-x:src/dos/dos_mscdex.cpp 1025-1026 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1571; rbil61:INTERRUP.K 6185 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1485; rbil61:INTERRUP.K 6186 say exactly this
+int2f	ibm-pc:call:0x2F/0x15/0x10	agrees dosbox-x 6	ok	cited dosbox-x:src/dos/dos_mscdex.cpp 1023; rbil61:INTERRUP.K 6193-6194 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	1	ok	cited rbil61:INTERRUP.N 3290 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	2	ok	cited rbil61:INTERRUP.N 3292 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	3	ok	cited rbil61:INTERRUP.N 3293-3296 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	4	ok	cited rbil61:INTERRUP.N 3297 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	5	ok	cited rbil61:INTERRUP.N 3298-3299 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	6	ok	cited rbil61:INTERRUP.N 3300-3301 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	7	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x00	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	1	ok	cited rbil61:INTERRUP.N 3330 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	2	ok	cited rbil61:INTERRUP.N 3332 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	3	ok	cited rbil61:INTERRUP.N 3333-3335 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	4	ok	cited rbil61:INTERRUP.N 3336 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	5	ok	cited rbil61:INTERRUP.N 3337 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	6	ok	cited rbil61:INTERRUP.N 3338-3339 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x01	11	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	1	ok	cited rbil61:INTERRUP.N 3343; rbil61:INTERRUP.N 3347 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	2	ok	cited rbil61:INTERRUP.N 3345 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	3	ok	cited rbil61:INTERRUP.N 3346-3347 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	4	ok	cited rbil61:INTERRUP.N 3348-3349 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	5	ok	cited rbil61:INTERRUP.N 3350 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	6	ok	cited rbil61:INTERRUP.N 3351 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x02	11	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	1	ok	cited rbil61:INTERRUP.N 3354 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	2	ok	cited rbil61:INTERRUP.N 3356-3357 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	3	ok	cited rbil61:INTERRUP.N 3358 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	4	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x03	6	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	1	ok	cited rbil61:INTERRUP.N 3362; rbil61:INTERRUP.N 3364 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	2	ok	cited rbil61:INTERRUP.N 3364 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	3	ok	cited rbil61:INTERRUP.N 3365 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	4	ok	cited rbil61:INTERRUP.N 3366-3368 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x04	7	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	1	ok	cited rbil61:INTERRUP.N 3371; rbil61:INTERRUP.N 3373 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	2	ok	cited rbil61:INTERRUP.N 3373 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	3	ok	cited rbil61:INTERRUP.N 3374 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	4	ok	cited rbil61:INTERRUP.N 3375-3377 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x05	7	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	1	ok	cited rbil61:INTERRUP.N 3380; rbil61:INTERRUP.N 3384 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	2	ok	cited rbil61:INTERRUP.N 3382 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	3	ok	cited rbil61:INTERRUP.N 3383-3386 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	4	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x06	6	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	1	ok	cited rbil61:INTERRUP.N 3390; rbil61:INTERRUP.N 3393 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	2	ok	cited rbil61:INTERRUP.N 3392 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	3	ok	cited rbil61:INTERRUP.N 3393 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	4	ok	cited rbil61:INTERRUP.N 3394-3396 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	5	ok	cited rbil61:INTERRUP.N 3397 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	6	ok	cited rbil61:INTERRUP.N 3398-3399 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	7	ok	cited rbil61:INTERRUP.N 3400-3401 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x07	13	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	1	ok	cited rbil61:INTERRUP.N 3406 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	2	ok	cited rbil61:INTERRUP.N 3408 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	3	ok	cited rbil61:INTERRUP.N 3409 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	4	ok	cited rbil61:INTERRUP.N 3410-3412 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	5	ok	cited rbil61:INTERRUP.N 3413 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	6	ok	cited rbil61:INTERRUP.N 3414 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	7	ok	cited rbil61:INTERRUP.N 3415 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	8	ok	cited rbil61:INTERRUP.N 3416-3417 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x08	13	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	1	ok	cited rbil61:INTERRUP.N 3422 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	2	ok	cited rbil61:INTERRUP.N 3424 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	3	ok	cited rbil61:INTERRUP.N 3425 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	4	ok	cited rbil61:INTERRUP.N 3426-3427 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	5	ok	cited rbil61:INTERRUP.N 3428-3430 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	6	ok	cited rbil61:INTERRUP.N 3431 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	7	ok	cited rbil61:INTERRUP.N 3432-3433 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x09	13	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	1	ok	cited rbil61:INTERRUP.N 3438 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	2	ok	cited rbil61:INTERRUP.N 3440 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	3	ok	cited rbil61:INTERRUP.N 3441-3444 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	4	ok	cited rbil61:INTERRUP.N 3445 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	5	ok	cited rbil61:INTERRUP.N 3446 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	6	ok	cited rbil61:INTERRUP.N 3447-3448 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0A	11	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	1	ok	cited rbil61:INTERRUP.N 3452; rbil61:INTERRUP.N 3455 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	2	ok	cited rbil61:INTERRUP.N 3454 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	3	ok	cited rbil61:INTERRUP.N 3455 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	4	ok	cited rbil61:INTERRUP.N 3456-3459 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	5	ok	cited rbil61:INTERRUP.N 3460 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0B	9	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	1	ok	cited rbil61:INTERRUP.N 3464; rbil61:INTERRUP.N 3467 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	2	ok	cited rbil61:INTERRUP.N 3466 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	3	ok	cited rbil61:INTERRUP.N 3467 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	4	ok	cited rbil61:INTERRUP.N 3468-3470 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	5	ok	cited rbil61:INTERRUP.N 3471 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	6	ok	cited rbil61:INTERRUP.N 3472 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	7	ok	cited rbil61:INTERRUP.N 3473-3474 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0C	12	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	1	ok	cited rbil61:INTERRUP.N 3478 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	2	ok	cited rbil61:INTERRUP.N 3480 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	3	ok	cited rbil61:INTERRUP.N 3481-3484 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	4	ok	cited rbil61:INTERRUP.N 3485 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	5	ok	cited rbil61:INTERRUP.N 3486 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	6	ok	cited rbil61:INTERRUP.N 3487-3488 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0D	11	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	1	ok	cited rbil61:INTERRUP.N 3492; rbil61:INTERRUP.N 3495 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	2	ok	cited rbil61:INTERRUP.N 3494 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	3	ok	cited rbil61:INTERRUP.N 3495 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	4	ok	cited rbil61:INTERRUP.N 3496-3500 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	5	ok	cited rbil61:INTERRUP.N 3501 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	6	ok	cited rbil61:INTERRUP.N 3502-3503 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	7	ok	cited rbil61:INTERRUP.N 3506-3509 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0E	13	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	1	ok	cited rbil61:INTERRUP.N 3511; rbil61:INTERRUP.N 3514 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	2	ok	cited rbil61:INTERRUP.N 3513 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	3	ok	cited rbil61:INTERRUP.N 3514 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	4	ok	cited rbil61:INTERRUP.N 3515-3519 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	5	ok	cited rbil61:INTERRUP.N 3520 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	6	ok	cited rbil61:INTERRUP.N 3521-3522 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	7	ok	cited rbil61:INTERRUP.N 3523-3524 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	8	ok	cited rbil61:INTERRUP.N 3527-3530 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	13	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	14	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x00/0x0F	15	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	1	ok	cited rbil61:INTERRUP.N 3532 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	2	ok	cited rbil61:INTERRUP.N 3534 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	3	ok	cited rbil61:INTERRUP.N 3535-3537 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	4	ok	cited rbil61:INTERRUP.N 3538-3541 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	5	ok	cited rbil61:INTERRUP.N 3542-3543 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	6	ok	cited rbil61:INTERRUP.N 3544 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x00	11	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	1	ok	cited rbil61:INTERRUP.N 3548 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	2	ok	cited rbil61:INTERRUP.N 3550 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	3	ok	cited rbil61:INTERRUP.N 3551-3553 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	4	ok	cited rbil61:INTERRUP.N 3554 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	5	ok	cited rbil61:INTERRUP.N 3555-3556 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x01	10	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	1	ok	cited rbil61:INTERRUP.N 3560 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	2	ok	cited rbil61:INTERRUP.N 3562 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	3	ok	cited rbil61:INTERRUP.N 3563 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	4	ok	cited rbil61:INTERRUP.N 3564-3565 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	5	ok	cited rbil61:INTERRUP.N 3566-3568 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	6	ok	cited rbil61:INTERRUP.N 3569 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	7	ok	cited rbil61:INTERRUP.N 3570-3571 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	8	ok	cited rbil61:INTERRUP.N 3572-3574 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	13	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	14	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	15	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x01/0x02	16	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	1	ok	cited rbil61:INTERRUP.N 3578 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	2	ok	cited rbil61:INTERRUP.N 3580 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	3	ok	cited rbil61:INTERRUP.N 3581-3582 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	4	ok	cited rbil61:INTERRUP.N 3583 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x00	8	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	1	ok	cited rbil61:INTERRUP.N 3586 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	2	ok	cited rbil61:INTERRUP.N 3588 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	3	ok	cited rbil61:INTERRUP.N 3589 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	4	ok	cited rbil61:INTERRUP.N 3590 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	5	ok	cited rbil61:INTERRUP.N 3591-3592 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x01	9	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	1	ok	cited rbil61:INTERRUP.N 3595 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	2	ok	cited rbil61:INTERRUP.N 3597 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	3	ok	cited rbil61:INTERRUP.N 3598-3601 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	4	ok	cited rbil61:INTERRUP.N 3602 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	5	ok	cited rbil61:INTERRUP.N 3603-3604 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x02	8	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	1	ok	cited rbil61:INTERRUP.N 3608 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	2	ok	cited rbil61:INTERRUP.N 3610 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	3	ok	cited rbil61:INTERRUP.N 3611 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	4	ok	cited rbil61:INTERRUP.N 3612-3614 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	5	ok	cited rbil61:INTERRUP.N 3615-3616 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	6	ok	cited rbil61:INTERRUP.N 3617 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	7	ok	cited rbil61:INTERRUP.N 3618-3619 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	8	ok	cited rbil61:INTERRUP.N 3620-3621 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	9	ok	cited rbil61:INTERRUP.N 3622-3623 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	10	ok	cited rbil61:INTERRUP.N 3624-3625 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	11	ok	cited rbil61:INTERRUP.N 3629-3633 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	12	ok	cited rbil61:INTERRUP.N 3634-3635 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	13	ok	cited rbil61:INTERRUP.N 3637-3643 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	14	ok	cited rbil61:INTERRUP.N 3644-3646 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	15	ok	cited rbil61:INTERRUP.N 3647-3649 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	16	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	17	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	18	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	19	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	20	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	21	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	22	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	23	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	24	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	25	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x03	26	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	1	ok	cited rbil61:INTERRUP.N 3651 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	2	ok	cited rbil61:INTERRUP.N 3653 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	3	ok	cited rbil61:INTERRUP.N 3654-3655 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	4	ok	cited rbil61:INTERRUP.N 3656 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	5	ok	cited rbil61:INTERRUP.N 3657 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	8	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x04	9	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	1	ok	cited rbil61:INTERRUP.N 3662 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	2	ok	cited rbil61:INTERRUP.N 3664 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	3	ok	cited rbil61:INTERRUP.N 3665 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	4	ok	cited rbil61:INTERRUP.N 3666-3668 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	5	ok	cited rbil61:INTERRUP.N 3669 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	6	ok	cited rbil61:INTERRUP.N 3670-3671 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	7	ok	cited rbil61:INTERRUP.N 3672 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	8	ok	cited rbil61:INTERRUP.N 3673-3674 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	9	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	10	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	11	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	12	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	13	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x05	14	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	1	ok	cited rbil61:INTERRUP.N 3679 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	2	ok	cited rbil61:INTERRUP.N 3681 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	3	ok	cited rbil61:INTERRUP.N 3682-3685 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	4	ok	cited rbil61:INTERRUP.N 3686 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	5	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	6	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	7	ok	cited dosbox-x:src/cpu/callback.cpp 197-200 say exactly this
+int31	ibm-pc:call:0x31/0x02/0x10	8	ok	cited dosbox-x:src/ints/bios.cpp 10151-10154 say exactly this

@@ -1,0 +1,802 @@
+Chapter
+i,
+iv
+TABLE OF CONTENTS
+Outline of Functions and Features.........--...s--cccscseessesrecereneeest seascestenerauaseentcrsteenenseataaes
+1.1 Outline of Fumctions.................0..--ssseesesssssssnsnereeessssseeennacennsisussseerrrvsnsssararssanaaqenenee
+1.3 Summary of the Pnncipies of FM-type Sound Generation ..........seeersen rrenees
+Construction and Features .........csccccccessssseaseesasesesennnerstosceasnsananenesceananeaanes scanasneseetnannaeer®
+Db Block Diagram ..0......cccccsseeceeeneeceseeecesenenteeererssseeeesanen ceminsrargee sareestay aiieguies irises
+DUD Reise oo. ..cccccccccceeessanesncceesereree sreeccnrnrcsasanneeressratetssasuesnsnacenancasevararcccataeans
+DLS FM Operaiok oo. ccsccccse ects nteennenennernsecestenesesneenennersonect sitanttasaapsusnseaeoned
+2.1.4 Envelope Generator ........:ccceseeerceseenecsssenneerrerecsstensenananeaneesessnongesconessnaaneaes
+DUS Naise Gemerator.....ccccccccccscsseeesssssesnsnneererercece ce ctaeneareerrsIn teceesnebnsasasesneenerereee
+25.6 Low Frequency OSC... ssscsseserercseesensnnacennaansrrreecectetstecsnnanrescicessennenagans
+ZF FRO acc pscovsensnrsre—ascssnrcansssisies eidinsin ta Ga nnisadtagaecbetud yaudivare istadecsiepelaininvams
+DAB MCmUMUTALON..000 0. eee ee ne ence cananenreneececesanannnnanenersescseceeeatasasaaanas semanas
+be
+221 Pim Fumetions........cce en ceesscerecssennnreerssesseennees
+Device Specifications .......cceccs-ssseseeseseneecersesacecnsnersannsarsectenensiansiersssscoscectsnasanamrronmictanaaaans
+3.1 Maximum Ratings ...-............--- puadnacbata daa elateseedh dh paaninae aaa aaah dpaig bocasearaasi
+3.2 Electrical Characteristics... .-.-..-cscceecee--o-ecesesescee ne teneneecssaaamnneg avnnesscosanaaanananennantes
+Verterfacing ....-....cseseseessrereseseecseneneenes «(gan an dbsesansesnsnecetetieusaseneksnenssislessuscesuessoseans=—tessncesacsas1. OUTLINE OF FUNCTIONS AND FEATURES
+1.1 Outiine of Functions
+The YM2151 is an FM-type sound generator equipped with an 8 bit bus line and capable
+of producing superb audio quality via a microprocessor program. When this IC is used in tandem
+with the specially-developed YM3012 D/A converter, you can obtain 8-note, left-right/2-channel
+audio signals,
+In addition, this unit is equipped with noise, vibrato, an amplitude modulation circuit, a
+sound effects circuit, and timer.
+The package is a 24-pin dual in-line package.
+1.2 Features
+@ Generate up to 8 notes.
+e Generate noise.
+@ Timbre can be altered temporally.
+@ High harmonic can be de-harmonized from the base frequency.
+® De-hgrmonize between octaves.
+® Interval settings of up to 1.6 cents.
+e Add vibrato and amplitude modulation.
+© Generate a variety of sound effects by extreme de- harmonization of the high harmonic from
+the base frequency and massive vibrato and amplitude modulation.
+1.3. Summary of the Principles of FM-type Sound Generation
+FM-type sound can be expressed via a basic configuration like that depicted in Figure 1.1.
+If this were to be expressed formally, it would look like this:
+Fig. 1.1
+(NC+DCwtE(t) = A(t)*sin[(Ne+ De)*wt + B(t)*sin(Nm + Dm)*wr]
+A(t) : Volume envelope
+A(t) : Timbre envelope
+Nx : 1/2 of the basic pitch or multiple value
+Dx : 1/2 of the basic pitch (1.6 cents) harmonic valuc
+For example, when Bit) = 0, you get a sine wave of (Ne + Dc) times with respect to the
+basic pitch. In this case, ifwe assume values for Nc and Dc like those given above, we will obtain
+a 1/2 the basic pitch or a sinc wave of multiple value. As long as the value for De is not 0, the
+output will indicate a pitch sine wave slightly offset from 1/2 the basic pitch or multiple value.
+When B(t) is greater than 0, the output will not be a sine wave but 2 wave form including a
+high harmonic component, because B(t) * sin (Nm + Dm) © wtis added onto the (Nc + De)
+* wt phase information. It therefore follows that a vanety of wave forms including a high
+harmonic component can be obtained by selecting different values for B(t) and (Nm~+ Dm).
+Also, the timbre can be altered and output by temporal adjustment of B(t).
+Actual output patterns when altering the value of B(t) and (Nm + Dm) and adding H onto
+the previous pattern are indicated in Fig. 1.2~1.9.
+Fig. 1.2 Fig. 1.3
+(Ne+ De)(Nm + Dm)= 1, Bit) =0 (Ne + De) /(Nm + Dm) = 1, Bit) =0.5
+Fig. 1.4 Fig. 1.5
+(Ne+ De)/(Nm+ Dm)= 1, B(t)=1.0 (Ne+ Dc) {Nm + Dm) = 1, B(t}=1.5
+SN WYFig. 1.6 Fig. 1.7
+(Nc + De)/(Nm+ Dm)=1, B(t)=2.0 (Nc + De)/(Nm+ Dm) =0.5, 8(1) =0.5
+Fig. 1.8 Fig. 1.9
+(Ne + De)/(Nm + Dm) =0.5, B(t)= 1.0 (Ne + De)/(Nm + Dm)=0.5, Bit)= 1.5
+Wu OW The YM2151 is equipped to handle 7 different kinds of comtinatory connection methods,
+with two circuits composed of this basic structure assigned to a single note, which can be arranged
+serially or in parallel, or made to act as only a sine- wave sound source. In addition, with the
+unit set up as in Figure 1.10, with inclusion of a circuit that takes one’s own output signal and
+returns it to oneself, virtually any type of wave form can be obtained via proper adjustment.
+Fig. 1.10
+(Nc + DedetAn exumpie of the wave form in this case is depicted in Figure 1.11]
+Fig. 1.11
+Example output of a-point waveform.2. CONSTRUCTION AND FEATURES
+2.1 Block Diagram
+The block diagram is as depicted in Figure 2.1.
+As explained in the previous section, the YM2151 uses two FM modulation circuits for a single note. These are time division circuits, with sine table read four times. Since it is possible to produce up to 8 sound sources overall, the circuit has been constructed so as to operate on a 32-slot time division basis. Figure 2.2 shows the relation between the sound channel number and the slot number. The following is an explanation of the functions of each of the components, along with the content of the data these components handle,
+2.1.1 REG: Register
+e B: WRITE BUSY FLAG (READ MODE)
+The bit in the diagram below is shown being written in. From the time the write command is received until the write is completed, a period of om 68 bits is required, During this time the flag reads “I”. When continuing data and writing in, it is Necessary to confirm that this flag reads “0” before writing in the next datum.
+OLX EXT Td
+© CT: CONTROL OUTPUT
+Bits Ds and D> correspond to oulput terminals CT) and CT2 and compnise the External control output port. At initial clear (IC terminal = “O"), the CT: and CT: terminals read “0” level.
+® KON: KEY ON
+As shown in the figure below, when entering a key on (off) which corresponds to 2 3-bit channel number and a 4-bit slot. the sound source begins (ends). Whiting in “|” for the level at SN turns the key on, while writing in “O™ turns the key off. For the channel number please refer to the channel number in Figure 2.2. The SN bits Ds, Du, Ds, and Ds correspond to Mi, Ci, Mz and Cr
+UX[Dei Ds[D4[D3/D2|Di]Do
+SN CH No2.1.2 PG: Phase Generator
+The phase information needed to fix the carmier frequency and modulator frequency is
+generated here by KC, KF, MUL. DTI, DT2, PMS data from the REG. Also, the production
+of vibrato effects by data from the LFO and sound effects due to frequency modulation, etc.
+is carried out at the PG.
+@e KC: KEY CODE (OCT, NOTE)
+The key code uses a datum per note, and a datum is composed of 7 bits as depicted in
+the figure below. The first 3 bits express the octave (8 octaves), and the last 4 bits express
+the note. The relation between octaves and notes on the one hand and intervals on the other
+is depicted in Figure 2.4. A sound frequency of 440.0 Hz can be obtained by setting the
+device clock frequency at 3.579545 MHz and entenng frequency data KC:(OCT =4,
+NOTE= 10), KF=0, MUL=1, DT1=0, DT2=0, PMS=0.
+P<[De]DsDe/DaiD2/Di]y
+OCT NOTE
+e KF: KEY FRACTION
+The key fraction uses a datum per note, and a datum is composed of 6 bits as depicted
+in the figure below. With these 6 bits of data you can fix the phase information by dividing
+the note interval (100 cents) into 1.6-cent segments (see Figure 2.4).
+ID 1D+/D2(D«:D3[D2! XTX
+KEY FRACTION
+afta
+e MUL: PHASE MULTIPLY
+Four data set one note, comprised of 4 bits as indicated in the figure below. With this
+function you can multiply the KC- and KF-input phase information, as shown in Figure
+a
+PX [De{Ds|D-| Ds{Da]DiDa
+foe poe yo
+DTi MUL
+@ DTI: DETUNE (1)
+Four data set one note, comprised of 3 bits as indicated in the figure above. With this
+function you can detune the phase information from the frequency vis-a-vis the KC- and
+KF-input phase information, as shown in Figure 2.6. Also. the phase information from this
+DT1 undergoes scaling via the key code.e DT2: DETUNE (2)
+Four data set one note, comprised of 2 bits as indicated in the figure below, With this
+function you can carry out gross detuning of the phase information from the frequency
+vis-a-vis the KC- and KF-input phase information, as shown in Figure 2.7. This is effective
+when generating sound effects.
+pod] T|ti
+i
+DT2
+e PMS: PHASE MODULATION SENSITIVITY
+One datum used to set a note, comprised of 3 bits as indicated in the figure below. You
+can obtain vibrato and trembling sounds from the LFO (low frequency oscillator) signals
+that express band width in 8 bits by adding them to the KC and KF. As indicated in Figure
+2.8, this sensitivity can be controlled at R different levels. The value indicated here obtains
+when the LFO output is at its maximum value.
+MpipipDDd ||
+ed
+PMS
+2.1.3 OP: FM Operator
+Picks up the phase information from the PG and reads out the sine table, The read-out signal
+is multiplied by the envelope information from the EG. At end of OP circuit, connection switch
+is activated, or you can control the volume of feedback the phase information as necessary.
+Here, the FM-modulated signal is transmitted te ACC.
+e CON: CONNECTION
+One datum used to set a note, comprised of 3 bits as indicated in the figure below, With
+this CON, you can construct a distinct 8-note OP circuit configuration that will allow you
+to produce all 8 notes with vanous tumbre.
+Figure 2.9 shows this circuit construction.
+TT [ps{b-}0s]p:[01jD9 a
+FL CON = (Fa)
+e FL: SELF FEEDBACK LEVEL
+One datum used to set a note, comprised of 3 bits as indicated in the figure above. The
+FL level can be controlled for all notes as shown in Figure 2.10.2.1.4 EG: Envelope Generator
+The EG output is multiplied by the signal appearing after the OP reads out the sine table,
+imparting timbre and volume alterations. When the key on ts entered at the EG, the EG changes
+in the manner indicated in the following figure.
+aaa oe When the attenuation volume is cx-
+7 pressed as a logarithm, the attack changes
+| exponentially and the decay changes in a
+0 : straight linc.
+aiicouabpod DIL
+volume The movement from TA te TDI, as
+MAX i. well as from TD] to TD2, is carried out
+TA TR when the attenuation volume is 0 dB, as
+well as at the first decay level (DIL).
+e AR: ATTACK RATE
+Four data used to set a note, comprised of 5 bits as indicated in the fizure below. When
+key on is entered at the EG, the attenuation volume diminishes, and after the attack time
+(TA) the attenuation volume approaches 0 dB. The attack time can be set by means of the
+AR as in Figure 2.11. Also, the AR is scaled by the key code, so refer to Figure 2.!2.
+|X p«/ps|Dz01|e
+AR
+e DIR: FIRST DECAY RATE
+Four data used to set a note, comprised of 5 bits as indicated in the figure below. When
+the attenuation volume is 0 dB, the EG automatically moves to first decay, obtaining first
+decay level, This first decay me (TD!) can be set by means of the D)R as in Figure 2.11,
+Also, DIR 1s scaled by the key code, so refer t Figure 2.12.
+L_XD<D«|Ds| 21D:bg
+DIR
+e D2R: SECOND DECAY RATE
+Four data used to set a note, with a datum comprised of 5 bits as indicated in the figure
+below, When the first decay level has been passed, the EG automatically moves to second
+decay and remains in this state until key off. This second decay time (TD2) can be set by
+means of the D2R as in Figure 2.11. Also, D2R is scaled by the key code, so refer to Figure
+2.12.
+|| [XJp«ds[p:|DilDe
+a
+D2Re RR: RELEASE RATE
+Four data used to set a note, with a datum comprised of 4 bits as indicated in the figure
+below. With key off the EG begins release and attenuation advances toward the maximum
+attenuation volume (96 dB). The release time (TR) can be set by means of the TR as in
+Figure 2.11. Also, RR ts scaled by the key code, s refer to Figure 2.12. Note that because
+the RR contains one less bit than either DIR or D2R, resolution will be poor.
+TTT TLJop:[p.ins
+—
+RR
+e KS: KEY SCALING
+Four data used to set a note, with a datum comprised of 2 bits as indicated in the figure
+below. The KS scales the AR, DIR, D2R, and RR rates according to the key code, and this
+scaling can be controlled wa four different levels as indicated in Figure 2.12.
+pos] {tt i
+ee
+KS
+The attack, first decay, second decay, and release limes are set by cach rate after it bas
+heen scitied.
+e DIL: FIRST DECAY LEVEL
+Four data used to set 4 note. with a datum comprised of 4 bits as indicated in the figure
+below. When EG passes this level it automatically moves from first decay to second decay.
+With a 3 dB resolution, each bit werghted as indicated in Figure 2.13.
+e TL: TOTAL LEVEL
+Four data used to set a note, with a dstum campnsed of 7 bits as indicated in the figure
+below. The EG calculates the total level (expressed a5 attenuation volume| operated by the
+EG with respect to cach time and outputs this figure to the OP, controlling the timbre
+(modulation) as well as the volume Minimum resolution is 0.75 dB, with the bits weighted
+as indicated in Figure 2.14.
+| Del21D«|D3/D2/Di Doe AMS: AMPLITUDE MODULATION SENSITIVITY
+One datum used to sct a note, comprised of 2 bits as indicated in the figure below. The
+EG can carry out amplitude modulation using (8-bit) LFA data from the LFO. Maximum
+amplitude modulation can be set as indicated in Figure 2.15.
+Ci keer) Bx
+—+— ——~ ANS —_—__
+PMS AMS EN DIR
+You can decide whether or not to modulate a particular slot by using the AMS-EN switch
+when carring out amplitude modulation. AMS data ts set for every channel.
+21.5 NOISE: Noise Generator
+When the NOISE control is on ENABLE, the 32nd slot is changed to the noise siot. The
+noise OS is controled by the NOISE GENERATOR clock externally and can be changed. Also.
+the envelope uses the 32nd slot for the envelope function, but at this point transformations are
+not logarithmic: the attack undergoes exponential change and the decay undergoes straight-line
+change.
+e NE; NOISE ENABLE
+NE is available if the (D>) bit is set at “1”, making the 32nd bit slot the noise slot.
+Dyas pyp:|Dq
+~ —————
+NE NFRQ
+e NFRQ: NOISE FREQUENCY
+The relation between NFERQ and noise frequency 1s
+om (KHz)
+s = = 3579.545K 2151 added clockf
+f sorse (KHz) 32(NFRQ) om =3579.545K Hz (YM ock frequency)
+and can be changed throughout a range of from approximately 3.5 kHz to 111.9 kHz.
+At this point the noise period value is
+| el
+-|
+T nome (SEC) =T wows (HZ)
+and can range from approximately 37.5 sec to 1.17 sec.
+2.1.6 LFO: Low Frequency osc
+The LFO, which can contro! oscillation waves over 4 wide spectrum (from approximately
+53 MHz to 0.008 Hz), selects one wave form from among several available, providing sound
+source frequency modulation and amplitude modulation.
+At this point, the output level car be controlled with the signals used for the frequency
+modulation and amplitude modulation.e LFRQ: LOW FREQUENCY
+With the following 8 bits the oscillation frequency can be set as indicated in Figure 2.16.
+SUGECNCRCRCECHCE »
+LFRQ
+e W: WAVE FORM
+With the following 2 bits 4 different types of frequency (PM) and amplitude (AM) mo-
+dulauion can be output.
+TT Pix: [p9
+w
+tw) (PM)
+1AM)
+.
+<b ele
+jo! iF
+jp AS iIKAZ
+e PMD/AMD: PHASE MODULATION DEPTH/AMPLITUDE MODULATION DEPTH
+Each datum is composed of 7 bits, with the data assigned to the first bit distinguishing
+hetween PMD and AMD. The PMD and AMD control the frequency modulation/amplitude
+modulation signal output level to a resolution of 1/128. As you may have guessed from the
+previous section on wave forms. the PMD-controlled item ts the 2's complement and the
+AMD-controlled item is binary.
+a-~m?
+to
+po-]o»]>-[p[o=|Dps
+| PMD of AMD
+F
+|e TEST* (LFO RESET)
+The LFO output wave form is reset by entering “1” or “O” int the bits depicted in the
+diagram below from among the test signals when turning on the unit. The process will restart
+from the left edge of the previous wave form, providing synchronization once the vanous
+modulations are activated
+¢ NOTE: Thisisa TEST-use signal; entering level “1” data in a place other than the designated
+bit will cause the device to into the test mode.
+[pipsips[D.[ds|p2| 0:04 Se
+\_stFo RESET
+2.1.7 Timer
+The Timer actually consists of two different timers: & pre-set 10-bit Timer A and a pre-set
+8-bit Timer B. Both timers can be started and stopped. When there is an overflow, these timers
+function to insert a flag into the data bus. Also. for Timer A there is a key-on function that
+is activated when there is an overflow, At this point it is necessary stop the interrupt, and there
+is a control for this as well.
+e CLKAI/CLKA2
+As indicated in the following diagram, these are composed of 2 words of 10 bits. With
+these, Timer A generates an overflow at the indicated period.
+D-]o«[D:[D-[D)[D4[D. [pa
+—_
+CLKAI
+SEXED }a
+——
+CLKA?
+CLA]
+SB B
+NA
+64*(1024-NA)
+ou (KHz)
+S ow =3579.545KHz (YM2151 added clock frequency)
+Ta (ms) =e CLKB
+Composed of 8 bits as indicated in the following diagram. With these, Timer B generates
+an overflow at the indicated period.
+p-[p4|:[>dp[p=1os1D4
+SS
+CLKB
+1024*(256-CLKB)
+ou (KHz)
+9M =3579.S4S5KHz (YM2151 added clock frequency)
+Ts (ms)=
+e LOAD
+The start/stop action of timers A and Bis controlled with the 2 bits depicted in the following
+figure. Entering “1” starts the timers, while entering “0” stops them.
+Pet Tt lpg ——
+LOAD
+|LL, Timer A start
+— Timer B start
+e F RESET
+These 2 bits reset the flag register contents indicating that the timers mentioned previously
+have generated an overflow (“1" resets).
+CTjedpt Ti
+———~
+FfRESET
+|L. Timer A fag register reset
+Timer B flag register reset
+e IRQEN
+These 2 bits enable you to inhibit the flag regster indicating that the Timers mentioned
+previously have gencrated an overflow.
+Tx Telos | —_—
+IRQ INH
+|L Timer A IRQ EN
+Timer B IRQ ENe CSM
+Entering “1” in this slot enables you to enter a key-on in all sound source slots when
+Timer A generates an overflow.
+p> | ttth
+CSM
+& Timer A
+Key-on can be given to ali slots of the sound generator.
+e IST: (READ MODE)
+The 2 bits to be discussed below indicate the status of the flag register. When the [RQ
+pin terminal reads “0”, one of the 2 flag registers will indicate that the overflow from ether
+Timer A or Timer B and that the level status reads calaa
+TTxxD<bo by —
+IST
+|L Timer A FLAG
+Timer B FLAG
+2.1.8 ACC: Accumulator
+This functional unit takes the L/R contro! signa! from the register. mputs the musical signa!
+date into cither the L sequence or the R sequence, or into both the L and R sequences simul-
+taneously, and accumulates it. The accumulated L/R sequence signals are then alternately output
+to the serial in mantissa 10- bit (including the sine bit) and index 3-bit offset binary format from
+the LSB. (Refer to Figure 2.17.)
+e LR: LEFT CHANNEL ENABLE RIGHT CHANNEL ENABLE
+This is the control signal for used to divide the 2-bit signal from the OP between the Left
+and Right sequences or input it ¢ the simultaneous dual accumulator, as indicated in the
+followmg figure.
+ppd TT 1tt |
+ange
+RL
+RIGHT CH. ENABLE
+LEFT CH. ENABLE1 Block Diagram
+5
+Fig.
+HN OUWAN TE dick McQ OSM
+aH wia om
+Civiats)
+on na ain 4SION ANAIN
+om ww w ne = 7
+oa §3 A on ida Ae OOM
+INDO) wn ud 4M
+Hil
+WI
+ua
+4WWYS
+(NAD
+ONTAEL
+10
+TWLNOO WHO
+IW ax
+BAWE L
+awd Owd)
+O41
+ob
+THUS HHS
+ce tie!
+O00 WU Oo og 0on0oqoCg
+tadieee
+sorNe[ days se7
+cuHNe[i23ese7e]i 25 e567 8]
+When the NOISE control isset ut ENABLE,
+this slot changes t become the nowe slot
+Fig. 23 a) Fig. 2.3 b)
+Address Map (1), WRITE MODE Address Map (2); WRITE MODE
+HEX MSB LSB HEX MS5B LSB
+Refer to
+Fig. 23 b)
+Fig. 2.3 c) Address Map (3); READ MODE
+HEX LSB
+xx |p| | it|Fig. 24 KEY CODE, KEY FRACTION
+Fig 2.5 PHASE MULTIPLY
+wo-mipn [ole ]«]s[8]8[> folnalaelas
+Fig. 2.6 DETUNE(!) DT1=(D:-Ds), OCT =(De-Ds), NOTE =(D:-D:)
+DTl-O GTiel OTle2 oOfiey |OTi=o DTi@l DTi=2 oTt«3
+oct nore |o-cemt D-FRED. tue
+9 © 10.000] 0.000 |5.025 110.038 |0.000 [0,900 |0.053 |0.107
+° 1 |0.co0] 0.000| 4.228! 8.443 |0,000 |0.000 |0.053 |0. 107
+© 2 |0.000] 0.000] 3.559) 7.1210 |0.000 |0,000 |0.053 |0.107
+° 3 |0.000] 0.000] 2.993! 5.980 | 0.000 |0.000 |0.053 |0.107
+i © |0.000 |2.515] 5.028] 5.025 |0.000 |0.083 |0.107 |0,107
+t t |0.000] 2.415] 4.228] a.238 |0.000 |o.ess |0.107 |0.260
+' 2 |0.000| 1.778] 3.555] 5.330 |0.000 |0.053 |0.107 |0.160
+t 3 |0.000} 1.496] 2.990| 4.483 |0.000 |0.053 |0.107 |0.180
+2 © |o.000] 1.288] 2.585| 5.025 | 0.000 |0.053 |0. 107 |0.213
+2 1 |0.000] 1.057] 3.270] 4.225 |0.000 |0.053 |0.160 |o. 223
+2 2 |0.000] 0.989 |2.657 |3.585 |0.000 |0.083 |0.160 |9-223
+2 3 |0.000] 0.760] 2.242] 3.735 |0.000 |0.053 |o.1460 |0,287
+3 © |o.oo0} 1.258] 2.518] 3.143 |0.000 |0.107 |0.213 |0.247
+3 i 0.000 | 1.057] 2.214) 3.170 0,000 |9.107 |0.213 |0,329
+3 2 |0.000] 0.999] 1.778] 2.487 | 0.000 |0.107 |0.213 |0.320
+3 3 |0.000] 0.748] 1.689] 2.415 |0.000] 0.107 |0.267 |0.373
+‘ 0 |0.000 |0.429] 1.572 |2.515 |0.000 |0.107 |0,267 |0,427
+‘ 1 |0.000! o.793| 3.388 |2.124 |0.000 |0.180 |0.329 |0.427
+4 2 |0.000 |0.447 |1.334] 2.001 |0.000 |0.180 |0.220 |0. 480
+‘ xs |o.000] 0.581 |1.208] 1.65% |0.000 |0.180 |0.373 |0.533
+s 0 |0.000 |0.6297 |1.258] 1.729 |0.000 |0.213 |0.427 |0. sa?
+5 1 |0.000 |0.529] 1.057 |1.586 |0.000 |0.213 |0.477 |0.640
+5 2 |0,009 |0.445] 1.001 |1.445 |0.000 |0.213 |0.480 |0.493
+5 3 |0.000] 0.487] 0.935 |1.308 |0.000] 0.257 |0.533 |0. 747
+& © |0.000 |0.393] 0,845 |1.258 |0.000 |0.247 |0.587 |0.853
+6 t |0.000 |0.397 |0.793 |1.123 |0.000 |9.320 |0.240 |0.907
+6 2 |0.000 |0.334 |0.723 |1.058 |0.000 |0.320 | 0.493 |1.013
+re 3 |0.000 |0.327 |0.654 |0.935 |0.000 |0.373 |0.747 |1.087
+? © }|0.000| 0.315] 0.629 |0.885 |0.000 |0.427 |o.83 |3.173
+? t |0.000] 9. 26¢] 0,582 |9.685 |0.000] 0.427 |0.907 |1.177
+7 2 |0.000 |0.280 |0.528 | 0,885 |0.000 |0,480 |1.013 |1.173
+? 3 0.000 | 9.234 | 0.447 |0.855 0,000 |0.533 | t.0a7 | 1.873Fig. 2.7? DETUNE(2)
+Fig. 2.8 PHASE MODULATION SENSITIVITY
+eae (se
+sep maxtea |e |23|2 | sm|20|210]seo]em
+Fig 2.9 CONNECTION = (FS)
+CON <2
+COUN =!
+cON<:
+coN=3
+CON =4
+Fig. 2.10 SELF FEED BACK LEVEL
+Tacwpolelts2|:l«[siol7|
+eve _borritealeacea =| LaeFig 2.11 ATTACK, DECAY TIME
+* In Figure 2.12, the 6 bits of the RATE after they have undergone key scaling are divided
+in two parts and are thus expressed as the first 4 bits and the last 2bits.
+The “(10% ~90%)” and “(90%~10%)” tables express the amount of time it takes for the
+level to reach 90% from 10% and from 90% to 10%.
+® The “(96 dB~O dB)” and “(0 dB~96 dB)” tables express the amount of time it takes for
+the level to reach 100% from 0% and from 100% to 0%.
+* NOTE: _ These tables assume $n = 3.6 MHz.
+ooo EG ATTA TIME oe woe CG DELAY Tine =ee wow ES ATTACK TIME m+ one £5 SETAT TIME ooo
+Sate oSEC (105-807) PATE SED (POT-1OL) mare 66GREL 19RCE-OS8) QaTE SEC 1068-T5ER)
+wa 0.0 is 3 1. iz 3 0.0 iaz *.73
+32 27 132 1.7 isz os} i372 “73
+at 0.7? int 3a ist Ce» | is: 6.77
+mo 0.2? i150 1% i3¢ 9.37 se *,73
+wast ¢.u4 ac 1-3 ies 0.i4 is 7.
+rd 6.27 uaz 1.41 wr 0.73 ma? av
+mt 0.47 4 3-18 ar 0.7 “5 10,7
+a0 79 180 3.72 ite 1.12 we 13.43
+133 °.4r 33 zu W323 1.72 133 1.08
+3? 9.73 133 3.63 133 t.<2 132 13,
+st oe? 3 is 43u 1.71 LS ey u.33
+30 1.09 iu¢ 3.44 se 2.43 ise 23-98
+za 4.23 27 m2 ws 3.32 123 30.73
+33 1.4 ‘> | ii? 7M“ y 73-s8
+zt 1.73 at 4.70 i>ie| 3.41 3 43.03
+ize 3.49 i20 10.58 1290 3.0 ize sta
+ut 3s us 3.41 us 4.43 is? s1.%0
+ue 2-9 m2 14,33 u2 3.17 uu? 1.73
+tt ey WH Waa wi ¢.73 ue £2,390
+ie 4.57 ino rites | ue 7.7 0 107.63
+43 - wt 4.0 a3 |a Le J 375.00
+iT 3.81 2 zu 19? 3 19 3 4.3
+wt 7. ho | 24.82 wt 3% ‘ 172.9
+' a7 we aR wo 413.37 ‘ 733.33
+woe ss ev.7e 1 17. 745.00
+tt. 2 3.01 7? Te 247.00
+11.9 1 “v.83 a! Mu. saa. at
+13,48 ?e 27.04 ta 34.25 4T0.31
+it. e2 "9,4? ay 33.60 o=2.01
+33,28 s: 118.03 sz a1.43 374.01
+2.7 1 179.2. e; ev.) ot3.e1
+mw" eo 1?4.08 go on 241.0)
+79 73 hs ae] r3 71.09% 34,02
+45.05 72 Biz. at 72 st. 1143.02
+3.9 ?r 778.33 | vt.a7 4377.82
+at.%7 7°® MBLs To 10.9 1772.83
+9) e: py. a) <3. 1*28.03
+11.3 #7 404.21 2? taa,i2 ™*s.04
+111.% a: SS7.08 et iv?.se 3753.14
+13.73 ee #2 ao) =«6-4E.17 444.05
+137.4 33 793.79 33 ™m™.,77 JT7s, 0
+aw 33 28.4) 37 $32.23 *S72.07
+ma. St sote.er | 7.08 3310.49
+i7v.@ se «iste se 4.33 eetait
+s1¥.98 3 ins s> wse rar2.12
+373,09 42] 1o.e 42 ont. 46 us 18
+«47,93 it T8.72 «1 797.33 18037.07
+337.09 40 «#37. eo La774, 71
+ar¥.26 33 6383.18 33 1933.08 ps7Tea.ce
+748,28 32 #37 32 153.7 ess.78
+a73.24 3s «238.49 zs 6396.71 Tme45. 748
+iitt.37 3? 3575. Io «173.57 37332. 45
+a2?.38 23 oS 33 wa. a1+es. 49
+14ez, 7a 22 «rez? 2: sS7.0 SIasT
+1791.32 71 @2%0 zi oye. 1053.28
+7239.12 20 snten.a2 zo 34.7? s5104.09
+2339.07 3 wre 13 «uli a2976.98
+285.33 a2 s4es4.53 12 ss.70 Fy473.44
+3322.83 tt $?s2s.79 's asm maie7.77
+“ao 1 wrrez.3 19 0«=F73.5 i irveres)
+tine(wate OS mein os iemere pneinity
+ter trite o2 wrratit Ss 2 twiettr ist quite
+Infinite OL perimitr ©) tetas tariurte
+ler iurry o° uetity © 0° twinirr In’ intt¥Fig. 2.12 KEY SCALING
+(*) RATEs that have undergone key scaling have doubled the input rate (R) and added the
+values listed mm the table below (Rxs).
+(*#*) AR, DIR, and D2R use the values entered in the register for input rate (R). However, for
+RR a calculation of double the values entered in the register plus | has been used for the
+input rate (R).
+RATE =2*R + Rxs When calculation results yield a value greater than 63,
+assume al] RATEs = 63.
+R: Input rates
+Rxs: The values listed in the following table, found by using the KEY CODE and KS.
+However, the KEY CODE used here refers to the KC’ of the last 2 detached bits of a
+note, as indicated in the following diagram.
+Mf)
+Kc"
+les KS KS KS ———
+Sie Xp.0, oe.oS)
+i}o 0 o 4 aoe. cece eel Lk O74: oe oct Note
+aie © 1 3 Figure 2.13 Bits and weighting of the First
+Al| ea DECAY LEVEL
+e}a t 3 6
+7}o0 1 3 7
+s}i 2 4 @
+9/1 2 4
+wo]1 2 $
+2 ie oe eee
+: : : 4 * The decay Jevel value of 48
+1 et. Fe dB will be added if D> through
+iw}ioy 7 15 apt “i a ae Ds are ALL “!"=45 dB.
+Le eee Oe Te
+- 2 : 4 s Figure 2.14 Bits and weighting of TOTAL
+wlio s w LEVEL
+uiz 2 woM Th
+Bie 5 i m2 c *
+al? su» p.[o,[.[>[o1] 0.
+w]3 6 2 3 rirsteaeee a | ca oe 613 |islors
+7)3 6 2
+= : : + ra Figure 218 AMPLITUDE MODULATION
+uf]? oF i 3
+|AMS| AMMOD(MAX) |
+¢
+23.90625 dB
+47.8125 dB
+35415 43Fig 2.16 LOW FREQ. OSC
+cara fete. tate fhER. mara FPED. CATA FeED.
+oan im! HET) Os (ET) Og! (Min) Ue
+rr soz. Fir? PF 3.79 7 868.0087 FF G.012F
+ft 31.2008 Mm 3.2004 Tk 8. 0.0m
+fa av 4arer ce 8 s.oTs7 70 «D. 194 2 .08t
+Fe O47. PPR = 2.%TO 7c 1m x= e007
+e 46,0887 = 7.e=3 7? 0.1m @ 0.0013
+fa 48,3708 =m L9T mm” 681TH ~~ «0108
+ee 47. e713 wr «7.8a70 7e Oteer 7 «60.0104
+re 40. 9848 = «63.53 1s 6.5800 ™~ 60.0100
+‘? «63Y.3s78 FP 7. 7 6.1534 0 OO. ee
+fe 37.9509 & 1.449 ye @.1487 3% 69,0097
+3 3.aet Ss 7.7403 7S «60,1400 3 0.c0e8
+re 34.1572 * 3.55% te) 696.5353 4 1.CcoH7
+7 nw BS 2.00 > «600. 83a? = 860.ccr"
+#2 30.7733 a 1.7 TT? O.100 33 (OLcers
+ft 2.cree ai sot.3135 7) 6O.aEs 38 O00 78
+7? «27.3000 we t. oe? mH @.1n07 2 0.0087
+= 6.4043 Ld i ¥- 05 7 2.0065
+tf 3.207 a =t,.e00? 4€ =9,.1000 = O.Wwes
+mp 34,7473 —s t.4ee ab) OO. oS? ™m d.d0ce0
+Tw 23.0% <= 16.4935 <x 6.0933 = o.com
+71.0438 = 6}, 6407 se 89,0%DO 7 6,0Ct8
+tT! §22.1877 -~ i.™ee - 0.0087 A OL
+ee 31,S558 avy st.3333 a?) 00, ca 7 oO.coE
+t# 30.4873 +.701 « 0. Ca00 7 «66.0683
+t? «em ay) ot. Ziae oF O.0%a7 2 ¢,oMe
+ts 18.7733 a 1.15733 4 ¢,¢6733 Ze =O.
+3 17.9 sS $,52% 63 «6. C?00 TZ Ome
+C4 17,0sae a 5.0008 4 (0. Gaa7 «@ 698.0547
+t} 14.3552 ay 64.01% 4 0.ce3) 230 O. ahen
+> 18.52k? 42 (0. Fwot ey «4%,6499 s2 2.9058
+ti 14.9063 At 0, P0488 41 (4.0ge7 od i|
+& tt.ame ~ 6c) - 46,0553 20 (OLbST
+Ow i%.3s8c ww o.te ~~ ¢.0sI7 w 0.0552
+Se i2.B01S %’ G.e0o; = 0 s€ 0.0931
+se ib.srer 7 O.7734 3b O44, 4D 2 OLD
+<< 11.1 = «feu = 0,0aa7 1 «640,007%
+oo 4h. 32t "” o.TTO 3s «(6.08 1.) §«69,0078
+4 41.084 * 6.0704 “ «.c4t3 ‘A 66,0007
+o (0. ee?F 7) «Cee? 7 «6.45? 1F 9.0078
+2 10.2412 ve «(0.0401 ” 7.0400 18 =. 0025
+ov OF.Gnee 7? «=6O.etre st 606.0m ty) 0.0074
+ee Pe bed % 06.S@a? Se 600. 03a? 16 869.0025
+33 «6.%10 TS 9.5801 Ss «cm 13 5.007?
+= 868.545 4 «69,5554 “4 © 66.0503 14 §=6©6,0031
+st «66.4078 2 380.5007 S30 (0.6337 13 )0=«- 9.0030
+c «67... 72) «(0.4808 33) (4,0kD iz «66,00)9
+si} 3342 1 «= ate | (C.cmt 1) | (0. 0018
+so 8.B74 7 869.4387 so 8¢.¢2e7 10 )=—6. tor?
+wr 0.84 = 0,413 - 6,008 wr .mIB
+x +.“ <= 90,4000 <= 0.0% = oO.
+co oa are = 0,im? a5) 66«g.oged 0 8 9,netd
+cc 63.974 = owns < ¢.900 <c o.mis
+ce 3.7407 oe 0.300 4B 68.0533 oe o.m.te
+cA «S.9453 eA 9.3447 a 8S.0717 Mm 06,0014
+ce? 3.3507 ew <3o.3554 «¢ 60.0708 ~~ 06.015
+ce S.1708 88 00,3306 * ¢.0m0 oo 9.
+cc? O44.for? sy) (8. oar? 47) OO. DIVE o7 «69,0017
+co 4.7 & o> a 6.0153 oe .tOr
+tc 8 4.4805 @ 6.7900 ss 69,0173 os a.dor
+co 4.71 - 8 6.264) 44) «6G.OleF oo 6.0016
+c 4.03” © 6.2534 a 5.0198 S3 «0.0019
+@ 43.808 2 (0, 7800 « 0.9150 oo 0.00"
+co «(3.40078 ai «68.777 41) «G.a14a2 ol 868. coor
+co 3.4437 oe «ag # 6.019 oo 0.coee
+Fig 2.17 SO, $1, SH1, SH2: TIMING
+SH|
+SH22.2 Pin Wiring
+The YM2151 uses a 24-lead dual in-line package. The terminal signals are indicated in the
+foliowing diagram.
+Top View
+om
+el!
+Vom + $¥)
+$0
+SH!
+YMzi51 SH2
+2.2.1 Pin Functions
+e De~D:: Address/Data Bus (input/output high impedance}
+A muluplex bus that can be used for both address and data; inputs an 8-bit parallel signal
+between an external device and the internal register.
+© AO: Address/Data Select (Input)
+When AO=“0", the Do~ D: signal is processes as an address signal; when AQ=“I", the
+De~ D> signal is processed as data.
+e WR: White (Input)
+When there is a wnite signal, the signals in the bus can be entered.
+e RD- Read (Input)
+When there 1s a read signal, the internal signals can be read out wa the bes.
+e CS: Chip Select (Input)
+When there is a chip select signal, the AQ, WR, and RD signals become operative and
+the Do~ D> bus data can be entered in the internal register or internal data can be read out
+on the Do~ D> bus.
+e IC - Initial clear (Input)
+Internal registers and circuits are initialized when this terminal reads “0”.
+¢ iRQ: Interrupt request (Output: Open drain)
+If either of the 2 types of timer counters begins a carry out, this signal will read out a
+“O" level and request an interrupt from the CPU. Then, with the CPU's readout of the data,
+the unit will determine from which timer the interrupt request has been made and will process
+the interrupt.CTi, CT2: Controi 1, Control 2 (Output)
+This is the terminal that is used to control an external device and should read “O07 level
+when at initial condition.
+SO: Senal Output (Output)
+Takes the tone signal divided between the 2 left and right channcls, outputs it as serial
+data, and sends itto the YM3012 D/A converter specially developed for use with the YM2151.
+SH1, SH2: Sample and hold
+Used to pick up the serial data supplied to the YM3012 D/A converter, and for sampling
+hold after analog conversion.
+$M: System clock (Input)
+Inputs the clock $M that drives the YM2151, which is intemnally broken down to and
+used at |/2 the frequency. The $M ts the reference for the tone signal.
+el: Clock for D/A (Output)
+This clock drives the D/A and operates at the same frequency as the clock inside the
+YM2151. Also, when the $1 level shifts from “1" to “0”, the :RQ. CTI. CT2, TO. SHI,
+SH2, and SO signals all change
+Voo: Power Supply (Input)
+Normally supplies at + SV.
+Yss: Grand (Input)
+Conects the system grand.3. DEVICE SPECIFICATION
+3.1 Maximum Ratings
+Voltage Rang
+3.2 Electrical Characteristics
+[MIN] [TYP]
+1) operating supply voltage (Vss to Vov) 4.75
+2) clock [6M]
+Voltage level “9” -0.3
+Voltage level mi": 2.0
+Rise time (Fig.3-1) Tr
+Fall time (Fig-3-1) Tf
+ON time (Fig.3-1) Tos 100
+Frequency FoM 3.6 3.58
+Input capacitance CoM
+Fig. 3-1
+P PHASE DATA
+[MAX]
+pe
+Vop
+4.0
+10
+Vv
+ns
+MHz
+pF3)
+4)
+6)
+-—
+[MIN] [TYP] [MAX]
+ALL INPUT
+Voltage level “0” 0.3 0.8
+Voltage level “1" 2.0 Voo
+ALL OUTPUT
+Voltage level! “0” —0.3 0.4
+Voltage level “1” 2.4 Vop
+[A0, WR, RD, ¢M]
+Input Leak Current (Fig.3-5) Lb
+{at 25°C Vi=0-Von) -10 10
+{IC,CS}
+Input Current (Fig.3-6) li¢ (at Von=5V) 16 60
+({IRQ*, CT1, CT2, DO-D7, SHI, SH2, SO, 61]
+Load Current (Fig.3-7) Ip (at Vio=0.4V) 2.3
+* OPEN DRAIN
+WRITE/READ TIMING (Fig.3-23. Fig.3-2b)
+Address Set-up Time (Tas) 10
+Address Hold Time (Tan) 10
+CS WRITE WIDTH (Tew) 100
+WR WRITE WIDTH (Twx) 100
+WRITE DATA Set-up Time = (Tos) 50
+WRITE DATA Hold Time (Tonw) 10
+READ DATA Access Time (Tacc) 180
+READ DATA Hold Time (Tota) 10
+ns
+ns
+ns[MIN] [TYP]
+9) [¢1]
+Rise time (Fig.3-3) Tri
+Fall time (Fig.3-3) Tf:
+Load capacitance CL (Fig.3-7)
+10) (TRQ, CT1, CT2, SO, SH1, SH2}
+Rise time (Fig.3-3) Tr
+Fall time (Fig.3-3) Tf
+Load capacitance CL (Fig.3-7)
+11) POWER Supply current [on
+12) POWER Dispation Pp (st Vop=5,25V)
+[MAX]
+ns
+pF
+mWFig 3-2a WRITE TIMING
+Ae
+Tas TAL
+cs
+WR
+Tww
+Dui
+(De~ Dr)
+T 7
+NOTE: Tos and Tous use as a reference either CS or WR, whichever has attained High
+Level.
+Fig. 3-2b READ TIMING
+al
+]
+DATA
+i1Do~ Ds)
+NOTE: Tace uses as a reference cither CS or RD, whichever is the last to attain Low
+Level.
+Tonr uses as a reference either CS or RD, whichever has attained High Level.Fig. 3-3
+die
+Fig. 34
++\7
+el
+OUTPUT
+os oT CT
+SO. $H1!. SH2
+“n>
+Fig.3-5 Fig. 3-6Fig. 4.1 SYSTEM BLOCK DIAGRAM
+DAC
+(¥M3012)
+HOLD
+AUDIO
+AMPLIFIER
+Fig. 4.2 DAC INTERFACE
+D-GND +SV
+INITIAL CLEAR
+-ia~-15V C6
+AGND o
+—W~+-Is¥ ©4. INTERFACING
+Figure 4.1 is a block diagram of the basic configuration of the unit, including the micro-
+processor or microcomputer, DA converter, and speakers, in addition to the YM2151. As it is
+possible that you may alter the data if you operate this device without synchronizing it with
+the microprocessor or microcomputer, you can drive the unit by using a separate clock generator
+to achieve the required sound levels.
+With the YM2151 and the DAC canfigurated as shown in Figure 4.2, you can have both
+feft and right, 2-channel output.

@@ -1,0 +1,1 @@
+Sigo esperando el pase de auditoría; el resto del cierre está listo.

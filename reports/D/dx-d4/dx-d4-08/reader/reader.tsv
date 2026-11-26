@@ -1,0 +1,291 @@
+ports	ibm-pc:port:0x390..0x397	1	ok	4199-4200: EW-901B/EW-904B card, EPROMs up to 27512
+ports	ibm-pc:port:0x390..0x397	2	ok	4201: 0390-0393 are the 8255 addresses on the EW-90xB
+ports	ibm-pc:port:0x390..0x397	P	ok	iohandler 183-184 pick IO_ReadBlocked for one byte and the call is 239; 58-60 return ~0
+ports	ibm-pc:port:0x390..0x397	Q	ok	iohandler 245-246 pick IO_WriteBlocked for one byte and the call is 298; 62-66 body empty
+ports	ibm-pc:port:0x390..0x39F	1	ok	4203: PORT 0390-039F is a cluster adapter (AT)
+ports	ibm-pc:port:0x390..0x39F	2	ok	4205-4208: 0390-0393 are adapter 0's ports on an XT
+ports	ibm-pc:port:0x390..0x39F	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x390..0x39F	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x398..0x399	1	ok	4210: Dell Enhanced Parallel Port at 0398-0399
+ports	ibm-pc:port:0x398..0x399	2	ok	4213-4214: 0398 write-only index, 0399 RW EPP command data
+ports	ibm-pc:port:0x398..0x399	3	ok	4214: 0399 RW EPP command data
+ports	ibm-pc:port:0x398..0x399	4	ok	4213-4214: write of 0398 index, of 0399 EPP command data
+ports	ibm-pc:port:0x398..0x399	R	ok	differs row 3: no handler at 0399; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x398..0x399	S	ok	absent row 4: no handler at 0398/0399; 62-66 empty body
+ports	ibm-pc:port:0x398..0x399	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x398..0x399	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3A0..0x3AC	1	ok	4224-4225: 1st SDLC at 03A0-03AC, SeeAlso SDLC at 0380
+ports	ibm-pc:port:0x3A0..0x3AC	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3A0..0x3AC	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3A0..0x3AF	1	ok	4227,4252: 1st BSC at 03A0-03AF, SeeAlso BSC at 0380
+ports	ibm-pc:port:0x3A0..0x3AF	2	ok	4228-4235: 98h to 383h, 0Dh to 382h, 8255 port B4 resets the 8251A
+ports	ibm-pc:port:0x3A0..0x3AF	3	ok	4236-4251: mode instruction, two sync characters (32h), command instructions
+ports	ibm-pc:port:0x3A0..0x3AF	4	ok	4254-4264: 8255 ports A-C and mode at 03A0-03A3, 8253 counters and mode at 03A4-03A7
+ports	ibm-pc:port:0x3A0..0x3AF	5	ok	4265-4266: 03A8 8251 data, 03A9 command/mode/status register
+ports	ibm-pc:port:0x3A0..0x3AF	6	ok	4268-4278: 8255 port A bit meanings
+ports	ibm-pc:port:0x3A0..0x3AF	7	ok	4280-4290: 8255 port B bit meanings
+ports	ibm-pc:port:0x3A0..0x3AF	8	ok	4292-4302: 8255 port C bit meanings
+ports	ibm-pc:port:0x3A0..0x3AF	9	ok	4304-4318: 8253 mode register, mode 0 is the only BSC mode, bit 0 selects BCD
+ports	ibm-pc:port:0x3A0..0x3AF	10	ok	4320-4342: 8251 mode instruction, sync characters, command instruction, data
+ports	ibm-pc:port:0x3A0..0x3AF	11	ok	4344-4355: 8251 status bit meanings
+ports	ibm-pc:port:0x3A0..0x3AF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3A0..0x3AF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3B0..0x3BF	1	ok	4367: MDA on 6845 at 03B0-03BF
+ports	ibm-pc:port:0x3B0..0x3BF	2	ok	4369-4372,4388-4389: 03B0-03B3 and 03B6-03B7 mirror 03B4/03B5
+ports	ibm-pc:port:0x3B0..0x3BF	3	ok	4373-4378: 03B4 index selects 0-11h, r/w on some VGAs
+ports	ibm-pc:port:0x3B0..0x3BF	4	ok	4379-4387: 03B5 data, 0C-0F readable, color adapters at 3D4/3D5
+ports	ibm-pc:port:0x3B0..0x3BF	5	ok	4390: 03B8 MDA mode control register
+ports	ibm-pc:port:0x3B0..0x3BF	6	ok	4391-4394: 03B9 color select / light pen flipflop, value ignored
+ports	ibm-pc:port:0x3B0..0x3BF	7	ok	4395-4398: 03BA status read, mono EGA/VGA feature control write
+ports	ibm-pc:port:0x3B0..0x3BF	8	ok	4399: 03BB light pen strobe reset on any value
+ports	ibm-pc:port:0x3B0..0x3BF	9	ok	4401-4405: CRT data register defaults for MDA/HGC/CGA
+ports	ibm-pc:port:0x3B0..0x3BF	10	ok	4406-4419: registers 00-03 horizontal timing and EGA/VGA meanings
+ports	ibm-pc:port:0x3B0..0x3BF	11	ok	4420-4449: registers 04-07 vertical timing and overflow bits
+ports	ibm-pc:port:0x3B0..0x3BF	12	ok	4450-4463: registers 08-09 interlace/row scan, max scan, double scan
+ports	ibm-pc:port:0x3B0..0x3BF	13	ok	4464-4476: registers 0A-0B cursor start and end
+ports	ibm-pc:port:0x3B0..0x3BF	14	ok	4477-4483: registers 0C-0F start address and cursor location, all RW
+ports	ibm-pc:port:0x3B0..0x3BF	15	ok	4484-4488: registers 10-11 light pen high/low, MCGA status at 3D5
+ports	ibm-pc:port:0x3B0..0x3BF	16	ok	4489-4497: registers 14-1C HGC+/InColor extensions, the names quoted
+ports	ibm-pc:port:0x3B0..0x3BF	17	ok	4498-4509: MDA/HGC/CGA access classes, MCGA mostly as CGA with enhancements
+ports	ibm-pc:port:0x3B0..0x3BF	18	ok	4510-4517: native EGA and native VGA access classes
+ports	ibm-pc:port:0x3B0..0x3BF	19	ok	4518-4522: ET4000 32h-37h key protected except 33h/35h
+ports	ibm-pc:port:0x3B0..0x3BF	20	ok	4525-4549: mode control bit meanings, ET4000 key value A0h
+ports	ibm-pc:port:0x3B0..0x3BF	21	ok	4551-4572: CRT status bit meanings
+ports	ibm-pc:port:0x3B0..0x3BF	22	ok	4574-4592: EGA/VGA mode control bit meanings
+ports	ibm-pc:port:0x3B0..0x3BF	M	ok	vga_misc 113 picks the base and 123-126 register the CRT pair; 03B4/03B5 at base 03B0
+ports	ibm-pc:port:0x3B0..0x3BF	N	ok	vga_other 1410-1417 four CRT pairs, 1428 write 3B8, 1427 read 3BA on mda/hercules
+ports	ibm-pc:port:0x3B0..0x3BF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3B0..0x3BF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3BC..0x3BF	1	ok	4594-4595: parallel printer port at 03BC-03BF, base 0278/0378/03BC
+ports	ibm-pc:port:0x3BC..0x3BF	2	ok	4598-4600: 03BC data write, read connector input or last value written
+ports	ibm-pc:port:0x3BC..0x3BF	3	ok	4601-4602: 03BD status, 03BE control
+ports	ibm-pc:port:0x3BC..0x3BF	4	ok	4604-4615: status port bit meanings
+ports	ibm-pc:port:0x3BC..0x3BF	5	ok	4618-4629: control port bit meanings
+ports	ibm-pc:port:0x3BC..0x3BF	M	ok	parport 240-245: read handlers for i=0-2 and write handlers except the status port, at base
+ports	ibm-pc:port:0x3BC..0x3BF	N	over	array line 45 gives 0378 first but not that parallel1 is enabled by default or that 03BC-03BF have no handler (true around: dosbox-x:src/dosbox.cpp 4651,4709)
+ports	ibm-pc:port:0x3BC..0x3BF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3BC..0x3BF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3C0..0x3C7	1	ok	4776-4779: Sunshine EW-901/904 card 03C0-03C7, 03C0-03C3 are the 8255
+ports	ibm-pc:port:0x3C0..0x3C7	R	ok	differs row 1: read_p3c0 185-186 index latch bits 4-0 plus bit 5; read_p3c1 418-442 returns the indexed register
+ports	ibm-pc:port:0x3C0..0x3C7	S	ok	differs row 1: write_p3c0 212 loads the index, 213 sets the flipflop, 214-215 the screen bit
+ports	ibm-pc:port:0x3C0..0x3C7	P	ok	vga_attr 446-454: attribute controller registered at 3C0 (3C1 write on EGA, reads on VGA)
+ports	ibm-pc:port:0x3C0..0x3C1	1	ok	4666,4670-4676: 03C0 ATC index/data, every write toggles the flipflop
+ports	ibm-pc:port:0x3C0..0x3C1	2	ok	4674-4677: input status 1 read resets the flipflop, retrace changes do not flicker
+ports	ibm-pc:port:0x3C0..0x3C1	3	ok	4679-4685: index bit 5 CPU/video access, bits 4-0 select one of 32 registers
+ports	ibm-pc:port:0x3C0..0x3C1	4	ok	4686: 03C1 VGA ATC index/data read register
+ports	ibm-pc:port:0x3C0..0x3C1	5	ok	4688-4698: indexed registers 00-14h
+ports	ibm-pc:port:0x3C0..0x3C1	6	ok	4715-4724: palette register bit meanings
+ports	ibm-pc:port:0x3C0..0x3C1	7	ok	4726-4736: mode control bit meanings
+ports	ibm-pc:port:0x3C0..0x3C1	8	ok	4738-4747: EGA overscan bit meanings
+ports	ibm-pc:port:0x3C0..0x3C1	9	ok	4749-4759: VGA overscan bit meanings
+ports	ibm-pc:port:0x3C0..0x3C1	10	ok	4761-4774: color enable bit meanings
+ports	ibm-pc:port:0x3C0..0x3C1	M	ok	write_p3c0 212-215 loads the index and the screen bit; 236-237 the else arm dispatches to the indexed register
+ports	ibm-pc:port:0x3C0..0x3C1	N	ok	read_p3c0 185-186 returns the index bits and the screen-off bit
+ports	ibm-pc:port:0x3C0..0x3C1	O	ok	read_p3c1 420-436 returns the indexed register
+ports	ibm-pc:port:0x3C2..0x3CF	1	ok	4781: EGA/VGA miscellaneous registers 03C2-03CF
+ports	ibm-pc:port:0x3C2..0x3CF	2	ok	4785-4786: 03C2 reads input status 0, writes the misc output register
+ports	ibm-pc:port:0x3C2..0x3CF	3	ok	4794-4804: input status 0 bit meanings
+ports	ibm-pc:port:0x3C2..0x3CF	4	ok	4806-4833: miscellaneous output bit meanings
+ports	ibm-pc:port:0x3C2..0x3CF	5	ok	4787-4792: 03C3 RW video subsystem enable bits
+ports	ibm-pc:port:0x3C2..0x3CF	6	ok	4787-4792: 03C3 RW, same enable bits
+ports	ibm-pc:port:0x3C2..0x3CF	S	ok	absent row 5: no 0x3c3 handler in the tree; 62-66 empty body
+ports	ibm-pc:port:0x3C2..0x3CF	R	ok	differs row 6: no 0x3c3 handler; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x3C2..0x3CF	M	ok	write_p3c2 112 stores misc_output, 113-126,143 register CRT/status handlers at the selected base
+ports	ibm-pc:port:0x3C2..0x3CF	N	ok	read_p3c2 187-197 builds the value from the machine, misc_output and the retrace flag
+ports	ibm-pc:port:0x3C2..0x3CF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3C2..0x3CF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3C4..0x3C5	0	ok	4835: EGA/VGA sequencer registers 03C4-03C5
+ports	ibm-pc:port:0x3C4..0x3C5	1	ok	4840-4843: 03C4 EGA write-only TS index, VGA RW sequencer index
+ports	ibm-pc:port:0x3C4..0x3C5	2	ok	4844-4845: 03C5 EGA write-only TS data, VGA RW sequencer data
+ports	ibm-pc:port:0x3C4..0x3C5	3	ok	4847-4862: sequencer register list 00-04 and 07
+ports	ibm-pc:port:0x3C4..0x3C5	4	ok	4864-4873: clocking mode bit meanings
+ports	ibm-pc:port:0x3C4..0x3C5	5	ok	4875-4883: map mask writes planes 3-0
+ports	ibm-pc:port:0x3C4..0x3C5	6	ok	4885-4901: character map select, font offsets
+ports	ibm-pc:port:0x3C4..0x3C5	7	ok	4903-4913: memory mode bit meanings
+ports	ibm-pc:port:0x3C4..0x3C5	M	ok	write_p3c4 70-84 masks the index, 86 stores it
+ports	ibm-pc:port:0x3C4..0x3C5	N	ok	read_p3c4 34 returns seq(index)
+ports	ibm-pc:port:0x3C4..0x3C5	O	ok	write_p3c5 145-209 dispatches on the index and stores the register
+ports	ibm-pc:port:0x3C4..0x3C5	R	ok	read_p3c5 245-266 returns the selected register
+ports	ibm-pc:port:0x3C6..0x3C9	1	over	'PEL mask and address, and PEL data' are not in the quoted header 5286-5288 (true around: rbil61:PORTS.B 5291,5297,5346,5356)
+ports	ibm-pc:port:0x3C6..0x3C9	2	ok	5291-5293: PEL mask, default FFh, AND on VGA
+ports	ibm-pc:port:0x3C6..0x3C9	3	ok	5294-5296: HiColor enable by four reads of 3C6h and 80h
+ports	ibm-pc:port:0x3C6..0x3C9	4	ok	5297-5301: 03C7 read mode and start index
+ports	ibm-pc:port:0x3C6..0x3C9	5	ok	5302-5338: CEG key sequences and register formats
+ports	ibm-pc:port:0x3C6..0x3C9	6	ok	5340-5345: 03C7 DAC state, read or write cycle
+ports	ibm-pc:port:0x3C6..0x3C9	7	ok	5346-5350: 03C8 write mode and start index
+ports	ibm-pc:port:0x3C6..0x3C9	8	ok	5351-5354: 03C8 Genoa SuperEGA control register
+ports	ibm-pc:port:0x3C6..0x3C9	9	ok	5355: 03C8 S3 general input port
+ports	ibm-pc:port:0x3C6..0x3C9	10	ok	5356-5361: 03C9 RGB in three accesses, index advances each third
+ports	ibm-pc:port:0x3C6..0x3C9	11	ok	5363-5382: CEG mode table
+ports	ibm-pc:port:0x3C6..0x3C9	12	ok	5384-5414: CEG mixing code table
+ports	ibm-pc:port:0x3C6..0x3C9	M	ok	read_p3c6 249 returns vga.dac.pel_mask
+ports	ibm-pc:port:0x3C6..0x3C9	N	ok	write_p3c6 224-232 stores HiColor reg or pel_mask
+ports	ibm-pc:port:0x3C6..0x3C9	O	ok	write_p3c7 260-264 sets read mode and the read/write indices
+ports	ibm-pc:port:0x3C6..0x3C9	P	ok	read_p3c7 271-272 returns 03h in read mode else 00h
+ports	ibm-pc:port:0x3C6..0x3C9	Q	ok	write_p3c8 282-287 sets write mode and the write index
+ports	ibm-pc:port:0x3C6..0x3C9	R	ok	read_p3c8 294 returns vga.dac.write_index
+ports	ibm-pc:port:0x3C6..0x3C9	S	ok	write_p3c9 319-346 stores RGB and advances the index each third byte
+ports	ibm-pc:port:0x3C6..0x3C9	T	ok	read_p3c9 376-388 returns RGB in three reads
+ports	ibm-pc:port:0x3CA..0x3CD	1	ok	5416-5421: 03CA EGA graphics 2 write, VGA feature control read
+ports	ibm-pc:port:0x3CA..0x3CD	2	ok	5422-5428: 03CB ET4000/W32 segment select
+ports	ibm-pc:port:0x3CA..0x3CD	3	ok	5429-5430: 03CC EGA graphics 1 write, VGA misc output read
+ports	ibm-pc:port:0x3CA..0x3CD	4	ok	5431-5435: 03CD ET3000/ET4000 segment select
+ports	ibm-pc:port:0x3CA..0x3CD	M	over	quote 163-167 is read_p3cc's tail; read_p3ca's body (return 0) is 168-173 (true around: dosbox-x:src/hardware/vga_misc.cpp 168-173)
+ports	ibm-pc:port:0x3CA..0x3CD	N	ok	read_p3cc 164 returns misc_output; vga_misc 218-219 register 3CA/3CC
+ports	ibm-pc:port:0x3CA..0x3CD	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3CA..0x3CD	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3CE..0x3CF	1	ok	5437-5445: 03CE EGA write-only / VGA RW index
+ports	ibm-pc:port:0x3CE..0x3CF	2	ok	5446-5447: 03CF EGA write-only / VGA RW data
+ports	ibm-pc:port:0x3CE..0x3CF	3	ok	5449-5484: indexed register list
+ports	ibm-pc:port:0x3CE..0x3CF	4	ok	5486-5494: enable set/reset bit meanings
+ports	ibm-pc:port:0x3CE..0x3CF	5	over	'in read mode 1' is not in 5496-5504 nor elsewhere in PORTS.B; only the read-mode bit is 5524, the compare-in-mode-1 statement is the emulator's comment (true around: dosbox-x:src/hardware/vga_gfx.cpp 73-75)
+ports	ibm-pc:port:0x3CE..0x3CF	6	ok	5506-5515: data rotate, logical function and count
+ports	ibm-pc:port:0x3CE..0x3CF	7	ok	5517-5531: mode register bit meanings
+ports	ibm-pc:port:0x3CE..0x3CF	8	ok	5533-5543: miscellaneous register bit meanings
+ports	ibm-pc:port:0x3CE..0x3CF	M	ok	write_p3ce 32 stores val & 0x0f as the index
+ports	ibm-pc:port:0x3CE..0x3CF	N	ok	read_p3ce 36 returns gfx(index)
+ports	ibm-pc:port:0x3CE..0x3CF	O	ok	write_p3cf 45-118 dispatches and stores the register fields
+ports	ibm-pc:port:0x3CE..0x3CF	P	ok	read_p3cf 220-249 returns the selected register
+ports	ibm-pc:port:0x3D0..0x3D3	1	over	'CRT index and data' roles are not in 5613-5615; they are 5620-5629 (true around: rbil61:PORTS.B 5620-5629)
+ports	ibm-pc:port:0x3D0..0x3D3	2	over	'CRT index' is not in 5615/5617; 03D4 is the index at 5622 (true around: rbil61:PORTS.B 5622)
+ports	ibm-pc:port:0x3D0..0x3D3	3	over	'CRT data' is not in 5616/5618; 03D5 is the data register at 5628 (true around: rbil61:PORTS.B 5628)
+ports	ibm-pc:port:0x3D0..0x3D3	4	over	'CRT data' is not in 5616/5618; 03D5 is the data register at 5628 (true around: rbil61:PORTS.B 5628)
+ports	ibm-pc:port:0x3D0..0x3D3	S	ok	absent row 2: no handler at 03D0-03D3 on the default VGA; 62-66 empty body
+ports	ibm-pc:port:0x3D0..0x3D3	R	ok	differs row 3: no handler on the default VGA; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x3D0..0x3D3	T	ok	absent row 4: no handler on the default VGA; 62-66 empty body
+ports	ibm-pc:port:0x3D0..0x3D3	M	ok	write_p3c2 113-126 four pairs at the selected base on EGA; vga_other 1436-1443 installs the 03D0 pairs on CGA-class
+ports	ibm-pc:port:0x3D0..0x3D3	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3D0..0x3D3	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3D4..0x3D5	1	ok	5620-5627: 03D4 CRT index, 0-11h, r/w on some VGAs
+ports	ibm-pc:port:0x3D4..0x3D5	2	ok	5628-5636: 03D5 data, 0C-0F readable, registers to 18h
+ports	ibm-pc:port:0x3D4..0x3D5	3	ok	5638-5656: 00-0F as MDA, 10-11 retrace in native VGA
+ports	ibm-pc:port:0x3D4..0x3D5	4	ok	5657-5674: registers 12h-18h
+ports	ibm-pc:port:0x3D4..0x3D5	5	ok	5675-5694: 19h Genoa, 1Dh-1Eh Elsa, 22h/24h VGA
+ports	ibm-pc:port:0x3D4..0x3D5	6	ok	5696-5704: CR24 attribute toggle bits
+ports	ibm-pc:port:0x3D4..0x3D5	7	ok	5706-5724: MCGA registers 10h-14h
+ports	ibm-pc:port:0x3D4..0x3D5	8	ok	5727-5737: MCGA mode control bits
+ports	ibm-pc:port:0x3D4..0x3D5	9	ok	5739-5749: MCGA mode control status bits
+ports	ibm-pc:port:0x3D4..0x3D5	10	ok	5751-5760: MCGA interrupt control bits
+ports	ibm-pc:port:0x3D4..0x3D5	11	ok	5762-5773: MCGA character generator bits
+ports	ibm-pc:port:0x3D4..0x3D5	M	ok	write_p3c2 113-126,143 registers the 03D4/03D5 pairs and 03DA at the color base
+ports	ibm-pc:port:0x3D4..0x3D5	N	ok	vga_write_p3d4 65 stores crtc(index)
+ports	ibm-pc:port:0x3D4..0x3D5	O	ok	vga_read_p3d4 78 returns crtc(index)
+ports	ibm-pc:port:0x3D4..0x3D5	P	ok	vga_write_p3d5 88-152 dispatches and stores the register fields
+ports	ibm-pc:port:0x3D6..0x3D7	1	over	'CRT index and data' roles are not in 6520-6522; they are 5620-5629 (true around: rbil61:PORTS.B 5620-5629)
+ports	ibm-pc:port:0x3D6..0x3D7	2	ok	6522-6525: OS/2 read behaviour of 03D6
+ports	ibm-pc:port:0x3D6..0x3D7	3	over	'CRT index' and 'data' are not in 6522/6525; 03D4/03D5 roles at 5622,5628 (true around: rbil61:PORTS.B 5622,5628)
+ports	ibm-pc:port:0x3D6..0x3D7	4	over	'CRT data' is not in 6525; 03D5 is the data register at 5628 (true around: rbil61:PORTS.B 5628)
+ports	ibm-pc:port:0x3D6..0x3D7	S	ok	absent row 3: no handler at 03D6/03D7 on the default VGA; 62-66 empty body
+ports	ibm-pc:port:0x3D6..0x3D7	R	ok	differs row 4: no handler on the default VGA; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x3D6..0x3D7	M	ok	write_p3c2 113-126 and vga_other 1436-1443 install the 03D0 pairs, 03D6/03D7 included on EGA/CGA-class
+ports	ibm-pc:port:0x3D6..0x3D7	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3D6..0x3D7	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3D8..0x3DF	1	ok	7352-7355: 03D8 CGA mode control, absent on native EGA/VGA
+ports	ibm-pc:port:0x3D8..0x3DF	2	ok	7356-7359: 03D9 CGA palette / MCGA border control
+ports	ibm-pc:port:0x3D8..0x3DF	3	ok	7360-7361: 03DA CGA status, color EGA/VGA input status 1
+ports	ibm-pc:port:0x3D8..0x3DF	4	ok	7362-7363: 03DA feature control write, also 03BA in mono
+ports	ibm-pc:port:0x3D8..0x3DF	5	ok	7364-7371: HZ309 bit 0 overrides 03D8h bit 3
+ports	ibm-pc:port:0x3D8..0x3DF	6	ok	7372-7373: 03DB clears the light pen latch
+ports	ibm-pc:port:0x3D8..0x3DF	7	ok	7374-7375: 03DC presets the latch, sets it on CGA
+ports	ibm-pc:port:0x3D8..0x3DF	8	ok	7376-7390: 03DD MCGA extended mode control bits
+ports	ibm-pc:port:0x3D8..0x3DF	9	ok	7391-7394: 03DE reserved on MCGA, AT&T mode control
+ports	ibm-pc:port:0x3D8..0x3DF	10	ok	7395-7396: 03DF reserved on MCGA, PCjr page register
+ports	ibm-pc:port:0x3D8..0x3DF	11	ok	7398-7417: CGA mode control bit meanings
+ports	ibm-pc:port:0x3D8..0x3DF	12	ok	7419-7437: CGA status bit meanings
+ports	ibm-pc:port:0x3D8..0x3DF	13	ok	7439-7453: CGA palette register bit meanings
+ports	ibm-pc:port:0x3D8..0x3DF	14	ok	7455-7466: color EGA/VGA feature control bits
+ports	ibm-pc:port:0x3D8..0x3DF	15	ok	7468-7479: AT&T mode control bits
+ports	ibm-pc:port:0x3D8..0x3DF	M	ok	vga_read_p3da 57,75-84,96-97: status from frame timing, blanking/retrace and the ET4000 bits
+ports	ibm-pc:port:0x3D8..0x3DF	N	ok	vga_other 1354-1361 registers write_cga at 03D8/03D9 on those machines
+ports	ibm-pc:port:0x3D8..0x3DF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3D8..0x3DF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3E0..0x3E1	1	ok	7481-7483: OPTi 82C824 CardBus at 03E0/03E2
+ports	ibm-pc:port:0x3E0..0x3E1	2	ok	7485-7486: 03E0 write-only index, 03E1 RW CardBus registers
+ports	ibm-pc:port:0x3E0..0x3E1	3	ok	7485: 03E0 index for the data register
+ports	ibm-pc:port:0x3E0..0x3E1	4	ok	7486: 03E1 RW CardBus registers
+ports	ibm-pc:port:0x3E0..0x3E1	5	ok	7486: 03E1 RW CardBus registers
+ports	ibm-pc:port:0x3E0..0x3E1	S	ok	absent row 3: no handler at 03E0/03E1; 62-66 empty body
+ports	ibm-pc:port:0x3E0..0x3E1	R	ok	differs row 4: no handler; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x3E0..0x3E1	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3E0..0x3E1	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3E0..0x3E1	T	ok	absent row 5: no handler; 62-66 empty body
+ports	ibm-pc:port:0x3E0..0x3E7	1	ok	8066-8069: UniRAM LPT 03E0-03E7, selectable from six bases
+ports	ibm-pc:port:0x3E0..0x3E7	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3E0..0x3E7	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3E2..0x3E3	1	ok	8076-8078: OPTi 82C824 CardBus at 03E2 when the pair sits there
+ports	ibm-pc:port:0x3E2..0x3E3	2	ok	8080-8081: 03E2 write-only index, 03E3 RW CardBus registers
+ports	ibm-pc:port:0x3E2..0x3E3	3	ok	8080: 03E2 index for the data register
+ports	ibm-pc:port:0x3E2..0x3E3	4	ok	8081: 03E3 RW CardBus registers
+ports	ibm-pc:port:0x3E2..0x3E3	5	ok	8081: 03E3 RW CardBus registers
+ports	ibm-pc:port:0x3E2..0x3E3	S	ok	absent row 3: no handler at 03E2/03E3; 62-66 empty body
+ports	ibm-pc:port:0x3E2..0x3E3	R	ok	differs row 4: no handler; 58-60 return ~0, 239 call, 533 truncates to 0xFF
+ports	ibm-pc:port:0x3E2..0x3E3	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0
+ports	ibm-pc:port:0x3E2..0x3E3	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body
+ports	ibm-pc:port:0x3E2..0x3E3	T	ok	absent row 5: no handler; 62-66 empty body
+ports	ibm-pc:port:0x3E8..0x3EF	1	ok	8083-8084: serial port 03E8-03EF, same as 02E8/02F8/03F8 (COM3)
+ports	ibm-pc:port:0x3E8..0x3EF	P	ok	iohandler 183-184,239,58-60: unanswered one-byte read returns ~0 (serial3 defaults disabled)
+ports	ibm-pc:port:0x3E8..0x3EF	Q	ok	iohandler 245-246,298,62-66: unanswered one-byte write reaches an empty body (serial3 defaults disabled)
+ports	ibm-pc:port:0x3F0..0x3F7	1	ok	8106-8110: FDC 1 at 03F0-03F7, 8272/NEC765/82072/82077AA to 2.88M
+ports	ibm-pc:port:0x3F0..0x3F7	2	ok	8112-8114: 03F0 status A on PS/2, 82072AA jumper settings
+ports	ibm-pc:port:0x3F0..0x3F7	3	ok	8115-8116: 03F1 status B on PS/2
+ports	ibm-pc:port:0x3F0..0x3F7	4	over	the DOR field list is not in the quoted 8117 (true around: rbil61:PORTS.B 8223-8233)
+ports	ibm-pc:port:0x3F0..0x3F7	5	ok	8118-8124: 03F3 tape drive register and tape select values
+ports	ibm-pc:port:0x3F0..0x3F7	6	over	RQM, busy and drive busy are not in the quoted 8125-8129; only non-DMA mode and bit 5 direction are (true around: rbil61:PORTS.B 8257-8268)
+ports	ibm-pc:port:0x3F0..0x3F7	7	over	'sets the rate and can reset the controller' is not in the quoted 8130 (true around: rbil61:PORTS.B 8271-8283)
+ports	ibm-pc:port:0x3F0..0x3F7	8	ok	8131-8134: 03F5 read gives ST0-ST3 or the data register
+ports	ibm-pc:port:0x3F0..0x3F7	9	ok	8135-8137: 03F5 write is the command register
+ports	ibm-pc:port:0x3F0..0x3F7	10	ok	8138-8139: 03F6 reserved on FDC, fixed disk data register
+ports	ibm-pc:port:0x3F0..0x3F7	11	ok	8139: 03F6 fixed disk data register
+ports	ibm-pc:port:0x3F0..0x3F7	12	ok	8140-8147: 03F7 DIR, bit 7 diskette change
+ports	ibm-pc:port:0x3F0..0x3F7	13	ok	8148-8162: 03F7 CCR data rate, drive 0 select conflict
+ports	ibm-pc:port:0x3F0..0x3F7	14	ok	8164-8173: PS/2 status A bits
+ports	ibm-pc:port:0x3F0..0x3F7	15	ok	8176-8185: PS/2 model 30 status A bits
+ports	ibm-pc:port:0x3F0..0x3F7	16	ok	8188-8197: EHD jumper settings, drive types for four drives
+ports	ibm-pc:port:0x3F0..0x3F7	17	ok	8200-8208: PS/2 status B bits
+ports	ibm-pc:port:0x3F0..0x3F7	18	ok	8211-8220: PS/2 model 30 status B bits
+ports	ibm-pc:port:0x3F0..0x3F7	19	ok	8223-8233: DOR bit meanings
+ports	ibm-pc:port:0x3F0..0x3F7	20	ok	8236-8243: PS/2 DIR bits
+ports	ibm-pc:port:0x3F0..0x3F7	21	ok	8246-8254: PS/2 model 30 DIR bits
+ports	ibm-pc:port:0x3F0..0x3F7	22	ok	8257-8268: main status register bits
+ports	ibm-pc:port:0x3F0..0x3F7	23	ok	8271-8283: data rate select register bits
+ports	ibm-pc:port:0x3F0..0x3F7	24	ok	8286-8297: ST0 bits
+ports	ibm-pc:port:0x3F0..0x3F7	25	ok	8300-8309: ST1 bits
+ports	ibm-pc:port:0x3F0..0x3F7	26	ok	8312-8321: ST2 bits
+ports	ibm-pc:port:0x3F0..0x3F7	27	ok	8324-8332: ST3 bits
+ports	ibm-pc:port:0x3F0..0x3F7	28	ok	8335-8342: fixed disk data register bits
+ports	ibm-pc:port:0x3F0..0x3F7	29	ok	8345-8353: hard disk controller bits
+ports	ibm-pc:port:0x3F0..0x3F7	30	ok	8356-8411: diskette command table
+ports	ibm-pc:port:0x3F0..0x3F7	31	ok	8413-8429: controller chip identification table
+ports	ibm-pc:port:0x3F0..0x3F7	P	ok	floppy 2596 case 2 calls on_dor_change; 1144 stores it in digital_output_register
+ports	ibm-pc:port:0x3F0..0x3F7	Q	wrong	sentence names fdc_baseio_w (floppy.cpp 2581, the write handler); case 4 at 2653 is in fdc_baseio_r (2628)
+ports	ibm-pc:port:0x3F0..0x3F7	R	ok	floppy 2600 set_data_rate, 2602-2604 reset on bit 7
+ports	ibm-pc:port:0x3F0..0x3F7	S	ok	floppy 2667 fdc_data_read, 2616 fdc_data_write, 2205-2209 starts the command
+ports	ibm-pc:port:0x3F0..0x3F7	T	ok	floppy 2672 digital_input_register on read, 2620 set_data_rate on write
+ports	ibm-pc:port:0x3F0..0x3F7	U	ok	floppy 2645/2648 status A/B only in PS/2 modes, else 2678 returns ~0
+ports	ibm-pc:port:0x3F0..0x3F1	1	ok	8431: PCTech RZ1000 IDE at 03F0-03F1
+ports	ibm-pc:port:0x3F0..0x3F1	2	ok	8432-8438: two 55h writes unlock, AAh locks
+ports	ibm-pc:port:0x3F0..0x3F1	3	ok	8441: 03F0 index port
+ports	ibm-pc:port:0x3F0..0x3F1	4	ok	8442: 03F1 data port
+ports	ibm-pc:port:0x3F0..0x3F1	5	ok	8442: 03F1 data port
+ports	ibm-pc:port:0x3F0..0x3F1	6	ok	8444-8456: registers 00-05 undefined, AAh locks
+ports	ibm-pc:port:0x3F0..0x3F1	S	ok	absent row 3: floppy default branch 2622-2625 only logs
+ports	ibm-pc:port:0x3F0..0x3F1	T	ok	absent row 5: floppy default branch 2622-2625 only logs
+ports	ibm-pc:port:0x3F0..0x3F1	R	ok	differs row 4: PC/AT falls out of case 1 (2647-2649) to 2678, ~0 truncated to 0xFF
+ports	ibm-pc:port:0x3F0..0x3F1	M	ok	floppy 1109-1111 installs fdc_baseio_w/fdc_baseio_r at base
+ports	ibm-pc:port:0x3F0..0x3F1	P	ok	floppy default branch 2622-2625 only logs
+ports	ibm-pc:port:0x3F8..0x3FF	1	ok	8458-8460: serial port 03F8-03FF (COM1)
+ports	ibm-pc:port:0x3F8..0x3FF	2	ok	8461-8472: chip overview, rates and FIFO
+ports	ibm-pc:port:0x3F8..0x3FF	3	ok	8476-8484: 03F8 THR/RBR/DLL, 03F9 DLM/IER
+ports	ibm-pc:port:0x3F8..0x3FF	4	ok	8485-8492: 03FA IIR/FCR, 03FB LCR, 03FC MCR
+ports	ibm-pc:port:0x3F8..0x3FF	5	ok	8493-8497: 03FD LSR, 03FE MSR, 03FF scratch
+ports	ibm-pc:port:0x3F8..0x3FF	6	ok	8499-8523: divisor latch table
+ports	ibm-pc:port:0x3F8..0x3FF	7	ok	8525-8540: IER bits
+ports	ibm-pc:port:0x3F8..0x3FF	8	ok	8542-8563: IIR bits
+ports	ibm-pc:port:0x3F8..0x3FF	9	ok	8565-8587: FCR bits
+ports	ibm-pc:port:0x3F8..0x3FF	10	ok	8589-8612: LCR bits
+ports	ibm-pc:port:0x3F8..0x3FF	11	ok	8614-8639: MCR bits
+ports	ibm-pc:port:0x3F8..0x3FF	12	ok	8641-8659: LSR bits
+ports	ibm-pc:port:0x3F8..0x3FF	13	ok	8661-8676: MSR bits
+ports	ibm-pc:port:0x3F8..0x3FF	M	ok	serialport 1188-1190 installs read/write handlers at base; 117-151 dispatches by register index
+ports	ibm-pc:port:0x3F8..0x3FF	N	ok	serialport 1188-1190 installs handlers; 190-212 dispatches the write by register index
+ports	ibm-pc:port:0x3F8..0x3FF	O	over	the quoted array line 441 gives the base only; 'serial1 defaults to dummy' and the install are dosbox.cpp 4528 and serialport.cpp 1130,1188-1190 (true around: dosbox-x:src/dosbox.cpp 4527-4530)

@@ -1,0 +1,5 @@
+sn76496 not written (carried to the next slice)
+saa1099-device not written (carried to the next slice)
+saa1099 not written (carried to the next slice)
+sn76496-device not written (carried to the next slice)
+final-check rc=0

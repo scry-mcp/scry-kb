@@ -1,0 +1,136 @@
+vother	vother:register:0x3B4	1	ok	3096-3097 give the address 0384/0304 (OCR of 03B4/03D4) and an index into the CRT controller's data registers
+vother	vother:register:0x3B4	2	ok	3103-3104 name bits 4-0 as the index reaching 0305/0385
+vother	vother:register:0x3B4	3	ok	3098-3100 dash bits 7-5 and read "Set to e, Undefined on Read"
+vother	vother:register:0x3B4	6	over	60-64 store 0x40 or 0x00 from bit 5 only; the OR into the data reads is at 363 (true around: src/hardware/vga_other.cpp:363)
+vother	vother:register:0x3B4	agrees dosbox-x 2	ok	58 masks the written value to 0x1f as the stored index
+vother	vother:register:0x3B4	agrees dosbox-x 3	agrees-no	68 returns the stored index; that its three high bits are zero is the mask at 58, not cited (found: src/hardware/vga_other.cpp:58)
+vother	vother:register:0x3B5	1	ok	3055-3057: index written to the Address register, data to the access port 03D5/0385 (0384/0385 are OCR of 03B4/03B5)
+vother	vother:register:0x3B5	2	ok	3058-3061 give bit 0 of the Miscellaneous Output register and the question mark in the figure
+vother	vother:register:0x3B5	3	ok	3062-3064 say exactly this advice
+vother	vother:register:0x3B5	w1	ok	72-76 switch on the stored index; 0x00 stores htotal and calls VGA_StartResize on change
+vother	vother:register:0x3B5	w2	ok	77-80 store hdend and resize when it changes
+vother	vother:register:0x3B5	w3	ok	81-82 store hsyncp and nothing else
+vother	vother:register:0x3B5	w4	ok	85-87: Tandy takes the high nibble as vsyncw, others 16; the low nibble to hsyncw
+vother	vother:register:0x3B5	w5	ok	90-94 resize on change, then 0xff on Tandy or 0x7f elsewhere
+vother	vother:register:0x3B5	w6	ok	96-98 store vadjust and resize on change
+vother	vother:register:0x3B5	w7	ok	100-105 resize on change, then 0xff on Tandy or 0x7f elsewhere
+vother	vother:register:0x3B5	w8	ok	107-108 store vsyncp only
+vother	vother:register:0x3B5	w9	ok	111 mask 0x1f, 112-113 resize on change and store
+vother	vother:register:0x3B5	w10	ok	116-118 cursor_start, its scan line and the enabled flag
+vother	vother:register:0x3B5	w11	ok	121-122 cursor_end and its scan line
+vother	vother:register:0x3B5	w12	ok	127-130 eight bits on MCGA, Olivetti and the 3270 PC, six elsewhere
+vother	vother:register:0x3B5	w13	ok	132-137 both bytes of display_start and cursor_start
+vother	vother:register:0x3B5	w14	ok	139-141 the low cursor location
+vother	vother:register:0x3B5	w15	ok	145-146 six bits into the high half, 149-150 the low byte
+vother	vother:register:0x3B5	w16	ok	153-157 xMode of InColor and HGC+ with resize on bit 1; 238-240 the illegal log
+vother	vother:register:0x3B5	w17	ok	165-166 underline and underline_location; 238-240 the log
+vother	vother:register:0x3B5	w18	ok	174 strikethrough; 238-240 the log
+vother	vother:register:0x3B5	w19	ok	182-185 store the exception and repaint the sixteen entries
+vother	vother:register:0x3B5	w20	ok	194-195 the protected and visible plane masks
+vother	vother:register:0x3B5	w21	ok	203-205 mask polarity, write mode and do-not-care bits
+vother	vother:register:0x3B5	w22	ok	213-214 foreground and background colours
+vother	vother:register:0x3B5	w23	ok	222 latchprotect
+vother	vother:register:0x3B5	w24	ok	230-232 store the entry and step the index
+vother	vother:register:0x3B5	w25	ok	238-240 log only, no store
+vother	vother:register:0x3B5	r1	ok	245-254 return the stored bytes, with the Tandy packing at 252-253
+vother	vother:register:0x3B5	r2	ok	255-262 return vtotal, vadjust, vdend, vsyncp
+vother	vother:register:0x3B5	r3	ok	263-272 return max_scanline, cursor and display_start bytes
+vother	vother:register:0x3B5	r4	ok	273-280 return the cursor and light pen bytes
+vother	vother:register:0x3B5	r5	ok	283 resets the InColor index and 293 returns ~0
+vother	vother:register:0x3B5	r6	ok	289-293 log then return ~0
+vother	vother:register:0x3B5	agrees dosbox-x 1	agrees-no	75 is one case's store and 293 a read default; neither shows the switch on the index (72) that makes the data port write the indexed register (found: src/hardware/vga_other.cpp:71-76)
+vother	vother:register:0x3B0	1	ok	1408 gates on HERC/MDA; 1409-1416 register base+i*2 to the index handler and +1 to the data handler
+vother	vother:register:0x3B0	2	ok	1413 registers write_crtc_index_other at base+i*2, 0x3B0 at i=0
+vother	vother:register:0x3B0	3	ok	1415 registers the read handler and 68 returns the stored index
+vother	vother:register:0x3B2	1	ok	same loop; 0x3B2 is the i=1 even address
+vother	vother:register:0x3B2	2	over	1413 registers the handler only; the shared index is the single store at 58 reached from every even port (true around: src/hardware/vga_other.cpp:58,1409-1416)
+vother	vother:register:0x3B2	3	ok	1415 and 68
+vother	vother:register:0x3B6	1	ok	same loop; 0x3B6 is the i=3 even address
+vother	vother:register:0x3B6	2	over	1413 registers the handler only; sharing with the other even addresses needs the loop at 1409-1416 (true around: src/hardware/vga_other.cpp:1409-1416)
+vother	vother:register:0x3B6	3	ok	1415 and 68
+vother	vother:register:0x3B1	1	ok	1414 registers the data handler at base+i*2+1, 0x3B1 at i=0
+vother	vother:register:0x3B1	2	over	1414 registers the handler only; the index-selected write is the switch at 72 (true around: src/hardware/vga_other.cpp:71-72,1409-1416)
+vother	vother:register:0x3B1	3	over	1416 and 243-244 show the registration and the switch; the returns are at 246-280 (true around: src/hardware/vga_other.cpp:243-280)
+vother	vother:register:0x3B3	1	ok	same loop; 0x3B3 is the i=1 odd address
+vother	vother:register:0x3B3	2	over	1414 registers the handler only; the index-selected write is the switch at 72 (true around: src/hardware/vga_other.cpp:71-72,1409-1416)
+vother	vother:register:0x3B3	3	over	1416 and 243-244 show the registration and the switch; the returns are at 246-280 (true around: src/hardware/vga_other.cpp:243-280)
+vother	vother:register:0x3B7	1	ok	same loop; 0x3B7 is the i=3 odd address
+vother	vother:register:0x3B7	2	over	1414 registers the handler only; the index-selected write is the switch at 72 (true around: src/hardware/vga_other.cpp:71-72,1409-1416)
+vother	vother:register:0x3B7	3	over	1416 and 243-244 show the registration and the switch; the returns are at 246-280 (true around: src/hardware/vga_other.cpp:243-280)
+vother	vother:register:0x3B8	1	over	1185-1188 and 1428 show the dispatch and registration; the stores of mode_control are at 1193, 1202 and 1224-1225 (true around: src/hardware/vga_other.cpp:1193,1202,1224-1225)
+vother	vother:register:0x3B8	2	ok	1190-1208: clearing is unconditional, setting is gated by enable_bits&0x1
+vother	vother:register:0x3B8	3	ok	1209-1222: clearing unconditional, setting gated by enable_bits&0x2, draw_base moved 32K
+vother	vother:register:0x3B8	4	ok	1223-1225: blinking from bit 5, the 0x82 pair masked, the rest from val
+vother	vother:register:0x3B8	5	ok	1228-1234: store when it changes and VGA_SetupHandlers
+vother	vother:register:0x3BA	1	over	1244-1250 name the register and 1427 registers the handler; the returned byte is at 1296 (true around: src/hardware/vga_other.cpp:1296)
+vother	vother:register:0x3BA	2	ok	1256 starts at 0x72; 1259-1271 bit 7 with the "(right??)" hedge; 1273-1275 bit 0
+vother	vother:register:0x3BA	3	ok	1277-1280 bit 3 when neither sync; 1283-1290 the card type into bits 4-6
+vother	vother:register:0x3BF	1	over	1228-1230 store the enable byte; the gating of the protected bits is the enable_bits tests at 1201 and 1215 (true around: src/hardware/vga_other.cpp:1201,1215)
+vother	vother:register:0x3BF	2	ok	1229-1234: store on change and VGA_SetupHandlers
+vother	vother:register:0x3DB	1	over	1346 names IS_TANDY_ARCH, which is Tandy and PCjr (true around: include/dosbox.h:237); 382-383 clear the trigger
+vother	vother:register:0x3DB	2	ok	380 discards val; 382-383 clear the trigger on the port
+vother	vother:register:0x3DC	1	over	379-385 stop at the case label; the body is 386-396 (true around: src/hardware/vga_other.cpp:385-396)
+vother	vother:register:0x3DC	2	ok	380-384: val discarded, the 0x3DB address clears the trigger
+vother	vother:register:0x3DC	3	ok	386-396: set the trigger, compute the position from the timings
+vother	vother:register:0x3DC	4	over	397-399 hold the break and two braces; the whole path is 385-399 (true around: src/hardware/vga_other.cpp:385-399)
+vother	vother:register:0x3D0	1	ok	1436 lists the machines, 1454 adds MCGA; 1438-1442 the even/odd split
+vother	vother:register:0x3D0	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D0	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D1	1	ok	same block, 0x3D1 is the i=0 odd address
+vother	vother:register:0x3D1	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D1	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D2	1	ok	same block, 0x3D2 is the i=1 even address
+vother	vother:register:0x3D2	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D2	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D3	1	ok	same block, 0x3D3 is the i=1 odd address
+vother	vother:register:0x3D3	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D3	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D4	1	ok	1436 lists the machines, 1454 adds MCGA; 1438-1442 the even/odd split
+vother	vother:register:0x3D4	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D4	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D4	4	ok	1445-1450: only base 0x3d4 and base+1 registered on Amstrad
+vother	vother:register:0x3D5	1	ok	1436 lists the machines, 1454 adds MCGA; 1438-1442 the even/odd split
+vother	vother:register:0x3D5	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D5	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D5	4	ok	1445-1450: only base 0x3d4 and base+1 registered on Amstrad
+vother	vother:register:0x3D6	1	ok	same block, 0x3D6 is the i=3 even address
+vother	vother:register:0x3D6	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D6	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D7	1	ok	same block, 0x3D7 is the i=3 odd address
+vother	vother:register:0x3D7	2	ok	1439-1440 and 1457-1458
+vother	vother:register:0x3D7	3	ok	1441-1442 and 1459-1460
+vother	vother:register:0x3D8	1	ok	2215: 03D8 Mode Select Register
+vother	vother:register:0x3D8	2	ok	2216-2219 bit 0 40/80, 2220-2221 bit 1 alphanumeric/graphics, 2222-2223 and 2230 bit 2 colour/B&W
+vother	vother:register:0x3D8	3	ok	2224-2227 video signal and 640x200 B&W graphics, 2231-2232 bits 3 and 4
+vother	vother:register:0x3D8	4	ok	2228-2229 blinking, 2233 Bit 5 Blink Enable
+vother	vother:register:0x3D8	5	ok	720 stores the byte, 721 clears attr.disabled on bit 3, 752-753 resize on bit 0
+vother	vother:register:0x3D8	6	vs	its subject is bits 1, 2 and 4 choosing the modes, which official rows 2 and 3 (2217-2221, 2231-2232) already speak of, so it is not extra; the text branch it also names is 745-746, not quoted
+vother	vother:register:0x3D8	7	over	722-724 show the MCGA skip only; the store of the byte is at 720 (true around: src/hardware/vga_other.cpp:720)
+vother	vother:register:0x3D8	8	ok	756-780 the other cases, 1368-1376 the Amstrad and Olivetti registrations
+vother	vother:register:0x3D8	9	ok	695-704: the stored byte on MCGA and the 3270 PC, ~0 elsewhere
+vother	vother:register:0x3D8	10	ok	4352-4354 store the state and set the two blink bits, 4360 rebuild the table
+vother	vother:register:0x3D8	agrees dosbox-x 2	agrees-no	718-726 show only bit 1 (0x2); bit 0's resize is at 752 and bit 2's use at 731, neither cited (found: src/hardware/vga_other.cpp:731,752)
+vother	vother:register:0x3D8	agrees dosbox-x 3	ok	721 takes bit 3, 726 bit 4 and 727-735 its branches
+vother	vother:register:0x3D8	agrees dosbox-x 4	ok	748 passes bit 5, 4353-4354 set the attribute and Tandy blink bits
+vother	vother:register:0x3D9	1	ok	2234: 03D9 Color Select Register
+vother	vother:register:0x3D9	2	ok	2235-2238 name bits 0-3 as background blue, green, red and intensity
+vother	vother:register:0x3D9	3	over	2239-2240 say "Bit 5 color Select"; that it chooses the palette is not in the lines
+vother	vother:register:0x3D9	4	vs	its subject is bits 0-4's roles, which official rows 2 and 3 (2235-2239) already speak of, so it is not extra
+vother	vother:register:0x3D9	5	ok	647-650 store the byte and return on the 256-colour MCGA mode
+vother	vother:register:0x3D9	6	ok	666-677: the 2-colour/DCGA table and overscan, the text border
+vother	vother:register:0x3D9	7	ok	678-682: Amstrad and default break with no change
+vother	vother:register:0x3D9	8	ok	1360-1365: write_cga at 0x3d9, read_cga on MCGA and the 3270 PC
+vother	vother:register:0x3D9	agrees dosbox-x 2	ok	655 takes bits 0-3 as the background, 662-663 the border and overscan
+vother	vother:register:0x3D9	agrees dosbox-x 3	ok	654 takes bit 4 as the base, 658 bit 5 choosing the table
+vother	vother:register:0x3DD	1	ok	763 stores val&0x0F, 1368-1369 register it on Amstrad
+vother	vother:register:0x3DD	2	ok	763: val & 0x0F
+vother	vother:register:0x3DE	1	over	765-767 and 1368-1376 register the port; the stores are at 770 (Olivetti) and 774 (Amstrad) (true around: src/hardware/vga_other.cpp:769-774)
+vother	vother:register:0x3DE	2	over	774 stores val&0x03 in the else; that the else is Amstrad needs the registration at 1368-1372 (true around: src/hardware/vga_other.cpp:1368-1376)
+vother	vother:register:0x3DE	3	ok	769-772 store the OGC control and re-enter write_cga on bit 0; 1374-1375 register it
+vother	vother:register:0x3DF	1	ok	778 stores val&0x0F, 1371 registers it on Amstrad
+vother	vother:register:0x3DF	2	ok	778: val & 0x0F
+vother	vother:register:0x188	1	over	685-690 name the register and 1378-1380 register the handler; the returned byte is at 691 (true around: src/hardware/vga_other.cpp:691)
+vother	vother:register:0x188	2	ok	686-689 define the bits and the reported answer, 691 returns 0x07
+vother	vother:register:0x3DA	1	vs	the Tandy capture, a document of this dictionary, names 03DA as the Write Video Array Address and Read Status register at datasheet:Tandy1000SL-Technical-Reference.raw.txt:2242, so the note is not extra
+vother	vother:register:0x3DA	2	ok	1041 stores the byte whole into reg_index
+vother	vother:register:0x3DA	3	over	1398 registers the handler; the Tandy gate is at 1382 (true around: src/hardware/vga_other.cpp:1382-1401)

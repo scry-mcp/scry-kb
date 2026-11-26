@@ -1,0 +1,271 @@
+int2f	ibm-pc:call:0x2F/0x08/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x01	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x02	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x03	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x03	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x03	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x08/0x03	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	12	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x10/0x00	8	ok	differs row 2 holds: FFh only when enable_share_exe, 00h otherwise, 01h never (dos_misc.cpp 328-332)
+int2f	ibm-pc:call:0x2F/0x13/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	12	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	13	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	14	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	15	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x00	16	vs	extra on AX at return, but official line INTERRUP.K 5544-5547 (BUG: Novell DOS 7 IBMBIO.COM trashed AX on return, later releases preserved it) speaks of AX on return; should be differs naming that row/closure
+int2f	ibm-pc:call:0x2F/0x13/0x02	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x02	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x13/0x02	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	12	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	16	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x12/0x16	10	over	'nothing else set' for a closed handle: line 377 (else mem_writeb(sftptr+sftofs,0)) writes a zero reference count into the entry before the return at 379 (true around: src/dos/dos_misc.cpp:376-379)
+int2f	ibm-pc:call:0x2F/0x12/0x16	13	vs	differs shows no difference: the lines only show a local rel_entry and 'store it in no register' is a negation over lines that are not the whole body; BX unchanged is an absent needing the whole case
+int2f	ibm-pc:call:0x2F/0x12/0x16	14	ok	stores 0xC000 in AX, a specific value the row's 'AX destroyed' does not give (dos_misc.cpp 447-449)
+int2f	ibm-pc:call:0x2F/0x12/0x16	15	over	'fills the entry from the open file ... time, date, size and position': in the branch handle>=DOS_FILES (383-390) open mode, attribute, device header, time, date, size, position are constants 0x02/0/0/0, only device info word comes from the file
+int2f	ibm-pc:call:0x2F/0x16/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x00	agrees dosbox-x 2	agrees-no	lines 499-500 (reg_ax=0x301; return true) store AL=01h only, under the hack condition of 497-498 not cited; row 2 has statuses 00h/01h/FFh/80h and the 00h path (AX untouched, comment 496-497, return true after the if) is not in them
+int2f	ibm-pc:call:0x2F/0x16/0x05	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	12	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	13	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	14	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	15	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	16	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	5	over	'nonzero if it must not' but INTERRUP.L 75 says 'CX <> 0 if Windows should not load': the hedge 'should' became 'must'
+int2f	ibm-pc:call:0x2F/0x16/0x05	17	over	'Only for DOS/V ...': the quoted lines 544-550 show the block but not that nothing else in the case sets ES:BX (true around: src/dos/dos_misc.cpp:501-565)
+int2f	ibm-pc:call:0x2F/0x16/0x05	18	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x05	19	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x06	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x07	8	over	'selects a subfunction only for DOSMGR': the quoted lines 588-617 do not show the switch sits inside if (reg_bx == 0x15) (true around: src/dos/dos_misc.cpp:587-622)
+int2f	ibm-pc:call:0x2F/0x16/0x07	9	vs	differs shows no difference from row 4: the DOSMGR cases storing results in AX, BX, CX, DX and ES is what row 4 says, so agrees
+int2f	ibm-pc:call:0x2F/0x16/0x0A	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x0A	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x0A	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x0A	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x0A	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x0A	6	over	note's own lines 629 and 633-635 show the condition and the return, not the stores of AX, BX, CX or any 4.00 (true around: src/dos/dos_misc.cpp:630-632)
+int2f	ibm-pc:call:0x2F/0x16/0x0A	agrees dosbox-x 2	ok	line 630 stores the value the row names (AX=0, BX=0x400, CX=2)
+int2f	ibm-pc:call:0x2F/0x16/0x0A	agrees dosbox-x 3	ok	line 631 stores the value the row names (AX=0, BX=0x400, CX=2)
+int2f	ibm-pc:call:0x2F/0x16/0x0A	agrees dosbox-x 4	ok	line 632 stores the value the row names (AX=0, BX=0x400, CX=2)
+int2f	ibm-pc:call:0x2F/0x16/0x11	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x11	11	vs	extra but official line INTERRUP.L 513 'MS-DOS 7 kernel' (row 1) speaks of the call belonging to DOS 7, the subject of 'answered only from DOS version 7' (arguable; the DOSSETUP/KRNL386 hack part is a true extra)
+int2f	ibm-pc:call:0x2F/0x16/0x11	agrees dosbox-x 2	ok	line 472 stores the value the row names
+int2f	ibm-pc:call:0x2F/0x16/0x11	agrees dosbox-x 5	ok	line 473 stores the value the row names
+int2f	ibm-pc:call:0x2F/0x16/0x12	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x12	7	vs	extra but official line INTERRUP.L 524 'MS-DOS 7 kernel' (row 1) speaks of the call belonging to DOS 7, the subject of 'answered only from DOS version 7' (arguable)
+int2f	ibm-pc:call:0x2F/0x16/0x12	agrees dosbox-x 2	ok	line 478 reg_ax=0 stores what the row names
+int2f	ibm-pc:call:0x2F/0x16/0x13	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x13	10	vs	extra but official line INTERRUP.L 546 'MS-DOS 7 kernel' (row 1) speaks of the call belonging to DOS 7, the subject of 'answered only from DOS version 7' (arguable; the initial path C:\WINDOWS\SYSTEM.DAT is a true extra)
+int2f	ibm-pc:call:0x2F/0x16/0x13	agrees dosbox-x 5	ok	lines 485-487 fill the buffer at ES:DI / set AX=0
+int2f	ibm-pc:call:0x2F/0x16/0x13	agrees dosbox-x 2	ok	lines 485-487 fill the buffer at ES:DI / set AX=0
+int2f	ibm-pc:call:0x2F/0x16/0x13	agrees dosbox-x 4	ok	lines 485-487 fill the buffer at ES:DI / set AX=0
+int2f	ibm-pc:call:0x2F/0x16/0x14	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x14	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x14	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x14	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x14	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x14	agrees dosbox-x 2	ok	line 492 reads the pathname at ES:DI into regpath
+int2f	ibm-pc:call:0x2F/0x16/0x80	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x80	agrees dosbox-x 2	ok	line 643 reg_al=0
+int2f	ibm-pc:call:0x2F/0x16/0x89	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x89	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x16/0x8F	10	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x1A/0x00	agrees dosbox-x 2	ok	line 862 stores AL=0xFF under ANSI_SYS_installed()
+int2f	ibm-pc:call:0x2F/0x17/0x00	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x00	agrees dosbox-x 2	ok	nothing: early exit line 652 returns false with no store, AX stays 1700h
+int2f	ibm-pc:call:0x2F/0x17/0x00	agrees dosbox-x 3	ok	lines 665-666 store AL=1, AH=1, so AX is not 1700h
+int2f	ibm-pc:call:0x2F/0x17/0x01	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x01	agrees dosbox-x 2	ok	line 677 reg_ax=1 (non-Windows arm)
+int2f	ibm-pc:call:0x2F/0x17/0x02	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x02	agrees dosbox-x 3	ok	line 682 reg_ax=0 is the failure value
+int2f	ibm-pc:call:0x2F/0x17/0x03	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	11	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x03	10	over	'the 16-bit CX alone': lines 700-701 show CX used as the size but not that SI is never read (true around: src/dos/dos_misc.cpp:695-751)
+int2f	ibm-pc:call:0x2F/0x17/0x03	12	wrong	'SDL2-or-macOS arm ... passed to SetClipboard': for SDL2 the code calls SDL_SetClipboardText: line 743 'if (SDL_SetClipboardText(result.c_str()) == 0) reg_ax++;'; SetClipboard (745) is the non-SDL2 branch only
+int2f	ibm-pc:call:0x2F/0x17/0x03	agrees dosbox-x 5	agrees-no	lines 710 and 745 show two arms setting AX nonzero; the SDL2 arm (743 SDL_SetClipboardText == 0 then reg_ax++) and the Windows arm (reg_ax++ after SetClipboardData) are not cited, so only part of the row is shown
+int2f	ibm-pc:call:0x2F/0x17/0x03	agrees dosbox-x 6	ok	line 697 reg_ax=0 is the failure value
+int2f	ibm-pc:call:0x2F/0x17/0x04	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x04	agrees dosbox-x 3	ok	lines 754, 757-763, 793-794, 797 store DX:AX with the size or 0
+int2f	ibm-pc:call:0x2F/0x17/0x05	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	5	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	6	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	7	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	8	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	9	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x05	agrees dosbox-x 3	ok	lines write to ES:BX / set AX as the row says
+int2f	ibm-pc:call:0x2F/0x17/0x05	agrees dosbox-x 4	ok	lines write to ES:BX / set AX as the row says
+int2f	ibm-pc:call:0x2F/0x17/0x05	agrees dosbox-x 5	ok	lines write to ES:BX / set AX as the row says
+int2f	ibm-pc:call:0x2F/0x17/0x08	1	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x08	2	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x08	3	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x08	4	ok	says what its lines say
+int2f	ibm-pc:call:0x2F/0x17/0x08	5	ok	says what its lines say

@@ -1,0 +1,15 @@
+SLICE: mame-sup2-06, dictionary `z80scc-commands` (9 listed entries, all read against their lines).
+
+FIXED: 1 — `z80scc:command:0x130`, closure `agrees mame 3` (row 3, error reset). The agrees over 1810-1811 showed only the FIFO step: no WR1 mode and no special-condition hold. Rebuilt on the code that does it: closure 1809-1811 (the command logs and, with the FIFO not empty, calls `m_rx_fifo_rp_step`) plus a new region `z80scc.cpp:2387-2398` from `data_read` (error status load 2387, the `WR1_PARITY_IS_SPEC_COND` gate 2390, the interrupt with no step 2391-2394, the step only in the else 2395-2398), closed as a second `agrees` on row 3. Entry items 12 to 23, faults 0.
+
+KEPT: 3, each with the line that shows the reader wrong (the callee table leaves `reset` to the engine, and the contract allows `unfollowed` exactly there; 452-453 of `docs/new-emulator.md` also requires "the table does not follow it", which is what holds here):
+
+- `z80scc:command:0x240..0x27F`, `unfollowed mame 2` (line 2025): `callees.json` holds `"mame:reset": "engine"`; `docs/new-emulator.md:361` and `452-453` read "`unfollowed` closes only a call the table leaves to another entry, to the engine or to several bodies" and its test is "the cited call is the one the behaviour goes through, the table does not follow it, and no cited line shows the behaviour by itself". 2025 holds only that call, no effect of the entry's own code, so an `agrees` through it is refused by the check.
+- `z80scc:command:0x280..0x2BF`, `unfollowed mame 2` (line 2029): the same decision and rule; 2029 holds only the call.
+- `z80scc:command:0x2C0..0x2FF`, `unfollowed mame 2` (lines 2039 and 2046): the same decision and rule; both places hold only calls to `mame:reset`.
+
+CHECK: `z80scc-commands` `rows check --partial` rc=0 (`TOTAL entries 16, items 198, open 0, faults 0`) and `rows check` whole rc=0. Every other dictionary of the folder re-checked `--partial` rc=0 (upd1990a, upd1990a-commands, upd1990a-device, z80scc, z80scc-device, z80scc-ports, z80sio, z80sio-commands, z80sio-device, z80sio-ports), because the new region cites lines `z80scc-ports` also holds.
+
+ALSO CHANGED: none. With the reader's complaints in mind I re-read every other `agrees`, `unfollowed` and negation of the nine entries: 0x00..0x3F and 0x100 and 0x200..0x23F `nothing` closures each cover one whole case body; the `absent` notes of 0x40..0x7F, 0x80..0xBF and 0xC0..0xFF cover whole case bodies; 0x108 shows the Z85X30 gate with the pointer store; 0x128's WR1 enable guard (1250) is inside the entry as a region and closed `structure`, as the reader accepted; 0x138 (1789-1797) shows the IEO search, the zeroing and the re-check; 0x2C0's 2041-2042/2049-2050 show the shift bits restored and MIE/SHSL/DLC set. Nothing else was rewritten.
+
+QUESTIONS: none.

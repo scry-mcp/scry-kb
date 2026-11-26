@@ -1,0 +1,2 @@
+int1a not written (carried to the next slice)
+writer-check rc=0

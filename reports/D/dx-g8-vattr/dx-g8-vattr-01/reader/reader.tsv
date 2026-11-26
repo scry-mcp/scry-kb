@@ -1,0 +1,92 @@
+vattr	vattr:register:0x3C0	1	ok	datasheet 3939-3940: "This read/write register is at address hex 03CO"
+vattr	vattr:register:0x3C0	2	ok	datasheet 3948-3950: an internal address flip-flop controls the selection
+vattr	vattr:register:0x3C0	3	ok	datasheet 3950-3951: reading Input Status Register 1 clears the flip-flop and selects the Address register
+vattr	vattr:register:0x3C0	4	ok	datasheet 3952-3953: the next write after the index is loaded loads the data register
+vattr	vattr:register:0x3C0	5	ok	datasheet 3953-3956: toggles for each write to 03CO and not for reads of 03CO or 03C1
+vattr	vattr:register:0x3C0	6	ok	datasheet 3963-3966: bit 5 set to 0 loads the internal palette, set to 1 for normal operation
+vattr	vattr:register:0x3C0	7	ok	datasheet 3968-3972: do not access the palette with the bit 1; Type 1 disables it, Type 2 does not and the value cannot be ensured
+vattr	vattr:register:0x3C0	8	ok	datasheet 3973-3974: bits 4-0 hold the index to the data registers
+vattr	vattr:register:0x3C0	9	ok	datasheet 3939-3940 call it a read/write register
+vattr	vattr:register:0x3C0	10	ok	datasheet 3954-3956: reads of 03CO or 03C1 do not toggle the flip-flop
+vattr	vattr:register:0x3C0	101	ok	vga_attr.cpp 195-196 return before any work when vga_reg_lockout is set
+vattr	vattr:register:0x3C0	102	over	(true around: dosbox-x:src/hardware/vga_attr.cpp 212-215) 185-187 test attr(disabled)&1 and never name IPAS or bit 5; 214-215 are where val&0x20 sets and clears that bit
+vattr	vattr:register:0x3C0	103	over	(true around: dosbox-x:src/hardware/vga_attr.cpp 211-216) "before latching and after" is not in 211 and 216; 212 latches the index between them
+vattr	vattr:register:0x3C0	104	vs	rows 1 and 9 say the register is read/write at 03C0, so reading there is their subject; this is a differs for the EGA, not an extra
+vattr	vattr:register:0x3C0	105	vs	row 3 says reading Input Status Register 1 clears the flip-flop; this is a differs naming row 3, not an extra
+vattr	vattr:register:0x3C0	agrees dosbox-x 2	ok	212-213 store the index and raise the internal attrindex flag on the write
+vattr	vattr:register:0x3C0	agrees dosbox-x 3	ok	vga_misc.cpp 68 clears attrindex in the 3DA read handler
+vattr	vattr:register:0x3C0	agrees dosbox-x 4	ok	236-237 and 249 switch on the latched index and store the palette entry
+vattr	vattr:register:0x3C0	agrees dosbox-x 5	agrees-no	236 is the data-write branch only; the index write sets the flip-flop at vga_attr.cpp:212-213, uncited, so "each write" is not shown
+vattr	vattr:register:0x3C0	agrees dosbox-x 5	ok	by doing nothing: 183-188 is the whole 03C0 read body and stores nothing
+vattr	vattr:register:0x3C0	agrees dosbox-x 6	ok	214-215 keep bit 5 in attr(disabled), the flag that gates the palette write at 248
+vattr	vattr:register:0x3C0	agrees dosbox-x 8	ok	212 stores val & 0x1F as the index
+vattr	vattr:register:0x3C0	agrees dosbox-x 9	ok	183-188 is the 03C0 read handler returning a value
+vattr	vattr:register:0x3C0	agrees dosbox-x 10	ok	by doing nothing: 422-426 is a read case that stores nothing
+vattr	vattr:register:0x3C1	1	ok	datasheet 3918-3921: 03CO is the write address and 03C1 the read address
+vattr	vattr:register:0x3C1	2	ok	datasheet 3918-3921: the data registers are selected by writing their index to the Address register, and 03C1 is the read address
+vattr	vattr:register:0x3C1	101	vs	row 1 gives 03C1 as the read address, so an EGA write alias there is its subject; differs naming row 1, not extra
+vattr	vattr:register:0x3C1	102	vs	row 2 says a read of 03C1 returns the selected data register; on the EGA no read handler exists, so this is an absent naming row 2
+vattr	vattr:register:0x3C1	agrees dosbox-x 2	ok	426 returns the palette entry at the latched index in the 03C1 read handler
+vattr	vattr:register:0x00..0x0F	1	ok	datasheet 3975-3977: indexes hex 00 through 0F, write address 03CO, read address 03C1
+vattr	vattr:register:0x00..0x0F	2	ok	datasheet 3983-3987: 6-bit registers (bits 5-0) mapping attribute or graphic color to display color
+vattr	vattr:register:0x00..0x0F	3	ok	datasheet 3990-3993: the palette values go to the video DAC as addresses into its registers
+vattr	vattr:register:0x00..0x0F	4	ok	datasheet 3987-3989: modify them only during the vertical retrace interval
+vattr	vattr:register:0x00..0x0F	5	ok	datasheet 3994-3996: accessed only with bit 5 of the Address register 0; with it 1 writes are "don't care"
+vattr	vattr:register:0x00..0x0F	6	ok	datasheet 3975-3977: their read address is hex 03C1
+vattr	vattr:register:0x00..0x0F	7	ok	datasheet 3995-3996: with the bit 1, reads return undefined data
+vattr	vattr:register:0x00..0x0F	101	ok	vga_attr.cpp 256-264: with the plane mask not 0x0F every entry but attr(index) is re-sent
+vattr	vattr:register:0x00..0x0F	102	ok	vga_attr.cpp 243-247: on CGA-4/DCGA a nonzero write to index 0 stores 0
+vattr	vattr:register:0x00..0x0F	103	ok	vga_attr.cpp 426 returns the stored entry where the document leaves the value undefined
+vattr	vattr:register:0x00..0x0F	agrees dosbox-x 2	ok	112-115 mask the value to 6 bits and store it
+vattr	vattr:register:0x00..0x0F	agrees dosbox-x 3	ok	154 hands the index and value to VGA_DAC_CombineColor
+vattr	vattr:register:0x00..0x0F	agrees dosbox-x 5	agrees-no	248-249 gate the store on attr(disabled)&1; no cited line ties that flag to bit 5 of the Address register (vga_attr.cpp:214-215)
+vattr	vattr:register:0x00..0x0F	agrees dosbox-x 6	agrees-no	426 returns the indexed entry; no cited line names 03C1 (registration at vga_attr.cpp:451-453)
+vattr	vattr:register:0x10	1	ok	datasheet 3997-3999: read/write register at index hex 10, write address 03CO, read address 03C1
+vattr	vattr:register:0x10	2	ok	datasheet 4019-4023: bit 7 takes P5/P4 from the internal palette (0) or from Color Select bits 1 and 0 (1); capture reads "oof" for "of"
+vattr	vattr:register:0x10	3	ok	datasheet 4025-4028: bit 6 samples 8 bits for 256-color mode and is set to 0 in all other modes
+vattr	vattr:register:0x10	4	ok	datasheet 4029-4036: bit 5 forces pel panning to 0 from line compare until vertical sync; 0 has no effect
+vattr	vattr:register:0x10	5	ok	datasheet 4037-4040: bit 3 0 selects background intensity, 1 enables blinking
+vattr	vattr:register:0x10	6	ok	datasheet 4041-4049: bit 2 0 makes the ninth dot the background, 1 enables line-graphics codes CO-OF
+vattr	vattr:register:0x10	7	ok	datasheet 4050-4053: bit 2 should be 0 for fonts without the line-graphics codes
+vattr	vattr:register:0x10	8	ok	datasheet 4056-4058: bit 1 1 selects monochrome emulation, 0 color emulation
+vattr	vattr:register:0x10	9	ok	datasheet 4059-4060: bit 0 1 selects the graphics mode
+vattr	vattr:register:0x10	10	ok	datasheet 3998-3999: its read address is hex 03C1
+vattr	vattr:register:0x10	101	ok	vga_attr.cpp 276-280: a bit-7 change re-sends all sixteen palette entries
+vattr	vattr:register:0x10	102	ok	vga_attr.cpp 281-284: a bit-3 change calls VGA_SetBlinking(val&0x8)
+vattr	vattr:register:0x10	103	ok	vga_attr.cpp 286-291: bits 0 or 6 call VGA_DetermineMode and the odd-even check; bit 6 in M_VGA starts a resize
+vattr	vattr:register:0x10	104	ok	vga_attr.cpp 293-306: a bit-2 change recomputes text pel panning, adding one for 9-dot characters
+vattr	vattr:register:0x10	105	over	(true around: dosbox-x:src/hardware/vga_attr.cpp 272-274) "before it is stored" is not in 272-273; 274 stores val
+vattr	vattr:register:0x10	agrees dosbox-x 2	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 3	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 4	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 5	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 6	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 8	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 9	ok	274 stores val in mode_control
+vattr	vattr:register:0x10	agrees dosbox-x 10	agrees-no	428 returns mode_control; no cited line names 03C1 (registration at vga_attr.cpp:451-453)
+vattr	vattr:register:0x11	1	ok	datasheet 4061-4064: read/write register at index hex 11, write address 03CO, read address 03C1
+vattr	vattr:register:0x11	2	ok	datasheet 4068-4070: bits 7-0 select the border color in the SO-column modes and in graphics modes other than 4, 5 and D
+vattr	vattr:register:0x11	3	ok	datasheet 4062-4063: its read address is hex 03C1
+vattr	vattr:register:0x11	agrees dosbox-x 2	ok	329 stores val in overscan_color
+vattr	vattr:register:0x11	agrees dosbox-x 3	agrees-no	430 returns overscan_color; no cited line names 03C1 (registration at vga_attr.cpp:451-453)
+vattr	vattr:register:0x12	1	ok	datasheet 4071-4073: read/write register at index hex 12, write address 03CO, read address 03C1
+vattr	vattr:register:0x12	2	ok	datasheet 4079-4081: a bit set in the Enable Color Plane field, bits 3-0, enables the matching color plane
+vattr	vattr:register:0x12	3	ok	datasheet 4072-4073: its read address is hex 03C1
+vattr	vattr:register:0x12	101	ok	vga_attr.cpp 335-340: a change of the low four bits re-sends all sixteen palette entries
+vattr	vattr:register:0x12	agrees dosbox-x 2	ok	338 and 342 store val in color_plane_enable on both paths
+vattr	vattr:register:0x12	agrees dosbox-x 3	agrees-no	432 returns color_plane_enable; no cited line names 03C1 (registration at vga_attr.cpp:451-453)
+vattr	vattr:register:0x13	1	ok	datasheet 4082-4084: read/write register at index hex 13, write address 03CO, read address 03C1
+vattr	vattr:register:0x13	2	ok	datasheet 4091-4096: bits 3-0 select the pels the video data shifts left, in alphanumeric and graphics modes
+vattr	vattr:register:0x13	3	ok	datasheet 4083-4084: its read address is hex 03C1
+vattr	vattr:register:0x13	101	ok	vga_attr.cpp 354-356: the write marks a complete frame and a new draw and stores val & 0xF
+vattr	vattr:register:0x13	agrees dosbox-x 2	ok	356 stores val & 0xF in horizontal_pel_panning
+vattr	vattr:register:0x13	agrees dosbox-x 3	agrees-no	434 returns horizontal_pel_panning; no cited line names 03C1 (registration at vga_attr.cpp:451-453)
+vattr	vattr:register:0x14	1	ok	datasheet 4111-4113: read/write register at index hex 14, write address 03CO, read address 03C1
+vattr	vattr:register:0x14	2	ok	datasheet 4127-4131: bits 3,2 are the top two bits of the DAC value outside mode hex 13; in mode hex 13 the attribute is the value
+vattr	vattr:register:0x14	3	ok	datasheet 4134-4139: bits 1,0 can replace P4 and P5 to form the 8-bit DAC value
+vattr	vattr:register:0x14	4	ok	datasheet 4112-4113: its read address is hex 03C1
+vattr	vattr:register:0x14	101	ok	vga_attr.cpp 389-391: without VGA architecture a write stores 0 and breaks
+vattr	vattr:register:0x14	102	over	(true around: dosbox-x:src/hardware/vga_attr.cpp 393-397) "a change of the register" is not in 396-397; 393 tests the inequality that makes the change
+vattr	vattr:register:0x14	agrees dosbox-x 2	ok	393-395 store val in color_select when it differs
+vattr	vattr:register:0x14	agrees dosbox-x 3	ok	393-395 store val in color_select when it differs
+vattr	vattr:register:0x14	agrees dosbox-x 4	agrees-no	436 returns color_select; no cited line names 03C1 (registration at vga_attr.cpp:451-453)

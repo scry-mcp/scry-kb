@@ -1,0 +1,3 @@
+gus rc=0 TOTAL entries 28, items 604, open 0, faults 0
+final-check rc=0
+all entries written

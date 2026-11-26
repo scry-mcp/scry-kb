@@ -1,0 +1,2 @@
+pas rc=0 TOTAL entries 41, items 1221, open 0, faults 0
+writer-check rc=0

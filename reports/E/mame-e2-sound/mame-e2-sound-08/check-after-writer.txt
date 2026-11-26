@@ -1,0 +1,2 @@
+c352 rc=0 TOTAL entries 10, items 79, open 0, faults 0
+writer-check rc=0

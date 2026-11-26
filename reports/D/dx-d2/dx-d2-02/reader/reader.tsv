@@ -1,0 +1,92 @@
+vectors	ibm-pc:vector:0x16	1	ok	OVERVIEW.LST 29 and INTERRUP.D 278 name INT 16 KEYBOARD and GET KEYSTROKE
+vectors	ibm-pc:vector:0x16	2	ok	279-281 give AH=00h, Return: AH = BIOS scan code, AL = ASCII character
+vectors	ibm-pc:vector:0x16	3	ok	10439 calls BIOS_SetupKeyboard; 1674-1675 set up call_int16 as "Keyboard" and RealSetVec(0x16)
+vectors	ibm-pc:vector:0x16	agrees dosbox-x 2	agrees-no	1334-1336 return the buffered key word in reg_ax; that AH is the scan code and AL the character is where the word is built (scan<<8 | char), src/dos/dos_keyboard_layout.cpp:675, not cited
+vectors	ibm-pc:vector:0x17	1	ok	OVERVIEW.LST 30 and INTERRUP.D 3754 name INT 17 PRINTER and WRITE CHARACTER
+vectors	ibm-pc:vector:0x17	2	ok	3755-3758 give AH=00h, AL character to write, DX printer number, Return: AH = printer status
+vectors	ibm-pc:vector:0x17	3	ok	12362 installs INT17_Handler as "Int 17 Printer" and 10447 sets vector 17h
+vectors	ibm-pc:vector:0x17	agrees dosbox-x 2	ok	6458-6462: case 0x00 sends reg_al to Putchar on parallelPortObjects[reg_dx] and stores getPrinterStatus() in reg_ah
+vectors	ibm-pc:vector:0x18	1	ok	OVERVIEW.LST 31 and INTERRUP.D 5287-5288 give the diskless boot hook called with no bootable disk
+vectors	ibm-pc:vector:0x18	2	ok	5289-5291 give BASIC in ROM rare outside IBM and the reboot on compatibles
+vectors	ibm-pc:vector:0x18	3	ok	10456 sets vector 18h and 12417 installs INT18_Handler
+vectors	ibm-pc:vector:0x18	agrees dosbox-x 2	ok	7742-7752 jump to ROM BASIC when ibm_rom_basic_size is set, else LOG_MSG and On_Software_CPU_Reset
+vectors	ibm-pc:vector:0x19	1	ok	OVERVIEW.LST 32 and INTERRUP.D 5527-5528 give the bootstrap loader rebooting without clearing memory or vectors
+vectors	ibm-pc:vector:0x19	2	ok	5531-5533 give sector 1 head 0 track 0 from A: to 0000h:7C00h, then the first hard disk
+vectors	ibm-pc:vector:0x19	3	ok	12393 installs INT19_Handler and 10452 sets vector 19h
+vectors	ibm-pc:vector:0x19	4	ok	7756-7762 is the whole handler: LOG_MSG then On_Software_CPU_Reset, no read of a boot sector; observable, so differs
+vectors	ibm-pc:vector:0x1A	1	ok	OVERVIEW.LST 33 and INTERRUP.D 5772 name INT 1A TIME and GET SYSTEM TIME
+vectors	ibm-pc:vector:0x1A	2	ok	5773-5775 give AH=00h, CX:DX ticks since midnight, AL midnight flag
+vectors	ibm-pc:vector:0x1A	3	ok	12365 installs INT1A_Handler and 10448 sets vector 1Ah
+vectors	ibm-pc:vector:0x1A	agrees dosbox-x 2	ok	3105-3112: BIOS_TIMER into reg_cx/reg_dx and BIOS_24_HOURS_FLAG into reg_al then cleared
+vectors	ibm-pc:vector:0x1B	1	ok	OVERVIEW.LST 34 and INTERRUP.E 9720 name INT 1B KEYBOARD CONTROL-BREAK HANDLER
+vectors	ibm-pc:vector:0x1B	2	ok	9721-9722 give INT 09 calling it when Control-Break is pressed
+vectors	ibm-pc:vector:0x1B	3	ok	9723-9724 give the short DOS routine that sets the Ctrl-C flag
+vectors	ibm-pc:vector:0x1B	4	ok	12396 installs INT1B_Break_Handler, 10457 sets 1Bh, dos.cpp 4840-4841 installs BIOS_1BHandler at 1Bh
+vectors	ibm-pc:vector:0x1B	agrees dosbox-x 2	ok	745-751 detect Ctrl-Break and set the flag, 757-758 set CS:IP to the break callback, callback.cpp 463-464 make it int 1b
+vectors	ibm-pc:vector:0x1B	agrees dosbox-x 3	ok	3446-3451 in BIOS_1BHandler set DOS_BreakFlag and DOS_BreakConioFlag; that handler is what 4840-4841 puts at 1Bh
+vectors	ibm-pc:vector:0x1C	1	ok	OVERVIEW.LST 35 and INTERRUP.E 9727 name INT 1C SYSTEM TIMER TICK
+vectors	ibm-pc:vector:0x1C	2	ok	9728-9729 give the INT 08 handler calling it on each clock tick
+vectors	ibm-pc:vector:0x1C	3	ok	12384 installs INT1C_Handler and 10449 sets vector 1Ch
+vectors	ibm-pc:vector:0x1C	agrees dosbox-x 2	ok	callback.cpp 392-403 CB_IRQ0 timer int8 stub writes int 1c (0x1ccd) and the PIC acknowledge
+vectors	ibm-pc:vector:0x1D	1	ok	OVERVIEW.LST 36 and INTERRUP.E 9735 name VIDEO PARAMETER TABLES
+vectors	ibm-pc:vector:0x1D	2	ok	9736-9737 give the default table at F000h:F0A4h for 100% compatible BIOSes
+vectors	ibm-pc:vector:0x1D	3	ok	469-478 take the table from ROMBIOS_GetMemory and RealSetVec(0x1d) to it, so not F000h:F0A4h
+vectors	ibm-pc:vector:0x1E	1	ok	OVERVIEW.LST 37 and INTERRUP.E 9756 name DISKETTE PARAMETERS
+vectors	ibm-pc:vector:0x1E	2	ok	9757-9758 give the default table at F000h:EFC7h for 100% compatible BIOSes
+vectors	ibm-pc:vector:0x1E	3	ok	9759-9760 give the advice to call INT 13/AH=00h after a change
+vectors	ibm-pc:vector:0x1E	4	ok	2026-2027 take the table from ROMBIOS_GetMemory and RealSetVec(0x1E) to it, so not F000h:EFC7h
+vectors	ibm-pc:vector:0x1E	5	ok	4900-4906 copy 11 bytes from vector 1Eh to 0000h:0522 and point the vector there
+vectors	ibm-pc:vector:0x1F	1	ok	OVERVIEW.LST 38 and INTERRUP.E 9809 name the 8x8 GRAPHICS FONT
+vectors	ibm-pc:vector:0x1F	2	ok	9810-9811 give 1024 bytes, 8 bytes per character 80h-FFh
+vectors	ibm-pc:vector:0x1F	agrees dosbox-x 2	ok	216-225 allocate 8*128 bytes from the font's second half and RealSetVec(0x1F) to it
+vectors	ibm-pc:vector:0x20	1	ok	OVERVIEW.LST 39 and INTERRUP.F 13 name INT 20 TERMINATE PROGRAM
+vectors	ibm-pc:vector:0x20	2	ok	INTERRUP.F 16-17 cross-reference INT 21/AH=00h and set ERRORLEVEL to 00h
+vectors	ibm-pc:vector:0x20	3	ok	4781-4782 install DOS_20Handler and set vector 20h
+vectors	ibm-pc:vector:0x20	agrees dosbox-x 2	ok	3454-3457 set reg_ah=0x00 and call DOS_21Handler, the equivalence the row states
+vectors	ibm-pc:vector:0x21	1	ok	OVERVIEW.LST 40 and INTERRUP.F 2465 place INT 21 under DOS Function Calls
+vectors	ibm-pc:vector:0x21	2	ok	4784-4785 install DOS_21Handler as "DOS Int 21" and set vector 21h
+vectors	ibm-pc:vector:0x22	1	ok	OVERVIEW.LST 41 and INTERRUP.J 8862 name PROGRAM TERMINATION ADDRESS
+vectors	ibm-pc:vector:0x22	2	ok	8864-8865 give should never be called directly, no interrupt handler
+vectors	ibm-pc:vector:0x22	3	ok	8866-8867 give the restore from the PSP DWORD at offset 0Ah then a FAR JMP
+vectors	ibm-pc:vector:0x22	4	ok	870-872 on LOAD/LOADNGO set vector 22h to the caller's CS:IP read off the stack
+vectors	ibm-pc:vector:0x22	agrees dosbox-x 3	ok	dos_classes.cpp 428-432 restore int_22 from the PSP; dos_execute.cpp 150-152 put old22 on the stack for the return
+vectors	ibm-pc:vector:0x23	1	ok	OVERVIEW.LST 42 and INTERRUP.J 8877 name CONTROL-C/CONTROL-BREAK HANDLER
+vectors	ibm-pc:vector:0x23	2	ok	8888-8889 give the invocation whenever DOS detects ^C or ^Break
+vectors	ibm-pc:vector:0x23	3	ok	shell.cpp 2418-2423 set up INT23_Handler and RealSetVec(0x23)
+vectors	ibm-pc:vector:0x23	agrees dosbox-x 2	ok	dos.cpp 710 tests DOS_BreakFlag and 738-743 CALLBACK_RunRealInt(0x23)
+vectors	ibm-pc:vector:0x24	1	ok	OVERVIEW.LST 43 and INTERRUP.J 8914 name CRITICAL ERROR HANDLER
+vectors	ibm-pc:vector:0x24	2	ok	8916 gives should never be called directly
+vectors	ibm-pc:vector:0x24	3	ok	8917-8919 give the copy of the previous INT 24 out of the PSP into the vector table
+vectors	ibm-pc:vector:0x24	4	over	421-432 show only the PSP SaveVectors/RestoreVectors bodies; "when the program ends" is the call at src/dos/dos_execute.cpp:131 (true around: src/dos/dos_execute.cpp:131)
+vectors	ibm-pc:vector:0x24	5	ok	2411-2414 write 0xEA and the old vector at PSP+17 and point vector 24h there
+vectors	ibm-pc:vector:0x24	agrees dosbox-x 3	agrees-no	428-432 show RestoreVectors copying int_24 from the PSP into the vector table; that it runs at termination, curpsp.RestoreVectors() at src/dos/dos_execute.cpp:131, is not cited
+vectors	ibm-pc:vector:0x25	1	ok	OVERVIEW.LST 44 and INTERRUP.J 9035 name ABSOLUTE DISK READ
+vectors	ibm-pc:vector:0x25	2	ok	9036-9039 give AL drive, CX sectors, DX logical sector, DS:BX buffer
+vectors	ibm-pc:vector:0x25	3	ok	4792-4793 install DOS_25Handler as "DOS Int 25" and set vector 25h
+vectors	ibm-pc:vector:0x25	unfollowed dosbox-x 2	ok	3651 returns DOS_25Handler_Actual(false); the callee table marks it engine and the line shows nothing else
+vectors	ibm-pc:vector:0x26	1	ok	OVERVIEW.LST 45 and INTERRUP.K 4 name ABSOLUTE DISK WRITE
+vectors	ibm-pc:vector:0x26	2	ok	INTERRUP.K 5-8 give AL drive, CX sectors, DX logical sector, DS:BX data
+vectors	ibm-pc:vector:0x26	3	ok	4795-4796 install DOS_26Handler as "DOS Int 26" and set vector 26h
+vectors	ibm-pc:vector:0x26	unfollowed dosbox-x 2	ok	3770 returns DOS_26Handler_Actual(false); the callee table marks it engine and the line shows nothing else
+vectors	ibm-pc:vector:0x27	1	ok	OVERVIEW.LST 46 and INTERRUP.K 77 name TERMINATE AND STAY RESIDENT
+vectors	ibm-pc:vector:0x27	2	ok	INTERRUP.K 78-80 give DX bytes to keep resident, CS PSP segment, Return: never
+vectors	ibm-pc:vector:0x27	3	ok	INTERRUP.K 82 gives INT 22, INT 23 and INT 24 restored from the PSP
+vectors	ibm-pc:vector:0x27	4	ok	4798-4799 install DOS_27Handler as "DOS Int 27" and set vector 27h
+vectors	ibm-pc:vector:0x27	agrees dosbox-x 2	agrees-no	3477-3486 resize memory to para from reg_dx and call DOS_Terminate; "never returns" is the stack rewritten to the INT 22 address (src/dos/dos_execute.cpp:146-155), not cited, and 3485 returns CBRET_NONE
+vectors	ibm-pc:vector:0x27	agrees dosbox-x 3	ok	428-432 restore int_22, int_23 and int_24 from the PSP into the vector table
+vectors	ibm-pc:vector:0x28	1	ok	OVERVIEW.LST 47 and INTERRUP.K 96 name DOS IDLE INTERRUPT
+vectors	ibm-pc:vector:0x28	2	ok	INTERRUP.K 99-102 give the invocation each time a character input function loops
+vectors	ibm-pc:vector:0x28	3	ok	4801-4806 install INT28_HANDLER or a bare CB_IRET and set vector 28h
+vectors	ibm-pc:vector:0x28	agrees dosbox-x 2	ok	dev_con.h 865-875 call INT 16 and, on no key, CALLBACK_RunRealInt(0x28) in the wait loop
+vectors	ibm-pc:vector:0x29	1	ok	OVERVIEW.LST 48 and INTERRUP.K 160 name FAST CONSOLE OUTPUT
+vectors	ibm-pc:vector:0x29	2	ok	INTERRUP.K 161-162 give AL character to display, Return: nothing
+vectors	ibm-pc:vector:0x29	3	ok	4824-4828 install the CB_INT29 console output callback and 4836 sets vector 29h
+vectors	ibm-pc:vector:0x29	agrees dosbox-x 2	ok	1128-1136 INT29_HANDLER writes reg_al to DOS_CON and returns CBRET_NONE
+vectors	ibm-pc:vector:0x2A	1	ok	OVERVIEW.LST 49 and INTERRUP.K 180 name NETWORK INSTALLATION CHECK
+vectors	ibm-pc:vector:0x2A	2	ok	INTERRUP.K 181-183 give AH=00h and AH<>00h if installed
+vectors	ibm-pc:vector:0x2A	3	ok	968-970 set up INT2A_Handler as "DOS Int 2a" and RealSetVec(0x2A)
+vectors	ibm-pc:vector:0x2A	4	ok	292-294 is the whole handler: it returns CBRET_NONE and stores nothing, so nothing observable happens in its place
+vectors	ibm-pc:vector:0x2B	1	ok	OVERVIEW.LST 50 and INTERRUP.K 640 name INT 2B RESERVED
+vectors	ibm-pc:vector:0x2B	2	ok	INTERRUP.K 641-642 give not used in MS-DOS <= 6.22 and points at an IRET instruction
+vectors	ibm-pc:vector:0x2B	3	over	10148-10154 give the call_default loop for vectors below 60h but not that the handler returns; CB_IRET is at src/cpu/callback.cpp:878-879 (true around: src/cpu/callback.cpp:878-879)
+vectors	ibm-pc:vector:0x2B	agrees dosbox-x 2	agrees-no	10151-10154 and 878-879 show every vector below 60h taken by an IRET default; "not used" needs the DOS install list, which has no 0x2B entry (src/dos/dos.cpp:4781-4841)

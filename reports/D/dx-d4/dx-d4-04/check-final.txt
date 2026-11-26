@@ -1,0 +1,3 @@
+ports rc=0 TOTAL entries 120, items 3002, open 0, faults 0
+final-check rc=0
+missing 1 entries: ports 0x01F8

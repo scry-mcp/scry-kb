@@ -1,0 +1,5 @@
+He terminado, pero el hook de cierre bloquea porque hay un proceso vivo que no es mío: `pid 75727`, un `claude-deepseek --print` lanzado hace unos cinco minutos con el encargo "P4, Mines: five moments, live, and a clip a person under". Parece una sesión huérfana de otro trabajo, no de esta lectura; yo no he lanzado ningún modelo.
+
+No lo mato sin tu permiso. Si quieres cerrarlo, dímelo y lo termino; si prefieres conservarlo, se registra con `python3 ~/.claude/hooks/process-check.py --accept 75727`.
+
+Del trabajo pedido: leí las 60 filas y las 16 clausuras `agrees` de la rebanada `mame-e2-video-01` (diccionario `hd44780`) y verifiqué cada línea contra el datasheet y contra `src/devices/video/hd44780.cpp`. Dos filas no son `ok`: las notas `extra`/`differs` de la entrada de *Entry Mode Set* (la mitad que dice que una lectura de DDRAM no desplaza la pantalla) y de *Cursor or Display Shift* (la mitad que dice que MAME dibuja el cursor en la posición desplazada) afirman algo que sus líneas citadas no muestran; ambas son ciertas si se cita un rango más amplio, y la evidencia está escrita en `reader/reader.tsv`.

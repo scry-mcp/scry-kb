@@ -1,0 +1,28 @@
+cms	gameblaster:register:0x00	1	ok	l.369 (A0=0, D7-D0 = "data for internal registers") says exactly this.
+cms	gameblaster:register:0x00	2	ok	l.114-115 name the A0=0 target the control register and A0=1 the address buffer.
+cms	gameblaster:register:0x00	3	ok	l.340-341: address loaded, then the data, then multiple data loads.
+cms	gameblaster:register:0x00	agrees dosbox-x 3	agrees-no	390/399-403 show data stored to the selected register, but "multiple data loads may follow" is not in the quote; it needs data_w whole (386-470, which never stores m_selected_reg; 374 is its only writer).
+cms	gameblaster:register:0x01	1	ok	l.370: A0=1, D4-D0 carry A4-A0, "internal register address".
+cms	gameblaster:register:0x01	2	ok	l.207 says command and control information is multiplexed to simplify the interface.
+cms	gameblaster:register:0x01	3	ok	l.208: to select a register the command register has to be loaded.
+cms	gameblaster:register:0x01	agrees dosbox-x 3	ok	374 stores the command byte in m_selected_reg and 390 has data_w read it, so loading the command selects the register.
+cms	gameblaster:register:0x02	1	ok	l.342-343: the single address bit A0 selects address or data.
+cms	gameblaster:register:0x02	2	ok	l.210-211: only the control-information has to be written, the command-information does not change.
+cms	gameblaster:register:0x02	3	ok	l.339 says a data bus based write only structure loads the on-board registers.
+cms	gameblaster:register:0x02	agrees dosbox-x 2	agrees-no	55-57/390/399-403 show the data write reaching the selected register, but "only the control-information is written" (command unchanged) needs data_w whole (386-470) and no cited line spans it.
+cms	gameblaster:register:0x02	agrees dosbox-x 3	ok	write path (55-57/390/399-403) plus the whole read_cms_detect (106-117, default 0xff, no case for offset 2) and its install (137-141) show writes load registers and reads of offset 2 return 0xff.
+cms	gameblaster:register:0x03	1	ok	l.212-213: select logic 0 gives control, logic 1 gives command.
+cms	gameblaster:register:0x03	2	ok	l.209: the command register's contents determine the register the data is written to next.
+cms	gameblaster:register:0x03	agrees dosbox-x 2	agrees-no	52-54/374/390 show the command byte stored in m_selected_reg and data_w copying it into reg, but no cited line shows the data then written to that register (switch/store at 396-403 not cited).
+cms	gameblaster:register:0x04	1	over	137-141 show the gb guard and Install(cmsBase,read_cms_detect,IO_MB,16), but "sixteen ports" rests on Install's 4th argument being a port count, which the quoted line does not show (true around: src/hardware/iohandler.cpp:306-313, include/inout.h:148).
+cms	gameblaster:register:0x04	2	over	109-111 show only "case 0x4: retval = 0x7f; break;": neither the read handler (106) nor "switch (port - cmsBase)" (108) is quoted, so "a read of offset 4" is not shown (true around: src/hardware/gameblaster.cpp:106-108).
+cms	gameblaster:register:0x06	1	over	137-141 show the gb guard and Install(cmsBase + 4,write_cms_detect,IO_MB,12), but "twelve ports" rests on Install's 4th argument being a port count, absent from the quoted line (true around: src/hardware/iohandler.cpp:316-323, include/inout.h:155).
+cms	gameblaster:register:0x06	2	over	99-102 show only "case 0x6: case 0x7: cms_detect_register = (uint8_t)val; break;": neither the write handler (97) nor "switch (port - cmsBase)" (98) is quoted, so "a write to offset 6 or 7" is not shown (true around: src/hardware/gameblaster.cpp:97-98).
+cms	gameblaster:register:0x07	1	over	137-141 show the gb guard and Install(cmsBase + 4,write_cms_detect,IO_MB,12), but "twelve ports" rests on Install's 4th argument being a port count, absent from the quoted line (true around: src/hardware/iohandler.cpp:316-323, include/inout.h:155).
+cms	gameblaster:register:0x07	2	over	100-102 show only "case 0x7: cms_detect_register = (uint8_t)val; break;": neither the write handler (97) nor "switch (port - cmsBase)" (98) is quoted, so "a write to offset 7" is not shown (true around: src/hardware/gameblaster.cpp:97-98).
+cms	gameblaster:register:0x0A	1	over	137-141 show the gb guard and Install(cmsBase,read_cms_detect,IO_MB,16), but "sixteen ports" rests on Install's 4th argument being a port count, which the quoted line does not show (true around: src/hardware/iohandler.cpp:306-313, include/inout.h:148).
+cms	gameblaster:register:0x0A	2	over	112-115 show only "case 0xa: case 0xb: retval = cms_detect_register; break;": neither the read handler (106) nor "switch (port - cmsBase)" (108) is quoted, so "a read of offset 10 or 11" is not shown (true around: src/hardware/gameblaster.cpp:106-108).
+cms	gameblaster:register:0x0A	3	ok	l.95 "static uint8_t cms_detect_register = 0xff;" gives the starting value.
+cms	gameblaster:register:0x0B	1	over	137-141 show the gb guard and Install(cmsBase,read_cms_detect,IO_MB,16), but "sixteen ports" rests on Install's 4th argument being a port count, which the quoted line does not show (true around: src/hardware/iohandler.cpp:306-313, include/inout.h:148).
+cms	gameblaster:register:0x0B	2	over	113-115 show only "case 0xb: retval = cms_detect_register; break;": neither the read handler (106) nor "switch (port - cmsBase)" (108) is quoted, so "a read of offset 11" is not shown (true around: src/hardware/gameblaster.cpp:106-108).
+cms	gameblaster:register:0x0B	3	ok	l.95 "static uint8_t cms_detect_register = 0xff;" gives the starting value.

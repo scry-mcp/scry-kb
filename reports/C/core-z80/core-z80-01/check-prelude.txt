@@ -1,0 +1,1 @@
+z80-vectors rc=0 TOTAL entries 9, items 166, open 0, faults 0

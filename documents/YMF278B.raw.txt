@@ -1,0 +1,769 @@
+a
+YAMAHA«.
+YMFe
+FM + Wave table Synthesizer LSI
+(OPL4)
+B@ OVERVIEW
+The YMF278B (OPL4) is an advanced synthesizer LSI which integrates Wave Table synthesis and FM synthesis
+into one chip. It can generate twenty-four voices of Wave Table synthesis at a time. With wave data memory
+connected externally, it complies with GM System Level 1. The FM synthesis portion is register-compatible with
+the YMF262 (OPL3), which is a popular synthesizer LSI for IBM-PC.
+With these features, this LSI (YMF278B) maintains software compatibility with applications currently in use and
+provides enhanced functions and higher performance when it is used in a multi-media personal computer or sound
+board.
+M@ FEATURES
+@ FM Synthesis (same as YMF262)
+1. Sound generation mode
+¢ Two-operator mode
+Generates eighteen voices or fifteen voices plus five rhythm sounds simultaneously.
+¢ Four-operator mode
+Generates six voices in four operator mode plus six voices in two-operator mode simultaneously, or generates six
+voices in four-operator mode plus three voices in two-operator mode plus five rhythm sounds simultaneously.
+2. Eight selectable waveforms.
+3. Stereo output.
+@ Wave Table Synthesis
+1. Generates twenty-four voices simultaneously.
+2. 44.1 kHz sampling rate for output sound data.
+3. Selectable from 8-bit, 12-bit, and 16-bit word lengths for wave data
+4. Stereo output. (16-stage panpot for each voice)
+@ Wave Data
+1. Accepts 32M bit external memory at maximum.
+2. Up to 512 wave tables.
+3. External ROM or SRAM can be connected. With SRAM connected, the CPU can download wave data.
+4. Outputs chip select signals for Mbit, 4Mbit, 8Mbit, or 16Mbit memory.
+5. Can be directly connected to the YRW801 (Wave data ROM).
+@ Others
+1. Has six sound output channels and can be directly connected to the YAC513 (external DAC).
+2. Can be directly connected to the YSS225 (EP), which adds various sound effects.
+3. 80-pin plastic QFP.
+YAMAHA CORPORATION
+YMF278 CATALOG
+CATALOG No.: LSI-4MF2782
+1993. 12AAA YMF278B
+@ PIN OUT DIAGRAM
+ar GFLatanaesya
+FEL ZLQSSESSESSESSES
+PU UW i a a
+SZRKRELLTLKELSBESE
+Ao [| 1 64 [|_|] MA10
+A1 [_] 2 C) 63 [_] MAS
+A2 L] 3 62 [_] MA11
+ics L] 4 61 [|] MA4
+/RD L] 5 60 | ] MA12
+WR [16 59 [| | MA3
+AC [| 7 58 | | MA13
+VDD [] 8 57 | | MA2
+ARQ [] 9 56 [ | MA14
+DO [_]} 10 55 | |] VDD
+Di [] 11 54 | |] MA
+D2 [ | 12 53 [ |] MA15
+D3 [] 13 52 [ ] MAO
+D4 [| 14 51 [_] MA16
+DS [J 15 50 [_] /MRD
+D6 [] 16 49 [_] MDO
+D7 [| 17 48 |] MD7
+VSS [] 18 47 {_] MD1
+CLKO [ | 19 46 | | MD6
+BCO [_] 20 45 [ ] WCO
+LRO [ | 21 44 {| | MD2
+DOO [ | 22 43 | ] MD5
+DO1 [| 23 42 | | MD3
+DO2 [| 24 41 [] MD4
+GAN KNTKNHKHHHDHKRDHBHHESSHF
+LILI LL I I I LL Lg LL
+Orn owt Ww omnnbTe oOo Mm
+B8888Z2o222 88838
+222222 = 222
+<80PIN QFP TopView>YMF278B VANTAGE
+@ PIN DESCRIPTION
+No. Name VO Function
+1 AO | CPU Interface Address bus
+2 Al | Address bus
+3 A2 | Address bus
+4 ICS I+ Chip select
+5 /RD | Read enable
+3) IWR | Write enable
+7 AC I+ Initial clear
+8 VDD - +5V Power supply
+9 [ARQ OD CPU Interface Interrupt
+10 DO /O Data bus
+11 D1 (/O Data bus
+12 D2 /O Data bus
+13 D3 /O Data bus
+14 D4 /O Data bus
+15 D5 /O Data bus
+16 D6 /O Data bus
+17 D7 /O Data bus
+18 VSS - Ground
+19 CLKO O Clock (16.9344MHz)
+20 BCO O Dac Interface Bit clock
+21 LRO O L/R clock
+22 DOO O FM-EXT
+23 DO1 O PCM-EXT
+24 DO2 O MIX (FM + PCM)
+25 /MCSO O Memory Interface Chip select
+26 /MCS1 O Chip select
+27 /IMCS2 O Chip select
+28 /IMCS3 O Chip select
+29 IMCS4 O Chip select
+30 /MCS5 O Chip select
+31 (NC)
+32 VDD ~ +5V Power supply
+33 (NC) _
+34 (NC) —
+35 (NC) _
+36 /MCS6 O Memory Interface Chip select
+37 VSS - Ground
+38 /MCS7 O Memory Interface Chip select
+39 /MCS8 O Chip select
+40 /MCS9 O Chip selectVANTAGE YMF278B
+No. Name /O Function
+41 MD4 /O Memory Interface Data bus
+42 MD3 /O Data bus
+43 MD5 /O Data bus
+44 MD2 /O Data bus
+45 WCO O DAC Interface Word clock
+46 MD6 /O Memory Interface Data bus
+47 MD1 /O Data bus
+48 MD7 /O Data bus
+49 MDO /O Data bus
+50 /MRD O Read enable
+51 MA16 O Address Bus
+52 MAO O Address Bus
+53 MA15 O Address Bus
+54 MA1 O Address Bus
+55 VDD - +5V Power supply
+56 MA14 O Memory Interface Address Bus
+57 MA2 O Address Bus
+58 MA13 O Address Bus
+59 MA3 O Address Bus
+60 MA12 O Address Bus
+61 MA4 O Address Bus
+62 MA11 O Address Bus
+63 MA5 O Address Bus
+64 MA10 O Address Bus
+65 VSS - Ground
+66 /MWR O Memory Interface Write enable
+67 MA6 O Address Bus
+68 MA9 O Address Bus
+69 MA7 O Address Bus
+70 MA8 O Address Bus
+71 MA17 O Address Bus
+72 VDD _ +5V Power supply
+73 MA18 O Memory Interface Address Bus
+74 MA19 O Address Bus
+75 MA20 O Address Bus
+76 XO O Crystal oscillator connection pin
+77 X| | Crystal oscillator connection pin or master clock input pin (33.8688MHz)
+78 VSS _ Ground
+79 /TST1 I+ LSI test pin (Not connected normally)
+80 /[TST2 I+ LSI test pin (Not connected normally)
+Notes) (NC), /TST1, /TST2 : These pins should normally be open.
+l+ : Pin with a built-in pull-up resistor
+OP : Open drain output pinYMF278B VAMAGA
+@ BLOCK DIAGRAM
+ARQ [|
+DO~D7 [_|
+____ >
+TIMING
+CONTROL
+4
+4 TIMER
+REGISTER
+ARRAY
+t
+DATA BUS
+CONTROL
+ENVELOPE
+GENERATOR
+(EG)
+OPERATOR
+(OP )
+j
+PHASE
+GENERATOR
+(PG )
+VIBRATO
+TREMOLO
+ACCUMU-
+LATOR
+( FM-EXT )
+ACCUMU-
+LATOR
+(MIX)
+A
+MIX
+DIGITAL
+MIXING
+a ‘anne —_— —_ —_ —_— —_07
+ENVELOPE |
+GENERATOR/}- >} MULTIPLIER | |
+(EG)
+|
+|
+PHASE
+VIBRATO
+GENERATOR
+(PG) TREMOLO
+MEMORY INTER-
+INTERFACE F) OLATION
+ACCUMU-
+LATOR
+( PCM-EXT )
+|_| DOO
+| | p02
+|] p01
+MDO~MD7
+MA0~MA20
+/MRD,/MWR
+/MCS0~/MCS9AA GIA YMF278B
+@ FUNCTION OVERVIEW
+1. CLOCK OSCILLATION XI, XO
+Use the XI and XO pins to construct the clock oscillation circuit.
+Oscillating frequency is 33.8688MHz.
+It is also possible to input an external clock to the XI pin.
+X\ 12pF
+[ }—
+[_] = 3.3kQ
+XO | | 12PF
+[ }—
+2. AUDIO INTERFACE BCO, LRO, WCO, CLKO, DO0~DO2
+The YMF278B output data is 16-bit 2’s complement digital data.
+The data is MSB first output. The sampling frequency is 44.1kHz.
+The data output from each pin is shown below.
+¢ DOO pin: FM sound only (Sound ofchannel setby CHC and CHD ofFM registers $CO to C8H
+is Output.)
+¢ DOI pin: Wave table sound only. (Sound ofchannel set at CH=“1” ofwave table registers $68
+to 7FH is output.)
+¢ DO2 pin: FM and wave table mixed data. (Sound of channel set by CHA and CHB of FM
+registers $CO to C8H and sound ofchannel set at CH=“‘0” ofwave table registers $68
+to 7FH are mixed and output.)
+BCO
+poo | MSB Lch LSB MSB Rch LSB
+1 PETE tT EET TE ET yt PEt ey ET te yy ee ET yt
+a | | | |
+LRO-
+|
+J !
+wco
+1 |
+Name Frequency Duty
+BCO 48fs 50%
+LRO fs 50%
+WCO 2fs 50%
+* f5=44.1kHzYMF278B ANTAGHA
+3. CPUINTERFACE /CS,/RD,/WR, A0~A2, /IRQ
+The OPL4 (YMEF278B) is controlled by writing data to the registers. An eight-bit parallel CPU
+interface is provided for this purpose. DO to D7 comprise the bi-directional data bus. /CS, /RD, /WR,
+AQ, Al and A2 are data bus control signal inputs.
+This LSI has the modes shown below which depend on data bus control signals.
+inactive mode
+‘~ x
+Status read mode
+L/H Address write mode
+Data write mode
+Address write mode
+Data write mode
+fm mm mim mie Zz
+- © |r Lr x
+Irrmefy}re ryt xXx
+rT itire;);trijr x
+rt TZlirermeflenom x
+rm (mom rm] xX
+Data read mode
+Note) x: don’t care
+(a) Inactive mode
+The data bus (DO to D7) becomes high-impedance when /CS is high.
+(b) Address write mode
+In this mode, a write address (the register address in which data will be written) is specified.
+56 master clock cycles (for FM) or 88 cycles (for PCM) are needed before the next write cycle or
+read cycle.
+When register array 0 of FM is to be specified, Al must be ‘L’. When register array | is to be
+specified, Al must be *H’.
+(c) Data write mode
+In this mode, data is written in the register of the address most recently specified in the address
+write mode described above.
+56 master clock cycles (for FM) or 88 cycles (for PCM) are needed before the next write cycle or
+read cycle.
+(d) Data read mode
+In this mode, data is read from the address most recently specified in the address write mode.
+(e) Status read mode
+In this mode, the contents of the Status Register are returned to the data bus.
+When the interrupt signals are generated in status register, the /IRQ pin becomes *L’ and report
+to the CPU.
+4. MEMORY INTERFACE MA0~MA20, MD0~MD7, /MWR, /MRD, /MCS0~/MCS9
+External ROM or SRAM can be connected (x 8 bit, under! S5Ons)
+5. INITIAL CLEAR /IC
+The YMF278B its needed initial clear.VANIAGIA
+M REGISTERS
+YMF278B
+1-1 REGISTER TABLE FOR FM SYNTHESIS
+The FM synthesis portion is register-compatible with the YMF262 (OPL3).
+All register are set to ‘0’ after a initial clear.
+REGISTER ARRAY 0 (A1='L’) REGISTER ARRAY 1 (A1='H’)
+ADDRESS
+p7 | De | ps5 | D4 | ps | p2 | d1 | Do { o7 | ve | v5 | v4 | 3 | D2 | D1 | Do
+O0H~01H LSI TEST LSI TEST
+02H TIMER 1
+03H TIMER 2
+04H RST | MT1 | MT2 st2 | sT1 CONNECTION SEL
+|
+05H NEW2| NEW
+08H NTS
+20H~35H | AM | VIB | EGT | KSR MULT AM | VIB | EGT | KSR MULT
+| | | | | |
+40H~55H | —-KSL TL KSL TL
+| | | | | | | | | |
+60H~75H AR DR AR DR
+| | | | | | | | | | | |
+80H~95H SL RR SL RR
+| | | | | l | | | | |
+AOH~A8H F-NUMBER (L) F-NUMBER (L)
+BOH~BSH fo KON BLOCK F-NUM (H) BLOCK F-NUM (H)
+BDH _|DAM| DVB|RYT| BD | SD |TOM| TC | HH [i
+COH~C8H| CHD | CHC | CHB | CHA FB CNT CHB| CHA
+| | | |
+Notes) 1. The register array 1,05H NEWa2bit is expanded from the YMF262 (OPL3) to the YMF278B (OPL4). Fora detailed
+description of the NEW2bit, see the description of the registers.
+2. Register LSI TEST and “ ” are should be written ‘0’.YMF278B AVAGIA
+1-2 REGISTER DESCRIPTION (FM SYNTHESIS)
+(REGISTER ARRAYO, 1)
+Address Name Function
+OOH~01H LSI TEST LSI TEST is only for LSI testing.
+(REGISTER ARRAYO, 1)
+02H TIMER 1 TIMER1 is an 8-bit programmable counter which has an 80.8us
+(REGISTER ARRAYO) resolution.
+03H TIMER 2 TIMER2 is an 8-bit programmable counter which has a 323.1ps
+(REGISTER ARRAYO) resolution.
+04H RST When set to ‘1’ resets the /IRQ line to ‘H’,and clears FT1 and FT2
+(REGISTER ARRAYO) timer flags to ‘0’.
+04H MT1, MT2 When set to ‘1’ masks the flag of TIMER 1 and TIMER 2.
+(REGISTER ARRAYO)
+04H S71, ST2 When set to ‘1’ loads the value from counter of TIMER 1 and TIMER
+(REGISTER ARRAYO) 2, and starts counting.
+04H CONNECTION SEL Selects four-operator mode.
+(REGISTER ARRAY1)
+05H NEW When set to ‘1’ becomes OPL3 mode.
+(REGISTER ARRAY1)
+05H NEW2 When set to ‘1’ access to PCM register and status (BUSY, LD)
+(REGISTER ARRAY1) become possible.
+08H NTS Selects the keyboard split method to determine the key scale
+(REGISTER ARRAYO) number.
+20H~35H AM When set to ‘1’ ampritude modulation will be applied to this
+(REGISTER ARRAYO, 1) operator.
+20H~35H VIB When set to ‘1’ turns vibrate on for the corresponding slot.
+(REGISTER ARRAYO, 1)
+20H~35H EGT Selects envelope type (sustain or decay).
+(REGISTER ARRAYO, 1)
+20H~35H KSR Sets the key scale rate.
+(REGISTER ARRAYO, 1)
+20H~35H MULT Set the multiplier for the frequency data specified by BLOCK and
+(REGISTER ARRAYO, 1) F-NUMBER.
+40H~55H KSL In acoustic musical instruments, the overall envelope volume
+(REGISTER ARRAYO, 1) decreases as you play higher notes.
+KSL are used to simulate this effect.
+40H~55H TL Attenuation is performed according to the envelope generator
+(REGISTER ARRAYO, 1) output. The modulation or volume is controlled.
+60H~75H AR This register specifies the attack rate.
+(REGISTER ARRAYO, 1)
+60H~75H DR This register specifies the decay rate.
+(REGISTER ARRAYO, 1)
+80H~95H RR This register specifies the release rate.VANTAGE YMF278B
+Address Name Function
+AQH~A8H F-NUMBER (L) Gives pitch data along with BLOCK data.
+BOH~B8H F-NUMBER (H)
+(REGISTER ARRAYO, 1)
+BOH~B8H KON Control the sound generation ON/OFF.
+(REGISTER ARRAYO, 1)
+BOH~B8H BLOCK Generates octave data with F-NUMBER data.
+(REGISTER ARRAYO, 1)
+BDH DAM Selects amplitude modulation depth.
+(REGISTER ARRAYO)
+BDH DVB Selects vibrate depth.
+(REGISTER ARRAYO)
+BDH RYT Selects rhythm sound mode.
+(REGISTER ARRAYO)
+BDH BD, SD, TOM, TC, HH Sound output ON/OFF switch for each sound.
+(REGISTER ARRAYO)
+COH~C8H CHD, CHC, CHB, CHA Selects output channels among A, B, C and D.
+(REGISTER ARRAYO, 1) |
+COH~C8H FB In every algorithm one of the operators can modulate itself.
+(REGISTER ARRAYO, 1)
+COH~C8H CNT Selects the algorithms which arrangements of operators.
+(REGISTER ARRAYO, 1)
+EQH~F5H WS Selects the waveform used for carrier and modulation.
+(REGISTER ARRAYO, 1)
+10YMF278B
+2-1 REGISTER TABLE FOR WAVE TABLE SYNTHESIS
+VATAGIA
+Notes) 1. Be sure to set
+2. Mix control register (FM-R, FM-L) of F8H are set to 3 (-9 dB), other registers are set to ‘0’ by intial clear.
+ADDRESS| D7 | be | ps5 | va | v3 | ove | or | do
+OOH~01H TEST
+02H Device ID Wave table header Memory | Memory
+type access
+2 | 1 | 0 register
+03H Memory address register
+A2i ,; A20 ; Ai9 |; A188 |; A117 | = A6
+04H
+AiS | Ail4 |; A1I3 |; Al2 | Atl | AIO | A9 | A8
+05H
+A7 | A6 | A5 | A4 | A3 | A2 | At | AO
+O6H Memory data register
+O8H~1FH Wave table number
+7 | 6 | fs) | 4 | 3 | 2 | 1 0
+20H~37H F-NUM Wave
+table
+number
+f6 {5 | 4 l {3 f2 f1 | f0 8
+38H~4FH Octave REV F-NUM
+03 | 02 | 01 | 00 f9 | 8 {7
+50H~67H Total level Level
+6 | 5 | 4 3 2 | 1 | 0 direct
+68H~7FH KEY DAMP LFO CH Panpot
+ON RES 3 2 l 1 l 0
+80H~97H LFO VIB
+$2 | S1 Sie) V2 | V1 | VO
+98H~AFH AR DiR
+3 | 2 | 1 | 0 3 | 2 | 1 | 0
+BOH~C7H DL D2R
+3 | 2 l 1 | 0 3 | 2 l 1 0
+C8H~DFH Rate correction RR
+3 2 1 0 2 | 1 | 0
+F8H Mixing control (FM-R) Mixing control (FM-L)
+2 l 1 | 0 2 | 1 | 0
+FQH Mixing control (PCM-R) Mixing control (PCM-L)
+2 1 | 0 a LO
+and TEST register to ‘QO’.
+11AAA YMF278B
+2-2 REGISTER DESCRIPTION FOR WAVE TABLE SYNTHESIS
+A voices referred to as a channel. OPL4 has 24 channels for Wave Table Synthesis in total.
+Register O8H-f7H (240 register) are divided into 10 groups by 24 bytes. And 24-Bytes data correspond to
+channel 1-24 in each group.
+Address Name Function
+OOH~01H TEST These two registers are used for LSI testing.
+02H Memory access register Selects sound generation mode or memory access mode.
+02H Memory type This register represents what external memory can be connected.
+02H Wave table header This register allows the used to specify the memory areas for the
+headers.
+02H Device ID This is used for ID register.
+O3H-05H Memory address register These registers are used to specify the addresses of external
+memory to be written to or read from.
+O6H Memory data register Data is written to the external memory by writing to this register.
+Data from the external memory is read by reading this register.
+O8H-37H Wave table number The OPL4 supports a maximum of 512 Wave Tables.
+The header of the Wave Table is automatically loaded internally by
+setting the number of the Wave Table in the number register.
+20H-4FH F-NUM, Octave These registers are used to control pitch.
+38H-4FH PSEUDO-REV Selects Pseudo-Reverb effect ON/OFF.
+50H-67H Total level Total level setting.
+50H-67H Level direct This register is used to describe how the envelope level changes
+when total level is modified.
+68H-7FH KEY ON Selects key on or key off.
+68H-7FH DAMP A forced damp is enabled when this register is set to ‘1’ in the decay
+state.
+68H-7FH LFO RES This register is used to contro! LFO operation.
+68H-7FH CH This register is used to control the output channel.
+68H-7FH Panpot This register is used to control the panpot (so und position).
+80H-97H LFO This register specifies the LFO speed.
+80H-97H VIB This register specifies the vibrate depth.
+98H-AFH AR This register specifies the attack rate.
+98H-AFH D1R This register specifies the decay 1 rate.
+BOH-C7H DL This register specifies the decay level.
+BOH-C7H D2R This register specifies the decay2 rate.
+C8H-DFH Rate correction In this register a rate correction value is set.
+C8H-DFH RR This register specifies the release rate.
+EOH-F7H AM This register specifies the tremolo depth.
+F8H-FOH Mix control These registers specifies the balance of the Mixed FM and the
+Mixed PCM stereo output signals.YMF278B AVA
+M@ STATUS REGISTER
+1. SUTATUS ASSIGN
+Bit assign D7 D6 D5 DO
+Status IRQ FT FT2 BUSY
+2. STATUS DESCRIPTION
+Name Function
+BUSY The BUSY flag is valid while NEW2='1’. This flag becomes ‘1’ while writing
+address and data.
+BUSY flag automatically return to ‘0’ when writing are completed.
+LD (LOAD) The LD flag is valid while NEW2=‘1’. When read Status Register this flag
+becomes ‘1’ and output 02H after set NEW2='1’.
+LD flag automatically return to ‘0’ when reading are completed. After that the LD
+flag becomes ‘1’ while loading a Wave Table header.
+LD flag automatically return to ‘0’ when loading are completed.
+FT2 (FLAG TIMER2) When TIMER 2 overflows, the FT2 flag becomes ‘1’.
+FT2 flag return to ‘0’ when RST in register is set to ‘1’.
+FT1 (FLAG TIMER1) When TIMER 1 overflows, the FT1 flag becomes ‘1’.
+FT1 flag return to ‘0’ when RST in register is set to ‘1’.
+IRQ (INTERRUPT REQUEST) When FT1 flag or FT2 flag becomes ‘1’, the IRQ flag becomes ‘1’.
+IRQ flag return to ‘0’ when RST in register is set to ‘1’.
+13ATAGIA YMF278B
+M@ ELECTRICAL CHARACTERISTICS
+1. Absolute Maximum Ratings
+Item Symbol Rating Unit
+Power supply voltage Vpp —0.3~7.0 V
+Input voltage VIN —0.3~Vpp+0.5 V
+Operation temperature Top 0~70 °C
+Storage temperature TstG —50~125 °C
+2. Recommended Operating Conditions
+Item Symbol) Min. Typ. Max. Unit
+Power supply voltage Vop 4.75 5.00 5.25 V
+Operating temperature Top 0 25 70 °C
+3. DC Characteristics (Conditions: Ta=0~70°C, Vop=5.0+0.25V)
+Item Symbol Condition Min. Max. Unit
+Power consumption Pp Vop=5.0V 250 mw
+fu=33.8688MHz
+Input highlevel voltage (1) ViH1 “4 2.0 V
+Input lowlevel voltage (1) Vint 0.8 V
+Input highlevel voltage (2) ViH2 *2 3.5 V
+Input lowlevel voltage (2) Vie 1.0 V
+Input leakage current lui O2Vin £Vopb *3| -10 10 LA
+Input capacity Ci 10 pF
+Output highlevel voltage (1) Vout loH=—80LA *4 |Vpp—1.0 V
+Output lowlevel voltage (1) Vout lo.=2mA Vss+0.4 V
+Output highlevel voltage (2) VoH2 loH=—160A *5 |Vop—1.0 V
+Output lowlevel voltage (2) VoL2 lo.=4mA Vss+0.4 V
+Output capacity Co 10 pF
+Output leakage current lLo /CS=VIH *6; -10 10 LA
+Pull-up resistance Ru *7 50 400 kKQ
+Notes) *1:Applied to /WR, /RD, /CS, AO~A2, DO~D7, MDO~MD7
+*2: Applied to /TST1, /TST2, XI
+*3: Applied to /WR, /RD, /CS, AO~A2, DO~D7, MDO~MD7
+“4: Applied to DO~D7, CLKO, BCO, LRO, WCO, DOO~DO2, /MWR, /MRD, MDO~MD7
+(when used as output pin)
+*5: Applied to MAO~MA20, /MCS0~/MCS13
+*6: When DO~D7 are in high impedance
+*7: Applied to /CS, /IC, /TST1, /TST2
+14YMF278B VAAGIA
+4. AC Characteristics (Conditions : Ta=0~70°C, Vpp=5.0+0.25V)
+(1) Clock and reset
+Item Symbol| Figure | Min. | Typ. Max. Unit
+Master clock frequency fui Fig1-1 33.8688 MHz
+Master clock duty D 40 60 %
+Output clock frequency fu2 Fig1-2 16.9344 MHz
+Output clock duty D 50 %
+Reset pulse width Nicw Fig1-3 | 3000 cycle*1
+Note) *1:Master clock cycle
+Ly 1/fm1
+Xl
+J
+i
+i
+i
+t
+f-
+al
+t
+1
+Fig1-1 Input clock timing
+CLKO
+t J
+| |
+| i
+i |
+— ~~}
+~ r
+i '
+t '
+\ 1/fm2
+/
+t
+'
+4
+i
+1
+—
+:atl
+i
+5
+Fig1-2 Output clock timing
+Nicw
+AC
+(2) CPU interface
+Fig1-3 Reset timing
+Item Symbol; Figure Min. Typ. Max. Unit
+Address setup time tas Fig1-4, 5 5 ns
+Address hold time taH Fig1-4, 5 5 ns
+Chip select write width tcsw Fig1-4 50 ns
+Chip select read width tcsR Fig1-5 80 ns
+Write pulse width tww Figi-4 50 ns
+Write data setup time twos Fig1-4 10 ns
+Write data hold time twoH Fig1-4 10 ns
+Read pulse width tRw Fig1-5 80 ns
+Read data access time tacc Fig1-5 60 ns
+Read data hold time tRDH Fig1-5 10 ns
+15AAA YMF278B
+—— » tas = tcsw —= ta —_——
+m OO LLLILLL:
+twos + TWOH ~—_—
+i
+i
+NX
+VA
+'
+t
+t
+DO~7 —t
+Fig1-4 CPU write timing
+A0~A2 x x
+' i
+——~ tas — tcsR = tH ————
+I t
+1 {ROH
+° LOY LIIIZIL i
+t
+'
+'
+|
+I
+tRDs
+Fig1-5 CPU read timing
+Note)
+tcsw, tww, and twou are
+based on either CS or
+WR being driven to
+high level.
+Note)
+tacc is based on which-
+ever of CS or RD goes
+to the low level last.
+tcsw, tww, and two are
+based on either CS or
+WR being driven to
+high level.
+16YMF278B AAA
+(3) Audio interface
+Item Symbol) Min. Typ. Max. Unit
+Bit clock frequency fac 48fs MHz
+Bit clock H level time tCH 110 ns
+Data output setup time tbos 100 ns
+Data output hold time tDOH 300 ns
+LR clock setup time tLRS 100 ns
+LR clock hold time tLRH 300 ns
+Wold clock hold time twCcH 300 ns
+BCO
+LRO
+twcH
+WCO
+\ Vou
+Fig1-6 Audio output timing
+17ANANGIA YMF278B
+(4) Memory interface
+item Symbol Fig. Min. Typ. Max. Unit
+Write cycle time twc Fig 1-7 600 ns
+Address confirmation time for /MWR taw Fig 1-7 500 ns
+/MCS confirmation time for /MWR tcw Fig 1-7 450 ns
+Write address set-up time twas Fig 1-7 250 ns
+Write recovery time twR 50
+Write pulse width tww Fig 1-7 150 ns
+Write data set-up time twos Fig 1-7 150 ns
+Write data hold time {WOH Fig 1-7 5 ns
+Address access time tre Fig 1-8 150 ns
+Chip enable access time tcE Fig 1-8 150 ns
+Output disable time tor Fig 1-8 90 ns
+Read data hold time tRDH Fig 1-8 0 ns
+~ twc _
+MA X x
+- tcw a ;
+——— twas —— twR !
+! — tww _
+/MWR \ L
+; ! _ twou
+————_ twos ——--—— ————
+MDO0~7 AMS)
+Li]
+Fig1-7 Memory write timing
+Note) The values above are the values when the write wait cycle time was secured.
+18YMF278B AMAA
+MA x
+i
+'
+i
+i
+'
+} '
+' i
+} '
+}
+' i
+, t
+' '
+'
+mes of
+tor !
+/MRD
+tRDH | !
+na trc = a —— :
+MD0-7 LLANE AS
+(AMON & LLL Lf
+Fig1-8 Memory read timing
+Note) “1: The read timing above is the memory read timing at sound generation.
+*2: The /MRD signal is always “L”.
+(5) AC characteristics test conditions
+item
+Input pulse voltage Vin = 2.4V Vit = 0.4V (except XI, /TST1, /TST2)
+ViH = 3.9V Vic = 0.6V (XI, /TST1, /TST2)
+Input pulse rise and fall times trRF = 5 ns
+Timing measurement reference voltage VoH =0.7*Vpp VoL_=0.2%*Vpp
+(CLKO, BCO, LRO, WCO, DOO~2)
+VoH = 2.2V Vor = 0.8V
+(DO0~D7, MAO~20, /MCS0~9, MDO~7, /MWR, /MRD)
+Output load Ci = 100pF
+e Output load circuit
+CL
++ t+-
+19AAA YMF278B
+M@ EXTERNAL DIMENSIONS
+YMEF278B-F _ 24.80+0.40
+_ 20.00+0.30 _
+.
+0180.08"
+64 4
+TNT AUT C 65 - ) S*° = rt
+c—
+————j; —
+—— == oa Oo , — — ol + rf
+= = 3 8 =
+— O 00) rt
+—S t| oO =
+—
+—f —
+> ~=8-| | rt a |
+—
+SON UUUE ! ‘ 24
+P_O.80TYP—+ =ti~— 0.35+0.10
+:
+rag
+S
+w
+0) 9
+»
+<——(2.40)
+, iT — O-15°
+~
+Ke a
+1.20+0.20
+1S
+OF <a
+UNIT: mm
+Oo
+The specifications of this product are subject to improvement changes without prior notice.
+( ~) ——YAMAHA CORPORATION—
+AGENCY Address inquiries to:
+Semi-conductor Sales Department
+@ Head Office 203, Matsunokijima, Toyooka-mura,
+Iwata-gun, Shizuoka-ken, 438-01
+Electronic Equipment business section
+Tel. 0539-62-4918 Fax. 0539-62-5054
+@ Tokyo Office 3-4, Surugadai Kanda, Chiyoda-ku,
+Tokyo, 101
+Ryumeikan Bldg. 4F
+Tel. 03-3255-4481 Fax. 03-3255-4488
+@ Osaka Office 3-12-9, Minami Senba, Chuo-ku,
+Osaka City, Osaka, 542
+Shinsaibashi Plaza Bldg. 4F
+Tel. 06-252-7980 Fax. 06-252-5615
+@ U.S.A. Office YAMAHA Systems Technology
+981 Ridder Park Drive San Jose, CA95131
+e
+yy Tel. 408-437-3133 Fax. 408-437-8791
+Copying prohibited © 1987 YAMAHA CORPORATION 0.3K-1205 @ Printed in Japan 93.12

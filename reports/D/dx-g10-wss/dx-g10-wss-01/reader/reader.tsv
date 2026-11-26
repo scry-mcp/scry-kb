@@ -1,0 +1,304 @@
+dictionary	entry	id	verdict	evidence
+wss.json	wss:register:0x00..0x03	row 1	ok	quote datasheet:CS4231A.raw.txt 4205-4211: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	row 2	ok	quote datasheet:CS4231A.raw.txt 4208-4211: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	row 3	ok	quote datasheet:CS4231A.raw.txt 4219-4229: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	row 4	ok	quote datasheet:CS4231A.raw.txt 4226-4232: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	row 5	ok	quote dosbox-x:src/hardware/wss.cpp 50-55: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	row 6	ok	quote dosbox-x:src/hardware/wss.cpp 21-22: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x00..0x03	agrees dosbox-x 2	ok	70-72: return 0x04 | (config & 0x40), the lower six bits 0x04
+wss.json	wss:register:0x00..0x03	agrees dosbox-x 3	ok	51-53: config stored, SetPlaybackDMA and SetIRQ applied from wss_dma/wss_irq
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 57-63	ok	structure: dosbox-x:src/hardware/wss.cpp 57-63 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 50	ok	structure: dosbox-x:src/hardware/wss.cpp 50 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 56	ok	structure: dosbox-x:src/hardware/wss.cpp 56 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 48	ok	structure: dosbox-x:src/hardware/wss.cpp 48 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 69	ok	structure: dosbox-x:src/hardware/wss.cpp 69 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 73	ok	structure: dosbox-x:src/hardware/wss.cpp 73 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x00..0x03	closed structure wss.cpp 92-93	ok	structure: dosbox-x:src/hardware/wss.cpp 92-93 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x04	row 1	ok	quote datasheet:CS4231A.raw.txt 2166-2168: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 2	ok	quote datasheet:CS4231A.raw.txt 2091-2094: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 3	ok	quote datasheet:CS4231A.raw.txt 2095-2097: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 4	ok	quote datasheet:CS4231A.raw.txt 2098-2106: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 5	ok	quote datasheet:CS4231A.raw.txt 2107-2118: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 6	ok	quote datasheet:CS4231A.raw.txt 2120-2124: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 7	ok	quote datasheet:CS4231A.raw.txt 2123-2124: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 8	ok	quote datasheet:CS4231A.raw.txt 2091-2094: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	row 9	over	"no transfer stops while it is set" is a negation no cited line shows; trd is read nowhere (true around: cs4231.cpp:612-740 Generate has no trd test)
+wss.json	wss:register:0x04	row 10	ok	quote dosbox-x:src/hardware/cs4231.cpp 513-515: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x04	agrees dosbox-x 3	ok	509-512: index masked with IA (0x1f) in MODE2 and IA_MODE1 (0x0f) otherwise, so IA4 only in MODE2
+wss.json	wss:register:0x04	agrees dosbox-x 6	ok	474-477: ret = CS4231_INIT when init, else index|trd|mce
+wss.json	wss:register:0x04	agrees dosbox-x 2	ok	477 returns index|trd|mce; 510-512 store the written IA bits for the data port
+wss.json	wss:register:0x04	agrees dosbox-x 8	ok	510-512: index = val & IA, the indirect register the data port reaches
+wss.json	wss:register:0x04	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x04	closed structure cs4231.cpp 506-508	ok	structure: dosbox-x:src/hardware/cs4231.cpp 506-508 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x04	closed structure cs4231.cpp 513-514	ok	structure: dosbox-x:src/hardware/cs4231.cpp 513-514 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x04	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x04	closed structure cs4231.cpp 224-226	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224-226 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	row 1	ok	quote datasheet:CS4231A.raw.txt 2130-2132: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x05	row 2	ok	quote datasheet:CS4231A.raw.txt 2133-2135: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x05	row 3	ok	quote datasheet:CS4231A.raw.txt 2275-2282: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x05	row 4	ok	quote datasheet:CS4231A.raw.txt 2275-2279: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x05	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 502-503: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x05	agrees dosbox-x 4	ok	594: regs[index] = val in the data-port switch
+wss.json	wss:register:0x05	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x05	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	row 1	ok	quote datasheet:CS4231A.raw.txt 2172-2174: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x06	row 2	ok	quote datasheet:CS4231A.raw.txt 2136-2140: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x06	row 3	ok	quote datasheet:CS4231A.raw.txt 2172-2174: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x06	row 4	ok	quote datasheet:CS4231A.raw.txt 2136-2140: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x06	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 602-606: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x06	agrees dosbox-x 2	ok	602-606: a write to offset 2 clears INT, masks IRQSTAT and lowers the IRQ
+wss.json	wss:register:0x06	agrees dosbox-x 3	ok	492-493: ret = status, whose bit 0 is CS4231_INT
+wss.json	wss:register:0x06	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	closed structure cs4231.cpp 223	ok	structure: dosbox-x:src/hardware/cs4231.cpp 223 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	closed structure cs4231.cpp 299	ok	structure: dosbox-x:src/hardware/cs4231.cpp 299 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	closed structure cs4231.cpp 419	ok	structure: dosbox-x:src/hardware/cs4231.cpp 419 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x06	closed structure cs4231.cpp 589	ok	structure: dosbox-x:src/hardware/cs4231.cpp 589 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x07	row 1	ok	quote datasheet:CS4231A.raw.txt 2233-2237: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x07	row 2	ok	quote datasheet:CS4231A.raw.txt 2245-2255: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x07	row 3	ok	quote datasheet:CS4231A.raw.txt 2267-2274: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x07	row 4	ok	quote dosbox-x:src/hardware/cs4231.cpp 494-495: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x07	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 607-608: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x07	closed layout CS4231A.raw.txt 2259	ok	layout: datasheet:CS4231A.raw.txt 2259 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x07	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x07	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x08	row 1	ok	quote datasheet:CS4231A.raw.txt 2439-2441: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 2	ok	quote datasheet:CS4231A.raw.txt 2386-2390: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 3	ok	quote datasheet:CS4231A.raw.txt 2395-2401: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 4	ok	quote datasheet:CS4231A.raw.txt 2429-2434: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 5	ok	quote datasheet:CS4231A.raw.txt 2460-2465: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 6	ok	quote datasheet:CS4231A.raw.txt 2391-2392: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	row 7	ok	quote datasheet:CS4231A.raw.txt 2439-2441: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x08	agrees dosbox-x 7	ok	520-522: PLAYFMT stored and UpdateFreq run
+wss.json	wss:register:0x08	agrees dosbox-x 2	ok	196: 16934400 or 24576000 chosen by the CSL bit
+wss.json	wss:register:0x08	agrees dosbox-x 3	ok	197-217: the CFS cases divide the crystal and freq is set
+wss.json	wss:register:0x08	agrees dosbox-x 4	ok	624-683: U8, U8 stereo, S16LE, S16LE stereo, ULAW and ULAW stereo cases decode
+wss.json	wss:register:0x08	agrees dosbox-x 5	ok	684-719: ALAW stereo, ADPCM, ADPCM stereo, S16BE and S16BE stereo; default breaks
+wss.json	wss:register:0x08	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x08	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x08	closed structure cs4231.cpp 612-740	ok	structure: dosbox-x:src/hardware/cs4231.cpp 612-740 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x09	row 1	ok	quote datasheet:CS4231A.raw.txt 2528-2530: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x09	row 2	ok	quote datasheet:CS4231A.raw.txt 2523-2526: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x09	row 3	ok	quote datasheet:CS4231A.raw.txt 2467-2477: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x09	row 4	over	"onto the playback channel" is in 2489-2491, cut by the quote that starts at 2492 mid-sentence (true around: datasheet:CS4231A.raw.txt:2489-2491)
+wss.json	wss:register:0x09	row 5	ok	quote datasheet:CS4231A.raw.txt 2528-2530: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x09	row 6	ok	quote dosbox-x:src/hardware/cs4231.cpp 524-535: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x09	row 7	over	"both directions stay on their own channel" no cited line shows; cs4231.cpp has no capture path (row 6 says nothing captures through CEN)
+wss.json	wss:register:0x09	agrees dosbox-x 5	ok	537-539: regs[INTERFACE] = val after the enable logic
+wss.json	wss:register:0x09	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x09	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0A	row 1	ok	quote datasheet:CS4231A.raw.txt 2603-2605: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0A	row 2	ok	quote datasheet:CS4231A.raw.txt 2532-2538: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0A	row 3	ok	quote datasheet:CS4231A.raw.txt 2539-2545: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0A	row 4	ok	quote datasheet:CS4231A.raw.txt 2603-2605: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0A	row 5	over	"so no dither is added" is a negation the write case cannot show; nothing in Generate reads DEN (true around: cs4231.cpp:612-740)
+wss.json	wss:register:0x0A	agrees dosbox-x 2	ok	541-547: IEN with status INT drives PIC_ActivateIRQ, else DeActivateIRQ
+wss.json	wss:register:0x0A	agrees dosbox-x 4	ok	542: regs[PINCTRL] = val
+wss.json	wss:register:0x0A	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0A	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	row 1	ok	quote datasheet:CS4231A.raw.txt 2606-2608: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0B	row 2	ok	quote datasheet:CS4231A.raw.txt 2576-2581: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0B	row 3	ok	quote datasheet:CS4231A.raw.txt 2590-2597: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0B	row 4	ok	quote datasheet:CS4231A.raw.txt 2606-2608: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0B	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 480-486: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0B	row 6	vs	differs that shows no difference: 548-551 is the empty case, so the write is dropped exactly as row 4 says
+wss.json	wss:register:0x0B	agrees dosbox-x 2	ok	480-485 read ACI from aci_count; 274-280 set aci_count 16 and the ACI bit
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 549-550	ok	structure: dosbox-x:src/hardware/cs4231.cpp 549-550 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 487-489	ok	structure: dosbox-x:src/hardware/cs4231.cpp 487-489 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0B	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0C	row 1	ok	quote datasheet:CS4231A.raw.txt 2654-2656: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0C	row 2	ok	quote datasheet:CS4231A.raw.txt 2610-2614: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0C	row 3	ok	quote datasheet:CS4231A.raw.txt 2615-2620: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0C	row 4	ok	quote datasheet:CS4231A.raw.txt 2615-2618: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0C	row 5	ok	quote datasheet:CS4231A.raw.txt 2610-2620: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0C	agrees dosbox-x 2	ok	553 keeps the ID bits on a write; 239 Reset gives 0x8a, ID 1010
+wss.json	wss:register:0x0C	agrees dosbox-x 3	ok	554-557: MODE2 selects the MODE2 format mask, otherwise MODE1
+wss.json	wss:register:0x0C	agrees dosbox-x 5	ok	553: MODE2 stored and ID bits kept from the old byte
+wss.json	wss:register:0x0C	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0C	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0C	closed structure cs4231.cpp 220-271	ok	structure: dosbox-x:src/hardware/cs4231.cpp 220-271 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0D	row 1	ok	quote datasheet:CS4231A.raw.txt 2657-2659: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	row 2	ok	quote datasheet:CS4231A.raw.txt 2622-2626: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	row 3	ok	quote datasheet:CS4231A.raw.txt 2627-2631: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	row 4	ok	quote datasheet:CS4231A.raw.txt 2622-2631: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	row 6	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0D	agrees dosbox-x 4	ok	594: regs[index] = val stores LBE and the attenuation
+wss.json	wss:register:0x0D	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0D	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	row 1	ok	quote datasheet:CS4231A.raw.txt 2660-2662: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0E	row 2	ok	quote datasheet:CS4231A.raw.txt 2636-2638: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0E	row 3	ok	quote datasheet:CS4231A.raw.txt 2638-2639: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0E	row 4	ok	quote datasheet:CS4231A.raw.txt 2640-2642: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0E	row 5	ok	quote datasheet:CS4231A.raw.txt 2633-2636: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0E	agrees dosbox-x 5	agrees-no	594 is the default arm; I14 takes case CS4231_PLAYCNTM at cs4231.cpp:559-560 and the cited line never runs for 0x0E
+wss.json	wss:register:0x0E	agrees dosbox-x 2	ok	487-489: ret = regs[index], the byte stored for I14
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 487-489	ok	structure: dosbox-x:src/hardware/cs4231.cpp 487-489 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0E	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	row 1	ok	quote datasheet:CS4231A.raw.txt 2663-2665: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0F	row 2	ok	quote datasheet:CS4231A.raw.txt 2647-2649: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0F	row 3	ok	quote datasheet:CS4231A.raw.txt 2649-2652: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0F	row 4	ok	quote datasheet:CS4231A.raw.txt 2644-2647: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x0F	agrees dosbox-x 4	ok	594: regs[index] = val (I15 has no case of its own)
+wss.json	wss:register:0x0F	agrees dosbox-x 2	ok	487-489: ret = regs[index]
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 487-489	ok	structure: dosbox-x:src/hardware/cs4231.cpp 487-489 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x0F	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x10	row 1	ok	quote datasheet:CS4231A.raw.txt 2742-2744: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x10	row 2	ok	quote datasheet:CS4231A.raw.txt 2701-2706: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x10	row 3	ok	quote datasheet:CS4231A.raw.txt 2667-2671: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x10	row 4	ok	quote datasheet:CS4231A.raw.txt 2672-2680: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x10	row 5	ok	quote datasheet:CS4231A.raw.txt 2742-2744: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x10	row 6	over	"with no centre-scale path" is not shown by the output tail cited; the underrun branch it would sit in is 621-730 (true around: cs4231.cpp:612-740)
+wss.json	wss:register:0x10	row 7	over	"so no serial port is driven" is shown by no cited line; no line of cs4231.cpp touches SPE, SDOUT or SDIN
+wss.json	wss:register:0x10	agrees dosbox-x 5	ok	564: regs[FEATURE1] = val
+wss.json	wss:register:0x10	agrees dosbox-x 2	ok	564-568 store TE and ArmTimer; 287-295 schedule from TIMERH/TIMERL; 298-299 set TI and INT
+wss.json	wss:register:0x10	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x10	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x10	closed structure cs4231.cpp 289-294	ok	structure: dosbox-x:src/hardware/cs4231.cpp 289-294 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x10	closed structure cs4231.cpp 297-306	ok	structure: dosbox-x:src/hardware/cs4231.cpp 297-306 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x10	closed structure cs4231.cpp 301-305	ok	structure: dosbox-x:src/hardware/cs4231.cpp 301-305 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x11	row 1	ok	quote datasheet:CS4231A.raw.txt 2745-2747: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	row 2	ok	quote datasheet:CS4231A.raw.txt 2727-2730: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	row 3	ok	quote datasheet:CS4231A.raw.txt 2719-2726: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	row 4	ok	quote datasheet:CS4231A.raw.txt 2731-2733: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	row 5	ok	quote datasheet:CS4231A.raw.txt 2745-2747: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	row 6	wrong	cs4231.h:135 defines CS4231_APAR as (1 << 3), the res bit; the documented APAR is bit 2, so setting the row's bit 2 clears no predictor
+wss.json	wss:register:0x11	row 7	ok	quote dosbox-x:src/hardware/cs4231.cpp 570-574: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x11	agrees dosbox-x 5	ok	573: regs[FEATURE2] = val
+wss.json	wss:register:0x11	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x11	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x12	row 1	ok	quote datasheet:CS4231A.raw.txt 2748-2750: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	row 2	ok	quote datasheet:CS4231A.raw.txt 2738-2740: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	row 3	ok	quote datasheet:CS4231A.raw.txt 2735-2737: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	row 4	ok	quote datasheet:CS4231A.raw.txt 2735-2740: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	row 6	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x12	agrees dosbox-x 4	ok	594: regs[index] = val (I18 has no case of its own)
+wss.json	wss:register:0x12	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x12	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x13	row 1	ok	quote datasheet:CS4231A.raw.txt 2976-2978: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	row 2	ok	quote datasheet:CS4231A.raw.txt 2943-2945: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	row 3	ok	quote datasheet:CS4231A.raw.txt 2940-2942: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	row 4	ok	quote datasheet:CS4231A.raw.txt 2940-2945: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	row 5	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	row 6	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x13	agrees dosbox-x 4	ok	594: regs[index] = val (I19 has no case of its own)
+wss.json	wss:register:0x13	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x13	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x14	row 1	ok	quote datasheet:CS4231A.raw.txt 2979-2981: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x14	row 2	ok	quote datasheet:CS4231A.raw.txt 2947-2957: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x14	row 3	ok	quote datasheet:CS4231A.raw.txt 2949-2953: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x14	row 4	ok	quote datasheet:CS4231A.raw.txt 2979-2981: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x14	agrees dosbox-x 2	ok	576-578 store TL and ArmTimer when TE; 287-295 load from both base bytes; 301-305 re-arm
+wss.json	wss:register:0x14	agrees dosbox-x 4	ok	576: regs[TIMERL] = val
+wss.json	wss:register:0x14	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x14	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x14	closed structure cs4231.cpp 297-306	ok	structure: dosbox-x:src/hardware/cs4231.cpp 297-306 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x15	row 1	ok	quote datasheet:CS4231A.raw.txt 2982-2984: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x15	row 2	ok	quote datasheet:CS4231A.raw.txt 2959-2966: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x15	agrees dosbox-x 2	ok	287-295: usec = t * (CSL ? 9.92 : 9.969); 581 stores the high byte
+wss.json	wss:register:0x15	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x15	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x15	closed structure cs4231.cpp 582	ok	structure: dosbox-x:src/hardware/cs4231.cpp 582 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	row 1	ok	quote datasheet:CS4231A.raw.txt 2985-2987: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x16	row 2	ok	quote datasheet:CS4231A.raw.txt 2986-2987: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x16	row 3	ok	quote datasheet:CS4231A.raw.txt 2985-2987: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x16	row 4	over	"the byte the write stored" needs the write store at cs4231.cpp:594, which this note does not cite (true around: cs4231.cpp:594)
+wss.json	wss:register:0x16	agrees dosbox-x 3	ok	594: regs[index] = val (I22 has no case of its own)
+wss.json	wss:register:0x16	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 487-489	ok	structure: dosbox-x:src/hardware/cs4231.cpp 487-489 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x16	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	row 1	ok	quote datasheet:CS4231A.raw.txt 2988-2990: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x17	row 2	ok	quote datasheet:CS4231A.raw.txt 2969-2974: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x17	row 3	ok	quote datasheet:CS4231A.raw.txt 2988-2990: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x17	row 4	ok	quote dosbox-x:src/hardware/cs4231.cpp 548-551: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x17	agrees dosbox-x 3	ok	487-489: ret = regs[index]
+wss.json	wss:register:0x17	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 550	ok	structure: dosbox-x:src/hardware/cs4231.cpp 550 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x17	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x18	row 1	ok	quote datasheet:CS4231A.raw.txt 3058-3060: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x18	row 2	ok	quote datasheet:CS4231A.raw.txt 3010-3021: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x18	row 3	ok	quote datasheet:CS4231A.raw.txt 3022-3024: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x18	row 4	over	"sets no CI" is a negation no cited line shows; the only IRQSTAT stores are cs4231.cpp:298, 420, 587 and 604, and none is cited (true around: cs4231.cpp:298,420,587,604)
+wss.json	wss:register:0x18	row 5	vs	extra whose subject 3022-3024 speaks of; the agrees on row 3 already closes 602-604 for it
+wss.json	wss:register:0x18	agrees dosbox-x 3	ok	602-606: status INT cleared, IRQSTAT &= 0x0f, LowerIRQ
+wss.json	wss:register:0x18	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x18	closed structure cs4231.cpp 418-421	ok	structure: dosbox-x:src/hardware/cs4231.cpp 418-421 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x18	closed structure cs4231.cpp 298-299	ok	structure: dosbox-x:src/hardware/cs4231.cpp 298-299 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x18	closed structure cs4231.cpp 300-305	ok	structure: dosbox-x:src/hardware/cs4231.cpp 300-305 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x18	closed structure cs4231.cpp 422-426	ok	structure: dosbox-x:src/hardware/cs4231.cpp 422-426 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	row 1	ok	quote datasheet:CS4231A.raw.txt 3061-3063: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x19	row 2	ok	quote datasheet:CS4231A.raw.txt 3026-3033: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x19	row 3	ok	quote datasheet:CS4231A.raw.txt 3034-3037: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x19	row 4	ok	quote dosbox-x:src/hardware/cs4231.cpp 242: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x19	row 5	vs	extra whose subject official row 3 speaks of (CID2-CID0 read 000); the read is already closed by the agrees on row 3
+wss.json	wss:register:0x19	agrees dosbox-x 3	ok	242 Reset sets 0x80 (CID 000); 487-489 returns it
+wss.json	wss:register:0x19	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 220-271	ok	structure: dosbox-x:src/hardware/cs4231.cpp 220-271 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x19	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1A	row 1	ok	quote datasheet:CS4231A.raw.txt 3064-3066: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 2	ok	quote datasheet:CS4231A.raw.txt 3068-3075: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 3	ok	quote datasheet:CS4231A.raw.txt 3052-3057: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 4	ok	quote datasheet:CS4231A.raw.txt 3039-3044: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 5	ok	quote datasheet:CS4231A.raw.txt 3064-3066: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 6	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 7	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	row 8	ok	quote dosbox-x:src/hardware/cs4231.cpp 594: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1A	agrees dosbox-x 5	ok	594: regs[index] = val (I26 has no case of its own)
+wss.json	wss:register:0x1A	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1A	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	row 1	ok	quote datasheet:CS4231A.raw.txt 3112-3114: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1B	row 2	ok	quote datasheet:CS4231A.raw.txt 3113-3114: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1B	row 3	ok	quote datasheet:CS4231A.raw.txt 3112-3114: the sentence restates these lines and adds nothing
+wss.json	wss:register:0x1B	row 4	over	"the byte the write stored" needs the write store at cs4231.cpp:594, which this note does not cite (true around: cs4231.cpp:594)
+wss.json	wss:register:0x1B	agrees dosbox-x 3	ok	594: regs[index] = val (I27 has no case of its own)
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 518	ok	structure: dosbox-x:src/hardware/cs4231.cpp 518 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 472	ok	structure: dosbox-x:src/hardware/cs4231.cpp 472 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 480-486	ok	structure: dosbox-x:src/hardware/cs4231.cpp 480-486 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 503-504	ok	structure: dosbox-x:src/hardware/cs4231.cpp 503-504 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 487-489	ok	structure: dosbox-x:src/hardware/cs4231.cpp 487-489 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 224	ok	structure: dosbox-x:src/hardware/cs4231.cpp 224 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 510	ok	structure: dosbox-x:src/hardware/cs4231.cpp 510 holds no behaviour a row of this entry owes
+wss.json	wss:register:0x1B	closed structure cs4231.cpp 276	ok	structure: dosbox-x:src/hardware/cs4231.cpp 276 holds no behaviour a row of this entry owes

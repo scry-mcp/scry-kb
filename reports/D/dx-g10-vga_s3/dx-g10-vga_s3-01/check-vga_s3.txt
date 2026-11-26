@@ -1,0 +1,26 @@
+vga_s3:register:0x3D5: rows 7, quotes 8, items 40, open 0, owed elsewhere 2, faults 0
+vga_s3:register:0x3C5: rows 5, quotes 5, items 33, open 0, owed elsewhere 1, faults 0
+vga_s3:register:0x3C0: rows 3, quotes 5, items 35, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x3C1: rows 3, quotes 5, items 11, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x24..0x26: rows 3, quotes 3, items 15, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x30: rows 4, quotes 4, items 23, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x31: rows 6, quotes 7, items 44, open 0, owed elsewhere 2, faults 0
+vga_s3:register:0x35: rows 5, quotes 9, items 50, open 0, owed elsewhere 2, faults 0
+vga_s3:register:0x2D: rows 2, quotes 2, items 28, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x2E: rows 2, quotes 2, items 39, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x2F: rows 2, quotes 2, items 16, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x36..0x37: rows 7, quotes 12, items 61, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x38: rows 3, quotes 5, items 9, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x39: rows 3, quotes 4, items 10, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x3A: rows 4, quotes 4, items 35, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x40: rows 4, quotes 5, items 41, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x41: rows 2, quotes 2, items 15, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x42: rows 6, quotes 8, items 46, open 0, owed elsewhere 1, faults 0
+vga_s3:register:0x43: rows 5, quotes 6, items 38, open 0, owed elsewhere 2, faults 0
+vga_s3:register:0x45: rows 7, quotes 7, items 42, open 0, owed elsewhere 1, faults 0
+vga_s3:register:0x46..0x47: rows 3, quotes 3, items 10, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x48..0x49: rows 3, quotes 3, items 11, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x4A: rows 4, quotes 4, items 21, open 0, owed elsewhere 0, faults 0
+vga_s3:register:0x4B: rows 4, quotes 4, items 17, open 0, owed elsewhere 0, faults 0
+official: official lines 495, owned by an entry 493, closed in the dictionary 2, owned by an entry of another file 0, owned by none 0
+TOTAL entries 24, items 690, open 0, faults 0

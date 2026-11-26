@@ -1,0 +1,169 @@
+ymopn-device	chip:device:ym2203	1	ok	datasheet:YM2203.raw.txt 153-154 says it
+ymopn-device	chip:device:ym2203	2	ok	line 114
+ymopn-device	chip:device:ym2203	3	ok	line 116
+ymopn-device	chip:device:ym2203	4	ok	line 117
+ymopn-device	chip:device:ym2203	5	ok	line 118
+ymopn-device	chip:device:ym2203	6	ok	line 119
+ymopn-device	chip:device:ym2203	7	ok	line 120
+ymopn-device	chip:device:ym2203	8	ok	line 121 reads "00 througe OF (16 bits)"; the sentence discloses the OCR
+ymopn-device	chip:device:ym2203	9	ok	line 123
+ymopn-device	chip:device:ym2203	10	ok	line 123
+ymopn-device	chip:device:ym2203	11	ok	line 125
+ymopn-device	chip:device:ym2203	12	ok	line 125
+ymopn-device	chip:device:ym2203	13	over	"A second table": lines 357-359 and 393-394 show READ DATA, xx, Status but not that it is the second table; the capture has tables at YM2203.raw.txt:246 (5* WRITE DATA) and :339 (*READ I WRITE DATA) before it
+ymopn-device	chip:device:ym2203	14	ok	ymfm_opn.cpp 770-778 and 838-846 switch (offset & 1), cases 0 and 1 as stated
+ymopn-device	chip:device:ym2203	15	ok	ymopn.h 27-30 four callbacks, 33 data_r
+ymopn-device	chip:device:ym2203	16	ok	838-847 is the switch on offset & 1 only
+ymopn-device	chip:device:ym2203	17	ok	769-780 body is the switch on offset & 1 only
+ymopn-device	chip:device:ym2203	18	ok	740-743 busy ORed into the status, 827 set_busy_end(32 * clock_prescale), opn.h 129 STATUS_BUSY = 0x80; no official line speaks of busy
+ymopn-device	chip:device:ym2203	19	vs	the extra's subject is the data read at an address outside the readable range, which official line 121 speaks of ("Read enable register addresses 00 through 0F"); row 8 already has an agrees over the same lines 754-759
+ymopn-device	chip:device:ym2203	20	over	"mode register 0x27": line 1229 shows write(RegisterType::REG_MODE, 0) and no value (true around: ymfm_opn.h:121 REG_MODE = 0x27); also a vs candidate, since official row 11 and 12 speak of what a reset does
+ymopn-device	chip:device:ym2203	21	vs	differs that shows no difference: device_reset calls m_chip.reset() (ymfm_mame.h 207-210) is the reset the row asks for, the same lines are an agrees for ym2608 row 4; a difference (no IC pin or level) is not stated
+ymopn-device	chip:device:ym2203	agrees mame 3	ok	792 m_address = data
+ymopn-device	chip:device:ym2203	agrees mame 4	ok	stores at 818/266/120 (SSG) and 823/1417/173 (FM); the extra busy mark is row 18
+ymopn-device	chip:device:ym2203	agrees mame 5	ok	743 return result, fm.ipp 1444 returns m_status masked; busy is row 18
+ymopn-device	chip:device:ym2203	agrees mame 6	ok	757 and 759, ssg 250, ssg.h 119 return the register
+ymopn-device	chip:device:ym2203	agrees mame 8	ok	754-759 reads the SSG only below 0x10
+ymopn-device	chip:device:ym2203	agrees mame 9	ok	1510-1513 timer flags, 1540-1550 irq_state and the update, ymfm_mame.h 99 drives the line
+ymopn-device	chip:device:ym2203	agrees mame 10	ok	1510-1513 and opn.h 202-203 enable bits gate the flags, 1540 masks the IRQ
+ymopn-device	chip:device:ym2203	agrees mame 12	ok	712-713 reset, 1225 m_regs.reset, opn.cpp 63 and ssg.cpp 46 fill_n with 0
+ymopn-device	chip:device:ym2608	1	ok	line 98
+ymopn-device	chip:device:ym2608	2	ok	line 99
+ymopn-device	chip:device:ym2608	3	ok	line 99
+ymopn-device	chip:device:ym2608	4	ok	line 129
+ymopn-device	chip:device:ym2608	5	ok	lines 315-316
+ymopn-device	chip:device:ym2608	6	ok	line 316
+ymopn-device	chip:device:ym2608	7	ok	lines 316-318
+ymopn-device	chip:device:ym2608	8	ok	lines 320-321
+ymopn-device	chip:device:ym2608	9	ok	lines 322-326
+ymopn-device	chip:device:ym2608	10	ok	lines 328-329
+ymopn-device	chip:device:ym2608	11	ok	lines 331-332
+ymopn-device	chip:device:ym2608	12	ok	line 334
+ymopn-device	chip:device:ym2608	13	ok	1125-1140 cases and comments as stated
+ymopn-device	chip:device:ym2608	14	ok	1268-1283 cases and comments as stated
+ymopn-device	chip:device:ym2608	15	ok	1124-1143 body is the switch on offset & 3 only
+ymopn-device	chip:device:ym2608	16	ok	1268-1285 body is the switch on offset & 3 only
+ymopn-device	chip:device:ym2608	17	ok	1178-1179 write_data returns when address bit 8 is set, 1228-1229 write_data_hi returns when it is not
+ymopn-device	chip:device:ym2608	18	ok	1055-1066 SSG below 0x10, 1 at 0xff, 0 from the initial result; no official line gives the 0xFF id
+ymopn-device	chip:device:ym2608	19	over	"for the embedded ROM sounds": lines 1002-1007 show only start/end pairs and drum names (true around: ymfm_opn.cpp:1001 comment "these are present in an embedded ROM"); also a vs candidate, since official row 4 speaks of what !IC initializes
+ymopn-device	chip:device:ym2608	agrees mame 2	ok	fm.ipp 1549-1550 ymfm_update_irq, ymfm_mame.h 99 sets the line
+ymopn-device	chip:device:ym2608	agrees mame 4	ok	device_reset calls m_chip.reset, 996-999 resets the four engines, 1011-1013 interrupt state
+ymopn-device	chip:device:ym2608	agrees mame 5	ok	1155 m_address = data, 1216 m_address = 0x100 | data
+ymopn-device	chip:device:ym2608	agrees mame 10	agrees-no	the cited 1045 and fm.ipp 1444 return the status but the function (ymfm_opn.cpp 1042-1044) first masks m_fm.status() to the timer A and B flags and ORs in busy; the row says the status information is output, and the code does less and more than that, with no extra note for the mask or the busy bit (ym2608 has no such extra)
+ymopn-device	chip:device:ym2608	agrees mame 11	ok	1059/1066 SSG read, 1112/1114 ADPCM-B read
+ymopn-device	chip:device:ym2610	1	over	"bit 7": lines 1902-1905 show result |= fm_engine::STATUS_BUSY, not its value (true around: ymfm_opn.h:129 STATUS_BUSY = 0x80)
+ymopn-device	chip:device:ym2610	2	ok	1915-1930 SSG below 0x0e, 0xff below 0x10, 1 at 0xff, result starts 0
+ymopn-device	chip:device:ym2610	3	over	"end-of-sample flags" and "a second data read": the case lines say "status port, extended" and "ADPCM-B data" (true around: ymfm_opn.h:710 m_eos_status "end-of-sample signals")
+ymopn-device	chip:device:ym2610	4	over	"end-of-sample flags": lines 1940-1943 show m_eos_status & m_flag_mask (true around: ymfm_opn.h:710 "end-of-sample signals")
+ymopn-device	chip:device:ym2610	5	ok	ymopn.cpp 224 and 240
+ymopn-device	chip:device:ym2610	6	over	"end-of-sample status": lines 1873-1874 show m_eos_status = 0x00 (true around: ymfm_opn.h:710 "end-of-sample signals")
+ymopn-device	chip:device:ym2612	1	over	"bit 7": lines 2243-2246 show result |= fm_engine::STATUS_BUSY, not its value (true around: ymfm_opn.h:129 STATUS_BUSY = 0x80)
+ymopn-device	chip:device:ym2612	2	ok	2256-2269 result 0, cases 1 to 3 log_unexpected_read_write
+ymopn-device	chip:device:ym2612	3	ok	2293-2294 and 2342-2343
+ymopn-device	chip:device:ym2612	4	ok	2360-2375
+ymopn-device	chip:device:ym2612	5	ok	ymopn.cpp 257, 274, 291
+ymopn-device	chip:device:ym2612	6	ok	2218-2221 whole reset body is m_fm.reset()
+ym2203	ym2203:register:0x00..0x05	1	ok	datasheet:YM2203.raw.txt 185, 339-346, 360-368, 382-384 as stated
+ym2203	ym2203:register:0x00..0x05	2	ok	datasheet:YM2203.raw.txt 185, 339-346, 360-368, 382-384 as stated
+ym2203	ym2203:register:0x00..0x05	3	ok	datasheet:YM2203.raw.txt 185, 339-346, 360-368, 382-384 as stated
+ym2203	ym2203:register:0x00..0x05	4	ok	datasheet:YM2203.raw.txt 185, 339-346, 360-368, 382-384 as stated
+ym2203	ym2203:register:0x00..0x05	5	ok	ymfm_ssg.h 137 reads m_regdata[0x00+2*choffs] | bitfield(m_regdata[0x01+2*choffs],0,4)<<8 (full line read in the source)
+ym2203	ym2203:register:0x00..0x05	agrees mame 2	ok	818, ssg.cpp 266, ssg.h 120 store the byte
+ym2203	ym2203:register:0x00..0x05	agrees mame 3	ok	757, ssg.cpp 250, ssg.h 119 return the register
+ym2203	ym2203:register:0x06	1	ok	lines 186, 385, 347 as stated
+ym2203	ym2203:register:0x06	2	ok	lines 186, 385, 347 as stated
+ym2203	ym2203:register:0x06	3	ok	lines 186, 385, 347 as stated
+ym2203	ym2203:register:0x06	4	ok	lines 186, 385, 347 as stated
+ym2203	ym2203:register:0x06	5	ok	ssg.h 123 bitfield(m_regdata[0x06],0,5)
+ym2203	ym2203:register:0x06	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x06	agrees mame 4	ok	SSG read chain
+ym2203	ym2203:register:0x07	1	ok	lines 187-188, 370-371, 386, 348 as stated
+ym2203	ym2203:register:0x07	2	ok	lines 187-188, 370-371, 386, 348 as stated
+ym2203	ym2203:register:0x07	3	ok	lines 187-188, 370-371, 386, 348 as stated
+ym2203	ym2203:register:0x07	4	ok	lines 187-188, 370-371, 386, 348 as stated
+ym2203	ym2203:register:0x07	5	ok	ssg.h 124-125 io_b_out bit 7, io_a_out bit 6
+ym2203	ym2203:register:0x07	6	over	"channels A to C" is not in the lines (they take a choffs argument) and the accessors are named ch_noise_enable_n and ch_tone_enable_n while the sentence calls the bits plain enables (the A to C naming comes from the datasheet, not from these lines)
+ym2203	ym2203:register:0x07	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x07	agrees mame 4	ok	SSG read chain
+ym2203	ym2203:register:0x08..0x0A	1	ok	lines 189-190, 373-375, 387-389, 349-351 as stated
+ym2203	ym2203:register:0x08..0x0A	2	ok	lines 189-190, 373-375, 387-389, 349-351 as stated
+ym2203	ym2203:register:0x08..0x0A	3	ok	lines 189-190, 373-375, 387-389, 349-351 as stated
+ym2203	ym2203:register:0x08..0x0A	4	ok	lines 189-190, 373-375, 387-389, 349-351 as stated
+ym2203	ym2203:register:0x08..0x0A	5	ok	ssg.h 138-139 bit 4 envelope enable, bits 0-3 amplitude at 0x08+choffs
+ym2203	ym2203:register:0x08..0x0A	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x08..0x0A	agrees mame 4	ok	SSG read chain
+ym2203	ym2203:register:0x0B	1	ok	lines 191, 376, 390, 352 as stated
+ym2203	ym2203:register:0x0B	2	ok	lines 191, 376, 390, 352 as stated
+ym2203	ym2203:register:0x0B	3	ok	lines 191, 376, 390, 352 as stated
+ym2203	ym2203:register:0x0B	4	ok	lines 191, 376, 390, 352 as stated
+ym2203	ym2203:register:0x0B	5	ok	ssg.h 126 m_regdata[0x0b] | m_regdata[0x0c] << 8
+ym2203	ym2203:register:0x0B	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x0B	agrees mame 4	ok	SSG read chain
+ym2203	ym2203:register:0x0C	1	ok	lines 377, 353 as stated
+ym2203	ym2203:register:0x0C	2	ok	lines 377, 353 as stated
+ym2203	ym2203:register:0x0C	3	ok	lines 377, 353 as stated
+ym2203	ym2203:register:0x0C	4	ok	ssg.h 126
+ym2203	ym2203:register:0x0C	agrees mame 2	ok	SSG store chain
+ym2203	ym2203:register:0x0C	agrees mame 3	ok	SSG read chain
+ym2203	ym2203:register:0x0D	1	ok	lines 192, 378, 391, 354 as stated
+ym2203	ym2203:register:0x0D	2	ok	lines 192, 378, 391, 354 as stated
+ym2203	ym2203:register:0x0D	3	ok	lines 192, 378, 391, 354 as stated
+ym2203	ym2203:register:0x0D	4	ok	lines 192, 378, 391, 354 as stated
+ym2203	ym2203:register:0x0D	5	ok	ssg.h 127-130 bits 3,2,1,0
+ym2203	ym2203:register:0x0D	6	ok	ssg.cpp 269-270 if (regnum == 0x0d) m_envelope_state = 0; no official line of the entry speaks of it
+ym2203	ym2203:register:0x0D	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x0D	agrees mame 4	ok	SSG read chain
+ym2203	ym2203:register:0x0E..0x0F	1	ok	lines 193, 379-380, 392, 355-356 as stated
+ym2203	ym2203:register:0x0E..0x0F	2	ok	lines 193, 379-380, 392, 355-356 as stated
+ym2203	ym2203:register:0x0E..0x0F	3	ok	lines 193, 379-380, 392, 355-356 as stated
+ym2203	ym2203:register:0x0E..0x0F	4	ok	lines 193, 379-380, 392, 355-356 as stated
+ym2203	ym2203:register:0x0E..0x0F	5	ok	ssg.cpp 244-247 and 250, ssg.h 124-125, ymfm_mame.h 124
+ym2203	ym2203:register:0x0E..0x0F	6	ok	ssg.cpp 273-276, ssg.h 124-125, ymfm_mame.h 131-132
+ym2203	ym2203:register:0x0E..0x0F	agrees mame 3	ok	SSG store chain
+ym2203	ym2203:register:0x0E..0x0F	agrees mame 4	ok	SSG read chain; the input-callback case is row 5
+ym2203	ym2203:register:0x21	1	ok	lines 194, 246, 249, 287, 311 as stated
+ym2203	ym2203:register:0x21	2	ok	lines 194, 246, 249, 287, 311 as stated
+ym2203	ym2203:register:0x21	agrees mame 2	ok	823, fm.ipp 1417, opn.cpp 173 store; 0x21 falls to 'everything else is normal' (opn.cpp 172-173)
+ym2203	ym2203:register:0x24	1	ok	lines 195, 312, 250, 288 as stated
+ym2203	ym2203:register:0x24	2	ok	lines 195, 312, 250, 288 as stated
+ym2203	ym2203:register:0x24	3	ok	lines 195, 312, 250, 288 as stated
+ym2203	ym2203:register:0x24	4	ok	opn.h 196 word(0x24,0,8,0x25,0,2) with word at 242-245 shifting by count2
+ym2203	ym2203:register:0x24	agrees mame 3	ok	FM store chain
+ym2203	ym2203:register:0x25	1	ok	lines 313, 251, 289-290 as stated
+ym2203	ym2203:register:0x25	2	ok	lines 313, 251, 289-290 as stated
+ym2203	ym2203:register:0x25	3	ok	opn.h 196 and 242-245
+ym2203	ym2203:register:0x25	agrees mame 2	ok	FM store chain
+ym2203	ym2203:register:0x26	1	ok	lines 314, 252, 291 as stated
+ym2203	ym2203:register:0x26	2	ok	lines 314, 252, 291 as stated
+ym2203	ym2203:register:0x26	3	ok	opn.h 197 byte(0x26,0,8)
+ym2203	ym2203:register:0x26	agrees mame 2	ok	FM store chain
+ym2203	ym2203:register:0x27	1	ok	lines 208-209, 253, 292-295, 316 as stated
+ym2203	ym2203:register:0x27	2	ok	lines 208-209, 253, 292-295, 316 as stated
+ym2203	ym2203:register:0x27	3	ok	lines 208-209, 253, 292-295, 316 as stated
+ym2203	ym2203:register:0x27	4	ok	lines 208-209, 253, 292-295, 316 as stated
+ym2203	ym2203:register:0x27	5	ok	lines 208-209, 253, 292-295, 316 as stated
+ym2203	ym2203:register:0x27	6	over	"their flag reset": opn.h 200-201 show only reset_timer_b and reset_timer_a; the flag clearing is at ymfm_fm.ipp:1578-1582 (true around: ymfm_fm.ipp:1578-1582)
+ym2203	ym2203:register:0x27	7	ok	opn.h 198-199 byte(0x27,6,2) == 2 and != 0
+ym2203	ym2203:register:0x27	8	over	"register 0x27": ymfm_fm.ipp 1405 compares regnum with RegisterType::REG_MODE and shows no value (true around: ymfm_opn.h:121 REG_MODE = 0x27)
+ym2203	ym2203:register:0x27	agrees mame 4	ok	fm.ipp 1578-1582 clears timer flags per bits 5-4, 1587-1588 loads timers per bits 1-0
+ym2203	ym2203:register:0x27	agrees mame 5	ok	1567 mode write, opn.cpp 173 stores the byte, opn.h 198-199 decode bits 7-6
+ym2203	ym2203:register:0x28	1	ok	lines 254, 296, 317 as stated
+ym2203	ym2203:register:0x28	2	ok	lines 254, 296, 317 as stated
+ym2203	ym2203:register:0x28	3	ok	opn.cpp 176-184 as stated
+ym2203	ym2203:register:0x28	agrees mame 2	ok	fm.ipp 1423, 844, 521 key on/off reaches m_keyon_live
+ym2203	ym2203:register:0x2D	1	ok	lines 210-212, 255, 318 as stated
+ym2203	ym2203:register:0x2D	2	ok	lines 210-212, 255, 318 as stated
+ym2203	ym2203:register:0x2D	3	ok	lines 210-212, 255, 318 as stated
+ym2203	ym2203:register:0x2D	4	ok	opn.cpp 795-799 update_prescale(6) in write_address, 820-823 and 173 data write stores
+ym2203	ym2203:register:0x2E	1	ok	lines 256, 319 as stated
+ym2203	ym2203:register:0x2E	2	ok	lines 256, 319 as stated
+ym2203	ym2203:register:0x2E	3	ok	opn.cpp 800-801 update_prescale(3) only while clock_prescale() == 6
+ym2203	ym2203:register:0x2F	1	ok	lines 257, 320 as stated
+ym2203	ym2203:register:0x2F	2	ok	lines 257, 320 as stated
+ym2203	ym2203:register:0x2F	3	ok	opn.cpp 802-803 update_prescale(2)
+ym2203	ym2203:register:0x30..0x3F	1	ok	lines 213-214, 258-259, 297, 321, 322 as stated
+ym2203	ym2203:register:0x30..0x3F	2	ok	lines 213-214, 258-259, 297, 321, 322 as stated
+ym2203	ym2203:register:0x30..0x3F	3	ok	lines 213-214, 258-259, 297, 321, 322 as stated
+ym2203	ym2203:register:0x30..0x3F	4	ok	lines 213-214, 258-259, 297, 321, 322 as stated
+ym2203	ym2203:register:0x30..0x3F	5	ok	opn.h 221-222 byte(0x30,4,3,opoffs) and byte(0x30,0,4,opoffs)
+ym2203	ym2203:register:0x30..0x3F	agrees mame 3	ok	FM store chain

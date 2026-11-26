@@ -1,0 +1,2 @@
+vectors rc=0 TOTAL entries 64, items 1092, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,1 @@
+Sin novedad. Es la última de las esperas de fondo; no queda nada en curso.

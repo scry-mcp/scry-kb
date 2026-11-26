@@ -1,0 +1,10 @@
+lpt:register:0x278: rows 7, quotes 16, items 29, open 0, owed elsewhere 0, faults 0
+lpt:register:0x279: rows 6, quotes 9, items 31, open 0, owed elsewhere 0, faults 0
+lpt:register:0x27A: rows 5, quotes 8, items 7, open 0, owed elsewhere 0, faults 0
+lpt:register:0x378: rows 7, quotes 15, items 23, open 0, owed elsewhere 0, faults 0
+lpt:register:0x379: rows 6, quotes 8, items 29, open 0, owed elsewhere 0, faults 0
+lpt:register:0x37A: rows 6, quotes 11, items 20, open 0, owed elsewhere 0, faults 0
+lpt:register:0x3BC: rows 10, quotes 18, items 31, open 0, owed elsewhere 0, faults 0
+lpt:register:0x3BD: rows 17, quotes 25, items 55, open 0, owed elsewhere 0, faults 0
+lpt:register:0x3BE: rows 15, quotes 25, items 44, open 0, owed elsewhere 0, faults 0
+TOTAL entries 9, items 269, open 0, faults 0

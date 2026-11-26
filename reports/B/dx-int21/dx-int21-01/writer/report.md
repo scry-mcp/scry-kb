@@ -1,0 +1,1 @@
+Ese aviso es solo la espera en segundo plano de la auditoría, que ya terminó y ya tuve en cuenta. No hay nada nuevo que hacer: el informe anterior es el final.

@@ -1,0 +1,12 @@
+mc68681:command:0x00..0x0F: rows 24, quotes 27, items 45, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x10..0x1F: rows 2, quotes 2, items 4, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x20..0x2F: rows 4, quotes 4, items 14, open 0, owed elsewhere 1, faults 0
+mc68681:command:0x30..0x3F: rows 4, quotes 5, items 17, open 0, owed elsewhere 1, faults 0
+mc68681:command:0x40..0x4F: rows 3, quotes 3, items 7, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x50..0x5F: rows 2, quotes 2, items 7, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x60..0x6F: rows 3, quotes 4, items 16, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x70..0x7F: rows 3, quotes 4, items 11, open 0, owed elsewhere 0, faults 0
+mc68681:command:0x80..0xBF: rows 5, quotes 6, items 25, open 0, owed elsewhere 0, faults 0
+mc68681:command:0xC0..0xFF: rows 7, quotes 7, items 23, open 0, owed elsewhere 0, faults 0
+official: official lines 93, owned by an entry 93, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 10, items 169, open 0, faults 0

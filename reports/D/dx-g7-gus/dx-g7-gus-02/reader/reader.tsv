@@ -1,0 +1,127 @@
+gus	ibm-pc:register:0x00	1	ok	1107 names the Voice Control register and 1071 lists 0/80 as its write/read pair at width 8.
+gus	ibm-pc:register:0x00	2	ok	1117-1127 assign bits 0-4 exactly as the sentence reads, and 1133-1141 repeat them in words.
+gus	ibm-pc:register:0x00	agrees dosbox-x 2	ok	1012 hands the byte to WriteWaveCtrl, which stores it and sets the IRQ bits (gus.cpp:292-300).
+gus	ibm-pc:register:0x00	3	ok	1127-1131 and 1143-1147 give bit 5 IRQ enable, bit 6 direction, bit 7 pending.
+gus	ibm-pc:register:0x00	agrees dosbox-x 3	ok	1012 reaches the same store; WriteWaveCtrl keeps bits 5-6 and reads the IRQ back (gus.cpp:295-297, 313-317).
+gus	ibm-pc:register:0x00	4	ok	1133, 1145 and 1147 call bits 0, 6 and 7 self-modifying in those three cases.
+gus	ibm-pc:register:0x00	5	ok	1107 and 1067-1071 give 80 as the read register of the same voice control byte.
+gus	ibm-pc:register:0x00	agrees dosbox-x 5	ok	943 returns ReadWaveCtrl, the stored byte plus the pending bit (gus.cpp:313-317).
+gus	ibm-pc:register:0x01	1	ok	1149 names the Frequency Control register and 1073 gives it width 16 at write 1 read 81.
+gus	ibm-pc:register:0x01	2	ok	1151-1155 say bits 15-10 integer, 9-1 fraction, bit 0 not used.
+gus	ibm-pc:register:0x01	agrees dosbox-x 2	ok	1016 passes the word to WriteWaveFreq, which stores it and shifts bit 0 out (gus.cpp:281-290).
+gus	ibm-pc:register:0x01	3	ok	1157 says below 0 the GF1 interpolates and above 1 it skips data bytes.
+gus	ibm-pc:register:0x01	4	ok	1149 pairs write 1 with read 81.
+gus	ibm-pc:register:0x01	agrees dosbox-x 4	ok	946 returns the stored WaveFreq of the selected voice.
+gus	ibm-pc:register:0x02	1	ok	1159 names it the high part of the starting location.
+gus	ibm-pc:register:0x02	2	ok	1161-1163 give bits 12-0 as address lines 19-7 and bits 15-13 unused.
+gus	ibm-pc:register:0x02	agrees dosbox-x 2	ok	1020-1021 mask 0x1fff and store the 13 bits into WaveStart.
+gus	ibm-pc:register:0x02	3	ok	1159 pairs write 2 with read 82.
+gus	ibm-pc:register:0x02	agrees dosbox-x 3	ok	949 returns WaveStart>>16, that same 13-bit field.
+gus	ibm-pc:register:0x03	1	ok	1165 names it the low part of the starting location.
+gus	ibm-pc:register:0x03	2	ok	1167-1171 give bits 15-9 address lines 6-0, 8-5 fractional, 4-0 unused.
+gus	ibm-pc:register:0x03	agrees dosbox-x 2	ok	1026-1027 mask 0xffe0 and store the bits the sentence names.
+gus	ibm-pc:register:0x03	3	ok	1165 pairs write 3 with read 83.
+gus	ibm-pc:register:0x03	agrees dosbox-x 3	ok	952 returns WaveStart.
+gus	ibm-pc:register:0x04	1	ok	1173 names it the high part of the ending location.
+gus	ibm-pc:register:0x04	2	ok	1175-1177 give bits 12-0 as address lines 19-7 and bits 15-13 unused.
+gus	ibm-pc:register:0x04	agrees dosbox-x 2	ok	1032-1033 mask 0x1fff and store into WaveEnd.
+gus	ibm-pc:register:0x04	3	ok	1173 pairs write 4 with read 84.
+gus	ibm-pc:register:0x04	agrees dosbox-x 3	ok	955 returns WaveEnd>>16.
+gus	ibm-pc:register:0x05	1	ok	1179 names it the low part of the ending location.
+gus	ibm-pc:register:0x05	2	ok	1181-1185 give bits 15-9 address lines 6-0, 8-5 fractional, 4-0 unused.
+gus	ibm-pc:register:0x05	agrees dosbox-x 2	ok	1038-1039 mask 0xffe0 and store into WaveEnd.
+gus	ibm-pc:register:0x05	3	ok	1179 pairs write 5 with read 85.
+gus	ibm-pc:register:0x05	agrees dosbox-x 3	ok	958 returns WaveEnd.
+gus	ibm-pc:register:0x08	1	ok	1205 names it the Volume Ramp End register.
+gus	ibm-pc:register:0x08	2	ok	1207-1211 give bits 7-4 exponent, 3-0 mantissa and the register the ramp's ending position.
+gus	ibm-pc:register:0x08	3	ok	1213 in full asks for the starting volume below the ending one and the decreasing volume bit for a ramp down.
+gus	ibm-pc:register:0x08	agrees dosbox-x 2	ok	1057-1058 take the EEEEMMMM byte and store it, mantissa four bits up, as RampEnd.
+gus	ibm-pc:register:0x09	1	ok	1217 names it the Current Volume register.
+gus	ibm-pc:register:0x09	2	ok	1219-1223 give bits 15-12 exponent, 11-4 mantissa, 3-0 reserved.
+gus	ibm-pc:register:0x09	agrees dosbox-x 2	ok	1064-1065 shift out bits 3-0 and store bits 15-4 into RampVol.
+gus	ibm-pc:register:0x09	3	ok	1225 says the register has four extra bits used during a ramp.
+gus	ibm-pc:register:0x09	4	ok	1227 says it is self-modifying and the GF1 updates it as it ramps.
+gus	ibm-pc:register:0x09	5	ok	1229 asks it be set to the beginning of the ramp, start or end.
+gus	ibm-pc:register:0x09	6	ok	1217 pairs write 9 with read 89.
+gus	ibm-pc:register:0x09	agrees dosbox-x 6	ok	961-962 return the ramp volume at bits 15-4 with 3-0 zero.
+gus	ibm-pc:register:0x0A	1	ok	1233 names it Current Location HIGH.
+gus	ibm-pc:register:0x0A	2	ok	1235-1237 give bits 12-0 as address lines 19-7 and 15-13 reserved.
+gus	ibm-pc:register:0x0A	agrees dosbox-x 2	ok	1072-1073 mask 0x1fff and store them into WaveAddr.
+gus	ibm-pc:register:0x0A	3	ok	1233 pairs write A with read 8A.
+gus	ibm-pc:register:0x0A	agrees dosbox-x 3	ok	964-965 return WaveAddr>>16.
+gus	ibm-pc:register:0x0B	1	ok	1239 names it Current Location LOW.
+gus	ibm-pc:register:0x0B	2	ok	1241-1243 give bits 15-9 address lines 6-0 and 8-0 fractional.
+gus	ibm-pc:register:0x0B	agrees dosbox-x 2	ok	1079-1080 keep all 16 bits and store them into WaveAddr.
+gus	ibm-pc:register:0x0B	3	ok	1239 pairs write B with read 8B.
+gus	ibm-pc:register:0x0B	agrees dosbox-x 3	ok	967-968 return the low word of WaveAddr.
+gus	ibm-pc:register:0x0C	1	ok	1245 names it the Pan Position register.
+gus	ibm-pc:register:0x0C	2	ok	1247-1249 give bits 3-0 as pan 0 left to 15 right and bits 8-4 reserved.
+gus	ibm-pc:register:0x0C	agrees dosbox-x 2	ok	1085 passes the byte to WritePanPot, which stores it and pans by bits 3-0 (gus.cpp:322-327).
+gus	ibm-pc:register:0x0C	3	ok	1245 pairs write C with read 8C.
+gus	ibm-pc:register:0x0C	agrees dosbox-x 3	ok	970-971 return the stored PanPot byte.
+gus	ibm-pc:register:0x0D	1	ok	1251 names it the Volume Ramp Control register.
+gus	ibm-pc:register:0x0D	2	over	1253-1265 and 1277-1281 give bits 0-2 but never say the whole byte is stored; the region marks bit 7 (READ) at 1291 and gus.cpp:332 keeps only seven bits.
+gus	ibm-pc:register:0x0D	3	over	1267-1271 and 1283-1287 give bits 3-5 but never say the byte is stored; bit 7 is (READ) at 1291 and gus.cpp:332 masks it out.
+gus	ibm-pc:register:0x0D	4	ok	1273 names bit 6 Direction and 1289 gives 0 increasing, 1 decreasing.
+gus	ibm-pc:register:0x0D	5	ok	1275 and 1291 mark bit 7 as the read pending bit and 1251 pairs D with 8D.
+gus	ibm-pc:register:0x0D	6	ok	1293 points to section 2.22 for hardware volume ramping.
+gus	ibm-pc:register:0x0D	7	ok	334-336 raise the ramp IRQ only when 0xa0 is set and 338 clear it otherwise.
+gus	ibm-pc:register:0x0D	agrees dosbox-x 2	ok	1089 calls WriteRampCtrl, which stores val&0x7f (gus.cpp:332).
+gus	ibm-pc:register:0x0D	agrees dosbox-x 3	ok	1089 through WriteRampCtrl stores bits 3-5 inside the same seven (gus.cpp:332).
+gus	ibm-pc:register:0x0D	agrees dosbox-x 4	ok	1089 through WriteRampCtrl stores bit 6, which RampUpdate reads as the direction (gus.cpp:452).
+gus	ibm-pc:register:0x0D	agrees dosbox-x 5	ok	974 and 342-344 return the stored byte with bit 7 raised while the IRQ is pending.
+gus	ibm-pc:register:0x0E	1	ok	1295 names it Active Voices.
+gus	ibm-pc:register:0x0E	2	ok	1297-1299 give bits 7-6 set to one and bits 5-0 the count less one.
+gus	ibm-pc:register:0x0E	3	ok	1301 gives 14 to 32 and forces values below 14 up to 14.
+gus	ibm-pc:register:0x0E	4	ok	1107 takes 1+(byte&31), bits 4-0, as the count.
+gus	ibm-pc:register:0x0E	5	ok	1106 writes the byte into gRegSelect.
+gus	ibm-pc:register:0x0E	6	ok	1129-1137 add two below three on Classic and MAX and force below fourteen up on InterWave.
+gus	ibm-pc:register:0x0E	7	ok	1098-1101 log and break when the DAC is enabled under the option.
+gus	ibm-pc:register:0x0E	8	ok	1140-1149 recompute ActiveMask, basefreq, SetFreq and UpdateWaveRamp per voice.
+gus	ibm-pc:register:0x10	1	ok	1151 calls it the undocumented register used in Fast Tracker 2.
+gus	ibm-pc:register:0x10	2	ok	1151-1152 accept the case and break with no effect.
+gus	ibm-pc:register:0x41	1	ok	875 names the DRAM DMA Control register.
+gus	ibm-pc:register:0x41	2	ok	885-887 and 903-905 give bit 0 as enable DMA and bit 1 as direction, read taking data out.
+gus	ibm-pc:register:0x41	3	ok	889-893, 907-911 and 913-921 give bit 2 channel width and bits 3-4 the rate divisor.
+gus	ibm-pc:register:0x41	4	ok	895-901 and 923-937 give bit 5 the TC IRQ enable, bit 6 the data size and bit 7 the MSB invert.
+gus	ibm-pc:register:0x41	5	ok	897 and 925 give bit 6 on a read as the pending terminal count IRQ.
+gus	ibm-pc:register:0x41	6	ok	925-927 clear the TC status in DMAControl and IRQStatus after the read.
+gus	ibm-pc:register:0x41	7	ok	915-919 start DMA on a read under the option when unmasked, off and no TC pending.
+gus	ibm-pc:register:0x41	agrees dosbox-x 2	ok	1154-1158 store the byte and start or stop DMA from bit 0.
+gus	ibm-pc:register:0x41	agrees dosbox-x 3	ok	1155 stores the byte, bits 2-4 among them.
+gus	ibm-pc:register:0x41	agrees dosbox-x 4	ok	1155 stores the byte, bits 5-7 among them.
+gus	ibm-pc:register:0x41	agrees dosbox-x 5	ok	923-924 put the TC status at bit 6 of the returned word.
+gus	ibm-pc:register:0x42	1	ok	939 names the DMA Start Address register.
+gus	ibm-pc:register:0x42	2	ok	941 and 943 give lines 19-4 and the 16- and 32-byte boundaries.
+gus	ibm-pc:register:0x42	3	ok	929-930 return dmaAddr on a read of 0x42.
+gus	ibm-pc:register:0x42	4	ok	728 in the reset and 2078 in the DMA event write dmaAddr.
+gus	ibm-pc:register:0x42	agrees dosbox-x 2	ok	1161-1162 store the word and clear the offset.
+gus	ibm-pc:register:0x43..0x44	1	ok	945 names DRAM I/O Address for 43 and 44.
+gus	ibm-pc:register:0x43..0x44	2	ok	947 gives 43 the lower 16 address lines and 44 the upper four.
+gus	ibm-pc:register:0x43..0x44	3	ok	947 sends the read or write to register 3X7 at that address.
+gus	ibm-pc:register:0x43..0x44	agrees dosbox-x 2	ok	1165 and 1168 keep the other half and store this one, 43 low and 44 shifted 16.
+gus	ibm-pc:register:0x45	1	ok	949 names the Timer Control register.
+gus	ibm-pc:register:0x45	2	ok	951-973 give bit 2 timer 1 IRQ, bit 3 timer 2 IRQ and every other bit reserved.
+gus	ibm-pc:register:0x45	3	ok	931-932 return TimerControl as the byte last written.
+gus	ibm-pc:register:0x45	4	vs	961 and 969 label bits 1 and 5 Reserved (Set to 0), so an official line speaks of the subject and the note is a differs on row 2.
+gus	ibm-pc:register:0x45	agrees dosbox-x 2	ok	1171-1177 store the byte and set each timer's IRQ enable from bits 2 and 3.
+gus	ibm-pc:register:0x46..0x47	1	ok	975 names the Timer 1 and Timer 2 counts.
+gus	ibm-pc:register:0x46..0x47	2	ok	977 gives counts to $FF with an IRQ and 80 and 320 microsecond granularity.
+gus	ibm-pc:register:0x46..0x47	3	ok	1182 and 1186 time (0x100-value) at 80 and 320 microseconds, one count past $FF.
+gus	ibm-pc:register:0x49	1	ok	985 names the Sampling Control register.
+gus	ibm-pc:register:0x49	2	ok	995-999 and 1011-1019 give bit 0 start, bit 1 mono or stereo and bit 2 DMA width.
+gus	ibm-pc:register:0x49	3	ok	1001-1009, 1021 and 1025 give bits 3-4 reserved, bit 5 TC IRQ enable and bit 7 the MSB invert.
+gus	ibm-pc:register:0x49	4	ok	1007 and 1023 give bit 6 on a read as the pending terminal count IRQ.
+gus	ibm-pc:register:0x49	5	ok	935-936 build the read from DMAControl, so the sampling byte is not returned.
+gus	ibm-pc:register:0x49	6	ok	1189-1191 store the byte and start or stop DMA from DMAControl bit 0.
+gus	ibm-pc:register:0x49	7	ok	1189-1191 store the byte while nothing reads SampControl for these bits.
+gus	ibm-pc:register:0x49	agrees dosbox-x 4	ok	936-937 put the TC status at bit 6 of the returned word.
+gus	ibm-pc:register:0x4C	1	ok	1031 names the Reset Register.
+gus	ibm-pc:register:0x4C	2	ok	1041 and 1057 give bit 0 as 0 reset and 1 run, held while zero.
+gus	ibm-pc:register:0x4C	3	ok	1043-1045 and 1059-1061 give bit 1 DAC enable and bit 2 master IRQ enable.
+gus	ibm-pc:register:0x4C	4	ok	1063 says the register normally holds $07 while running.
+gus	ibm-pc:register:0x4C	5	ok	939-941 return GUS_reset_reg with bit 2 taken from irqenabled.
+gus	ibm-pc:register:0x4C	6	ok	906 masks an index above 0x8F with 0x7F when the alias is on, so 0xCC reads 0x4C.
+gus	ibm-pc:register:0x4C	7	ok	689 sets adlib_commandreg to 85, 691 clears emuStatus and 732 clears gDramAddr.
+gus	ibm-pc:register:0x4C	unfollowed dosbox-x 2	ok	1194 calls GUSReset, which the callee table marks engine, so the cited lines do not establish bit 0.
+gus	ibm-pc:register:0x4C	unfollowed dosbox-x 3	ok	1194 calls GUSReset, marked engine, so the cited lines do not establish bits 1 and 2.

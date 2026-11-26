@@ -1,0 +1,181 @@
+vga_xga	vga_xga:register:0x81A0	1	ok	9321-9322 Blend Control (MM81AOI) and Read/Write Address 81AOH
+vga_xga	vga_xga:register:0x81A0	2	ok	9329-9331 Bits 4-2 Ks, Value = secondary stream blend coefficient
+vga_xga	vga_xga:register:0x81A0	3	ok	9333-9335 Bits 12-10 Kp, primary stream blend coefficient
+vga_xga	vga_xga:register:0x81A0	4	ok	9337-9347 Bits 26-24 Compose Mode, 010 dissolve and 011 fade
+vga_xga	vga_xga:register:0x81A0	5	ok	9331,9335,9347 the field takes effect only at the next VSYNC
+vga_xga	vga_xga:register:0x81A0	6	ok	2653-2658 the three fields stored in the write handler, no VSYNC wait, so differs from row 5
+vga_xga	vga_xga:register:0x81A0	agrees dosbox-x 2	ok	2654-2655 blendctl_ks = (val >> 2u) & 7u
+vga_xga	vga_xga:register:0x81A0	agrees dosbox-x 3	ok	2656 blendctl_kp = (val >> 10u) & 7u
+vga_xga	vga_xga:register:0x81A0	agrees dosbox-x 4	ok	2657 blendctl_composemode = (val >> 24u) & 7u
+vga_xga	vga_xga:register:0x81C0	1	ok	9351-9352 Primary Stream Frame Buffer Address 0 (MM81CO) and address 81COH
+vga_xga	vga_xga:register:0x81C0	2	ok	9354 specifies the starting address; 9359 Bits 21-0 primary stream frame buffer starting address 0
+vga_xga	vga_xga:register:0x81C0	3	ok	9360 This value must be quadword aligned
+vga_xga	vga_xga:register:0x81C0	agrees dosbox-x 2	ok	2661-2662 ps_fba[0] = val & 0x3FFFFFu, bits 21-0
+vga_xga	vga_xga:register:0x81C4	1	ok	9362-9363 Primary Stream Frame Buffer Address 1 (MM81C4) and address 81C4H
+vga_xga	vga_xga:register:0x81C4	2	ok	9365 specifies the starting address; 9371 Bits 21-0 primary stream frame buffer starting address 1
+vga_xga	vga_xga:register:0x81C4	3	ok	9372 This value must be quadword aligned
+vga_xga	vga_xga:register:0x81C4	agrees dosbox-x 2	ok	2666-2667 ps_fba[1] = val & 0x3FFFFFu, bits 21-0
+vga_xga	vga_xga:register:0x81C8	1	ok	9376-9377 Primary Stream Stride (MM81CB) and address 81C8H
+vga_xga	vga_xga:register:0x81C8	2	ok	9383-9384 Bits 11-0 stride, byte offset of vertically adjacent pixels
+vga_xga	vga_xga:register:0x81C8	3	ok	9385 stride must be the same for both buffers
+vga_xga	vga_xga:register:0x81C8	4	ok	2670-2673 ps_stride = val & 0x1FFFu, thirteen bits against the row's Bits 11-0
+vga_xga	vga_xga:register:0x81CC	1	ok	9387-9388 Double Buffer/LPB Support (MM81CC) and address 81CCH
+vga_xga	vga_xga:register:0x81CC	2	ok	9398-9402 Bit 0 PBS, primary frame buffer address 0 or 1
+vga_xga	vga_xga:register:0x81CC	3	ok	9412-9430 Bits 2-1 SBS, 10 and 11 with an LPB input buffer
+vga_xga	vga_xga:register:0x81CC	4	ok	9432-9438 Bit 4 LIS, LPB input buffer select
+vga_xga	vga_xga:register:0x81CC	5	ok	9439-9442 Bit 5 LSL, the value of bit 4 takes effect at the next end of frame
+vga_xga	vga_xga:register:0x81CC	6	ok	9443-9446 Bit 6 LST, end of frame toggles bit 4
+vga_xga	vga_xga:register:0x81CC	agrees dosbox-x 2	ok	2677 ps_bufsel = val & 1u
+vga_xga	vga_xga:register:0x81CC	agrees dosbox-x 3	ok	2678 ss_bufsel = (val >> 1u) & 3u
+vga_xga	vga_xga:register:0x81CC	agrees dosbox-x 4	ok	2679 lpb_in_bufsel = (val >> 4u) & 1u
+vga_xga	vga_xga:register:0x81CC	agrees dosbox-x 5	ok	2680 lpb_in_bufselloading = (val >> 5u) & 1u
+vga_xga	vga_xga:register:0x81CC	agrees dosbox-x 6	ok	2681 lpb_in_bufseltoggle = (val >> 6u) & 1u
+vga_xga	vga_xga:register:0x81D0	1	ok	9450-9451 Secondary Stream Frame Buffer Address 0 (MM81DO) and address 81DOH
+vga_xga	vga_xga:register:0x81D0	2	ok	9453 specifies the starting address; 9458 Bits 21-0 secondary stream frame buffer starting address 0
+vga_xga	vga_xga:register:0x81D0	3	ok	9459 This value must be quadword aligned
+vga_xga	vga_xga:register:0x81D0	agrees dosbox-x 2	ok	2685-2686 ss_fba[0] = val & 0x3FFFFFu, bits 21-0
+vga_xga	vga_xga:register:0x81D4	1	ok	9461-9462 Secondary Stream Frame Buffer Address 1 (MM8104) and address 81 D4H
+vga_xga	vga_xga:register:0x81D4	2	ok	9464 specifies the starting address; 9470 Bits 21-0 secondary stream frame buffer starting address 1
+vga_xga	vga_xga:register:0x81D4	3	ok	9471 This value must be quadword aligned
+vga_xga	vga_xga:register:0x81D4	agrees dosbox-x 2	ok	2690-2691 ss_fba[1] = val & 0x3FFFFFu, bits 21-0
+vga_xga	vga_xga:register:0x81D8	1	ok	9475-9476 Secondary Stream Stride (MM81D8) and address 81D8H
+vga_xga	vga_xga:register:0x81D8	2	ok	9482-9483 Bits 11-0 stride, byte offset of vertically adjacent pixels
+vga_xga	vga_xga:register:0x81D8	3	ok	9484 stride must be the same for both buffers
+vga_xga	vga_xga:register:0x81D8	4	ok	2694-2697 ss_stride = val & 0x1FFFu, thirteen bits against the row's Bits 11-0
+vga_xga	vga_xga:register:0x81DC	1	ok	9486-9487 Opaque Overlay Control (MM81DC) and address 81DCH
+vga_xga	vga_xga:register:0x81DC	2	ok	9492-9494 none of the fields have an effect unless bit 31 is set to 1
+vga_xga	vga_xga:register:0x81DC	3	ok	9502-9505 Bits 12-3 Pixel Stop Fetch, offset in quadwords plus 1
+vga_xga	vga_xga:register:0x81DC	4	ok	9516-9519 Bits 28-19 Pixel Resume Fetch, offset in quadwords minus 1
+vga_xga	vga_xga:register:0x81DC	5	ok	9527-9529 Bit 30 TSS, secondary or primary stream on top
+vga_xga	vga_xga:register:0x81DC	6	ok	9530-9532 Bit 31 OOC, opaque overlay control enable
+vga_xga	vga_xga:register:0x81DC	7	ok	2699-2701 ooc_pixfetch_stop = val & 0xFFFu, bits 11-0 against the row's 12-3
+vga_xga	vga_xga:register:0x81DC	8	ok	2702 ooc_pixfetch_resume = (val >> 16u) & 0xFFFu, bits 27-16 against the row's 28-19
+vga_xga	vga_xga:register:0x81DC	agrees dosbox-x 5	ok	2703 ooc_tss = (val >> 30u) & 1u
+vga_xga	vga_xga:register:0x81DC	agrees dosbox-x 6	ok	2704 ooc_ooc_enable = (val >> 31u) & 1u
+vga_xga	vga_xga:register:0x81E0	1	ok	9535-9536 K1 Vertical Scale Factor (MM81EO) and address 81EOH
+vga_xga	vga_xga:register:0x81E0	2	ok	9542-9544 Bits 10-0 K1, height of the initial output window before scaling minus 1
+vga_xga	vga_xga:register:0x81E0	3	ok	9544 the value takes effect at the next VSYNC
+vga_xga	vga_xga:register:0x81E0	4	ok	2707-2709 k1_vscale_factor stored in the handler, no VSYNC wait
+vga_xga	vga_xga:register:0x81E0	agrees dosbox-x 2	ok	2708-2709 k1_vscale_factor = val & 0x7FFu, bits 10-0
+vga_xga	vga_xga:register:0x81E4	1	ok	9546-9547 K2 Vertical Scale Factor (MM81E4) and address 81E4H
+vga_xga	vga_xga:register:0x81E4	2	ok	9553-9556 Bits 10-0 K2, two's complement difference of the window heights
+vga_xga	vga_xga:register:0x81E4	3	ok	9556 the value takes effect at the next VSYNC
+vga_xga	vga_xga:register:0x81E4	4	ok	2712-2716 k2_vscale_factor stored in the handler, no VSYNC wait
+vga_xga	vga_xga:register:0x81E4	agrees dosbox-x 2	ok	2714-2716 val & 0x7FFu then sign extension, the two's complement of the row
+vga_xga	vga_xga:register:0x81E8	1	ok	9560-9561 DDA Vertical Accumulator Initial Value (MM81E8) and address 81E8H
+vga_xga	vga_xga:register:0x81E8	2	ok	9567-9568 Bits 11-0, two's complement initial value of the vertical DDA accumulator
+vga_xga	vga_xga:register:0x81E8	3	ok	9569 the value takes effect at the next VSYNC
+vga_xga	vga_xga:register:0x81E8	4	ok	9570 Bits 31-12 Reserved
+vga_xga	vga_xga:register:0x81E8	5	ok	2719-2724 the accumulator stored in the handler, no VSYNC wait
+vga_xga	vga_xga:register:0x81E8	6	ok	2725-2726 on ViRGE and later evf = (val >> 15u) & 1u, a bit the row calls reserved
+vga_xga	vga_xga:register:0x81E8	agrees dosbox-x 2	ok	2720-2723 val & 0xFFFu then sign extension, bits 11-0
+vga_xga	vga_xga:register:0x81EC	1	ok	9571-9572 Streams FIFO and RAS Controls (MM81EC) and address 81ECH
+vga_xga	vga_xga:register:0x81EC	2	ok	9582-9585 Bits 4-0 allocation, values give 24 slots split primary and secondary
+vga_xga	vga_xga:register:0x81EC	3	ok	9588-9589 all other allocation values reserved and not to be programmed
+vga_xga	vga_xga:register:0x81EC	4	ok	2731-2737 thr = val & 0x1F, above 24 becomes thr - 16, ps = 24 - thr, ss = thr: every value split
+vga_xga	vga_xga:register:0x81EC	5	ok	9590-9594 Bits 9-5 secondary FIFO threshold
+vga_xga	vga_xga:register:0x81EC	6	ok	9597-9601 Bits 14-10 primary FIFO threshold
+vga_xga	vga_xga:register:0x81EC	7	ok	9602-9604 Bit 15 RL, RAS low time 2.5 MCLKs instead of CR68
+vga_xga	vga_xga:register:0x81EC	8	ok	9605-9607 Bit 16 RP, RAS pre-charge 1.5 MCLKs instead of CR68
+vga_xga	vga_xga:register:0x81EC	9	ok	9609-9613 Bit 18 EWS, one-cycle EDO memory operation for LPB cycles
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 2	ok	2730-2737 fifo_alloc_ps = 24 - thr and fifo_alloc_ss = thr
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 5	ok	2738 fifo_ss_threshhold = (val >> 5u) & 0x1Fu
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 6	ok	2739 fifo_ps_threshhold = (val >> 10u) & 0x1Fu
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 7	ok	2740 ras_rl = (val >> 15u) & 1u
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 8	ok	2741 ras_rp = (val >> 16u) & 1u
+vga_xga	vga_xga:register:0x81EC	agrees dosbox-x 9	ok	2742 edo_wsctl = (val >> 18u) & 1u
+vga_xga	vga_xga:register:0x81F0	1	ok	9615-9616 Primary Stream Window Start Coordinates (MM81FO) and address 81FOH
+vga_xga	vga_xga:register:0x81F0	2	ok	9622-9623 Bits 10-0 Y-Start, screen line number + 1
+vga_xga	vga_xga:register:0x81F0	3	ok	9625-9626 Bits 26-16 X-Start, screen pixel number + 1
+vga_xga	vga_xga:register:0x81F0	4	ok	2745-2747 pswnd_start_y = val & 0x3FFu, ten bits against the row's Bits 10-0
+vga_xga	vga_xga:register:0x81F0	5	ok	2748 pswnd_start_x = (val >> 16u) & 0x3FFu, ten bits against Bits 26-16
+vga_xga	vga_xga:register:0x81F4	1	ok	9630-9631 Primary Stream Window Size (MM81F4) and address 81F4H
+vga_xga	vga_xga:register:0x81F4	2	ok	9637-9638 Bits 10-0 height, number of lines displayed
+vga_xga	vga_xga:register:0x81F4	3	ok	9640-9641 Bits 26-16 width, number of pixels - 1
+vga_xga	vga_xga:register:0x81F4	4	ok	2751-2753 pswnd_height = val & 0x3FFu, ten bits against Bits 10-0
+vga_xga	vga_xga:register:0x81F4	5	ok	2754 pswnd_width = (val >> 16u) & 0x3FFu, ten bits against Bits 26-16
+vga_xga	vga_xga:register:0x81F8	1	ok	9643-9644 Secondary Window Start Coordinates (MM81F8) and address 81 F8H
+vga_xga	vga_xga:register:0x81F8	2	ok	9650-9651 Bits 10-0 V-Start, screen line number + 1
+vga_xga	vga_xga:register:0x81F8	3	ok	9653-9654 Bits 26-16 X-Start, screen pixel number + 1
+vga_xga	vga_xga:register:0x81F8	4	ok	2757-2759 sswnd_start_y = val & 0x3FFu, ten bits against Bits 10-0
+vga_xga	vga_xga:register:0x81F8	5	ok	2760 sswnd_start_x = (val >> 16u) & 0x3FFu, ten bits against Bits 26-16
+vga_xga	vga_xga:register:0x81FC	1	ok	9658-9659 Secondary Window Size (MM81FC) and address 81FCH
+vga_xga	vga_xga:register:0x81FC	2	ok	9665-9666 Bits 10-0 height, lines displayed in the secondary stream window
+vga_xga	vga_xga:register:0x81FC	3	ok	9668-9669 Bits 26-16 width; the source line names the primary stream window, as the sentence says
+vga_xga	vga_xga:register:0x81FC	4	ok	2763-2765 sswnd_height = val & 0x3FFu, ten bits against Bits 10-0
+vga_xga	vga_xga:register:0x81FC	5	ok	2766 sswnd_width = (val >> 16u) & 0x3FFu, ten bits against Bits 26-16
+vga_xga	vga_xga:register:0x8118	1	over	5249 "CMD 9AE8 8118" gives the two numbers but not which column is I/O and which packed; that is in Table 15-1's header (true around: S3-Trio64VPlus.raw.txt:5243-5245)
+vga_xga	vga_xga:register:0x8118	2	ok	8724-8725 Graphics Processor Status Register (GP_STAT), Read Only Address 9AE8H
+vga_xga	vga_xga:register:0x8118	3	ok	8752-8754 Bit 9 HDW BSY, 0 not busy, 1 busy executing a command
+vga_xga	vga_xga:register:0x8118	4	ok	8755-8757 Bit 10 AE, 0 at least one slot occupied, 1 all slots empty
+vga_xga	vga_xga:register:0x8118	5	ok	8762-8765 Drawing Command Register (CMD), address 9AE8H, command and control parameters
+vga_xga	vga_xga:register:0x8118	6	ok	8770 Bit 0 This bit must always be programmed to 1
+vga_xga	vga_xga:register:0x8118	7	ok	8771-8777 Bit 1 PX MD, single pixel or across the plane mode (8772 and 8777 carry it)
+vga_xga	vga_xga:register:0x8118	8	ok	8778-8780 Bit 2 LAST POF, last pixel drawn or not
+vga_xga	vga_xga:register:0x8118	9	ok	8781-8783 Bit 3 DIR TYP, x-y (axial) or radial
+vga_xga	vga_xga:register:0x8118	10	ok	8784-8786 Bit 4 DRAW YES, move current position only or draw pixels
+vga_xga	vga_xga:register:0x8118	11	ok	8787-8805 Bits 7-5 DRWG-DIR, select drawing direction
+vga_xga	vga_xga:register:0x8118	12	ok	8806-8808 Bit 8 WAIT YES, wait for data through the E2E8H port
+vga_xga	vga_xga:register:0x8118	13	ok	8811-8823 Bits 10-9 BUS SIZE, 8, 16 or 32 bits
+vga_xga	vga_xga:register:0x8118	14	ok	8824 Bit 11 Reserved
+vga_xga	vga_xga:register:0x8118	15	ok	8825-8827 Bit 12 BYTE SWP, high byte first or low byte first
+vga_xga	vga_xga:register:0x8118	16	ok	8828-8843 Bits 15-13 CMD-TYPE, NOP, line, rectangle fill, BitBLT, PatBLT
+vga_xga	vga_xga:register:0x8118	17	wrong	1263 sets cmd bit 3 from bit 11, so cmd is 8..15 and the switch falls to default "Unhandled draw command"; polygon fill is case 3 at 1336, reached by bits 15-13=011 with bit 11 clear, and only when s3Card == S3_Trio64
+vga_xga	vga_xga:register:0x8118	agrees dosbox-x 3	ok	3127 return 0x400, bit 9 clear, never busy
+vga_xga	vga_xga:register:0x8118	agrees dosbox-x 4	ok	3127 return 0x400, bit 10 set, all FIFO slots empty
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 7	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of PX MD by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 8	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of LAST POF by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 9	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of DIR TYP by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 10	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of DRAW YES by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 11	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of DRWG-DIR by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 12	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of WAIT YES by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 13	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of BUS SIZE by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 15	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of BYTE SWP by itself
+vga_xga	vga_xga:register:0x8118	unfollowed dosbox-x 16	ok	2778 the write calls XGA_DrawCmd, left to the engine; the line shows nothing of CMD-TYPE by itself
+vga_xga	vga_xga:register:0x8110	1	ok	4394 ERR TERM, ERR TERM2 92E8,92EA ALT ERR 8110.8112
+vga_xga	vga_xga:register:0x8110	2	ok	8136-8137 specifies the initial error term for solid and textured line draws
+vga_xga	vga_xga:register:0x8110	3	ok	8142 Bits 13-0 LINE PARAMETER/ERROR TERM
+vga_xga	vga_xga:register:0x8110	agrees dosbox-x 3	ok	2534-2536 ErrTerm = (uint16_t)(val&0x3FFF), bits 13-0
+vga_xga	vga_xga:register:0x8110	agrees dosbox-x 2	ok	2535 xga.ErrTerm = (uint16_t)(val&0x3FFF)
+vga_xga	vga_xga:register:0x8148..0x814A	1	ok	4407 MIN AXIS PCNT, MAJ AXIS PCNT BEE8 0.96E8 ALT peNT 8148, 814A
+vga_xga	vga_xga:register:0x8148..0x814A	2	over	the quoted 8539 gives the height for rectangles and transfers but not "minor axis pixel count"; that name is the register heading (true around: S3-Trio64.raw.txt:8536-8537)
+vga_xga	vga_xga:register:0x8148..0x814A	3	ok	8540-8541 Bits 11-0 RECTANGLE HEIGHT, number of pixels - 1
+vga_xga	vga_xga:register:0x8148..0x814A	4	ok	8159-8161 length in pixels of the major axis for lines and the width for rectangles
+vga_xga	vga_xga:register:0x8148..0x814A	5	ok	8162-8163 Bits 11-0 RECTANGLE WIDTH/LINE PARAMETER MAX, pixels - 1
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 3	ok	2584-2588 MIPcount = val&0x0fff and MAPcount from the high word
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 2	ok	2586 xga.MIPcount = val&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 5	ok	2587 high word to MAPcount; 2589-2591 case 0x814a MAPcount = val&0x0fff
+vga_xga	vga_xga:register:0x8148..0x814A	agrees dosbox-x 4	ok	2587 xga.MAPcount = (val>>16)&0x0fff, the major axis count stored
+vga_xga	vga_xga:register:0x8120	1	ok	4397 BKGD COLOR A2E8 8120
+vga_xga	vga_xga:register:0x8120	2	ok	8406 Bits 31-0 BACKGROUND COLOR
+vga_xga	vga_xga:register:0x8120	3	ok	2538-2540 backcolor = (uint16_t)val, low 16 bits against the row's Bits 31-0
+vga_xga	vga_xga:register:0x8124	1	ok	4398 FRGD COLOR A6E8 8124
+vga_xga	vga_xga:register:0x8124	2	ok	8423 Bits 31-0 FOREGROUND COLOR
+vga_xga	vga_xga:register:0x8124	3	ok	2541-2543 forecolor = (uint16_t)val, low 16 bits against the row's Bits 31-0
+vga_xga	vga_xga:register:0x8128	1	ok	4399 WRT MASK ME8 8128
+vga_xga	vga_xga:register:0x8128	2	ok	8439-8441 Bits 31-0 write mask, bit i = 1 updates bitplane i
+vga_xga	vga_xga:register:0x8128	3	ok	2544-2546 writemask = (uint16_t)val, low 16 bits against the row's Bits 31-0
+vga_xga	vga_xga:register:0x812C	1	ok	4400 RD MASK AEE8 812C
+vga_xga	vga_xga:register:0x812C	2	ok	8456-8458 Bits 31-0 read mask, bit i = 1 makes bitplane i a data source
+vga_xga	vga_xga:register:0x812C	3	ok	2547-2549 readmask = (uint16_t)val, low 16 bits against the row's Bits 31-0
+vga_xga	vga_xga:register:0x8100..0x8102	1	ok	4386-4390 Table 13-1 headers and CUR Y, CUR X 82E8,86E8 ALT CURXY 8100,8102
+vga_xga	vga_xga:register:0x8100..0x8102	2	ok	8039-8044 writing defines the vertical coordinate of the first pixel drawn
+vga_xga	vga_xga:register:0x8100..0x8102	3	ok	4439 y value in the low word and x value in the high word, written as a dword
+vga_xga	vga_xga:register:0x8100..0x8102	4	ok	8045 Bits 11-0 CURRENT V-POSITION
+vga_xga	vga_xga:register:0x8100..0x8102	5	ok	8060-8065 writing defines the horizontal coordinate of the first pixel drawn
+vga_xga	vga_xga:register:0x8100..0x8102	6	ok	8066 Bits 11-0 CURRENT X-POSITION
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 3	ok	2492-2496 cury from the low 12 bits, curx from the high word when len==4
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 2	ok	2494 xga.cury = (uint16_t)(val & 0x0fff)
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 4	ok	2494 mask 0x0fff, bits 11-0
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 5	ok	2497-2499 and 2498 case 0x8102 stores curx
+vga_xga	vga_xga:register:0x8100..0x8102	agrees dosbox-x 6	ok	2498 xga.curx = (uint16_t)(val&0x0fff)
+vga_xga	vga_xga:register:0x8108..0x810A	1	ok	4392 DESTY AXSTP,DESTX DIASTP 8AE8,8EE8 ALT STEP 8108. 810A
+vga_xga	vga_xga:register:0x8108..0x810A	2	ok	8081-8085 top of the destination rectangle, ending position or axial step constant
+vga_xga	vga_xga:register:0x8108..0x810A	3	ok	8112-8116 left side of the destination rectangle, ending position or diagonal step constant
+vga_xga	vga_xga:register:0x8108..0x810A	4	ok	8086 and 8117 Bits 11-0 destination V-position and X-position
+vga_xga	vga_xga:register:0x8108..0x810A	5	ok	8092 and 8121 Bits 13-0 axial and diagonal step constants
+vga_xga	vga_xga:register:0x8108..0x810A	6	ok	2515-2516 high word to destx when len==4; no official line describes a dword write to 8108
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 4	ok	2512-2517 and 2518-2520 desty and destx = val&0x3FFF / (val>>16)&0x3fff, bits 13-0
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 2	ok	2515 xga.desty = (uint16_t)(val&0x3FFF)
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 3	ok	2519 xga.destx = (uint16_t)(val&0x3fff)
+vga_xga	vga_xga:register:0x8108..0x810A	agrees dosbox-x 5	ok	2515 and 2519 mask 0x3FFF, bits 13-0

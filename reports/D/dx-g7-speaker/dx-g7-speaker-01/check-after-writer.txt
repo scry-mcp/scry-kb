@@ -1,0 +1,2 @@
+speaker rc=0 TOTAL entries 1, items 354, open 0, faults 0
+writer-check rc=0

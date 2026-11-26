@@ -1,0 +1,89 @@
+mc68681	mc68681:register:0x0E:read	1	over	line 1180 is only the table row; "Table 4-1" and which half is the read and which the write column come from MC68681.raw.txt 1164-1165 (true around: MC68681.raw.txt 1164-1165)
+mc68681	mc68681:register:0x0E:read	2	over	1184 gives the footnote's words only, not which entries carry the **; the marks are at MC68681.raw.txt 1180-1181 (true around: MC68681.raw.txt 1180-1181)
+mc68681	mc68681:register:0x0E:read	3	over	1119-1121 state the load and the countdown; "in counter mode" is 1115 and the quote starts mid-sentence (true around: MC68681.raw.txt 1115)
+mc68681	mc68681:register:0x0E:read	4	ok	1120-1122: sets ISR[3], rolls $0000 to $FFFF, continues counting
+mc68681	mc68681:register:0x0E:read	5	over	quote 1123-1124 stops at "the next"; "start counter command" is 1125 (true around: MC68681.raw.txt 1125)
+mc68681	mc68681:register:0x0E:read	6	over	1138-1141 state the timer's read behaviour; "in timer mode" is 1131 (true around: MC68681.raw.txt 1131)
+mc68681	mc68681:register:0x0E:read	101	over	"re-arms the timer" is start_ct(count) at mc68681.cpp 744, outside the cited 737-741 (true around: mc68681.cpp 743-744)
+mc68681	mc68681:register:0x0E:read	108	ok	743-744: std::max(CTR.w.l,1) then start_ct(count)
+mc68681	mc68681:register:0x0E:read	agrees mame 5	agrees-no	shows the preload taken at the command only; "not recognized until" needs the write path, where CTUR and CTLR only store (mc68681.cpp 999-1004)
+mc68681	mc68681:register:0x0E:read	agrees mame 4	ok	549-550: set_ISR_bits(INT_COUNTER_READY) then start_ct(0xffff)
+mc68681	mc68681:register:0x0F:read	1	over	1125-1126 give the stop and the ISR clear; "in counter mode" is 1115 and the quote starts mid-sentence (true around: MC68681.raw.txt 1115)
+mc68681	mc68681:register:0x0F:read	2	ok	1127-1129: read the count only while stopped, one register at a time
+mc68681	mc68681:register:0x0F:read	3	ok	1147-1148 carry "Because in timer mode", clears ISR[3] and does not stop
+mc68681	mc68681:register:0x0F:read	4	over	1149-1150 continue the sentence begun at 1148 with "Because in timer mode" (true around: MC68681.raw.txt 1148)
+mc68681	mc68681:register:0x0F:read	agrees mame 1	ok	751-760: timer disabled and ISR[3] cleared when not in timer mode
+mc68681	mc68681:register:0x0F:read	agrees mame 3	ok	749-760: enable(false) sits under if (!(ACR & 0x40)); clear_ISR_bits runs either way
+mc68681	mc68681:register:0x0E:write	1	ok	715-717: 8-bit multi-purpose output port and its OPR
+mc68681	mc68681:register:0x0E:write	2	ok	718-720: one equals set, zero equals no change
+mc68681	mc68681:register:0x0E:write	3	ok	723-727: outputs are complements, one drives the pin low
+mc68681	mc68681:register:0x0E:write	agrees mame 2	ok	1021-1022: OPR |= data then write_outport(OPR ^ 0xff)
+mc68681	mc68681:register:0x0E:write	agrees mame 3	ok	1022: write_outport(OPR ^ 0xff)
+mc68681	mc68681:register:0x0F:write	1	over	line 1181 is only the table row; "Table 4-1" and the column roles come from MC68681.raw.txt 1164-1165 (true around: MC68681.raw.txt 1164-1165)
+mc68681	mc68681:register:0x0F:write	2	ok	721-722: one equals reset, zero equals no change
+mc68681	mc68681:register:0x0F:write	agrees mame 2	ok	1026-1027: OPR &= ~data then write_outport(OPR ^ 0xff)
+mc68681-commands	mc68681:command:0x00..0x0F	1	ok	1714-1718: CRA supplies channel A commands, several non-conflicting in one write
+mc68681-commands	mc68681:command:0x00..0x0F	2	ok	1719: CRA[7] is not used
+mc68681-commands	mc68681:command:0x00..0x0F	3	ok	1720-1722: CRA[6:4] encodes one miscellaneous command
+mc68681-commands	mc68681:command:0x00..0x0F	4	ok	1723: 000 is no command
+mc68681-commands	mc68681:command:0x00..0x0F	5	ok	1753-1755: CRA[3:2] encodes the transmitter commands
+mc68681-commands	mc68681:command:0x00..0x0F	6	ok	1756-1757: 00 leaves the transmitter as it was
+mc68681-commands	mc68681:command:0x00..0x0F	7	ok	1758-1759: 01 enables it and asserts ready
+mc68681-commands	mc68681:command:0x00..0x0F	8	ok	1760-1763: 10 resets ready and empty, a character in flight completes
+mc68681-commands	mc68681:command:0x00..0x0F	9	ok	1764: 11 is not to be used, indeterminate
+mc68681-commands	mc68681:command:0x00..0x0F	10	ok	1765-1767: CRA[1:0] encodes the receiver commands
+mc68681-commands	mc68681:command:0x00..0x0F	11	ok	1768-1769: 00 leaves the receiver as it was
+mc68681-commands	mc68681:command:0x00..0x0F	12	ok	1770-1772: 01 enables it, and outside multidrop searches for start
+mc68681-commands	mc68681:command:0x00..0x0F	13	ok	1773-1774: 10 terminates at once, a character being received is lost
+mc68681-commands	mc68681:command:0x00..0x0F	14	ok	1774-1777: status untouched; loopback and multidrop still receive
+mc68681-commands	mc68681:command:0x00..0x0F	15	ok	1778: 11 is not to be used, indeterminate
+mc68681-commands	mc68681:command:0x00..0x0F	16	ok	1779-1783: CRB supplies channel B commands
+mc68681-commands	mc68681:command:0x00..0x0F	17	ok	1784-1786: CRB bits identical, applied to channel B
+mc68681-commands	mc68681:command:0x00..0x0F	101	over	"bit 2 of the previous command byte" needs CR = data at mc68681.cpp 1832, outside the cited 1810-1819 (true around: mc68681.cpp 1832)
+mc68681-commands	mc68681:command:0x00..0x0F	102	ok	1820-1829: clears both status bits and the ISR bit, disables, drops the held byte
+mc68681-commands	mc68681:command:0x00..0x0F	103	over	"bit 2 of the previous command byte" needs CR = data at mc68681.cpp 1832, outside 1810-1815 (true around: mc68681.cpp 1832)
+mc68681-commands	mc68681:command:0x00..0x0F	104	ok	1800-1803: the whole enable block is rx_enabled = 1
+mc68681-commands	mc68681:command:0x00..0x0F	105	ok	1804-1808: clears STATUS_RECEIVER_READY on disable
+mc68681-commands	mc68681:command:0x00..0x0F	106	ok	1804-1808: clears STATUS_RECEIVER_READY, a status bit
+mc68681-commands	mc68681:command:0x00..0x0F	107	ok	1800-1808: enable step then disable step, RxRDY clear
+mc68681-commands	mc68681:command:0x00..0x0F	agrees mame 4	ok	1724-1725: case 0 breaks with no store
+mc68681-commands	mc68681:command:0x10..0x1F	1	ok	1724: 001 is Reset Mode Register Pointer
+mc68681-commands	mc68681:command:0x10..0x1F	2	ok	1724-1725: the pointer points to mode register one
+mc68681-commands	mc68681:command:0x10..0x1F	agrees mame 2	ok	1727: MR_ptr = 0
+mc68681-commands	mc68681:command:0x20..0x2F	1	ok	1726: 010 is Reset Receiver
+mc68681-commands	mc68681:command:0x20..0x2F	2	ok	1726-1728: disabled at once, RxRDY and FFULL cleared, FIFO pointer reset, others unaltered
+mc68681-commands	mc68681:command:0x20..0x2F	3	ok	1728-1730: should be used in lieu of receiver disable
+mc68681-commands	mc68681:command:0x20..0x2F	101	ok	1729-1738: RxRDY plus break, framing, parity and overrun cleared; "is this correct?"
+mc68681-commands	mc68681:command:0x30..0x3F	1	ok	1731: 011 is Reset Transmitter
+mc68681-commands	mc68681:command:0x30..0x3F	2	ok	1731-1733: disabled at once, TxRDY and TxEMT cleared, others unaltered
+mc68681-commands	mc68681:command:0x30..0x3F	3	ok	1733-1735: should be used in lieu; the capture does say "receiver"
+mc68681-commands	mc68681:command:0x30..0x3F	101	ok	1739-1754: ISR bit cleared, TxD written 1, shift register reset, held byte dropped
+mc68681-commands	mc68681:command:0x40..0x4F	1	ok	1736: 100 is Reset Error Status
+mc68681-commands	mc68681:command:0x40..0x4F	2	ok	1736-1738: RB, PE, FE, OE in SRA[7:4]
+mc68681-commands	mc68681:command:0x40..0x4F	3	ok	1738-1740: OE in character mode, all error flags in block mode
+mc68681-commands	mc68681:command:0x40..0x4F	agrees mame 2	ok	1757: SR &= ~(break | framing | parity | overrun)
+mc68681-commands	mc68681:command:0x50..0x5F	1	ok	1741: 101 is Reset Channel A Break Change Interrupt
+mc68681-commands	mc68681:command:0x50..0x5F	2	ok	1741-1742: clears the break detect change bit in ISR[2]
+mc68681-commands	mc68681:command:0x50..0x5F	agrees mame 2	ok	1760-1763: clear_ISR_bits(INT_DELTA_BREAK_A) for channel A
+mc68681-commands	mc68681:command:0x60..0x6F	1	ok	1743: 110 is Start Break
+mc68681-commands	mc68681:command:0x60..0x6F	2	ok	1743-1749: TxDA forced low, transmitter must be enabled
+mc68681-commands	mc68681:command:0x60..0x6F	101	ok	1765-1780: no check of the enable, TODO for the signal, loopback sets ISR and queues a break
+mc68681-commands	mc68681:command:0x70..0x7F	1	ok	1750: 111 is Stop Break
+mc68681-commands	mc68681:command:0x70..0x7F	2	ok	1750-1752: high within two bit times, one bit time before the next character
+mc68681-commands	mc68681:command:0x70..0x7F	101	ok	1781-1794: clears the flag, loopback sets the ISR bit, the case never writes TxD
+mc68681-commands	mc68681:command:0x80..0xBF	1	ok	697-704 with 716: Table 3, four set or clear commands of the upper nibble
+mc68681-commands	mc68681:command:0x80..0xBF	2	ok	697-698: set the receiver extend bit to one
+mc68681-commands	mc68681:command:0x80..0xBF	3	ok	699-700: clear it
+mc68681-commands	mc68681:command:0x80..0xBF	4	ok	701-702: set the transmitter extend bit to one
+mc68681-commands	mc68681:command:0x80..0xBF	5	ok	703-704: clears the bit; the capture's "1" is garbled
+mc68681-commands	mc68681:command:0x80..0xBF	agrees mame 2	ok	878: m_XRXA = true
+mc68681-commands	mc68681:command:0x80..0xBF	agrees mame 3	ok	884: m_XRXA = false
+mc68681-commands	mc68681:command:0x80..0xBF	agrees mame 4	ok	890: m_XTXA = true
+mc68681-commands	mc68681:command:0x80..0xBF	agrees mame 5	ok	896: m_XTXA = false
+mc68681-commands	mc68681:command:0xC0..0xFF	1	ok	705-715: standby, active, and two reserved, all through channel A
+mc68681-commands	mc68681:command:0xC0..0xFF	2	ok	705-710: power removed from the whole chip
+mc68681-commands	mc68681:command:0xC0..0xFF	3	ok	711-713: leaves standby, resumes normal operation
+mc68681-commands	mc68681:command:0xC0..0xFF	4	ok	709-710: a hardware reset also restores operation
+mc68681-commands	mc68681:command:0xC0..0xFF	5	ok	714-715: two Reserved lines
+mc68681-commands	mc68681:command:0xC0..0xFF	101	ok	901-906: the case only masks to the low nibble, TODO on low power, no standby
+mc68681-commands	mc68681:command:0xC0..0xFF	102	ok	901-906: the same case, nothing returns the chip from standby

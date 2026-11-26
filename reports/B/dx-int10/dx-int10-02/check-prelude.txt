@@ -1,0 +1,1 @@
+int10 rc=0 TOTAL entries 104, items 4750, open 0, faults 0

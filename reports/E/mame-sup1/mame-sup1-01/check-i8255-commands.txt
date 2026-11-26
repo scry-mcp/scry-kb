@@ -1,0 +1,4 @@
+i8255:command:0x80..0xFF: rows 8, quotes 15, items 106, open 0, owed elsewhere 6, faults 0
+i8255:command:0x00..0x7F: rows 10, quotes 10, items 130, open 0, owed elsewhere 0, faults 0
+official: official lines 83, owned by an entry 83, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 2, items 236, open 0, faults 0

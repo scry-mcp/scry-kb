@@ -1,0 +1,6 @@
+chip:device:ym2203: rows 21, quotes 36, items 123, open 0, owed elsewhere 0, faults 0
+chip:device:ym2608: rows 20, quotes 33, items 106, open 0, owed elsewhere 0, faults 0
+chip:device:ym2610: rows 6, quotes 18, items 56, open 0, owed elsewhere 0, faults 0
+chip:device:ym2612: rows 6, quotes 15, items 44, open 0, owed elsewhere 0, faults 0
+official: official lines 44, owned by an entry 44, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 4, items 329, open 0, faults 0

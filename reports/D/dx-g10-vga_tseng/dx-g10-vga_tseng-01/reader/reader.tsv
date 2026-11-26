@@ -1,0 +1,158 @@
+vga_tseng	vga_tseng:register:0x3CD	1	ok	ds 6043-6045: title, "This is a read/write register.", port 3CD
+vga_tseng	vga_tseng:register:0x3CD	2	ok	ds 6059 "0-3 Write segment pointer (WSP(0:3))"
+vga_tseng	vga_tseng:register:0x3CD	3	ok	ds 6060 "4-7 Read segment pointer" (OCR 'seltment')
+vga_tseng	vga_tseng:register:0x3CD	4	ok	ds 6073-6074 one of sixteen segments for CPU write, under the CR36 bit4=0 condition quoted
+vga_tseng	vga_tseng:register:0x3CD	5	ok	ds 6075-6076 same for CPU read
+vga_tseng	vga_tseng:register:0x3CD	6	ok	ds 6077-6079 KEY must be set at least once after power-on or sync reset
+vga_tseng	vga_tseng:register:0x3CD	7	ok	cpp 852-853 (val>>3)&7 ET3000 read bank; cpp 273 (val>>4)&0xF ET4000
+vga_tseng	vga_tseng:register:0x3CD	8	ok	cpp 855-858 64K by bit 6 else 128K; cpp 866 answers 0x40 unless 128K
+vga_tseng	vga_tseng:register:0x3CD	agrees dosbox-x 2	ok	cpp 272 bank_write=val&0x0F, the write pointer bits 0-3
+vga_tseng	vga_tseng:register:0x3CD	agrees dosbox-x 4	ok	cpp 272 the 4-bit write bank the row describes
+vga_tseng	vga_tseng:register:0x3CD	agrees dosbox-x 5	ok	cpp 273 bank_read=(val>>4)&0x0F, bits 4-7
+vga_tseng	vga_tseng:register:0x3CD	closed dosbox-x 277-281	ok	cpp 280 returns (bank_read<<4)|bank_write, the whole read body
+vga_tseng	vga_tseng:register:0x31	1	over	quote 86-92 shows only the write handler; the read handler is cpp 214 (true around: dosbox-x:src/hardware/vga_tseng.cpp 214)
+vga_tseng	vga_tseng:register:0x31	2	ok	cpp 92 STORE writes val; the case body holds nothing else
+vga_tseng	vga_tseng:register:0x31	3	ok	cpp 214 RESTORE returns store_3d4_31
+vga_tseng	vga_tseng:register:0x1B..0x21	1	ok	cpp 718-727 comment "Not implemented", seven STOREs; cpp 797-803 seven RESTOREs
+vga_tseng	vga_tseng:register:0x1B..0x21	2	ok	cpp 718-727 store per index; cpp 720 says not implemented
+vga_tseng	vga_tseng:register:0x1B..0x21	3	ok	cpp 797-803 answer each index from its stored byte
+vga_tseng	vga_tseng:register:0x32	1	ok	ds 5495-5497 title, read/write, port 3#5, protected by key
+vga_tseng	vga_tseng:register:0x32	2	ok	ds 5496-5497 read/write register at 3#5
+vga_tseng	vga_tseng:register:0x32	3	ok	ds 5499 CSW(1:0)+1 SCLK CAS low pulse width
+vga_tseng	vga_tseng:register:0x32	4	ok	ds 5501 RSP(1:0)+2 SCLK RAS pre-charge
+vga_tseng	vga_tseng:register:0x32	5	ok	ds 5500 bit 2 CSP(0) CAS pre-charge
+vga_tseng	vga_tseng:register:0x32	6	ok	ds 5502-5504 bits 5, 6, 7 as stated
+vga_tseng	vga_tseng:register:0x32	7	ok	cpp 96 store, cpp 215 read back; cpp 94-95 "No effect on emulation"
+vga_tseng	vga_tseng:register:0x32	8	ok	cpp 96 store and cpp 215 read back; no timing code
+vga_tseng	vga_tseng:register:0x32	9	ok	cpp 96 and cpp 215 store and read back
+vga_tseng	vga_tseng:register:0x32	10	ok	cpp 96 and cpp 215 store and read back
+vga_tseng	vga_tseng:register:0x32	agrees dosbox-x 2	ok	cpp 215 returns the byte the write stored
+vga_tseng	vga_tseng:register:0x33	1	ok	ds 5528-5530 title, read/write, port 3#5
+vga_tseng	vga_tseng:register:0x33	2	ok	ds 5529-5530 read/write register
+vga_tseng	vga_tseng:register:0x33	3	ok	ds 5532 and 5534 bits 0-1 are linear start bits 16-17
+vga_tseng	vga_tseng:register:0x33	4	ok	ds 5533 and 5535 bits 2-3 are cursor bits 16-17
+vga_tseng	vga_tseng:register:0x33	agrees dosbox-x 2	ok	cpp 216 returns store_3d4_33
+vga_tseng	vga_tseng:register:0x33	agrees dosbox-x 3	ok	cpp 107 display_start bits 16-17 from val bits 0-1
+vga_tseng	vga_tseng:register:0x33	agrees dosbox-x 4	ok	cpp 108 cursor_start bits 16-17 from val bits 2-3
+vga_tseng	vga_tseng:register:0x33	closed dosbox-x 83-84	ok	guard: extensions disabled skips every index but 0x33
+vga_tseng	vga_tseng:register:0x33	closed dosbox-x 86	ok	cpp 86 switch(reg) dispatch
+vga_tseng	vga_tseng:register:0x33	closed dosbox-x 106	ok	cpp 106 store_3d4_33 keeps the exact byte
+vga_tseng	vga_tseng:register:0x34	1	ok	ds 5537-5539 title, read/write, port 3#5, protected by key
+vga_tseng	vga_tseng:register:0x34	2	ok	ds 5538-5539 read/write register
+vga_tseng	vga_tseng:register:0x34	3	ok	ds 5541-5542 EMCK translation of CS0, CS2 clock select 2 up to eight clocks
+vga_tseng	vga_tseng:register:0x34	4	over	ds 5543 says the ET4000's output tri-state pins; "every output pin" is at ds 5566-5571 (true around: datasheet:Tseng-ET4000-Graphics-Controller-1990.raw.txt 5566-5571)
+vga_tseng	vga_tseng:register:0x34	5	ok	ds 5545-5548 bits 4, 5, 6, 7 as stated
+vga_tseng	vga_tseng:register:0x34	6	ok	cpp 124 store, 217 read; 350 and 356 use bit 1 as clock index; case body has nothing for bit 0
+vga_tseng	vga_tseng:register:0x34	7	ok	cpp 124/217 store and read back; case body handles neither bit 2 nor 3
+vga_tseng	vga_tseng:register:0x34	8	ok	cpp 124/217; case body handles none of bits 4-7
+vga_tseng	vga_tseng:register:0x34	agrees dosbox-x 2	ok	cpp 217 returns store_3d4_34
+vga_tseng	vga_tseng:register:0x35	1	ok	ds 5696-5698 title, read/write, port 3#5
+vga_tseng	vga_tseng:register:0x35	2	ok	ds 5697-5698 read/write register
+vga_tseng	vga_tseng:register:0x35	3	ok	ds 5700-5704 and 5708-5709 bits 0-4 are bit 10 of the five values
+vga_tseng	vga_tseng:register:0x35	4	ok	ds 5705-5707 and 5710-5718 bits 5, 6, 7 as stated
+vga_tseng	vga_tseng:register:0x35	5	ok	ds 5719 CRTC bit 7 must be 0 except for bits 4 and 7
+vga_tseng	vga_tseng:register:0x35	6	ok	cpp 139 store, 218 read; 140 and 143-148 use bits 0-4 only
+vga_tseng	vga_tseng:register:0x35	agrees dosbox-x 2	ok	cpp 218 returns store_3d4_35
+vga_tseng	vga_tseng:register:0x35	agrees dosbox-x 3	ok	cpp 140 line_compare bit 10; cpp 143-148 fold bits 0-4
+vga_tseng	vga_tseng:register:0x35	closed dosbox-x 83-84	ok	guard: extensions disabled skips every index but 0x33
+vga_tseng	vga_tseng:register:0x35	closed dosbox-x 86	ok	cpp 86 switch(reg) dispatch
+vga_tseng	vga_tseng:register:0x35	closed dosbox-x 150-153	ok	assignment of the folded overflow field and its resize branch
+vga_tseng	vga_tseng:register:0x36	1	ok	ds 5723-5726 title, read/write, port 3#5, protected by key
+vga_tseng	vga_tseng:register:0x36	2	ok	ds 5725-5726 read/write register
+vga_tseng	vga_tseng:register:0x36	3	ok	ds 5730 and 5737 refresh count per line minus one
+vga_tseng	vga_tseng:register:0x36	4	ok	ds 5731 and 5738-5740 font width control
+vga_tseng	vga_tseng:register:0x36	5	ok	ds 5732-5734, 5741-5747, 5748-5753 linear system and contiguous mapping
+vga_tseng	vga_tseng:register:0x36	6	ok	ds 5735-5736 and 5754-5757 the two 16-bit buses
+vga_tseng	vga_tseng:register:0x36	7	ok	cpp 168 store, 219 read; body 167-170 only stores
+vga_tseng	vga_tseng:register:0x36	8	ok	cpp 168/219 store and read back; font width unused anywhere
+vga_tseng	vga_tseng:register:0x36	9	ok	cpp 168/219 store and read back; bits 4-5 unused
+vga_tseng	vga_tseng:register:0x36	10	ok	cpp 168/219 store and read back; bits 6-7 unused
+vga_tseng	vga_tseng:register:0x36	agrees dosbox-x 2	ok	cpp 219 returns store_3d4_36
+vga_tseng	vga_tseng:register:0x36	closed dosbox-x 83-84	ok	guard: extensions disabled skips every index but 0x33
+vga_tseng	vga_tseng:register:0x36	closed dosbox-x 86	ok	cpp 86 switch(reg) dispatch
+vga_tseng	vga_tseng:register:0x36	closed dosbox-x 167-170	ok	the whole case: store under the change test and TODO
+vga_tseng	vga_tseng:register:0x37	1	ok	ds 5759-5762 title, read/write, port 3#5, protected by key
+vga_tseng	vga_tseng:register:0x37	2	ok	ds 5761-5762 read/write register
+vga_tseng	vga_tseng:register:0x37	3	ok	ds 5764, 5770-5771, 5773-5777 the bus width table
+vga_tseng	vga_tseng:register:0x37	4	ok	ds 5765 and 5784-5791 latch and chip depth
+vga_tseng	vga_tseng:register:0x37	5	ok	ds 5766-5769, 5792-5795, 5803-5804 bits 4-7 as stated
+vga_tseng	vga_tseng:register:0x37	6	ok	cpp 180-181 memmask from val bits 0-1 and 3
+vga_tseng	vga_tseng:register:0x37	7	ok	cpp 180-181 (val&8)?4:1 for chip size; bit 2 unused
+vga_tseng	vga_tseng:register:0x37	8	ok	cpp 180 store, 220 read; 178-183 touch only bits 0-3
+vga_tseng	vga_tseng:register:0x37	agrees dosbox-x 2	ok	cpp 220 returns store_3d4_37
+vga_tseng	vga_tseng:register:0x37	closed dosbox-x 83-84	ok	guard: extensions disabled skips every index but 0x33
+vga_tseng	vga_tseng:register:0x37	closed dosbox-x 86	ok	cpp 86 switch(reg) dispatch
+vga_tseng	vga_tseng:register:0x37	closed dosbox-x 178-183	ok	the whole case 0x37
+vga_tseng	vga_tseng:register:0x06	1	ok	ds 5970-5972 title, read/write, port 3C5, protected by KEY
+vga_tseng	vga_tseng:register:0x06	2	ok	ds 5971-5972 read/write register
+vga_tseng	vga_tseng:register:0x06	3	ok	ds 5975-5986 the dots/character table
+vga_tseng	vga_tseng:register:0x06	4	ok	ds 5987-5989 all character timing except 9 dots uses 8
+vga_tseng	vga_tseng:register:0x06	5	over	cpp 242 and 819 are the write handlers only; the reads are at cpp 255, 830 (true around: dosbox-x:src/hardware/vga_tseng.cpp 255,830)
+vga_tseng	vga_tseng:register:0x06	agrees dosbox-x 2	ok	cpp 255 and 830 return store_3c4_06
+vga_tseng	vga_tseng:register:0x07	1	ok	ds 5990-5992 title, read/write, port 3C5, protected by KEY
+vga_tseng	vga_tseng:register:0x07	2	ok	ds 5991-5992 read/write register
+vga_tseng	vga_tseng:register:0x07	3	ok	ds 5994-5995 MCLK/4 and SCLK/2
+vga_tseng	vga_tseng:register:0x07	4	ok	ds 5996-5999 bits 3 and 5 the ROM map, bits 2 and 4 always 1
+vga_tseng	vga_tseng:register:0x07	5	over	"rather than EGA" is not in 6000-6001; it is stated at ds 6019-6021 (true around: datasheet:Tseng-ET4000-Graphics-Controller-1990.raw.txt 6019-6021)
+vga_tseng	vga_tseng:register:0x07	6	over	cpp 245 and 820 are the write handlers only; the reads are at cpp 256, 831 (true around: dosbox-x:src/hardware/vga_tseng.cpp 256,831)
+vga_tseng	vga_tseng:register:0x07	7	over	cpp 245 and 820 are writes only; reads at cpp 256, 831 (true around: dosbox-x:src/hardware/vga_tseng.cpp 256,831)
+vga_tseng	vga_tseng:register:0x07	8	over	cpp 245 and 820 are writes only; reads at cpp 256, 831 (true around: dosbox-x:src/hardware/vga_tseng.cpp 256,831)
+vga_tseng	vga_tseng:register:0x07	agrees dosbox-x 2	ok	cpp 256 and 831 return store_3c4_07
+vga_tseng	vga_tseng:register:0x16	1	ok	ds 6506-6509 title, read/write, 3C1/3C0, protected by KEY
+vga_tseng	vga_tseng:register:0x16	2	ok	ds 6507-6509 read/write register
+vga_tseng	vga_tseng:register:0x16	3	ok	ds 6510-6512 and 6515-6524 the mode selections
+vga_tseng	vga_tseng:register:0x16	4	ok	ds 6513-6514 and 6526-6527 bit 6 and bit 7
+vga_tseng	vga_tseng:register:0x16	5	ok	cpp 296 and 873 store, 329 read; store_3c0_16 unused elsewhere
+vga_tseng	vga_tseng:register:0x16	6	ok	cpp 296 and 873 store, 329 read; bits 6-7 unused
+vga_tseng	vga_tseng:register:0x16	agrees dosbox-x 2	ok	cpp 329 and 884 return store_3c0_16
+vga_tseng	vga_tseng:register:0x16	closed dosbox-x 285-286	ok	the ATC handler's switch and its index 16 comment
+vga_tseng	vga_tseng:register:0x3C2	1	ok	ds 4511-4513 title, read/write, 3CC input 3C2 output
+vga_tseng	vga_tseng:register:0x3C2	2	ok	ds 4531-4537 bits 3-2 select MCLK clock 1 to 4
+vga_tseng	vga_tseng:register:0x3C2	3	ok	ds 4515-4523 the eight bits and the reset to zero
+vga_tseng	vga_tseng:register:0x3C2	4	ok	ds 4524-4530 bit 0 addresses, bit 1 display memory access
+vga_tseng	vga_tseng:register:0x3C2	agrees dosbox-x 2	ok	cpp 355 writes misc bits 2-3 from the clock index; 356-357 the upper bits
+vga_tseng	vga_tseng:register:0x3C6	1	ok	ds 4482 "PEL MASK RW 003C6"
+vga_tseng	vga_tseng:register:0x3C6	2	ok	ds 4482 names PEL MASK and marks it RW at 003C6
+vga_tseng	vga_tseng:register:0x3C6	3	ok	ds 4482 names PEL MASK and marks it RW at 003C6
+vga_tseng	vga_tseng:register:0x3C6	4	over	cpp 530-540 are the write handlers of 3C7-9; the read handlers that also clear are cpp 552-563 (true around: dosbox-x:src/hardware/vga_tseng.cpp 552-563)
+vga_tseng	vga_tseng:register:0x3C6	5	ok	cpp 363-368 set 0xA0/0x00 on mode set; cpp 600-604 give 0xE0 for BL=2
+vga_tseng	vga_tseng:register:0x3C6	unfollowed dosbox-x 2	ok	cpp 521 calls the engine write_p3c6 in the cmdmode<=3 branch
+vga_tseng	vga_tseng:register:0x3C6	unfollowed dosbox-x 3	ok	cpp 547 returns the engine read_p3c6
+vga_tseng	vga_tseng:register:0x3C7	1	ok	ds 4485-4486 written as PEL read address, read as DAC state
+vga_tseng	vga_tseng:register:0x3C7	2	ok	ds 4485 PEL READ ADDRESS W 003C7
+vga_tseng	vga_tseng:register:0x3C7	3	ok	ds 4486 DAC STATE R 003C7
+vga_tseng	vga_tseng:register:0x3C7	4	ok	cpp 530-533 write and 552-555 read both clear hicolorDACcmdmode and call the engine
+vga_tseng	vga_tseng:register:0x3C7	unfollowed dosbox-x 2	ok	cpp 532 calls the engine write_p3c7
+vga_tseng	vga_tseng:register:0x3C7	unfollowed dosbox-x 3	ok	cpp 554 returns the engine read_p3c7
+vga_tseng	vga_tseng:register:0x3C8	1	ok	ds 4483 "PEL WRITE ADDRESS RW 003C8"
+vga_tseng	vga_tseng:register:0x3C8	2	ok	ds 4483 names the register and marks it RW
+vga_tseng	vga_tseng:register:0x3C8	3	ok	ds 4483 marks the register RW
+vga_tseng	vga_tseng:register:0x3C8	4	ok	cpp 534-537 write and 556-559 read clear the mode and call the engine
+vga_tseng	vga_tseng:register:0x3C8	5	ok	cpp 556-558 clear the mode then return the engine's read
+vga_tseng	vga_tseng:register:0x3C8	unfollowed dosbox-x 2	ok	cpp 536 calls the engine write_p3c8
+vga_tseng	vga_tseng:register:0x3C9	1	ok	ds 4484 "PEL DATA RW 003C9"
+vga_tseng	vga_tseng:register:0x3C9	2	over	ds 4484 gives the name and RW only; "next color value" is in no cited line
+vga_tseng	vga_tseng:register:0x3C9	3	over	ds 4484 gives the name and RW only; "next color value" is in no cited line
+vga_tseng	vga_tseng:register:0x3C9	4	ok	cpp 538-541 write and 560-563 read clear the mode and call the engine
+vga_tseng	vga_tseng:register:0x3C9	5	ok	cpp 560-562 clear the mode then return the engine's read
+vga_tseng	vga_tseng:register:0x3C9	unfollowed dosbox-x 2	ok	cpp 540 calls the engine write_p3c9
+vga_tseng	vga_tseng:register:0x17	1	ok	cpp 299 comment names Miscellaneous 1; 319 and 874 store in both handlers
+vga_tseng	vga_tseng:register:0x17	2	ok	cpp 319 and 874 store the byte; nothing applies the attributes
+vga_tseng	vga_tseng:register:0x17	3	ok	cpp 330 and 885 return store_3c0_17
+vga_tseng	vga_tseng:register:0x3F	1	over	quote 186-192 is the write case only; the read handler is cpp 221 (true around: dosbox-x:src/hardware/vga_tseng.cpp 221)
+vga_tseng	vga_tseng:register:0x3F	2	ok	cpp 195-201 store, field val&0x15 (bits 0, 2, 4), resize on (val^field)&3
+vga_tseng	vga_tseng:register:0x3F	3	ok	cpp 221 returns store_3d4_3f
+vga_tseng	vga_tseng:register:0x3F	closed dosbox-x 83-84	ok	guard: extensions disabled skips every index but 0x33
+vga_tseng	vga_tseng:register:0x3F	closed dosbox-x 86	ok	cpp 86 switch(reg) dispatch
+vga_tseng	vga_tseng:register:0x23	1	over	quote 729-737 is the write case only; the read handler is cpp 804 (true around: dosbox-x:src/hardware/vga_tseng.cpp 804)
+vga_tseng	vga_tseng:register:0x23	2	ok	cpp 739-741 store, display start bit 16 from bit 1, cursor start bit 16 from bit 0
+vga_tseng	vga_tseng:register:0x23	3	ok	cpp 804 returns store_3d4_23
+vga_tseng	vga_tseng:register:0x23	closed dosbox-x 717	ok	cpp 717 switch(reg) dispatch of the ET3K handler
+vga_tseng	vga_tseng:register:0x24	1	over	quote 745-754 is a comment only; the case is cpp 757 and the read cpp 805 (true around: dosbox-x:src/hardware/vga_tseng.cpp 757,805)
+vga_tseng	vga_tseng:register:0x24	2	ok	cpp 757 store; 907 and 913 use bit 1 as clock select; other bits unused
+vga_tseng	vga_tseng:register:0x24	3	ok	cpp 805 returns store_3d4_24
+vga_tseng	vga_tseng:register:0x24	closed dosbox-x 755-756	ok	the comment end and its TODO, holding no code
+vga_tseng	vga_tseng:register:0x25	1	over	quote 760-769 is the write case only; the read handler is cpp 806 (true around: dosbox-x:src/hardware/vga_tseng.cpp 806)
+vga_tseng	vga_tseng:register:0x25	2	ok	cpp 771-786 store, line_compare bit 10, folded bits 0-4, resize on bits 0-1
+vga_tseng	vga_tseng:register:0x25	3	ok	cpp 806 returns store_3d4_25
+vga_tseng	vga_tseng:register:0x25	closed dosbox-x 717	ok	cpp 717 switch(reg) dispatch of the ET3K handler

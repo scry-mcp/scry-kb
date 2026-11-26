@@ -1,0 +1,90 @@
+dictionary	entry	row	verdict	evidence
+pci_bus	ibm-pc:register:0xCF8	1	ok	PORTS.C 364 names mechanism 1, 367 "0CF8d -W" the write-only dword address port, 368 the data port at 0CFCh
+pci_bus	ibm-pc:register:0xCF8	2	ok	370-377 give bits 23-16 bus, 15-11 device, 10-8 function, 7-2 register, 1-0 and 30-24 reserved
+pci_bus	ibm-pc:register:0xCF8	3	ok	378 bit 31 enables mapping; 379-380 the registers are DWORDs and bits 7-2 are the address shifted right two
+pci_bus	ibm-pc:register:0xCF8	101	ok	376-377 Install(0xcf8,...,IO_MD) in InitializePCI (371); IO_MD is the dword mask
+pci_bus	ibm-pc:register:0xCF8	102	over	84-85 return pci_caddress; "the last value written" is the store at pci_bus.cpp:58, outside the quote (true around: dosbox-x:src/hardware/pci_bus.cpp:54-58)
+pci_bus	ibm-pc:register:0xCF8	closed rbil61:PORTS.C 365	ok	365 is a SeeAlso line; see-also is its closure
+pci_bus	ibm-pc:register:0xCF8	agrees dosbox-x 2	ok	58 stores the written value; 65-68 decode bus, device, function and register from it
+pci_bus	ibm-pc:register:0xCF8	closed rbil61:PORTS.C 381	ok	381 is a SeeAlso line; see-also is its closure
+pci_bus	ibm-pc:register:0xCFC..0xCFF	1	ok	368 "0CFCd RW configuration data port (when PORT 0CF8h bit 31 is set)"
+pci_bus	ibm-pc:register:0xCFC..0xCFF	2	ok	368 names the data port RW; 373 makes bits 7-2 its register number; 2527-2528 title the configuration data
+pci_bus	ibm-pc:register:0xCFC..0xCFF	3	ok	368 RW configuration data port; 373 the register number; 2527-2528 the configuration data format
+pci_bus	ibm-pc:register:0xCFC..0xCFF	101	ok	378-383 loop installs write_pci/read_pci at 0xcfc+ct for ct 0..3 with IO_MB, IO_MW and IO_MD
+pci_bus	ibm-pc:register:0xCFC..0xCFF	102	ok	71-76 a write returns without storing; 91-106 a read returns ~0UL for bit 31 clear, range overrun or NULL device
+pci_bus	ibm-pc:register:0xCFC..0xCFF	agrees dosbox-x 3	ok	64-71 gate on bit 31 and decode; 72-76 config_write stores the value into the selected register
+pci_bus	ibm-pc:register:0xCFC..0xCFF	agrees dosbox-x 2	ok	91-97 gate and decode; 98-103 config_read returns the selected register
+pci_bus	ibm-pc:register:0x00..0x01	1	ok	2529 "00h WORD vendor ID (read-only)"; 2530 FFFFh when the requested device does not exist
+pci_bus	ibm-pc:register:0x00..0x01	2	ok	567 "121Ah 3DFX Interactive, Inc."; 1192 "5333h S3"; 69-70 title the table
+pci_bus	ibm-pc:register:0x00..0x01	3	ok	2529 gives the 00h WORD vendor ID
+pci_bus	ibm-pc:register:0x00..0x01	101	over	130/161/244 give D05Bh/5333h/121Ah and 121 stores it; "which the list does not give" is an absence the quotes do not show (the vendor table is 70-1192)
+pci_bus	ibm-pc:register:0x00..0x01	agrees dosbox-x 1	ok	52-58 with the zeroed masks at 119-120 leave the word unwritable; 98-106 return ~0UL when no device exists
+pci_bus	ibm-pc:register:0x00..0x01	agrees dosbox-x 3	ok	347 and 77-78 return config[regnum]; 82-90 compose a multi-byte read from the bytes
+pci_bus	ibm-pc:register:0x02..0x03	1	ok	2531 "02h WORD device ID (read-only)"
+pci_bus	ibm-pc:register:0x02..0x03	3	ok	2531 gives the 02h WORD device ID
+pci_bus	ibm-pc:register:0x02..0x03	101	ok	131 device 6845h for the DOSBox VGA, 190 returns 8811h by default, 248 gives 0002h/0001h by type, 122 stores it
+pci_bus	ibm-pc:register:0x02..0x03	agrees dosbox-x 1	ok	52-58 with the zeroed masks at 119-120 make the word unwritable
+pci_bus	ibm-pc:register:0x02..0x03	agrees dosbox-x 3	ok	347 and 77-78 return config[regnum]; 82-90 compose the multi-byte read
+pci_bus	ibm-pc:register:0x04..0x05	1	ok	2532 04h WORD command register; 2633-2635 bits 0-2 I/O access, memory access and bus master
+pci_bus	ibm-pc:register:0x04..0x05	2	ok	2636-2640 bits 3-7 special cycle, memory write and invalidate, palette snoop, parity, wait
+pci_bus	ibm-pc:register:0x04..0x05	3	ok	2641-2643 bit 8 SERR, bit 9 fast back-to-back, 15-10 reserved
+pci_bus	ibm-pc:register:0x04..0x05	4	ok	2532 gives the 04h WORD command register, written through the configuration data
+pci_bus	ibm-pc:register:0x04..0x05	101	ok	125 0403h in the base constructor; 153 and 216 0023h in both VGA classes; 267 0123h in the SST class
+pci_bus	ibm-pc:register:0x04..0x05	102	ok	148-149 and 211-212 reset 0x04/0x05 to 0x23/0x00; 260-261 to 0x02/0x00
+pci_bus	ibm-pc:register:0x04..0x05	agrees dosbox-x 4	ok	52-63 mask a byte write and split an unaligned dword; 64-72 subdivide a word into two byte writes
+pci_bus	ibm-pc:register:0x06..0x07	1	ok	2533 "06h WORD status register"; 2646-2647 title the status bitfields
+pci_bus	ibm-pc:register:0x06..0x07	2	ok	2648 3-0 reserved; 2649-2650 bit 4 a capabilities list is present
+pci_bus	ibm-pc:register:0x06..0x07	3	ok	2651 bit 5 66 MHz; 2652 bit 6 UDF
+pci_bus	ibm-pc:register:0x06..0x07	4	ok	2653-2659 bit 7 fast back-to-back, bit 8 data parity, bits 10-9 select timing
+pci_bus	ibm-pc:register:0x06..0x07	5	ok	2660-2664 bits 11-14 target aborts, master abort, system error; bit 15 detected parity error
+pci_bus	ibm-pc:register:0x06..0x07	6	ok	2665-2666 bits 12, 13 and 15 are cleared by writing a 1
+pci_bus	ibm-pc:register:0x06..0x07	7	ok	2533 gives the 06h WORD status register
+pci_bus	ibm-pc:register:0x06..0x07	101	ok	150-151 and 213-214 set 0x80/0x02; 262-263 set 0x80/0x00
+pci_bus	ibm-pc:register:0x06..0x07	agrees dosbox-x 7	ok	347 and 77-78 return config[regnum]; 82-90 compose the multi-byte read
+pci_bus	ibm-pc:register:0x06..0x07	closed rbil61:INTERRUP.E 2667	ok	2667 is a SeeAlso line; see-also is its closure
+pci_bus	ibm-pc:register:0x08	1	ok	2534 "08h BYTE revision ID"
+pci_bus	ibm-pc:register:0x08	2	ok	2534 gives the 08h BYTE revision ID
+pci_bus	ibm-pc:register:0x08	101	ok	136 own VGA 00h; 197 Trio64V+ 40h and 199 the other S3 00h; 253 the Voodoo 02h
+pci_bus	ibm-pc:register:0x08	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x09..0x0B	1	ok	2535-2538 give 3 BYTEs class code with interface, sub-class and class in bits 7-0, 15-8, 23-16
+pci_bus	ibm-pc:register:0x09..0x0B	2	ok	2535 "09h 3 BYTEs class code"
+pci_bus	ibm-pc:register:0x09..0x0B	101	ok	138-140 and 201-203 store 00/00/03; 254-256 store 00/00/04
+pci_bus	ibm-pc:register:0x09..0x0B	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x0C	1	ok	2539 "0Ch BYTE cache line size"
+pci_bus	ibm-pc:register:0x0C	2	ok	2539 gives the 0Ch BYTE cache line size
+pci_bus	ibm-pc:register:0x0C	101	ok	141 and 204 store 00h in the two VGA constructors
+pci_bus	ibm-pc:register:0x0C	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x0D	1	ok	2540 "0Dh BYTE latency timer"
+pci_bus	ibm-pc:register:0x0D	2	ok	2540 gives the 0Dh BYTE latency timer
+pci_bus	ibm-pc:register:0x0D	101	ok	142 and 205 store 00h in the two VGA constructors
+pci_bus	ibm-pc:register:0x0D	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x0E	1	ok	2541-2545 header type, bits 6-0 and 00h/01h/02h
+pci_bus	ibm-pc:register:0x0E	2	ok	2546 bit 7 multi-function device
+pci_bus	ibm-pc:register:0x0E	3	ok	2541 "0Eh BYTE header type"
+pci_bus	ibm-pc:register:0x0E	101	over	143/206/257 store 00h, but a fourth PCI card, the PIIX IDE, also stores 00h at ide.cpp:6178, outside the quotes (true around: dosbox-x:src/hardware/ide.cpp:6178)
+pci_bus	ibm-pc:register:0x0E	agrees dosbox-x 3	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x10..0x13	1	ok	2549 "10h DWORD base address 0"; 2681 bit 0 memory or I/O space
+pci_bus	ibm-pc:register:0x10..0x13	2	ok	2683-2688 bits 2-1 the address type and bit 3 prefetchable
+pci_bus	ibm-pc:register:0x10..0x13	3	ok	2689-2694 bits 31-4 or 63-4 memory base, bits 31-2 the I/O port
+pci_bus	ibm-pc:register:0x10..0x13	4	ok	2549 gives the 10h DWORD base address 0
+pci_bus	ibm-pc:register:0x10..0x13	101	ok	155/237/270 write (LFB base & 0xfffffff0) | 0x8 for the DOSBox VGA, the S3 card and the Voodoo
+pci_bus	ibm-pc:register:0x10..0x13	102	over	224/231/234/269 give the masks; which cards each group holds is the case labels 218-236 and "newer" the enum dates, outside the quotes (true around: dosbox-x:src/hardware/pci_bus.cpp:218-236, include/dosbox.h:184-194)
+pci_bus	ibm-pc:register:0x10..0x13	103	ok	291-296 cases 0x10-0x13 call VOODOO_PCI_SetLFB with the new masked value
+pci_bus	ibm-pc:register:0x10..0x13	104	ok	134 vmmask from the video memory size; 154 writemask+0x10 = ~vmmask
+pci_bus	ibm-pc:register:0x10..0x13	agrees dosbox-x 4	ok	347 and 77-78 return config[regnum]; 82-90 compose a four-byte read
+pci_bus	ibm-pc:register:0x3C	1	ok	2564-2565 interrupt line byte, 00h none, 01h IRQ1 to 0Fh IRQ15
+pci_bus	ibm-pc:register:0x3C	2	ok	2564 gives the 3Ch BYTE interrupt line
+pci_bus	ibm-pc:register:0x3C	101	wrong	145/208/265 store FFh, but the PIIX IDE card never writes 0x3C, so it stays 00h from memset(config,0,256) at pci_bus.cpp:119; FFh is also outside the 00h-0Fh encoding of row 1, so extra should be differs
+pci_bus	ibm-pc:register:0x3C	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x40	1	ok	2571 "40h 48 DWORDs varies by device"
+pci_bus	ibm-pc:register:0x40	2	ok	2571 gives the area as varying by device
+pci_bus	ibm-pc:register:0x40	101	ok	120 zeroes the masks and 267/269 touch only 04h and 10h; 282-288 apply the mask; 297-299 pass value&7 to VOODOO_PCI_InitEnable; 273 stores 00h
+pci_bus	ibm-pc:register:0x40	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x41..0x43	1	ok	2571 "40h 48 DWORDs varies by device"
+pci_bus	ibm-pc:register:0x41..0x43	2	ok	2571 gives the area as varying by device
+pci_bus	ibm-pc:register:0x41..0x43	101	ok	274-276 under getDeviceID()>=2 (272) store 40h/01h/00h, commented voodoo2 revision ID
+pci_bus	ibm-pc:register:0x41..0x43	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read
+pci_bus	ibm-pc:register:0x4C	1	ok	2571 "40h 48 DWORDs varies by device"
+pci_bus	ibm-pc:register:0x4C	2	ok	2571 gives the area as varying by device
+pci_bus	ibm-pc:register:0x4C	101	ok	317-322 log for case 0x4c to 0x4f; 347 returns config[regnum]
+pci_bus	ibm-pc:register:0x4C	agrees dosbox-x 2	ok	77-78 and 347 return config[regnum] for a byte read

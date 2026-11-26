@@ -1,0 +1,2 @@
+aica rc=0 TOTAL entries 34, items 226, open 0, faults 0
+writer-check rc=0

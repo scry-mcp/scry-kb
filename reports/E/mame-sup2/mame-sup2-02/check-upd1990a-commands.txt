@@ -1,0 +1,18 @@
+upd1990a:command:0x00: rows 4, quotes 6, items 18, open 0, owed elsewhere 4, faults 0
+upd1990a:command:0x01: rows 6, quotes 10, items 24, open 0, owed elsewhere 4, faults 0
+upd1990a:command:0x02: rows 11, quotes 14, items 38, open 0, owed elsewhere 7, faults 0
+upd1990a:command:0x03: rows 8, quotes 12, items 29, open 0, owed elsewhere 5, faults 0
+upd1990a:command:0x04: rows 4, quotes 6, items 16, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x05: rows 4, quotes 6, items 15, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x06: rows 4, quotes 6, items 14, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x07: rows 5, quotes 7, items 12, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x08: rows 2, quotes 3, items 14, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x09: rows 2, quotes 3, items 13, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x0A: rows 2, quotes 3, items 12, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x0B: rows 2, quotes 3, items 11, open 0, owed elsewhere 2, faults 0
+upd1990a:command:0x0C: rows 4, quotes 5, items 9, open 0, owed elsewhere 0, faults 0
+upd1990a:command:0x0D: rows 3, quotes 4, items 7, open 0, owed elsewhere 0, faults 0
+upd1990a:command:0x0E: rows 4, quotes 5, items 7, open 0, owed elsewhere 0, faults 0
+upd1990a:command:0x0F: rows 9, quotes 17, items 22, open 0, owed elsewhere 5, faults 0
+official: official lines 122, owned by an entry 97, closed in the dictionary 25, owned by an entry of another file 0, owned by none 0
+TOTAL entries 16, items 261, open 0, faults 0

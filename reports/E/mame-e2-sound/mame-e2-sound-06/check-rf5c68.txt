@@ -1,0 +1,11 @@
+rf5c68:register:0x00:write: rows 4, quotes 5, items 11, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x01:write: rows 3, quotes 7, items 18, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x02:write: rows 6, quotes 10, items 23, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x03:write: rows 4, quotes 8, items 20, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x04:write: rows 3, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x05:write: rows 3, quotes 5, items 6, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x06:write: rows 4, quotes 6, items 10, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x07:write: rows 10, quotes 18, items 79, open 0, owed elsewhere 0, faults 0
+rf5c68:register:0x08:write: rows 5, quotes 10, items 11, open 0, owed elsewhere 0, faults 0
+official: official lines 160, owned by an entry 157, closed in the dictionary 3, owned by an entry of another file 0, owned by none 0
+TOTAL entries 9, items 184, open 0, faults 0

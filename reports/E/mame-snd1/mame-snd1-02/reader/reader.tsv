@@ -1,0 +1,115 @@
+msm5205	msm5205:register:0x03	101	ok	msm5205.cpp 237,242: comment names the reset status of a chip and the body stores state in m_reset
+msm5205	msm5205:register:0x03	102	ok	msm5205.cpp 237,241-243: whole body is the single store m_reset = state; comment gives 1 = reset ON
+msm5205	msm5205:register:0x03	103	ok	msm5205.cpp 242 stores m_reset; the cross-reference holds: msm5205-device.json holds the RESET text and an agrees over cpp 183-188 where m_reset is read
+msm5205	msm5205:register:0x04	1	ok	datasheet 1216-1220 lists terminals 4 5 6 7 and the D0 note as the row says
+msm5205	msm5205:register:0x04	2	ok	datasheet 1216-1220 lists terminals 4 5 6 7 and the D0 note as the row says
+msm5205	msm5205:register:0x04	3	ok	datasheet 1216-1220 lists terminals 4 5 6 7 and the D0 note as the row says
+msm5205	msm5205:register:0x04	101	over	says m_data is 'the data latched for the next capture'; quoted h:37 only says 'data is latched after vclk callback' and nothing quoted shows the capture reads it (true around: msm5205.cpp:175-193, update_adpcm reads m_data at 193)
+msm5205	msm5205:register:0x04	102	ok	msm5205.cpp 252-253: if (m_bitwidth == 4) m_data = data & 0x0f
+msm5205	msm5205:register:0x04	103	ok	msm5205.cpp 254-255: else m_data = (data & 0x07) << 1; // unknown
+msm5205	msm5205:register:0x04	agrees mame 2	agrees-no	row says the D0 input is not used in 3-bit mode; line 255 '(data & 0x07) << 1' keeps argument bit 0 (moved to bit 1) and drops argument bit 3; only the stored nibble's bit 0 is forced 0, so which input is unused is not what the line shows
+msm5205	msm5205:register:0x05	101	ok	msm5205.cpp 225-226 logs unless get_prescaler()!=0 is false; 260-261 returns 0 when m_s1 and m_s2
+msm5205	msm5205:register:0x05	102	over	'In that mode' needs the else of the prescaler test; quoted 229-231 omit line 227 'else' (true around: msm5205.cpp:225-232)
+msm5205	msm5205:register:0x05	103	ok	msm5205.cpp 231 m_vck = state
+msm5205	msm5205:register:0x05	104	over	'only logs an error' for prescaler != 0 relies on the else branch (227-232) which is not quoted; 225-226 alone do not exclude the code after the if (true around: msm5205.cpp:225-232)
+msm5205	msm5205:register:0x06	101	ok	msm5205.cpp 278-297 shows bit decode, the S1/S2 block with stream update, stores, notify, and the width block with update and store
+msm5205	msm5205:register:0x06	102	ok	msm5205.cpp 278-297 shows bit decode, the S1/S2 block with stream update, stores, notify, and the width block with update and store
+msm5205	msm5205:register:0x06	103	ok	msm5205.cpp 278-297 shows bit decode, the S1/S2 block with stream update, stores, notify, and the width block with update and store
+msm5205	msm5205:register:0x07	101	ok	msm5205.cpp 301-308: whole body of s1_w
+msm5205	msm5205:register:0x07	102	ok	msm5205.cpp 301-308: whole body of s1_w
+msm5205	msm5205:register:0x07	103	ok	msm5205.cpp 301-308: whole body of s1_w
+msm5205	msm5205:register:0x08	101	ok	msm5205.cpp 311-318: whole body of s2_w
+msm5205	msm5205:register:0x08	102	ok	msm5205.cpp 311-318: whole body of s2_w
+msm5205	msm5205:register:0x08	103	ok	msm5205.cpp 311-318: whole body of s2_w
+upd7759-device	chip:device:upd7759	1	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	2	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	3	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	4	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	5	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	6	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	7	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	8	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	9	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	10	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	11	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	12	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	13	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	14	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	15	ok	datasheet NEC-DSP-Speech-1992 lines 20933-21172 say what the row says
+upd7759-device	chip:device:upd7759	101	ok	upd7759.cpp 145-146,218,220,222
+upd7759-device	chip:device:upd7759	102	over	'header sample address shift' is a purpose; quoted line 269 only shows m_sample_offset_shift = 1 (true around: upd7759.h:86 comment, upd7759.cpp:442-453)
+upd7759-device	chip:device:upd7759	103	over	'that paces the slave mode DRQ line' is not in line 271, which only allocates the timer (true around: upd7759.cpp:565-583)
+upd7759-device	chip:device:upd7759	104	ok	upd7759.cpp 305,307-311
+upd7759-device	chip:device:upd7759	105	over	'each nibble' at 4 clocks times the rate: quoted 537 is the MSN state only; the LSN state line 548 is not quoted (true around: upd7759.cpp:537,548)
+upd7759-device	chip:device:upd7759	106	ok	upd7759.cpp 379-383: whole idle case
+upd7759-device	chip:device:upd7759	107	ok	upd7759.cpp 379-383: whole idle case
+upd7759-device	chip:device:upd7759	108	ok	upd7759.cpp 379-383: whole idle case
+upd7759-device	chip:device:upd7759	agrees mame 12	ok	upd7759.cpp 281-298,303-310 are device_reset bodies, all stores and the drq call
+upd7759	upd7759:register:0x00	1	ok	datasheet 21109-21115
+upd7759	upd7759:register:0x00	2	ok	datasheet 21109-21115
+upd7759	upd7759:register:0x00	3	ok	datasheet 21109-21115
+upd7759	upd7759:register:0x00	4	ok	datasheet 21109-21115
+upd7759	upd7759:register:0x00	5	ok	datasheet 21109-21115
+upd7759	upd7759:register:0x00	101	ok	upd7759.cpp 595,603,605-606
+upd7759	upd7759:register:0x00	unfollowed mame 2	ok	605-606 call device_reset whose body is not in the cited lines; body is upd7759.cpp 279-311 held by upd7759:device:upd7759 (observation: the review's callee table names shared:ay8910:device:ay8910 as owner of device_reset)
+upd7759	upd7759:register:0x01	1	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	2	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	3	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	4	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	6	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	7	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	8	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	9	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	10	ok	datasheet 21088-21181
+upd7759	upd7759:register:0x01	5	over	'setting ST low releases standby' : quoted 21123-21125 say only 'If the device is in standby mode, standby mode will be released' without ST (true around: datasheet:NEC-DSP-Speech-1992.raw.txt:21121-21125)
+upd7759	upd7759:register:0x01	101	ok	upd7759.cpp 612-628,394,640: whole internal_start_w body, so the negations hold
+upd7759	upd7759:register:0x01	102	ok	upd7759.cpp 612-628,394,640: whole internal_start_w body, so the negations hold
+upd7759	upd7759:register:0x01	103	ok	upd7759.cpp 612-628,394,640: whole internal_start_w body, so the negations hold
+upd7759	upd7759:register:0x01	104	ok	upd7759.cpp 612-628,394,640: whole internal_start_w body, so the negations hold
+upd7759	upd7759:register:0x01	105	ok	upd7759.cpp 612-628,394,640: whole internal_start_w body, so the negations hold
+upd7759	upd7759:register:0x01	agrees mame 4	ok	624-627 start only when idle; 679 busy is state != idle
+upd7759	upd7759:register:0x01	agrees mame 10	ok	624-627 start only when idle; 679 busy is state != idle
+upd7759	upd7759:register:0x02	1	ok	datasheet 21081-21087
+upd7759	upd7759:register:0x02	2	ok	datasheet 21081-21087
+upd7759	upd7759:register:0x02	3	ok	datasheet 21081-21087
+upd7759	upd7759:register:0x02	4	ok	datasheet 21081-21087
+upd7759	upd7759:register:0x02	5	ok	datasheet 21081-21087
+upd7759	upd7759:register:0x02	101	over	'which busy_r then reports' : quoted 388-389 do not show busy_r (true around: upd7759.cpp:675-680, return m_state == STATE_IDLE)
+upd7759	upd7759:register:0x02	102	vs	absent: standby row 5; busy_r returns 0 or 1 (a definite level) where the document says high impedance, so something observable happens in its place: differs, not absent
+upd7759	upd7759:register:0x02	agrees mame 2	ok	upd7759.cpp 678-679 return /BUSY as state == IDLE
+upd7759	upd7759:register:0x03	1	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	2	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	3	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	4	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	5	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	6	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	7	ok	datasheet 21062-21099
+upd7759	upd7759:register:0x03	101	ok	upd7759.cpp 633,640,394,533,636-641
+upd7759	upd7759:register:0x03	102	ok	upd7759.cpp 633,640,394,533,636-641
+upd7759	upd7759:register:0x03	103	ok	upd7759.cpp 633,640,394,533,636-641
+upd7759	upd7759:register:0x03	agrees mame 4	ok	640 stores the byte; 533 and 394 read it back
+upd7759	upd7759:register:0x03	agrees mame 5	ok	640 stores the byte; 533 and 394 read it back
+upd7759	upd7759:register:0x04	1	ok	datasheet 21100-21103
+upd7759	upd7759:register:0x04	2	ok	datasheet 21100-21103
+upd7759	upd7759:register:0x04	3	ok	datasheet 21100-21103
+upd7759	upd7759:register:0x04	101	ok	upd7759.cpp 646,654
+upd7759	upd7759:register:0x04	102	over	'On a fall of MD' and the idle/RESET conditions are not in the quoted 663-664, which only show the stores (true around: upd7759.cpp:658-664)
+upd7759	upd7759:register:0x04	103	ok	upd7759.cpp 658-669
+upd7759	upd7759:register:0x04	agrees mame 2	ok	upd7759.cpp 660-662
+upd7759-commands	upd7759:command:0x00	101	ok	upd7759.cpp 44,488,490-491
+upd7759-commands	upd7759:command:0x00	102	over	'since the address bytes' : line 465 resets m_first_valid_header but is not shown to be in the state after the address bytes (true around: upd7759.cpp:462-466 DUMMY2 state)
+upd7759-commands	upd7759:command:0x01..0x3F	101	ok	upd7759.cpp 45,488-491
+upd7759-commands	upd7759:command:0x01..0x3F	102	ok	upd7759.cpp 45,488-491
+upd7759-commands	upd7759:command:0x40..0x7F	101	ok	upd7759.cpp 46,495-498,533
+upd7759-commands	upd7759:command:0x40..0x7F	102	ok	upd7759.cpp 46,495-498,533
+upd7759-commands	upd7759:command:0x80..0xBF	101	over	'and reads the count' : quoted 502-504 only set the state to NIBBLE_COUNT; the read is at 522 (true around: upd7759.cpp:521-522)
+upd7759-commands	upd7759:command:0x80..0xBF	102	ok	upd7759.cpp 522,524-527
+upd7759-commands	upd7759:command:0x80..0xBF	103	ok	upd7759.cpp 522,524-527
+upd7759-commands	upd7759:command:0xC0..0xFF	101	ok	upd7759.cpp 48,508-511,476-479
+upd7759-commands	upd7759:command:0xC0..0xFF	102	ok	upd7759.cpp 48,508-511,476-479
+upd7759-commands	upd7759:command:0xC0..0xFF	103	ok	upd7759.cpp 48,508-511,476-479
+ym3526-device	chip:device:ym3526	all	NOT-READ	no review-ym3526-device.txt and no ym3526-device.json in the slice folder or in pkg/knowledge_rows: zero rows examined
+ym3526	ym3526:register:0x01	all	NOT-READ	no review-ym3526.txt and no ym3526.json in the slice folder or in pkg/knowledge_rows: zero rows examined
+ym3526	ym3526:register:0x02	all	NOT-READ	no review-ym3526.txt and no ym3526.json in the slice folder or in pkg/knowledge_rows: zero rows examined
+ym3526	ym3526:register:0x03	all	NOT-READ	no review-ym3526.txt and no ym3526.json in the slice folder or in pkg/knowledge_rows: zero rows examined
+ym3526	ym3526:register:0x04	all	NOT-READ	no review-ym3526.txt and no ym3526.json in the slice folder or in pkg/knowledge_rows: zero rows examined

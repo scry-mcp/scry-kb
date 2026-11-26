@@ -1,0 +1,21 @@
+c219:register:0x00:write: rows 2, quotes 9, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x01:write: rows 2, quotes 9, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x02:write: rows 3, quotes 10, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x03:write: rows 2, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x04:write: rows 3, quotes 10, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x05:write: rows 6, quotes 19, items 36, open 0, owed elsewhere 0, faults 0
+c219:register:0x06:write: rows 3, quotes 8, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x07:write: rows 2, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x08:write: rows 3, quotes 8, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x09:write: rows 2, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x0A:write: rows 3, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x0B:write: rows 2, quotes 6, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1F1:write: rows 3, quotes 8, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1F3:write: rows 3, quotes 8, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1F5:write: rows 3, quotes 8, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1F7:write: rows 4, quotes 9, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1F9:write: rows 3, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1FB:write: rows 3, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1FD:write: rows 3, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+c219:register:0x1FF:write: rows 3, quotes 7, items 8, open 0, owed elsewhere 0, faults 0
+TOTAL entries 20, items 188, open 0, faults 0

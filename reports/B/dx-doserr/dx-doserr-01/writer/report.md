@@ -1,0 +1,1 @@
+Ese aviso es solo el temporizador de espera que dejé de respaldo; no cambia nada. La slice dx-doserr-01 ya está cerrada con el informe anterior: 100 entradas escritas y `rows check --partial` en rc=0.

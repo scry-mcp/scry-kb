@@ -1,0 +1,8 @@
+sega315_5124:register:0x00:read: rows 12, quotes 22, items 23, open 0, owed elsewhere 1, faults 0
+sega315_5124:register:0x00:write: rows 8, quotes 8, items 28, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x01:read: rows 14, quotes 18, items 60, open 0, owed elsewhere 1, faults 0
+sega315_5124:register:0x01:write: rows 22, quotes 25, items 133, open 0, owed elsewhere 5, faults 0
+sega315_5124:register:0x02: rows 5, quotes 9, items 27, open 0, owed elsewhere 0, faults 0
+sega315_5124:register:0x03: rows 7, quotes 9, items 18, open 0, owed elsewhere 0, faults 0
+official: official lines 128, owned by an entry 122, closed in the dictionary 4, owned by an entry of another file 2, owned by none 0
+TOTAL entries 6, items 289, open 0, faults 0

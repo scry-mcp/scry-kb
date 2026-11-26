@@ -1,0 +1,1 @@
+Ese era el último temporizador de espera, sin efecto sobre el trabajo. El slice mame-sup2-01 sigue cerrado: 22 entradas escritas y `rows check --partial` en 0 para los tres diccionarios. No queda nada pendiente.

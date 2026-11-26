@@ -1,0 +1,72 @@
+vseq	vseq:register:0x3C5	1	ok	2797-2798 put the data registers at 03C5 and 2798 places them within the sequencer
+vseq	vseq:register:0x3C5	2	over	2798-2799 give "All registers within the sequencer are read/write" but not the address register selecting one (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:2814-2817)
+vseq	vseq:register:0x3C5	101	ok	141-142 return before any store when vga_reg_lockout is set
+vseq	vseq:register:0x3C5	102	ok	232-238 pass the index to svga.write_p3c5, else log a write to an illegal index
+vseq	vseq:register:0x3C5	103	ok	261-266 pass the index to svga.read_p3c5, else fall through to return 0
+vseq	vseq:register:0x3C5	104	over	273 and 276 are the two registrations; "on VGA machines" is the guard at 274, not cited (true around: dosbox-x:src/hardware/vga_seq.cpp:274-277)
+vseq	vseq:register:0x3C5	agrees dosbox-x 2	ok	148, 177 and 218 store three data registers and 247, 253 and 259 read them back, the selected-register store and read the row names
+vseq	vseq:register:0x3C4	1	ok	2800-2813 give the six names and the indexes 00 to 04
+vseq	vseq:register:0x3C4	2	ok	2814-2817 exact: the Address register at 03C4 is loaded with an index that points to the data register
+vseq	vseq:register:0x3C4	3	ok	2824-2825 give the bits 2-0 index; 2820 prints the OCR 8 for the 0 and "Undefined on Read"
+vseq	vseq:register:0x3C4	102	wrong	the note says bit 3 reads back, but 74 and 76 mask Tseng with 0x07, which clears bit 3; the latch store is 86, not cited
+vseq	vseq:register:0x3C4	103	over	272 and 275 are the registrations; "on VGA machines" is the guard at 274, not cited (true around: dosbox-x:src/hardware/vga_seq.cpp:274-277)
+vseq	vseq:register:0x3C4	agrees dosbox-x 2	agrees-no	86 stores the index; no cited line names port 03C4 (272/275) or the dispatch on seq(index) at 145
+vseq	vseq:register:0x00	1	over	2827-2828 give read/write, index 00 and 03C5; the name Reset is the heading 2826, not cited (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:2826)
+vseq	vseq:register:0x00	2	ok	2836-2838 exact: SR at bit 1, the synchronous clear and halt, bits 1 and 0
+vseq	vseq:register:0x00	3	ok	2839-2842 exact: bit 1 cleared before the clock selection changes
+vseq	vseq:register:0x00	4	ok	2843-2846 exact: ASR at bit 0, the asynchronous clear and halt, the loss of data
+vseq	vseq:register:0x00	101	ok	147-148 render the pending output then store the byte
+vseq	vseq:register:0x00	agrees dosbox-x 2	agrees-no	148 only stores the byte; no line clears or halts the sequencer (IS_RESET at include/vga.h:1004 is never used)
+vseq	vseq:register:0x00	agrees dosbox-x 4	agrees-no	148 only stores the byte; no line performs the asynchronous clear and halt or gates it on bits 1-0
+vseq	vseq:register:0x00	agrees dosbox-x 1	agrees-no	247 is the read only; the write 148, the case label 246 and the registration 275-276 are not cited
+vseq	vseq:register:0x01	1	over	2848-2849 give read/write, index 01 and 03C5; the name Clocking Mode is the heading 2847, not cited (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:2847)
+vseq	vseq:register:0x01	2	ok	2867-2871 exact: SO at bit 5, the blanking, the bandwidth and the sync pulses
+vseq	vseq:register:0x01	3	ok	2872-2877 exact: SH4 and SL at 0, every fourth with SH4
+vseq	vseq:register:0x01	4	ok	2878-2879 exact: Extended Graphics behaves as SH4 0 and programs should set it to 0
+vseq	vseq:register:0x01	5	ok	2880-2885 exact: DC at bit 3, the master clock divided by 2, the 320 and 360 pel modes
+vseq	vseq:register:0x01	6	ok	2886-2891 exact: SL at bit 2, every other clock, the 16-bit fetches
+vseq	vseq:register:0x01	7	ok	2892-2893 exact: Extended Graphics behaves as SL 0 and programs should set it to 0
+vseq	vseq:register:0x01	8	ok	2894-2902 exact: the 8/9 dot clocks at bit 0 and the alphanumeric modes only
+vseq	vseq:register:0x01	101	ok	151-162 skip the whole body when val equals the stored byte
+vseq	vseq:register:0x01	102	ok	153-156 resize only when a bit other than 0x20 changed
+vseq	vseq:register:0x01	103	ok	160 skips setting attr.disabled when ignore_sequencer_blanking is set
+vseq	vseq:register:0x01	agrees dosbox-x 3	agrees-no	155 only stores; nothing in the tree reads bit 4 (0x10) of clocking_mode, so the every-fourth load is not shown
+vseq	vseq:register:0x01	agrees dosbox-x 5	agrees-no	155 only stores; the master-clock divide is vga_draw.cpp:7609-7611, not cited
+vseq	vseq:register:0x01	agrees dosbox-x 6	agrees-no	155 only stores; the every-other load is vga_draw.cpp:8137 and 8154, not cited
+vseq	vseq:register:0x01	agrees dosbox-x 8	agrees-no	155 only stores; the 8/9 dot clocks are vga_draw.cpp:7603, not cited
+vseq	vseq:register:0x01	agrees dosbox-x 2	agrees-no	155 only stores; the blanking is vga_seq.cpp:160-161, not cited, and the bandwidth is not modelled
+vseq	vseq:register:0x01	agrees dosbox-x 1	agrees-no	250 is the read only; the write 155, the case label 249 and the registration 275-276 are not cited
+vseq	vseq:register:0x02	1	over	2904-2905 give read/write, index 02 and 03C5; the name Map Mask is the heading 2903, not cited (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:2903)
+vseq	vseq:register:0x02	2	ok	2915-2921 exact: M0E-M3E at bits 0-3, the access and the all-maps write
+vseq	vseq:register:0x02	3	ok	2922-2925 exact: all maps enabled and the latches make a read-modify-write scroll
+vseq	vseq:register:0x02	4	ok	2926-2928 exact: odd/even modes want the same value on maps 0 and 1 and on maps 2 and 3
+vseq	vseq:register:0x02	5	ok	2929-2930 exact: chain 4 wants all maps enabled
+vseq	vseq:register:0x02	101	ok	180-181 raise the map-mask complexity and rebuild the handlers when it is set
+vseq	vseq:register:0x02	agrees dosbox-x 2	agrees-no	177-179 set the mask and the full_map_mask table; the mask applied at vga_memory.cpp:338 and the all-maps write at 653 are not cited
+vseq	vseq:register:0x02	agrees dosbox-x 1	agrees-no	253 is the read only; the write 177, the case label 252 and the registration 275-276 are not cited
+vseq	vseq:register:0x03	1	over	2932-2936 give index 03, 03C5 and the intensity switch; the name Character Map Select is the heading 2931, not cited (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:2931)
+vseq	vseq:register:0x03	2	ok	2937-2940 exact: the extended memory bit and different values for maps A and B
+vseq	vseq:register:0x03	3	ok	2941-2942 exact: BIOS supports it as a call in the character generator routines
+vseq	vseq:register:0x03	4	ok	2956-2961 exact: MAH at bit 5 and MBH at bit 4 are the most-significant bits
+vseq	vseq:register:0x03	5	ok	2962-2967 exact: MAL at bits 3 and 2 with MAH at bit 5 select map A for attribute bit 3 = 1
+vseq	vseq:register:0x03	6	ok	2968-2997 exact: bits 5, 3 and 2 give maps 0 to 7 in the interleaved 8KB locations
+vseq	vseq:register:0x03	7	ok	2998-3003 exact: MBL at bits 1 and 0 with MBH at bit 4 select map B for attribute bit 3 = 0
+vseq	vseq:register:0x03	8	ok	3004-3013 exact: bits 4, 1 and 0 give the same eight locations for map B
+vseq	vseq:register:0x03	101	over	191 is the render line only; "then stores the byte" is 192, not cited (true around: dosbox-x:src/hardware/vga_seq.cpp:192)
+vseq	vseq:register:0x03	agrees dosbox-x 1	agrees-no	192 and 256 latch the byte; the font-table switch at 193-198 and its use by attribute bit 3 at vga_draw.cpp:2387 are not cited, nor case 189 or registration 275-276
+vseq	vseq:register:0x03	agrees dosbox-x 5	ok	196-198 build font2 from bits 5, 3 and 2 and set font_tables[1]
+vseq	vseq:register:0x03	agrees dosbox-x 7	ok	193-195 build font1 from bits 4, 1 and 0 and set font_tables[0]
+vseq	vseq:register:0x03	agrees dosbox-x 4	ok	193-198 take bit 4 into font1 and bit 5 into font2, the most-significant selection bits
+vseq	vseq:register:0x03	agrees dosbox-x 6	ok	196-198 carry the bits 5, 3 and 2 index through font2 to the 8KB table offset
+vseq	vseq:register:0x03	agrees dosbox-x 8	ok	193-195 carry the bits 4, 1 and 0 index through font1 to the 8KB table offset
+vseq	vseq:register:0x04	1	over	3016 gives index 04 and 03C5; the name Memory Mode is the heading 3015, not cited (true around: datasheet:IBM-PS2-Video-Subsystems-42G2193.raw.txt:3015)
+vseq	vseq:register:0x04	2	ok	3026-3031 exact: CH4 at bit 3, the system-read map selection, A1-A0
+vseq	vseq:register:0x04	3	ok	3032-3043 exact: A1 and A0 select maps 0 to 3
+vseq	vseq:register:0x04	4	ok	3044-3049 exact: OE at bit 2, the even and odd maps, sequential access by the Map Mask
+vseq	vseq:register:0x04	5	ok	3050-3053 exact: EM at bit 1 enables 64KB to 256KB and gates the character-map selection
+vseq	vseq:register:0x04	101	ok	219-230 mark the complexity flags, set chained from bit 3 and rebuild the handlers on VGA
+vseq	vseq:register:0x04	agrees dosbox-x 2	agrees-no	218 and 223-224 set the byte and the chained flag; the chain-4 address selection is vga_memory.cpp:404-410 and 2725, not cited
+vseq	vseq:register:0x04	unfollowed dosbox-x 3	ok	226 VGA_SetupHandlers is an engine callee and no cited line shows the map selection
+vseq	vseq:register:0x04	unfollowed dosbox-x 4	ok	220 VGA_ComplexityCheck_ODDEVEN is engine and the odd/even addressing lives in the handlers it selects
+vseq	vseq:register:0x04	agrees dosbox-x 5	agrees-no	218 only stores; the 64-256KB effect is vga_memory.cpp:288 and no cited line ties EM to the character-map selection
+vseq	vseq:register:0x04	agrees dosbox-x 1	agrees-no	259 is the read only; the write 218, the case label 258 and the registration 275-276 are not cited

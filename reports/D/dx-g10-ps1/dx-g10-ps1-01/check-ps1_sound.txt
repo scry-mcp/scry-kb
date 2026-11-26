@@ -1,0 +1,8 @@
+ps1:register:0x200: rows 6, quotes 10, items 20, open 0, owed elsewhere 0, faults 0
+ps1:register:0x202: rows 24, quotes 40, items 49, open 0, owed elsewhere 0, faults 0
+ps1:register:0x203: rows 7, quotes 11, items 26, open 0, owed elsewhere 0, faults 0
+ps1:register:0x204: rows 5, quotes 5, items 18, open 0, owed elsewhere 0, faults 0
+ps1:register:0x205: rows 4, quotes 5, items 18, open 0, owed elsewhere 2, faults 0
+ps1:register:0x206: rows 3, quotes 3, items 11, open 0, owed elsewhere 0, faults 0
+official: official lines 89, owned by an entry 89, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 6, items 142, open 0, faults 0

@@ -1,0 +1,3 @@
+ym3526 rc=0 TOTAL entries 13, items 254, open 0, faults 0
+ym3526-device rc=0 TOTAL entries 1, items 104, open 0, faults 0
+final-check rc=0

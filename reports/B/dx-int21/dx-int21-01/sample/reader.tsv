@@ -1,0 +1,405 @@
+int21	ibm-pc:call:0x21/0x00	1	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	2	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	3	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	4	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	5	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	6	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	7	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	8	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x00	9	ok	dos.cpp 1163 case 0x00
+int21	ibm-pc:call:0x21/0x00	10	ok	dos.cpp 1176-1191 pops CS when sp>0xFFFA; DOS7+LFN stack test terminates dos.psp()
+int21	ibm-pc:call:0x21/0x00	11	ok	dos.cpp 1195 DOS_BreakINT23InProgress throw int(9000); region silent
+int21	ibm-pc:call:0x21/0x00	12	ok	dos.cpp 1196-1198; region silent
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 4	ok	DOS_Terminate owed to 0x21/0x4C; lines show only the call
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 5	ok	DOS_Terminate owed to 0x21/0x4C; lines show only the call
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 6	ok	DOS_Terminate owed to 0x21/0x4C; lines show only the call
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 7	ok	DOS_Terminate owed to 0x21/0x4C; lines show only the call
+int21	ibm-pc:call:0x21/0x00	unfollowed dosbox-x 8	ok	DOS_Terminate owed to 0x21/0x4C; lines show only the call
+int21	ibm-pc:call:0x21/0x01	1	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	2	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	3	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	4	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	5	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	6	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	7	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	8	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x01	9	ok	dos.cpp 1200 case 0x01
+int21	ibm-pc:call:0x21/0x01	10	ok	dos.cpp 1204 DOS_ReadFile(STDIN) with no version test
+int21	ibm-pc:call:0x21/0x01	11	vs	extra whose subject (echo) official line 2486 speaks of; dos.echo drives console echo (true around: src/dos/dev_con.h:837,1034)
+int21	ibm-pc:call:0x21/0x01	agrees dosbox-x 2	ok	dos.cpp 1209 reg_al=c
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 3	ok	cited lines hold only conditions and calls to DOS_ReadFile/DOS_WriteFile/DOS_Break* owed elsewhere
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 4	ok	cited lines hold only conditions and calls to DOS_ReadFile/DOS_WriteFile/DOS_Break* owed elsewhere
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 5	ok	cited lines hold only conditions and calls to DOS_ReadFile/DOS_WriteFile/DOS_Break* owed elsewhere
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 8	ok	cited lines hold only conditions and calls to DOS_ReadFile/DOS_WriteFile/DOS_Break* owed elsewhere
+int21	ibm-pc:call:0x21/0x01	unfollowed dosbox-x 6	ok	cited lines hold only conditions and calls to DOS_ReadFile/DOS_WriteFile/DOS_Break* owed elsewhere
+int21	ibm-pc:call:0x21/0x02	1	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	2	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	3	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	4	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	5	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	6	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	7	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	8	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x02	9	ok	dos.cpp 1214 case 0x02
+int21	ibm-pc:call:0x21/0x02	10	ok	dos.cpp 1217 DOS_WriteFile(STDOUT) with no version test
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 2	ok	dos.cpp 1216 c=reg_dl input for in DL row
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 3	ok	dos.cpp 1219 reg_al = last char written
+int21	ibm-pc:call:0x21/0x02	agrees dosbox-x 4	ok	dos.cpp 1219 (c==9)?0x20:c
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 5	ok	cited line is the preamble break test or DOS_WriteFile owed to 0x40
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 7	ok	cited line is the preamble break test or DOS_WriteFile owed to 0x40
+int21	ibm-pc:call:0x21/0x02	unfollowed dosbox-x 8	ok	cited line is the preamble break test or DOS_WriteFile owed to 0x40
+int21	ibm-pc:call:0x21/0x03	1	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x03	2	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x03	3	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x03	4	ok	INTERRUP.F line says it
+int21	ibm-pc:call:0x21/0x03	5	ok	dos.cpp 1222 case 0x03
+int21	ibm-pc:call:0x21/0x03	6	ok	dos.cpp 1224-1230 read only if port!=0 && serialports[0], no else
+int21	ibm-pc:call:0x21/0x03	7	ok	dos.cpp 1224,1227-1228; region speaks of no modem-control write
+int21	ibm-pc:call:0x21/0x03	unfollowed dosbox-x 3	ok	line 1155 is the preamble break test owed to 0x21
+int21	ibm-pc:call:0x21/0x03	unfollowed dosbox-x 4	unfollowed-no	dos.cpp 1229 serialports[0]->Getchar shows by itself STDAUX is the first serial port (row 6 already says so)
+int21	ibm-pc:call:0x21/0x04	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x04	7	ok	dos.cpp 1233 case 0x04
+int21	ibm-pc:call:0x21/0x04	8	ok	dos.cpp 1235-1242 write only if port!=0 && serialports[0], no else
+int21	ibm-pc:call:0x21/0x04	9	ok	dos.cpp 1237-1241; region speaks of no modem-control write
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 3	ok	line 1155 preamble break test owed to 0x21
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 5	ok	waiting would be inside Putchar (engine), not shown
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 4	unfollowed-no	dos.cpp 1239 serialports[0]->Putchar shows by itself STDAUX is the first serial port
+int21	ibm-pc:call:0x21/0x04	unfollowed dosbox-x 6	unfollowed-no	dos.cpp 1233-1244 case body stores no guest register; Putchar gets reg_dl by value: an agrees nothing
+int21	ibm-pc:call:0x21/0x05	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x05	7	ok	dos.cpp 1245 case 0x05
+int21	ibm-pc:call:0x21/0x05	8	ok	dos.cpp 1247-1253 first non-NULL of three parallelPortObjects, no STDPRN handle
+int21	ibm-pc:call:0x21/0x05	agrees dosbox-x 2	ok	dos.cpp 1250 Putchar(reg_dl) input for in DL row
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 3	ok	line 1155 preamble break test owed to 0x21
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 5	ok	waiting would be inside Putchar (engine), not shown
+int21	ibm-pc:call:0x21/0x05	unfollowed dosbox-x 6	unfollowed-no	dos.cpp 1245-1255 case body stores no guest register; Putchar gets reg_dl by value: an agrees nothing
+int21	ibm-pc:call:0x21/0x06	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	9	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	10	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	11	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	12	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	13	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	14	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	15	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x06	16	ok	dos.cpp 1256-1258
+int21	ibm-pc:call:0x21/0x06	17	ok	dos.cpp 1279 DOS_WriteFile(STDOUT) no version test
+int21	ibm-pc:call:0x21/0x06	18	ok	dos.cpp 1278,1280; region silent on the flag
+int21	ibm-pc:call:0x21/0x06	19	ok	dos.cpp 1270 DOS_ReadFile(STDIN) no version test
+int21	ibm-pc:call:0x21/0x06	20	ok	dos.cpp 1262, 631-633 reg_ip+=2; region silent
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 4	ok	dos.cpp 1145-1153 empty branch for AH 06/07, break test in else
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 12	ok	dos.cpp 1145-1153 same empty branch
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 2	ok	dos.cpp 1277 c=reg_dl input
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 3	ok	dos.cpp 1281 reg_al=c
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 8	ok	dos.cpp 1264-1266 reg_al=0, SZF(true) when no char
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 9	ok	dos.cpp 1264-1266 reg_al=0, SZF(true) when no char
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 10	ok	dos.cpp 1270-1272 reg_al=c, SZF(false)
+int21	ibm-pc:call:0x21/0x06	agrees dosbox-x 11	ok	dos.cpp 1270-1272 reg_al=c, SZF(false)
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 6	ok	only DOS_ReadFile/DOS_WriteFile calls owed elsewhere
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 13	ok	only DOS_ReadFile/DOS_WriteFile calls owed elsewhere
+int21	ibm-pc:call:0x21/0x06	unfollowed dosbox-x 15	ok	only DOS_ReadFile/DOS_WriteFile calls owed elsewhere
+int21	ibm-pc:call:0x21/0x07	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x07	7	ok	dos.cpp 1286 case 0x07
+int21	ibm-pc:call:0x21/0x07	8	ok	dos.cpp 1289 DOS_ReadFile(STDIN) no version test
+int21	ibm-pc:call:0x21/0x07	agrees dosbox-x 3	ok	dos.cpp 1145-1153 empty branch for AH 06/07
+int21	ibm-pc:call:0x21/0x07	agrees dosbox-x 2	ok	dos.cpp 1290 reg_al=c
+int21	ibm-pc:call:0x21/0x07	unfollowed dosbox-x 5	ok	only DOS_ReadFile owed to 0x3F
+int21	ibm-pc:call:0x21/0x07	unfollowed dosbox-x 6	ok	only DOS_ReadFile owed to 0x3F
+int21	ibm-pc:call:0x21/0x08	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x08	7	ok	dos.cpp 1293 case 0x08
+int21	ibm-pc:call:0x21/0x08	8	ok	dos.cpp 1302-1307 continue past ^C when DOS_IsSTDINRegularFile
+int21	ibm-pc:call:0x21/0x08	9	ok	dos.cpp 1298 DOS_ReadFile(STDIN) no version test
+int21	ibm-pc:call:0x21/0x08	10	ok	dos.cpp 1298-1301,1310; region silent on EOF
+int21	ibm-pc:call:0x21/0x08	agrees dosbox-x 2	ok	dos.cpp 1310 reg_al=c
+int21	ibm-pc:call:0x21/0x08	unfollowed dosbox-x 5	ok	only DOS_ReadFile owed to 0x3F
+int21	ibm-pc:call:0x21/0x08	unfollowed dosbox-x 6	ok	only DOS_ReadFile owed to 0x3F
+int21	ibm-pc:call:0x21/0x09	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x09	8	ok	dos.cpp 1313 case 0x09
+int21	ibm-pc:call:0x21/0x09	9	wrong	dos.cpp 1324 reqwin also matches "This program requires Microsoft Windows." and "This program must be run under Win32", not only the DOS-mode message
+int21	ibm-pc:call:0x21/0x09	10	ok	dos.cpp 1327 DOS_WriteFile(STDOUT) no version test
+int21	ibm-pc:call:0x21/0x09	agrees dosbox-x 4	ok	dos.cpp 1326-1328 loop ends on $ then reg_al=c
+int21	ibm-pc:call:0x21/0x09	agrees dosbox-x 2	ok	dos.cpp 1316 buf=DS:DX, 1326 reads to $
+int21	ibm-pc:call:0x21/0x09	unfollowed dosbox-x 5	ok	line 1155 preamble break test owed to 0x21
+int21	ibm-pc:call:0x21/0x09	unfollowed dosbox-x 7	ok	only DOS_WriteFile owed to 0x40
+int21	ibm-pc:call:0x21/0x0A	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	9	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	10	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0A	11	ok	dos.cpp 1331 case 0x0a
+int21	ibm-pc:call:0x21/0x0A	12	ok	dos.cpp 1336 read=0, 1421 read++, 1423 mem_writeb(data+1,read)
+int21	ibm-pc:call:0x21/0x0A	13	ok	dos.cpp 1342-1343 E_Exit on n==0; region silent on EOF
+int21	ibm-pc:call:0x21/0x0A	14	ok	dos.cpp 1344-1345; region silent on LF
+int21	ibm-pc:call:0x21/0x0A	15	ok	dos.cpp 1346-1368 isKanji1/CheckHat flags; region silent on backspace
+int21	ibm-pc:call:0x21/0x0A	16	ok	dos.cpp 1370-1393
+int21	ibm-pc:call:0x21/0x0A	17	ok	dos.cpp 1399-1406
+int21	ibm-pc:call:0x21/0x0A	18	ok	dos.cpp 1407-1416 bell and cursor restore; region silent on the bell
+int21	ibm-pc:call:0x21/0x0A	19	ok	dos.cpp 1417; region silent on echo
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 3	ok	dos.cpp 1418 mem_writeb into buffer
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 10	agrees-no	part only: 1418 stores at +2 but the CR being included needs 1419-1420 (store before the c==13 break), not cited
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 9	ok	dos.cpp 1419-1423 break on CR before read++, then store
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 7	ok	dos.cpp 1335-1338 free=byte 0, 1407 refuse when full
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 6	ok	dos.cpp 1337 early break before any read
+int21	ibm-pc:call:0x21/0x0A	agrees dosbox-x 2	ok	dos.cpp 1334 data=DS:DX
+int21	ibm-pc:call:0x21/0x0A	unfollowed dosbox-x 4	ok	only DOS_Break*/DOS_ReadFile calls owed elsewhere
+int21	ibm-pc:call:0x21/0x0A	unfollowed dosbox-x 5	ok	only DOS_Break*/DOS_ReadFile calls owed elsewhere
+int21	ibm-pc:call:0x21/0x0B	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0B	8	ok	dos.cpp 1426-1427, dos_ioctl.cpp 810
+int21	ibm-pc:call:0x21/0x0B	9	ok	dos_ioctl.cpp 811 RealHandle(STDIN), no version test
+int21	ibm-pc:call:0x21/0x0B	10	ok	dos.cpp 1426-1432 whole case, no interim flag test
+int21	ibm-pc:call:0x21/0x0B	11	ok	dos_ioctl.cpp 810-815 whole body, no interim flag test
+int21	ibm-pc:call:0x21/0x0B	12	ok	dos.cpp 1431, 631-633; region silent
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 2	ok	dos.cpp 1427 reg_al=0 on false
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 3	ok	dos.cpp 1428 reg_al=0xFF on true
+int21	ibm-pc:call:0x21/0x0B	agrees dosbox-x 6	ok	dos_ioctl.cpp 811-814 status through the STDIN handle mapping
+int21	ibm-pc:call:0x21/0x0B	unfollowed dosbox-x 4	ok	line 1155 preamble break test owed to 0x21
+int21	ibm-pc:call:0x21/0x0C	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C	7	ok	dos.cpp 1433 case 0x0c
+int21	ibm-pc:call:0x21/0x0C	8	ok	dos.cpp 1436-1442 flush loop only under IsName("CON")
+int21	ibm-pc:call:0x21/0x0C	9	ok	dos.cpp 1456-1458 reg_al=0; the more of the row-5 agrees, region gives no return for it
+int21	ibm-pc:call:0x21/0x0C	10	vs	extra whose subject (registers on return) official line 2640 "Return: as appropriate for the specified input function" speaks of; restoring AH (1450,1453) changes the AH returned
+int21	ibm-pc:call:0x21/0x0C	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al dispatches on AL
+int21	ibm-pc:call:0x21/0x0C	agrees dosbox-x 5	ok	dos.cpp 1456-1459 default: no input call
+int21	ibm-pc:call:0x21/0x0C	unfollowed dosbox-x 4	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0C/0x01	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x01	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x01	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x01	4	ok	dos.cpp 1433, 1443-1444
+int21	ibm-pc:call:0x21/0x0C/0x01	5	vs	extra whose subject (registers on return) official line 2640 speaks of; AH restored at 1453
+int21	ibm-pc:call:0x21/0x0C/0x01	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al
+int21	ibm-pc:call:0x21/0x0C/0x01	unfollowed dosbox-x 3	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0C/0x06	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x06	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x06	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x06	4	ok	dos.cpp 1433, 1443-144x case 0x06
+int21	ibm-pc:call:0x21/0x0C/0x06	5	vs	extra whose subject (registers on return) official line 2640 speaks of; AH restored at 1453
+int21	ibm-pc:call:0x21/0x0C/0x06	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al
+int21	ibm-pc:call:0x21/0x0C/0x06	unfollowed dosbox-x 3	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0C/0x07	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x07	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x07	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x07	4	ok	dos.cpp 1433, 1443-144x case 0x07
+int21	ibm-pc:call:0x21/0x0C/0x07	5	vs	extra whose subject (registers on return) official line 2640 speaks of; AH restored at 1453
+int21	ibm-pc:call:0x21/0x0C/0x07	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al
+int21	ibm-pc:call:0x21/0x0C/0x07	unfollowed dosbox-x 3	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0C/0x08	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x08	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x08	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x08	4	ok	dos.cpp 1433, 1443-144x case 0x08
+int21	ibm-pc:call:0x21/0x0C/0x08	5	vs	extra whose subject (registers on return) official line 2640 speaks of; AH restored at 1453
+int21	ibm-pc:call:0x21/0x0C/0x08	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al
+int21	ibm-pc:call:0x21/0x0C/0x08	unfollowed dosbox-x 3	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0C/0x0A	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x0A	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x0A	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0C/0x0A	4	ok	dos.cpp 1433, 1443-144x case 0x0A
+int21	ibm-pc:call:0x21/0x0C/0x0A	5	vs	extra whose subject (registers on return) official line 2640 speaks of; AH restored at 1453
+int21	ibm-pc:call:0x21/0x0C/0x0A	agrees dosbox-x 2	ok	dos.cpp 1451 reg_ah=reg_al
+int21	ibm-pc:call:0x21/0x0C/0x0A	unfollowed dosbox-x 3	ok	DOS_21Handler re-entry owed to 0x21
+int21	ibm-pc:call:0x21/0x0D	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0D	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0D	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0D	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0D	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0D	6	ok	dos.cpp 1465 case 0x0d
+int21	ibm-pc:call:0x21/0x0D	7	ok	dos.cpp 1465-1467 empty case, no flag store
+int21	ibm-pc:call:0x21/0x0D	8	ok	dos.cpp 1465-1467 empty case
+int21	ibm-pc:call:0x21/0x0D	agrees dosbox-x 3	ok	dos.cpp 1465-1467 whole empty case
+int21	ibm-pc:call:0x21/0x0D	agrees dosbox-x 5	ok	dos.cpp 1465-1467 whole empty case
+int21	ibm-pc:call:0x21/0x0E	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0E	8	ok	dos.cpp 1468-1469, dos_files.cpp 370-373
+int21	ibm-pc:call:0x21/0x0E	9	ok	dos.cpp 1471-1473
+int21	ibm-pc:call:0x21/0x0E	10	ok	dos.cpp 1468-1475 whole case, no single-floppy test
+int21	ibm-pc:call:0x21/0x0E	11	ok	dos.cpp 1472 loop bound DOS_DRIVES, no version test
+int21	ibm-pc:call:0x21/0x0E	12	ok	dos_files.cpp 371; region silent
+int21	ibm-pc:call:0x21/0x0E	13	ok	dos_files.cpp 373 condition, no else; region silent on an invalid drive
+int21	ibm-pc:call:0x21/0x0E	agrees dosbox-x 2	ok	dos_files.cpp 373 dos.current_drive=drive from reg_dl
+int21	ibm-pc:call:0x21/0x0E	agrees dosbox-x 3	ok	dos.cpp 1473 reg_al=drive
+int21	ibm-pc:call:0x21/0x0F	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x0F	9	ok	dos.cpp 1476-1477, dos_files.cpp 2162
+int21	ibm-pc:call:0x21/0x0F	10	ok	dos_files.cpp 2168-2182; region silent on wildcards
+int21	ibm-pc:call:0x21/0x0F	11	ok	dos_files.cpp 2193-2199; region silent on sharing
+int21	ibm-pc:call:0x21/0x0F	12	ok	dos_files.cpp 2171, 2188, 2202 SetSeqData(0xff,0)
+int21	ibm-pc:call:0x21/0x0F	13	ok	dos.cpp 1476-1483 whole case, no reg_dx store
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 2	ok	dos.cpp 1477 SegValue(ds),reg_dx input
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 3	ok	dos.cpp 1478 reg_al=0 on true, dos_files.cpp 2205-2206
+int21	ibm-pc:call:0x21/0x0F	agrees dosbox-x 4	ok	dos_files.cpp 2201-2203 false on open failure, dos.cpp 1480 reg_al=0xff
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 5	unfollowed-no	dos_files.cpp 2201 itself passes OPEN_READWRITE: the read/write mode is shown, at every reported version
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 7	ok	FAT32 handling would be inside DOS_OpenFile owed to 0x3D
+int21	ibm-pc:call:0x21/0x0F	unfollowed dosbox-x 6	ok	fcb.GetName engine, shows nothing of the FCB fields
+int21	ibm-pc:call:0x21/0x10	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x10	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x10	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x10	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x10	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x10	6	ok	dos.cpp 1484-1485, dos_files.cpp 2209
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 2	ok	dos.cpp 1485 SegValue(ds),reg_dx input
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 3	ok	dos.cpp 1486 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x10	agrees dosbox-x 4	agrees-no	part only: FFh for a bad FCB or handle, but dos_files.cpp 2217 ignores DOS_CloseFile result and 2218 returns true, so a failed close gives AL=0
+int21	ibm-pc:call:0x21/0x10	unfollowed dosbox-x 5	ok	DOS_CloseFile owed to 0x3E
+int21	ibm-pc:call:0x21/0x11	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	9	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	10	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	11	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	12	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x11	13	ok	dos.cpp 1492-1493, dos_files.cpp 2221
+int21	ibm-pc:call:0x21/0x11	15	ok	dos_files.cpp 2223, 2228; region speaks of the result DTA, not of a scratch DTA
+int21	ibm-pc:call:0x21/0x11	agrees dosbox-x 3	ok	dos.cpp 1493 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x11	agrees dosbox-x 5	agrees-no	part only: FFh when DOS_FindFirst fails; DOS_FCBFindFirst 2221-2231 holds no bad-FCB test (no fcb.Valid as in 2211)
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 2	ok	fcb.GetName/SaveFindResult engine calls only
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 4	ok	fcb.GetName/SaveFindResult engine calls only
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 6	ok	fcb.GetName/SaveFindResult engine calls only
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 7	ok	fcb.GetName/SaveFindResult engine calls only
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 11	ok	fcb.GetName/SaveFindResult engine calls only
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 8	ok	DOS_FindFirst owed to 0x4E
+int21	ibm-pc:call:0x21/0x11	unfollowed dosbox-x 9	ok	DOS_FindFirst owed to 0x4E
+int21	ibm-pc:call:0x21/0x12	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x12	7	ok	dos.cpp 1497-1498, dos_files.cpp 2233
+int21	ibm-pc:call:0x21/0x12	8	ok	dos_files.cpp 2235, 2237; region silent on a scratch DTA
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 3	ok	dos.cpp 1498 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 2	ok	dos.cpp 1498 SegValue(ds),reg_dx input
+int21	ibm-pc:call:0x21/0x12	agrees dosbox-x 5	ok	dos.cpp 1499 reg_al=0xFF when DOS_FindNext fails
+int21	ibm-pc:call:0x21/0x12	unfollowed dosbox-x 4	ok	SaveFindResult engine
+int21	ibm-pc:call:0x21/0x12	unfollowed dosbox-x 6	ok	DOS_FindNext engine
+int21	ibm-pc:call:0x21/0x13	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	9	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	10	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x13	11	ok	dos.cpp 1502-1503
+int21	ibm-pc:call:0x21/0x13	agrees dosbox-x 3	ok	dos.cpp 1503 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x13	agrees dosbox-x 4	ok	dos.cpp 1504 reg_al=0xFF on false
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 2	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 5	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 6	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 7	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 8	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x13	unfollowed dosbox-x 10	ok	DOS_FCBDeleteFile engine; template and wildcard handling not shown
+int21	ibm-pc:call:0x21/0x16	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x16	8	ok	dos.cpp 1515-1516, dos_files.cpp 2144
+int21	ibm-pc:call:0x21/0x16	9	ok	dos_files.cpp 2147-2157
+int21	ibm-pc:call:0x21/0x16	10	ok	dos_files.cpp 2158; region silent on the FCB handle
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 3	ok	dos.cpp 1516 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 2	agrees-no	part only: 1516 hands DS:DX on, but nothing cited (nor 2144-2160) refuses a wildcard name; that half rests in DOS_CreateFile owed to 0x3C
+int21	ibm-pc:call:0x21/0x16	agrees dosbox-x 4	ok	dos.cpp 1517 reg_al=0xFF when create fails
+int21	ibm-pc:call:0x21/0x16	unfollowed dosbox-x 5	ok	DOS_CreateFile owed to 0x3C
+int21	ibm-pc:call:0x21/0x16	unfollowed dosbox-x 7	ok	DOS_CreateFile owed to 0x3C
+int21	ibm-pc:call:0x21/0x17	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x17	8	ok	dos.cpp 1520-1521
+int21	ibm-pc:call:0x21/0x17	agrees dosbox-x 5	ok	dos.cpp 1521 reg_al=0 on true
+int21	ibm-pc:call:0x21/0x17	agrees dosbox-x 6	ok	dos.cpp 1522 reg_al=0xFF on false
+int21	ibm-pc:call:0x21/0x17	agrees dosbox-x 2	ok	dos.cpp 1521 SegValue(ds),reg_dx input
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 3	ok	DOS_FCBRenameFile engine
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 4	ok	DOS_FCBRenameFile engine
+int21	ibm-pc:call:0x21/0x17	unfollowed dosbox-x 7	ok	DOS_FCBRenameFile engine
+int21	ibm-pc:call:0x21/0x14	1	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	2	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	3	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	4	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	5	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	6	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	7	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	8	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	9	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	10	ok	INTERRUP.F line(s) say it
+int21	ibm-pc:call:0x21/0x14	11	ok	dos.cpp 1507-1508, dos_files.cpp 2242
+int21	ibm-pc:call:0x21/0x14	12	ok	dos_files.cpp 2265 one linear MEM_BlockWrite at Real2Phys(dta)+recno*rec_size
+int21	ibm-pc:call:0x21/0x14	13	ok	dos_files.cpp 2247, 2257, 2259-2260 all return FCB_READ_NODATA
+int21	ibm-pc:call:0x21/0x14	14	ok	dos_files.cpp 2246-2250; region silent on reopening
+int21	ibm-pc:call:0x21/0x14	15	ok	dos_files.cpp 2251-2254; region silent on a zero record size
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 2	ok	dos.cpp 1508 SegValue(ds),reg_dx input
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 3	agrees-no	part only: 2268 returns FCB_SUCCESS but its value 0 is at dos_files.cpp:48 "#define FCB_SUCCESS 0", not cited
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 7	ok	dos_files.cpp 2265 MEM_BlockWrite into the DTA
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 9	ok	dos_files.cpp 2266-2267 record/block advanced and stored
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 10	ok	dos_files.cpp 2261-2264 zero pad
+int21	ibm-pc:call:0x21/0x14	agrees dosbox-x 6	agrees-no	part only: 2269 returns FCB_READ_PARTIAL whose value 3 is at dos_files.cpp:50 "#define FCB_READ_PARTIAL 3", not cited
+int21	ibm-pc:call:0x21/0x14	unfollowed dosbox-x 8	ok	DOS_SeekFile/DOS_ReadFile owed to 0x42/0x3F

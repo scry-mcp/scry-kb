@@ -1,0 +1,16 @@
+ym3812:register:0x01: rows 2, quotes 2, items 71, open 0, owed elsewhere 1, faults 0
+ym3812:register:0x02: rows 7, quotes 7, items 104, open 0, owed elsewhere 7, faults 0
+ym3812:register:0x03: rows 3, quotes 4, items 37, open 0, owed elsewhere 2, faults 0
+ym3812:register:0x04: rows 10, quotes 11, items 115, open 0, owed elsewhere 5, faults 0
+ym3812:register:0x08: rows 7, quotes 9, items 84, open 0, owed elsewhere 1, faults 0
+ym3812:register:0x20..0x35: rows 10, quotes 10, items 126, open 0, owed elsewhere 3, faults 0
+ym3812:register:0x40..0x55: rows 4, quotes 4, items 86, open 0, owed elsewhere 2, faults 0
+ym3812:register:0x60..0x75: rows 3, quotes 3, items 80, open 0, owed elsewhere 3, faults 0
+ym3812:register:0x80..0x95: rows 4, quotes 6, items 90, open 0, owed elsewhere 2, faults 0
+ym3812:register:0xA0..0xA8: rows 3, quotes 3, items 82, open 0, owed elsewhere 2, faults 0
+ym3812:register:0xB0..0xB8: rows 5, quotes 6, items 157, open 0, owed elsewhere 4, faults 0
+ym3812:register:0xBD: rows 8, quotes 8, items 165, open 0, owed elsewhere 4, faults 0
+ym3812:register:0xC0..0xC8: rows 3, quotes 3, items 87, open 0, owed elsewhere 2, faults 0
+ym3812:register:0xE0..0xF5: rows 3, quotes 3, items 81, open 0, owed elsewhere 1, faults 0
+official: official lines 186, owned by an entry 186, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 14, items 1365, open 0, faults 0

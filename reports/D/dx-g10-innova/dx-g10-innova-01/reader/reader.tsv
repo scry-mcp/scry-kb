@@ -1,0 +1,92 @@
+innova	innova:register:0x00..0x01	1	ok	283-285: the two registers form a 16-bit number linearly controlling the frequency of Oscillator 1.
+innova	innova:register:0x00..0x01	2	ok	283-285+288: heading names Freq Lo/Freq Hi and Fn is the 16-bit number in the Frequency registers.
+innova	innova:register:0x00..0x01	3	ok	innova.cpp:42-45 does exactly this; no official line speaks of a mixer channel.
+innova	innova:register:0x00..0x01	4	ok	innova.cpp:53-54 subtracts basePort and returns sid->read(sidPort); nothing official about a read handler.
+innova	innova:register:0x00..0x01	agrees dosbox-x 2	ok	sid.cpp:174-179 reach writeFREQ_LO/HI; wave.cpp:73,78 write the low and high byte of freq.
+innova	innova:register:0x02..0x03	1	ok	299-302: 12-bit number controlling Pulse Width (duty cycle) on Oscillator 1.
+innova	innova:register:0x02..0x03	2	ok	300-301: bits 4-7 of PW HI are not used, so 12 bits are carried.
+innova	innova:register:0x02..0x03	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x02..0x03	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x02..0x03	agrees dosbox-x 2	ok	wave.cpp:83 masks pw_lo to 0x0ff, 88 masks pw_hi<<8 to 0xf00, so bits 4-7 of the high register are dropped.
+innova	innova:register:0x04	1	ok	314-316: eight control bits selecting options on Oscillator 1.
+innova	innova:register:0x04	2	ok	360-388: bits 4,5,6,7 each select triangle, sawtooth, pulse, noise.
+innova	innova:register:0x04	3	ok	317-322: GATE set starts the attack cycle and reset begins release; the sentence names attack and decay and claims no more.
+innova	innova:register:0x04	4	ok	328-338 as worded, attributed to the document.
+innova	innova:register:0x04	5	ok	339-350 as worded, attributed to the document.
+innova	innova:register:0x04	6	over	351-359 say reset and lock at zero and reset the noise; "accumulator" and "shift register" appear nowhere in MOS6581.raw.txt (grep rc=1); they come from wave.cpp:107-110.
+innova	innova:register:0x04	7	ok	389-390 and 394-398: a waveform must be selected and several together must be used with care.
+innova	innova:register:0x04	8	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x04	9	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x04	agrees dosbox-x 2	ok	wave.cpp:93 stores (control>>4)&0x0f as the waveform selection.
+innova	innova:register:0x04	agrees dosbox-x 3	ok	envelope.cpp:182 takes bit 0 and 188-199 starts ATTACK when it rises and RELEASE when it falls, reached via voice.cpp:122.
+innova	innova:register:0x04	agrees dosbox-x 4	ok	wave.cpp:95 sync = control & 0x02.
+innova	innova:register:0x04	agrees dosbox-x 5	ok	wave.cpp:94 ring_mod = control & 0x04.
+innova	innova:register:0x04	agrees dosbox-x 6	agrees-no	clears on test_next and assigns test=test_next (107-118,121) but no cited line shows test_next is bit 3; the mask is wave.cpp:97, "reg8 test_next = control & 0x08;".
+innova	innova:register:0x05	1	ok	403-414: bits 4-7 select 1 of 16 attack rates and bits 0-3 1 of 16 decay rates.
+innova	innova:register:0x05	2	ok	403-410: high nibble attack, low nibble decay.
+innova	innova:register:0x05	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x05	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x05	agrees dosbox-x 2	ok	envelope.cpp:206-207 store the high nibble as attack and the low as decay.
+innova	innova:register:0x06	1	ok	443-445 and 454-455: high nibble 1 of 16 sustain levels, low nibble 1 of 16 release rates.
+innova	innova:register:0x06	2	ok	443-445 and 454-456: the two nibbles carry sustain level and release rate.
+innova	innova:register:0x06	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x06	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x06	agrees dosbox-x 2	ok	envelope.cpp:218-219 store the high nibble as sustain and the low as release.
+innova	innova:register:0x07..0x0D	1	over	474-475 stop at "with these exceptions:" and the sentence names them; the names are at 476-480 (true around: datasheet:MOS6581.raw.txt:476-480).
+innova	innova:register:0x07..0x0D	2	ok	209-210: register 7 is Freq LO and 8 Freq Hi; 474-475 puts them on voice 2.
+innova	innova:register:0x07..0x0D	3	ok	211-212: register 9 is PW LO and 10 PW HI.
+innova	innova:register:0x07..0x0D	4	ok	213-214 names 0B Control Reg; 476-480 route SYNC to Oscillator 1 and RING MOD to 2 and 1.
+innova	innova:register:0x07..0x0D	5	ok	215: 0C is Attack/Decay.
+innova	innova:register:0x07..0x0D	6	ok	216: 0D is Sustain/Release.
+innova	innova:register:0x07..0x0D	7	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x07..0x0D	8	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x07..0x0D	agrees dosbox-x 2	ok	sid.cpp:195-200 dispatch 07 and 08 to writeFREQ_LO/HI; wave.cpp:73,78 write the halves.
+innova	innova:register:0x07..0x0D	agrees dosbox-x 3	ok	sid.cpp:201-206 dispatch 09 and 0A to writePW_LO/HI; wave.cpp:83,88 write the halves.
+innova	innova:register:0x07..0x0D	agrees dosbox-x 4	ok	sid.cpp:207-209 reach writeCONTROL_REG; wave.cpp:93-97 store the waveform, ring and sync bits and the test bit; envelope 188-201 handle the gate.
+innova	innova:register:0x07..0x0D	agrees dosbox-x 5	ok	sid.cpp:210-212 reach writeATTACK_DECAY; envelope.cpp:206-207 split the nibbles.
+innova	innova:register:0x07..0x0D	agrees dosbox-x 6	ok	sid.cpp:213-215 reach writeSUSTAIN_RELEASE; envelope.cpp:218-219 split the nibbles.
+innova	innova:register:0x0E..0x14	1	over	481-483 stop at "with these exceptions:" and the sentence names them; the names are at 484-488 (true around: datasheet:MOS6581.raw.txt:484-488).
+innova	innova:register:0x0E..0x14	2	ok	481-483: the range is functionally identical to registers 00-06, so 0E and 0F are its counterparts of 00 and 01.
+innova	innova:register:0x0E..0x14	3	ok	481-483: identity with 00-06 makes 10 and 11 the counterparts of 02 and 03.
+innova	innova:register:0x0E..0x14	4	ok	484-488 route SYNC to Oscillator 2 and RING MOD to 3 and 2; 12h as control register follows from 481-483.
+innova	innova:register:0x0E..0x14	5	ok	481-483: identity makes 13 the counterpart of 05.
+innova	innova:register:0x0E..0x14	6	ok	481-483: identity makes 14 the counterpart of 06.
+innova	innova:register:0x0E..0x14	7	ok	489-496: typical operation selects frequency, waveform effects and envelope rates, gates the voice, and voices can go in unison.
+innova	innova:register:0x0E..0x14	8	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x0E..0x14	9	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x0E..0x14	agrees dosbox-x 2	ok	sid.cpp:216-221 dispatch 0E and 0F to writeFREQ_LO/HI on voice[2]; wave.cpp:73,78 write the halves.
+innova	innova:register:0x0E..0x14	agrees dosbox-x 3	ok	sid.cpp:222-227 dispatch 10 and 11 to writePW_LO/HI; wave.cpp:83,88 write the halves.
+innova	innova:register:0x0E..0x14	agrees dosbox-x 4	ok	sid.cpp:228-230 reach writeCONTROL_REG; wave.cpp:93-97 store the bits; envelope 188-201 handle the gate.
+innova	innova:register:0x0E..0x14	agrees dosbox-x 5	ok	sid.cpp:231-233 reach writeATTACK_DECAY; envelope.cpp:206-207 split the nibbles.
+innova	innova:register:0x0E..0x14	agrees dosbox-x 6	ok	sid.cpp:234-236 reach writeSUSTAIN_RELEASE; envelope.cpp:218-219 split the nibbles.
+innova	innova:register:0x15..0x16	1	ok	500-503: the two registers form an 11-bit number linearly controlling the cutoff frequency of the filter.
+innova	innova:register:0x15..0x16	2	ok	501-502: bits 3-7 of FC LO are not used, so 11 bits are carried.
+innova	innova:register:0x15..0x16	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x15..0x16	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x15..0x16	agrees dosbox-x 2	ok	sid.cpp:237-242 reach writeFC_LO/HI; filter.cpp:223 masks fc_lo to 0x007 and 229 masks fc_hi<<3 to 0x7f8.
+innova	innova:register:0x17	1	ok	510-530: bits 4-7 resonance, bits 0-3 route voice 1, 2, 3 and the external input.
+innova	innova:register:0x17	2	ok	511-518: high nibble resonance, low nibble routing.
+innova	innova:register:0x17	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x17	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x17	agrees dosbox-x 2	ok	sid.cpp:243-245 reach writeRES_FILT; filter.cpp:235,238 split the nibbles into res and filt.
+innova	innova:register:0x18	1	ok	531-533 and 573-574: bits 4-7 filter mode and output options, bits 0-3 volume.
+innova	innova:register:0x18	2	ok	531-533, 553-559 and 573-576: bit 7 is 3 Off, bits 0-3 volume, and bits 4-6 are what is left of the mode bits.
+innova	innova:register:0x18	3	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x18	4	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x18	agrees dosbox-x 2	ok	sid.cpp:246-248 reach writeMODE_VOL; filter.cpp:243-247 store bit 7 as voice3off, bits 4-6 as hp_bp_lp and bits 0-3 as vol.
+innova	innova:register:0x19	1	ok	582-586: the processor reads the potentiometer on POTX, 0 at minimum resistance to 255 at maximum.
+innova	innova:register:0x19	2	ok	586-587: the value is always valid and updated every 512 02 clock cycles.
+innova	innova:register:0x19	3	ok	pot.cpp:24-25 returns 0xff unconditionally and says it is not modeled; sid.cpp:151-152 reach it, so a read never varies.
+innova	innova:register:0x19	4	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x19	5	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x1A	1	ok	590-591: same as POTX, for the pot tied to POTY.
+innova	innova:register:0x1A	2	ok	590-591 as worded.
+innova	innova:register:0x1A	3	ok	pot.cpp:24-25 returns 0xff unconditionally for poty too; sid.cpp:153-154 reach it.
+innova	innova:register:0x1A	4	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x1A	5	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x1B	1	ok	592-594: the processor reads the upper 8 output bits of Oscillator 3.
+innova	innova:register:0x1B	2	ok	593-594: the register presents the upper 8 output bits.
+innova	innova:register:0x1B	3	ok	602-605: the Noise waveform gives random numbers, so the register serves as a random number generator.
+innova	innova:register:0x1B	4	ok	innova.cpp:42-45; no official line on a mixer channel.
+innova	innova:register:0x1B	5	ok	innova.cpp:53-54; no official line on a read handler.
+innova	innova:register:0x1B	agrees dosbox-x 2	ok	sid.cpp:155-156 return voice[2].wave.readOSC(); wave.cpp:128 returns output() >> 4, the upper eight bits.

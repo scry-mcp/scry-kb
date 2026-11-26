@@ -1,0 +1,2 @@
+ym2610 rc=0 TOTAL entries 28, items 561, open 0, faults 0
+writer-check rc=0

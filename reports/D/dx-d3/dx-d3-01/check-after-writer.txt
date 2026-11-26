@@ -1,0 +1,2 @@
+bda rc=0 TOTAL entries 30, items 364, open 0, faults 0
+writer-check rc=0

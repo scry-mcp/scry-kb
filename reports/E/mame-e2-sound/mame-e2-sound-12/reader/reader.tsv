@@ -1,0 +1,119 @@
+scsp	scsp:register:0x00..0x01:write	1	ok	Lines 1384-1386: KYONB is (R/W) and records KEY_ON/OFF for the slot whose KYONB is set.
+scsp	scsp:register:0x00..0x01:write	2	ok	Lines 1382-1383: a 1B written to KYONEX executes KEY_ON, OFF for all of the slots.
+scsp	scsp:register:0x00..0x01:write	3	ok	Lines 1388-1391: KYONEX and KYONB exist in each slot; a 1B in KYONEX is used for all slots.
+scsp	scsp:register:0x00..0x01:write	closed datasheet:SCSP-UserManual-1994.raw.txt 1387	ok	line 1387 is the caption "Table 4.10 KYONB Function".
+scsp	scsp:register:0x00..0x01:write	closed mame:src/devices/sound/scsp.cpp 712	ok	line 712 is the switch on (r & 0x3f) that selects the slot register.
+scsp	scsp:register:0x00..0x01:write	closed mame:src/devices/sound/scsp.cpp 714-717	ok	the case 0/1 head and the KEYONEX gate over the loop that follows at 718.
+scsp	scsp:register:0x00..0x01:write	agrees mame 2	ok	718-729 loop all 32 slots, StartSlot where KEYONB is set and the EG is in release, StopSlot where not: the KEY_ON/OFF of row 2, under the KEYONEX gate at 716.
+scsp	scsp:register:0x00..0x01:write	closed mame:src/devices/sound/scsp.cpp 730-733	wrong	line 732 stores slot->udata.data[0] &= ~0x1000, the KYONEX self-clear (the document at 1390): an effect of chip state, not structure.
+scsp	scsp:register:0x10..0x11:write	1	ok	Lines 2659-2662: OCT raises or lowers the generation frequency by octave against the waveform stored in memory.
+scsp	scsp:register:0x10..0x11:write	2	ok	Lines 2663-2668: FNS adjusts the tone between OCT's octaves; with both 0 the tone matches the sample data.
+scsp	scsp:register:0x10..0x11:write	3	ok	Lines 2659 and 2663 mark OCT and FNS (R/W).
+scsp	scsp:register:0x10..0x11:write	4	ok	735-738 recompute slot->step on either byte's write; 546-557: Fn = FNS + 1024 shifted by the signed octave variable (which also carries SHIFT-10).
+scsp	scsp:register:0x10..0x11:write	closed mame:src/devices/sound/scsp.cpp 712	ok	line 712 is the switch on the slot register.
+scsp	scsp:register:0x10..0x11:write	agrees mame 3	ok	735-738 is the write handler for registers 0x10/0x11 (entered after the store at 1000), recomputing the step from Step's OCT and FNS read (546-547).
+scsp	scsp:register:0x0A..0x0B:write	1	ok	Lines 1686-1690: RR designates the release-state change volume, minimum at 00H and maximum at 1FH.
+scsp	scsp:register:0x0A..0x0B:write	2	ok	Lines 1691-1697: DL is the upper 5 bits of the EG attenuation at the decay 1 to 2 move, 00H maximum and 1FH minimum.
+scsp	scsp:register:0x0A..0x0B:write	3	ok	Lines 1686 and 1691 mark RR and DL (R/W).
+scsp	scsp:register:0x0A..0x0B:write	4	over	"its rate table" is Get_DR's m_DRTABLE and the "key rate zero" is its base argument 0, both in the body at 470-473, which 739-743 does not show; only the call and 31 - DL are quoted (true around: mame:src/devices/sound/scsp.cpp:470-473).
+scsp	scsp:register:0x0A..0x0B:write	closed mame:src/devices/sound/scsp.cpp 712	ok	line 712 is the switch on the slot register.
+scsp	scsp:register:0x0A..0x0B:write	agrees mame 3	ok	739-743 is the 0xA/0xB write handler storing EG.RR from Get_DR and EG.DL as 0x1f - DL.
+scsp	scsp:register:0x12..0x13:write	1	ok	Lines 2830-2832: a 1 in LFORE resets the LFO, a 0 written starts its operation.
+scsp	scsp:register:0x12..0x13:write	2	ok	Line 2834: LFOF designates the LFO oscillation frequency.
+scsp	scsp:register:0x12..0x13:write	3	ok	Lines 2836-2840: ALFOS sets the degree of amplitude modulation, the tremor effect.
+scsp	scsp:register:0x12..0x13:write	4	ok	Lines 2860-2862 and 2864-2866: ALFOWS and PLFOWS designates the AM and PM modulation waveforms.
+scsp	scsp:register:0x12..0x13:write	5	ok	Lines 2922-2927: PLFOS specifies the degree of frequency modulation, the vibrato effect.
+scsp	scsp:register:0x12..0x13:write	6	ok	Lines 2830, 2833, 2836, 2860, 2864 and 2922 each mark the field (R/W).
+scsp	scsp:register:0x12..0x13:write	7	over	The "phase steps" are LFO->phase_step, assigned in LFO_ComputeStep at 1635-1636; 744-747 and 561-567 stop at the call, though the zero-sensitivity skips are shown (true around: mame:src/devices/sound/scsp.cpp:1633-1636).
+scsp	scsp:register:0x12..0x13:write	closed datasheet:SCSP-UserManual-1994.raw.txt 2835	ok	line 2835 is the caption "Table 4.21 Oscillation Frequency of the Oscillator".
+scsp	scsp:register:0x12..0x13:write	closed datasheet:SCSP-UserManual-1994.raw.txt 2863	ok	line 2863 is the caption "Table 4.22 LFO AM Modulation Wave Form by LFO".
+scsp	scsp:register:0x12..0x13:write	closed mame:src/devices/sound/scsp.cpp 712	ok	line 712 is the switch on the slot register.
+scsp	scsp:register:0x12..0x13:write	agrees mame 6	ok	line 1000 stores the CPU's word into the slot's register data at the masked offset; the entry's key fixes 0x12/0x13.
+scsp	scsp:register:0x400:write	1	ok	Lines 3231-3237: MVOL is the master volume to the D/A converter; lowering it does not remove clipping noise.
+scsp	scsp:register:0x400:write	2	ok	Line 3231 marks MVOL (W).
+scsp	scsp:register:0x400:write	3	ok	755-758 apply MVOL()/15.0 as the gain of outputs 0 and 1; MVOL() is the stored 4-bit field (114), so 1/15 per step.
+scsp	scsp:register:0x400:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x400:write	agrees mame 2	ok	line 1007 stores the CPU's word into m_udata at the masked register offset.
+scsp	scsp:register:0x402..0x403:write	1	ok	Lines 3767-3768 with the table 3782-3786: RBL selects 8K, 16K, 32K or 64K words.
+scsp	scsp:register:0x402..0x403:write	2	ok	Lines 3770-3772: RBP is the first address of the ring buffer, per 4K-word boundary.
+scsp	scsp:register:0x402..0x403:write	3	ok	Lines 3773-3781: delay storage in memory read out later is called the ring buffer, for the DSP effect processing.
+scsp	scsp:register:0x402..0x403:write	4	ok	Lines 3767 and 3770 mark RBL and RBP (W).
+scsp	scsp:register:0x402..0x403:write	5	ok	762-763 store (8*1024)<<RBL() and RBP(); 116 masks RBP() to 0x3F, six bits against the document's RBP[19:13], seven.
+scsp	scsp:register:0x402..0x403:write	closed datasheet:SCSP-UserManual-1994.raw.txt 3769	ok	line 3769 is the caption "Table 4.41 RBL and the Ring Buffer Length".
+scsp	scsp:register:0x402..0x403:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x402..0x403:write	agrees mame 4	ok	759-765 is the 0x2/0x3 write handler; UpdateRegR has no case 2 or 3, so they stay write-only.
+scsp	scsp:register:0x406..0x407:write	1	ok	Lines 3384-3385: MOBUF is the MIDI output data buffer.
+scsp	scsp:register:0x406..0x407:write	2	ok	Lines 3386-3387: write the data into MOBUF, afterwards it is automatically transferred.
+scsp	scsp:register:0x406..0x407:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x406..0x407:write	agrees mame 2	ok	766-777 queue the byte on the write and, when idle, call transmit_register_setup to start transmission (callee table: engine).
+scsp	scsp:register:0x408..0x409:write	1	ok	Lines 3249-3252: MSLC sets the slot monitored with CA, 0H SLOT0 and 1FH SLOT31.
+scsp	scsp:register:0x408..0x409:write	2	ok	Line 3249 marks MSLC (w).
+scsp	scsp:register:0x408..0x409:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x408..0x409:write	agrees mame 2	ok	779-785 latch MSLC from the word written to 0x408/0x409.
+scsp	scsp:register:0x414..0x415:write	1	ok	Lines 3746-3748: DMEA is the sound memory address, word units, where the transfer starts.
+scsp	scsp:register:0x414..0x415:write	2	ok	Lines 3749-3751: DRGA is the block register byte address, word units, where the transfer starts.
+scsp	scsp:register:0x414..0x415:write	3	ok	Lines 3746 and 3749 mark DMEA and DRGA (W).
+scsp	scsp:register:0x414..0x415:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x414..0x415:write	agrees mame 3	ok	790-794 store dmea's high bits and drga from the written word.
+scsp	scsp:register:0x416..0x417:write	1	ok	Lines 3710-3718: with DGATE 1B a 0 clear is executed when DEXE runs; a 0 write does not affect the source data.
+scsp	scsp:register:0x416..0x417:write	2	ok	Lines 3734-3738: DDIR 0B transfers from sound memory to the LSI register, 1 the opposite.
+scsp	scsp:register:0x416..0x417:write	3	ok	Lines 3740-3744: a 1 starts the transfer, writing 0 is invalid, and DEXE resets when it ends.
+scsp	scsp:register:0x416..0x417:write	4	ok	Lines 3752-3753: DTLG designates the word count transferred.
+scsp	scsp:register:0x416..0x417:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x416..0x417:write	agrees mame 3	ok	795-801 store dtlg, ddir and dgate and call exec_dma on the DEXE bit; exec_dma clears DEXE at 1470 when the transfer ends.
+scsp	scsp:register:0x418..0x419:write	1	ok	Lines 3391-3392: TACTL designates the increment cycle for timer A.
+scsp	scsp:register:0x418..0x419:write	2	ok	Lines 3472-3474: timer A counts up and requests an interrupt when all its bits reach 1B.
+scsp	scsp:register:0x418..0x419:write	3	ok	Lines 3466-3471: counting begins after TIMA is set; interrupt time is (255 - TIMA) times the count cycle.
+scsp	scsp:register:0x418..0x419:write	4	ok	810-815 arm the timer with 255 - count and arm none when the count is 255; that departure from the row's unconditional formula is what the note states.
+scsp	scsp:register:0x418..0x419:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x41A..0x41B:write	1	ok	Lines 3394-3395: TBCTL designates the increment cycle for timer B.
+scsp	scsp:register:0x41A..0x41B:write	2	ok	Lines 3475-3477: timer B counts up and requests an interrupt when all its bits reach 1B.
+scsp	scsp:register:0x41A..0x41B:write	3	ok	Lines 3394 and 3475 mark TBCTL and TIMB (W).
+scsp	scsp:register:0x41A..0x41B:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x41A..0x41B:write	agrees mame 3	ok	820-827 store the timer's priority and count from the written word.
+scsp	scsp:register:0x41A..0x41B:write	closed mame:src/devices/sound/scsp.cpp 828-834	wrong	the range computes the period and calls m_timerB->adjust to arm the timer, an effect (timer A's same lines at 813-817 are its row 4 differs note), not structure.
+scsp	scsp:register:0x41C..0x41D:write	1	ok	Lines 3417-3418: TCCTL designates the increment cycle for timer C.
+scsp	scsp:register:0x41C..0x41D:write	2	ok	Lines 3478-3480: timer C counts up and requests an interrupt when all its bits reach 1B.
+scsp	scsp:register:0x41C..0x41D:write	3	ok	Lines 3417 and 3478 mark TCCTL and TIMC (W).
+scsp	scsp:register:0x41C..0x41D:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x41C..0x41D:write	agrees mame 3	ok	837-844 store the timer's priority and count from the written word.
+scsp	scsp:register:0x41C..0x41D:write	closed mame:src/devices/sound/scsp.cpp 845-851	wrong	the range computes the period and calls m_timerC->adjust to arm the timer, an effect (timer A's same lines at 813-817 are its row 4 differs note), not structure.
+scsp	scsp:register:0x41E..0x41F:write	1	ok	Lines 3537-3538: SCIEB enables interrupts to the sound CPU.
+scsp	scsp:register:0x41E..0x41F:write	2	ok	Lines 3539-3542: 1B enables the corresponding interrupt, 0B is invalid.
+scsp	scsp:register:0x41E..0x41F:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x41E..0x41F:write	agrees mame 2	ok	854-863 calls CheckPendingIRQ, which asserts only the pending bits enabled in data[0x1e] (362-399); the popmessage is a log.
+scsp	scsp:register:0x420..0x421:write	1	ok	Lines 3525-3532: SCIPD monitors the sound CPU interrupt flags and is read whatever SCIEB holds.
+scsp	scsp:register:0x420..0x421:write	2	ok	Lines 3533-3536: only bit 5 is writable; 1B applies an interrupt, 0B is invalid.
+scsp	scsp:register:0x420..0x421:write	3	ok	864-870 is the whole 0x20 case: it only logs when SCIEB and SCIPD bit 5 are both set, with no m_irq_cb call.
+scsp	scsp:register:0x420..0x421:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x422..0x423:write	1	ok	Lines 3543-3544: SCIRE resets the sound CPU interrupt requests.
+scsp	scsp:register:0x422..0x423:write	2	ok	Lines 3545-3548: setting the bit whose interrupt occurred changes SCIPD from 1B to 0B.
+scsp	scsp:register:0x422..0x423:write	3	ok	876 clears the written pending bits, then 881-892 re-raise the bit of each timer whose m_TimCnt is 0xffff.
+scsp	scsp:register:0x422..0x423:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x424..0x429:write	1	ok	Lines 3604-3610: SCILV0, 1, 2 set the auto vector interrupt level, one bit of the 3-bit code each.
+scsp	scsp:register:0x424..0x429:write	2	ok	Lines 3615-3617: 101B is level 5, 000B level 0 with no interrupt.
+scsp	scsp:register:0x424..0x429:write	3	ok	Lines 3659-3667: SCILV0 is bit 0, SCILV1 bit 1, SCILV2 bit 2 of the level code.
+scsp	scsp:register:0x424..0x429:write	closed datasheet:SCSP-UserManual-1994.raw.txt 3611-3614	ok	Figure 4.64 and its MSB/LSB labels are layout.
+scsp	scsp:register:0x424..0x429:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x424..0x429:write	agrees mame 3	ok	895-906 recompute the levels through DecodeSCI; 349-359 takes bit 0 from SCILV0, bit 1 from SCILV1 and bit 2 from SCILV2.
+scsp	scsp:register:0x42A..0x42B:write	1	ok	Lines 3563-3564: MCIEB enables interrupts to the main CPU.
+scsp	scsp:register:0x42A..0x42B:write	2	ok	Lines 3565-3568: 1B enables the corresponding interrupt, 0B is invalid.
+scsp	scsp:register:0x42A..0x42B:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x42A..0x42B:write	agrees mame 2	ok	910 stores m_mcieb and 912 calls MainCheckPendingIRQ, which asserts when m_mcipd & m_mcieb (401-411).
+scsp	scsp:register:0x42C..0x42D:write	1	ok	Lines 3549-3557: MCIPD monitors the main CPU interrupt flags, whatever MCIEB holds.
+scsp	scsp:register:0x42C..0x42D:write	2	ok	Lines 3558-3560: only bit 5 is writable; 1B applies an interrupt, 0B is invalid.
+scsp	scsp:register:0x42C..0x42D:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x42C..0x42D:write	agrees mame 2	ok	918-919: bit 5 of the write calls MainCheckPendingIRQ(0x20), which sets that pending bit and asserts the main line when enabled (401-411).
+scsp	scsp:register:0x42E..0x42F:write	1	ok	Lines 3569-3571: MCIRE is the main CPU interrupt request reset.
+scsp	scsp:register:0x42E..0x42F:write	2	ok	Lines 3572-3574: the MCIPD of the bit with an interrupt changes from 1B to 0B.
+scsp	scsp:register:0x42E..0x42F:write	closed mame:src/devices/sound/scsp.cpp 753	ok	line 753 is the switch on the register number.
+scsp	scsp:register:0x42E..0x42F:write	agrees mame 2	ok	923 clears the written bits of m_mcipd, taking MCIPD from 1 to 0.
+scsp	scsp:register:0x404..0x405:read	1	ok	Lines 3319-3322: MIBUF is the MIDI input buffer; external data is stored there automatically.
+scsp	scsp:register:0x404..0x405:read	2	ok	Lines 3323-3339: MIOVF, MIFULL and MIEMP report overflow, full and empty.
+scsp	scsp:register:0x404..0x405:read	3	ok	Lines 3340-3345: when the buffer is emptied through reading and MIEMP returns to 1B, the interrupt is released.
+scsp	scsp:register:0x404..0x405:read	4	ok	941-955 build the read from the stored high byte and the FIFO byte; 1512-1518 receives into the stack; MIOVF, MIFULL and MIEMP (119-121) are never written.
+scsp	scsp:register:0x404..0x405:read	closed mame:src/devices/sound/scsp.cpp 936	ok	line 936 is the switch on the register number in UpdateRegR.
+scsp	scsp:register:0x404..0x405:read	agrees mame 3	ok	950-954: once the FIFO is empty after the read, m_irq_cb(CLEAR_LINE) and SCIPD bit 3 cleared: the interrupt is released.
+scsp	scsp:register:0xBF0:write	1	ok	1022-1024 divert addresses below 0xC00 to m_DSP.MPRO at (addr - 0x800)/2.
+scsp	scsp:register:0xBF0:write	2	wrong	300-304: LastStep = i + 1 with i the highest step index, each step four words (MPRO + i*4); the count is the last non-empty step plus one, not the highest non-zero word.
+scsp	scsp:register:0xBF0:write	3	ok	1026-1028 start the DSP when addr == 0xBF0, inside the micro-program branch (addr < 0xC00).

@@ -1,0 +1,86 @@
+vectors	ibm-pc:vector:0x00	1	ok	OVERVIEW.LST 7 and INTERRUP.A 137 name INT 00 as the CPU divide error
+vectors	ibm-pc:vector:0x00	2	ok	138-139 give divisor zero or quotient overflow; sentence omits only the DX/AX note
+vectors	ibm-pc:vector:0x00	3	ok	142-143 give 80h byte and 8000h word for 8086/8088
+vectors	ibm-pc:vector:0x00	agrees dosbox-x 2	ok	DIVB lines: val==0 and quo>0xff each EXCEPTION(0)
+vectors	ibm-pc:vector:0x00	agrees dosbox-x 3	ok	IDIVB/IDIVW 8086-only checks for -0x80/0x80 and -0x8000/0x8000
+vectors	ibm-pc:vector:0x01	1	ok	OVERVIEW.LST 8 and INTERRUP.A 154,164 name single step and the 80386 debugging exception
+vectors	ibm-pc:vector:0x01	2	ok	155-156 give TF after each instruction and TF cleared on the handler
+vectors	ibm-pc:vector:0x01	agrees dosbox-x 2	ok	trap run raises step after one instruction; interrupt entry clears TF; TF checked between instructions
+vectors	ibm-pc:vector:0x02	1	ok	OVERVIEW.LST 9 and INTERRUP.A 175 name NMI from external hardware
+vectors	ibm-pc:vector:0x02	2	ok	176 gives the CPU entering it on the asserted NMI pin
+vectors	ibm-pc:vector:0x02	3	ok	272-273 raise NMI on MCH_PCJR, IRQ1 otherwise
+vectors	ibm-pc:vector:0x02	agrees dosbox-x 2	ok	CPU_Raise_NMI sets pending, CPU_NMI_Interrupt enters CPU_Interrupt(2)
+vectors	ibm-pc:vector:0x03	1	ok	OVERVIEW.LST 10 and INTERRUP.A 206 name the CPU breakpoint
+vectors	ibm-pc:vector:0x03	2	ok	207 gives the one-byte opcode CCh
+vectors	ibm-pc:vector:0x03	agrees dosbox-x 2	ok	opcode 0xcc case issues software interrupt 3
+vectors	ibm-pc:vector:0x04	1	ok	OVERVIEW.LST 11 and INTERRUP.A 503 name INTO detected overflow
+vectors	ibm-pc:vector:0x04	2	ok	504-505 give OF set generates it and otherwise a NOP
+vectors	ibm-pc:vector:0x04	agrees dosbox-x 2	ok	INTO case raises 4 when get_OF(), else falls through
+vectors	ibm-pc:vector:0x05	1	ok	OVERVIEW.LST 12 and INTERRUP.A 510,527 give PRINT SCREEN and 80186+ BOUND
+vectors	ibm-pc:vector:0x05	2	ok	511 gives the dump to the first printer
+vectors	ibm-pc:vector:0x05	3	ok	512-513 give INT 09 invoking it on PrtSc
+vectors	ibm-pc:vector:0x05	4	ok	528-529 and 527 give BOUND below or above the bounds
+vectors	ibm-pc:vector:0x05	7	ok	513 gives direct invocation by applications
+vectors	ibm-pc:vector:0x05	5	over	quoted 10483-10485 write byte 0xcf with no gloss; IRET is named only in the same file at 10490 (true around: src/ints/bios.cpp:10490)
+vectors	ibm-pc:vector:0x05	6	over	quoted 10483-10485 write byte 0xcf with no gloss; single IRET rests on that byte's meaning, named at 10490 (true around: src/ints/bios.cpp:10490)
+vectors	ibm-pc:vector:0x05	agrees dosbox-x 3	ok	scan code 0x37 with the E0 prefix moves IP to the int 5 call
+vectors	ibm-pc:vector:0x05	agrees dosbox-x 4	ok	BOUND compares and raises EXCEPTION(5)
+vectors	ibm-pc:vector:0x06	1	ok	OVERVIEW.LST 13 and INTERRUP.A 557 name the CPU invalid opcode
+vectors	ibm-pc:vector:0x06	2	ok	558-561 give invalid opcodes and BOUND/LDS/LES/LIDT naming a register
+vectors	ibm-pc:vector:0x06	agrees dosbox-x 2	ok	illegal-opcode exception, plus BOUND, LES, LDS register branches and LIDT
+vectors	ibm-pc:vector:0x07	1	ok	OVERVIEW.LST 14 and INTERRUP.A 581 name processor extension not available
+vectors	ibm-pc:vector:0x07	2	ok	582-583 give the coprocessor instruction with none installed
+vectors	ibm-pc:vector:0x07	agrees dosbox-x 2	ok	coprocessor instruction calls FPU_CoprocessorException; CR0 EM/TS sets EXCEPTION_NM (7)
+vectors	ibm-pc:vector:0x08	1	ok	OVERVIEW.LST 15 and INTERRUP.A 587 give IRQ0 system timer, 80286+ CPU-generated
+vectors	ibm-pc:vector:0x08	2	ok	588-589 give channel 0 of the 8254 at 18.2 per second
+vectors	ibm-pc:vector:0x08	3	ok	589 gives the time-of-day update
+vectors	ibm-pc:vector:0x08	4	ok	590-592 give the INT 1C advice
+vectors	ibm-pc:vector:0x08	5	ok	RealSetVec(0x08, BIOS_DEFAULT_IRQ0_LOCATION) and the 0x1ccd stub byte, commented int 1c
+vectors	ibm-pc:vector:0x08	agrees dosbox-x 2	ok	channel 0 divisor 0x10000 in mode 3 raises IRQ0; tick rate 1193182
+vectors	ibm-pc:vector:0x08	agrees dosbox-x 3	ok	INT8 increments the BIOS tick and wraps at midnight
+vectors	ibm-pc:vector:0x09	1	ok	OVERVIEW.LST 16 and INTERRUP.A 611 give IRQ1 keyboard data ready, 80286/80386 CPU-generated
+vectors	ibm-pc:vector:0x09	2	ok	612-615 give a scan code or an ACK/NAK on AT keyboards
+vectors	ibm-pc:vector:0x09	3	ok	CALLBACK_Setup with CB_IRQ1 "IRQ 1 Keyboard" and RealSetVec(0x09)
+vectors	ibm-pc:vector:0x09	4	ok	SetPort60 stores the data and raises NMI on MCH_PCJR, else PIC IRQ1
+vectors	ibm-pc:vector:0x0A	1	ok	OVERVIEW.LST 17, INTERRUP.A 767 and 772-774 give LPT2, EGA/VGA retrace and IRQ9
+vectors	ibm-pc:vector:0x0A	2	ok	772-773 give the IRQ9 label and the slave 8259 on ATs and above
+vectors	ibm-pc:vector:0x0A	4	ok	773-774 give the BIOS redirecting IRQ9 back here
+vectors	ibm-pc:vector:0x0A	3	ok	callback[9] set at vector 0x71 and the 0x0acd byte commented int a
+vectors	ibm-pc:vector:0x0A	agrees dosbox-x 4	ok	CB_IRQ9 stub writes out 0xa0 and int a
+vectors	ibm-pc:vector:0x0B	1	ok	OVERVIEW.LST 18 and INTERRUP.A 816 name IRQ3 COM2
+vectors	ibm-pc:vector:0x0B	2	ok	817-818 give the UART asserting it when COM2 needs attention, if programmed
+vectors	ibm-pc:vector:0x0B	3	ok	RealSetVec(0x0b, call_irq_default) commented IRQ 3
+vectors	ibm-pc:vector:0x0B	agrees dosbox-x 2	ok	IER & waiting_interrupts raise PIC IRQ under the val/op2 guard
+vectors	ibm-pc:vector:0x0C	1	ok	OVERVIEW.LST 19 and INTERRUP.A 843 name IRQ4 COM1
+vectors	ibm-pc:vector:0x0C	2	ok	844-845 give the UART asserting it when COM1 needs attention, if programmed
+vectors	ibm-pc:vector:0x0C	3	ok	RealSetVec(0x0c, call_irq_default) commented IRQ 4
+vectors	ibm-pc:vector:0x0C	agrees dosbox-x 2	ok	same ComputeInterrupts raise as IRQ3
+vectors	ibm-pc:vector:0x0D	1	ok	OVERVIEW.LST 20 and INTERRUP.A 907 give fixed disk PC/XT, LPT2 AT, reserved PS/2
+vectors	ibm-pc:vector:0x0D	2	ok	RealSetVec(0x0d, call_irq_default) commented IRQ 5
+vectors	ibm-pc:vector:0x0D	3	over	quoted 7698-7709 are bare port writes; masking and the PIC acknowledge are 8259 semantics not named there (true around: src/hardware/pic.cpp:257-283)
+vectors	ibm-pc:vector:0x0E	1	ok	OVERVIEW.LST 21 and INTERRUP.A 960 name IRQ6 diskette controller
+vectors	ibm-pc:vector:0x0E	2	ok	961-962 give generation by the controller on completion
+vectors	ibm-pc:vector:0x0E	3	over	quoted 10455 only sets callback[13] at 0x0E; floppy and IRQ6 are named where it is installed (true around: src/ints/bios.cpp:12412-12413)
+vectors	ibm-pc:vector:0x0E	agrees dosbox-x 2	ok	exec_finish ends in raise_irq, which activates the PIC line
+vectors	ibm-pc:vector:0x0F	1	ok	OVERVIEW.LST 22 and INTERRUP.A 985 name IRQ7 parallel printer
+vectors	ibm-pc:vector:0x0F	2	ok	RealSetVec(0x0f, call_irq_default) commented IRQ 7
+vectors	ibm-pc:vector:0x0F	3	over	same 7698-7709 quote; masking and the PIC acknowledge are 8259 semantics not named in the lines (true around: src/hardware/pic.cpp:257-283)
+vectors	ibm-pc:vector:0x10	1	ok	OVERVIEW.LST 23 and INTERRUP.A 997 give VIDEO and 80286+ coprocessor error
+vectors	ibm-pc:vector:0x10	2	ok	998-999 give the CPU on the asserted -ERROR pin
+vectors	ibm-pc:vector:0x10	3	ok	CALLBACK_Setup "Int 10 video" and RealSetVec(0x10)
+vectors	ibm-pc:vector:0x10	agrees dosbox-x 2	ok	FPU_NumericException sets EXCEPTION_MF, defined 16
+vectors	ibm-pc:vector:0x11	1	ok	OVERVIEW.LST 24 and INTERRUP.B 1044 give the equipment list call and 80486+ CPU-generated
+vectors	ibm-pc:vector:0x11	2	ok	1045 gives (E)AX = the equipment list word
+vectors	ibm-pc:vector:0x11	3	ok	callback[1] installed and set at 0x11, "Int 11 Equipment"
+vectors	ibm-pc:vector:0x11	4	ok	enable_weitek sets bit 24 of reg_eax, commented Weitek present
+vectors	ibm-pc:vector:0x11	agrees dosbox-x 2	ok	INT11_Handler stores reg_ax from BIOS_CONFIGURATION
+vectors	ibm-pc:vector:0x12	1	ok	OVERVIEW.LST 25 and INTERRUP.B 1417 name the memory size call
+vectors	ibm-pc:vector:0x12	2	ok	1418 gives AX = kilobytes from 00000h
+vectors	ibm-pc:vector:0x12	3	ok	callback[2] installed "Int 12 Memory" and set at 0x12
+vectors	ibm-pc:vector:0x12	agrees dosbox-x 2	ok	INT12_Handler stores BIOS_MEMORY_SIZE in reg_ax
+vectors	ibm-pc:vector:0x13	1	ok	OVERVIEW.LST 26 names INT 13 DISK
+vectors	ibm-pc:vector:0x13	2	ok	BIOS_SetupINT13 sets up and installs the handler at 0x13
+vectors	ibm-pc:vector:0x14	1	ok	OVERVIEW.LST 27 names INT 14 SERIAL
+vectors	ibm-pc:vector:0x14	2	ok	callback[3] installed "Int 14 COM-port" and set at 0x14
+vectors	ibm-pc:vector:0x15	1	ok	OVERVIEW.LST 28 names INT 15 CASSETTE
+vectors	ibm-pc:vector:0x15	2	ok	callback[4] installed "Int 15 Bios" and set at 0x15

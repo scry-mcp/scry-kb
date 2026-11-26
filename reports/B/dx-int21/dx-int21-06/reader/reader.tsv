@@ -1,0 +1,295 @@
+int21	ibm-pc:call:0x21/0x68	1	ok	says only what rbil61:INTERRUP.H 2867 say
+int21	ibm-pc:call:0x21/0x68	2	ok	says only what rbil61:INTERRUP.H 2869 say
+int21	ibm-pc:call:0x21/0x68	3	ok	says only what rbil61:INTERRUP.H 2870 say
+int21	ibm-pc:call:0x21/0x68	4	ok	says only what rbil61:INTERRUP.H 2871-2872 say
+int21	ibm-pc:call:0x21/0x68	5	ok	says only what rbil61:INTERRUP.H 2873-2874 say
+int21	ibm-pc:call:0x21/0x68	6	ok	says only what dosbox-x:src/dos/dos.cpp 3143-3144 say
+int21	ibm-pc:call:0x21/0x68	7	ok	says only what dosbox-x:src/dos/dos.cpp 3145 say
+int21	ibm-pc:call:0x21/0x68	8	ok	says only what dosbox-x:src/dos/dos.cpp 3146 say
+int21	ibm-pc:call:0x21/0x68	unfollowed dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3145 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x68	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos.cpp 3147 do the row
+int21	ibm-pc:call:0x21/0x68	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3148-3150 do the row
+int21	ibm-pc:call:0x21/0x63	1	ok	says only what rbil61:INTERRUP.H 2095 say
+int21	ibm-pc:call:0x21/0x63	2	ok	says only what rbil61:INTERRUP.H 2097-2098, rbil61:INTERRUP.H 2117 say
+int21	ibm-pc:call:0x21/0x63	3	ok	says only what rbil61:INTERRUP.H 2099-2100 say
+int21	ibm-pc:call:0x21/0x63	4	ok	says only what rbil61:INTERRUP.H 2101 say
+int21	ibm-pc:call:0x21/0x63	5	ok	says only what rbil61:INTERRUP.H 2102-2103 say
+int21	ibm-pc:call:0x21/0x63	6	ok	says only what rbil61:INTERRUP.H 2113 say
+int21	ibm-pc:call:0x21/0x63	7	ok	says only what rbil61:INTERRUP.H 2115-2116 say
+int21	ibm-pc:call:0x21/0x63	8	ok	says only what rbil61:INTERRUP.H 2119 say
+int21	ibm-pc:call:0x21/0x63	9	ok	says only what rbil61:INTERRUP.H 2118 say
+int21	ibm-pc:call:0x21/0x63	10	ok	says only what rbil61:INTERRUP.H 2120 say
+int21	ibm-pc:call:0x21/0x63	11	ok	says only what rbil61:INTERRUP.H 2121-2123 say
+int21	ibm-pc:call:0x21/0x63	12	ok	says only what rbil61:INTERRUP.H 2124-2125 say
+int21	ibm-pc:call:0x21/0x63	13	ok	says only what rbil61:INTERRUP.H 2126 say
+int21	ibm-pc:call:0x21/0x63	14	ok	says only what rbil61:INTERRUP.H 2129 say
+int21	ibm-pc:call:0x21/0x63	15	ok	says only what rbil61:INTERRUP.H 2131-2133 say
+int21	ibm-pc:call:0x21/0x63	16	ok	says only what rbil61:INTERRUP.H 2134-2136 say
+int21	ibm-pc:call:0x21/0x63	17	ok	says only what rbil61:INTERRUP.H 2137 say
+int21	ibm-pc:call:0x21/0x63	18	ok	says only what rbil61:INTERRUP.H 2138-2140 say
+int21	ibm-pc:call:0x21/0x63	19	ok	says only what rbil61:INTERRUP.H 2143 say
+int21	ibm-pc:call:0x21/0x63	20	ok	says only what rbil61:INTERRUP.H 2145-2150 say
+int21	ibm-pc:call:0x21/0x63	21	ok	says only what rbil61:INTERRUP.H 2151-2153 say
+int21	ibm-pc:call:0x21/0x63	22	ok	says only what rbil61:INTERRUP.H 2154-2156 say
+int21	ibm-pc:call:0x21/0x63	23	ok	says only what dosbox-x:src/dos/dos.cpp 2913 say
+int21	ibm-pc:call:0x21/0x63	24	ok	says only what dosbox-x:src/dos/dos.cpp 2919 say
+int21	ibm-pc:call:0x21/0x63	25	ok	says only what dosbox-x:src/dos/dos.cpp 2914-2919 say
+int21	ibm-pc:call:0x21/0x63	26	ok	says only what dosbox-x:src/dos/dos.cpp 2914-2919 say
+int21	ibm-pc:call:0x21/0x63	27	ok	says only what dosbox-x:src/dos/dos.cpp 2914, dosbox-x:src/dos/dos.cpp 2919 say
+int21	ibm-pc:call:0x21/0x63	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2915-2916, dosbox-x:src/dos/dos.cpp 2918 do the row
+int21	ibm-pc:call:0x21/0x63	agrees dosbox-x 7	ok	cited dosbox-x:src/dos/dos.cpp 2917 do the row
+int21	ibm-pc:call:0x21/0x63	agrees dosbox-x 8	ok	cited dosbox-x:src/dos/dos.cpp 2919 do the row
+int21	ibm-pc:call:0x21/0x64	1	ok	says only what rbil61:INTERRUP.H 2169 say
+int21	ibm-pc:call:0x21/0x64	2	ok	says only what rbil61:INTERRUP.H 2171-2174 say
+int21	ibm-pc:call:0x21/0x64	3	ok	says only what rbil61:INTERRUP.H 2175 say
+int21	ibm-pc:call:0x21/0x64	4	ok	says only what rbil61:INTERRUP.H 2177 say
+int21	ibm-pc:call:0x21/0x64	5	ok	says only what rbil61:INTERRUP.H 2178-2179 say
+int21	ibm-pc:call:0x21/0x64	6	ok	says only what dosbox-x:src/dos/dos.cpp 2922 say
+int21	ibm-pc:call:0x21/0x64	7	ok	says only what dosbox-x:src/dos/dos.cpp 2922-2924 say
+int21	ibm-pc:call:0x21/0x64	8	ok	says only what dosbox-x:src/dos/dos.cpp 2923 say
+int21	ibm-pc:call:0x21/0x64	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos.cpp 2922-2924 do the row
+int21	ibm-pc:call:0x21/0x67	1	ok	says only what rbil61:INTERRUP.H 2837 say
+int21	ibm-pc:call:0x21/0x67	2	ok	says only what rbil61:INTERRUP.H 2839 say
+int21	ibm-pc:call:0x21/0x67	3	ok	says only what rbil61:INTERRUP.H 2840 say
+int21	ibm-pc:call:0x21/0x67	4	ok	says only what rbil61:INTERRUP.H 2841-2842 say
+int21	ibm-pc:call:0x21/0x67	5	ok	says only what rbil61:INTERRUP.H 2843-2848 say
+int21	ibm-pc:call:0x21/0x67	6	ok	says only what rbil61:INTERRUP.H 2849-2852 say
+int21	ibm-pc:call:0x21/0x67	7	ok	says only what rbil61:INTERRUP.H 2853 say
+int21	ibm-pc:call:0x21/0x67	8	ok	says only what rbil61:INTERRUP.H 2854-2856 say
+int21	ibm-pc:call:0x21/0x67	9	ok	says only what rbil61:INTERRUP.H 2860-2861 say
+int21	ibm-pc:call:0x21/0x67	10	ok	says only what rbil61:INTERRUP.H 2862-2864 say
+int21	ibm-pc:call:0x21/0x67	11	ok	says only what dosbox-x:src/dos/dos.cpp 3129-3133 say
+int21	ibm-pc:call:0x21/0x67	unfollowed dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3133 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x67	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3133 do the row
+int21	ibm-pc:call:0x21/0x67	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos.cpp 3138-3140 do the row
+int21	ibm-pc:call:0x21/0x67	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3134-3137 do the row
+int21	ibm-pc:call:0x21/0x6A	1	over	line 2969 reads 'INT 21 U - DOS 4.0+ - COMMIT FILE'; 'internal' is not in the line (2877 and 2980 say it explicitly)
+int21	ibm-pc:call:0x21/0x6A	2	ok	says only what rbil61:INTERRUP.H 2971 say
+int21	ibm-pc:call:0x21/0x6A	3	ok	says only what rbil61:INTERRUP.H 2972-2973 say
+int21	ibm-pc:call:0x21/0x6A	4	ok	says only what rbil61:INTERRUP.H 2974-2975 say
+int21	ibm-pc:call:0x21/0x6A	5	ok	says only what rbil61:INTERRUP.H 2976-2977 say
+int21	ibm-pc:call:0x21/0x6A	6	ok	says only what dosbox-x:src/dos/dos.cpp 3174-3176 say
+int21	ibm-pc:call:0x21/0x6A	7	ok	says only what dosbox-x:src/dos/dos.cpp 3145 say
+int21	ibm-pc:call:0x21/0x6A	agrees dosbox-x 3	ok	cited dosbox-x:src/dos/dos.cpp 3146-3147 do the row
+int21	ibm-pc:call:0x21/0x6A	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3148-3150 do the row
+int21	ibm-pc:call:0x21/0x6B	1	ok	says only what rbil61:INTERRUP.H 2980 say
+int21	ibm-pc:call:0x21/0x6B	2	ok	says only what rbil61:INTERRUP.H 2982-2985 say
+int21	ibm-pc:call:0x21/0x6B	3	ok	says only what rbil61:INTERRUP.H 2986-2988 say
+int21	ibm-pc:call:0x21/0x6B	4	ok	says only what rbil61:INTERRUP.H 2989-2992 say
+int21	ibm-pc:call:0x21/0x6B	5	ok	says only what rbil61:INTERRUP.H 2993-2995 say
+int21	ibm-pc:call:0x21/0x6B	6	ok	says only what rbil61:INTERRUP.H 2996-2997 say
+int21	ibm-pc:call:0x21/0x6B	7	ok	says only what rbil61:INTERRUP.H 3000 say
+int21	ibm-pc:call:0x21/0x6B	8	ok	says only what rbil61:INTERRUP.H 3002-3003 say
+int21	ibm-pc:call:0x21/0x6B	9	ok	says only what dosbox-x:src/dos/dos.cpp 3178-3179, dosbox-x:src/dos/dos.cpp 3418-3420 say
+int21	ibm-pc:call:0x21/0x6B	10	ok	says only what dosbox-x:src/dos/dos.cpp 3178-3179 say
+int21	ibm-pc:call:0x21/0x6B	11	ok	says only what dosbox-x:src/dos/dos.cpp 3178-3179 say
+int21	ibm-pc:call:0x21/0x6B	12	ok	says only what dosbox-x:src/dos/dos.cpp 3178-3179 say
+int21	ibm-pc:call:0x21/0x6B	13	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6B	agrees dosbox-x 8	ok	cited dosbox-x:src/dos/dos.cpp 3420 do the row
+int21	ibm-pc:call:0x21/0x69	1	ok	says only what rbil61:INTERRUP.H 2877 say
+int21	ibm-pc:call:0x21/0x69	2	ok	says only what rbil61:INTERRUP.H 2879-2881 say
+int21	ibm-pc:call:0x21/0x69	3	ok	says only what rbil61:INTERRUP.H 2882 say
+int21	ibm-pc:call:0x21/0x69	4	ok	says only what rbil61:INTERRUP.H 2883 say
+int21	ibm-pc:call:0x21/0x69	5	ok	says only what rbil61:INTERRUP.H 2884 say
+int21	ibm-pc:call:0x21/0x69	6	ok	says only what rbil61:INTERRUP.H 2885-2886 say
+int21	ibm-pc:call:0x21/0x69	7	ok	says only what rbil61:INTERRUP.H 2891 say
+int21	ibm-pc:call:0x21/0x69	8	ok	says only what rbil61:INTERRUP.H 2892 say
+int21	ibm-pc:call:0x21/0x69	9	ok	says only what rbil61:INTERRUP.H 2893 say
+int21	ibm-pc:call:0x21/0x69	10	ok	says only what rbil61:INTERRUP.H 2894-2895 say
+int21	ibm-pc:call:0x21/0x69	11	ok	says only what rbil61:INTERRUP.H 2902-2905 say
+int21	ibm-pc:call:0x21/0x69	12	ok	says only what rbil61:INTERRUP.H 2906-2909 say
+int21	ibm-pc:call:0x21/0x69	13	ok	says only what dosbox-x:src/dos/dos.cpp 3168-3170 say
+int21	ibm-pc:call:0x21/0x69	14	wrong	line 3168 sets reg_ch=0x08 (CH) while CL holds the IOCTL function (3159/3163), so CX becomes 0x0866/0x0846, not 0x08 as the sentence says
+int21	ibm-pc:call:0x21/0x69	unfollowed dosbox-x 6	ok	cited dosbox-x:src/dos/dos.cpp 3170 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x69/0x00	1	ok	says only what rbil61:INTERRUP.H 2880 say
+int21	ibm-pc:call:0x21/0x69/0x00	2	ok	says only what rbil61:INTERRUP.H 2887-2890, rbil61:INTERRUP.H 2913-2917 say
+int21	ibm-pc:call:0x21/0x69/0x00	4	ok	says only what dosbox-x:src/dos/dos.cpp 3157-3160 say
+int21	ibm-pc:call:0x21/0x69/0x00	unfollowed dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3170 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x69/0x01	1	ok	says only what rbil61:INTERRUP.H 2881 say
+int21	ibm-pc:call:0x21/0x69/0x01	2	ok	says only what rbil61:INTERRUP.H 2887-2890, rbil61:INTERRUP.H 2913-2916 say
+int21	ibm-pc:call:0x21/0x69/0x01	4	ok	says only what dosbox-x:src/dos/dos.cpp 3161-3164 say
+int21	ibm-pc:call:0x21/0x69/0x01	unfollowed dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3170 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x6C	1	ok	says only what rbil61:INTERRUP.H 3006 say
+int21	ibm-pc:call:0x21/0x6C	2	ok	says only what rbil61:INTERRUP.H 3008-3012 say
+int21	ibm-pc:call:0x21/0x6C	3	ok	says only what rbil61:INTERRUP.H 3013 say
+int21	ibm-pc:call:0x21/0x6C	4	ok	says only what rbil61:INTERRUP.H 3014-3017 say
+int21	ibm-pc:call:0x21/0x6C	5	ok	says only what rbil61:INTERRUP.H 3018, rbil61:INTERRUP.H 3047-3054 say
+int21	ibm-pc:call:0x21/0x6C	6	ok	says only what rbil61:INTERRUP.H 3019, rbil61:INTERRUP.H 3057-3064 say
+int21	ibm-pc:call:0x21/0x6C	7	ok	says only what rbil61:INTERRUP.H 3020 say
+int21	ibm-pc:call:0x21/0x6C	8	ok	says only what rbil61:INTERRUP.H 3021 say
+int21	ibm-pc:call:0x21/0x6C	9	ok	says only what rbil61:INTERRUP.H 3022-3023 say
+int21	ibm-pc:call:0x21/0x6C	10	ok	says only what rbil61:INTERRUP.H 3024 say
+int21	ibm-pc:call:0x21/0x6C	10b	ok	says only what rbil61:INTERRUP.H 3025-3026, rbil61:INTERRUP.H 3041-3044 say
+int21	ibm-pc:call:0x21/0x6C	11	ok	says only what rbil61:INTERRUP.H 3027-3028 say
+int21	ibm-pc:call:0x21/0x6C	12	ok	says only what rbil61:INTERRUP.H 3029-3030 say
+int21	ibm-pc:call:0x21/0x6C	13	ok	says only what rbil61:INTERRUP.H 3031-3032 say
+int21	ibm-pc:call:0x21/0x6C	14	ok	says only what rbil61:INTERRUP.H 3033-3035 say
+int21	ibm-pc:call:0x21/0x6C	15	ok	says only what rbil61:INTERRUP.H 3036-3037 say
+int21	ibm-pc:call:0x21/0x6C	16	ok	says only what dosbox-x:src/dos/dos.cpp 3181-3183 say
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 8	ok	cited dosbox-x:src/dos/dos.cpp 3182 do the row
+int21	ibm-pc:call:0x21/0x6C	unfollowed dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3183 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x6C	unfollowed dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3183 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3183 do the row
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 6	ok	cited dosbox-x:src/dos/dos.cpp 3183 do the row
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 7	ok	cited dosbox-x:src/dos/dos.cpp 3183 do the row
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 9	ok	cited dosbox-x:src/dos/dos.cpp 3186-3187, dosbox-x:src/dos/dos.cpp 3185-3187 do the row
+int21	ibm-pc:call:0x21/0x6C	agrees dosbox-x 10	ok	cited dosbox-x:src/dos/dos.cpp 3184 do the row
+int21	ibm-pc:call:0x21/0x6C	unfollowed dosbox-x 10b	ok	cited dosbox-x:src/dos/dos.cpp 3183 is the call the row goes through and the table leaves it to the engine
+int21	ibm-pc:call:0x21/0x6D	1	ok	says only what rbil61:INTERRUP.H 3090 say
+int21	ibm-pc:call:0x21/0x6D	2	ok	says only what rbil61:INTERRUP.H 3092 say
+int21	ibm-pc:call:0x21/0x6D	3	ok	says only what rbil61:INTERRUP.H 3093-3094 say
+int21	ibm-pc:call:0x21/0x6D	4	ok	says only what rbil61:INTERRUP.H 3095-3098 say
+int21	ibm-pc:call:0x21/0x6D	5	ok	says only what rbil61:INTERRUP.H 3099-3100 say
+int21	ibm-pc:call:0x21/0x6D	6	ok	says only what rbil61:INTERRUP.H 3101-3104 say
+int21	ibm-pc:call:0x21/0x6D	7	ok	says only what rbil61:INTERRUP.H 3105 say
+int21	ibm-pc:call:0x21/0x6D	8	ok	says only what dosbox-x:src/dos/dos.cpp 3191-3193, dosbox-x:src/dos/dos.cpp 3418-3420 say
+int21	ibm-pc:call:0x21/0x6D	9	ok	says only what dosbox-x:src/dos/dos.cpp 3191-3193 say
+int21	ibm-pc:call:0x21/0x6D	10	ok	says only what dosbox-x:src/dos/dos.cpp 3191-3193 say
+int21	ibm-pc:call:0x21/0x6D	11	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6D	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3420, dosbox-x:src/dos/dos.cpp 3420 do the row
+int21	ibm-pc:call:0x21/0x6E	1	ok	says only what rbil61:INTERRUP.H 3132 say
+int21	ibm-pc:call:0x21/0x6E	2	ok	says only what rbil61:INTERRUP.H 3134-3135 say
+int21	ibm-pc:call:0x21/0x6E	3	ok	says only what rbil61:INTERRUP.H 3136-3138 say
+int21	ibm-pc:call:0x21/0x6E	4	ok	says only what rbil61:INTERRUP.H 3139-3140 say
+int21	ibm-pc:call:0x21/0x6E	5	ok	says only what rbil61:INTERRUP.H 3141-3142 say
+int21	ibm-pc:call:0x21/0x6E	6	ok	says only what dosbox-x:src/dos/dos.cpp 3194-3196, dosbox-x:src/dos/dos.cpp 3418-3420 say
+int21	ibm-pc:call:0x21/0x6E	7	ok	says only what dosbox-x:src/dos/dos.cpp 3194-3196 say
+int21	ibm-pc:call:0x21/0x6E	8	ok	says only what dosbox-x:src/dos/dos.cpp 3194-3196 say
+int21	ibm-pc:call:0x21/0x6E	9	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6E	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3420, dosbox-x:src/dos/dos.cpp 3420 do the row
+int21	ibm-pc:call:0x21/0x6F	1	ok	says only what rbil61:INTERRUP.H 3168 say
+int21	ibm-pc:call:0x21/0x6F	2	ok	says only what rbil61:INTERRUP.H 3170-3172 say
+int21	ibm-pc:call:0x21/0x6F	3	ok	says only what rbil61:INTERRUP.H 3186 say
+int21	ibm-pc:call:0x21/0x6F	4	ok	says only what rbil61:INTERRUP.H 3188 say
+int21	ibm-pc:call:0x21/0x6F	5	ok	says only what rbil61:INTERRUP.H 3189-3190 say
+int21	ibm-pc:call:0x21/0x6F	6	ok	says only what rbil61:INTERRUP.H 3193 say
+int21	ibm-pc:call:0x21/0x6F	7	ok	says only what rbil61:INTERRUP.H 3195 say
+int21	ibm-pc:call:0x21/0x6F	8	ok	says only what rbil61:INTERRUP.H 3196-3201 say
+int21	ibm-pc:call:0x21/0x6F	9	ok	says only what rbil61:INTERRUP.H 3209 say
+int21	ibm-pc:call:0x21/0x6F	10	ok	says only what rbil61:INTERRUP.H 3211 say
+int21	ibm-pc:call:0x21/0x6F	11	ok	says only what rbil61:INTERRUP.H 3212-3213 say
+int21	ibm-pc:call:0x21/0x6F	12	ok	says only what rbil61:INTERRUP.H 3214-3215 say
+int21	ibm-pc:call:0x21/0x6F	13	ok	says only what rbil61:INTERRUP.H 3216 say
+int21	ibm-pc:call:0x21/0x6F	14	ok	says only what dosbox-x:src/dos/dos.cpp 3198-3200, dosbox-x:src/dos/dos.cpp 3418-3420 say
+int21	ibm-pc:call:0x21/0x6F	15	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6F	16	ok	says only what dosbox-x:src/dos/dos.cpp 3198-3200 say
+int21	ibm-pc:call:0x21/0x6F	17	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6F	18	ok	says only what dosbox-x:src/dos/dos.cpp 3198-3200 say
+int21	ibm-pc:call:0x21/0x6F	19	vs	the cited body does exactly row 8's third clause (3199-3201: AL=00h, CF, ES:BX and buffer unchanged), so the differs shows no difference; agrees over that clause
+int21	ibm-pc:call:0x21/0x6F	20	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6F	21	ok	says only what dosbox-x:src/dos/dos.cpp 3417-3421 say
+int21	ibm-pc:call:0x21/0x6F	22	ok	says only what dosbox-x:src/dos/dos.cpp 3198-3200 say
+int21	ibm-pc:call:0x21/0x66	0	ok	says only what dosbox-x:src/dos/dos.cpp 3056 say
+int21	ibm-pc:call:0x21/0x66	P	ok	says only what dosbox-x:src/dos/dos.cpp 3056-3057 say
+int21	ibm-pc:call:0x21/0x66	1	ok	says only what dosbox-x:src/dos/dos.cpp 3121-3125 say
+int21	ibm-pc:call:0x21/0x66/0x01	1	ok	says only what rbil61:INTERRUP.H 2560 say
+int21	ibm-pc:call:0x21/0x66/0x01	2	ok	says only what rbil61:INTERRUP.H 2562-2563 say
+int21	ibm-pc:call:0x21/0x66/0x01	3	ok	says only what rbil61:INTERRUP.H 2564-2566 say
+int21	ibm-pc:call:0x21/0x66/0x01	4	ok	says only what dosbox-x:src/dos/dos.cpp 3059-3063 say
+int21	ibm-pc:call:0x21/0x66/0x01	5	ok	says only what dosbox-x:src/dos/dos.cpp 3061-3062 say
+int21	ibm-pc:call:0x21/0x66/0x02	1	ok	says only what rbil61:INTERRUP.H 2569 say
+int21	ibm-pc:call:0x21/0x66/0x02	2	ok	says only what rbil61:INTERRUP.H 2571 say
+int21	ibm-pc:call:0x21/0x66/0x02	3	ok	says only what rbil61:INTERRUP.H 2572 say
+int21	ibm-pc:call:0x21/0x66/0x02	4	ok	says only what rbil61:INTERRUP.H 2573-2574 say
+int21	ibm-pc:call:0x21/0x66/0x02	4b	ok	says only what rbil61:INTERRUP.H 2575 say
+int21	ibm-pc:call:0x21/0x66/0x02	5	ok	says only what rbil61:INTERRUP.H 2576-2577 say
+int21	ibm-pc:call:0x21/0x66/0x02	7	ok	says only what dosbox-x:src/dos/dos.cpp 3065-3119 say
+int21	ibm-pc:call:0x21/0x66/0x02	9	ok	says only what dosbox-x:src/dos/dos.cpp 3112-3115 say
+int21	ibm-pc:call:0x21/0x66/0x02	10	ok	says only what dosbox-x:src/dos/dos.cpp 3067-3074 say
+int21	ibm-pc:call:0x21/0x66/0x02	11	ok	says only what dosbox-x:src/dos/dos.cpp 3086 say
+int21	ibm-pc:call:0x21/0x66/0x02	13	ok	says only what dosbox-x:src/dos/dos.cpp 3077-3082 say
+int21	ibm-pc:call:0x21/0x66/0x02	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3077 do the row
+int21	ibm-pc:call:0x21/0x66/0x02	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3072-3074, dosbox-x:src/dos/dos.cpp 3080-3082 do the row
+int21	ibm-pc:call:0x21/0x66/0x02	agrees dosbox-x 4b	ok	cited dosbox-x:src/dos/dos.cpp 3117 do the row
+int21	ibm-pc:call:0x21/0x65	1	ok	says only what rbil61:INTERRUP.H 2408 say
+int21	ibm-pc:call:0x21/0x65	2	ok	says only what rbil61:INTERRUP.H 2410-2417 say
+int21	ibm-pc:call:0x21/0x65	3	ok	says only what rbil61:INTERRUP.H 2418 say
+int21	ibm-pc:call:0x21/0x65	4	ok	says only what rbil61:INTERRUP.H 2419 say
+int21	ibm-pc:call:0x21/0x65	5	ok	says only what rbil61:INTERRUP.H 2420 say
+int21	ibm-pc:call:0x21/0x65	6	ok	says only what rbil61:INTERRUP.H 2421 say
+int21	ibm-pc:call:0x21/0x65	7	ok	says only what rbil61:INTERRUP.H 2422-2423 say
+int21	ibm-pc:call:0x21/0x65	8	ok	says only what rbil61:INTERRUP.H 2424-2426 say
+int21	ibm-pc:call:0x21/0x65	9	ok	says only what rbil61:INTERRUP.H 2427-2429 say
+int21	ibm-pc:call:0x21/0x65	10	ok	says only what rbil61:INTERRUP.H 2430-2431 say
+int21	ibm-pc:call:0x21/0x65	11	ok	says only what rbil61:INTERRUP.H 2432 say
+int21	ibm-pc:call:0x21/0x65	12	ok	says only what rbil61:INTERRUP.H 2433 say
+int21	ibm-pc:call:0x21/0x65	14	ok	says only what dosbox-x:src/dos/dos.cpp 2926-2936 say
+int21	ibm-pc:call:0x21/0x65	15	over	cited 2929-2933 show DOS_SetError(DOSERR_FUNCTION_NUMBER_INVALID) and CALLBACK_SCF(true), not the value 0x0001 nor the store (true around: src/dos/dos.cpp:396-397 and include/dos_system.h:35)
+int21	ibm-pc:call:0x21/0x65/0x01	1	ok	says only what rbil61:INTERRUP.H 2411 say
+int21	ibm-pc:call:0x21/0x65/0x01	2	ok	says only what rbil61:INTERRUP.H 2437-2444 say
+int21	ibm-pc:call:0x21/0x65/0x01	4	ok	says only what dosbox-x:src/dos/dos.cpp 2940-2942 say
+int21	ibm-pc:call:0x21/0x65/0x01	5	ok	says only what dosbox-x:src/dos/dos.cpp 2965-2968 say
+int21	ibm-pc:call:0x21/0x65/0x01	6	ok	says only what dosbox-x:src/dos/dos.cpp 2953-2962 say
+int21	ibm-pc:call:0x21/0x65/0x01	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2938-2939, dosbox-x:src/dos/dos.cpp 2964-2968 do the row
+int21	ibm-pc:call:0x21/0x65/0x05	1	ok	says only what rbil61:INTERRUP.H 2415 say
+int21	ibm-pc:call:0x21/0x65/0x05	2	ok	says only what rbil61:INTERRUP.H 2451-2452, rbil61:INTERRUP.H 2477-2488 say
+int21	ibm-pc:call:0x21/0x65/0x05	5	ok	says only what rbil61:INTERRUP.H 2489 say
+int21	ibm-pc:call:0x21/0x65/0x05	4	ok	says only what dosbox-x:src/dos/dos.cpp 2976 say
+int21	ibm-pc:call:0x21/0x65/0x05	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2974-2975 do the row
+int21	ibm-pc:call:0x21/0x65/0x02	1	ok	says only what rbil61:INTERRUP.H 2412 say
+int21	ibm-pc:call:0x21/0x65/0x02	2	ok	says only what rbil61:INTERRUP.H 2445-2446, rbil61:INTERRUP.H 2459-2463 say
+int21	ibm-pc:call:0x21/0x65/0x02	4	ok	says only what dosbox-x:src/dos/dos.cpp 2983 say
+int21	ibm-pc:call:0x21/0x65/0x02	5	ok	says only what dosbox-x:src/dos/dos.cpp 2982 say
+int21	ibm-pc:call:0x21/0x65/0x02	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2981-2982 do the row
+int21	ibm-pc:call:0x21/0x65/0x04	1	ok	says only what rbil61:INTERRUP.H 2414 say
+int21	ibm-pc:call:0x21/0x65/0x04	2	ok	says only what rbil61:INTERRUP.H 2449-2450, rbil61:INTERRUP.H 2471-2475 say
+int21	ibm-pc:call:0x21/0x65/0x04	4	ok	says only what dosbox-x:src/dos/dos.cpp 2983 say
+int21	ibm-pc:call:0x21/0x65/0x04	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2981-2982 do the row
+int21	ibm-pc:call:0x21/0x65/0x06	1	ok	says only what rbil61:INTERRUP.H 2416 say
+int21	ibm-pc:call:0x21/0x65/0x06	2	ok	says only what rbil61:INTERRUP.H 2453-2454, rbil61:INTERRUP.H 2492-2496 say
+int21	ibm-pc:call:0x21/0x65/0x06	4	ok	says only what dosbox-x:src/dos/dos.cpp 2989 say
+int21	ibm-pc:call:0x21/0x65/0x06	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 2987-2988 do the row
+int21	ibm-pc:call:0x21/0x65/0x03	1	ok	says only what rbil61:INTERRUP.H 2413 say
+int21	ibm-pc:call:0x21/0x65/0x03	2	ok	says only what rbil61:INTERRUP.H 2447-2448, rbil61:INTERRUP.H 2465-2469 say
+int21	ibm-pc:call:0x21/0x65/0x03	3	ok	says only what dosbox-x:src/dos/dos.cpp 2992-2996 say
+int21	ibm-pc:call:0x21/0x65/0x03	4	ok	says only what dosbox-x:src/dos/dos.cpp 2997 say
+int21	ibm-pc:call:0x21/0x65/0x07	1	ok	says only what rbil61:INTERRUP.H 2417 say
+int21	ibm-pc:call:0x21/0x65/0x07	2	ok	says only what rbil61:INTERRUP.H 2455-2456, rbil61:INTERRUP.H 2498-2502 say
+int21	ibm-pc:call:0x21/0x65/0x07	4	ok	says only what dosbox-x:src/dos/dos.cpp 2997 say
+int21	ibm-pc:call:0x21/0x65/0x07	5	ok	says only what dosbox-x:src/dos/dos.cpp 2994-3000 say
+int21	ibm-pc:call:0x21/0x65/0x20	1	ok	says only what rbil61:INTERRUP.H 2505 say
+int21	ibm-pc:call:0x21/0x65/0x20	2	ok	says only what rbil61:INTERRUP.H 2507-2510 say
+int21	ibm-pc:call:0x21/0x65/0x20	3	ok	says only what rbil61:INTERRUP.H 2516-2517 say
+int21	ibm-pc:call:0x21/0x65/0x20	4	ok	says only what rbil61:INTERRUP.H 2518 say
+int21	ibm-pc:call:0x21/0x65/0x20	5	ok	says only what rbil61:INTERRUP.H 2519-2520 say
+int21	ibm-pc:call:0x21/0x65/0x20	6	ok	says only what rbil61:INTERRUP.H 2521 say
+int21	ibm-pc:call:0x21/0x65/0x20	7	ok	says only what dosbox-x:src/dos/dos.cpp 3001 say
+int21	ibm-pc:call:0x21/0x65/0x20	10	ok	says only what dosbox-x:src/dos/dos.cpp 3001-3008 say
+int21	ibm-pc:call:0x21/0x65/0x20	11	ok	says only what dosbox-x:src/dos/dos.cpp 3004 say
+int21	ibm-pc:call:0x21/0x65/0x20	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3003-3005 do the row
+int21	ibm-pc:call:0x21/0x65/0x20	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3007 do the row
+int21	ibm-pc:call:0x21/0x65/0x21	1	ok	says only what rbil61:INTERRUP.H 2505 say
+int21	ibm-pc:call:0x21/0x65/0x21	2	ok	says only what rbil61:INTERRUP.H 2511-2513 say
+int21	ibm-pc:call:0x21/0x65/0x21	3	ok	says only what rbil61:INTERRUP.H 2516-2517 say
+int21	ibm-pc:call:0x21/0x65/0x21	4	ok	says only what rbil61:INTERRUP.H 2518 say
+int21	ibm-pc:call:0x21/0x65/0x21	5	ok	says only what rbil61:INTERRUP.H 2519-2520 say
+int21	ibm-pc:call:0x21/0x65/0x21	6	ok	says only what rbil61:INTERRUP.H 2521 say
+int21	ibm-pc:call:0x21/0x65/0x21	7	ok	says only what dosbox-x:src/dos/dos.cpp 3009-3013 say
+int21	ibm-pc:call:0x21/0x65/0x21	11	ok	says only what dosbox-x:src/dos/dos.cpp 3015 say
+int21	ibm-pc:call:0x21/0x65/0x21	12	ok	says only what dosbox-x:src/dos/dos.cpp 3016-3022 say
+int21	ibm-pc:call:0x21/0x65/0x21	agrees dosbox-x 2	agrees-no	cites 3012 and 3020-3022, which work on the local data; DS:DX is set at 3011 (data = SegPhys(ds) + reg_dx), not cited
+int21	ibm-pc:call:0x21/0x65/0x21	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3024 do the row
+int21	ibm-pc:call:0x21/0x65/0x22	1	ok	says only what rbil61:INTERRUP.H 2505 say
+int21	ibm-pc:call:0x21/0x65/0x22	2	ok	says only what rbil61:INTERRUP.H 2514-2515 say
+int21	ibm-pc:call:0x21/0x65/0x22	3	ok	says only what rbil61:INTERRUP.H 2516-2517 say
+int21	ibm-pc:call:0x21/0x65/0x22	4	ok	says only what rbil61:INTERRUP.H 2518 say
+int21	ibm-pc:call:0x21/0x65/0x22	5	ok	says only what rbil61:INTERRUP.H 2519-2520 say
+int21	ibm-pc:call:0x21/0x65/0x22	6	ok	says only what rbil61:INTERRUP.H 2521 say
+int21	ibm-pc:call:0x21/0x65/0x22	7	ok	says only what dosbox-x:src/dos/dos.cpp 3009-3013 say
+int21	ibm-pc:call:0x21/0x65/0x22	10	ok	says only what dosbox-x:src/dos/dos.cpp 3015 say
+int21	ibm-pc:call:0x21/0x65/0x22	11	ok	says only what dosbox-x:src/dos/dos.cpp 3016-3022 say
+int21	ibm-pc:call:0x21/0x65/0x22	agrees dosbox-x 2	agrees-no	cites 3013 and 3020-3022, which work on the local data; DS:DX is set at 3011 (data = SegPhys(ds) + reg_dx), not cited
+int21	ibm-pc:call:0x21/0x65/0x22	agrees dosbox-x 4	ok	cited dosbox-x:src/dos/dos.cpp 3024 do the row
+int21	ibm-pc:call:0x21/0x65/0x23	1	ok	says only what rbil61:INTERRUP.H 2523 say
+int21	ibm-pc:call:0x21/0x65/0x23	2	ok	says only what rbil61:INTERRUP.H 2525 say
+int21	ibm-pc:call:0x21/0x65/0x23	3	ok	says only what rbil61:INTERRUP.H 2526 say
+int21	ibm-pc:call:0x21/0x65/0x23	4	ok	says only what rbil61:INTERRUP.H 2527-2528 say
+int21	ibm-pc:call:0x21/0x65/0x23	5	ok	says only what rbil61:INTERRUP.H 2528-2532 say
+int21	ibm-pc:call:0x21/0x65/0x23	6	ok	says only what rbil61:INTERRUP.H 2533-2535 say
+int21	ibm-pc:call:0x21/0x65/0x23	7	ok	says only what rbil61:INTERRUP.H 2536-2538 say
+int21	ibm-pc:call:0x21/0x65/0x23	8	ok	says only what dosbox-x:src/dos/dos.cpp 3026 say
+int21	ibm-pc:call:0x21/0x65/0x23	10	ok	says only what dosbox-x:src/dos/dos.cpp 3036-3039 say
+int21	ibm-pc:call:0x21/0x65/0x23	11	ok	says only what dosbox-x:src/dos/dos.cpp 3033-3047 say
+int21	ibm-pc:call:0x21/0x65/0x23	13	ok	says only what dosbox-x:src/dos/dos.cpp 3041-3045 say
+int21	ibm-pc:call:0x21/0x65/0x23	agrees dosbox-x 2	ok	cited dosbox-x:src/dos/dos.cpp 3039 do the row
+int21	ibm-pc:call:0x21/0x65/0x23	agrees dosbox-x 5	ok	cited dosbox-x:src/dos/dos.cpp 3041-3048 do the row

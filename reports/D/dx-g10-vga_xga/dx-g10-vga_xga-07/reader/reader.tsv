@@ -1,0 +1,105 @@
+vga_xga	vga_xga:register:0x86E9	1	ok	8666-8667 name CUR_X at 86E8H read/write; 8674-8675 give bits 11-0 position and 15-12 reserved.
+vga_xga	vga_xga:register:0x86E9	2	ok	8674-8675: the 15-8 byte holds position bits 11-8 and the four reserved bits.
+vga_xga	vga_xga:register:0x86E9	3	ok	8669-8673 writing the register sets the horizontal coordinate; 8674-8675 fix the fields.
+vga_xga	vga_xga:register:0x86E9	4	over	the cites show default and return 0xffffffff under 32 bits with len 4; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0x86E9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x86E9	closure dosbox-x:src/hardware/vga_xga.cpp:3238-3239	ok	registration pair for 86e9 quoted whole at pin.
+vga_xga	vga_xga:register:0x86E9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x86E9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x8EE9	1	wrong	8122 says "Bits 15-14 Reserved" and 8121 "Bits 13-0 LINE PARAMETER DIAGONAL STEP CONSTANT"; the parenthetical assigns the constant to bits 15-14.
+vga_xga	vga_xga:register:0x8EE9	2	wrong	the same cited 8118/8122 both say reserved; the diagonal step constant is bits 13-0 at 8121, not 15-14.
+vga_xga	vga_xga:register:0x8EE9	3	wrong	the same cited 8118/8122 both say reserved; the diagonal step constant is bits 13-0 at 8121, not 15-14.
+vga_xga	vga_xga:register:0x8EE9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0x8EE9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x8EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3246-3247	ok	registration pair for 8ee9 quoted whole at pin.
+vga_xga	vga_xga:register:0x8EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x8EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x92E9	1	ok	8704-8705 name ERR_TERM at 92E8H; 8712-8713 give bits 13-0 and 15-14 reserved.
+vga_xga	vga_xga:register:0x92E9	2	ok	8712-8713: the 15-8 byte holds error bits 13-8 and the two reserved bits.
+vga_xga	vga_xga:register:0x92E9	3	ok	8707 gives the error term; 8712-8713 fix the fields.
+vga_xga	vga_xga:register:0x92E9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0x92E9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x92E9	closure dosbox-x:src/hardware/vga_xga.cpp:3251-3252	ok	registration pair for 92e9 quoted whole at pin.
+vga_xga	vga_xga:register:0x92E9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x92E9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x96E9	1	ok	8714-8715 name MAJ_AXIS_PCNT at 96E8H; 8719-8721 give bits 11-0 and 15-12 reserved.
+vga_xga	vga_xga:register:0x96E9	2	ok	8719-8721: the 15-8 byte holds count bits 11-8 and the four reserved bits.
+vga_xga	vga_xga:register:0x96E9	3	ok	8717-8718 give the counts; 8719-8721 fix the fields.
+vga_xga	vga_xga:register:0x96E9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0x96E9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x96E9	closure dosbox-x:src/hardware/vga_xga.cpp:3256-3257	ok	registration pair for 96e9 quoted whole at pin.
+vga_xga	vga_xga:register:0x96E9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x96E9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE8	1	ok	8846-8848 name SHORT_STROKE and the write-only address 9EE8H; 8849-8850 two vectors drawn one at a time.
+vga_xga	vga_xga:register:0x9EE8	2	over	8855-8873 give the low-byte field layout only; no cited line calls that byte the first vector (true around: datasheet:S3-Trio64VPlus.raw.txt:8875, which calls bits 15-8 the second).
+vga_xga	vga_xga:register:0x9EE8	3	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x9EE8	closure dosbox-x:src/hardware/vga_xga.cpp:3264-3265	ok	registration pair for 9ee8 quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE8	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE8	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE9	1	ok	5852-5853 put one vector in the low byte and one in the high; 8875 makes bits 15-8 duplicate bits 7-0.
+vga_xga	vga_xga:register:0x9EE9	2	ok	5852-5853 and 8875: the high byte holds the second vector.
+vga_xga	vga_xga:register:0x9EE9	3	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0x9EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3266-3267	ok	registration pair for 9ee9 quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0x9EE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xA6E9	1	ok	8895-8896 name FRGD_COLOR at A6E8H read/write; 8905-8907 bits 31-0 and the two forms.
+vga_xga	vga_xga:register:0xA6E9	2	ok	8905 makes bits 31-0 the colour, so the 15-8 byte is colour bits 15-8.
+vga_xga	vga_xga:register:0xA6E9	3	ok	8905 makes bits 31-0 the colour, so a write of the 15-8 byte sets colour bits 15-8.
+vga_xga	vga_xga:register:0xA6E9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0xA6E9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xA6E9	closure dosbox-x:src/hardware/vga_xga.cpp:3274-3275	ok	registration pair for a6e9 quoted whole at pin.
+vga_xga	vga_xga:register:0xA6E9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xA6E9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xAAE9	1	ok	8914-8915 name WRT_MASK at AAE8H; 8921 and 8924-8926 give bits 31-0 and the two forms.
+vga_xga	vga_xga:register:0xAAE9	2	ok	8921-8923: bit i updates bitplane i, so bits 15-8 are planes 8 to 15.
+vga_xga	vga_xga:register:0xAAE9	3	ok	8921-8923: bit i updates bitplane i, so bits 15-8 are planes 8 to 15.
+vga_xga	vga_xga:register:0xAAE9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0xAAE9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xAAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3279-3280	ok	registration pair for aae9 quoted whole at pin.
+vga_xga	vga_xga:register:0xAAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xAAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xAEE9	1	ok	8931-8932 name RD_MASK at AEE8H; 8938 and 8944-8946 give bits 31-0 and the two forms.
+vga_xga	vga_xga:register:0xAEE9	2	ok	8938-8940: bit i is a data source, so bits 15-8 are planes 8 to 15.
+vga_xga	vga_xga:register:0xAEE9	3	ok	8938-8940: bit i is a data source, so bits 15-8 are planes 8 to 15.
+vga_xga	vga_xga:register:0xAEE9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0xAEE9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xAEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3284-3285	ok	registration pair for aee9 quoted whole at pin.
+vga_xga	vga_xga:register:0xAEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xAEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xB2E9	1	ok	8952-8953 name COLOR_CMP at B2E8H read/write; 8962-8964 give bits 31-0 and the two forms.
+vga_xga	vga_xga:register:0xB2E9	2	ok	8962 makes bits 31-0 the comparison colour, so the 15-8 byte is colour bits 15-8.
+vga_xga	vga_xga:register:0xB2E9	3	ok	8962 makes bits 31-0 the comparison colour, so a write of the 15-8 byte sets colour bits 15-8.
+vga_xga	vga_xga:register:0xB2E9	4	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0xB2E9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xB2E9	closure dosbox-x:src/hardware/vga_xga.cpp:3289-3290	ok	registration pair for b2e9 quoted whole at pin.
+vga_xga	vga_xga:register:0xB2E9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xB2E9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xBEE9	1	ok	8520-8522 name the read data register and the read-only address BEE8H; 8531-8532 put the index in bits 15-12.
+vga_xga	vga_xga:register:0xBEE9	2	ok	8523-8525: a read returns the register that bits 2-0 of the index select.
+vga_xga	vga_xga:register:0xBEE9	3	ok	8531-8532: the write carries the register index in bits 15-12.
+vga_xga	vga_xga:register:0xBEE9	4	ok	8527-8530 state the pipelining and the NOP to issue, which is advice to the programmer.
+vga_xga	vga_xga:register:0xBEE9	5	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xBEE9	6	over	the cites show default and return 0xffffffff; the truncation to 0FFH for a byte access is not in them (true around: src/hardware/iohandler.cpp:533).
+vga_xga	vga_xga:register:0xBEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3297-3298	ok	registration pair for bee9 quoted whole at pin.
+vga_xga	vga_xga:register:0xBEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xBEE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xBAE9	1	ok	8969-8971 name both mix registers at B6E8H and BAE8H read/write with an undefined default.
+vga_xga	vga_xga:register:0xBAE9	2	ok	9009 "Bits 15-7 Reserved" and 8538 give write=0 read=undefined.
+vga_xga	vga_xga:register:0xBAE9	3	ok	9009 and 8538: the reserved bits are written zero.
+vga_xga	vga_xga:register:0xBAE9	4	over	3022-3028 show the non-ViRGE log; 3018 only calls S3D_Write, whose refusal for this port is not shown (true around: src/hardware/vga_s3d.cpp:919-921).
+vga_xga	vga_xga:register:0xBAE9	5	vs	9009 and 8538 speak of the reserved bits' read, so a fixed 0FFH is a differs on row 2, not an extra.
+vga_xga	vga_xga:register:0xBAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3302-3303	ok	registration pair for bae9 quoted whole at pin.
+vga_xga	vga_xga:register:0xBAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xBAE9	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xE2E0	1	ok	3308-3309 register E2E0 for XGA_Write and XGA_Read with IO_MB, IO_MW and IO_MD.
+vga_xga	vga_xga:register:0xE2E0	2	ok	3006-3011 put E2E0 in the D000-EFFF image transfer range on a ViRGE; 3022-3028 log it otherwise.
+vga_xga	vga_xga:register:0xE2E0	3	ok	3185 and 3196-3198: the read default returns 0xffffffff.
+vga_xga	vga_xga:register:0xE2E0	closure dosbox-x:src/hardware/vga_xga.cpp:3308-3309	ok	registration pair for e2e0 quoted whole at pin.
+vga_xga	vga_xga:register:0xE2E0	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xE2E0	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xE2EA	1	ok	8690-8693 name PIX_TRANS_EXT, write-only at E2EAH, the extension of E2E8H for 32-bit operations.
+vga_xga	vga_xga:register:0xE2EA	2	ok	8694 makes bits 15-0 the image write data.
+vga_xga	vga_xga:register:0xE2EA	3	ok	3006-3011 feed the image transfer port on a ViRGE; 3022-3028 log it for a non-ViRGE.
+vga_xga	vga_xga:register:0xE2EA	closure dosbox-x:src/hardware/vga_xga.cpp:3311-3312	ok	registration pair for e2ea quoted whole at pin.
+vga_xga	vga_xga:register:0xE2EA	closure dosbox-x:src/hardware/vga_xga.cpp:3004-3029	ok	write default branch quoted whole at pin.
+vga_xga	vga_xga:register:0xE2EA	closure dosbox-x:src/hardware/vga_xga.cpp:3185-3198	ok	read default branch quoted whole at pin.

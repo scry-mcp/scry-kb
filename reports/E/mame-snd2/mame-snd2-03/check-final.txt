@@ -1,0 +1,2 @@
+ym2203 rc=0 TOTAL entries 29, items 630, open 0, faults 0
+final-check rc=0

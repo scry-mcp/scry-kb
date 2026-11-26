@@ -1,0 +1,729 @@
+2026-11-22T14:56:25	dx-doserr-01	writer	success	1.5736584000000002	1
+2026-11-22T14:57:26	dx-doserr-01	reader	success	0.5420428999999999	12
+2026-11-22T15:00:43	dx-doserr-01	corrector	success	0.5267112	23
+2026-11-22T15:00:43	dx-doserr-01	slice-end	rc=0
+2026-11-22T15:01:07	core-z80-01	writer	success	2.7548124	2
+2026-11-22T15:02:22	core-z80-01	reader	success	0.5244024	9
+2026-11-22T15:03:40	core-z80-01	corrector	success	0.5192949	16
+2026-11-22T15:03:41	core-z80-01	slice-end	rc=0
+2026-11-22T15:09:12	dx-int10-01	writer	success	5.0582845	8
+2026-11-22T15:14:40	dx-int10-01	reader	success	1.6128033000000006	30
+2026-11-22T15:14:43	dx-int21-01	writer	success	5.624852800000002	1
+2026-11-22T15:18:53	dx-svc2-01	writer	success	4.826037800000001	7
+2026-11-22T15:19:06	mame-sup2-01	writer	success	5.4783373	1
+2026-11-22T15:21:06	dx-int21-01	reader	success	1.6820330000000001	24
+2026-11-22T15:22:13	core-sound-01	writer	success	8.609430699999997	1
+2026-11-22T15:22:25	dx-int10-01	corrector	success	2.3357707000000003	60
+2026-11-22T15:22:28	dx-int10-01	slice-end	rc=1
+2026-11-22T15:23:13	mame-sup2-01	reader	success	1.0415843999999999	16
+2026-11-22T15:23:42	dx-svc2-01	reader	success	1.419569	21
+2026-11-22T15:24:19	dx-bios-01	writer	success	9.099252799999993	11
+2026-11-22T15:24:50	core-board2-01	writer	success	9.032717499999997	5
+2026-11-22T15:28:55	dx-svc2-01	corrector	success	1.4532748000000002	34
+2026-11-22T15:28:57	dx-svc2-01	slice-end	rc=0
+2026-11-22T15:29:07	dx-int21-01	corrector	success	2.1051939999999996	44
+2026-11-22T15:29:24	dx-int21-01	slice-end	rc=1
+2026-11-22T15:30:12	mame-sup2-01	corrector	success	2.0069599000000005	51
+2026-11-22T15:30:12	mame-sup2-01	slice-end	rc=0
+2026-11-22T15:32:50	core-sound-01	reader	success	2.3202202	41
+2026-11-22T15:39:17	core-board2-01	reader	success	3.7827498999999998	64
+2026-11-22T15:40:18	mame-cpu-01	writer	success	5.148608000000002	2
+2026-11-22T15:40:40	core-sound-01	corrector	success	2.1246263	55
+2026-11-22T15:40:43	core-sound-01	slice-end	rc=0
+2026-11-22T15:42:54	dx-bios-01	reader	success	4.229387000000001	60
+2026-11-22T15:44:57	core-board1-01	writer	success	6.134208600000002	25
+2026-11-22T15:48:00	mame-cpu-01	reader	success	1.6546319	37
+2026-11-22T15:48:33	dx-svc1-01	writer	success	5.623835599999998	114
+2026-11-22T15:52:10	core-board2-01	corrector	success	3.8496627	89
+2026-11-22T15:52:12	core-board2-01	slice-end	rc=0
+2026-11-22T15:52:39	mame-vid-01	writer	success	6.319012799999996	10
+2026-11-22T15:53:48	dx-svc1-01	reader	success	1.4245435999999998	27
+2026-11-22T15:55:17	mame-sup1-01	writer	success	6.646100900000001	11
+2026-11-22T15:55:26	dx-bios-01	corrector	success	3.4182610999999996	81
+2026-11-22T15:55:35	dx-bios-01	slice-end	rc=0
+2026-11-22T15:57:06	mame-cpu-01	corrector	success	2.1601231999999997	39
+2026-11-22T15:57:06	mame-cpu-01	slice-end	rc=3
+2026-11-22T15:58:01	mame-vid-01	reader	success	1.4180521000000001	20
+2026-11-22T16:01:38	core-board1-01	reader	success	4.768157700000001	62
+2026-11-22T16:01:57	dx-svc1-01	corrector	success	2.2721105	52
+2026-11-22T16:01:58	dx-svc1-01	slice-end	rc=0
+2026-11-22T16:02:06	mame-sup1-01	reader	success	1.8254120999999994	33
+2026-11-22T16:06:02	mame-vid-01	corrector	success	2.0715971000000004	49
+2026-11-22T16:06:03	mame-vid-01	slice-end	rc=9
+2026-11-22T16:13:31	mame-sup1-01	corrector	success	3.0216248	70
+2026-11-22T16:13:32	mame-sup1-01	slice-end	rc=0
+2026-11-22T16:15:59	mame-snd2-01	writer	success	4.684638699999999	6
+2026-11-22T16:16:01	mame-snd3-01	writer	success	6.134680799999996	1
+2026-11-22T16:18:04	mame-snd1-01	writer	success	6.299174700000001	16
+2026-11-22T16:19:35	core-board1-01	corrector	success	4.6714339	93
+2026-11-22T16:19:37	core-board1-01	slice-end	rc=0
+2026-11-22T16:20:58	mame-snd3-01	reader	success	1.3468177000000001	25
+2026-11-22T16:21:16	mame-snd2-01	reader	success	1.3078748000000002	20
+2026-11-22T16:23:57	mame-snd2-01	corrector	success	1.0360322000000002	30
+2026-11-22T16:23:57	mame-snd2-01	slice-end	rc=0
+2026-11-22T16:24:15	mame-snd1-01	reader	success	1.6739617000000002	23
+2026-11-22T16:27:53	mame-snd3-01	corrector	success	1.6852657000000002	36
+2026-11-22T16:27:53	mame-snd3-01	slice-end	rc=0
+2026-11-22T16:33:05	mame-snd1-01	corrector	success	2.2184037	51
+2026-11-22T16:33:07	mame-snd1-01	slice-end	rc=0
+2026-11-22T16:43:40	mame-snd1-01	fixup	success	0.6138201000000001	19
+2026-11-22T16:43:41	mame-snd1-01	fixup-end	rc=red
+2026-11-22T16:44:12	mame-vid-01	fixup	success	0.8685128999999999	30
+2026-11-22T16:45:14	mame-sup2-01	fixup	success	1.1380467999999997	33
+2026-11-22T16:46:48	mame-sup1-01	fixup	success	1.4587375999999999	40
+2026-11-22T16:47:15	core-sound-01	fixup	success	1.5465646000000002	47
+2026-11-22T16:47:17	core-sound-01	fixup-end	rc=red
+2026-11-22T16:47:58	dx-svc2-01	fixup	success	1.5762435000000001	41
+2026-11-22T16:48:54	dx-bios-01	fixup	success	1.3917260999999999	36
+2026-11-22T16:49:51	core-board1-01	fixup	success	2.2694051000000006	76
+2026-11-22T16:52:07	core-board2-01	fixup	success	2.5288367000000007	60
+2026-11-22T16:56:49	mame-snd1-01	fixup	success	0.33202660000000006	14
+2026-11-22T16:57:42	mame-vid-02	writer	success	0.6984084000000002	24
+2026-11-22T16:58:05	mame-vid-02	reader	success	0.3542474	8
+2026-11-22T16:58:28	mame-vid-02	corrector	success	0.3167075	8
+2026-11-22T16:58:28	mame-vid-02	slice-end	rc=0
+2026-11-22T16:59:34	mame-vid-03	writer	success	0.6247955000000001	19
+2026-11-22T16:59:54	mame-vid-03	reader	success	0.3449811	7
+2026-11-22T17:00:16	mame-vid-03	corrector	success	0.3163998	8
+2026-11-22T17:00:16	mame-vid-03	slice-end	rc=0
+2026-11-22T17:04:07	mame-cpu-01	corrector2-end	rc=0
+2026-11-22T17:06:10	dx-doserr-02	writer	success	1.4310780999999997	1
+2026-11-22T17:07:27	dx-doserr-02	reader	success	0.6743289000000001	19
+2026-11-22T17:08:12	dx-doserr-02	corrector	success	0.4669435	13
+2026-11-22T17:08:12	dx-doserr-02	slice-end	rc=0
+2026-11-22T17:14:57	mame-snd3-02	writer	success	4.697749399999998	1
+2026-11-22T17:15:51	dx-svc1-02	writer	success	5.185447599999998	6
+2026-11-22T17:15:58	mame-snd2-02	writer	success	5.5571166	6
+2026-11-22T17:20:37	mame-snd3-02	reader	success	1.422801	22
+2026-11-22T17:20:48	mame-snd2-02	reader	success	1.3465771999999998	23
+2026-11-22T17:21:09	mame-sup2-02	writer	success	7.930538099999997	7
+2026-11-22T17:21:56	dx-int21-02	writer	success	6.785884799999998	123
+2026-11-22T17:24:07	core-sound-01	fixup	success	1.0959297000000001	38
+2026-11-22T17:26:30	mame-snd3-02	corrector	success	1.3463407	29
+2026-11-22T17:26:31	mame-snd3-02	slice-end	rc=0
+2026-11-22T17:27:03	mame-snd1-02	writer	success	5.727998849999997	1
+2026-11-22T17:27:54	mame-snd2-02	corrector	success	1.157822	26
+2026-11-22T17:27:55	mame-snd2-02	slice-end	rc=0
+2026-11-22T17:29:41	mame-sup1-02	writer	success	9.0387369	131
+2026-11-22T17:34:48	dx-svc2-02	writer	success	3.3377890000000003	53
+2026-11-22T17:36:22	mame-snd2-03	writer	success	2.2395595999999998	4
+2026-11-22T17:38:50	mame-snd2-03	reader	success	0.6967384999999999	11
+2026-11-22T17:39:08	dx-svc2-02	reader	success	1.4083983	29
+2026-11-22T17:41:04	mame-snd2-03	corrector	success	0.9352832999999999	26
+2026-11-22T17:41:04	mame-snd2-03	slice-end	rc=0
+2026-11-22T17:41:30	mame-sup1-02	reader	success	3.1050370000000003	53
+2026-11-22T17:44:21	mame-cpu-02	writer	success	7.016149	8
+2026-11-22T17:44:23	dx-svc2-02	corrector	success	1.4708008999999997	37
+2026-11-22T17:44:26	dx-svc2-02	slice-end	rc=0
+2026-11-22T17:44:33	mame-snd1-02	reader	success	1.0127232000000002	19
+2026-11-22T17:46:55	dx-bios-02	writer	success	7.4112107999999965	116
+2026-11-22T17:47:12	mame-snd3-03	writer	success	6.2505676	1
+2026-11-22T17:48:09	mame-snd1-02	corrector	success	1.2503504999999997	36
+2026-11-22T17:48:10	mame-snd1-02	slice-end	rc=0
+2026-11-22T17:51:49	mame-snd3-03	reader	success	1.2785150999999997	23
+2026-11-22T17:52:00	mame-sup1-02	corrector	success	3.081408100000001	79
+2026-11-22T17:52:02	mame-sup1-02	slice-end	rc=0
+2026-11-22T17:53:43	dx-int21-02	reader	success	2.5896956	38
+2026-11-22T17:53:54	core-board2-02	writer	success	8.319228699999998	8
+2026-11-22T17:57:09	mame-sup2-02	reader	success	2.5771707000000013	45
+2026-11-22T17:59:03	mame-snd3-03	corrector	success	2.1834291	52
+2026-11-22T17:59:03	mame-snd3-03	slice-end	rc=0
+2026-11-22T18:07:11	mame-snd1-03	writer	success	5.412701699999999	5
+2026-11-22T18:07:24	mame-sup2-02	corrector	success	2.8184092000000005	78
+2026-11-22T18:07:30	mame-sup2-02	slice-end	rc=0
+2026-11-22T18:08:01	dx-int21-02	corrector	success	3.9876072000000002	94
+2026-11-22T18:08:25	dx-int21-02	slice-end	rc=0
+2026-11-22T18:10:07	core-sound-02	writer	success	4.307523100000002	6
+2026-11-22T18:10:11	mame-snd1-03	reader	success	0.8627492	13
+2026-11-22T18:11:18	core-board1-02	writer	success	6.4541208	7
+2026-11-22T18:12:30	mame-snd1-03	corrector	success	0.8902982	25
+2026-11-22T18:12:31	mame-snd1-03	slice-end	rc=0
+2026-11-22T18:12:52	mame-snd3-04	writer	success	4.153831425000001	10
+2026-11-22T18:13:35	mame-cpu-02	reader	success	1.8303189	43
+2026-11-22T18:15:45	mame-sup1-03	writer	success	5.844136599999999	6
+2026-11-22T18:16:29	mame-cpu-02	corrector	success	1.0621804000000001	32
+2026-11-22T18:16:30	mame-cpu-02	slice-end	rc=0
+2026-11-22T18:16:44	mame-snd3-04	reader	success	1.0593659	18
+2026-11-22T18:19:19	core-board2-02	reader	success	2.3340605999999995	43
+2026-11-22T18:20:30	mame-snd3-04	corrector	success	1.2478722000000002	39
+2026-11-22T18:20:30	mame-snd3-04	slice-end	rc=0
+2026-11-22T18:22:38	mame-vid-04	writer	success	4.112593599999999	6
+2026-11-22T18:27:10	core-board2-02	corrector	success	2.4017002999999995	63
+2026-11-22T18:27:12	core-board2-02	slice-end	rc=0
+2026-11-22T18:27:55	mame-vid-04	reader	success	1.4549621000000001	22
+2026-11-22T18:32:30	core-sound-02	reader	success	1.4753487999999997	35
+2026-11-22T18:32:39	dx-svc2-03	writer	success	5.779290300000001	95
+2026-11-22T18:33:42	mame-vid-04	corrector	success	1.7988877999999997	41
+2026-11-22T18:33:45	mame-vid-04	slice-end	rc=0
+2026-11-22T18:36:30	mame-snd3-05	writer	success	4.682209600000001	9
+2026-11-22T18:39:02	dx-int21-03	writer	success	5.974206299999997	7
+2026-11-22T18:39:21	dx-svc1-02	reader	success	1.7517080000000003	26
+2026-11-22T18:39:43	core-board1-02	reader	success	1.7656083999999999	26
+2026-11-22T18:40:01	mame-sup2-03	writer	success	8.810479000000003	8
+2026-11-22T18:40:59	core-sound-02	corrector	success	2.3357745	61
+2026-11-22T18:41:02	core-sound-02	slice-end	rc=0
+2026-11-22T18:41:36	mame-snd3-05	reader	success	1.2062165	15
+2026-11-22T18:44:52	dx-svc2-03	reader	success	1.6123674	22
+2026-11-22T18:44:58	dx-int10-02	writer	success	4.3911156999999985	1
+2026-11-22T18:45:46	dx-svc1-02	corrector	success	1.8052221000000004	37
+2026-11-22T18:45:51	dx-svc1-02	slice-end	rc=0
+2026-11-22T18:47:03	core-sound-03	writer	success	0.7877332	27
+2026-11-22T18:47:33	core-sound-03	reader	success	0.398929	9
+2026-11-22T18:47:54	core-sound-03	corrector	success	0.3092923	7
+2026-11-22T18:47:54	core-sound-03	slice-end	rc=0
+2026-11-22T18:48:00	mame-sup2-03	reader	success	2.0008003	25
+2026-11-22T18:48:00	core-board1-02	corrector	success	1.6834782000000001	38
+2026-11-22T18:48:02	core-board1-02	slice-end	rc=0
+2026-11-22T18:48:36	dx-bios-02	reader	success	2.649547900000001	66
+2026-11-22T18:49:16	mame-snd3-05	corrector	success	1.9634271000000003	44
+2026-11-22T18:49:16	mame-snd3-05	slice-end	rc=0
+2026-11-22T18:49:55	dx-svc2-03	corrector	success	1.5738111999999997	39
+2026-11-22T18:50:01	dx-svc2-03	slice-end	rc=0
+2026-11-22T18:50:23	mame-sup1-03	reader	success	1.4172295	26
+2026-11-22T18:53:18	dx-int10-02	reader	success	1.6599483999999998	27
+2026-11-22T18:53:41	mame-sup2-03	corrector	success	1.6383589999999997	50
+2026-11-22T18:53:44	mame-sup2-03	slice-end	rc=0
+2026-11-22T18:55:09	dx-bios-02	corrector	success	1.6019723999999997	37
+2026-11-22T18:55:47	dx-bios-02	slice-end	rc=0
+2026-11-22T18:56:52	dx-int10-02	corrector	success	1.1521795	31
+2026-11-22T18:56:57	dx-int10-02	slice-end	rc=0
+2026-11-22T18:58:49	mame-sup1-03	corrector	success	2.2574024	59
+2026-11-22T18:58:50	mame-sup1-03	slice-end	rc=0
+2026-11-22T18:59:01	dx-int21-03	reader	success	2.6343879000000006	45
+2026-11-22T18:59:23	dx-int21-03	corrector	success	0.4231573	10
+2026-11-22T18:59:24	dx-svc1-03	writer	success	1.3730833999999998	37
+2026-11-22T18:59:26	mame-sup1-04	writer	success	0.5332453	14
+2026-11-22T18:59:28	mame-snd3-06	writer	success	2.6364705	64
+2026-11-22T18:59:28	mame-sup2-04	writer	success	0	1
+2026-11-22T18:59:29	dx-svc2-04	writer	success	1.8177730000000003	46
+2026-11-22T18:59:32	dx-bios-03	writer	success	0	1
+2026-11-22T18:59:33	mame-sup1-04	reader	success	0	1
+2026-11-22T18:59:33	mame-snd3-06	reader	success	0	1
+2026-11-22T18:59:35	mame-sup2-04	reader	success	0	1
+2026-11-22T18:59:39	mame-sup1-04	corrector	success	0	1
+2026-11-22T18:59:41	mame-snd3-06	corrector	success	0	1
+2026-11-22T18:59:42	dx-svc2-04	reader	success	0	1
+2026-11-22T18:59:42	dx-svc1-03	reader	success	0	1
+2026-11-22T18:59:44	dx-int10-03	writer	success	0.9707197000000001	31
+2026-11-22T18:59:44	mame-snd3-06	slice-end	rc=0
+2026-11-22T18:59:45	mame-sup2-04	corrector	success	0	1
+2026-11-22T18:59:49	mame-sup1-04	slice-end	rc=0
+2026-11-22T18:59:50	dx-svc2-04	corrector	success	0	1
+2026-11-22T18:59:50	dx-svc1-03	corrector	success	0	1
+2026-11-22T18:59:51	mame-sup2-04	slice-end	rc=0
+2026-11-22T18:59:52	mame-snd3-07	writer	success	0	1
+2026-11-22T18:59:54	mame-sup1-05	writer	success	0	1
+2026-11-22T18:59:56	mame-sup2-05	writer	success	0	1
+2026-11-22T18:59:56	dx-svc2-04	slice-end	rc=0
+2026-11-22T18:59:57	mame-snd3-07	reader	success	0	1
+2026-11-22T19:00:01	dx-svc2-05	writer	success	0	1
+2026-11-22T19:00:04	mame-snd3-07	corrector	success	0	1
+2026-11-22T19:00:04	mame-sup1-05	reader	success	0	1
+2026-11-22T19:00:04	mame-snd3-07	slice-end	rc=0
+2026-11-22T19:00:05	dx-svc1-03	slice-end	rc=1
+2026-11-22T19:00:05	mame-sup2-05	reader	success	0	1
+2026-11-22T19:00:07	dx-int10-03	reader	success	0	1
+2026-11-22T19:00:09	mame-sup1-05	corrector	success	0	1
+2026-11-22T19:00:11	mame-sup2-05	corrector	success	0	1
+2026-11-22T19:00:11	dx-svc2-05	reader	success	0	1
+2026-11-22T19:00:12	mame-sup1-05	slice-end	rc=0
+2026-11-22T19:00:12	dx-int10-03	corrector	success	0	1
+2026-11-22T19:00:13	mame-sup2-05	slice-end	rc=0
+2026-11-22T19:00:15	dx-svc2-05	corrector	success	0	1
+2026-11-22T19:00:16	mame-sup2-06	writer	success	0	1
+2026-11-22T19:00:18	dx-svc2-05	slice-end	rc=0
+2026-11-22T19:00:19	mame-sup2-06	reader	success	0	1
+2026-11-22T19:00:20	dx-int10-03	slice-end	rc=0
+2026-11-22T19:00:23	mame-sup2-06	corrector	success	0	1
+2026-11-22T19:00:23	mame-sup2-06	slice-end	rc=0
+2026-11-22T19:00:23	dx-int10-04	writer	success	0	1
+2026-11-22T19:00:32	dx-int10-04	reader	success	0	1
+2026-11-22T19:00:34	dx-int10-04	corrector	success	0	1
+2026-11-22T19:00:35	core-board2-03	writer	success	2.9733044999999994	1
+2026-11-22T19:00:36	dx-int21-03	slice-end	rc=0
+2026-11-22T19:00:39	dx-int21-04	writer	success	0	1
+2026-11-22T19:00:40	core-board2-03	reader	success	0	1
+2026-11-22T19:00:41	dx-int10-04	slice-end	rc=0
+2026-11-22T19:00:43	core-board2-03	corrector	success	0	1
+2026-11-22T19:00:45	core-board2-03	slice-end	rc=0
+2026-11-22T19:00:49	dx-bios-03	reader	success	0	1
+2026-11-22T19:00:52	dx-bios-03	corrector	success	0	1
+2026-11-22T19:01:20	dx-int21-04	reader	success	0	1
+2026-11-22T19:01:23	dx-int21-04	corrector	success	0	1
+2026-11-22T19:01:33	dx-bios-03	slice-end	rc=0
+2026-11-22T19:01:36	dx-bios-04	writer	success	0	1
+2026-11-22T19:01:38	dx-bios-04	reader	success	0	1
+2026-11-22T19:01:41	dx-bios-04	corrector	success	0	1
+2026-11-22T19:01:41	dx-bios-04	slice-end	rc=0
+2026-11-22T19:01:44	dx-bios-05	writer	success	0	1
+2026-11-22T19:01:47	dx-bios-05	reader	success	0	1
+2026-11-22T19:01:50	dx-bios-05	corrector	success	0	1
+2026-11-22T19:01:50	dx-bios-05	slice-end	rc=0
+2026-11-22T19:02:00	dx-int21-04	slice-end	rc=0
+2026-11-22T19:02:03	dx-int21-05	writer	success	0	1
+2026-11-22T19:02:39	dx-int21-05	reader	success	0	1
+2026-11-22T19:02:42	dx-int21-05	corrector	success	0	1
+2026-11-22T19:03:15	dx-int21-05	slice-end	rc=0
+2026-11-22T19:03:17	dx-int21-06	writer	success	0	1
+2026-11-22T19:03:53	dx-int21-06	reader	success	0	1
+2026-11-22T19:03:55	dx-int21-06	corrector	success	0	1
+2026-11-22T19:04:29	dx-int21-06	slice-end	rc=0
+2026-11-22T19:04:31	dx-int21-07	writer	success	0	1
+2026-11-22T19:05:06	dx-int21-07	reader	success	0	1
+2026-11-22T19:05:09	dx-int21-07	corrector	success	0	1
+2026-11-22T19:05:42	dx-int21-07	slice-end	rc=0
+2026-11-23T17:43:10	dx-int21-04	writer	success	34.52309000000003	7
+2026-11-23T17:54:45	dx-int21-04	reader	success	12.604768000000004	105
+2026-11-23T18:05:59	dx-int21-04	corrector	success	10.497547000000004	85
+2026-11-23T18:06:41	dx-int21-04	slice-end	rc=0
+2026-11-23T19:30:37	dx-svc1-03	writer	success	1.90	5
+2026-11-23T19:31:05	dx-svc2-05	writer	success	1.90	1
+2026-11-23T19:37:47	dx-int10-03	writer	success	2.56	255
+2026-11-23T19:37:47	dx-svc1-03	reader	success	0.66	62
+2026-11-23T19:38:13	dx-bios-03	writer	success	2.68	7
+2026-11-23T19:40:48	dx-svc2-05	reader	success	0.98	68
+2026-11-23T19:44:54	dx-svc1-03	corrector	success	0.77	57
+2026-11-23T19:45:00	dx-svc1-03	slice-end	rc=0
+2026-11-23T19:45:35	dx-int10-03	reader	success	0.86	43
+2026-11-23T19:46:25	dx-bios-03	reader	success	0.82	59
+2026-11-23T19:48:09	dx-int21-05	writer	success	3.23	1
+2026-11-23T19:52:06	dx-svc2-05	corrector	success	0.98	96
+2026-11-23T19:52:09	dx-svc2-05	slice-end	rc=0
+2026-11-23T19:54:15	dx-bios-03	corrector	success	0.68	68
+2026-11-23T19:54:17	dx-int10-03	corrector	success	0.77	77
+2026-11-23T19:54:24	dx-int10-03	slice-end	rc=0
+2026-11-23T19:55:00	dx-bios-03	slice-end	rc=0
+2026-11-23T19:57:25	dx-int21-05	reader	success	0.57	64
+2026-11-23T19:59:55	dx-svc1-04	writer	success	1.15	17
+2026-11-23T20:04:32	dx-svc1-04	reader	success	0.29	39
+2026-11-23T20:07:10	dx-svc1-04	corrector	success	0.09	36
+2026-11-23T20:07:12	dx-svc1-04	slice-end	rc=0
+2026-11-23T20:13:22	dx-int21-05	corrector	success	0.88	106
+2026-11-23T20:14:11	dx-int21-05	slice-end	rc=0
+2026-11-23T20:15:51	dx-int21-06	slice-end	rc=0
+2026-11-23T20:16:24	dx-int10-04	writer	success	1.22	178
+2026-11-23T20:17:30	dx-int21-07	slice-end	rc=0
+2026-11-23T20:50:48	dx-int21-06	writer	success	0.58	21
+2026-11-23T20:58:11	dx-int21-06	reader	success	0.08	38
+2026-11-23T21:06:10	dx-int21-06	corrector	success	0.10	57
+2026-11-23T21:07:07	dx-int21-06	slice-end	rc=0
+2026-11-23T21:36:01	dx-int21-07	writer	success	0.40	11
+2026-11-23T21:51:01	dx-int21-07	reader	success	0.18	102
+2026-11-23T22:07:46	dx-int21-07	corrector	success	0.21	122
+2026-11-23T22:08:45	dx-int21-07	slice-end	rc=0
+2026-11-23T22:14:47	dx-svc1-05	reader	success	0.15	40
+2026-11-23T22:16:37	dx-bios-04	reader	success	0.22	32
+2026-11-23T22:17:09	dx-svc1-05	corrector	success	0.08	40
+2026-11-23T22:17:12	dx-svc1-05	slice-end	rc=0
+2026-11-23T22:21:08	dx-int10-03	writer	success	0.42	17
+2026-11-23T22:23:07	dx-bios-04	corrector	success	0.28	74
+2026-11-23T22:23:19	dx-bios-04	slice-end	rc=0
+2026-11-23T22:29:59	dx-int10-03	reader	success	0.26	76
+2026-11-23T22:35:02	dx-bios-05	writer	success	0.31	8
+2026-11-23T22:37:05	dx-bios-05	reader	success	0.03	22
+2026-11-23T22:37:17	dx-int10-03	corrector	success	0.19	73
+2026-11-23T22:37:24	dx-int10-03	slice-end	rc=1
+2026-11-23T22:41:31	dx-bios-05	corrector	success	0.17	52
+2026-11-23T22:41:42	dx-bios-05	slice-end	rc=0
+2026-11-23T22:43:16	dx-int10-04	reader	success	0.15	26
+2026-11-23T22:53:09	dx-int10-04	corrector	success	0.15	89
+2026-11-23T22:53:16	dx-int10-04	slice-end	rc=0
+2026-11-23T23:23:36	core-sound-01	fixup	success	0.10	75
+2026-11-23T23:46:14	core-sound-03	writer	success	0.26	12
+2026-11-23T23:54:28	core-sound-03	reader	success	0.17	44
+2026-11-24T00:01:08	core-sound-03	corrector	success	0.10	78
+2026-11-24T00:01:09	core-sound-03	slice-end	rc=0
+2026-11-24T10:06:55	mame-sup2-05	writer	success	1.95	244
+2026-11-24T10:17:35	mame-sup2-05	reader	success	0.39	80
+2026-11-24T10:28:07	mame-sup2-05	corrector	success	0.72	119
+2026-11-24T10:28:11	mame-sup2-05	slice-end	rc=0
+2026-11-24T10:50:16	mame-sup2-06	writer	success	0.69	16
+2026-11-24T10:56:28	mame-sup2-06	reader	success	0.19	48
+2026-11-24T11:03:05	mame-sup2-06	corrector	success	0.18	66
+2026-11-24T11:03:06	mame-sup2-06	slice-end	rc=0
+2026-11-24T11:23:09	mame-snd3-07	writer	success	0.25	10
+2026-11-24T11:29:04	mame-snd3-07	reader	success	0.08	39
+2026-11-24T11:32:40	mame-snd3-07	corrector	success	0.07	47
+2026-11-24T11:32:41	mame-snd3-07	slice-end	rc=0
+2026-11-24T11:55:52	mame-sup1-05	writer	success	0.63	8
+2026-11-24T12:01:32	mame-sup1-05	reader	success	0.19	28
+2026-11-24T12:11:46	mame-sup1-05	corrector	success	0.24	84
+2026-11-24T12:11:48	mame-sup1-05	slice-end	rc=0
+2026-11-24T14:25:35	mame-e2-sound-01	writer	none		0
+2026-11-24T14:30:47	mame-e2-sound-01	reader	success	0.14	24
+2026-11-24T14:36:52	mame-e2-sound-01	corrector	success	0.20	65
+2026-11-24T14:36:53	mame-e2-sound-01	slice-end	rc=0
+2026-11-24T14:54:57	mame-e2-video-01	writer	success	0.81	125
+2026-11-24T14:58:35	mame-e2-video-01	reader	success	0.15	31
+2026-11-24T14:58:51	mame-e2-sound-02	writer	success	0.60	74
+2026-11-24T15:00:57	mame-e2-sound-02	reader	success	0.09	13
+2026-11-24T15:02:19	mame-e2-video-01	corrector	success	0.18	44
+2026-11-24T15:02:20	mame-e2-video-01	slice-end	rc=0
+2026-11-24T15:04:18	mame-e2-sound-02	corrector	success	0.21	44
+2026-11-24T15:04:18	mame-e2-sound-02	slice-end	rc=0
+2026-11-24T15:16:19	mame-e2-video-02	writer	success	0.76	13
+2026-11-24T15:19:48	mame-e2-video-02	reader	success	0.13	28
+2026-11-24T15:20:35	mame-e2-sound-03	writer	success	0.80	9
+2026-11-24T15:22:29	mame-e2-video-02	corrector	success	0.10	33
+2026-11-24T15:22:29	mame-e2-video-02	slice-end	rc=0
+2026-11-24T15:23:44	mame-e2-sound-03	reader	success	0.13	23
+2026-11-24T15:26:08	mame-e2-sound-03	corrector	success	0.06	35
+2026-11-24T15:26:08	mame-e2-sound-03	slice-end	rc=0
+2026-11-24T15:42:58	mame-e2-sound-04	writer	success	0.67	83
+2026-11-24T15:47:37	mame-e2-sound-04	reader	success	0.22	27
+2026-11-24T15:50:35	mame-e2-video-03	writer	success	1.08	1
+2026-11-24T15:53:26	mame-e2-sound-04	corrector	success	0.13	62
+2026-11-24T15:53:26	mame-e2-sound-04	slice-end	rc=0
+2026-11-24T15:59:46	mame-e2-video-03	reader	success	0.25	40
+2026-11-24T16:03:46	mame-e2-video-03	corrector	success	0.11	39
+2026-11-24T16:03:46	mame-e2-video-03	slice-end	rc=0
+2026-11-24T16:13:31	mame-e2-sound-05	writer	success	0.69	23
+2026-11-24T16:22:00	mame-e2-sound-05	reader	success	0.39	53
+2026-11-24T16:26:58	mame-e2-sound-05	corrector	success	0.52	54
+2026-11-24T16:26:59	mame-e2-sound-05	slice-end	rc=0
+2026-11-24T16:30:08	mame-e2-video-04	writer	success	1.71	16
+2026-11-24T16:39:35	mame-e2-video-04	reader	success	0.85	73
+2026-11-24T16:44:14	mame-e2-sound-06	writer	success	1.55	15
+2026-11-24T16:48:17	mame-e2-video-04	corrector	success	0.54	79
+2026-11-24T16:48:18	mame-e2-video-04	slice-end	rc=0
+2026-11-24T16:49:29	mame-e2-sound-06	reader	success	0.30	25
+2026-11-24T16:54:07	mame-e2-sound-06	corrector	success	0.14	42
+2026-11-24T16:54:08	mame-e2-sound-06	slice-end	rc=0
+2026-11-24T17:12:08	mame-e2-sound-07	writer	success	0.63	133
+2026-11-24T17:16:45	mame-e2-sound-07	reader	success	0.14	27
+2026-11-24T17:20:38	mame-e2-sound-07	corrector	success	0.13	44
+2026-11-24T17:20:38	mame-e2-sound-07	slice-end	rc=0
+2026-11-24T17:37:42	mame-e2-sound-08	writer	success	0.63	8
+2026-11-24T17:43:41	mame-e2-sound-08	reader	success	0.42	40
+2026-11-24T17:48:02	mame-e2-sound-08	corrector	success	0.21	58
+2026-11-24T17:48:03	mame-e2-sound-08	slice-end	rc=0
+2026-11-24T17:52:51	mame-e2-sound-09	writer	success	0.12	65
+2026-11-24T17:53:42	mame-e2-sound-09	reader	success	0.01	14
+2026-11-24T17:55:37	mame-e2-sound-09	corrector	success	0.03	32
+2026-11-24T17:55:37	mame-e2-sound-09	slice-end	rc=1
+2026-11-24T18:23:53	mame-e2-sound-09	writer	success	0.83	15
+2026-11-24T18:29:51	mame-e2-sound-09	reader	success	0.21	40
+2026-11-24T18:29:53	mame-e2-sound-09	slice-end	rc=0
+2026-11-24T18:55:21	mame-e2-sound-10	writer	success	0.96	150
+2026-11-24T19:01:10	mame-e2-sound-10	reader	success	0.15	37
+2026-11-24T19:07:17	mame-e2-sound-10	corrector	success	0.10	71
+2026-11-24T19:07:18	mame-e2-sound-10	slice-end	rc=0
+2026-11-24T19:22:02	mame-e2-sound-11	writer	success	0.16	67
+2026-11-24T19:24:22	mame-e2-sound-11	reader	success	0.05	19
+2026-11-24T19:27:09	mame-e2-sound-11	corrector	success	0.07	38
+2026-11-24T19:27:10	mame-e2-sound-11	slice-end	rc=1
+2026-11-24T19:40:53	mame-e2-sound-11	writer	success	0.12	69
+2026-11-24T19:44:55	mame-e2-sound-11	reader	success	0.06	28
+2026-11-24T19:48:54	mame-e2-sound-11	corrector	success	0.06	52
+2026-11-24T19:48:54	mame-e2-sound-11	slice-end	rc=0
+2026-11-24T20:15:55	mame-e2-sound-12	writer	success	0.33	154
+2026-11-24T20:23:34	mame-e2-sound-12	reader	success	0.12	38
+2026-11-24T20:29:09	mame-e2-sound-12	corrector	success	0.07	64
+2026-11-24T20:29:10	mame-e2-sound-12	slice-end	rc=0
+2026-11-24T20:50:55	mame-e2-sound-13	writer	success	0.48	13
+2026-11-24T20:55:10	mame-e2-sound-13	reader	success	0.15	33
+2026-11-24T20:58:19	mame-e2-sound-13	corrector	success	0.06	40
+2026-11-24T20:58:20	mame-e2-sound-13	slice-end	rc=0
+2026-11-24T21:12:32	mame-e2-sound-14	writer	success	0.64	88
+2026-11-24T21:16:09	mame-e2-sound-14	reader	success	0.18	32
+2026-11-24T21:18:58	mame-e2-sound-14	corrector	success	0.34	34
+2026-11-24T21:18:59	mame-e2-sound-14	slice-end	rc=0
+2026-11-24T21:22:56	dx-d4-01	writer	success	1.22	142
+2026-11-24T21:24:27	dx-d3-01	writer	success	1.38	4
+2026-11-24T21:25:42	dx-d4-01	reader	success	0.23	37
+2026-11-24T21:28:49	dx-d4-01	corrector	success	0.39	44
+2026-11-24T21:28:50	dx-d4-01	slice-end	rc=1
+2026-11-24T21:29:07	dx-d1-01	writer	success	1.84	129
+2026-11-24T21:34:40	dx-d3-01	reader	success	0.72	34
+2026-11-24T21:35:54	dx-d1-01	reader	success	0.86	38
+2026-11-24T21:41:48	mame-e2-sound-15	writer	success	2.62	15
+2026-11-24T21:41:51	dx-d1-01	corrector	success	0.69	87
+2026-11-24T21:41:52	dx-d1-01	slice-end	rc=0
+2026-11-24T21:43:59	mame-e2-sound-15	reader	success	0.13	24
+2026-11-24T21:44:43	dx-d3-01	corrector	success	1.03	80
+2026-11-24T21:44:52	dx-d3-01	slice-end	rc=0
+2026-11-24T21:46:39	dx-d2-01	writer	success	1.87	18
+2026-11-24T21:49:22	mame-e2-sound-15	corrector	success	0.46	62
+2026-11-24T21:49:22	mame-e2-sound-15	slice-end	rc=0
+2026-11-24T21:51:20	dx-d2-01	reader	success	0.42	35
+2026-11-24T21:55:23	dx-d2-01	corrector	success	0.20	53
+2026-11-24T21:55:25	dx-d2-01	slice-end	rc=0
+2026-11-24T21:58:18	dx-d1-02	writer	success	1.07	10
+2026-11-24T21:58:21	dx-d4-01	writer	success	1.48	12
+2026-11-24T21:59:25	dx-d3-02	writer	success	0.89	10
+2026-11-24T22:00:21	dx-d1-02	reader	success	0.13	16
+2026-11-24T22:01:52	dx-d3-02	reader	success	0.19	18
+2026-11-24T22:02:22	dx-d1-02	corrector	success	0.15	29
+2026-11-24T22:02:23	dx-d1-02	slice-end	rc=0
+2026-11-24T22:04:41	dx-d3-02	corrector	success	0.18	38
+2026-11-24T22:04:50	dx-d3-02	slice-end	rc=0
+2026-11-24T22:08:01	dx-d4-01	reader	success	0.55	53
+2026-11-24T22:15:17	dx-d4-01	corrector	success	0.45	76
+2026-11-24T22:15:18	dx-d4-01	slice-end	rc=0
+2026-11-24T22:16:55	dx-d1-03	writer	success	0.76	10
+2026-11-24T22:17:13	dx-d2-02	writer	success	1.24	10
+2026-11-24T22:18:32	dx-d3-03	writer	success	0.77	5
+2026-11-24T22:20:28	dx-d1-03	reader	success	0.26	35
+2026-11-24T22:23:01	dx-d1-03	corrector	success	0.10	34
+2026-11-24T22:23:03	dx-d3-03	reader	success	0.24	35
+2026-11-24T22:23:03	dx-d1-03	slice-end	rc=0
+2026-11-24T22:25:54	dx-d3-03	corrector	success	0.16	34
+2026-11-24T22:26:03	dx-d3-03	slice-end	rc=0
+2026-11-24T22:27:01	dx-d2-02	reader	success	0.53	75
+2026-11-24T22:30:12	dx-d1-04	writer	success	0.47	45
+2026-11-24T22:32:58	dx-d1-04	reader	success	0.12	23
+2026-11-24T22:35:00	dx-d1-04	corrector	success	0.13	26
+2026-11-24T22:35:03	dx-d1-04	slice-end	rc=0
+2026-11-24T22:35:06	dx-d2-02	corrector	success	0.48	78
+2026-11-24T22:35:09	dx-d2-02	slice-end	rc=0
+2026-11-24T22:41:04	dx-d4-02	writer	success	1.43	2
+2026-11-24T22:49:34	dx-d1-05	writer	success	0.70	9
+2026-11-24T22:51:13	dx-d4-02	reader	success	0.47	60
+2026-11-24T22:53:27	dx-d1-05	reader	success	0.16	40
+2026-11-24T22:55:14	dx-d3-04	writer	success	1.49	2
+2026-11-24T22:56:11	dx-d1-05	corrector	success	0.13	30
+2026-11-24T22:56:15	dx-d1-05	slice-end	rc=0
+2026-11-24T22:58:08	dx-d3-04	reader	success	0.15	22
+2026-11-24T22:58:11	dx-d2-03	writer	success	1.02	24
+2026-11-24T23:00:09	dx-d4-02	corrector	success	0.35	81
+2026-11-24T23:00:10	dx-d4-02	slice-end	rc=0
+2026-11-24T23:01:51	dx-d3-04	corrector	success	0.16	50
+2026-11-24T23:02:00	dx-d3-04	slice-end	rc=0
+2026-11-24T23:04:42	dx-d2-03	reader	success	0.26	50
+2026-11-24T23:08:43	dx-d2-03	corrector	success	0.10	55
+2026-11-24T23:08:46	dx-d2-03	slice-end	rc=0
+2026-11-24T23:17:58	dx-d4-03	writer	success	0.46	1
+2026-11-24T23:24:38	dx-d4-03	reader	success	0.09	73
+2026-11-24T23:29:27	dx-d4-03	corrector	success	0.09	63
+2026-11-24T23:29:28	dx-d4-03	slice-end	rc=0
+2026-11-24T23:46:00	dx-d4-04	writer	success	0.28	9
+2026-11-24T23:57:04	dx-d4-04	reader	success	0.16	115
+2026-11-25T00:08:33	dx-d4-04	corrector	success	0.18	113
+2026-11-25T00:08:34	dx-d4-04	slice-end	rc=1
+2026-11-25T11:34:22	dx-d4-05	writer	success	0.64	121
+2026-11-25T11:39:37	dx-d4-05	reader	success	0.44	41
+2026-11-25T11:46:43	dx-d4-05	corrector	success	0.38	76
+2026-11-25T11:46:45	dx-d4-05	slice-end	rc=0
+2026-11-25T12:10:26	dx-d4-06	writer	success	0.54	1
+2026-11-25T12:18:32	dx-d4-06	reader	success	0.07	62
+2026-11-25T12:25:19	dx-d4-06	corrector	success	0.10	66
+2026-11-25T12:25:21	dx-d4-06	slice-end	rc=0
+2026-11-25T12:52:47	dx-d4-07	writer	success	0.54	14
+2026-11-25T12:57:52	dx-d4-07	reader	success	0.45	38
+2026-11-25T13:13:36	dx-d4-07	corrector	success	0.73	1
+2026-11-25T13:13:38	dx-d4-07	slice-end	rc=0
+2026-11-25T13:37:23	dx-g7-gameblaster-01	writer	success	1.78	8
+2026-11-25T13:37:34	dx-g7-speaker-01	writer	success	1.78	6
+2026-11-25T13:38:03	dx-g7-disney-01	writer	success	1.78	100
+2026-11-25T13:38:31	dx-d4-08	writer	success	2.00	164
+2026-11-25T13:40:33	dx-g7-speaker-01	reader	success	0.40	27
+2026-11-25T13:40:33	dx-g7-disney-01	reader	success	0.40	20
+2026-11-25T13:42:59	dx-g7-gameblaster-01	reader	success	0.64	37
+2026-11-25T13:43:23	dx-g7-speaker-01	corrector	success	0.24	39
+2026-11-25T13:43:25	dx-g7-speaker-01	slice-end	rc=0
+2026-11-25T13:44:47	dx-g7-disney-01	corrector	success	0.48	62
+2026-11-25T13:44:47	dx-g7-disney-01	slice-end	rc=0
+2026-11-25T13:45:08	dx-g7-gus-01	writer	success	2.66	145
+2026-11-25T13:45:20	dx-g7-mpu401-01	writer	success	2.74	132
+2026-11-25T13:47:18	dx-g7-mpu401-01	reader	success	0.18	15
+2026-11-25T13:49:49	dx-g7-gameblaster-01	corrector	success	0.90	69
+2026-11-25T13:49:49	dx-g7-gameblaster-01	slice-end	rc=0
+2026-11-25T13:49:52	dx-g7-tandy-01	writer	success	3.32	190
+2026-11-25T13:49:56	dx-g7-gus-01	reader	success	0.66	40
+2026-11-25T13:50:14	dx-g7-sblaster-01	writer	success	3.32	10
+2026-11-25T13:51:33	dx-g7-mpu401-01	corrector	success	0.61	45
+2026-11-25T13:51:33	dx-g7-mpu401-01	slice-end	rc=1
+2026-11-25T13:55:21	dx-g7-tandy-01	reader	success	0.50	35
+2026-11-25T13:56:55	dx-g7-mpu401-cmd-01	writer	success	2.04	129
+2026-11-25T13:58:26	dx-d4-08	reader	success	1.49	84
+2026-11-25T13:58:30	dx-g7-gus-01	corrector	success	0.83	90
+2026-11-25T13:58:32	dx-g7-gus-01	slice-end	rc=1
+2026-11-25T13:58:47	dx-g7-sblaster-01	reader	success	0.83	49
+2026-11-25T14:02:45	dx-g7-tandy-01	corrector	success	0.65	73
+2026-11-25T14:02:46	dx-g7-tandy-01	slice-end	rc=1
+2026-11-25T14:03:26	dx-g7-mpu401-cmd-01	reader	success	0.60	24
+2026-11-25T14:03:31	dx-g7-sbdsp-cmd-01	writer	success	1.97	9
+2026-11-25T14:06:15	dx-d4-08	corrector	success	0.52	95
+2026-11-25T14:06:18	dx-d4-08	slice-end	rc=0
+2026-11-25T14:08:04	dx-g7-sbdsp-cmd-01	reader	success	0.27	33
+2026-11-25T14:09:27	dx-g7-sblaster-01	corrector	success	0.76	92
+2026-11-25T14:09:30	dx-g7-sblaster-01	slice-end	rc=1
+2026-11-25T14:09:31	dx-g7-mpu401-cmd-01	corrector	success	0.38	76
+2026-11-25T14:09:31	dx-g7-mpu401-cmd-01	slice-end	rc=0
+2026-11-25T14:12:17	dx-g7-mpu401-01	slice-end	rc=0
+2026-11-25T14:12:17	dx-g7-tandy-01	slice-end	rc=0
+2026-11-25T14:12:21	dx-g7-gus-01	slice-end	rc=0
+2026-11-25T14:17:40	dx-g7-sbdsp-cmd-01	corrector	success	0.58	87
+2026-11-25T14:17:43	dx-g7-sbdsp-cmd-01	slice-end	rc=0
+2026-11-25T14:25:18	dx-g7-sblaster-01	writer	success	0.66	28
+2026-11-25T14:25:24	dx-g7-sblaster-01	slice-end	rc=1
+2026-11-25T14:37:07	dx-g7-gus-02	writer	success	1.80	8
+2026-11-25T14:38:10	dx-g7-sbdsp-cmd-02	writer	success	1.54	8
+2026-11-25T14:41:35	dx-g7-sblaster-01	writer	success	1.84	96
+2026-11-25T14:41:41	dx-g7-sblaster-01	slice-end	rc=0
+2026-11-25T14:42:42	dx-g7-gus-02	reader	success	0.80	38
+2026-11-25T14:47:53	dx-g7-gus-02	corrector	success	0.79	57
+2026-11-25T14:47:55	dx-g7-gus-02	slice-end	rc=0
+2026-11-25T14:48:45	dx-g9-gameport-01	writer	success	2.71	24
+2026-11-25T14:49:28	dx-g7-sbdsp-cmd-02	reader	success	1.22	46
+2026-11-25T14:50:07	dx-g8-vgfx-01	writer	success	2.85	125
+2026-11-25T14:50:34	dx-g8-vattr-01	writer	success	3.01	15
+2026-11-25T14:50:55	dx-g9-gameport-01	reader	success	0.30	17
+2026-11-25T14:52:21	dx-g8-vseq-01	writer	success	3.30	9
+2026-11-25T14:52:52	dx-g9-gameport-01	corrector	success	0.29	24
+2026-11-25T14:52:53	dx-g9-gameport-01	slice-end	rc=0
+2026-11-25T14:53:08	dx-g8-vcrtc-01	writer	success	3.30	122
+2026-11-25T14:53:51	dx-g8-vdac-01	writer	success	3.57	101
+2026-11-25T14:53:53	dx-g8-vother-01	writer	success	2.58	10
+2026-11-25T14:53:58	dx-g9-fdc-01	writer	success	3.57	147
+2026-11-25T14:55:14	dx-g8-vattr-01	reader	success	0.67	18
+2026-11-25T14:56:20	dx-g9-lpt-01	writer	success	3.84	131
+2026-11-25T14:57:35	dx-g8-vdac-01	reader	success	0.68	18
+2026-11-25T14:57:59	dx-g8-vgfx-01	reader	success	1.40	45
+2026-11-25T14:59:03	dx-g9-fdc-01	reader	success	0.84	37
+2026-11-25T14:59:36	dx-g8-vcrtc-01	reader	success	1.25	31
+2026-11-25T14:59:54	dx-g9-kbc8042-01	writer	success	4.55	19
+2026-11-25T15:00:22	dx-g7-sbdsp-cmd-02	corrector	success	1.70	97
+2026-11-25T15:00:23	dx-g8-vother-01	reader	success	1.17	43
+2026-11-25T15:00:27	dx-g7-sbdsp-cmd-02	slice-end	rc=0
+2026-11-25T15:01:03	dx-g9-lpt-01	reader	success	0.90	30
+2026-11-25T15:01:20	dx-g8-vseq-01	reader	success	1.61	44
+2026-11-25T15:02:07	dx-g8-vattr-01	corrector	success	1.23	65
+2026-11-25T15:02:07	dx-g8-vattr-01	slice-end	rc=0
+2026-11-25T15:02:29	dx-g8-vdac-01	corrector	success	0.85	51
+2026-11-25T15:02:29	dx-g8-vdac-01	slice-end	rc=0
+2026-11-25T15:04:42	dx-g9-lpt-01	corrector	success	0.72	42
+2026-11-25T15:04:43	dx-g9-lpt-01	slice-end	rc=0
+2026-11-25T15:05:27	dx-g8-vcrtc-01	corrector	success	1.05	54
+2026-11-25T15:05:28	dx-g8-vcrtc-01	slice-end	rc=0
+2026-11-25T15:05:58	dx-g9-fdc-01	corrector	success	1.19	87
+2026-11-25T15:05:58	dx-g9-fdc-01	slice-end	rc=0
+2026-11-25T15:06:21	dx-g8-vgfx-01	corrector	success	1.47	68
+2026-11-25T15:06:23	dx-g8-vgfx-01	slice-end	rc=0
+2026-11-25T15:07:48	dx-g9-kbc8042-01	reader	success	1.28	54
+2026-11-25T15:07:49	dx-g8-vseq-01	corrector	success	0.92	61
+2026-11-25T15:07:50	dx-g8-vseq-01	slice-end	rc=0
+2026-11-25T15:11:35	dx-g8-vother-01	corrector	success	1.49	95
+2026-11-25T15:11:38	dx-g8-vother-01	slice-end	rc=0
+2026-11-25T15:12:24	dx-g8-vmisc-01	writer	success	3.70	130
+2026-11-25T15:13:43	dx-g7-gus-03	writer	success	3.06	87
+2026-11-25T15:13:47	dx-g7-sblaster-02	writer	success	1.81	7
+2026-11-25T15:14:35	dx-g9-kbc8042-01	corrector	success	0.60	68
+2026-11-25T15:14:37	dx-g9-kbc8042-01	slice-end	rc=0
+2026-11-25T15:17:08	dx-g7-sbdsp-cmd-03	writer	success	1.70	8
+2026-11-25T15:18:51	dx-g8-vmisc-01	reader	success	0.48	36
+2026-11-25T15:19:24	dx-g7-gus-03	reader	success	0.45	46
+2026-11-25T15:19:42	dx-g7-sblaster-02	reader	success	0.45	43
+2026-11-25T15:23:30	dx-g7-sbdsp-cmd-03	reader	success	0.37	61
+2026-11-25T15:24:24	dx-g8-vmisc-01	corrector	success	0.39	69
+2026-11-25T15:24:24	dx-g8-vmisc-01	slice-end	rc=0
+2026-11-25T15:25:37	dx-g7-sblaster-02	corrector	success	0.47	59
+2026-11-25T15:25:40	dx-g7-sblaster-02	slice-end	rc=0
+2026-11-25T15:27:14	dx-g7-sbdsp-cmd-03	corrector	success	0.36	42
+2026-11-25T15:27:19	dx-g7-sbdsp-cmd-03	slice-end	rc=0
+2026-11-25T15:27:34	dx-g7-gus-03	corrector	success	0.62	69
+2026-11-25T15:27:36	dx-g7-gus-03	slice-end	rc=0
+2026-11-25T15:32:08	dx-g9-kbc8042-02	writer	success	1.14	115
+2026-11-25T15:32:36	dx-g8-vother-02	writer	success	1.37	119
+2026-11-25T15:37:31	dx-g8-vother-02	reader	success	0.17	35
+2026-11-25T15:39:12	dx-g9-kbc8042-02	reader	success	0.24	46
+2026-11-25T15:42:47	dx-g9-kbc8042-02	corrector	success	0.11	51
+2026-11-25T15:42:49	dx-g9-kbc8042-02	slice-end	rc=0
+2026-11-25T15:43:59	dx-g8-vother-02	corrector	success	0.17	68
+2026-11-25T15:44:03	dx-g8-vother-02	slice-end	rc=0
+2026-11-25T16:37:46	dx-g10-vga_ati-01	writer	success	1.41	8
+2026-11-25T16:39:05	dx-g10-vga_ati-01	reader	success	0.15	11
+2026-11-25T16:40:50	dx-g10-vga_ati-01	corrector	success	0.34	23
+2026-11-25T16:40:50	dx-g10-vga_ati-01	slice-end	rc=0
+2026-11-25T16:47:05	dx-g10-pci_bus-01	writer	success	2.99	7
+2026-11-25T16:49:04	dx-g10-vga_xga-01	writer	success	3.29	10
+2026-11-25T16:49:33	dx-g10-vga_tseng-01	writer	success	3.48	134
+2026-11-25T16:50:27	dx-g10-ps1-01	writer	success	3.59	12
+2026-11-25T16:51:48	dx-g10-vga_paradise-01	writer	success	3.79	14
+2026-11-25T16:53:22	dx-g10-vga_s3-01	writer	success	3.96	18
+2026-11-25T16:53:25	dx-g10-pci_bus-01	reader	success	1.09	42
+2026-11-25T16:53:59	dx-g10-ps1-01	reader	success	0.49	15
+2026-11-25T16:54:07	dx-g10-vga_xga-01	reader	success	0.79	27
+2026-11-25T16:55:30	dx-g10-vga_tseng-01	reader	success	0.83	31
+2026-11-25T16:56:37	dx-g10-ide-01	writer	success	4.45	161
+2026-11-25T16:57:07	dx-g10-pas-01	writer	success	4.67	155
+2026-11-25T16:57:10	dx-g10-ps1-01	corrector	success	0.59	31
+2026-11-25T16:57:11	dx-g10-ps1-01	slice-end	rc=0
+2026-11-25T16:57:42	dx-g10-vga_paradise-01	reader	success	0.88	44
+2026-11-25T16:57:59	dx-g10-imfc-01	writer	success	4.67	130
+2026-11-25T16:58:10	dx-g10-wss-01	writer	success	4.80	14
+2026-11-25T16:58:26	dx-g10-pci_bus-01	corrector	success	0.72	54
+2026-11-25T16:58:27	dx-g10-pci_bus-01	slice-end	rc=0
+2026-11-25T16:59:52	dx-g10-vga_tseng-01	corrector	success	0.63	61
+2026-11-25T16:59:52	dx-g10-vga_tseng-01	slice-end	rc=0
+2026-11-25T17:00:22	dx-g10-vga_xga-01	corrector	success	0.86	66
+2026-11-25T17:00:24	dx-g10-vga_xga-01	slice-end	rc=0
+2026-11-25T17:03:13	dx-g10-vga_s3-01	reader	success	1.28	59
+2026-11-25T17:03:16	dx-g10-innova-01	writer	success	5.36	4
+2026-11-25T17:04:47	dx-g10-pas-01	reader	success	0.85	35
+2026-11-25T17:05:19	dx-g10-wss-01	reader	success	0.78	43
+2026-11-25T17:06:12	dx-g10-vga_paradise-01	corrector	success	1.07	69
+2026-11-25T17:06:12	dx-g10-vga_paradise-01	slice-end	rc=0
+2026-11-25T17:06:57	dx-g10-ide-01	reader	success	1.29	58
+2026-11-25T17:07:05	dx-g10-innova-01	reader	success	0.38	32
+2026-11-25T17:07:50	dx-g10-imfc-01	reader	success	1.05	55
+2026-11-25T17:10:29	dx-g10-wss-01	corrector	success	0.64	55
+2026-11-25T17:10:30	dx-g10-wss-01	slice-end	rc=0
+2026-11-25T17:10:55	dx-g10-vga_s3-01	corrector	success	0.86	78
+2026-11-25T17:10:56	dx-g10-vga_s3-01	slice-end	rc=0
+2026-11-25T17:11:41	dx-g10-pci_bus-02	writer	success	1.51	71
+2026-11-25T17:11:58	dx-g10-innova-01	corrector	success	0.57	50
+2026-11-25T17:11:59	dx-g10-innova-01	slice-end	rc=0
+2026-11-25T17:12:51	dx-g10-pas-01	corrector	success	0.88	78
+2026-11-25T17:12:52	dx-g10-pas-01	slice-end	rc=0
+2026-11-25T17:14:58	dx-g10-pci_bus-02	reader	success	0.33	24
+2026-11-25T17:15:51	dx-g10-imfc-01	corrector	success	0.89	62
+2026-11-25T17:16:13	dx-g10-imfc-01	slice-end	rc=0
+2026-11-25T17:16:55	dx-g10-pci_bus-02	corrector	success	0.22	24
+2026-11-25T17:16:55	dx-g10-pci_bus-02	slice-end	rc=0
+2026-11-25T17:19:17	dx-g10-ide-01	corrector	success	1.43	87
+2026-11-25T17:19:26	dx-g10-ide-01	slice-end	rc=0
+2026-11-25T17:25:21	dx-g10-vga_xga-02	writer	success	2.64	133
+2026-11-25T17:28:14	dx-g10-innova-02	writer	success	1.38	3
+2026-11-25T17:29:20	dx-g10-pas-02	writer	success	1.38	6
+2026-11-25T17:29:33	dx-g10-imfc-02	writer	success	1.14	4
+2026-11-25T17:32:18	dx-g10-vga_xga-02	reader	success	0.53	35
+2026-11-25T17:32:25	dx-g10-innova-02	reader	success	0.42	32
+2026-11-25T17:32:28	dx-g10-wss-02	writer	success	1.89	78
+2026-11-25T17:34:33	dx-g10-pas-02	reader	success	0.35	30
+2026-11-25T17:34:58	dx-g10-innova-02	corrector	success	0.12	33
+2026-11-25T17:34:59	dx-g10-innova-02	slice-end	rc=1
+2026-11-25T17:35:42	dx-g10-imfc-02	reader	success	0.47	48
+2026-11-25T17:37:51	dx-g10-vga_xga-02	corrector	success	0.38	62
+2026-11-25T17:37:54	dx-g10-vga_xga-02	slice-end	rc=0
+2026-11-25T17:38:19	dx-g10-wss-02	reader	success	0.45	51
+2026-11-25T17:38:28	dx-g10-vga_s3-02	writer	success	2.34	1
+2026-11-25T17:39:15	dx-g10-pas-02	corrector	success	0.33	37
+2026-11-25T17:39:16	dx-g10-pas-02	slice-end	rc=0
+2026-11-25T17:39:35	dx-g10-imfc-02	corrector	success	0.26	39
+2026-11-25T17:39:56	dx-g10-imfc-02	slice-end	rc=0
+2026-11-25T17:45:24	dx-g10-wss-02	corrector	success	0.32	89
+2026-11-25T17:45:25	dx-g10-wss-02	slice-end	rc=0
+2026-11-25T17:48:45	dx-g10-vga_s3-02	reader	success	0.41	60
+2026-11-25T17:54:28	dx-g10-vga_s3-02	corrector	success	0.21	69
+2026-11-25T17:54:29	dx-g10-vga_s3-02	slice-end	rc=0
+2026-11-25T18:02:34	dx-g10-vga_xga-03	writer	success	0.82	156
+2026-11-25T18:08:22	dx-g10-vga_xga-03	reader	success	0.16	34
+2026-11-25T18:13:50	dx-g10-vga_xga-03	corrector	success	0.07	59
+2026-11-25T18:13:53	dx-g10-vga_xga-03	slice-end	rc=0
+2026-11-25T18:33:43	dx-g10-vga_xga-04	writer	success	0.33	8
+2026-11-25T18:39:58	dx-g10-vga_xga-04	reader	success	0.09	30
+2026-11-25T18:45:14	dx-g10-vga_xga-04	corrector	success	0.08	57
+2026-11-25T18:45:19	dx-g10-vga_xga-04	slice-end	rc=0
+2026-11-25T19:16:32	dx-g10-vga_xga-05	writer	success	0.46	7
+2026-11-25T19:22:45	dx-g10-vga_xga-05	reader	success	0.09	44
+2026-11-25T19:31:53	dx-g10-vga_xga-05	corrector	success	0.13	95
+2026-11-25T19:31:58	dx-g10-vga_xga-05	slice-end	rc=0
+2026-11-25T19:52:30	dx-g10-vga_xga-06	writer	success	0.35	1
+2026-11-25T20:02:21	dx-g10-vga_xga-06	reader	success	0.17	76
+2026-11-25T20:13:17	dx-g10-vga_xga-06	corrector	success	0.16	110
+2026-11-25T20:13:22	dx-g10-vga_xga-06	slice-end	rc=0
+2026-11-25T20:37:55	dx-g10-vga_xga-07	writer	success	0.37	22
+2026-11-25T20:43:43	dx-g10-vga_xga-07	reader	success	0.11	42
+2026-11-25T20:51:08	dx-g10-vga_xga-07	corrector	success	0.10	83
+2026-11-25T20:51:13	dx-g10-vga_xga-07	slice-end	rc=0

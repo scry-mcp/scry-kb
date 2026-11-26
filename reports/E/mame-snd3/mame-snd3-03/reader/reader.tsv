@@ -1,0 +1,111 @@
+ym2608	ym2608:register:0x109..0x10A	1	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x109..0x10A	2	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x109..0x10A	3	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x109..0x10A	4	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x109..0x10A	agrees mame 1	ok	1231-1235 routes to adpcm_b.write, adpcm.cpp 913 stores, 459-462 steps position by delta_n()
+ym2608	ym2608:register:0x109..0x10A	agrees mame 3	ok	delta_n() = regdata[0x09] | regdata[0x0a]<<8 at ymfm_adpcm.h 288
+ym2608	ym2608:register:0x110	1	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	2	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	3	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	4	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	5	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	6	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	7	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	8	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	9	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	10	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	11	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	12	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x110	102	over	'read of status 0' and 'status 1' are matched to read_status and read_status_hi; the quoted lines show the functions, not which status port each is (true around: ymfm_opn.cpp:1127-1136, case 0 status port YM2203 compatible, case 2 status port extended)
+ym2608	ym2608:register:0x110	101	over	'clears only the ADPCM-B EOS and PLAYING flags' beside set_reset_status(0, 0xff) at 1241, which resets every engine status bit (true around: ymfm_fm.h:385-390 m_status & ~(reset|BUSY)); the quote never shows what that call clears
+ym2608	ym2608:register:0x110	agrees mame 1	ok	1246-1247 stores m_flag_control and sets the irq mask, 1090 masks the status read
+ym2608	ym2608:register:0x110	agrees mame 2	ok	1012 m_flag_control = 0x1c in reset (D4,D3,D2 set)
+ym2608	ym2608:register:0x110	agrees mame 4	ok	1090 and 1247 apply m_flag_control & 0x1f; STATUS_TIMERA 0x01
+ym2608	ym2608:register:0x110	agrees mame 5	ok	1090 and 1247 apply m_flag_control & 0x1f; STATUS_TIMERB 0x02
+ym2608	ym2608:register:0x110	agrees mame 6	ok	1090 and 1247 apply m_flag_control & 0x1f; STATUS_ADPCM_B_EOS 0x04
+ym2608	ym2608:register:0x110	agrees mame 8	ok	1090 and 1247 apply m_flag_control & 0x1f; STATUS_ADPCM_B_BRDY 0x08
+ym2608	ym2608:register:0x110	agrees mame 10	ok	1090 and 1247 apply m_flag_control & 0x1f; STATUS_ADPCM_B_ZERO 0x10
+ym2608	ym2608:register:0x130..0x13F	101	vs	same layout as the first-bank entry, which has the doc row: 0x30..0x3F row 4 (Registers $30 to $3E hold Detune and Multiple), closed there by an agrees over ymfm_opn.h 221-222 and ymfm_opn.cpp 173; also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x130..0x13F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x130..0x13F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x140..0x14F	101	vs	same layout as the first-bank entry, which has the doc row: 0x40..0x4F row 3 (Registers $40 to $4E hold the Total Level); also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x140..0x14F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x140..0x14F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x150..0x15F	101	vs	same layout as the first-bank entry, which has the doc row: 0x50..0x5F doc rows on KS/AR; also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x150..0x15F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x150..0x15F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x160..0x16F	101	vs	same layout as the first-bank entry, which has the doc row: 0x60..0x6F doc rows on AM/DR; also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x160..0x16F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x160..0x16F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x170..0x17F	101	vs	same layout as the first-bank entry, which has the doc row: 0x70..0x7F doc rows on SR; also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x170..0x17F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x170..0x17F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x180..0x18F	101	vs	same layout as the first-bank entry, which has the doc row: 0x80..0x8F doc rows on SL/RR; also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x180..0x18F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x180..0x18F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x190..0x19F	101	vs	same layout as the first-bank entry, which has the doc row: 0x90..0x9F row 3 (Registers $90 to $9E hold the SSG-EG value); also 'second three channels' rests on opnum/12 (OPERATORS = CHANNELS*4, ymfm_opn.h:59), not on the quoted lines
+ym2608	ym2608:register:0x190..0x19F	102	vs	the store at ymfm_opn.cpp 173 is already the closure of the first-bank doc row; official lines speak of the register holding the value (Table 2-2 CH4-CH6 columns, bank change by A1)
+ym2608	ym2608:register:0x190..0x19F	103	ok	1216 m_address = 0x100|data; 1231-1253 sends above 0x110 to m_fm.write; 1278-1283 cases 2 and 3 call the hi handlers
+ym2608	ym2608:register:0x1A0..0x1A3	101	vs	frequency registers have doc rows in 0xA0..0xA3 (F-Num1 at $A0-$A2), whose closure cites ymfm_opn.h 145-148 and 209; the note restates it for the second bank
+ym2608	ym2608:register:0x1A0..0x1A3	102	vs	the latch order (write $A4-$A6 first, then $A0-$A2) is official row 4 of 0xA0..0xA3, which the first-bank entry closes with an agrees over ymfm_opn.cpp 152-163; here the same lines are an extra
+ym2608	ym2608:register:0x1A0..0x1A3	103	ok	147-150: (index&0xf0)==0xa0 and low two bits == 3 returns false before any store; the official list gives $A0-$A2 only
+ym2608	ym2608:register:0x1A0..0x1A3	104	ok	same place lines as the other second-bank entries; they show what the sentence says
+ym2608	ym2608:register:0x1A4..0x1A7	101	vs	block/F-Num2 at $A4-$A6 has doc rows in 0xA4..0xA7; the note restates the offset and ch_block_freq for the second bank
+ym2608	ym2608:register:0x1A4..0x1A7	102	vs	same latch procedure as official row 4 of 0xA0..0xA3 ($A4-$A6 written first, then $A0-$A2), closed there by an agrees over ymfm_opn.cpp 152-163
+ym2608	ym2608:register:0x1A4..0x1A7	103	ok	147-150: low two bits == 3 returns false before any store
+ym2608	ym2608:register:0x1A4..0x1A7	104	ok	same place lines as the other second-bank entries; they show what the sentence says
+ym2608	ym2608:register:0x1B0..0x1B3	101	vs	FB/Algorithm at $B0-$B2 has doc rows in 0xB0..0xB3, closed by an agrees over ymfm_opn.h 210-211
+ym2608	ym2608:register:0x1B0..0x1B3	102	vs	the store at ymfm_opn.cpp 173 is the closure of the first-bank doc row
+ym2608	ym2608:register:0x1B0..0x1B3	103	ok	same place lines as the other second-bank entries; they show what the sentence says
+ym2608	ym2608:register:0x1B4..0x1B7	101	vs	L/R, AMS/PMS at $B4-$B6 have doc rows in 0xB4..0xB7 (row 4 Registers $B4 to $B6 hold L, R, AMS and PMS); the note restates the bit layout
+ym2608	ym2608:register:0x1B4..0x1B7	102	vs	the store at ymfm_opn.cpp 173 is the closure of the first-bank doc row
+ym2608	ym2608:register:0x1B4..0x1B7	103	ok	same place lines as the other second-bank entries; they show what the sentence says
+ym2608	ym2608:register:0x10B	1	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10B	2	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10B	3	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10B	agrees mame 1	ok	store at adpcm.cpp 913, level() reads regdata[0x0b], output() at 540 scales the sample by level >> (8+rshift)
+ym2608	ym2608:register:0x10B	agrees mame 3	ok	store at 913 and level() = regdata[0x0b], a byte
+ym2608	ym2608:register:0x10C..0x10D	1	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10C..0x10D	2	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10C..0x10D	3	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10C..0x10D	4	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10C..0x10D	agrees mame 1	ok	store at 913, limit() = regdata[0x0c] | regdata[0x0d]<<8
+ym2608	ym2608:register:0x10C..0x10D	agrees mame 2	ok	688-699: when unitaddr == limit() the current address is set to 0
+ym2608	ym2608:register:0x10C..0x10D	agrees mame 4	ok	limit() takes $0D as high and $0C as low
+ym2608	ym2608:register:0x10E..0x10F	1	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	2	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	3	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	4	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	5	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	6	ok	doc row: its quoted capture lines say it
+ym2608	ym2608:register:0x10E..0x10F	101	over	the cited body (adpcm.cpp 909-917) hands every register to m_channel->write, so the lines cannot show that conversion is absent (true around: ymfm_adpcm.cpp:570-640, the channel handler acts only on regnum 0x00 and 0x08, and dac() at ymfm_adpcm.h:291 has no reader)
+ym2608	ym2608:register:0x10E..0x10F	102	ok	read_data_hi starts from 0, adpcm_b_channel::read fills it only for regnum 0x08 under conditions, so 0x0F reads 0
+ym2608	ym2608:register:0x10E..0x10F	agrees mame 3	ok	store at 913, dac() = regdata[0x0e], a byte
+ym2610	ym2610:register:0x00..0x05	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	3	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	4	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	5	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	6	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x00..0x05	agrees mame 1	ok	read_data returns m_ssg.read for addresses below 0x0e, which returns regdata[index]
+ym2610	ym2610:register:0x00..0x05	agrees mame 3	ok	write_data stores into the SSG register array; ch_tone_period joins regdata[2*ch] with 4 bits of regdata[2*ch+1] (ymfm_ssg.h:137)
+ym2610	ym2610:register:0x00..0x05	agrees mame 4	ok	write_data stores into the SSG register array; ch_tone_period joins regdata[2*ch] with 4 bits of regdata[2*ch+1] (ymfm_ssg.h:137)
+ym2610	ym2610:register:0x00..0x05	agrees mame 5	ok	write_data stores into the SSG register array; ch_tone_period joins regdata[2*ch] with 4 bits of regdata[2*ch+1] (ymfm_ssg.h:137)
+ym2610	ym2610:register:0x00..0x05	closed layout	ok	datasheet line 623 is a table border
+ym2610	ym2610:register:0x06	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x06	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x06	agrees mame 1	ok	store plus noise_period() = bitfield(regdata[0x06],0,5)
+ym2610	ym2610:register:0x07	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x07	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x07	101	ok	ymfm_ssg.h 124-125 and 135-136 give bits 7, 6, 5-3 and 2-0 as said; the official lines draw the cell and give no bit numbers or I/O directions
+ym2610	ym2610:register:0x07	agrees mame 1	ok	write_data stores the byte in the SSG array
+ym2610	ym2610:register:0x08..0x0A	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x08..0x0A	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x08..0x0A	101	ok	ymfm_ssg.h 138-139: bit 4 envelope enable, bits 0-3 amplitude of regdata[0x08+ch]
+ym2610	ym2610:register:0x08..0x0A	agrees mame 1	ok	store plus ch_amplitude on regdata[0x08+ch]
+ym2610	ym2610:register:0x0B	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x0B	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x0B	agrees mame 1	ok	store plus envelope_period() with $0B as the low byte
+ym2610	ym2610:register:0x0C	1	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x0C	2	ok	doc row: its quoted capture lines say it
+ym2610	ym2610:register:0x0C	agrees mame 1	ok	store plus envelope_period() with $0C shifted into the high byte

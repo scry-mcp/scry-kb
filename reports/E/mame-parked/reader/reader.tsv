@@ -1,0 +1,59 @@
+mc68681.json	mc68681:register:0x00:write	1	ok	1559-1561: MR1A is accessed when the pointer points to MR1, which RESET or the set-pointer command selects.
+mc68681.json	mc68681:register:0x00:write	2	ok	1561-1563: after reading or writing MR1A the pointer points to MR2A.
+mc68681.json	mc68681:register:0x00:write	3	ok	1595-1597: MR2A is accessed when the pointer points to it after any MR1A access, and MR2A accesses do not change the pointer.
+mc68681.json	mc68681:register:0x00:write	4	ok	1582-1590: MR1A[4:3] with/force parity (11 multidrop) and MR1A[2] the parity type or forced polarity, no parity named at 1588; the 1564-1574 quote is MR1A[7]/[6].
+mc68681.json	mc68681:register:0x00:write	5	ok	1571-1573: MR1A[6] selects receiver ready or FIFO full to be used for CPU interrupts.
+mc68681.json	mc68681:register:0x00:write	6	ok	1584-1585: MR1A[4:3] = 11 selects channel A multidrop mode.
+mc68681.json	mc68681:register:0x00:write	7	ok	1598-1601: the four modes are named and MR2A[7:6] = 00 is normal.
+mc68681.json	mc68681:register:0x00:write	8	ok	1660-1668: the field programs the stop bit length appended to the transmitted character, in one-sixteenth bit increments.
+mc68681.json	mc68681:register:0x00:write	9	ok	1591-1593: MR1A[1:0] selects the data bits, excluding start, parity and stop bits.
+mc68681.json	mc68681:register:0x00:write	101	ok	1670-1671 and 1691-1695: parity starts PARITY_NONE and case 3 logs "multidrop parity not supported" then breaks.
+mc68681.json	mc68681:register:0x00:write	102	ok	1499-1510: the switch on MR2 & 0xc0 clears TxRDY for 01 and 11 only; 00 and 10 break.
+mc68681.json	mc68681:register:0x00:write	103	ok	1698-1713: (MR2 >> 2) & 3 gives one stop bit for 0/1, 1.5 for 2 and 2 for 3.
+mc68681.json	mc68681:register:0x00:write	agrees mame 2	ok	1655-1658 store MR1 and set MR_ptr = 1; the else at 1660-1663 stores MR2.
+mc68681.json	mc68681:register:0x00:write	agrees mame 3	ok	1655-1663: the else stores MR2 and no line changes MR_ptr.
+mc68681.json	mc68681:register:0x00:write	agrees mame 4	ok	1657 stores MR1; 1670-1689 cases 0/1/2 choose with/force/no parity and odd/even or mark/space from MR1[2].
+mc68681.json	mc68681:register:0x00:write	agrees mame 9	ok	1657 stores MR1 and 1717 gives data bits (MR1 & 3) + 5 to set_data_frame.
+mc68681.json	mc68681:register:0x00:write	agrees mame 5	ok	1665 calls update_interrupts, whose 1529-1550 branch on MR1[6] between FIFO full and receiver ready.
+mc68681.json	mc68681:register:0x00:write	decode 951	ok	switch (offset) is the address decode of the entry's case.
+mc68681.json	mc68681:register:0x00:write	decode 954-956	ok	sibling case labels of the same branch, holding no behaviour of their own.
+mc68681.json	mc68681:register:0x00:write	decode 1628	ok	switch (reg) is the register decode of write_chan_reg.
+mc68681.json	mc68681:register:0x00:write	parent 1514-1520	ok	owner mc68681:register:0x05:read holds them as its agrees rows 11 and 18.
+mc68681.json	mc68681:register:0x00:write	parent 1521-1527	ok	owner mc68681:register:0x05:read holds them as its agrees rows 11 and 18.
+mc68681.json	mc68681:register:0x04:write	1	ok	1896-1897: the paragraphs describe the auxiliary control register in detail.
+mc68681.json	mc68681:register:0x04:write	2	ok	1898-1901: ACR[7] selects one of the two sets of baud rates the generator can produce.
+mc68681.json	mc68681:register:0x04:write	3	ok	1902-1904: the rates are described under CSRA and CSRB and in Table 4-6.
+mc68681.json	mc68681:register:0x04:write	4	ok	1266-1273 counter column: 00 IP2, 01 TxCA, 10 TxCB, 11 crystal via X1/CLK divided by 16.
+mc68681.json	mc68681:register:0x04:write	5	ok	1266-1273 timer column: 00 IP2, 01 IP2/16, 10 crystal via X1/CLK and X2, 11 crystal divided by 16.
+mc68681.json	mc68681:register:0x04:write	6	ok	1941-1942: ACR[6:4] selects the counter/timer mode and clock source as Table 4-4 shows.
+mc68681.json	mc68681:register:0x04:write	7	ok	1943-1948: ACR[3:0] selects which IPCR bits can set ISR[7], with IMR[7] set.
+mc68681.json	mc68681:register:0x04:write	8	ok	1945-1950: an ACR bit and IMR[7] set let a change set ISR[7]; a clear bit has no effect on it.
+mc68681.json	mc68681:register:0x04:write	101	ok	465-483: counter code 00 gives clock(), 01 and 10 the channel transmit rates, 11 clock()/16.
+mc68681.json	mc68681:register:0x04:write	102	ok	446-463: timer codes 00, 01 and 10 give clock(), 11 clock()/16.
+mc68681.json	mc68681:register:0x04:write	103	vs	class extra is wrong: the timer's starting and stopping is spoken of by datasheet:MC68681.raw.txt 1136-1137 ("runs continuously and cannot be started or stopped by the CPU", the official region of mc68681:register:0x0E:read row 6); it is a differs on that row.
+mc68681.json	mc68681:register:0x04:write	104	vs	class extra is wrong: the entry's own row 8 quotes 1949-1950, a disabled ACR bit's change "has no effect on ISR[71"; the write-time set of a stored change is a differs on row 8, not an extra.
+mc68681.json	mc68681:register:0x04:write	105	ok	1036-1044, 1053-1061, 1070-1078, 1087-1095: each body sets ISR[7] on the ACR bit alone and leaves it when the bit is clear, with no IMR[7] test.
+mc68681.json	mc68681:register:0x04:write	106	ok	963 stores ACR; 446-483 decode ACR[6] and ACR[5:4] with 00 and timer 00/01 on clock(), unlike Table 4-4.
+mc68681.json	mc68681:register:0x04:write	107	ok	963 stores ACR; 1036-1044 and the like pairs set ISR[7] on the ACR bit after a change, without IMR[7].
+mc68681.json	mc68681:register:0x04:write	agrees mame 2	ok	963 stores ACR; 1135-1137 and 1162-1164 choose table 0 or 1 by BIT(ACR, 7); 1635-1637 and 1860 recompute the baud rates.
+mc68681.json	mc68681:register:0x04:write	decode 951	ok	switch (offset) is the address decode of the entry's case.
+mc68681.json	mc68681:register:0x04:write	decode 485	ok	the function's exit, returning the rate the 446-483 decode selected.
+mc68681.json	mc68681:register:0x04:write	decode 1628	ok	switch (reg) is the register decode of write_chan_reg.
+mc68681.json	mc68681:register:0x04:write	parent 1032-1035	ok	owner mc68681:register:0x04:read holds ip0_w's signature and ternary by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1045-1047	ok	owner mc68681:register:0x04:read holds them by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1049-1052	ok	owner mc68681:register:0x04:read holds ip1_w by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1062-1064	ok	owner mc68681:register:0x04:read holds them by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1066-1069	ok	owner mc68681:register:0x04:read holds ip2_w by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1079-1081	ok	owner mc68681:register:0x04:read holds them by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1083-1086	ok	owner mc68681:register:0x04:read holds ip3_w by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1096-1098	ok	owner mc68681:register:0x04:read holds them by its rows 101 and 102.
+mc68681.json	mc68681:register:0x04:write	parent 1139-1148	ok	owner mc68681:register:0x01:write holds the ip3clk branch by its rows 101, 102 and 105.
+mc68681.json	mc68681:register:0x04:write	parent 1150-1160	ok	owner mc68681:register:0x01:write holds the ip5clk branch by its row 103.
+mc68681.json	mc68681:register:0x04:write	parent 1167-1170	ok	owner mc68681:register:0x01:write closes them as log.
+mc68681.json	mc68681:register:0x04:write	parent 1173	ok	owner mc68681:register:0x01:write holds the return as its agrees row 2.
+mc68681.json	mc68681:register:0x04:write	parent 82-84	ok	owner mc68681:register:0x01:write reads the tables 82 and 84 by its rows 101, 104 and 105.
+mc68681.json	mc68681:register:0x04:write	parent 218-220	ok	owner mc68681:register:0x01:write closes 218 and 220 as unseen (set_clocks).
+x1010-registers.json	x1010:register:0x08..0x7F	1	ok	15, 20, 47 and 172-173: 8 registers per channel, channel data at 0x0000-0x007f, channel = offset/sizeof and reg = offset%sizeof; offsets 8-127 are channels 1-15 at channel*8+reg.
+x1010-registers.json	x1010:register:0x08..0x7F	2	ok	182: m_reg[offset] = data stores the byte at its offset.
+x1010-registers.json	x1010:register:0x08..0x7F	3	ok	175-179: with channel < NUM_CHANNELS and reg 0, bit 0 going 0 to 1 zeroes m_smp_offset and m_env_offset.
+x1010-registers.json	x1010:register:0x08..0x7F	4	ok	167: return m_reg[offset] hands back the byte stored.

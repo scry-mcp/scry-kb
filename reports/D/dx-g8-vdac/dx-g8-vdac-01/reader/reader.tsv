@@ -1,0 +1,49 @@
+vdac	ibm-pc:register:0x3C6	1	ok	2673 "Pel Mask RIW 03C6" gives the address and the RIW mark; sentence adds nothing.
+vdac	ibm-pc:register:0x3C6	2	ok	4487-4488 say "Do not write to the Pel Mask register (hex 03C6). Palette information can be changed as a result".
+vdac	ibm-pc:register:0x3C6	3	ok	4489 "initialized to hex FF during a mode set".
+vdac	ibm-pc:register:0x3C6	4	over	quote shows IS_VGA_ARCH and hidac_counter>3 but not that reads of 3C6 feed that counter; true around: src/hardware/vga_dac.cpp:246-247 (under vga_enable_3C6_ramdac).
+vdac	ibm-pc:register:0x3C6	5	vs	its subject, a palette change on writing the mask, is spoken of by official line 4487-4488 ("Palette information can be changed as a result"), so extra is the wrong class.
+vdac	ibm-pc:register:0x3C6	agrees dosbox-x 1	agrees-no	243-250 also do vga.dac.hidac_counter++ at 246-247 when vga_enable_3C6_ramdac, a read effect row 1 does not say and no note of the entry covers it (0x3C7 and 0x3C9 each note the same counter clear).
+vdac	ibm-pc:register:0x3C7	1	ok	2671 "Read Address W 03C7"; the register is named "Palette Address" in the entry's own region 4436-4438.
+vdac	ibm-pc:register:0x3C7	2	ok	4447-4448 "For palette read operations, the address for the Palette Address register is hex 03C7".
+vdac	ibm-pc:register:0x3C7	3	ok	4458-4461 give read-only at 03C7, bits 1 and 0, 1 after a read and 0 after a write ("set to O" is OCR for 0).
+vdac	ibm-pc:register:0x3C7	4	ok	4462-4464; the sentence names only the DAC State half, which the line states.
+vdac	ibm-pc:register:0x3C7	5	ok	264 "vga.dac.write_index=(uint8_t)(val + 1);"; "the index" is the value written.
+vdac	ibm-pc:register:0x3C7	6	ok	270 "vga.dac.hidac_counter=0;" is the read handler's own line.
+vdac	ibm-pc:register:0x3C7	7	ok	257-260 the lockout return, then hidac_counter=0.
+vdac	ibm-pc:register:0x3C7	agrees dosbox-x 2	ok	261-264 set read_index=val (the register at 03C7 for reads); the cycle state and the write index are the sibling 0x3C8 row 6's new cycle and this entry's note 5.
+vdac	ibm-pc:register:0x3C7	agrees dosbox-x 3	ok	271-272 return 0x3 when state is DAC_READ else 0x0; the counter clear at 270 is note 6's subject.
+vdac	ibm-pc:register:0x3C7	agrees dosbox-x 4	ok	270-272 is the whole body but for the (void) lines and touches no cycle index; the counter clear is note 6's subject.
+vdac	ibm-pc:register:0x3C8	1	ok	2670 "Write Address R/W 03C8".
+vdac	ibm-pc:register:0x3C8	2	ok	4436-4437 "holds an 8-bit value that is used to address a location within the video DAC".
+vdac	ibm-pc:register:0x3C8	3	ok	4442-4443 "For palette write operations, the address for the Palette Address register is hex 03C8".
+vdac	ibm-pc:register:0x3C8	4	ok	286-287 the guard svgaCard != SVGA_ParadisePVGA1A and read_index=val-1.
+vdac	ibm-pc:register:0x3C8	5	ok	279-282 the lockout return, then hidac_counter=0.
+vdac	ibm-pc:register:0x3C8	6	ok	4453-4455 a new cycle initialized and the unfinished one terminated.
+vdac	ibm-pc:register:0x3C8	7	ok	2670 "Write Address R/W 03C8"; "palette" is the entry's own name for it (4436).
+vdac	ibm-pc:register:0x3C8	8	over	"one for each access type" needs "read or write", which is document line 4439, outside the quote and outside this entry's regions (it sits in 0x3C9's 4439-4441); true around: IBM-Video-Subsystems-Sep92.raw.txt:4438-4439.
+vdac	ibm-pc:register:0x3C8	agrees dosbox-x 2	ok	285 stores the written byte into write_index, the address register.
+vdac	ibm-pc:register:0x3C8	agrees dosbox-x 3	ok	285 stores it in write_index, the write-mode address register.
+vdac	ibm-pc:register:0x3C8	agrees dosbox-x 6	ok	282-284 hidac_counter=0, pel_index=0, state=DAC_WRITE: the unfinished cycle is dropped.
+vdac	ibm-pc:register:0x3C8	agrees dosbox-x 1	agrees-no	293-294 clear vga.dac.hidac_counter at 293 before returning write_index, an extra read effect row 1 does not say and no note of this entry covers (0x3C7 note 6 and 0x3C9 note 12 note the same clear).
+vdac	ibm-pc:register:0x3C9	1	ok	2672 "Data R/W 03C9".
+vdac	ibm-pc:register:0x3C9	2	ok	4399-4401 256 registers of 18 bits, 256 of 256K colours, a 6-bit DAC per output.
+vdac	ibm-pc:register:0x3C9	3	ok	4427-4429 the palette address as pointer, the value converted for each of the three outputs.
+vdac	ibm-pc:register:0x3C9	4	ok	4433-4434 18 bits, 6 per colour, reachable through the system interface.
+vdac	ibm-pc:register:0x3C9	5	over	"three successive bytes" and "A write cycle" come from document line 4443, which the quote 4444-4446 does not contain and which sits in 0x3C8's region; true around: IBM-Video-Subsystems-Sep92.raw.txt:4443-4446.
+vdac	ibm-pc:register:0x3C9	6	ok	4449-4452 a read cycle of three successive bytes, 6 bits each, red then green then blue.
+vdac	ibm-pc:register:0x3C9	7	ok	4456-4457 reading during a write cycle is undefined and can change the palette.
+vdac	ibm-pc:register:0x3C9	8	ok	4439-4441 successive accesses to the data register increment the address register.
+vdac	ibm-pc:register:0x3C9	9	ok	316-317 mask to 0x3f only when !vga_8bit_dac, and 324-333 store red, green, blue; the width differs from row 4 under 8-bit DAC.
+vdac	ibm-pc:register:0x3C9	10	vs	the first clause, the write advancing the write index, is row 8's subject (official line 4440-4441); only the copy into the read index and the refresh are unspoken, so extra is the wrong class.
+vdac	ibm-pc:register:0x3C9	11	ok	385-388 on the blue byte read_index=write_index++, so the read moves the write index; no official line speaks of the write index on a read.
+vdac	ibm-pc:register:0x3C9	12	ok	374 hidac_counter=0 in read_p3c9.
+vdac	ibm-pc:register:0x3C9	13	ok	390-395 the default case logs "Illegal Pel Index" and returns 0.
+vdac	ibm-pc:register:0x3C9	14	ok	305-310 the lockout return, then hidac_counter=0.
+vdac	ibm-pc:register:0x3C9	15	ok	319-320 tmp_dac[pel_index]=val only inside if (pel_index < 3).
+vdac	ibm-pc:register:0x3C9	16	ok	322 guards !vga_palette_update_on_full_load; 337-343 store all three when pel_index==2.
+vdac	ibm-pc:register:0x3C9	17	ok	356-360 MCH_MCGA with mcga_mode_control bit 2 takes the empty branch ("do not update the palette right now").
+vdac	ibm-pc:register:0x3C9	18	ok	345-346 ++pel_index >= 3 resets it to 0.
+vdac	ibm-pc:register:0x3C9	agrees dosbox-x 5	ok	316-317 and 324-333 stage and store red, green, blue by pel_index; the 8-bit departure is row 9's differs.
+vdac	ibm-pc:register:0x3C9	agrees dosbox-x 6	ok	377-388 return red, green, blue by pel_index and step the index.
+vdac	ibm-pc:register:0x3C9	agrees dosbox-x 8	ok	366-367 and 386-388 advance read_index and write_index once a colour completes.

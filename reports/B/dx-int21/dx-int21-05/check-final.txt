@@ -1,0 +1,2 @@
+int21 rc=0 TOTAL entries 140, items 13030, open 0, faults 0
+final-check rc=0

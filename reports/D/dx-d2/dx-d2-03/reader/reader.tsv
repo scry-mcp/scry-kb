@@ -1,0 +1,78 @@
+vectors	ibm-pc:vector:0x2C	1	ok	OVERVIEW.LST 51 and INTERRUP.K 659 both read RESERVED for INT 2C
+vectors	ibm-pc:vector:0x2C	2	ok	INTERRUP.K 660: not used in DOS versions <= 6.00 and points at an IRET
+vectors	ibm-pc:vector:0x2C	3	ok	bios.cpp 10152-10154 loops ct<0x60 writing call_default; callback.cpp 878-879 sets it up CB_IRET
+vectors	ibm-pc:vector:0x2C	agrees dosbox-x 2	ok	10152-10154 plus callback.cpp 879 show vector 2Ch at the IRET default callback
+vectors	ibm-pc:vector:0x2D	1	ok	OVERVIEW.LST 52 and INTERRUP.K 1239 read RESERVED
+vectors	ibm-pc:vector:0x2D	2	ok	INTERRUP.K 1240: not used in DOS versions <= 6.00 and points at an IRET
+vectors	ibm-pc:vector:0x2D	3	ok	dos_misc.cpp 253-255 install RealSetVec(0x2D); 201-215 read AH/AL and set AL=0 as free
+vectors	ibm-pc:vector:0x2E	1	ok	OVERVIEW.LST 53 and INTERRUP.K 1987 title
+vectors	ibm-pc:vector:0x2E	2	ok	INTERRUP.K 1988 DS:SI -> commandline to execute
+vectors	ibm-pc:vector:0x2E	3	ok	INTERRUP.K 1989 Return: all registers except CS:IP destroyed
+vectors	ibm-pc:vector:0x2E	4	ok	INTERRUP.K 1994-1995 internal commands without loading another copy of COMMAND.COM
+vectors	ibm-pc:vector:0x2E	5	ok	INTERRUP.K 2012-2016 count byte, command string, 0Dh CR
+vectors	ibm-pc:vector:0x2E	6	ok	shell.cpp 1874-1907 whole body: reg_ax=0 at 1905, cs:ip from save_ret 1903-1904, ss/sp set 1883-1884, no store to any other register
+vectors	ibm-pc:vector:0x2E	agrees dosbox-x 2	ok	1882 SetCommandTail(RealMakeSeg(ds,reg_si)) takes DS:SI as the command line
+vectors	ibm-pc:vector:0x2E	agrees dosbox-x 4	ok	1894-1899 DOS_Shell ParseLine and RunInternal; no program load in the block
+vectors	ibm-pc:vector:0x2E	agrees dosbox-x 5	ok	1888 reads the command tail (CTBUF+1 = 0x80: count plus buffer) and 1889-1892 cut at the CR
+vectors	ibm-pc:vector:0x2F	1	ok	INTERRUP.K 2243-2244 and 2250: AH identifies the handler, AL is the function code
+vectors	ibm-pc:vector:0x2F	2	ok	INTERRUP.K 2245-2249 list the five AH ranges
+vectors	ibm-pc:vector:0x2F	3	ok	INTERRUP.K 2251-2252 general mechanism for verifying a TSR and communicating with it
+vectors	ibm-pc:vector:0x2F	4	ok	INTERRUP.K 2253-2256 BX/CX/DX=0000h and only CS:IP and SS:SP valid on return
+vectors	ibm-pc:vector:0x2F	5	ok	INTERRUP.K 2261-2264 flags preserved and passed back
+vectors	ibm-pc:vector:0x2F	6	ok	dos_misc.cpp 963-966 install INT2F_Handler at 2Fh; 99-105 offer the call to each registered handler
+vectors	ibm-pc:vector:0x30	1	ok	OVERVIEW.LST 55 and INTERRUP.N 3266-3267: not a vector, far JMP for CP/M-style calls
+vectors	ibm-pc:vector:0x30	2	ok	INTERRUP.N 3267 the CALL 5 entry point does a FAR jump to here
+vectors	ibm-pc:vector:0x30	3	ok	dos.cpp 146 default CPM_COMPAT_MSDOS5; dos_classes.cpp 295-305 far call to F01D:FEF0 or 0000:00C0; dos.cpp 4390-4391 and 4847-4848 write the jmpf at both
+vectors	ibm-pc:vector:0x30	4	over	"at DOS startup" is not in cited 4844-4848, which show only the install, the saves and the write (true around: src/dos/dos.cpp:4401-5127, the DOS constructor)
+vectors	ibm-pc:vector:0x31	1	ok	OVERVIEW.LST 56 and INTERRUP.N 3281: overwritten by the CP/M jump instruction in INT 30
+vectors	ibm-pc:vector:0x31	2	ok	4845-4848 save 30h and 31h then write the jmpf; 5131 is ~DOS() and 5176-5177 restore both there
+vectors	ibm-pc:vector:0x31	agrees dosbox-x 1	ok	4847-4848 store 0xea at 0x30*4 and a dword at +1, whose last byte (0xC4) is vector 31h's offset low byte
+vectors	ibm-pc:vector:0x32	1	ok	OVERVIEW.LST 57: (no special use)
+vectors	ibm-pc:vector:0x32	2	ok	INTERRUP.N 5134 names the vector as the Tiny viruses' original INT 21h vector
+vectors	ibm-pc:vector:0x32	3	ok	bios.cpp 10152-10154 leave vector 32h at call_default; the loop holds nothing virus-like
+vectors	ibm-pc:vector:0x32	4	ok	bios.cpp 10152-10154 plus callback.cpp 878-879: the default CB_IRET callback
+vectors	ibm-pc:vector:0x33	1	ok	OVERVIEW.LST 58 and INTERRUP.N 5307-5308: MS MOUSE, reset driver and read status, AX=0000h
+vectors	ibm-pc:vector:0x33	2	ok	INTERRUP.N 5309-5316 AX status values and BX = number of buttons
+vectors	ibm-pc:vector:0x33	3	ok	INTERRUP.N 5317-5319 caller checks 0000h:0000h or an IRET stub
+vectors	ibm-pc:vector:0x33	4	ok	INTERRUP.N 5320-5321 0040h:0049h = 6 or 5 for a Hercules card
+vectors	ibm-pc:vector:0x33	5	ok	mouse.cpp 1599-1602 case 0x00 goes to software_reset; 2020-2031 sets AX=FFFFh and BX=MOUSE_BUTTONS under Mouse_Drv and nothing otherwise (Mouse_ResetHardware writes neither)
+vectors	ibm-pc:vector:0x33	6	ok	mouse.cpp 2498-2503 return before installing when int33 is off; 2511-2519 install the callback and write vector 33h
+vectors	ibm-pc:vector:0x34	1	ok	OVERVIEW.LST 59 and INTERRUP.N 6803-6805: opcode D8h
+vectors	ibm-pc:vector:0x34	2	ok	INTERRUP.N 6806-6807 Borland/Microsoft/Lahey FORTRAN emulators use it
+vectors	ibm-pc:vector:0x34	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x35	1	ok	OVERVIEW.LST 60 and INTERRUP.N 6810-6812: opcode D9h
+vectors	ibm-pc:vector:0x35	2	ok	INTERRUP.N 6813-6814
+vectors	ibm-pc:vector:0x35	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x36	1	ok	OVERVIEW.LST 61 and INTERRUP.N 6817-6819: opcode DAh
+vectors	ibm-pc:vector:0x36	2	ok	INTERRUP.N 6820-6821
+vectors	ibm-pc:vector:0x36	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x37	1	ok	OVERVIEW.LST 62 and INTERRUP.N 6824-6826: opcode DBh
+vectors	ibm-pc:vector:0x37	2	ok	INTERRUP.N 6827-6828
+vectors	ibm-pc:vector:0x37	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x38	1	ok	OVERVIEW.LST 63 and INTERRUP.N 6831-6833: opcode DCh
+vectors	ibm-pc:vector:0x38	2	ok	INTERRUP.N 6834-6835
+vectors	ibm-pc:vector:0x38	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x39	1	ok	OVERVIEW.LST 64 and INTERRUP.N 6844-6846: opcode DDh
+vectors	ibm-pc:vector:0x39	2	ok	INTERRUP.N 6847-6848
+vectors	ibm-pc:vector:0x39	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x3A	1	ok	OVERVIEW.LST 65 and INTERRUP.N 6851-6853: opcode DEh
+vectors	ibm-pc:vector:0x3A	2	ok	INTERRUP.N 6854-6855
+vectors	ibm-pc:vector:0x3A	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x3B	1	ok	OVERVIEW.LST 66 and INTERRUP.N 6858-6860: opcode DFh
+vectors	ibm-pc:vector:0x3B	2	ok	INTERRUP.N 6861-6862
+vectors	ibm-pc:vector:0x3B	3	ok	bios.cpp 10152-10154 set every vector below 60h to call_default
+vectors	ibm-pc:vector:0x3C	1	ok	OVERVIEW.LST 67 and INTERRUP.N 6865: instructions with a segment override
+vectors	ibm-pc:vector:0x3C	2	ok	INTERRUP.N 6866-6867
+vectors	ibm-pc:vector:0x3C	3	ok	INTERRUP.N 6868-6876: CD 3C xy mm and ss = DS/SS/CS/ES
+vectors	ibm-pc:vector:0x3C	4	ok	bios.cpp 10152-10154 leave vector 3Ch at call_default
+vectors	ibm-pc:vector:0x3C	5	ok	bios.cpp 10152-10154 plus callback.cpp 878-879
+vectors	ibm-pc:vector:0x3D	1	ok	INTERRUP.N 6879 STANDALONE FWAIT
+vectors	ibm-pc:vector:0x3D	2	ok	INTERRUP.N 6880-6881
+vectors	ibm-pc:vector:0x3D	3	ok	bios.cpp 10152-10154 plus callback.cpp 878-879
+vectors	ibm-pc:vector:0x3E	1	ok	OVERVIEW.LST 69 and INTERRUP.N 6887
+vectors	ibm-pc:vector:0x3E	2	ok	INTERRUP.N 6888-6890 subcode and NOP, register count for DCh/DEh
+vectors	ibm-pc:vector:0x3E	3	ok	bios.cpp 10152-10154 leave vector 3Eh at call_default
+vectors	ibm-pc:vector:0x3E	4	ok	bios.cpp 10152-10154 plus callback.cpp 878-879
+vectors	ibm-pc:vector:0x3F	1	ok	OVERVIEW.LST 70 and INTERRUP.N 6929
+vectors	ibm-pc:vector:0x3F	2	ok	INTERRUP.N 6930 default and may be overridden while linking
+vectors	ibm-pc:vector:0x3F	3	ok	bios.cpp 10152-10154 plus callback.cpp 878-879

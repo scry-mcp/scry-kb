@@ -1,0 +1,13 @@
+z80sio:register:0x06:write: rows 3, quotes 3, items 12, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x07:write: rows 4, quotes 4, items 13, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x05:write: rows 16, quotes 19, items 169, open 0, owed elsewhere 2, faults 0
+z80sio:register:0x03:write: rows 13, quotes 16, items 130, open 0, owed elsewhere 2, faults 0
+z80sio:register:0x04:write: rows 11, quotes 15, items 137, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x02:write: rows 4, quotes 5, items 40, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x01:write: rows 15, quotes 22, items 176, open 0, owed elsewhere 1, faults 0
+z80sio:register:0x00:write: rows 19, quotes 32, items 143, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x00:read: rows 39, quotes 41, items 275, open 0, owed elsewhere 6, faults 0
+z80sio:register:0x01:read: rows 11, quotes 12, items 169, open 0, owed elsewhere 0, faults 0
+z80sio:register:0x02:read: rows 6, quotes 6, items 71, open 0, owed elsewhere 3, faults 0
+official: official lines 937, owned by an entry 937, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 11, items 1335, open 0, faults 0

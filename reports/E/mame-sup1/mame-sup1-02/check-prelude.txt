@@ -1,0 +1,7 @@
+i8251-commands rc=0 TOTAL entries 8, items 415, open 0, faults 0
+6821pia-device rc=0 TOTAL entries 1, items 137, open 0, faults 0
+pia6821 rc=0 TOTAL entries 8, items 410, open 0, faults 0
+6850acia-device rc=0 TOTAL entries 1, items 57, open 0, faults 0
+acia6850 rc=0 TOTAL entries 4, items 215, open 0, faults 0
+mc68681-device rc=0 TOTAL entries 1, items 30, open 0, faults 0
+mc68681 rc=0 TOTAL entries 27, items 1372, open 0, faults 0

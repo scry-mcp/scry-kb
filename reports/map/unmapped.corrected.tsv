@@ -1,0 +1,14 @@
+dx-d-src	not a report lane: source folder for the D listings (build_d_layers.py SRC = lanes/dx-d-src/local); only local/ and batch-done logs, no slice, no pkg
+localtest	pilot, not a slice: its only report file is deco/times.tsv, a calibration; keep it out of the block archive
+mame-e1-absence	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-defs	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-defs-check	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-mandate	not a report lane: E1 mandate prep (local/mandate.md, phase-input.md); no slice, no pkg
+mame-e1-refs	not a report lane: E1 reference resolution (local/header-refs.tsv, resolved.tsv); no slice, no pkg
+mame-e1-review	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-smoke	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-verdict	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e1-verify	not a report lane: E1 helper with only local/; no slice, no pkg
+mame-e2-mandate	not a report lane: E2 mandate prep with only local/; no slice, no pkg
+mame-e2-srcdefs	not a report lane: E2 source-definitions helper with only local/; no slice, no pkg
+mame-e2-sound-src	not a report lane: source folder (local/ listings + run-batch.sh); no slice, no pkg

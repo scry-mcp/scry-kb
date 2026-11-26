@@ -1,0 +1,3 @@
+int15 rc=0 TOTAL entries 50, items 3626, open 0, faults 0
+int16 rc=0 TOTAL entries 13, items 365, open 0, faults 0
+writer-check rc=0

@@ -1,0 +1,24 @@
+vga_tseng:register:0x3CD: rows 8, quotes 10, items 27, open 0, owed elsewhere 2, faults 0
+vga_tseng:register:0x31: rows 3, quotes 4, items 2, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x1B..0x21: rows 3, quotes 4, items 14, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x32: rows 10, quotes 14, items 11, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x33: rows 4, quotes 6, items 13, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x34: rows 8, quotes 14, items 17, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x35: rows 6, quotes 10, items 33, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x36: rows 10, quotes 19, items 37, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x37: rows 8, quotes 15, items 39, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x06: rows 5, quotes 8, items 22, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x07: rows 8, quotes 18, items 18, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x16: rows 6, quotes 12, items 26, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x3C2: rows 4, quotes 4, items 29, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x3C6: rows 5, quotes 10, items 16, open 0, owed elsewhere 3, faults 0
+vga_tseng:register:0x3C7: rows 4, quotes 5, items 7, open 0, owed elsewhere 2, faults 0
+vga_tseng:register:0x3C8: rows 5, quotes 6, items 3, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x3C9: rows 5, quotes 6, items 3, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x17: rows 3, quotes 7, items 29, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x3F: rows 3, quotes 4, items 9, open 0, owed elsewhere 1, faults 0
+vga_tseng:register:0x23: rows 3, quotes 4, items 5, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x24: rows 3, quotes 7, items 16, open 0, owed elsewhere 0, faults 0
+vga_tseng:register:0x25: rows 3, quotes 5, items 9, open 0, owed elsewhere 1, faults 0
+official: official lines 213, owned by an entry 213, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 22, items 385, open 0, faults 0

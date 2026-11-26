@@ -1,0 +1,4 @@
+m68000-vectors rc=0 TOTAL entries 34, items 622, open 0, faults 0
+m6809-vectors rc=0 TOTAL entries 7, items 722, open 0, faults 0
+v30-vectors rc=0 TOTAL entries 5, items 272, open 0, faults 0
+writer-check rc=0

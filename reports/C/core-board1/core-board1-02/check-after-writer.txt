@@ -1,0 +1,3 @@
+am9517a-device rc=0 TOTAL entries 1, items 587, open 0, faults 0
+am9517a rc=0 TOTAL entries 13, items 552, open 0, faults 0
+writer-check rc=0

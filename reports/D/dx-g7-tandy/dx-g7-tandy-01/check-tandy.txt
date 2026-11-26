@@ -1,0 +1,9 @@
+ibm-pc:port:0xC0: rows 10, quotes 19, items 81, open 0, owed elsewhere 0, faults 0
+ibm-pc:port:0x1E0: rows 3, quotes 5, items 11, open 0, owed elsewhere 0, faults 0
+ibm-pc:port:0x1E4..0x1E7: rows 3, quotes 10, items 60, open 0, owed elsewhere 0, faults 0
+ibm-pc:port:0xC4: rows 17, quotes 36, items 105, open 0, owed elsewhere 5, faults 0
+ibm-pc:port:0xC5: rows 11, quotes 14, items 82, open 0, owed elsewhere 5, faults 0
+ibm-pc:port:0xC6: rows 4, quotes 4, items 66, open 0, owed elsewhere 5, faults 0
+ibm-pc:port:0xC7: rows 8, quotes 14, items 85, open 0, owed elsewhere 5, faults 0
+official: official lines 178, owned by an entry 178, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 7, items 490, open 0, faults 0

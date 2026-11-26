@@ -1,0 +1,134 @@
+vga_s3	vga_s3:register:0x2D	1	ok	6966-6969 name CR2D read-only at index 2DH, default SSH, upper byte of the PCI device ID
+vga_s3	vga_s3:register:0x2D	2	ok	6970-6972 label the field CHIP ID HIGH in bits 7-0
+vga_s3	vga_s3:register:0x2D	agrees dosbox-x 2	ok	442-453 return 0x88 for Trio64 and 0x00 for 86C928; 454-460 return 0x56 for ViRGE and 0x88 by default
+vga_s3	vga_s3:register:0x2D	closed dosbox-x:src/hardware/vga_s3.cpp 439-441 as structure	ok	439 is the case label, 440-441 the NTS comments of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x2E	1	ok	6973-6976 read-only at 2EH, default 10H Trio32 and 11H Trio64 to tell them apart
+vga_s3	vga_s3:register:0x2E	2	ok	6977-6980 CHIP ID LOW, 10H for Trio32 or 11H for Trio64
+vga_s3	vga_s3:register:0x2E	agrees dosbox-x 2	ok	468-479 and 480-491 return 0x10 for Trio32, 0x11 for Trio64 and 0x11 by default (492)
+vga_s3	vga_s3:register:0x2E	closed dosbox-x:src/hardware/vga_s3.cpp 461-467 as structure	ok	461 is the case label, 462-467 the NTS comments of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x2F	1	ok	6983-6985 read-only at 2FH, default given in the description
+vga_s3	vga_s3:register:0x2F	2	ok	6986-6988 REVISION LEVEL in bits 7-0
+vga_s3	vga_s3:register:0x2F	agrees dosbox-x 2	ok	493-502 return 0x40 for Trio64V, 0x00 for Trio64/Trio32 and 0x0 for 86C928
+vga_s3	vga_s3:register:0x63	1	ok	7755-7757 read/write at 63H, default 00H
+vga_s3	vga_s3:register:0x63	2	ok	7758-7761 bits 3-0 delay the HSYNC reset from the master VSYNC falling edge, remote mode needed
+vga_s3	vga_s3:register:0x63	3	ok	7762-7766 bits 7-4 delay the character clock reset at the end of the scan line
+vga_s3	vga_s3:register:0x63	4	ok	7761 and 7765-7766 make both fields conditional on remote mode, bit 0 of CR56
+vga_s3	vga_s3:register:0x63	5	ok	7756 gives Read/Write Address
+vga_s3	vga_s3:register:0x63	101	ok	342-349 return early for 86C928/Vision and call SD3_Reset on ViRGE bit 1; 574-580 return 0x00 for those boards; region 7755-7766 is silent on both
+vga_s3	vga_s3:register:0x63	agrees dosbox-x 2	ok	349 stores the byte in vga.s3.reg_63; the row says the write stores the bits, the purpose stays the document's
+vga_s3	vga_s3:register:0x63	agrees dosbox-x 3	ok	349 keeps bits 7-4 in the same store
+vga_s3	vga_s3:register:0x63	agrees dosbox-x 5	ok	581 returns vga.s3.reg_63
+vga_s3	vga_s3:register:0x63	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x63	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x66	1	ok	7788-7790 read/write at 66H, default 00H
+vga_s3	vga_s3:register:0x66	2	ok	7791-7793 mark bits 5-0 reserved
+vga_s3	vga_s3:register:0x66	3	ok	7794-7796 bit 6 tri-states PA[15:0]
+vga_s3	vga_s3:register:0x66	4	ok	7797-7802 bit 7 enables PCI bus disconnect
+vga_s3	vga_s3:register:0x66	5	ok	7789 gives Read/Write Address
+vga_s3	vga_s3:register:0x66	101	ok	388 calls SD3_Reset when ViRGE bit 1 changes; region 7788-7802 does not speak of the 3D engine
+vga_s3	vga_s3:register:0x66	agrees dosbox-x 3	ok	389 stores the byte in vga.s3.reg_66, bit 6 included
+vga_s3	vga_s3:register:0x66	agrees dosbox-x 4	ok	389 keeps bit 7 in the same store
+vga_s3	vga_s3:register:0x66	agrees dosbox-x 5	ok	583 returns vga.s3.reg_66
+vga_s3	vga_s3:register:0x66	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x66	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x67	1	ok	7803-7810 read/write at 67H, default 00H
+vga_s3	vga_s3:register:0x67	2	ok	7811-7813 bit 0 gives the VCLK phase against DCLK
+vga_s3	vga_s3:register:0x67	3	ok	7814 marks bits 3-1 reserved
+vga_s3	vga_s3:register:0x67	4	ok	7817-7824 bits 7-4 are the RAMDAC colour mode, 8/15/16/24 bpp
+vga_s3	vga_s3:register:0x67	5	ok	7804 gives Read/Write Address
+vga_s3	vga_s3:register:0x67	101	ok	408-410 store then call S3_UpdateXGAColorMode and VGA_DetermineMode; region 7803-7824 gives the bits' meaning, not a mode update
+vga_s3	vga_s3:register:0x67	agrees dosbox-x 2	ok	408 stores misc_control_2, bit 0 included
+vga_s3	vga_s3:register:0x67	agrees dosbox-x 4	ok	408 keeps bits 7-4 in the same store
+vga_s3	vga_s3:register:0x67	agrees dosbox-x 5	ok	584-585 return vga.s3.misc_control_2
+vga_s3	vga_s3:register:0x67	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x67	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x67	closed datasheet:S3-Trio64.raw.txt 7815-7816 as layout	ok	7815-7816 are the page header and the maker line
+vga_s3	vga_s3:register:0x69	1	ok	7864-7870 read/write at 69H, default 00H
+vga_s3	vga_s3:register:0x69	2	ok	7871-7873 bits 3-0 are display start bits 19-16
+vga_s3	vga_s3:register:0x69	3	ok	7873-7876 a non-zero field makes CR31 bits 5-4 and CR51 bits 1-0 ignored
+vga_s3	vga_s3:register:0x69	4	ok	7877 marks bits 7-4 reserved
+vga_s3	vga_s3:register:0x69	5	ok	7865 gives Read/Write Address
+vga_s3	vga_s3:register:0x69	101	ok	413-416 store val & 0x1f at bits 16-20, so bit 4 becomes address bit 20; region 7864-7877 gives bit 4 no meaning
+vga_s3	vga_s3:register:0x69	102	ok	51 writes CR31 bits 5-4 to display bits 16-17; 190-191 write CR51 bits 1-0 to bits 18-19, so the old bits still act
+vga_s3	vga_s3:register:0x69	agrees dosbox-x 2	ok	413-416 store bits 0-4 at 16-20, covering the row's 3-0 at 19-16
+vga_s3	vga_s3:register:0x69	agrees dosbox-x 5	ok	586-587 return display_start bits 20-16
+vga_s3	vga_s3:register:0x69	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x69	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x6A	1	ok	7878-7884 read/write at 6AH, default 00H
+vga_s3	vga_s3:register:0x6A	2	ok	7885-7887 bits 5-0 are CPU base address bits 19-14
+vga_s3	vga_s3:register:0x6A	3	ok	7887-7893 a non-zero field makes CR35 bits 3-0 and CR51 bits 3-2 ignored
+vga_s3	vga_s3:register:0x6A	4	ok	7894 marks bits 7-6 reserved
+vga_s3	vga_s3:register:0x6A	5	ok	7879 gives Read/Write Address
+vga_s3	vga_s3:register:0x6A	101	ok	420-422 store val & 0x7f in the bank, so bit 6 is kept; region 7878-7894 marks bits 7-6 reserved
+vga_s3	vga_s3:register:0x6A	102	ok	72-77 write CR35 bits 3-0 to bank bits 3-0; 192-195 write CR51 bits 3-2 to bank bits 5-4, so the old bits still act
+vga_s3	vga_s3:register:0x6A	agrees dosbox-x 2	ok	420-422 store bits 0-6 in the bank and call VGA_SetupHandlers
+vga_s3	vga_s3:register:0x6A	agrees dosbox-x 5	ok	588-589 return bank bits 6-0
+vga_s3	vga_s3:register:0x6A	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x6A	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x6B	1	ok	7897-7903 read/write at 6BH, default 00H, reserved for the S3 BIOS
+vga_s3	vga_s3:register:0x6B	2	ok	7901-7903 make bits 7-0 the BIOS flag register
+vga_s3	vga_s3:register:0x6B	3	ok	7898 gives Read/Write Address
+vga_s3	vga_s3:register:0x6B	agrees dosbox-x 2	ok	425 stores the byte in vga.s3.reg_6b
+vga_s3	vga_s3:register:0x6B	agrees dosbox-x 3	ok	590-591 return vga.s3.reg_6b
+vga_s3	vga_s3:register:0x6B	closed dosbox-x:src/hardware/vga_s3.cpp 44 as structure	ok	44 is the switch of SVGA_S3_WriteCRTC
+vga_s3	vga_s3:register:0x6B	closed dosbox-x:src/hardware/vga_s3.cpp 435 as structure	ok	435 is the switch of SVGA_S3_ReadCRTC
+vga_s3	vga_s3:register:0x08	1	ok	5619-5621 read/write at 08H, default 00H
+vga_s3	vga_s3:register:0x08	2	ok	5622-5624 xxxx0110b, e.g. 06H, unlocks SR9-SR18
+vga_s3	vga_s3:register:0x08	3	ok	5620 gives Read/Write Address
+vga_s3	vga_s3:register:0x08	101	ok	599 returns on reg>0x8 while the lock is not 06H; 637-639 return 0 below 1BH; the region speaks of the unlock, not of the locked state
+vga_s3	vga_s3:register:0x08	102	ok	602 stores any value while 599 gates on the lock being exactly 06H, so 16H is kept without unlocking
+vga_s3	vga_s3:register:0x08	agrees dosbox-x 3	ok	642-643 return vga.s3.pll.lock
+vga_s3	vga_s3:register:0x08	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x08	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x10	1	ok	5730-5735 read/write at 10H; with SR11 it gives 45 MHz MCLK by default
+vga_s3	vga_s3:register:0x10	2	ok	5736-5741 bits 4-0 are N (1-31), bits 6-5 R (1/2/4/8) scaling the MCLK PLL output
+vga_s3	vga_s3:register:0x10	3	ok	5742 marks bit 7 reserved
+vga_s3	vga_s3:register:0x10	4	ok	5731 gives Read/Write Address
+vga_s3	vga_s3:register:0x10	101	ok	606-607 store val&0x1f as N and val>>5 as R, so bit 7 joins R
+vga_s3	vga_s3:register:0x10	agrees dosbox-x 4	ok	644-645 return mclk.n | mclk.r<<5
+vga_s3	vga_s3:register:0x10	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x10	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x10	closed dosbox-x:src/hardware/vga_s3.cpp 599 as preamble owner vga_s3:register:0x08	ok	599 is the write-side PLL-lock guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x10	closed dosbox-x:src/hardware/vga_s3.cpp 637-639 as preamble owner vga_s3:register:0x08	ok	637-639 is the read-side guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x11	1	ok	5743-5752 read/write at 11H; with SR10 it gives 45 MHz MCLK by default
+vga_s3	vga_s3:register:0x11	2	ok	5753-5755 bits 6-0 are the M divider (1-127) of the MCLK feedback loop
+vga_s3	vga_s3:register:0x11	3	ok	5756 marks bit 7 reserved
+vga_s3	vga_s3:register:0x11	4	ok	5744 gives Read/Write Address
+vga_s3	vga_s3:register:0x11	agrees dosbox-x 2	ok	610 stores val&0x7f in mclk.m, the register's seven-bit field
+vga_s3	vga_s3:register:0x11	agrees dosbox-x 4	ok	646-647 return mclk.m
+vga_s3	vga_s3:register:0x11	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x11	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x11	closed dosbox-x:src/hardware/vga_s3.cpp 599 as preamble owner vga_s3:register:0x08	ok	599 is the write-side PLL-lock guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x11	closed dosbox-x:src/hardware/vga_s3.cpp 637-639 as preamble owner vga_s3:register:0x08	ok	637-639 is the read-side guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x12	1	ok	5759-5765 read/write at 12H; with SR13 it gives 25.175 MHz DCLK by default
+vga_s3	vga_s3:register:0x12	5	ok	5766-5767 load enabled by SR15 bit 1 or 5 and 3C2H bits 3-2 at 11b
+vga_s3	vga_s3:register:0x12	2	ok	5768-5773 bits 4-0 N, bits 6-5 R, for the DCLK PLL
+vga_s3	vga_s3:register:0x12	3	ok	5774 marks bit 7 reserved
+vga_s3	vga_s3:register:0x12	4	ok	5760 gives Read/Write Address
+vga_s3	vga_s3:register:0x12	101	ok	614-615 store val&0x1f as N and val>>5 as R, so bit 7 joins R
+vga_s3	vga_s3:register:0x12	102	ok	823-825 write clk[3].m/r/n and 795, 702, vga.cpp 392-395 and int10_modes 2043-2053 reach SetClock_S3 from a mode set; the region does not speak of the setter
+vga_s3	vga_s3:register:0x12	agrees dosbox-x 4	ok	648-649 return clk[3].n | clk[3].r<<5
+vga_s3	vga_s3:register:0x12	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x12	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x12	closed dosbox-x:src/hardware/vga_s3.cpp 599 as preamble owner vga_s3:register:0x08	ok	599 is the write-side PLL-lock guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x12	closed dosbox-x:src/hardware/vga_s3.cpp 637-639 as preamble owner vga_s3:register:0x08	ok	637-639 is the read-side guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x13	1	ok	5775-5783 read/write at 13H; with SR12 it gives 25.175 MHz DCLK by default
+vga_s3	vga_s3:register:0x13	2	ok	5788-5790 bits 6-0 are the M divider (1-127) of the DCLK feedback loop
+vga_s3	vga_s3:register:0x13	3	ok	5791 marks bit 7 reserved
+vga_s3	vga_s3:register:0x13	4	ok	5776 gives Read/Write Address
+vga_s3	vga_s3:register:0x13	102	ok	823 writes clk[3].m inside SetClock_S3, which int10_modes' VGA_SetClock(3,..) reaches; the region does not speak of the setter
+vga_s3	vga_s3:register:0x13	agrees dosbox-x 2	ok	618 stores val&0x7f in clk[3].m
+vga_s3	vga_s3:register:0x13	agrees dosbox-x 4	ok	650-651 return clk[3].m
+vga_s3	vga_s3:register:0x13	closed dosbox-x:src/hardware/vga_s3.cpp 600 as structure	ok	600 is the switch of SVGA_S3_WriteSEQ
+vga_s3	vga_s3:register:0x13	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x13	closed dosbox-x:src/hardware/vga_s3.cpp 599 as preamble owner vga_s3:register:0x08	ok	599 is the write-side PLL-lock guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x13	closed dosbox-x:src/hardware/vga_s3.cpp 637-639 as preamble owner vga_s3:register:0x08	ok	637-639 is the read-side guard, held by 0x08's note 101
+vga_s3	vga_s3:register:0x17	1	ok	5904-5909 read-only at 17H, default 00H, reserved for clock testing
+vga_s3	vga_s3:register:0x17	2	ok	5905 gives Read Only Address
+vga_s3	vga_s3:register:0x17	101	ok	654-659 return reg17ret 7BH/C0H/00H/DAH in turn, gated by 637-639 on the lock; the region gives no values
+vga_s3	vga_s3:register:0x17	agrees dosbox-x 2	ok	624-626 is the default arm of SVGA_S3_WriteSEQ, which holds no case 17H: LOG and break, nothing stored
+vga_s3	vga_s3:register:0x17	closed dosbox-x:src/hardware/vga_s3.cpp 641 as structure	ok	641 is the switch of SVGA_S3_ReadSEQ
+vga_s3	vga_s3:register:0x30	1	ok	3593-3598 read-only at 30H, default 90H, bits 7-0 chip ID and revision status
+vga_s3	vga_s3:register:0x30	2	ok	3596-3598 read the chip ID and revision status at bits 7-0
+vga_s3	vga_s3:register:0x30	3	ok	6989-6996 default E1H, an EH upper nibble points to CR2D-CR2F
+vga_s3	vga_s3:register:0x30	101	ok	503-511 return 0xE1 from Trio32 up, 0xC0 from Vision864 up, 0xB0/0x90 for the 86C928 by the PCI VGA condition

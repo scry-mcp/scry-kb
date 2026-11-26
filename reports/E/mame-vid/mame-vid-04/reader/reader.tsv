@@ -1,0 +1,179 @@
+sega315_5313	sega315_5313:register:0x00..0x03:read	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:1318, and the quote holds only case labels (true around: 315_5313.cpp:1318)
+sega315_5313	sega315_5313:register:0x00..0x03:read	102	over	the codes 0x00, 0x04, 0x08 are the case labels at 315_5313.cpp:970,988,999, not in the quoted lines (true around: 315_5313.cpp:968-1000)
+sega315_5313	sega315_5313:register:0x00..0x03:read	103	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x00..0x03:read	104	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x00..0x03:read	105	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x00..0x03:read	106	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x00..0x03:write	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:897, and the quote holds only case labels; case labels 0x00/0x02 (899-900) are not quoted (true around: 315_5313.cpp:897-912)
+sega315_5313	sega315_5313:register:0x00..0x03:write	102	ok	line 488 is the first statement of data_port_w (checked around)
+sega315_5313	sega315_5313:register:0x00..0x03:write	103	ok	lines 501-512 store the low byte and contain no address increment
+sega315_5313	sega315_5313:register:0x00..0x03:write	104	over	"advancing by register 0x0F" is not in the lines: line 525 is a call to vdp_address_inc; the add of MEGADRIVE_REG0F_AUTO_INC is at 419-420 (true around: 315_5313.cpp:417-421)
+sega315_5313	sega315_5313:register:0x00..0x03:write	105	over	"With no fill pending" (the else at 530-536) and "advances it" / the VRAM, CRAM, VSRAM stores at the address register (bodies of the vdp_*_write calls) are not in the lines 544-558 (true around: 315_5313.cpp:430-483,530-536)
+sega315_5313	sega315_5313:register:0x00..0x03:write	111	ok	calls to vdp_address_inc at 446,455,483 plus its body 419-420 and the macro at 128
+sega315_5313	sega315_5313:register:0x00..0x03:write	112	ok	line 451 stores data in m_vsram at (m_vdp_address & 0x7e) >> 1
+sega315_5313	sega315_5313:register:0x00..0x03:write	106	ok	lines 430-435 swap on odd address before vram_w
+sega315_5313	sega315_5313:register:0x00..0x03:write	107	ok	lines 425-443 store to the internal table; comment 437-439 says base change does not invalidate it
+sega315_5313	sega315_5313:register:0x00..0x03:write	108	ok	lines 458-466 and 481 match
+sega315_5313	sega315_5313:register:0x00..0x03:write	109	over	the three set_pen_color calls (467-474) sit inside `if (m_use_cram)` (line 463) and the sentence omits that condition (true around: 315_5313.cpp:463-476)
+sega315_5313	sega315_5313:register:0x00..0x03:write	110	ok	whole bodies of cases 0x00, 0x04, 0x08 and default only log
+sega315_5313	sega315_5313:register:0x04..0x07:read	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:1318, and the quote holds only case labels (true around: 315_5313.cpp:1318)
+sega315_5313	sega315_5313:register:0x04..0x07:read	102	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x04..0x07:read	103	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x04..0x07:read	104	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x04..0x07:read	105	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x04..0x07:read	106	ok	sentence matches its quoted lines
+sega315_5313	sega315_5313:register:0x04..0x07:write	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:897, and the quote holds only case labels (true around: 315_5313.cpp:897)
+sega315_5313	sega315_5313:register:0x04..0x07:write	102	ok	line 858 clears m_vram_fill_pending
+sega315_5313	sega315_5313:register:0x04..0x07:write	103	ok	lines 860-866 match
+sega315_5313	sega315_5313:register:0x04..0x07:write	104	over	"With none pending" is the outer else (315_5313.cpp:869-873), not in the lines 874-884 (true around: 315_5313.cpp:869-873)
+sega315_5313	sega315_5313:register:0x04..0x07:write	105	ok	lines 876,879,881 match
+sega315_5313	sega315_5313:register:0x04..0x07:write	106	over	"with none pending" is the outer else (315_5313.cpp:869-873), not in lines 885-889 (true around: 315_5313.cpp:869-889)
+sega315_5313	sega315_5313:register:0x04..0x07:write	107	ok	lines 633-634 match
+sega315_5313	sega315_5313:register:0x04..0x07:write	108	ok	lines 636-637 match
+sega315_5313	sega315_5313:register:0x04..0x07:write	109	ok	lines 867-868 and CODE_DMA at h:137 (code & 0x20)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:1318, and the quote holds only case labels (true around: 315_5313.cpp:1318)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	102	ok	line 1311
+sega315_5313	sega315_5313:register:0x08..0x0F:read	103	over	"register 0x01 bit 3" is not in the lines (MEGADRIVE_REG01_240_LINE defined at 315_5313.cpp:81) (true around: 315_5313.cpp:81)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	104	ok	line 1309
+sega315_5313	sega315_5313:register:0x08..0x0F:read	105	ok	lines 1247-1267 match (value is scaled fraction of scanline time, clamped to MAX_HPOSITION, else screen_hpos())
+sega315_5313	sega315_5313:register:0x08..0x0F:read	111	ok	lines 1272-1275
+sega315_5313	sega315_5313:register:0x08..0x0F:read	112	ok	hres_mul[get_hres()] is 5 for RS1=0 and 4 for RS1=1 (index = RS0 | RS1<<1); lines 121,166,168-169
+sega315_5313	sega315_5313:register:0x08..0x0F:read	106	ok	lines 1292-1296 (the debug print is not contradicted)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	107	over	the quote skips lines 1155-1167: only the first and last rows of the table are shown, so "counts 0x00 to 0xEA ... on to 0xFF" is not in the lines; script over the table: only jump is 0xEA to 0xE5, 262 entries (true around: 315_5313.cpp:1152-1170)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	108	over	the quote skips lines 1176-1189; "counts 0x00 to 0xFF" is not in the lines; table is continuous 0x00-0xFF then 0x00-0x05 (true around: 315_5313.cpp:1173-1191)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	109	over	the quote skips 1197-1210; the 0x00-0xFF run and the count on to 0xFF are not in the lines; only jump is 0x02 to 0xCA (true around: 315_5313.cpp:1194-1215)
+sega315_5313	sega315_5313:register:0x08..0x0F:read	110	over	the quote skips 1221-1234; the 0x00-0xFF run is not in the lines; only jump is 0x0A to 0xD2 (true around: 315_5313.cpp:1218-1239)
+sega315_5313	sega315_5313:register:0x08..0x0F:write	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:897, and the quote holds only case labels (true around: 315_5313.cpp:897)
+sega315_5313	sega315_5313:register:0x08..0x0F:write	102	ok	lines 924-925 are the whole body: logerror and break
+sega315_5313	sega315_5313:register:0x10..0x17:write	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:897, and the quote holds only case labels; "as the sound chip port" is not shown by the case labels alone (true around: 315_5313.cpp:927-937)
+sega315_5313	sega315_5313:register:0x10..0x17:write	102	ok	lines 933-934 and 315_5124.h:66 (psg_w calls m_snsnd->write)
+sega315_5313	sega315_5313:register:0x10..0x17:write	103	ok	whole case body 931-937: only the low-lane branch calls psg_w
+sega315_5313	sega315_5313:register:0x10..0x17:read	101	over	"byte offsets" is not in the lines: the switch is `switch (offset << 1)` at 315_5313.cpp:1318, and the quote holds only case labels; "as the sound chip port" is not shown by the case labels alone (true around: 315_5313.cpp:1348-1355)
+sega315_5313	sega315_5313:register:0x10..0x17:read	102	ok	lines 1352-1354 match
+sega315_5313	sega315_5313:register:0x18..0x1F	101	over	the lines show only the default arm; that 0x18 to 0x1E reach it is the absence of other case labels (last is 0x16 at 930), not shown (true around: 315_5313.cpp:897-940)
+sega315_5313	sega315_5313:register:0x18..0x1F	102	ok	whole default arm 939-941
+sega315_5313	sega315_5313:register:0x18..0x1F	103	over	"no case of its switch handles them" rests on case labels quoted in groups only; the switch head and the rest of its body are not shown (true around: 315_5313.cpp:1318-1356)
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	101	over	line 794 is only the type test; "runs a 68k to VDP transfer" is the body below it (796-820), not quoted (true around: 315_5313.cpp:794-820)
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	102	ok	lines 796-797 (mask 0x7f and the shifts are in the full text)
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	103	over	"bit 4 of register 0x01" is not in the lines: MEGADRIVE_REG01_DMA_ENABLE is defined at :80, not quoted (true around: 315_5313.cpp:80)
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	104	ok	whole else arm 817-820 holds only the debug print
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	105	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	106	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	107	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	108	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	109	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	110	over	"by register 0x0F" is not in the lines: 446,750,775 are calls to vdp_address_inc; the add of MEGADRIVE_REG0F_AUTO_INC is at 419-420 (true around: 315_5313.cpp:419-420)
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	111	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	112	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	113	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x00..0x7F	114	ok	sentence matches its quoted lines
+sega315_5313-commands	sega315_5313:command:0x80..0xBF	101	over	line 822 is only the type test; "arms a fill" is the body 823-836, not quoted (true around: 315_5313.cpp:822-836)
+sega315_5313-commands	sega315_5313:command:0x80..0xBF	102	over	"low four bits are 1, 3 or 5" is the definition of CODE_VRAM_WRITE/CRAM_WRITE/VSRAM_WRITE in 315_5313.h:140-143 and "bit 4" is the macro at .cpp:80, neither quoted (true around: 315_5313.h:140-143, 315_5313.cpp:80)
+sega315_5313-commands	sega315_5313:command:0x80..0xBF	103	ok	whole else arm 833-836 holds only the debug print
+sega315_5313-commands	sega315_5313:command:0x80..0xBF	104	ok	lines 501-525 match
+sega315_5313-commands	sega315_5313:command:0x80..0xBF	105	ok	line 858
+sega315_5313-commands	sega315_5313:command:0xC0..0xFF	101	over	line 838 is only the type test; "runs a copy" is the body 839-852, not quoted (true around: 315_5313.cpp:838-852)
+sega315_5313-commands	sega315_5313:command:0xC0..0xFF	102	over	"bit 4 set" and "low four bits are 1" are the definitions CODE_VRAM_COPY (m_vdp_code & 0x10) and CODE_VRAM_WRITE in 315_5313.h:137-140, not quoted (true around: 315_5313.h:137-140)
+sega315_5313-commands	sega315_5313:command:0xC0..0xFF	103	over	"bit 4 of register 0x01" is not in the lines: MEGADRIVE_REG01_DMA_ENABLE is defined at :80, not quoted (true around: 315_5313.cpp:80)
+sega315_5313-commands	sega315_5313:command:0xC0..0xFF	104	ok	lines 694-704 match
+sega315_5313-commands	sega315_5313:command:0xC0..0xFF	105	over	"destination by register 0x0F" is not in the lines: 707 is a call to vdp_address_inc; the add is at 419-420 (true around: 315_5313.cpp:419-420)
+sega315_5313-device	chip:device:sega315_5313	101	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	102	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	103	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	104	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	105	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	106	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	107	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	110	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	111	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	112	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	116	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	118	ok	sentence matches its quoted lines
+sega315_5313-device	chip:device:sega315_5313	108	ok	register 0x0A rests on the macro name MEGADRIVE_REG0A_HINT_VALUE in lines 2283-2284; counter logic shown
+sega315_5313-device	chip:device:sega315_5313	109	over	"bit 4 of register 0x00" is not in the lines (MEGADRIVE_REG0_IRQ4_ENABLE is defined at 315_5313.cpp:55) (true around: 315_5313.cpp:55)
+sega315_5313-device	chip:device:sega315_5313	113	over	says the counter is held at total minus 1 unconditionally; line 2316 holds it only `if (!m_use_alt_timing)` (condition omitted)
+sega315_5313-device	chip:device:sega315_5313	114	over	says the counter is incremented unconditionally; line 2260 increments only `if (!m_use_alt_timing)` (condition omitted)
+sega315_5313-device	chip:device:sega315_5313	115	over	"register 0x0C bits 2 and 1" is not in the lines (MEGADRIVE_REG0C_INTERLEAVE = (m_regs[0x0c] & 0x06) >> 1 at 315_5313.cpp:120) (true around: 315_5313.cpp:120)
+sega315_5313-device	chip:device:sega315_5313	117	over	"register 0x01 bit 3" is not in the lines (MEGADRIVE_REG01_240_LINE defined at 315_5313.cpp:81) (true around: 315_5313.cpp:81)
+sega315_5313-device	chip:device:sega315_5313	119	over	"register 0x0C bits 7 and 0" is not in the lines (RS0 is bit 7 at :115, RS1 bit 0 at :121) (true around: 315_5313.cpp:115,121)
+sega315_5313-device	chip:device:sega315_5313	120	over	lines 1536-1537 are only the non-flipped branch; the flipped branch sets the collision too (true around: 315_5313.cpp:1546-1547)
+sega315_5313-regs	sega315_5313:register:0x100	101	over	"0x10 horizontal interrupt enable": the lines show IRQ4_ENABLE with mask 0x10 but not "horizontal"; the comment "d4 - IE1 (Horizontal interrupt enable)" is at 315_5313.cpp:45 (true around: 315_5313.cpp:45)
+sega315_5313-regs	sega315_5313:register:0x100	102	over	"bit 4" and "horizontal interrupt" are not in the lines: MEGADRIVE_REG0_IRQ4_ENABLE is defined at :55 and is not quoted (true around: 315_5313.cpp:45,55)
+sega315_5313-regs	sega315_5313:register:0x100	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x100	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x100	105	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x101	101	over	"0x20 vertical interrupt enable": the lines show IRQ6_ENABLE mask 0x20 but not "vertical"; comment "d5 - IE0 (Vertical Interrupt Enable)" at 315_5313.cpp:65 (true around: 315_5313.cpp:65)
+sega315_5313-regs	sega315_5313:register:0x101	102	over	"bit 5" is not in the lines: MEGADRIVE_REG01_IRQ6_ENABLE is defined at :79, not quoted (true around: 315_5313.cpp:79)
+sega315_5313-regs	sega315_5313:register:0x101	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x101	104	over	"the status VBLANK bit reads 1": line 1111 sets a local `vblank`; that it is bit 3 of the status word is line 1146, not quoted (true around: 315_5313.cpp:1146)
+sega315_5313-regs	sega315_5313:register:0x101	105	over	line 827 is only the `if (MEGADRIVE_REG01_DMA_ENABLE)` test: that it starts the fill (body 828-831) is not in the lines (true around: 315_5313.cpp:822-831)
+sega315_5313-regs	sega315_5313:register:0x101	106	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x101	107	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x102	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x102	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x103	101	ok	sentence matches its quoted lines (shift 11 and masks 0x1F/0x1E are in the full text of 1720-1723)
+sega315_5313-regs	sega315_5313:register:0x103	102	ok	sentence matches its quoted lines (shift 11 and masks 0x1F/0x1E are in the full text of 1720-1723)
+sega315_5313-regs	sega315_5313:register:0x104	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x104	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x105	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x105	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x106	101	ok	lines 99-101 show the comment in the gap; line 579 stores
+sega315_5313-regs	sega315_5313:register:0x106	102	ok	lines 99-101 show the comment in the gap; line 579 stores
+sega315_5313-regs	sega315_5313:register:0x107	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x107	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x108	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x108	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x109	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x109	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10A	101	over	line 108 only defines the macro; "the value the horizontal interrupt counter reloads from" is shown at 2283-2284, not quoted (true around: 315_5313.cpp:2283-2284)
+sega315_5313-regs	sega315_5313:register:0x10A	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10A	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10B	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10B	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10B	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10B	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10C	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10C	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10C	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10C	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10C	105	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10D	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10D	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10E	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10E	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x10F	101	over	"after each access": the lines show the add inside vdp_address_inc (419), not which accesses call it (callers at 446,455,483,525,972-1002) (true around: 315_5313.cpp:446-525)
+sega315_5313-regs	sega315_5313:register:0x10F	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x110	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x110	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x110	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x110	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x111	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x111	102	over	"With bit 7 set" is the variable window_right (defined at :1711, from macro :135), not in the quoted lines 1732-1751 (true around: 315_5313.cpp:135,1711)
+sega315_5313-regs	sega315_5313:register:0x112	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x112	102	over	"With bit 7 set" is the variable window_down (defined at :1713, from macro :139), not in the quoted lines 1753-1764 (true around: 315_5313.cpp:139,1713)
+sega315_5313-regs	sega315_5313:register:0x113	101	over	line 143 is only the macro with mask 0xff; "low byte of the DMA length" is shown at 797,830,843 (true around: 315_5313.cpp:797)
+sega315_5313-regs	sega315_5313:register:0x113	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x113	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x114	101	over	line 145 is only the macro with mask 0xff; "high byte of the DMA length" is shown at 797,830,843 (true around: 315_5313.cpp:797)
+sega315_5313-regs	sega315_5313:register:0x114	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x115	101	over	line 147 is only the macro with mask 0xff; "low byte of the DMA source" is shown at 796,842 (true around: 315_5313.cpp:796)
+sega315_5313-regs	sega315_5313:register:0x115	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x115	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x116	101	over	line 148 is only the macro with mask 0xff; "middle byte of the DMA source" is shown at 796,842 (true around: 315_5313.cpp:796)
+sega315_5313-regs	sega315_5313:register:0x116	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x116	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x117	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x117	102	over	lines 794,822,838 are only the three tests on the type; that they select a 68k transfer, a fill and a copy is the bodies below them, not quoted (true around: 315_5313.cpp:794-852)
+sega315_5313-regs	sega315_5313:register:0x117	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x117	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x118..0x11F	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x118..0x11F	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x200	101	over	"With none pending" is the outer else of ctrl_port_w (869-873); lines 874-877 show only the bits 15-14 test and the field extraction (true around: 315_5313.cpp:860-873)
+sega315_5313-regs	sega315_5313:register:0x200	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x200	103	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x200	104	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x200	105	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x201	101	over	"With none pending" is the outer else (869-873); line 874 and 885 show only the bits 15-14 test and its else (true around: 315_5313.cpp:860-874)
+sega315_5313-regs	sega315_5313:register:0x201	102	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x202	101	ok	sentence matches its quoted lines
+sega315_5313-regs	sega315_5313:register:0x202	102	ok	sentence matches its quoted lines

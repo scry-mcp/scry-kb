@@ -1,0 +1,169 @@
+dictionary	entry	id	verdict	evidence
+vga_xga	vga_xga:register:0xA4F0	row 1	ok	S3-ViRGE.raw.txt 9172-9173: PAT_BG_CLR (MMA4F0, MMACF0), A4F0H (BitBLT), ACF0H (2D Polygon)
+vga_xga	vga_xga:register:0xA4F0	row 2	ok	S3-ViRGE.raw.txt 9175-9177: used when bit 8 set to specify a mono pattern, pattern bit 0, depth by bits 4-2
+vga_xga	vga_xga:register:0xA4F0	row 3	ok	S3-ViRGE.raw.txt 9182-9190: DATA 1 bits 7-0, DATA 2 15-8, DATA 3 23-16, 31-24 Reserved
+vga_xga	vga_xga:register:0xA4F0	agrees dosbox-x 3	ok	2863 case 0xa4f0/0xacf0 write; 246-248 masks val to 0x00FFFFFF, the 24 color bits kept and 31-24 dropped
+vga_xga	vga_xga:register:0xA4F0	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch the case sits in
+vga_xga	vga_xga:register:0xA4F0	closed dosbox-x:src/hardware/vga_xga.cpp 2862	ok	2862 case 0xa4f0: case 0xacf0, the case label
+vga_xga	vga_xga:register:0xA4F0	closed dosbox-x:src/hardware/vga_xga.cpp 2864	ok	2864 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA4F4	row 1	ok	S3-ViRGE.raw.txt 9192-9193: PAT_FG_CLR (MMA4F4, MMA8F4, MMACF4), A4F4H (BitBLT), A8F4H (2D Line), ACF4H (2D Polygon)
+vga_xga	vga_xga:register:0xA4F4	row 2	ok	S3-ViRGE.raw.txt 9195-9197: pattern color with pattern bit 1, and for rectangle fills, line draws and polygon fills
+vga_xga	vga_xga:register:0xA4F4	row 3	ok	S3-ViRGE.raw.txt 9197-9198: depth must match bits 4-2 of Command Set
+vga_xga	vga_xga:register:0xA4F4	row 4	ok	S3-ViRGE.raw.txt 9203-9211: DATA 1/2/3 ranges and 31-24 Reserved, values by depth
+vga_xga	vga_xga:register:0xA4F4	agrees dosbox-x 4	ok	2867 case 0xa4f4/0xa8f4/0xacf4 write; 251 masks val to 0x00FFFFFF, the 24 color bits kept and 31-24 dropped
+vga_xga	vga_xga:register:0xA4F4	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA4F4	closed dosbox-x:src/hardware/vga_xga.cpp 2868	ok	2868 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA4F4	closed dosbox-x:src/hardware/vga_xga.cpp 2866	ok	2866 case 0xa4f4: case 0xa8f4: case 0xacf4, the case label
+vga_xga	vga_xga:register:0xA4F8	row 1	ok	S3-ViRGE.raw.txt 9213-9214: SRC_BG_CLR (MMA4F8), A4F8H (BitBLT)
+vga_xga	vga_xga:register:0xA4F8	row 2	ok	S3-ViRGE.raw.txt 9216-9219: with Command Set bit 6 set, source color for image bit 0; not used when color compare bit 9 is set
+vga_xga	vga_xga:register:0xA4F8	row 3	ok	S3-ViRGE.raw.txt 9224-9232: DATA 1/2/3 ranges and 31-24 Reserved
+vga_xga	vga_xga:register:0xA4F8	row 4	over	quote 2870-2871 calls XGA_VIRGE_2D_ALL but its three-group body is not quoted (true around: dosbox-x:src/hardware/vga_xga.cpp 2394-2398); 3072 and 3083 show the A8F8 read
+vga_xga	vga_xga:register:0xA4F8	agrees dosbox-x 3	ok	2871 case 0xa4f8 write; 255 masks val to 0x00FFFFFF, the 24 color bits kept and 31-24 dropped
+vga_xga	vga_xga:register:0xA4F8	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA4F8	closed dosbox-x:src/hardware/vga_xga.cpp 2872	ok	2872 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA4FC	row 1	ok	S3-ViRGE.raw.txt 9234-9235: SRC_FG_CLR (MMA4FC), A4FCH (BitBLT)
+vga_xga	vga_xga:register:0xA4FC	row 2	ok	S3-ViRGE.raw.txt 9237-9241: source color for image bit 1; with bit 9 the image color is compared, 8 or 15/16 bits
+vga_xga	vga_xga:register:0xA4FC	row 3	ok	S3-ViRGE.raw.txt 9241-9242: depth must match bits 4-2 of Command Set
+vga_xga	vga_xga:register:0xA4FC	row 4	ok	S3-ViRGE.raw.txt 9247-9255: DATA 1 and DATA 2 values, and 9254 the 8 bits/pixel color in both bytes
+vga_xga	vga_xga:register:0xA4FC	row 5	ok	S3-ViRGE.raw.txt 9256-9259: DATA 3 reserved below 24 bits, red index at 24, 31-24 Reserved
+vga_xga	vga_xga:register:0xA4FC	row 6	over	quote 2874-2875 calls XGA_VIRGE_2D_ALL but its three-group body is not quoted (true around: dosbox-x:src/hardware/vga_xga.cpp 2394-2398); 3072 and 3084 show the A8FC read
+vga_xga	vga_xga:register:0xA4FC	agrees dosbox-x 4	ok	2875 case 0xa4fc write; 259 masks val to 0x00FFFFFF, DATA 1 and DATA 2 kept, 31-24 dropped
+vga_xga	vga_xga:register:0xA4FC	agrees dosbox-x 5	ok	259 stores bits 23-16 in the same mask and drops 31-24, the two parts of the row
+vga_xga	vga_xga:register:0xA4FC	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA4FC	closed dosbox-x:src/hardware/vga_xga.cpp 2876	ok	2876 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA504	row 1	ok	S3-ViRGE.raw.txt 9387-9388: RWIDTH_HEIGHT (MMA504), A504H (BitBLT)
+vga_xga	vga_xga:register:0xA504	row 2	ok	S3-ViRGE.raw.txt 9394-9401: height bits 10-0, reserved 15-11, width bits 26-16, reserved 31-27
+vga_xga	vga_xga:register:0xA504	row 3	ok	S3-ViRGE.raw.txt 9396 value of 1 equals 1 line and 9400 value of 0 equals 1 pixel/line
+vga_xga	vga_xga:register:0xA504	row 4	over	quote 2905-2906 calls XGA_VIRGE_2D_ALL but its three-group body is not quoted (true around: dosbox-x:src/hardware/vga_xga.cpp 2394-2398)
+vga_xga	vga_xga:register:0xA504	agrees dosbox-x 2	agrees-no	2906 and 267 store only the height (bits 10-0); the row's width field is stored at vga_xga.cpp:268 `rect_width = ((val >> 16ul) & 0x07FF) + 1;`, not cited
+vga_xga	vga_xga:register:0xA504	agrees dosbox-x 3	ok	268 stores width+1 so a value of 0 gives 1 pixel; 267 stores the height value raw, a value of 1 being one line
+vga_xga	vga_xga:register:0xA504	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA504	closed dosbox-x:src/hardware/vga_xga.cpp 2907	ok	2907 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA508	row 1	ok	S3-ViRGE.raw.txt 9402-9403: RSRC_XY (MMA508), A508H (BitBLT)
+vga_xga	vga_xga:register:0xA508	row 2	ok	S3-ViRGE.raw.txt 9409-9417: source Y bits 10-0 and source X bits 26-16, upper left corner, reserved 15-11 and 31-27
+vga_xga	vga_xga:register:0xA508	row 3	ok	S3-ViRGE.raw.txt 9418: Note the starting coordinate is 0,0
+vga_xga	vga_xga:register:0xA508	row 4	over	quote 2909-2910 calls XGA_VIRGE_2D_ALL but its three-group body is not quoted (true around: dosbox-x:src/hardware/vga_xga.cpp 2394-2398)
+vga_xga	vga_xga:register:0xA508	agrees dosbox-x 2	ok	2910 case 0xa508/0xa908/0xad08 write; 272-273 store source Y in bits 10-0 and source X in 26-16, both parts
+vga_xga	vga_xga:register:0xA508	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA508	closed dosbox-x:src/hardware/vga_xga.cpp 2911	ok	2911 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA50C	row 1	ok	S3-ViRGE.raw.txt 9419-9420: RDEST_XY (MMA50C), A50CH (BitBLT)
+vga_xga	vga_xga:register:0xA50C	row 2	ok	S3-ViRGE.raw.txt 9426-9434: destination Y bits 10-0, destination X bits 26-16, reserved 15-11 and 31-27
+vga_xga	vga_xga:register:0xA50C	row 3	ok	S3-ViRGE.raw.txt 9434: Note the starting coordinate is 0,0
+vga_xga	vga_xga:register:0xA50C	row 4	over	quote 2913-2914 calls XGA_VIRGE_2D_ALL but its three-group body is not quoted (true around: dosbox-x:src/hardware/vga_xga.cpp 2394-2398)
+vga_xga	vga_xga:register:0xA50C	agrees dosbox-x 2	ok	2914 case 0xa50c/0xa90c/0xad0c write; 277-278 store destination Y and X in the row's fields, both parts
+vga_xga	vga_xga:register:0xA50C	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA50C	closed dosbox-x:src/hardware/vga_xga.cpp 2915	ok	2915 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA96C	row 1	ok	S3-ViRGE.raw.txt 9436-9437: LXEND0_END1 (MMA96C), A96CH (2D Line)
+vga_xga	vga_xga:register:0xA96C	row 2	ok	S3-ViRGE.raw.txt 9439-9441: x coordinates of the first and last pixels, the last one omissible for a polyline
+vga_xga	vga_xga:register:0xA96C	row 3	ok	S3-ViRGE.raw.txt 9446-9447 END1 bits 15-0 last pixel of the topmost scanline; 9450-9451 END0 bits 31-16 first of the bottommost
+vga_xga	vga_xga:register:0xA96C	row 4	ok	S3-ViRGE.raw.txt 9448-9449 and 9452-9453: bits 15-11 and 31-27 are sign bits that must be 0 for a positive value
+vga_xga	vga_xga:register:0xA96C	row 5	over	the upward END0 rule is conditioned at 9455 "with a don't draw the last pixel instruction"; the sentence states it unconditionally and drops the END1 end-x half
+vga_xga	vga_xga:register:0xA96C	row 6	ok	292-293 cast both 16-bit fields through int16_t, so bits 15-11 are kept as sign; the read at 3093 returns them
+vga_xga	vga_xga:register:0xA96C	agrees dosbox-x 3	ok	2918 case 0xA96C write; 292-293 store val>>16 as END0 and val as END1, the row's two fields
+vga_xga	vga_xga:register:0xA96C	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA96C	closed dosbox-x:src/hardware/vga_xga.cpp 2919	ok	2919 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA970	row 1	ok	S3-ViRGE.raw.txt 9464-9465: LdX (MMA970), A970H (2D Line)
+vga_xga	vga_xga:register:0xA970	row 2	ok	S3-ViRGE.raw.txt 9471-9475: bits 31-0 X delta = -(X<<20)/Y integer division, S11.20 with bit 31 the sign
+vga_xga	vga_xga:register:0xA970	agrees dosbox-x 2	ok	2922 case 0xA970 write; 297 stores the whole 32-bit field as int32_t
+vga_xga	vga_xga:register:0xA970	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA970	closed dosbox-x:src/hardware/vga_xga.cpp 2923	ok	2923 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA974	row 1	ok	S3-ViRGE.raw.txt 9476-9477: LXSTART (MMA974), A974H (2D Line)
+vga_xga	vga_xga:register:0xA974	row 2	over	"S11.20 format" is not in 9483-9486; it is stated at 9493-9494 (true around: S3-ViRGE.raw.txt 9493-9494)
+vga_xga	vga_xga:register:0xA974	row 3	ok	S3-ViRGE.raw.txt 9487-9490: X major more than one pixel per scan line, Y major at most one
+vga_xga	vga_xga:register:0xA974	row 4	ok	S3-ViRGE.raw.txt 9490-9494: upward x1 is the starting x, downward the ending x
+vga_xga	vga_xga:register:0xA974	agrees dosbox-x 2	ok	2926 case 0xA974 write; 301 stores the whole 32-bit X start
+vga_xga	vga_xga:register:0xA974	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA974	closed dosbox-x:src/hardware/vga_xga.cpp 2927	ok	2927 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA978	row 1	ok	S3-ViRGE.raw.txt 9496-9497: LYSTART (MMA978), A978H (2D Line)
+vga_xga	vga_xga:register:0xA978	row 2	ok	S3-ViRGE.raw.txt 9503-9507: Y start bits 10-0, largest requested y, 31-11 Reserved
+vga_xga	vga_xga:register:0xA978	row 3	ok	305 masks val to 0x3FFF, i.e. 14 bits kept, the bits 13-11 the row reserves among them; the read at 3096 returns them
+vga_xga	vga_xga:register:0xA978	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA978	closed dosbox-x:src/hardware/vga_xga.cpp 2930	ok	2930 case 0xA978 body calling set__lindrawstartx_0178, the item the closure names
+vga_xga	vga_xga:register:0xA978	closed dosbox-x:src/hardware/vga_xga.cpp 2931	ok	2931 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA97C	row 1	ok	S3-ViRGE.raw.txt 9508-9509: LYCNT (MMA97C), A97CH (2D Line)
+vga_xga	vga_xga:register:0xA97C	row 2	ok	S3-ViRGE.raw.txt 9515-9517: scan line count bits 10-0 = abs(y2-y1)+1
+vga_xga	vga_xga:register:0xA97C	row 3	ok	S3-ViRGE.raw.txt 9518-9521: 30-11 Reserved, bit 31 DIR 0 right to left, 1 left to right
+vga_xga	vga_xga:register:0xA97C	row 4	ok	309 masks 0x80003FFF, keeping bits 13-11 with bit 31; the read at 3097 returns them
+vga_xga	vga_xga:register:0xA97C	agrees dosbox-x 2	ok	2934 case 0xA97C write; 309 stores bits 10-0 of the count in the same mask
+vga_xga	vga_xga:register:0xA97C	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA97C	closed dosbox-x:src/hardware/vga_xga.cpp 2935	ok	2935 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xAD68	row 1	ok	S3-ViRGE.raw.txt 9523-9524: PRDX (MMAD68), AD68H (Polygon Fill)
+vga_xga	vga_xga:register:0xAD68	row 2	ok	S3-ViRGE.raw.txt 9530-9534: right edge X delta, S11.20 with bit 31 the sign
+vga_xga	vga_xga:register:0xAD68	agrees dosbox-x 2	ok	2938 case 0xAD68 stores the whole 32-bit value as int32_t in polyrdx
+vga_xga	vga_xga:register:0xAD68	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xAD68	closed dosbox-x:src/hardware/vga_xga.cpp 2939	ok	2939 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xAD6C	row 1	ok	S3-ViRGE.raw.txt 9535-9536: PRXSTART (MMAD6C), AD6CH (Polygon Fill)
+vga_xga	vga_xga:register:0xAD6C	row 2	over	"S11.20" is not in 9542-9544; it is stated at 9551-9552 (true around: S3-ViRGE.raw.txt 9551-9552)
+vga_xga	vga_xga:register:0xAD6C	row 3	ok	S3-ViRGE.raw.txt 9545-9548: X major more than one pixel per scan line, Y major at most one
+vga_xga	vga_xga:register:0xAD6C	row 4	ok	S3-ViRGE.raw.txt 9548-9552: upward x1 is the starting x, downward the ending x
+vga_xga	vga_xga:register:0xAD6C	agrees dosbox-x 2	ok	2942 case 0xAD6C stores the whole 32-bit value as int32_t in polyrxstart
+vga_xga	vga_xga:register:0xAD6C	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xAD6C	closed dosbox-x:src/hardware/vga_xga.cpp 2943	ok	2943 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xAD70	row 1	ok	S3-ViRGE.raw.txt 9554-9555: PLDX (MMAD70), AD70H (Polygon Fill)
+vga_xga	vga_xga:register:0xAD70	row 2	ok	S3-ViRGE.raw.txt 9561-9565: left edge X delta, S11.20 with bit 31 the sign
+vga_xga	vga_xga:register:0xAD70	agrees dosbox-x 2	ok	2946 case 0xAD70 stores the whole 32-bit value as int32_t in polyldx
+vga_xga	vga_xga:register:0xAD70	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xAD70	closed dosbox-x:src/hardware/vga_xga.cpp 2947	ok	2947 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xAD74	row 1	ok	S3-ViRGE.raw.txt 9566-9567: PLXSTART (MMAD74), AD74H (Polygon Fill)
+vga_xga	vga_xga:register:0xAD74	row 2	over	"S11.20" is not in 9573-9575; it is stated at 9582-9583 (true around: S3-ViRGE.raw.txt 9582-9583)
+vga_xga	vga_xga:register:0xAD74	row 3	ok	S3-ViRGE.raw.txt 9576-9579: X major more than one pixel per scan line, Y major at most one
+vga_xga	vga_xga:register:0xAD74	row 4	ok	S3-ViRGE.raw.txt 9579-9583: upward x1 is the starting x, downward the ending x
+vga_xga	vga_xga:register:0xAD74	agrees dosbox-x 2	ok	2950 case 0xAD74 stores the whole 32-bit value as int32_t in polylxstart
+vga_xga	vga_xga:register:0xAD74	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xAD74	closed dosbox-x:src/hardware/vga_xga.cpp 2951	ok	2951 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xAD78	row 1	ok	S3-ViRGE.raw.txt 9585-9586: PYSTART (MMAD78), AD78H (Polygon Fill)
+vga_xga	vga_xga:register:0xAD78	row 2	ok	S3-ViRGE.raw.txt 9592-9597: Y start bits 10-0, largest requested y, 31-11 Reserved
+vga_xga	vga_xga:register:0xAD78	row 3	ok	S3-ViRGE.raw.txt 9595-9596: this value need only be programmed once for each polygon
+vga_xga	vga_xga:register:0xAD78	agrees dosbox-x 2	ok	2954 case 0xAD78 stores val & 0x7FF, bits 10-0 kept and 31-11 dropped, the row's two parts
+vga_xga	vga_xga:register:0xAD78	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xAD78	closed dosbox-x:src/hardware/vga_xga.cpp 2955	ok	2955 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA500	row 1	ok	S3-ViRGE.raw.txt 9261-9262: CMD_SET (MMA500, MMA900, MMAD00), A500H BitBLT, A900H 2D Line, AD00H 2D Polygon
+vga_xga	vga_xga:register:0xA500	row 1b	ok	S3-ViRGE.raw.txt 8986-8987: all registers with the same mnemonic for different commands are the same register with multiple addresses
+vga_xga	vga_xga:register:0xA500	row 2	ok	S3-ViRGE.raw.txt 9268-9277: bit 0 AE, 0 executes on this write, 1 on the highest address register of the set
+vga_xga	vga_xga:register:0xA500	row 3	ok	S3-ViRGE.raw.txt 9278-9279: bit 0 cleared with bits 30-27 = 1111b NOP turns autoexecute off without executing
+vga_xga	vga_xga:register:0xA500	row 4	ok	S3-ViRGE.raw.txt 9280-9284: bit 1 HC, clipping registers effective only when set
+vga_xga	vga_xga:register:0xA500	row 5	ok	S3-ViRGE.raw.txt 9285-9289: bits 4-2 dest format 000 8, 001 16, 010 24 RGB888, others reserved
+vga_xga	vga_xga:register:0xA500	row 6	ok	S3-ViRGE.raw.txt 9290-9295: bit 5 DE, 0 no screen update, 1 normal draw, parameters the same either way
+vga_xga	vga_xga:register:0xA500	row 7	ok	S3-ViRGE.raw.txt 9296-9298: bit 6 MS, 0 source at destination depth, 1 mono source
+vga_xga	vga_xga:register:0xA500	row 8	ok	S3-ViRGE.raw.txt 9300-9306: bit 7 IDS, source from the image transfer port, the two offset ranges named
+vga_xga	vga_xga:register:0xA500	row 9	ok	S3-ViRGE.raw.txt 9307-9313: bit 8 MP, 0 pattern at destination depth, mono pattern from the Mono Pattern registers
+vga_xga	vga_xga:register:0xA500	row 10	ok	S3-ViRGE.raw.txt 9314-9320: bit 9 TP, 0 uses both source colors, 1 only where the foreground is selected
+vga_xga	vga_xga:register:0xA500	row 11	ok	S3-ViRGE.raw.txt 9318-9324: colour transfer compares with the foreground register, 8 and 16 bits but not 24
+vga_xga	vga_xga:register:0xA500	row 12	ok	S3-ViRGE.raw.txt 9325-9328: effective only when bit 7 set, transparent text for mono source
+vga_xga	vga_xga:register:0xA500	row 13	ok	S3-ViRGE.raw.txt 9329-9333: bits 11-10 ITA 00 byte, 01 word, 10 doubleword, 11 Reserved
+vga_xga	vga_xga:register:0xA500	row 14	ok	S3-ViRGE.raw.txt 9334-9341: doubleword discards the rest, word uses an upper word, byte continues in the next byte
+vga_xga	vga_xga:register:0xA500	row 15	ok	S3-ViRGE.raw.txt 9343-9347: bits 13-12 FDO, 00 the whole first doubleword, 01-11 starting at the second to fourth byte
+vga_xga	vga_xga:register:0xA500	row 16	ok	S3-ViRGE.raw.txt 9348: Bits 16-14 Reserved
+vga_xga	vga_xga:register:0xA500	row 17	ok	S3-ViRGE.raw.txt 9349-9352: bits 24-17 a binary key selecting one of 256 three-operand ROPs
+vga_xga	vga_xga:register:0xA500	row 18	ok	S3-ViRGE.raw.txt 9352-9354: 256 ROPs for BitBLT and image transfers, rectangle, line and polygon only the subset without a source
+vga_xga	vga_xga:register:0xA500	row 19	ok	S3-ViRGE.raw.txt 9354-9357: when the ROP contains a pattern the hardware forces the pattern value to the pattern foreground color
+vga_xga	vga_xga:register:0xA500	row 20	ok	S3-ViRGE.raw.txt 9358-9360: bit 25 XP, 0 right to left, 1 left to right
+vga_xga	vga_xga:register:0xA500	row 21	ok	S3-ViRGE.raw.txt 9361-9363: bit 26 YP, 0 bottom to top, 1 top to bottom
+vga_xga	vga_xga:register:0xA500	row 22	ok	S3-ViRGE.raw.txt 9364-9375: 0000 BitBLT, 0010 Rectangle Fill, 0011 Line Draw, 0101 Polygon Fill
+vga_xga	vga_xga:register:0xA500	row 23	ok	S3-ViRGE.raw.txt 9376-9380: 1011-1110 Reserved, 1111 NOP, the remaining values of the field in row 22
+vga_xga	vga_xga:register:0xA500	row 24	ok	S3-ViRGE.raw.txt 9381-9382: the NOP option is required to turn off autoexecute without executing a command
+vga_xga	vga_xga:register:0xA500	row 25	ok	S3-ViRGE.raw.txt 9383-9385: bit 31 23D, 0 a 2D command, 1 a 3D command
+vga_xga	vga_xga:register:0xA500	row 1c	over	quotes 2879-2882 and 2888-2891 give two groups, not three, and 3085 lacks the block selection that picks the group (true around: dosbox-x:src/hardware/vga_xga.cpp 2896-2901, 3070-3073)
+vga_xga	vga_xga:register:0xA500	row 12b	ok	2025-2036 test command_set bit 9 in the rectangle fill and draw only where the pattern bit is set, with no bit 7 test
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 2	ok	2882-2883 route the A500 write into XGA_ViRGE_BitBlt_Execute_deferred/_Execute, a callee the table leaves to the engine; the execution at the highest address register is not shown
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 4	ok	cited 2882-2883 hand the write to the engine; the HC clipping effect of bit 1 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 5	ok	cited 2882-2883 hand the write to the engine; the dest-format effect of bits 4-2 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 6	ok	cited 2882-2883 hand the write to the engine; the DE effect of bit 5 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 7	ok	cited 2882-2883 hand the write to the engine; the mono-source effect of bit 6 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 8	ok	cited 2882-2883 hand the write to the engine; the image-port source of bit 7 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 9	ok	cited 2882-2883 hand the write to the engine; the mono-pattern effect of bit 8 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 10	ok	cited 2882-2883 hand the write to the engine; the mono half of bit 9 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 11	ok	cited 2882-2883 hand the write to the engine; the colour half of bit 9 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 13	ok	cited 2882-2883 hand the write to the engine; the ITA alignment of bits 11-10 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 14	ok	cited 2882-2883 hand the write to the engine; the ITA line-start handling is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 15	ok	cited 2882-2883 hand the write to the engine; the FDO effect of bits 13-12 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 17	ok	cited 2882-2883 hand the write to the engine; the ROP effect of bits 24-17 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 20	ok	cited 2882-2883 hand the write to the engine; the X direction of bit 25 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 21	ok	cited 2882-2883 hand the write to the engine; the Y direction of bit 26 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 22	ok	cited 2882-2883 hand the write to the engine; the 2D command selection of bits 30-27 is not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 23	ok	cited 2882-2883 hand the write to the engine; the reserved/NOP values of bits 30-27 are not in any cited line
+vga_xga	vga_xga:register:0xA500	unfollowed dosbox-x 25	ok	cited 2882-2883 hand the write to the engine; the 2D/3D select of bit 31 is not in any cited line
+vga_xga	vga_xga:register:0xA500	closed dosbox-x:src/hardware/vga_xga.cpp 2491	ok	2491 switch(port), the dispatch
+vga_xga	vga_xga:register:0xA500	closed dosbox-x:src/hardware/vga_xga.cpp 2881	ok	2881 rg.set__command_set(val), the case body's first statement
+vga_xga	vga_xga:register:0xA500	closed dosbox-x:src/hardware/vga_xga.cpp 2885	ok	2885 else goto default_case, the branch out
+vga_xga	vga_xga:register:0xA500	closed dosbox-x:src/hardware/vga_xga.cpp 263	ok	263 command_set = val, the setter's store

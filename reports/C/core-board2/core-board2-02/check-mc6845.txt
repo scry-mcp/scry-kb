@@ -1,0 +1,20 @@
+mc6845:register:0x00: rows 7, quotes 9, items 17, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x01: rows 8, quotes 10, items 16, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x02: rows 8, quotes 10, items 20, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x03: rows 13, quotes 19, items 32, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x04: rows 9, quotes 11, items 22, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x05: rows 8, quotes 10, items 14, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x06: rows 8, quotes 10, items 19, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x07: rows 9, quotes 11, items 19, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x08: rows 23, quotes 34, items 71, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x09: rows 8, quotes 10, items 22, open 0, owed elsewhere 1, faults 0
+mc6845:register:0x0A: rows 19, quotes 25, items 61, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x0B: rows 6, quotes 8, items 14, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x0C: rows 11, quotes 14, items 41, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x0D: rows 5, quotes 6, items 22, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x0E: rows 8, quotes 9, items 27, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x0F: rows 4, quotes 4, items 16, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x10: rows 14, quotes 21, items 56, open 0, owed elsewhere 0, faults 0
+mc6845:register:0x11: rows 5, quotes 5, items 15, open 0, owed elsewhere 0, faults 0
+official: official lines 187, owned by an entry 187, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 18, items 504, open 0, faults 0

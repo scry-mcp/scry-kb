@@ -1,0 +1,2 @@
+int10 rc=0 TOTAL entries 56, items 2440, open 0, faults 0
+writer-check rc=0

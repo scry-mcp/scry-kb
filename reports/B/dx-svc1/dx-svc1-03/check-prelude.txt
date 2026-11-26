@@ -1,0 +1,2 @@
+int2f rc=0 TOTAL entries 58, items 1925, open 0, faults 0
+int31 rc=0 TOTAL entries 75, items 1421, open 0, faults 0

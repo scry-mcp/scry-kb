@@ -1,0 +1,256 @@
+upd1990a-commands	upd1990a:command:0x0B	1	over	sentence names the serial command C3' C2' C1' C0' but line 428 is only "[1, 0, 1, 1]" (true around: uPD4990A.raw.txt:346,423)
+upd1990a-commands	upd1990a:command:0x0B	2	ok	lines 358 and 429 say counter reset & start and a 60 s interval signal on TP
+upd1990a-commands	upd1990a:command:0x0B	unfollowed mame 2	ok	line 333 sets the TP timer period but mul[] (line 332) is not cited and what the timer outputs on TP is in the callee
+upd1990a-commands	upd1990a:command:0x0C	1	over	sentence names the serial command C3' C2' C1' C0' but line 430 is only "[1, 1, 0, 0]" (true around: uPD4990A.raw.txt:346,423)
+upd1990a-commands	upd1990a:command:0x0C	2	ok	lines 359 and 431 say the interval signal output to TP is reset
+upd1990a-commands	upd1990a:command:0x0C	3	ok	line 432 says the interval timer counter continues the operation
+upd1990a-commands	upd1990a:command:0x0C	4	ok	upd1990a.cpp 338-342: three shared case labels, TODO, break; no reset in it (note: the common block at 210-217 also runs for this code and enables the time counter and clears test mode)
+upd1990a-commands	upd1990a:command:0x0C	agrees mame 3	ok	338-342 is the whole case body, stores nothing; nothing in it touches the TP timer the row is about
+upd1990a-commands	upd1990a:command:0x0D	1	over	sentence names the serial command C3' C2' C1' C0' but line 433 is only "[1, 1, 0, 1]" (true around: uPD4990A.raw.txt:346,423)
+upd1990a-commands	upd1990a:command:0x0D	2	ok	lines 360 and 434 say the interval timer is reset then started
+upd1990a-commands	upd1990a:command:0x0D	3	ok	upd1990a.cpp 339-342 holds only TODO and break, nothing resets or starts a timer
+upd1990a-commands	upd1990a:command:0x0E	1	over	sentence names the serial command C3' C2' C1' C0' but line 435 is only "[1, 1, 1, 0]" (true around: uPD4990A.raw.txt:346,423)
+upd1990a-commands	upd1990a:command:0x0E	2	ok	lines 361 and 436 say the interval timer stops
+upd1990a-commands	upd1990a:command:0x0E	3	ok	line 437 says the output status does not change
+upd1990a-commands	upd1990a:command:0x0E	4	ok	upd1990a.cpp 340-342 holds only TODO and break, nothing stops a timer
+upd1990a-commands	upd1990a:command:0x0E	agrees mame 3	ok	340-342 is the whole case body and stores nothing
+upd1990a-commands	upd1990a:command:0x0F	1	ok	lines 362 and 440-441 carry C3' C2' C1' C0' = 1 1 1 1 and C2 C1 C0 = 1 1 1
+upd1990a-commands	upd1990a:command:0x0F	2	ok	lines 362 and 441 say TEST MODE SET
+upd1990a-commands	upd1990a:command:0x0F	3	ok	lines 341 and 438-439
+upd1990a-commands	upd1990a:command:0x0F	4	ok	line 443
+upd1990a-commands	upd1990a:command:0x0F	5	ok	lines 444-445
+upd1990a-commands	upd1990a:command:0x0F	6	ok	line 442 (3-bit mode heading) and 445 (interval timer halt state)
+upd1990a-commands	upd1990a:command:0x0F	7	ok	line 446
+upd1990a-commands	upd1990a:command:0x0F	8	ok	346-347 enable(0) of m_timer_clock and 349-350 enable(0) of m_timer_data_out; no official line speaks of these timers
+upd1990a-commands	upd1990a:command:0x0F	9	over	"0x00 or 0x04 to 0x0E" and "3-bit codes" need the enum values and the parallel-mode path, not in lines 210-217 (true around: upd1990a.h:76-91 and upd1990a.cpp:198-205)
+upd1990a-commands	upd1990a:command:0x0F	agrees mame 2	ok	line 353 stores m_testmode = true
+z80sio-commands	z80sio:command:0x00	1	ok	line 10631 "Command 0 (Null)"
+z80sio-commands	z80sio:command:0x00	2	over	"CMD2 CMD1 CMD0 = 0 0 0" is not in the cited lines: 10650 is "0 0 0 0 Null Command (no effect)" without its header (true around: UM0081.raw.txt:10649-10650)
+z80sio-commands	z80sio:command:0x00	3	ok	lines 10632-10633
+z80sio-commands	z80sio:command:0x00	agrees mame 2	ok	z80sio.cpp 1642-1644 is the whole case WR0_NULL (0x00 at line 156), only a log and break
+z80sio-device	chip:device:z80sio	1	ok	lines 7702-7707
+z80sio-device	chip:device:z80sio	2	ok	lines 7708-7712
+z80sio-device	chip:device:z80sio	3	ok	lines 7713-7717
+z80sio-device	chip:device:z80sio	4	ok	lines 7727 and 7732-7733
+z80sio-device	chip:device:z80sio	5	ok	lines 7719-7722 and 7726
+z80sio-device	chip:device:z80sio	6	ok	lines 7728-7731
+z80sio-device	chip:device:z80sio	7	unreadable	lines 7853-7854 read "disables both /RESET and transmitters": the first item is lost to the capture, so the row carries "transmitters and a second item" and no fact about the second
+z80sio-device	chip:device:z80sio	8	ok	line 7854
+z80sio-device	chip:device:z80sio	9	ok	lines 7854-7855
+z80sio-device	chip:device:z80sio	10	ok	line 7855
+z80sio-device	chip:device:z80sio	11	ok	lines 7855-7856
+z80sio-device	chip:device:z80sio	12	ok	z80sio.cpp 1114-1119, 1131-1135, 1138 clear or set those members (m_tx_delay, m_tx_sr, m_rx_sync_fsm, m_tx_forced_sync are set not cleared and are not named); no official line speaks of them
+z80sio-device	chip:device:z80sio	13	ok	lines 1141-1142 clear WR1_WRDY_ENABLE and call update_wait_ready; no official line speaks of wait/ready
+z80sio-device	chip:device:z80sio	agrees mame 7	agrees-no	1125 clears WR3 rx enable and 1128 WR5 tx enable: the tx half is shown, the row's second item is not identified by its lines, so the rx clear cannot be shown to be it
+z80sio-device	chip:device:z80sio	agrees mame 8	ok	1136-1137 m_txd = 1 and out_txd_cb(1)
+z80sio-device	chip:device:z80sio	agrees mame 9	ok	1145-1146 out_rts_cb(m_rts = 1), out_dtr_cb(m_dtr = 1)
+z80sio-device	chip:device:z80sio	unfollowed mame 10	ok	1149-1154 clear pending interrupts and reset the daisy chain through engine callees; no cited line shows interrupts disabled (the FIXME at 1152 says so); the WR1 enable bits are not touched in the function around (z80sio.cpp:1109-1155)
+z80sio-ports	z80sio:register:0x100..0x103:read	1	ok	lines 7817-7820
+z80sio-ports	z80sio:register:0x100..0x103:read	2	over	"between the CPU and the Z80 SIO" is cut at line 7822 ("the CPU and"); the rest is on 7823 (true around: UM0081.raw.txt:7821-7823)
+z80sio-ports	z80sio:register:0x100..0x103:read	3	ok	lines 10532-10534
+z80sio-ports	z80sio:register:0x100..0x103:read	5	ok	lines 10534-10536
+z80sio-ports	z80sio:register:0x100..0x103:read	4	ok	z80sio.cpp 898-902 show bit 0 is B/A, bit 1 is C/D, control_read or data_read on cd
+z80sio-ports	z80sio:register:0x100..0x103:read	unfollowed mame 2	unfollowed-no	line 902 returns cd ? control_read() : data_read(), which by itself shows C/D high selects control and low data; the row says nothing more (agrees over 899 and 902)
+z80sio-ports	z80sio:register:0x100..0x103:write	1	ok	lines 7823-7826
+z80sio-ports	z80sio:register:0x100..0x103:write	4	ok	line 7826
+z80sio-ports	z80sio:register:0x100..0x103:write	2	ok	lines 7844-7846
+z80sio-ports	z80sio:register:0x100..0x103:write	3	ok	z80sio.cpp 911-918 show bit 0 B/A, bit 1 C/D, control_write or data_write
+z80sio-ports	z80sio:register:0x100..0x103:write	unfollowed mame 1	ok	915-918 show only the C/D branch; the B/A half of the row is at 913 (not cited) and what the write does is in the callees
+z80sio-ports	z80sio:register:0x100..0x103:write	unfollowed mame 2	ok	915-918 show only the C/D branch; the channel choice by B/A is at 913 (not cited) and the callees hold the write
+z80sio-ports	z80sio:register:0x110..0x113:read	3	over	"between the CPU and the Z80 SIO" is cut at line 7838 ("transfer commands and data"); the rest is on 7839 (true around: UM0081.raw.txt:7837-7839)
+z80sio-ports	z80sio:register:0x110..0x113:read	1	ok	lines 7838-7840
+z80sio-ports	z80sio:register:0x110..0x113:read	2	over	"the reverse of cd_ba_r" is a statement about lines 898-899 which are not quoted here (true around: z80sio.cpp:898-899)
+z80sio-ports	z80sio:register:0x110..0x113:read	unfollowed mame 1	ok	line 931 alone does not show the B/A channel choice (929) and what is transferred is in the callee
+z80sio-ports	z80sio:register:0x110..0x113:write	3	ok	lines 10540-10541 are the table heading
+z80sio-ports	z80sio:register:0x110..0x113:write	1	ok	lines 10542-10545
+z80sio-ports	z80sio:register:0x110..0x113:write	2	over	"the reverse of cd_ba_w" is a statement about lines 911-912 which are not quoted here (true around: z80sio.cpp:911-912)
+z80sio-ports	z80sio:register:0x110..0x113:write	unfollowed mame 1	ok	944-947 show only the C/D branch; the table's channel choice is at 942 (not cited) and the callees hold the write
+z80sio	z80sio:register:0x06:write	1	ok	lines 11155-11157
+z80sio	z80sio:register:0x06:write	2	ok	lines 11157-11159
+z80sio	z80sio:register:0x06:write	3	ok	lines 11189-11190 list Sync 7 to Sync 0 under D7 to D0
+z80sio	z80sio:register:0x06:write	agrees mame 1	ok	z80sio.cpp 1798 m_wr6 = data (do_sioreg_wr6)
+z80sio	z80sio:register:0x06:write	agrees mame 2	ok	z80sio.cpp 1798 m_wr6 = data stores it whatever the mode
+z80sio	z80sio:register:0x07:write	1	ok	lines 11183-11185
+z80sio	z80sio:register:0x07:write	2	ok	lines 11185-11186
+z80sio	z80sio:register:0x07:write	3	over	line 11193 lists Sync 15 to Sync 8 but the D7 to D0 header is on 11192 (true around: UM0081.raw.txt:11191-11193)
+z80sio	z80sio:register:0x07:write	4	ok	line 11204
+z80sio	z80sio:register:0x07:write	agrees mame 1	ok	z80sio.cpp 1804 m_wr7 = data
+z80sio	z80sio:register:0x05:write	1	ok	lines 11052-11053
+z80sio	z80sio:register:0x05:write	2	ok	lines 11054-11057
+z80sio	z80sio:register:0x05:write	3	ok	lines 11086-11088
+z80sio	z80sio:register:0x05:write	4	ok	lines 11088-11090
+z80sio	z80sio:register:0x05:write	5	ok	lines 11090-11091
+z80sio	z80sio:register:0x05:write	6	ok	lines 11092-11096
+z80sio	z80sio:register:0x05:write	7	ok	lines 11103-11105
+z80sio	z80sio:register:0x05:write	8	ok	lines 11109-11112
+z80sio	z80sio:register:0x05:write	9	ok	lines 11117-11119 and Table 27 11124-11132
+z80sio	z80sio:register:0x05:write	10	ok	lines 11151-11153
+z80sio	z80sio:register:0x05:write	11	ok	lines 11120-11123 and Table 28 11161-11167
+z80sio	z80sio:register:0x05:write	12	ok	lines 11057-11059
+z80sio	z80sio:register:0x05:write	13	ok	lines 11097-11102
+z80sio	z80sio:register:0x05:write	14	ok	lines 11105-11108
+z80sio	z80sio:register:0x05:write	15	ok	z80sio.cpp 1791-1792 clear_interrupt(INT_TRANSMIT) when TX_ENABLE bit is clear; no official line of the entry speaks of interrupts
+z80sio	z80sio:register:0x05:write	agrees mame 2	ok	1781 m_wr5 = data
+z80sio	z80sio:register:0x05:write	agrees mame 6	ok	1781 m_wr5 = data
+z80sio	z80sio:register:0x05:write	unfollowed mame 7	ok	1831 reaches the behaviour through transmit_enable(), an engine callee; no cited line shows data held back
+z80sio	z80sio:register:0x05:write	unfollowed mame 14	ok	1831 same call to transmit_enable(); nothing cited shows the transmitter finishing the character
+z80sio	z80sio:register:0x05:write	agrees mame 3	ok	1469-1470 set_rts(0) when WR5_RTS, 366 out_rts_cb(m_rts = state)
+z80sio	z80sio:register:0x05:write	agrees mame 4	agrees-no	1469-1472 raise RTS on a write only if sync mode or RR1_ALL_SENT; the raise when the transmitter finishes is at z80sio.cpp:2539-2544 (set_rts(1)), not cited, and ALL_SENT is not shown to mean "buffer empty"
+z80sio	z80sio:register:0x05:write	agrees mame 5	ok	1469-1472 in sync mode set_rts(0) with the bit set and set_rts(1) with it reset, through 366
+z80sio	z80sio:register:0x05:write	agrees mame 8	agrees-no	1475 out_txd_cb(break ? 0 : m_txd): the set half is shown, but on reset it outputs the transmitter's current m_txd, which these lines do not show to be marking
+z80sio	z80sio:register:0x05:write	agrees mame 10	ok	1478 set_dtr(bit ? 0 : 1) and 375 out_dtr_cb(m_dtr = state)
+z80sio	z80sio:register:0x05:write	agrees mame 9	agrees-no	1511-1514 return 5/6/7/8 by constant name; the bit patterns 00/01/10/11 are in the constants at z80sio.cpp:246-250 (0x00, 0x40, 0x20, 0x60), not cited
+z80sio	z80sio:register:0x03:write	1	ok	lines 10863-10864
+z80sio	z80sio:register:0x03:write	2	ok	lines 10865-10867
+z80sio	z80sio:register:0x03:write	3	ok	lines 10867-10868
+z80sio	z80sio:register:0x03:write	4	ok	lines 10898-10900
+z80sio	z80sio:register:0x03:write	5	ok	lines 10900-10902
+z80sio	z80sio:register:0x03:write	6	ok	lines 10903-10907
+z80sio	z80sio:register:0x03:write	7	ok	lines 10908-10911
+z80sio	z80sio:register:0x03:write	8	ok	lines 10915-10917
+z80sio	z80sio:register:0x03:write	9	ok	lines 10917-10920
+z80sio	z80sio:register:0x03:write	10	wrong	"a condition the document does not give": row 9's own quote 10917-10918 says re-entry is "if character synchronization is lost (Synchronous mode) or ... (SDLC mode)"; the code side is right (1759 requires WR4_STOP_BITS_SYNC, 1976-1977 enters hunt only if sync_mode)
+z80sio	z80sio:register:0x03:write	11	ok	lines 10921-10924
+z80sio	z80sio:register:0x03:write	12	ok	lines 10929-10931 and Table 21 10938-10943
+z80sio	z80sio:register:0x03:write	13	ok	lines 10931-10933
+z80sio	z80sio:register:0x03:write	agrees mame 2	ok	1752 m_wr3 = data
+z80sio	z80sio:register:0x03:write	agrees mame 4	ok	1752 m_wr3 = data
+z80sio	z80sio:register:0x03:write	agrees mame 6	ok	1752 m_wr3 = data
+z80sio	z80sio:register:0x03:write	agrees mame 7	ok	1752 m_wr3 = data
+z80sio	z80sio:register:0x03:write	agrees mame 11	ok	348 receive allowed needs !m_dcd and 353 transmit allowed needs !m_cts only when WR3_AUTO_ENABLES is set; the RR0 side is owned by the RR0 entry (2334, 2353)
+z80sio	z80sio:register:0x03:write	agrees mame 12	agrees-no	1492-1498 map WR3_RX_WORD_LENGTH_5/6/7/8 to 5/6/7/8 by name; the bit patterns 00/01/10/11 are the constants at z80sio.cpp:212-215 (0x00, 0x40, 0x80, 0xC0), not cited
+z80sio	z80sio:register:0x04:write	1	ok	lines 10935-10936
+z80sio	z80sio:register:0x04:write	2	ok	lines 10936-10937
+z80sio	z80sio:register:0x04:write	3	ok	lines 10962-10964
+z80sio	z80sio:register:0x04:write	4	ok	lines 10964-10967
+z80sio	z80sio:register:0x04:write	5	ok	lines 10968-10970
+z80sio	z80sio:register:0x04:write	6	ok	lines 10971-10974 and Table 23 10993-11001 (D3 then D2)
+z80sio	z80sio:register:0x04:write	7	ok	line 10973
+z80sio	z80sio:register:0x04:write	8	ok	lines 11005-11006 and Table 24 11012-11017
+z80sio	z80sio:register:0x04:write	9	ok	lines 11008-11009 and Table 25 11060-11065
+z80sio	z80sio:register:0x04:write	10	ok	lines 11009-11011 and 11047-11048
+z80sio	z80sio:register:0x04:write	11	ok	lines 11048-11050
+z80sio	z80sio:register:0x04:write	agrees mame 3	ok	1768 m_wr4 = data
+z80sio	z80sio:register:0x04:write	agrees mame 5	ok	1768 m_wr4 = data
+z80sio	z80sio:register:0x04:write	agrees mame 6	ok	1768 m_wr4 = data
+z80sio	z80sio:register:0x04:write	agrees mame 8	ok	1768 m_wr4 = data
+z80sio	z80sio:register:0x04:write	agrees mame 9	agrees-no	1444-1450 map WR4_CLOCK_RATE_X1/X16/X32/X64 to 1/16/32/64 by name; the bit patterns 00/01/10/11 are the constants at z80sio.cpp:233-236, not cited
+z80sio	z80sio:register:0x02:write	1	ok	lines 10849-10851
+z80sio	z80sio:register:0x02:write	3	ok	lines 10851-10854
+z80sio	z80sio:register:0x02:write	4	ok	lines 10856-10857
+z80sio	z80sio:register:0x02:write	2	ok	1725 m_wr2 = data with no channel test; 1727-1729 log INT/DMA priority and mode when m_index == 0 (channel A, by the 'A' + m_index of the logs)
+z80sio	z80sio:register:0x01:write	1	ok	lines 10692-10693
+z80sio	z80sio:register:0x01:write	2	ok	lines 10694-10696 and 10728-10729
+z80sio	z80sio:register:0x01:write	3	ok	lines 10730-10731
+z80sio	z80sio:register:0x01:write	4	ok	lines 10732-10737
+z80sio	z80sio:register:0x01:write	5	ok	Table 16 lines 10742-10753
+z80sio	z80sio:register:0x01:write	6	ok	lines 10738-10741 and Table 17 10763-10778
+z80sio	z80sio:register:0x01:write	7	ok	lines 10758-10760
+z80sio	z80sio:register:0x01:write	8	ok	lines 10760-10762 and 10803-10804
+z80sio	z80sio:register:0x01:write	9	ok	lines 10803-10806
+z80sio	z80sio:register:0x01:write	10	ok	lines 10802-10803
+z80sio	z80sio:register:0x01:write	11	ok	lines 10807-10809 and Table 18 10818-10830
+z80sio	z80sio:register:0x01:write	12	wrong	sentence says "IORQ and CE become active" but line 10835 reads "The READY output becomes inactive when IORQ and CS become active"
+z80sio	z80sio:register:0x01:write	13	ok	lines 10841-10845
+z80sio	z80sio:register:0x01:write	14	ok	line 10800
+z80sio	z80sio:register:0x01:write	15	ok	lines 10800-10801
+z80sio	z80sio:register:0x01:write	agrees mame 2	ok	1709 m_wr1 = data
+z80sio	z80sio:register:0x01:write	agrees mame 3	ok	1709 m_wr1 = data
+z80sio	z80sio:register:0x01:write	agrees mame 4	ok	1709 m_wr1 = data
+z80sio	z80sio:register:0x01:write	agrees mame 6	ok	1709 m_wr1 = data
+z80sio	z80sio:register:0x01:write	agrees mame 7	agrees-no	323-329 hold the WR1_WRDY_ENABLE condition and an assignment to the local ready; the pin is driven at z80sio.cpp:343 (m_out_wrdy_cb) and the not-enabled arm is 319-320, none cited
+z80sio	z80sio:register:0x01:write	agrees mame 9	agrees-no	325-334 only assign the local ready from RR0_RX_CHAR_AVAILABLE or get_tx_empty() under WR1_WRDY_ON_RX_TX; the output that follows is at z80sio.cpp:343, not cited
+z80sio	z80sio:register:0x01:write	agrees mame 14	agrees-no	335-339 only invert the local ready when WR1_WRDY_FUNCTION is clear, and their comment attributes the opposite polarity to the Ready function; that a clear bit means Wait is shown only by the log at z80sio.cpp:1715
+z80sio	z80sio:register:0x00:write	1	ok	lines 10537-10539 (10546 is a page header)
+z80sio	z80sio:register:0x00:write	2	ok	lines 10549-10552
+z80sio	z80sio:register:0x00:write	3	ok	lines 10553-10556
+z80sio	z80sio:register:0x00:write	4	ok	lines 10557-10559
+z80sio	z80sio:register:0x00:write	5	ok	lines 10560-10564
+z80sio	z80sio:register:0x00:write	6	ok	lines 10565-10567
+z80sio	z80sio:register:0x00:write	7	ok	lines 10578-10580
+z80sio	z80sio:register:0x00:write	8	ok	lines 10580-10582
+z80sio	z80sio:register:0x00:write	9	ok	1636 m_wr0 = data before the switch, 1663-1667 device_reset(), whole device_reset 1109-1155 has no store to m_wr0; the pointer clear 1819 is only in control_write for reg != 0
+z80sio	z80sio:register:0x00:write	10	ok	lines 10582-10583
+z80sio	z80sio:register:0x00:write	11	ok	lines 10584-10586
+z80sio	z80sio:register:0x00:write	12	ok	lines 10682-10683 and 10697-10702
+z80sio	z80sio:register:0x00:write	13	over	"WR0 D7 D6 = 01" needs the Table 14 column headers CRC Reset Code 1 / Code 0 which are not in lines 10703 and 10689-10690 (true around: UM0081.raw.txt:10697-10703)
+z80sio	z80sio:register:0x00:write	14	over	"WR0 D7 D6 = 10" needs the Table 14 column headers, not in lines 10704 and 10687-10689 (true around: UM0081.raw.txt:10697-10704)
+z80sio	z80sio:register:0x00:write	15	over	"WR0 D7 D6 = 11" needs the Table 14 column headers, not in line 10705 (true around: UM0081.raw.txt:10697-10705)
+z80sio	z80sio:register:0x00:write	16	ok	1621-1628: m_rr0 &= ~RR0_TX_UNDERRUN only under if (m_tx_in_pkt), else a LOGCMD "not accepted"
+z80sio	z80sio:register:0x00:write	17	over	"WR0 D7 D6 = 00" needs the Table 14 column headers, not in line 10702 (true around: UM0081.raw.txt:10697-10702)
+z80sio	z80sio:register:0x00:write	agrees mame 2	agrees-no	1636 stores the pointer byte and 1819 clears it, but the second byte reaching the selected register is the switch (reg) at z80sio.cpp:1824-1835, not cited
+z80sio	z80sio:register:0x00:write	agrees mame 7	agrees-no	1636 stores the pointer and 1580 derives reg on the read side; the write side (z80sio.cpp:1812 reg = m_wr0 & mask, switch 1824-1835) and the read switch (1587-1590) that use it are not cited
+z80sio	z80sio:register:0x00:write	agrees mame 10	ok	1819 clears the pointer inside if (reg != 0) on write, 1585 on read (1584 skips it only when side effects are disabled)
+z80sio	z80sio:register:0x00:write	agrees mame 13	agrees-no	1614 sets m_rx_crc to all ones in SDLC else zero, but 1615 m_rx_crc_en = false is more than the row says and no extra note covers it
+z80sio	z80sio:register:0x00:write	agrees mame 14	ok	1619 m_tx_crc = SDLC ? ~0 : 0
+z80sio	z80sio:register:0x00:write	agrees mame 17	ok	1609-1611 is the whole case WR0_CRC_RESET_NULL, log and break
+z80sio	z80sio:register:0x00:read	1	ok	lines 11221-11224
+z80sio	z80sio:register:0x00:read	2	ok	lines 11226-11227 (the D0 label is on 11225)
+z80sio	z80sio:register:0x00:read	38	ok	lines 11225-11226
+z80sio	z80sio:register:0x00:read	3	ok	lines 11251-11257
+z80sio	z80sio:register:0x00:read	4	ok	lines 11257-11258
+z80sio	z80sio:register:0x00:read	5	ok	lines 11259-11262
+z80sio	z80sio:register:0x00:read	6	ok	lines 11260-11261
+z80sio	z80sio:register:0x00:read	7	ok	lines 11262-11263
+z80sio	z80sio:register:0x00:read	8	ok	lines 11264-11267
+z80sio	z80sio:register:0x00:read	9	ok	lines 11267-11268
+z80sio	z80sio:register:0x00:read	10	ok	lines 11269-11270
+z80sio	z80sio:register:0x00:read	11	ok	lines 11271-11274
+z80sio	z80sio:register:0x00:read	12	over	"each causing an External/Status interrupt if enabled": line 11278 says "(if enabled)" only for the High-to-Low case and line 11283 says the Low-to-High "sets the External/Status interrupt" without it
+z80sio	z80sio:register:0x00:read	13	ok	lines 11283-11285
+z80sio	z80sio:register:0x00:read	14	ok	lines 11285-11287
+z80sio	z80sio:register:0x00:read	15	ok	lines 11289-11292
+z80sio	z80sio:register:0x00:read	16	ok	lines 11293-11298
+z80sio	z80sio:register:0x00:read	17	ok	lines 11299-11305
+z80sio	z80sio:register:0x00:read	18	ok	lines 11320-11327
+z80sio	z80sio:register:0x00:read	19	ok	lines 11328-11332
+z80sio	z80sio:register:0x00:read	20	ok	lines 11332-11339
+z80sio	z80sio:register:0x00:read	21	ok	lines 11340-11341
+z80sio	z80sio:register:0x00:read	22	ok	lines 11342-11344
+z80sio	z80sio:register:0x00:read	23	ok	lines 11344-11350
+z80sio	z80sio:register:0x00:read	24	ok	lines 11354-11355
+z80sio	z80sio:register:0x00:read	25	ok	lines 11356-11357
+z80sio	z80sio:register:0x00:read	26	ok	lines 11357-11359
+z80sio	z80sio:register:0x00:read	28	ok	lines 11359-11361
+z80sio	z80sio:register:0x00:read	30	ok	lines 11365-11368
+z80sio	z80sio:register:0x00:read	31	ok	lines 11369-11371
+z80sio	z80sio:register:0x00:read	32	ok	lines 11372-11374
+z80sio	z80sio:register:0x00:read	33	ok	lines 11375-11378
+z80sio	z80sio:register:0x00:read	34	ok	lines 11379-11380
+z80sio	z80sio:register:0x00:read	35	ok	lines 11380-11382
+z80sio	z80sio:register:0x00:read	36	over	sentence says "a register other than RR0" but line 11213 reads "other than RRD" (damaged capture)
+z80sio	z80sio:register:0x00:read	37	ok	lines 11217-11220
+z80sio	z80sio:register:0x00:read	27	ok	z80sio.cpp 1624-1627 m_rr0 &= ~RR0_TX_UNDERRUN only if m_tx_in_pkt, else LOGCMD not accepted
+z80sio	z80sio:register:0x00:read	29	vs	official lines speak of when D6 is set (11357 "set condition following a reset", 11359-11360 "When the Transmit Underrun condition occurs, this bit is set"), so setting it on transmitter disable (1208-1210) is a differs or absent against rows 25 and 28, not an extra
+z80sio	z80sio:register:0x00:read	agrees mame 2	ok	1913-1916 else-branch of the FIFO advance (no more characters) clears RR0_RX_CHAR_AVAILABLE
+z80sio	z80sio:register:0x00:read	agrees mame 3	ok	690 sets RR0_INTERRUPT_PENDING in m_chanA's rr0 on any triggered interrupt; 709-710 clears it when no interrupt state is left set
+z80sio	z80sio:register:0x00:read	agrees mame 4	agrees-no	690 and 710 only set and clear the bit in m_chanA's rr0; that channel B's bit is always 0 is an absence (the only uses of RR0_INTERRUPT_PENDING are z80sio.cpp:119, 690, 710), not shown by a cited line
+z80sio	z80sio:register:0x00:read	agrees mame 5	agrees-no	1319-1322 are the setter body of set_tx_empty (bit follows new_state); when it is called with true on empty (z80sio.cpp:1269, 1296, 1368) and false on a character load (1872) is not cited
+z80sio	z80sio:register:0x00:read	agrees mame 6	ok	1526-1530 report the bit only if get_tx_empty(), and 1313-1314 make that false while TX_FLAG_CRC_TX is set
+z80sio	z80sio:register:0x00:read	agrees mame 8	agrees-no	1402-1405 make the DCD bit the inverse of m_dcd (the pin level written at 2353), identical to the CTS lines 1396-1399; the row says the bit shows the state of the input, and the CTS row says CTS is the inverted one by contrast
+z80sio	z80sio:register:0x00:read	agrees mame 9	ok	2348-2354 on a DCD change store m_dcd and call trigger_ext_int; 1426 latches; 1429-1430 trigger INT_EXTERNAL if WR1_EXT_INT_ENABLE; 689-690 mark it pending
+z80sio	z80sio:register:0x00:read	agrees mame 12	agrees-no	1408-1413 and 2368-2376 show the bit following the SYNC level in asynchronous mode and trigger_ext_int() being called on a change; the "if enabled" part is in the body of trigger_ext_int (z80sio.cpp:1429-1430), not cited
+z80sio	z80sio:register:0x00:read	agrees mame 13	ok	1424-1426 call read_ext() only if not latched, whose 1408-1413 store the inverse of m_sync in D4 in asynchronous mode
+z80sio	z80sio:register:0x00:read	agrees mame 24	ok	1396-1399 CTS bit is the inverse of m_cts; 2330-2335 a change stores m_cts and calls trigger_ext_int
+z80sio	z80sio:register:0x01:read	1	ok	lines 11387-11388
+z80sio	z80sio:register:0x01:read	2	ok	lines 11390-11392
+z80sio	z80sio:register:0x01:read	3	ok	lines 11393-11398
+z80sio	z80sio:register:0x01:read	4	over	lines 11431-11435 are bare digit groups; "residue codes", "previous byte" and "second previous byte" come from the Table 33 header (true around: UM0081.raw.txt:11419-11435)
+z80sio	z80sio:register:0x01:read	5	ok	line 11439
+z80sio	z80sio:register:0x01:read	6	ok	lines 11440-11447 (the rows give 0, 1 and 2 bits in the previous byte and 8 in the second; the sentence says only "8 bits")
+z80sio	z80sio:register:0x01:read	7	ok	Table 34 lines 11448-11453
+z80sio	z80sio:register:0x01:read	8	ok	lines 11470-11473
+z80sio	z80sio:register:0x01:read	9	ok	lines 11474-11480
+z80sio	z80sio:register:0x01:read	10	ok	lines 11523-11533
+z80sio	z80sio:register:0x01:read	11	ok	lines 11534-11538
+z80sio	z80sio:register:0x01:read	agrees mame 1	ok	1539 return m_rr1 (do_sioreg_rr1); that the image holds the status bits and the residue code is by the engine writes (e.g. z80sio.cpp:2211), not cited
+z80sio	z80sio:register:0x02:read	1	ok	lines 11540-11542
+z80sio	z80sio:register:0x02:read	2	over	"If Status Affects Vector is set" is on line 11541, not in the cited 11542-11545 (true around: UM0081.raw.txt:11541-11545)
+z80sio	z80sio:register:0x02:read	3	ok	lines 11545-11546
+z80sio	z80sio:register:0x02:read	4	ok	line 11546
+z80sio	z80sio:register:0x02:read	6	over	"V3, V2 and V1 variable if Status Affects Vector is programmed" is the footnote at line 11550, not in lines 11547-11549 (true around: UM0081.raw.txt:11547-11550)
+z80sio	z80sio:register:0x02:read	5	vs	official line 11546 "This register is read only through Channel B" speaks of reading RR2 through channel A, so MAME's fixed answer 0 (1566-1568) is a differs or part of the agrees on row 4, not an extra
+z80sio	z80sio:register:0x02:read	agrees mame 1	agrees-no	749-750 return vec when WR1_STATUS_VECTOR is clear, but that vec is m_chanB->m_wr2 is shown only at z80sio.cpp:745, not cited
+z80sio	z80sio:register:0x02:read	agrees mame 2	ok	761-778 return vec | the per-source bits (A 0x08/0x0a/0x0c/0x0e, B 0x00/0x02/0x04/0x06) for the pending interrupt found by the priority loop, at read time
+z80sio	z80sio:register:0x02:read	agrees mame 3	agrees-no	784 return vec | 0x06 gives V3=0 V2=1 V1=1 only because 754 vec &= 0xf1 cleared those bits first; that line is not cited
+z80sio	z80sio:register:0x02:read	agrees mame 4	ok	1567-1570 channel A returns 0, channel B returns m_uart->read_vector()

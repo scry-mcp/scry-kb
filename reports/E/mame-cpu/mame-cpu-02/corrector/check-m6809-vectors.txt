@@ -1,0 +1,9 @@
+m6809:vector:0xFFF2: rows 12, quotes 20, items 100, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFF4: rows 14, quotes 24, items 113, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFFA: rows 12, quotes 22, items 96, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFF6: rows 17, quotes 31, items 110, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFF8: rows 14, quotes 24, items 111, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFFE: rows 11, quotes 19, items 37, open 0, owed elsewhere 0, faults 0
+m6809:vector:0xFFFC: rows 19, quotes 35, items 155, open 0, owed elsewhere 0, faults 0
+official: official lines 174, owned by an entry 174, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 7, items 722, open 0, faults 0

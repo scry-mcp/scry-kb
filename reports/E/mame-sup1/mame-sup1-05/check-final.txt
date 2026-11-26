@@ -1,0 +1,4 @@
+mc68681 rc=0 TOTAL entries 31, items 1451, open 0, faults 0
+mc68681-commands rc=0 TOTAL entries 10, items 169, open 0, faults 0
+final-check rc=0
+all entries written

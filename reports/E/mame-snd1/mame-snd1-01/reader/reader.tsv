@@ -1,0 +1,221 @@
+ay8910-device	chip:device:ay8910	1	ok	datasheet 228-234 says it
+ay8910-device	chip:device:ay8910	2	ok	datasheet 235-237
+ay8910-device	chip:device:ay8910	3	ok	datasheet 241-243
+ay8910-device	chip:device:ay8910	4	ok	datasheet 262-263
+ay8910-device	chip:device:ay8910	5	ok	datasheet 265-267
+ay8910-device	chip:device:ay8910	6A	ok	datasheet 267-268
+ay8910-device	chip:device:ay8910	6B	ok	datasheet 268-271
+ay8910-device	chip:device:ay8910	7A	ok	datasheet 271-273
+ay8910-device	chip:device:ay8910	7B	ok	datasheet 273-276
+ay8910-device	chip:device:ay8910	8	ok	datasheet 281-284
+ay8910-device	chip:device:ay8910	9	ok	datasheet 358-360
+ay8910-device	chip:device:ay8910	10	ok	datasheet 363-364
+ay8910-device	chip:device:ay8910	11	ok	datasheet 368-373 (generalises CP1600 to "the processor" but the lines say comparable signals come from other processors)
+ay8910-device	chip:device:ay8910	12	ok	datasheet 377-411 damaged table but eight combos and four functions are there
+ay8910-device	chip:device:ay8910	13A	ok	383-386 with 393-396 and 407-415 give 100 latch, 110 write, 111 latch in order (OCR order-dependent)
+ay8910-device	chip:device:ay8910	13B	ok	408 INACTIVE for 101 in order
+ay8910-device	chip:device:ay8910	14	ok	datasheet 416-423
+ay8910-device	chip:device:ay8910	15	ok	datasheet 428
+ay8910-device	chip:device:ay8910	16	ok	datasheet 429
+ay8910-device	chip:device:ay8910	17	ok	datasheet 430
+ay8910-device	chip:device:ay8910	18	ok	datasheet 431
+ay8910-device	chip:device:ay8910	19	ok	datasheet 463-468
+ay8910-device	chip:device:ay8910	20	ok	datasheet 469-474
+ay8910-device	chip:device:ay8910	21	ok	datasheet 480-486
+ay8910-device	chip:device:ay8910	22	ok	datasheet 503-509
+ay8910-device	chip:device:ay8910	23	ok	datasheet 523-527
+ay8910-device	chip:device:ay8910	24	ok	datasheet 534-538
+ay8910-device	chip:device:ay8910	25	ok	datasheet 545-548
+ay8910-device	chip:device:ay8910	28	ok	datasheet 230-232
+ay8910-device	chip:device:ay8910	29	ok	datasheet 232-234
+ay8910-device	chip:device:ay8910	26	ok	YM2149 111-114
+ay8910-device	chip:device:ay8910	27	ok	YM2149 115-119
+ay8910-device	chip:device:ay8910	30	ok	ay8910.cpp 1374-1385 whole address-latch branch tests (data>>4)==0 only, no A9/A8
+ay8910-device	chip:device:ay8910	31	ok	ay8910.cpp 1321-1322 loop i<AY_PORTA, ay8910.h 166 AY_PORTA=0x0e
+ay8910-device	chip:device:ay8910	32	over	cited lines are only `m_active = false; m_register_latch = 0;`; "the flag that says a valid address was latched" is not in them (true around: ay8910.cpp:1375-1379)
+ay8910-device	chip:device:ay8910	33	ok	ay8910.cpp 1362 + ay8910.h 286-287
+ay8910-device	chip:device:ay8910	34	over	"0x0D" is AY_EASHAPE, whose value is not in the cited lines (true around: ay8910.h:165)
+ay8910-device	chip:device:ay8910	35	over	cited 1431-1442 define the AY8910 mask but do not apply it; the applying `return m_regs[r] & mask[r];` is outside (true around: ay8910.cpp:1443)
+ay8910-device	chip:device:ay8910	36	ok	ay8910.h 89-94
+ay8910-device	chip:device:ay8910	37	ok	ay8910.h 100-107 comments say it
+ay8910-device	chip:device:ay8910	38	ok	ay8910.cpp 1517-1520, 1526-1529 and h 96-98
+ay8910-device	chip:device:ay8910	39	ok	h 100-107 and cpp 1498-1509: all three take data and write/latch/idle; no read among them
+ay8910-device	chip:device:ay8910	agrees mame 5	ok	1375 sets m_active from high nibble, 1393 returns 0xff "high impedance" when not active
+ay8910-device	chip:device:ay8910	agrees mame 28	ok	922 m_regs[r]=v store, 1370 write_reg call with the latched register
+ay8910-device	chip:device:ay8910	unfollowed mame 26	unfollowed-no	1342-1349 show sample rate clock/16 vs clock/8 chosen by PSG_HAS_INTERNAL_DIVIDER (line 1345 truncated in print), which is the divide-by-2 the row says
+ay8910-device	chip:device:ay8910	unfollowed mame 27	unfollowed-no	1345-1348 show YM2149_PIN26_LOW picks clock/16 else clock/8, which is what the row says about SEL
+ay8910-device	chip:device:ay8910	agrees mame 6B	ok	1375 stores m_active=(data>>4)==0
+ay8910-device	chip:device:ay8910	agrees mame 4	ok	1379 m_register_latch = data & 0x0f
+ay8910-device	chip:device:ay8910	agrees mame 29	ok	1443 and 1451 return m_regs[r]; port reads via callbacks at 1405-1426 not cited but not needed for readability
+ay8910-device	chip:device:ay8910	agrees mame 13A	ok	write_bc1_bc2 cases 0 latch, 2 write, 3 latch with bc1=a0 bc2=a1
+ay8910-device	chip:device:ay8910	agrees mame 17	ok	case 2 write
+ay8910-device	chip:device:ay8910	agrees mame 18	ok	case 3 latch
+ay8910-device	chip:device:ay8910	agrees mame 7A	ok	1376-1379 latches data&0x0f when m_active
+ay8910	ay8910:register:0x00..0x05	1	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	2	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	3A	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	3B	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	3C	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	4	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	5	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	6	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	7	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	8	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	9	ok	datasheet 569-648 say it (tables/eqs read in order)
+ay8910	ay8910:register:0x00..0x05	10	ok	cpp 929-930 mask 0xff expanded else 0xf, h153 AY_ACOARSE=0x01
+ay8910	ay8910:register:0x00..0x05	11	ok	cpp 934-935, h155 AY_BCOARSE=0x03
+ay8910	ay8910:register:0x00..0x05	12	ok	cpp 939-940, h157 AY_CCOARSE=0x05
+ay8910	ay8910:register:0x06	1	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	2	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	3	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	4	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	5	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	6	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	7	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	8	ok	datasheet 652-681
+ay8910	ay8910:register:0x06	9	ok	cpp 942-944 'No action required'; h283 noise_period 0xff expanded else 0x1f; h158 AY_NOISEPER=0x06
+ay8910	ay8910:register:0x07	1	ok	datasheet 686-720 (truth tables 698-717)
+ay8910	ay8910:register:0x07	2	ok	datasheet 686-720 (truth tables 698-717)
+ay8910	ay8910:register:0x07	3	ok	datasheet 686-720 (truth tables 698-717)
+ay8910	ay8910:register:0x07	4	ok	datasheet 686-720 (truth tables 698-717)
+ay8910	ay8910:register:0x07	unfollowed mame 3	unfollowed-no	cpp 959-971 show the direction bit 0x40/0x80 deciding the port write callback args (output: register data, mask 0xff; input: 0xff, mask 0) which is what row 3 says; effect lines are shown
+ay8910	ay8910:register:0x08..0x0A	1	ok	datasheet 721-784
+ay8910	ay8910:register:0x08..0x0A	2	ok	datasheet 721-784
+ay8910	ay8910:register:0x08..0x0A	3	ok	datasheet 721-784
+ay8910	ay8910:register:0x08..0x0A	5	ok	datasheet 721-784
+ay8910	ay8910:register:0x08..0x0A	6	ok	h277 tone_volume masks 0x1f expanded else 0x0f
+ay8910	ay8910:register:0x08..0x0A	7	ok	h278 shift 5 expanded else 4, mask 3 if PSG_EXTENDED_ENVELOPE else 1 (full line in source)
+ay8910	ay8910:register:0x0B..0x0C	1	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	2	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	3	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	4	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	5	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	6	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	7	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	8	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	9	ok	datasheet 799-852
+ay8910	ay8910:register:0x0B..0x0C	unfollowed mame 2	ok	cpp 955-956 only hand the two registers to set_period (engine); how they combine into 16 bits is not in the lines
+ay8910	ay8910:register:0x0D	1	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	2	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	3	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	4	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	5	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	6	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	7	ok	datasheet 854-905
+ay8910	ay8910:register:0x0D	8	ok	cpp 975-992 plus h165 AY_EASHAPE=0x0d: m_mode=(v>>4)&0xf, clears 0..0x0C and 0x10..0x1C on expanded toggle, comment AY8930
+ay8910	ay8910:register:0x0D	agrees mame 2	ok	cpp 993 set_shape(m_regs[AY_EASHAPE]) and h245-259 use bits 0x04,0x08,0x01,0x02 of the shape
+ay8910	ay8910:register:0x0E..0x0F	1	ok	datasheet 933-958
+ay8910	ay8910:register:0x0E..0x0F	3	ok	datasheet 933-958
+ay8910	ay8910:register:0x0E..0x0F	4	ok	datasheet 933-958
+ay8910	ay8910:register:0x0E..0x0F	2	over	lines 939-944 give only the Port A example (R16, B6); 'R16 or R17' and 'port A or B' pairing R17 with port B is in no line (not even around: datasheet 930-958 never pairs R17 with IOB)
+ay8910	ay8910:register:0x0E..0x0F	5	ok	cpp 1403-1409, 1416-1417, 1422-1425 show callback read in output mode plus warning, comment says external data still returned
+ay8910	ay8910:register:0x0E..0x0F	unfollowed mame 2	unfollowed-no	cpp 996-1018 show output bit 0x40/0x80 gating a call of the port write callback with m_regs[AY_PORTA/B], else logs 'set as input - ignored': the behaviour row 2 names
+okim6295-device	okim6295:device:okim6295	1	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	2	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	3	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	4	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	5	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	6	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	7	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	8	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	9	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	10	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	11	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	12	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	13	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	14	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	15	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	16	ok	datasheet lines 1902-2278 say it (row 10 arithmetic and tables read as printed)
+okim6295-device	okim6295:device:okim6295	101	over	'pin 7 low' = state 0 (PIN7_LOW=0) is not in cpp 120-121/168-169, which only test m_pin7_state truthy (true around: okim6295.h:26-30)
+okim6295-device	okim6295:device:okim6295	102	over	cited lines 143-148 hold neither 'four' voices (OKIM6295_VOICES=4) nor any pending command byte (true around: okim6295.h:87 and okim6295.cpp:123 save_item m_command)
+okim6295-device	okim6295:device:okim6295	103	over	'set to low' needs PIN7_LOW=0, not in cpp 116-117 (true around: okim6295.h:26-30)
+okim6295-device	okim6295:device:okim6295	104	ok	h46, h49, cpp 204-206
+okim6295-device	okim6295:device:okim6295	105	ok	cpp 355-358
+okim6295-device	okim6295:device:okim6295	agrees mame 9	agrees-no	cpp 120-121/168-169 pick divisor 132 when m_pin7_state is truthy, else 165; no cited line says that SS high is the truthy state (okim6295.h:26-30 PIN7_HIGH=1, or cpp:205 `pin7 ? 1 : 0`), so only half of the row is shown
+okim6295	okim6295:register:0x00:read	1	ok	datasheet 2088-2090, 2390-2400
+okim6295	okim6295:register:0x00:read	2	ok	datasheet 2088-2090, 2390-2400
+okim6295	okim6295:register:0x00:read	101	ok	cpp 216 result=0xf0, 224 return
+okim6295	okim6295:register:0x00:read	agrees mame 2	ok	cpp 219-224 update, set bit per playing voice, return
+okim6295	okim6295:register:0x00:write	1	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	2	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	3	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	4	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	5	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	6	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	7	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	8	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	9	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	10	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	11	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	12	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	13	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	14	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	15	ok	datasheet 2077-2319, 2338-2365 (row 10 phrase addresses decode from the 2152-2155 bit patterns)
+okim6295	okim6295:register:0x00:write	101	ok	cpp 238, 246-251, 269-272 loop over all four voices
+okim6295	okim6295:register:0x00:write	102	ok	cpp 254 base = m_command * 8
+okim6295	okim6295:register:0x00:write	103	ok	cpp 251 guard and 286-288 logerror in the non-stopped branch (source: else of the playing test)
+okim6295	okim6295:register:0x00:write	104	ok	cpp 266 start<stop and 281-283 logerror (else of that test)
+okim6295	okim6295:register:0x00:write	105	over	cited 235 and 292 show only a test of m_command != -1 and a reset to -1; 'the next byte is taken as the second byte' is not in them (true around: okim6295.cpp:234-293)
+okim6295	okim6295:register:0x00:write	106	ok	cpp 272
+okim6295	okim6295:register:0x00:write	107	over	cited 70-76 are seven zero entries and 276 indexes the table, but nothing cited shows these are indices 0x09 to 0x0F (true around: okim6295.cpp:59-77)
+okim6295	okim6295:register:0x00:write	agrees mame 5	ok	cpp 61-69 dB comments and values, 276 indexes by command & 0x0f
+okim6295	okim6295:register:0x00:write	agrees mame 4	ok	cpp 276 volume from command low nibble in the second-byte branch
+okim6295	okim6295:register:0x00:write	agrees mame 12	ok	cpp 254-258 table address and start read, 269-275 voice started
+okim6295	okim6295:register:0x00:write	agrees mame 7	ok	cpp 235-238 second-byte branch, 269-275 voice starts there
+okim6295	okim6295:register:0x00:write	agrees mame 8	ok	cpp 238-247 mask over four voices, 269-275 start
+okim6295	okim6295:register:0x00:write	agrees mame 2	ok	cpp 238-247 channel from upper nibble, 276 volume from table
+okim6295-commands	okim6295:command:0x00..0x7F	1	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	2	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	3	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	4	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	5	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	6	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	7	ok	datasheet 2197-2201, 2238-2242, 2379-2384, 2419-2426, 2443-2445
+okim6295-commands	okim6295:command:0x00..0x7F	101	ok	cpp 301-310 playing=false in the write itself; whole branch body, nothing deferred
+okim6295-commands	okim6295:command:0x00..0x7F	agrees mame 2	agrees-no	cpp 300-309 start at a bare `else`: that bit I7 is 0 comes from the `else if (command & 0x80)` at 296-297 and that no phrase is pending from `if (m_command != -1)` at 235 (a pending phrase makes this byte a second byte, not a stop), neither cited
+okim6295-commands	okim6295:command:0x00..0x7F	agrees mame 3	ok	cpp 300-309 voicemask over four voices, several bits stop several voices
+okim6295-commands	okim6295:command:0x00..0x7F	agrees mame 4	ok	cpp 300-309 one-byte write clears playing flags at once
+okim6295-commands	okim6295:command:0x80..0xFF	1	ok	datasheet 2118-2128
+okim6295-commands	okim6295:command:0x80..0xFF	2	ok	datasheet 2118-2128
+okim6295-commands	okim6295:command:0x80..0xFF	3	ok	datasheet 2118-2128
+okim6295-commands	okim6295:command:0x80..0xFF	agrees mame 2	ok	cpp 296-297 tests bit 0x80 and stores command & 0x7f
+msm5205-device	msm5205:device:msm5205	1	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	2	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	3	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	4	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	5	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	6	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	7	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	8	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	9	ok	datasheet 1094-1110, 1237-1238, 1267-1268 (capture line 1237 reads '...synchronized with the VCK')
+msm5205-device	msm5205:device:msm5205	101	ok	cpp 196-199 clamps to 2047 / -2048
+msm5205-device	msm5205:device:msm5205	102	over	cited 112-116 are five assignments with no function around them: that they are MAME's device reset, as against the RESET input, is not in them (true around: msm5205.cpp:105-116 device_reset)
+msm5205-device	msm5205:device:msm5205	103	ok	cpp 125 table and 201-206 clamp 0..48
+msm5205-device	msm5205:device:msm5205	104	vs	official lines speak of it: row 2 (1101-1105) sends 12-bit PCM to the D/A stage, row 4 (1094-1095, 1108) says the converter is 10-bit, and the diagram text 1134-1135 reads 12-bit ... 10-bit ... shift to; so it is a differs/agrees on those rows, not extra
+msm5205-device	msm5205:device:msm5205	105	ok	cpp 210-214
+msm5205-device	msm5205:device:msm5205	agrees mame 2	ok	cpp 193-199 signal from diff table clamped to 12-bit range, 201-206 step update
+msm5205-device	msm5205:device:msm5205	unfollowed mame 3	ok	cpp 357 is only stream.fill(0, val); how val comes from m_signal (354-356) is not in the closure, so unfollowed is right
+msm5205-device	msm5205:device:msm5205	agrees mame 7	ok	cpp 183-188 if m_reset: signal 0 and step 0
+msm5205-device	msm5205:device:msm5205	agrees mame 9	ok	cpp 183 comment 'reset check at last high edge of VCK' with the check 184-188
+msm5205	msm5205:register:0x00	1	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	2	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	3	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	4	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	5	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	6	ok	datasheet 1200, 1214-1215, 1245-1261
+msm5205	msm5205:register:0x00	101	over	'of one constant' is not in h25-30, which take an int parameter (true around: msm5205.h:14-21 S96_3B..SEX_4B constants)
+msm5205	msm5205:register:0x00	102	ok	cpp 65-67
+msm5205	msm5205:register:0x00	103	ok	cpp 260-263
+msm5205	msm5205:register:0x00	agrees mame 2	ok	cpp 260-263 S1 low: S2 low 96, S2 high 64
+msm5205	msm5205:register:0x00	agrees mame 3	ok	cpp 260-263 S1 high S2 low 48
+msm5205	msm5205:register:0x00	agrees mame 6	ok	h29 bitwidth 4 when bit 2 set else 3
+msm5205	msm5205:register:0x01	1	ok	datasheet 1228-1230
+msm5205	msm5205:register:0x01	2	ok	datasheet 1228-1230
+msm5205	msm5205:register:0x01	101	over	'a write-line callback' is not in h31 or cpp 169 (true around: msm5205.h:83 devcb_write_line m_vck_cb)
+msm5205	msm5205:register:0x01	102	ok	cpp 329-330 prescaler test, 338-341 logs and adjust(never)
+msm5205	msm5205:register:0x01	103	vs	first two clauses (toggles VCK, calls the VCK callback with the level) are the VCK output the official row 2 (1229-1230) speaks of; only the capture scheduling is beyond it, so it is not a plain extra
+msm5205	msm5205:register:0x01	unfollowed mame 2	ok	cpp 334-335 arm the VCK timer at prescaler/2 through the engine, the toggling is not in the cited lines
+msm5205	msm5205:register:0x02	101	ok	h32, cpp 175, 181
+msm5205	msm5205:register:0x02	102	over	h32 shows only the binder; that it is an output callback and bound by the driver is not in it (true around: msm5205.h:84 devcb_write_line m_vck_legacy_cb)
+msm5205	msm5205:register:0x02	103	ok	cpp 181, 184, 193 in that order
+msm5205	msm5205:register:0x02	104	over	cited 180 shows only the guard; that the call sits inside it and nowhere else is not in it (true around: msm5205.cpp:180-181)

@@ -1,0 +1,1 @@
+kbc8042 rc=0 TOTAL entries 36, items 910, open 0, faults 0

@@ -1,0 +1,3 @@
+ay8910:device:ay8910: rows 42, quotes 66, items 346, open 0, owed elsewhere 5, faults 0
+official: official lines 237, owned by an entry 237, closed in the dictionary 0, owned by an entry of another file 0, owned by none 0
+TOTAL entries 1, items 346, open 0, faults 0

@@ -1,0 +1,70 @@
+ym2203	ym2203:register:0x40..0x4F	1	ok	line 215-216 says it
+ym2203	ym2203:register:0x40..0x4F	2	ok	lines 260-261 (40, 4E) and 298 (I / TL); "heading at 0x21" is a pointer to another entry
+ym2203	ym2203:register:0x40..0x4F	3	ok	line 323 Total Level
+ym2203	ym2203:register:0x40..0x4F	4	ok	line 324 says 43, 47, 4B empty
+ym2203	ym2203:register:0x40..0x4F	5	ok	ymfm_opn.h:223 byte(0x40,0,7) = bits 6..0
+ym2203	ym2203:register:0x40..0x4F	6	ok	155-156 opnum + opnum/3, 223 base 0x40, 238 adds offset; link opoffs = operator_offset(opnum) is implicit in the names
+ym2203	ym2203:register:0x40..0x4F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store m_regdata[index]=data, reached for index 0x40 (not in the 0xA0 or 0xB8 branches)
+ym2203	ym2203:register:0x50..0x5F	1	ok	lines 217-218
+ym2203	ym2203:register:0x50..0x5F	2	ok	lines 262-263 so/SE, 299 KS~ AR
+ym2203	ym2203:register:0x50..0x5F	3	ok	line 325
+ym2203	ym2203:register:0x50..0x5F	4	ok	line 326 shows 53, S7, SB
+ym2203	ym2203:register:0x50..0x5F	5	ok	ymfm_opn.h:224 byte(0x50,6,2) bits 7,6; 225 byte(0x50,0,5) bits 4..0
+ym2203	ym2203:register:0x50..0x5F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store
+ym2203	ym2203:register:0x60..0x6F	1	ok	line 219
+ym2203	ym2203:register:0x60..0x6F	2	ok	lines 264-265, 300
+ym2203	ym2203:register:0x60..0x6F	3	ok	line 327
+ym2203	ym2203:register:0x60..0x6F	4	ok	line 328 shows 63, 67, 68
+ym2203	ym2203:register:0x60..0x6F	5	ok	ymfm_opn.h:226 byte(0x60,0,5) bits 4..0
+ym2203	ym2203:register:0x60..0x6F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store
+ym2203	ym2203:register:0x70..0x7F	1	ok	line 220
+ym2203	ym2203:register:0x70..0x7F	2	ok	lines 266-267, 301
+ym2203	ym2203:register:0x70..0x7F	3	ok	line 329
+ym2203	ym2203:register:0x70..0x7F	4	ok	line 330
+ym2203	ym2203:register:0x70..0x7F	5	ok	ymfm_opn.h:228 byte(0x70,0,5) bits 4..0
+ym2203	ym2203:register:0x70..0x7F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store
+ym2203	ym2203:register:0x80..0x8F	1	ok	lines 221-222
+ym2203	ym2203:register:0x80..0x8F	2	over	"the capture reads the last address $SE" is on line 221, which this row does not quote (it quotes 268-269 and 302) (true around: datasheet:YM2203.raw.txt:221)
+ym2203	ym2203:register:0x80..0x8F	3	ok	line 331
+ym2203	ym2203:register:0x80..0x8F	4	ok	line 332 shows B3, B7, BB
+ym2203	ym2203:register:0x80..0x8F	5	ok	ymfm_opn.h:229 byte(0x80,4,4) bits 7..4; 230 byte(0x80,0,4) bits 3..0
+ym2203	ym2203:register:0x80..0x8F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store
+ym2203	ym2203:register:0x90..0x9F	1	ok	lines 223-224
+ym2203	ym2203:register:0x90..0x9F	2	ok	lines 270-271, 303
+ym2203	ym2203:register:0x90..0x9F	3	ok	line 333
+ym2203	ym2203:register:0x90..0x9F	4	ok	line 334
+ym2203	ym2203:register:0x90..0x9F	5	ok	ymfm_opn.h:231 byte(0x90,3,1) bit 3; 232 byte(0x90,0,3) bits 2..0
+ym2203	ym2203:register:0x90..0x9F	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store
+ym2203	ym2203:register:0xA0..0xA3	1	ok	line 225
+ym2203	ym2203:register:0xA0..0xA3	2	ok	lines 272-274, 304
+ym2203	ym2203:register:0xA0..0xA3	3	ok	line 335 alone, no address beside it
+ym2203	ym2203:register:0xA0..0xA3	4	over	"above" (the 0xA4 bits are the high ones) needs the comment "MSBs listed first" and the shift in word(), not quoted; line 209 only lists the arguments (true around: ymfm_opn.h:241-245)
+ym2203	ym2203:register:0xA0..0xA3	5	ok	cpp:152 latchindex 0xb8|bit3 (0 for A0..A2), 158-164 store then copy to index|4
+ym2203	ym2203:register:0xA0..0xA3	6	ok	cpp:149-150 return false before any store
+ym2203	ym2203:register:0xA0..0xA3	agrees mame 3	ok	823 -> ipp:1417 -> cpp:161 store of the lower half write
+ym2203	ym2203:register:0xA4..0xA7	1	ok	lines 275-277
+ym2203	ym2203:register:0xA4..0xA7	2	ok	line 305
+ym2203	ym2203:register:0xA4..0xA7	3	over	"the six high bits" needs word()'s MSB-first definition, not quoted; line 209 only lists the arguments (true around: ymfm_opn.h:241-245)
+ym2203	ym2203:register:0xA4..0xA7	4	ok	cpp:152 shared latchindex for A4..A6 (bit 3 = 0), 154-156 store data & 0x3f
+ym2203	ym2203:register:0xA4..0xA7	5	ok	cpp:149-150
+ym2203	ym2203:register:0xA4..0xA7	agrees mame 2	ok	cpp:156 stores the low 6 bits (block + F-number high) from a write to 0xA4..0xA6
+ym2203	ym2203:register:0xA8..0xAB	1	ok	line 226
+ym2203	ym2203:register:0xA8..0xAB	2	ok	lines 278-280, 306
+ym2203	ym2203:register:0xA8..0xAB	3	ok	lines 336-337
+ym2203	ym2203:register:0xA8..0xAB	4	vs	sentence is right (ymfm_opn.h:199, cpp:285-295) but it states no difference from row 1: the doc gives the F-numbers of three channels/slots in special mode and MAME gives three operators of channel 2 the three frequencies; reads as an agrees/place, not a differs
+ym2203	ym2203:register:0xA8..0xAB	5	over	"below" (the 0xAC bits are the high ones) needs word()'s MSB-first definition, not quoted (true around: ymfm_opn.h:241-245)
+ym2203	ym2203:register:0xA8..0xAB	6	ok	cpp:152 latchindex 0xb8|bit3 = 0xb9 for A8..AA, 158-164 store then copy to index|4
+ym2203	ym2203:register:0xA8..0xAB	7	ok	cpp:149-150
+ym2203	ym2203:register:0xA8..0xAB	agrees mame 3	ok	823 -> ipp:1417 -> cpp:161 store
+ym2203	ym2203:register:0xAC..0xAF	1	ok	lines 281-283
+ym2203	ym2203:register:0xAC..0xAF	2	ok	lines 307-308
+ym2203	ym2203:register:0xAC..0xAF	3	over	"below" (the 0xAC bits are the high ones) needs word()'s MSB-first definition, not quoted (true around: ymfm_opn.h:241-245)
+ym2203	ym2203:register:0xAC..0xAF	4	ok	cpp:152 bit 3 = 1 gives 0xb9, not 0xb8 of A4..A6; 154-156 store data & 0x3f
+ym2203	ym2203:register:0xAC..0xAF	5	ok	cpp:149-150
+ym2203	ym2203:register:0xAC..0xAF	agrees mame 2	ok	cpp:156 stores the low 6 bits for a write to 0xAC..0xAE
+ym2203	ym2203:register:0xB0..0xB3	1	ok	lines 227-228
+ym2203	ym2203:register:0xB0..0xB3	2	ok	lines 284-286, 309
+ym2203	ym2203:register:0xB0..0xB3	3	ok	line 338
+ym2203	ym2203:register:0xB0..0xB3	4	ok	ymfm_opn.h:210 byte(0xb0,3,3) bits 5..3; 211 byte(0xb0,0,3) bits 2..0
+ym2203	ym2203:register:0xB0..0xB3	5	over	quoted lines 145-146 (if (!IsOpnA) return chnum) show neither 0xB0 nor that the value is the channel offset; the base 0xB0 is on 210-211, not quoted here (true around: ymfm_opn.h:141-146 and 210-211)
+ym2203	ym2203:register:0xB0..0xB3	agrees mame 3	ok	823 -> ipp:1417 -> cpp:173 store

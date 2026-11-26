@@ -1,0 +1,151 @@
+m68000-vectors	m68000:vector:0	1	ok	line 3788 gives vector 0, address 000, SP, Reset: Initial SSP
+m68000-vectors	m68000:vector:0	2	ok	line 3789 gives vector 1, address 004, SP, Reset: Initial PC
+m68000-vectors	m68000:vector:0	3	ok	lines 3824-3825 say the same
+m68000-vectors	m68000:vector:0	4	ok	line 3982 says the same
+m68000-vectors	m68000:vector:0	5	ok	lines 3982,3987 say priority mask set at level 7
+m68000-vectors	m68000:vector:0	6	ok	line 3988
+m68000-vectors	m68000:vector:0	7	ok	lines 3991-3992
+m68000-vectors	m68000:vector:0	8	ok	lines 3992-3993
+m68000-vectors	m68000:vector:0	9	ok	lines 3993-3994
+m68000-vectors	m68000:vector:0	10	ok	lines 3994-3995 advice, is row
+m68000-vectors	m68000:vector:0	102	over	lines show set_16h(m_da[16], m_dbin) at 33 and 54, not that m_da[16] is the SSP (true around: m68000.h:172 "u32 m_da[17]; // 8 data, 7 address, usp, ssp in that order"; and m68000-sdf.cpp 51-54 shows dbin is the first word read at 36)
+m68000-vectors	m68000:vector:0	101	ok	m68000.cpp 401 device_reset sets S_RESET (read around), m68000.h 78 S_RESET = 0, gen.py 2358 reset entry with third field 0 (vector numbers 2,3,9 in sibling entries)
+m68000-vectors	m68000:vector:0	agrees mame 3	ok	four read_interruptible of SSW_PROGRAM at 36,57,81,104 plus supervisor set at 24
+m68000-vectors	m68000:vector:0	agrees mame 4	ok	line 24 sets SR_S and clears SR_T
+m68000-vectors	m68000:vector:0	agrees mame 5	ok	line 27 sets 0x0700
+m68000-vectors	m68000:vector:0	agrees mame 6	ok	20 hook 0x00, 21 ftu=0, 29 au=ext32(ftu)
+m68000-vectors	m68000:vector:0	agrees mame 7	ok	29-36 read first word, 53-57 read second, 54 and 78 store high and low into m_da[16]
+m68000-vectors	m68000:vector:0	agrees mame 8	agrees-no	the cited lines only build the address in m_aob/m_at (74,100-104,121) and read at it; the store of the program counter is m68000-sdf.cpp 145 "m_pc = m_au" (not cited)
+m68000-vectors	m68000:vector:0	agrees mame 9	ok	121-124 prefetch at the vector's address, 169 dispatches the decoded instruction
+m68000-vectors	m68000:vector:2	1	ok	line 3790
+m68000-vectors	m68000:vector:2	2	ok	lines 4177-4178
+m68000-vectors	m68000:vector:2	3	ok	line 4178
+m68000-vectors	m68000:vector:2	4	ok	lines 4181 (and 4180 before it says supervisor stack, the quote starts at "supervisor stack.")
+m68000-vectors	m68000:vector:2	5	ok	lines 4186-4187
+m68000-vectors	m68000:vector:2	6	ok	lines 4187-4188
+m68000-vectors	m68000:vector:2	7	ok	lines 4188-4190
+m68000-vectors	m68000:vector:2	8	ok	lines 4197-4198
+m68000-vectors	m68000:vector:2	101	ok	gen.py 2359 bus_error is the second entry with 2; sdf 312 hook 0x02, 314 ftu 0x0008
+m68000-vectors	m68000:vector:2	agrees mame 2	ok	180 ftu=sr, 184 S set and T cleared
+m68000-vectors	m68000:vector:2	agrees mame 3	ok	312 hook 0x02, 314 ftu 0x0008
+m68000-vectors	m68000:vector:2	agrees mame 4	ok	PC low written at 201, SR at 224, PC high at 246 via the alu_and/dbout pipeline (read around 189-246)
+m68000-vectors	m68000:vector:2	agrees mame 5	ok	219 ftu=ird, 244 alu_and(ftu), 272 write
+m68000-vectors	m68000:vector:2	agrees mame 6	ok	179 at=aob, 270 alu_and(at) written at 294, 317 pc high (pc=at at 266) written at 342
+m68000-vectors	m68000:vector:2	agrees mame 7	ok	178 ssw, 267 ftu merges ssw, 292/319 written; h 108-113 flags
+m68000-vectors	m68000:vector:2	agrees mame 8	ok	337 at=ext32(ftu), reads 362 and 383, 400/403 fetch at the vector's address, 424 pc=au
+m68000-vectors	m68000:vector:3	1	ok	line 3791
+m68000-vectors	m68000:vector:3	2	ok	lines 4302-4303
+m68000-vectors	m68000:vector:3	3	ok	lines 4302-4303
+m68000-vectors	m68000:vector:3	4	ok	lines 4306-4307
+m68000-vectors	m68000:vector:3	5	over	lines 4305-4306 say only "the information to be stacked" is the same as for a bus error; they do not name the program counter or the status register (true around: MC68000UM.raw.txt:4181)
+m68000-vectors	m68000:vector:3	6	over	lines 4305-4306 do not name the instruction register (true around: MC68000UM.raw.txt:4186-4187)
+m68000-vectors	m68000:vector:3	7	over	lines 4305-4306 do not name the address being accessed (true around: MC68000UM.raw.txt:4187-4188)
+m68000-vectors	m68000:vector:3	8	over	lines 4305-4306 do not name the access information word (true around: MC68000UM.raw.txt:4188-4190)
+m68000-vectors	m68000:vector:3	101	ok	gen.py 2360 address_error third entry with 3; sdf 591 hook 0x03, 593 ftu 0x000c
+m68000-vectors	m68000:vector:3	agrees mame 2	ok	tst_w_ais (89198) and tst_l_ais (89860) read via m_program then odd aob goes to S_ADDRESS_ERROR
+m68000-vectors	m68000:vector:3	agrees mame 3	ok	state_illegal_df fetch of the handler word via m_opcodes at 1276, odd check 1286-1290
+m68000-vectors	m68000:vector:3	agrees mame 4	ok	591, 593
+m68000-vectors	m68000:vector:3	agrees mame 5	ok	same pipeline as bus error: 468-469, 478/480, 501/503, 525
+m68000-vectors	m68000:vector:3	agrees mame 6	ok	498, 523, 551
+m68000-vectors	m68000:vector:3	agrees mame 7	ok	458, 545, 549, 573, 596, 621
+m68000-vectors	m68000:vector:3	agrees mame 8	ok	457, 546, 571, 598, h 108-113
+m68000-vectors	m68000:vector:4	1	ok	line 3792
+m68000-vectors	m68000:vector:4	2	ok	lines 4078-4080
+m68000-vectors	m68000:vector:4	3	ok	lines 4081-4085
+m68000-vectors	m68000:vector:4	4	ok	lines 4108-4109
+m68000-vectors	m68000:vector:4	5	ok	lines 4109-4110
+m68000-vectors	m68000:vector:4	101	ok	gen.py 2364 seventh entry, vector 4; 1185/1187; m68000.cpp 479 resize with S_ILLEGAL
+m68000-vectors	m68000:vector:4	agrees mame 2	ok	479 default S_ILLEGAL, dispatch through m_decode_table[m_ird] at 94773
+m68000-vectors	m68000:vector:4	agrees mame 3	ok	.lst 734 4afc illegal, gen.py 2474-2475 skips it in the packed table so it keeps the 479 default
+m68000-vectors	m68000:vector:4	agrees mame 4	ok	1155-1156 sp-2, writes 1167/1192/1215 of PC low, SR, PC high
+m68000-vectors	m68000:vector:4	agrees mame 5	ok	1185/1187, 1210 at=ext32(ftu), reads 1235 and 1256
+m68000-vectors	m68000:vector:5	1	ok	line 3793
+m68000-vectors	m68000:vector:5	2	ok	lines 4075-4076 name DIVS or DIVU
+m68000-vectors	m68000:vector:5	3	ok	lines 4075-4076
+m68000-vectors	m68000:vector:5	101	over	lines show only hook 0x05 and ftu=0x0014 (127086/127088, 134425/134427); that these are the word DIVU and DIVS handlers with a register source is not in them (true around: m68000-sdf.cpp:127011 divu_w_ds_dd_df, 134342 divs_w_ds_dd_df)
+m68000-vectors	m68000:vector:5	agrees mame 2	ok	127021-127025 divisor low word Z test, 127030 goto dvur2 which falls into trap4 (read around 127047-127088)
+m68000-vectors	m68000:vector:5	agrees mame 3	ok	134352-134356 divisor Z test, 134365-134366 goto dvur2, then 134425/134427
+m68000-vectors	m68000:vector:6	1	ok	line 3794
+m68000-vectors	m68000:vector:6	101	over	lines 71692/71694 show only hook 0x06 and ftu=0x0018; that this is the CHK word handler with a data register source is not in them (true around: m68000-sdf.cpp:71631 chk_w_ds_dd_df)
+m68000-vectors	m68000:vector:7	1	ok	line 3795
+m68000-vectors	m68000:vector:7	2	ok	line 1185
+m68000-vectors	m68000:vector:7	3	ok	lines 4069-4070
+m68000-vectors	m68000:vector:7	101	over	lines 94827/94829 show only hook 0x07 and ftu=0x001c; that this is the TRAPV handler is not in them (true around: m68000-sdf.cpp:94736 trapv_df)
+m68000-vectors	m68000:vector:7	agrees mame 2	ok	94741 V test, 94744-94745 goto trpv3 which leads to the trap sequence, 94827/94829
+m68000-vectors	m68000:vector:7	agrees mame 3	ok	same lines as row 2; V test then trap vector 7
+m68000-vectors	m68000:vector:8	1	ok	line 3796
+m68000-vectors	m68000:vector:8	2	ok	lines 4116-4117 and 4119-4120 name AND, EOR, OR immediate to SR
+m68000-vectors	m68000:vector:8	3	ok	lines 4116-4117 and 4119-4123 name MOVE USP, RESET, RTE, STOP
+m68000-vectors	m68000:vector:8	4	ok	line 4121 reads "MOVE to SR (68010 only) RESET"
+m68000-vectors	m68000:vector:8	5	ok	line 4128
+m68000-vectors	m68000:vector:8	6	ok	line 4129
+m68000-vectors	m68000:vector:8	7	ok	lines 4129-4130
+m68000-vectors	m68000:vector:8	8	ok	lines 4133-4134
+m68000-vectors	m68000:vector:8	102	over	lines 84021-84024 show only the supervisor test and the S_PRIVILEDGE store; that the handler is MOVE to SR with a data register source is not in them (true around: m68000-sdf.cpp:84018 move_ds_sr_df)
+m68000-vectors	m68000:vector:8	101	ok	gen.py 2365 priviledge is the eighth entry with 8; sdf 1369 hook 0x08, 1371 ftu 0x0020
+m68000-vectors	m68000:vector:8	agrees mame 2	ok	ori/andi/eori_i16u_sr test SR_S and set S_PRIVILEDGE (3900-3903, 11329-11332, 25571-25574)
+m68000-vectors	m68000:vector:8	agrees mame 3	ok	move_as_usp, move_usp_as, reset, stop, rte each test SR_S and set S_PRIVILEDGE
+m68000-vectors	m68000:vector:8	agrees mame 5	ok	1330 ftu=sr, 1334 S set T cleared
+m68000-vectors	m68000:vector:8	agrees mame 6	ok	1369, 1371
+m68000-vectors	m68000:vector:8	agrees mame 7	ok	1339-1351 PC low and SR, 1374-1399 PC high written via the alu_and/dbout pipeline
+m68000-vectors	m68000:vector:8	agrees mame 8	ok	1394 at=ext32(ftu), reads 1419 and 1440, fetch at 1457/1460, 1481 pc=au
+m68000-vectors	m68000:vector:9	1	ok	line 3797
+m68000-vectors	m68000:vector:9	2	ok	lines 4142-4143
+m68000-vectors	m68000:vector:9	3	ok	lines 4160-4161
+m68000-vectors	m68000:vector:9	4	ok	lines 4162-4163
+m68000-vectors	m68000:vector:9	5	ok	lines 4163-4164
+m68000-vectors	m68000:vector:9	6	ok	lines 4166-4167
+m68000-vectors	m68000:vector:9	101	ok	gen.py 2363 trace is the sixth entry with 9; sdf 1001 hook 0x09, 1003 ftu 0x0024
+m68000-vectors	m68000:vector:9	agrees mame 2	ok	94773-94775 after the dispatch, SR_T sets m_next_state=S_TRACE which the next dispatch takes
+m68000-vectors	m68000:vector:9	agrees mame 3	ok	962 ftu=sr, 966 S set T cleared
+m68000-vectors	m68000:vector:9	agrees mame 4	ok	1001, 1003
+m68000-vectors	m68000:vector:9	agrees mame 5	ok	971-972, 981-983, 1006-1031 PC low, SR, PC high
+m68000-vectors	m68000:vector:9	agrees mame 6	ok	1026 at=ext32(ftu), reads 1051/1072, fetch 1089/1092, 1113 pc=au
+m68000-vectors	m68000:vector:10	1	ok	line 3798
+m68000-vectors	m68000:vector:10	2	ok	lines 4101-4102
+m68000-vectors	m68000:vector:10	101	ok	gen.py 2366 linea is the ninth entry with 10; sdf 1553 hook 0x0a, 1555 ftu 0x0028
+m68000-vectors	m68000:vector:10	agrees mame 2	ok	gen.py 2478-2479 emit the 0xa000 and 0xf000 entries to S_LINEA and S_LINEF, states 2366-2367 give vectors 10 and 11
+m68000-vectors	m68000:vector:11	1	ok	line 3799
+m68000-vectors	m68000:vector:11	2	ok	lines 4103-4105, is row
+m68000-vectors	m68000:vector:11	101	ok	gen.py 2367 linef is the tenth entry with 11; sdf 1737 hook 0x0b, 1739 ftu 0x002c
+m68000-vectors	m68000:vector:11	102	over	the line only shows the generator printing one table entry value 0xf000 mask 0xf000; that it sends every opcode with top four bits 1111 needs the mask expansion (true around: m68000.cpp:481-494 and m68000.lst:1528, no other 0xFxxx instruction)
+m68000-vectors	m68000:vector:25	1	ok	line 3807
+m68000-vectors	m68000:vector:25	2	ok	lines 4023-4024
+m68000-vectors	m68000:vector:25	101	over	lines show map(mask + 0x3 ...) returning autovector(1) and autovector() = 0x18 + level; "default" and "acknowledge address" are not in them (true around: m68000.cpp:205-211 default_autovectors_map with its has_configured_map test)
+m68000-vectors	m68000:vector:25	agrees mame 2	ok	autovector(level) returns 0x18 + level (h 52), the map at 211-217 returns it per level
+m68000-vectors	m68000:vector:26	1	ok	line 3808
+m68000-vectors	m68000:vector:26	101	over	line 212 maps mask + 0x5 to autovector(2) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:27	1	ok	line 3809
+m68000-vectors	m68000:vector:27	101	over	line 213 maps mask + 0x7 to autovector(3) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:28	1	ok	line 3810
+m68000-vectors	m68000:vector:28	101	over	line 214 maps mask + 0x9 to autovector(4) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:29	1	ok	line 3811
+m68000-vectors	m68000:vector:29	101	over	line 215 maps mask + 0xb to autovector(5) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:30	1	ok	line 3812
+m68000-vectors	m68000:vector:30	101	over	line 216 maps mask + 0xd to autovector(6) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:31	1	ok	line 3813
+m68000-vectors	m68000:vector:31	101	over	line 217 maps mask + 0xf to autovector(7) but "default" and "acknowledge address" are not in the lines (true around: m68000.cpp:205-211 default_autovectors_map)
+m68000-vectors	m68000:vector:32	1	ok	line 3814
+m68000-vectors	m68000:vector:32	2	ok	line 3828
+m68000-vectors	m68000:vector:32	3	ok	lines 4059-4060
+m68000-vectors	m68000:vector:32	4	ok	lines 4060-4062
+m68000-vectors	m68000:vector:32	5	ok	lines 4062-4064
+m68000-vectors	m68000:vector:32	6	ok	line 4066
+m68000-vectors	m68000:vector:32	7	ok	lines 4067-4068
+m68000-vectors	m68000:vector:32	101	over	lines show the .lst entry "4e40 fff0 trap imm4" and ftu = 0x80 | ((ird & 0xf) << 2); the handler name trap_imm4 is not in them (true around: m68000-sdf.cpp:93922 trap_imm4_df)
+m68000-vectors	m68000:vector:32	agrees mame 2	ok	93961 hook and 93963 ftu give vector (0x80|(n<<2))>>2 = 32+n with n the low nibble of ird
+m68000-vectors	m68000:vector:32	agrees mame 3	ok	93925 ftu=sr, 93929 S set T cleared
+m68000-vectors	m68000:vector:32	agrees mame 4	ok	93961, 93963 take the low four bits of the instruction word
+m68000-vectors	m68000:vector:32	agrees mame 5	ok	93932-93943 PC low and SR, 93966-93991 PC high
+m68000-vectors	m68000:vector:32	agrees mame 6	ok	93986 at=ext32(ftu), reads 94011/94032, fetch 94049/94052, 94073 pc=au
+m68000-vectors	m68000:vector:32	agrees mame 7	ok	lst 751 trap entry, 93925 and 93961 unconditional in the handler
+m68000-vectors	m68000:vector:33	101	over	lines show pattern 4e40/fff0 and ftu = 0x80 | ((ird & 0xf) << 2); that TRAP #1 has the low nibble 1 (so 0x84) and that the handler is trap_imm4 are not in them (true around: m68000gen.py imm4 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:33	102	over	line 751 shows the pattern and mask, so 0x4E41 fits it, but that the decode table sends it to the trap_imm4 handler is not in the line (true around: m68000.cpp:481-494 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:34	101	over	lines show pattern 4e40/fff0 and ftu = 0x80 | ((ird & 0xf) << 2); that TRAP #2 has the low nibble 2 (so 0x88) and that the handler is trap_imm4 are not in them (true around: m68000gen.py imm4 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:34	102	over	line 751 shows the pattern and mask, so 0x4E42 fits it, but that the decode table sends it to the trap_imm4 handler is not in the line (true around: m68000.cpp:481-494 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:35	101	over	lines show pattern 4e40/fff0 and ftu = 0x80 | ((ird & 0xf) << 2); that TRAP #3 has the low nibble 3 (so 0x8c) and that the handler is trap_imm4 are not in them (true around: m68000gen.py imm4 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:35	102	over	line 751 shows the pattern and mask, so 0x4E43 fits it, but that the decode table sends it to the trap_imm4 handler is not in the line (true around: m68000.cpp:481-494 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:36	101	over	lines show pattern 4e40/fff0 and ftu = 0x80 | ((ird & 0xf) << 2); that TRAP #4 has the low nibble 4 (so 0x90) and that the handler is trap_imm4 are not in them (true around: m68000gen.py imm4 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:36	102	over	line 751 shows the pattern and mask, so 0x4E44 fits it, but that the decode table sends it to the trap_imm4 handler is not in the line (true around: m68000.cpp:481-494 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:37	101	over	lines show pattern 4e40/fff0 and ftu = 0x80 | ((ird & 0xf) << 2); that TRAP #5 has the low nibble 5 (so 0x94) and that the handler is trap_imm4 are not in them (true around: m68000gen.py imm4 and m68000-sdf.cpp:93922)
+m68000-vectors	m68000:vector:37	102	over	line 751 shows the pattern and mask, so 0x4E45 fits it, but that the decode table sends it to the trap_imm4 handler is not in the line (true around: m68000.cpp:481-494 and m68000-sdf.cpp:93922)
