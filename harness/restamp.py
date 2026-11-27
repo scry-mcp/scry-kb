@@ -11,8 +11,8 @@ move leaves three outcomes for a cited span, and the report names each:
 - `changed`: the text at the cited place is no longer what the row cites. The row reopens and a
   person reads it again.
 
-The old pin is read at its own tree (MAME's files of the tag, or the checkout's `git show`), the
-new ref at `--tree`. It writes nothing but its report directory.
+The old pin is read at its own tree (MAME's materialised tree, named for the tag it holds, or the
+checkout's `git show`), the new ref at `--tree`. It writes nothing but its report directory.
 """
 from __future__ import annotations
 
@@ -288,7 +288,19 @@ def render(got: argparse.Namespace, findings: list[Finding], faults: list[str],
     return "\n".join(out).rstrip() + "\n"
 
 
+def tag_of_tree(tree: Path, pin: str) -> str:
+    """The tag a materialised MAME tree holds, checked against `pin`: the tree is extracted as
+    `mame-<tag>`, so the pin a report prints is the one the old side was actually read at."""
+    tag = tree.name.removeprefix("mame-")
+    if tag == tree.name or pin != tag:
+        raise Invalid(f"--pin {pin!r} is not the tag of the old tree {tree} "
+                      f"({tag!r}): MAME's tree holds one tag, and restamp reads that")
+    return tag
+
+
 def run(got: argparse.Namespace) -> int:
+    if got.emulator == "mame":
+        got.pin = tag_of_tree(Path(kb_paths.MAME_SRC), got.pin)
     old_tree = Path(kb_paths.MAME_SRC) if got.emulator == "mame" else got.tree
     old = Reader(got.emulator, old_tree, got.pin)
     new = Reader(got.emulator, got.tree, got.new_ref)
@@ -305,7 +317,12 @@ def run(got: argparse.Namespace) -> int:
     faults: list[str] = []
     files = 0
     for file in sorted(by_file):
-        held, other = old.lines(file), new.lines(file)
+        try:
+            held, other = old.lines(file), new.lines(file)
+        except Invalid as bad:
+            faults += [f"{cited.dictionary} {cited.entry} row {cited.row} `{cited.ref}`: "
+                       f"unreadable, so not classified: {bad}" for cited in by_file[file]]
+            continue
         files += 1
         for cited in by_file[file]:
             finding, outcome, fault = classify(held, other, cited)
@@ -315,6 +332,9 @@ def run(got: argparse.Namespace) -> int:
             counts[outcome] = counts.get(outcome, 0) + 1
             if finding is not None:
                 findings.append(finding)
+    if not files:
+        raise Invalid(f"no cited file could be read at either ref: nothing was examined "
+                      f"({len(faults)} unreadable)")
     report_dir = Path(got.report_dir)
     report_dir.mkdir(parents=True, exist_ok=True)
     target = report_dir / f"{got.emulator}-{got.pin[:7]}-to-{got.new_ref[:7]}.md"

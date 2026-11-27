@@ -56,8 +56,10 @@ def env_of(tmp_path: Path) -> dict[str, str]:
 
 
 def run(tmp_path: Path, quotes: list[tuple[str, str]], old: str, new: str,
-        scheme: str = "mame", sub: str = "") -> subprocess.CompletedProcess[str]:
-    """A mame move: the old tree under KB_SOURCES, the new one passed to `--tree`."""
+        scheme: str = "mame", sub: str = "", pin: str = "mame0289"
+        ) -> subprocess.CompletedProcess[str]:
+    """A mame move: the old tree under KB_SOURCES, the new one passed to `--tree`. The pin is
+    the tag the materialised tree is named for."""
     old_root = tmp_path / "sources" / "sources" / "mame-mame0289"
     old_root.mkdir(parents=True, exist_ok=True)
     (old_root / "src").mkdir(parents=True, exist_ok=True)
@@ -71,7 +73,7 @@ def run(tmp_path: Path, quotes: list[tuple[str, str]], old: str, new: str,
         _DIGESTS[(ref, lines)] = stamp(old.splitlines()[first - 1:last])
     make_dictionary(tmp_path / "trees" / "scry-core-knowledge", quotes, scheme, sub)
     return subprocess.run(
-        [sys.executable, str(SCRIPT), scheme, "--pin", "pin0", "--new-ref", "pin1",
+        [sys.executable, str(SCRIPT), scheme, "--pin", pin, "--new-ref", "pin1",
          "--tree", str(new_tree), "--report-dir", str(tmp_path / "report")],
         capture_output=True, text=True, env=env_of(tmp_path), timeout=120)
 
@@ -133,6 +135,46 @@ def test_nothing_examined_is_invalid(tmp_path: Path) -> None:
     done = run(tmp_path, [("mame:src/x.cpp inner", "4-6")], OLD, OLD, scheme="dosbox-x")
     assert done.returncode == 3, done.stdout + done.stderr
     assert "INVALID" in done.stderr
+
+
+def test_the_pin_reported_is_the_tag_the_old_tree_holds(tmp_path: Path) -> None:
+    done = run(tmp_path, [("mame:src/x.cpp inner", "4-6")], OLD, OLD)
+    assert done.returncode == 0, done.stdout + done.stderr
+    assert "- pin: `mame0289`" in report_text(tmp_path)
+
+
+def test_mame_refuses_a_pin_the_old_tree_does_not_hold(tmp_path: Path) -> None:
+    """The MAME tree is one tag, named for it: a `--pin` naming another is not read, so it is
+    refused rather than printed."""
+    done = run(tmp_path, [("mame:src/x.cpp inner", "4-6")], OLD, OLD, pin="pin0")
+    assert done.returncode == 3, done.stdout + done.stderr
+    assert "INVALID" in done.stderr and "pin0" in done.stderr
+    assert not sorted((tmp_path / "report").glob("*.md"))
+
+
+def test_a_citation_missing_at_the_new_ref_keeps_the_rest_of_the_report(tmp_path: Path) -> None:
+    """One unreadable citation is named and the others are still classified."""
+    old_root = tmp_path / "sources" / "sources" / "mame-mame0289"
+    (old_root / "src").mkdir(parents=True)
+    (old_root / "src" / "x.cpp").write_text(OLD, encoding="utf-8")
+    (old_root / "src" / "y.cpp").write_text(OLD, encoding="utf-8")
+    new = OLD.replace("int outer(void) {", "int outer(void) {\n  int added;", 1)
+    new_tree = tmp_path / "newmame"
+    (new_tree / "src").mkdir(parents=True)
+    (new_tree / "src" / "y.cpp").write_text(new, encoding="utf-8")
+    quotes = [("mame:src/x.cpp inner", "4-6"), ("mame:src/y.cpp inner", "4-6")]
+    _DIGESTS.clear()
+    for ref, lines in quotes:
+        _DIGESTS[(ref, lines)] = stamp(OLD.splitlines()[3:6])
+    make_dictionary(tmp_path / "trees" / "scry-core-knowledge", quotes, "mame")
+    done = subprocess.run(
+        [sys.executable, str(SCRIPT), "mame", "--pin", "mame0289", "--new-ref", "pin1",
+         "--tree", str(new_tree), "--report-dir", str(tmp_path / "report")],
+        capture_output=True, text=True, env=env_of(tmp_path), timeout=120)
+    assert done.returncode == 1, done.stdout + done.stderr
+    held = report_text(tmp_path)
+    assert "src/x.cpp" in held and "unreadable" in held
+    assert "moved `mame:src/y.cpp inner` lines `4-6` -> `5-7`" in held
 
 
 def test_dosbox_x_reads_both_refs_from_the_checkout(tmp_path: Path) -> None:

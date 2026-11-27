@@ -146,7 +146,7 @@ doc = {"format": "scry-knowledge/2", "dictionary": "r", "title": "t", "kind": "c
 pathlib.Path(sys.argv[2]).write_text(json.dumps(doc))
 PY
 RSREPORT=$T/restamp
-out=$(python3 $H/restamp.py mame --pin pin0 --new-ref pin1 --tree $T/newmame \
+out=$(python3 $H/restamp.py mame --pin mame0289 --new-ref pin1 --tree $T/newmame \
   --report-dir $RSREPORT 2>&1); check_case restamp/run $? 0 "1 moved" "$out"
 print -r -- "$(cat $RSREPORT/*.md 2>/dev/null)" \
   | command grep -q 'moved `mame:src/x.cpp inner` lines `4-6` -> `5-7`' \
