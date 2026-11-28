@@ -9,12 +9,13 @@ live.
 The private home of the method that produced the SCRY knowledge base: the harness, the mandates
 that ran the lanes, the reports of how each slice was judged, and the material every row cites.
 The base ships inside the SCRY MCP servers; this repository is how it was written and how it is
-kept honest. It is private, publishes nothing, and makes no release.
+kept honest. It is public: it publishes nothing of its own and makes no release.
 
 ## Checking a change
 
 ```sh
 python3 fetch.py --verify
+python3 harness/inventory.py
 zsh harness/smoke/run.sh
 # the restamp's cases build fixtures with the shared package, so they run from its worktree
 (cd ../scry-core-knowledge && PYTHONPATH=src uv run --no-sync python -m pytest \
@@ -24,6 +25,10 @@ zsh harness/smoke/run.sh
 `fetch.py --verify` hashes every file in `manifest.tsv` and `sources.tsv`; it is the check that
 matters here, because a changed byte invalidates the citations resting on it. If you add a
 document or change a stored file, update the manifest in the same commit.
+
+`harness/inventory.py` compares `INVENTORY.md` with what the three trees and the manifest would
+produce and exits non-zero when they differ; regenerate it with `--write` in the same commit
+that moves a dictionary. The smoke run holds that comparison as a case.
 
 ## How work is done here
 
@@ -35,8 +40,8 @@ document or change a stored file, update the manifest in the same commit.
 
 ## Rules
 
-Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened. The
-repository does not keep that folder yet; the method's own rules are below.
+Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened:
+`knowledge-harness.md` for the harness. The method's own rules are below.
 
 ## The knowledge-base method
 
@@ -58,3 +63,23 @@ immutable: a server's row quotes a capture's lines, so a capture is never regene
   pin-move skill.
 - Material: `documents/` and `sources/` here are the archive; `fetch.py --verify` checks every
   hash, and `fetch.py --materialise DIR` rebuilds the MAME tree the rows tool reads.
+- Inventory: `INVENTORY.md` is generated from the three trees and `manifest.tsv`; move it with
+  `harness/inventory.py --write` and let `harness/smoke/run.sh` hold the comparison.
+
+## The lane protocol
+
+A lane is a queue of slices in `slices.tsv`; `lane.sh` runs one after another. In a slice the
+writer fills the dictionary's entries from the captures, `slice_complete.py` refuses it while a
+listed key is unwritten, a reader that did not write it checks each row against its source, a
+corrector fixes what the reader finds, and `slice_complete.py` runs again. `carry.py` moves an
+unfinished slice's keys to the next one; `seal.py` seals written entries with a reader other than
+the writer; `consolidate.py` copies the lanes' dictionaries into the trees and `sync_lanes.py`
+copies a tree's settled dictionaries back. The mandates the writer, reader and corrector run
+under are in `harness/mandates/`.
+
+## The pin move
+
+When DOSBox-X or MAME moves, the lines a row cites move with it. `.claude/skills/kb-update/`
+holds the procedure: `harness/restamp.py` reports which quotes are unchanged, moved or changed,
+and the skill turns that report into a plan for the owner. Its last step regenerates the
+inventory and runs its check.

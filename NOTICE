@@ -1,0 +1,46 @@
+# Notices
+
+This repository archives the material the SCRY knowledge base was written from. Each part stays
+under the terms its origin sets, and this file says what those terms are.
+
+## Ralf Brown's Interrupt List
+
+`sources/rbil61/` is Release 61 of Ralf Brown's Interrupt List, distributed on 16 July 2000 and
+kept unmodified.
+
+    Copyright (c) 1989-1999,2000 Ralf Brown
+
+The list's file list asks that its files be redistributed unmodified as a group; the directory is
+kept as released. Copyrights and trademarks of the material it describes belong to whoever they
+may belong to, and it carries no guarantees of any kind.
+
+## MAME
+
+`sources/mame0289.tar.gz` is the MAME 0.289 source release, unmodified.
+
+    MAME
+    Copyright (c) 1997-2026 MAMEdev and contributors
+
+MAME is a registered trademark of Gregory Ember; other trademarks are the property of their
+respective owners. MAME as a whole is available under the GNU General Public License version 2.
+Individual source files may carry less restrictive licenses, as noted in their own header
+comments, and the full texts are in the release's `docs/legal/`. The tarball is the complete
+corresponding source of that release, so the GPL's source requirement is met by keeping it here
+rather than by a link.
+
+## The documents
+
+`documents/` holds the captures and the PDF or HTML pages they were captured from: manufacturer
+datasheets, technical references, programmer's guides and specifications that the knowledge base
+quotes. They are kept to index and cite them and so the evidence stays with the rows that rest on
+it. Each remains the property of its publisher, and this archive makes no licence claim over any
+of them.
+
+`manifest.tsv` records each document's origin URL, the original file's SHA-256, the stored file's
+SHA-256, the capture's SHA-256 and the tool that made it. Where a scan was recompressed to fit the
+repository, the original and stored hashes differ and both are kept. The captures are never
+regenerated: a row's quote is a digest of the capture's lines.
+
+## The harness and the reports
+
+`harness/` and `reports/` are this project's own work and are published with the repository.
