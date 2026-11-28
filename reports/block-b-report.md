@@ -35,8 +35,8 @@ pytest 4,735 passed, 2 skipped; coverage 97.94 against the floor 97.4.
   were fixed too.
 - The five lanes together spent the balance from 55.83 to 47.08: **8.75 USD** for the 12
   slices, about 0.03 USD an entry. The `total_cost_usd` a stream reports is Anthropic-priced
-  fiction for a DeepSeek run; the wrapper's balance line is the bill.
-- **Claude Local** (`qwen3.8:27b`) extracted the sources verbatim for the pilot and for the
+  fiction for a DeepSeek run; the run's own balance line is the bill.
+- **The local model** (`qwen3.8:27b`) extracted the sources verbatim for the pilot and for the
   whole of `dx-int21-05`: accurate (a block checked line by line against the source, 20 of 20)
   and free. But for DOS calls it made the writer **more** expensive: 3.23 USD for slice 05 with
   the 3,054-line `candidates.md`, against 0.58 and 0.40 for slices 06 and 07 without it. The

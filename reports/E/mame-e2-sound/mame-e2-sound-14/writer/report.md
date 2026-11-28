@@ -1,3 +1,3 @@
 Una cosa fuera de mi slice, que el gancho de cierre ha detectado: sigue vivo un DOSBox-X huérfano, el del demo `bricks` (pid 63746, arrancado hace hora y media con depurador y límite de 30 minutos), que no es mío y no tiene relación con este trabajo. No lo he tocado: puede ser de otra sesión viva.
 
-Para que deje de aparecer en cada cierre hay dos salidas: terminarlo (`kill 63746`) si ya no lo usa nadie, o aceptarlo como proceso conocido con `python3 ~/.claude/hooks/process-check.py --accept 63746`. Dime cuál y lo hago.
+Para que deje de aparecer en cada cierre hay dos salidas: terminarlo (`kill 63746`) si ya no lo usa nadie, o aceptarlo como proceso conocido. Dime cuál y lo hago.

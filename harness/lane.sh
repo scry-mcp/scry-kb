@@ -14,7 +14,7 @@ try:
         except Exception: continue
         if o.get("type")=="result": r=o
 except OSError: pass
-# The stream's total_cost_usd prices an unknown model at Anthropic's rates; the wrapper's
+# The stream's total_cost_usd prices an unknown model at Anthropic's rates; the run's own
 # balance line is what the DeepSeek account was billed.
 spend=""
 try:
@@ -28,7 +28,7 @@ PYEND
 }
 step() { # role model effort cap slice-dir prompt; the run's model is DeepSeek flash at low, no cap
   local d=$5/$1; mkdir -p $d; local s=$(slot)
-  (cd $d && ~/.claude/bin/claude-deepseek --print --effort low --permission-mode auto --output-format stream-json --verbose "$6" > $d/stream.jsonl 2> $d/stderr.log)
+  (cd $d && claude --print --effort low --permission-mode auto --output-format stream-json --verbose "$6" > $d/stream.jsonl 2> $d/stderr.log)
   rmdir $STATE/slots/$s
   printf '%s\t%s\t%s\t%s\n' "$(date +%Y-%m-%dT%H:%M:%S)" "${5:t}" "$1" "$(cost $d/stream.jsonl)" >> $STATE/status.tsv
 }

@@ -1,6 +1,6 @@
 The task's output stands as reported above. One thing outside it, left to you:
 
-An orphan process from another session is still running: pid 75727, parented to launchd, up about seven minutes, a `claude-deepseek --print` run dressed as "# P4, Mines: five moments, live, and a clip a person under". It is not mine and I did not touch it. Kill it, or keep it and record it with `python3 ~/.claude/hooks/process-check.py --accept 75727` so the stop hook stops reporting it. This slice's mandate forbids asking through the question interface, so the choice is stated here.
+An orphan process from another session is still running: pid 75727, parented to launchd, up about seven minutes, a model session dressed as "# P4, Mines: five moments, live, and a clip a person under". It is not mine and I did not touch it. Kill it, or keep it and record it as an accepted process so the stop hook stops reporting it. This slice's mandate forbids asking through the question interface, so the choice is stated here.
 
 SLICE mame-e2-sound-02, rows read 29, closures read 0.
 

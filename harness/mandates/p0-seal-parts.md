@@ -50,4 +50,4 @@ A part with any other verdict is not sealed; leave it and say why.
 Your last message, in English: `TREE`, the entries read, the rows read, the count of each
 verdict, `SEALED` with the number and the parts, `NOT SEALED` with each entry id, part and
 reason, and the exit code of every seal command that was not 0. No other edit, no commit, no
-test, no other model, never `AskUserQuestion`.
+test, no other model, never a question to the owner.

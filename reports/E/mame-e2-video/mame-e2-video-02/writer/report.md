@@ -28,4 +28,4 @@ Seven decisions added to the lane's table, none changed:
 Audit
 One `opt-postwork-auditor` (sonnet) over `rows review`; every finding was checked against the source and fixed. Four blocking: bits 1 and 2 of 0x2001 were stated backwards; 0x2001's write claimed to do nothing else while the write tail also loads the data latch; 0x2003's increment and 0x2004's store were unconditional where the rendering guard applies; 0x4014's write-only mapping quoted one line instead of the whole map. The tidy ones were taken too (read rows no longer claim the default arm without the switch; notes name ports in hex). `review-ppu2c0x.txt`, `counts.md`, `times.tsv` and `check-ppu2c0x.txt` are in the slice's folder.
 
-One thing outside the slice: the stop hook flagged pid 89941, an orphan of another run (SCRY-APPS phase 8, F4). I did not kill it; I recorded it with `process-check.py --accept 89941`. Kill it if that run is dead.
+One thing outside the slice: the stop hook flagged pid 89941, an orphan of another run (SCRY-APPS phase 8, F4). I did not kill it; I recorded it as an accepted process. Kill it if that run is dead.

@@ -24,4 +24,4 @@ id, row or closure, the reader's verdict, `fixed` or `kept`, how or the line tha
 reader wrong), and regenerate `review-<dictionary>.txt` in the slice's folder. Your last
 message, in English: `SLICE`, `FIXED` (count), `KEPT` (count, each with its line), `CHECK`
 (per dictionary, the exit code), `ALSO CHANGED` (rows no reader refuted, and why),
-`QUESTIONS`. No commit, no test, no other model, never `AskUserQuestion`.
+`QUESTIONS`. No commit, no test, no other model, never a question to the owner.

@@ -18,7 +18,7 @@ None.
 
 - `rows check ports.json` (whole dictionary): exit 0. `TOTAL entries 30, items 643, open 0, faults 0`.
 - `rows check --partial ports.json`: exit 0.
-- `.claude/kb/slice_complete.py` over the slice: exit 0, "all entries written".
+- `harness/slice_complete.py` over the slice: exit 0, "all entries written".
 
 ## DOCUMENTS
 

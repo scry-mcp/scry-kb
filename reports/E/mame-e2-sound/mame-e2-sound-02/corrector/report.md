@@ -14,4 +14,4 @@ ALSO CHANGED: none. The sweep over the slice's other verdicts found nothing to f
 
 QUESTIONS: none.
 
-Note outside the fields (from the reader's hand-off): the orphan process pid 75727 (a `claude-deepseek --print` run, parented to launchd, still alive) is not mine and I left it untouched.
+Note outside the fields (from the reader's hand-off): the orphan process pid 75727 (a model session, parented to launchd, still alive) is not mine and I left it untouched.

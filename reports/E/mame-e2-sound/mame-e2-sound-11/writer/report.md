@@ -10,8 +10,8 @@ The slice is closed. Final report as the mandate requires (English, in its order
 **NOT WRITTEN**: none.
 
 **CHECK**:
-- `.claude/kb/rows.sh check --partial …/c140.json` → exit **0** (TOTAL entries 15, items 71, open 0, faults 0).
-- `.claude/kb/rows.sh check --partial …/c219.json` → exit **0** (TOTAL entries 20, items 188, open 0, faults 0).
+- `harness/rows.sh check --partial …/c140.json` → exit **0** (TOTAL entries 15, items 71, open 0, faults 0).
+- `harness/rows.sh check --partial …/c219.json` → exit **0** (TOTAL entries 20, items 188, open 0, faults 0).
 - Both also close with exit **0** when run without `--partial`.
 - `slice_complete.py mame-e2-sound-11 …` → `all entries written`, exit **0**.
 

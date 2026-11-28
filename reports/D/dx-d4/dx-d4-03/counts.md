@@ -25,7 +25,7 @@
 ## Coverage
 
 - `rows check --partial` (whole dictionary): exit 0, 1622 items, 0 open, 0 faults.
-- `.claude/kb/slice_complete.py`: exit 0, "all entries written".
+- `harness/slice_complete.py`: exit 0, "all entries written".
 
 ## Review
 

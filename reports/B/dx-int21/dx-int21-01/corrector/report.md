@@ -19,7 +19,7 @@
   - 0x0C: the `structure` closure over 1455-1456 was narrowed to 1455.
   - 0x0F: the `structure` closure over line 1479 went.
 
-**Files written**: `corrections.tsv` and `check-final.txt` in `corrector/`, and `review-int21.txt` regenerated for the whole dictionary (43 entries, as before). `callees.json` is unchanged. I wrote the scope file `/private/tmp/claude-501/scope/308ffa72-0b93-4b6f-9415-efe497207a29.json` for the edits.
+**Files written**: `corrections.tsv` and `check-final.txt` in `corrector/`, and `review-int21.txt` regenerated for the whole dictionary (43 entries, as before). `callees.json` is unchanged. I wrote the session's scope file for the edits.
 
 **QUESTIONS**:
 - Do you want a callee class for "device or port write" that counts as doing nothing to registers? It would unblock the two `nothing` rows (0x04 and 0x05). It changes the global fixed set of the check, so I did not touch it.

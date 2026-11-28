@@ -64,7 +64,7 @@ example regenerated once it is fixed. Everything else of E2 is green.
 
 ## Cost
 
-Balance 33.05 to 9.08 across E2 and block D together: 23.97 USD. The wrapper's per-run `spent`
+Balance 33.05 to 9.08 across E2 and block D together: 23.97 USD. The per-run `spent`
 lines are cumulative for the account and are not additive; the balance is the bill.
 
 ## What E2 leaves for the block's QA

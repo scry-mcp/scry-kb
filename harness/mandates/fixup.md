@@ -27,4 +27,4 @@ dictionary. Regenerate `review-<dictionary>.txt` in the slice's folder.
 
 Your last message, in English: `SLICE`, per dictionary the items closed by a new row, by a
 note, by a closure, and the exit code; `QUESTIONS` for an item you believe the tool should
-not owe, with its line. No commit, no test, no other model, never `AskUserQuestion`.
+not owe, with its line. No commit, no test, no other model, never a question to the owner.

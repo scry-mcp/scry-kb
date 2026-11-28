@@ -34,4 +34,4 @@ row number as printed or `agrees <party> <row>` / `unfollowed <party> <row>`, ve
 evidence in one line; write it as you go) and `times.tsv` (`date +%s` at start and end).
 Your last message, in English: `SLICE`, rows read, closures read, the count of each
 verdict, then every line that is not `ok`. No edit anywhere else, no commit, no test, no
-other model, never `AskUserQuestion`.
+other model, never a question to the owner.

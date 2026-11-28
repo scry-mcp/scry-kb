@@ -7,7 +7,7 @@ lines you quote through a tool; beside each row, what each emulator does: as doc
 not speak of. Many writers work in parallel under the same rules and a reader who did not
 write will judge every row against its quoted lines. You write files in one folder and
 nothing else: no commit, no repository, no test, no other model except the one audit named
-at the end, never `AskUserQuestion`.
+at the end, never a question to the owner.
 
 ## Read first, whole
 

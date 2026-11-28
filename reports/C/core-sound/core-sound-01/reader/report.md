@@ -46,4 +46,4 @@ I applied the same standard to the `agrees-no` verdicts throughout: if the row n
 - ym3812:register:0xE0..0xF5 | agrees mame 2 | agrees-no | opl.h 246 gates on `waveform_enable()`; that this is D5 of $01 is at ymfm_opl.h:203, not cited.
 - ym3812:register:0xE0..0xF5 | agrees dosbox-x 2 | agrees-no | dbopl.cpp 517-524 use `waveFormMask`; that it comes from bit 0x20 of reg 0x01 is dbopl.cpp 1130, not cited.
 
-I never opened `AskUserQuestion`, so there is no message to the user beyond this report.
+I asked no question, so there is no message to the user beyond this report.
