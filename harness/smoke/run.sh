@@ -165,6 +165,9 @@ printf 'dx-real\tdx-real-01\tdx\tint13\t21\tdosbox-x\t%s\n' \
 out=$(KB_STATE=$S2 KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry python3 $H/recheck.py 2>&1)
 check_case recheck/check $? 0 "rc 0" "$out"
 
+# inventory: INVENTORY.md matches the dictionaries it was generated from.
+out=$(KB_TREES=$REAL python3 $H/inventory.py 2>&1); check_case inventory/check $? 0 "up to date" "$out"
+
 # base_state.py, unsealed.py, unsealed_parts.py: the real trees, read-only.
 CORE=$REAL/scry-core-knowledge
 out=$(cd $CORE && KB_STATE=$S KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry UV_NO_SYNC=1 uv run python $H/base_state.py 2>&1)

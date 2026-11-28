@@ -22,14 +22,15 @@ layout, and a change to the layout changes both. The worktrees are
 
 The writer, reader, corrector and fix-up mandates are in `mandates/`; the lane reads them from
 there. `unreadable.txt` stays in `KB_STATE` because it is a record of what was tried. The
-pin-move skill is in `.claude/skills/kb-update/`; it reads `restamp.py`'s report and turns it into a
-plan for the owner.
+pin-move skill is the `kb-update` skill the session tooling carries; it reads `restamp.py`'s
+report and turns it into a plan for the owner.
 
 ## The scripts
 
 | Script | What it does |
 |---|---|
 | `lane.sh <lane> [max]` | runs a lane's slices in order: writer, check, reader, corrector, check |
+| `inventory.py [--write]` | writes `INVENTORY.md` from the three trees' dictionaries and `manifest.tsv`; without `--write` it compares and fails when they differ |
 | `rows.sh <subcommand> ...` | the integrated rows tool with the pinned sources |
 | `restamp.py <emulator> --pin <pin> --new-ref <ref> --tree <checkout> [--report-dir <dir>]` | which cited lines a pin move leaves unchanged, moves or changes, grouped by dictionary and row, with both texts |
 | `slice_complete.py <slice> <folder>` | exit 1 unless every key of `entries.tsv` is written, ranged, or covered by `merged.tsv` |
@@ -53,9 +54,10 @@ handed the covering entry.
 
 `smoke/run.sh` runs one case per script and prints `PASS` or `FAIL` for each; the run exits
 non-zero if any failed. Most cases use a throwaway `KB_STATE` and fake trees; the few that need
-`scry_core` read the three real worktrees, Ralf Brown's list and the captures read-only, so the
-whole run needs this fleet's layout. It starts no model. `restamp.py` carries its own cases in
-`test_restamp.py`.
+`scry_core` or the real dictionaries read the three real worktrees, Ralf Brown's list and the
+captures read-only, so the whole run needs this fleet's layout. It starts no model.
+`restamp.py` carries its own cases in `test_restamp.py`. The inventory case runs
+`inventory.py` against the real trees and fails when `INVENTORY.md` is out of date.
 
 ```sh
 zsh harness/smoke/run.sh
