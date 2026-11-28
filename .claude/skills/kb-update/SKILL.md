@@ -70,6 +70,13 @@ Write it from the report and keep it to what the owner decides:
 
 If the report has zero findings, say so and stop: the pin moves without a row changing.
 
+Before the plan goes out, regenerate the inventory and run its check:
+
+```sh
+python3 harness/inventory.py --write
+python3 harness/inventory.py
+```
+
 ## 4. Carry it out
 
 **Moves.** For each moved quote, rewrite its `lines` to the report's new span; the digest does not
@@ -113,3 +120,10 @@ python3 harness/rows.sh check <dictionary>
 
 Exit 0 is closed. A quote that "no longer gives its digest" after a move is a span the report
 should have listed: rerun restamp and compare before editing the row again.
+
+Then regenerate the inventory and run its check:
+
+```sh
+python3 harness/inventory.py --write
+python3 harness/inventory.py
+```
