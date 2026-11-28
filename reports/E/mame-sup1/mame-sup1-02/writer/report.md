@@ -80,7 +80,7 @@ All added, none changed, in the shared `callees.json`. The full list is `writer/
   - `read_chan_reg`, `write_chan_reg`, `write_MR`, `recalc_framing`, `rx_fifo_push`, `calc_baud`, `duart_channel::update_interrupts` and `duart_base_device::device_reset` `open`.
   - `write_CR` and the serial-interface calls `engine`. Whoever writes the command register entries will want `write_CR` as `open`, which means changing my `engine` decision. I did not touch it.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup1/mame-sup1-02/`:
+Files are in `$KB_STATE/lanes/mame-sup1/mame-sup1-02/`:
 - check-*.txt
 - check-final-*.txt
 - review-*.txt

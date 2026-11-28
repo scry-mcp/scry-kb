@@ -1,4 +1,4 @@
-SLICE done. Files written: `reader.tsv` (295 verdict rows) and `times.tsv` in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/dx-int21-06/reader/`.
+SLICE done. Files written: `reader.tsv` (295 verdict rows) and `times.tsv` in `$KB_STATE/lanes/dx-int21/dx-int21-06/reader/`.
 
 **SLICE** dx-int21-06
 **Rows read:** 251

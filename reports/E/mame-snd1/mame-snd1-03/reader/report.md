@@ -14,4 +14,4 @@ Lines that are not `ok`:
 - `ym3526` `ym3526:register:0xA0..0xA8` row 101, `over`: lines 225 and 354 show 5 bits from `0xb0` plus 8 from `0xa0` and a 10-bit field at bit 0. Which 2 bits come from `0xb0` is not shown, because the block sits at bits 10-12. True around: `ymfm_opl.cpp:289-294,364`.
 - `ym3526` `ym3526:register:0xA0..0xA8` `agrees mame 2`, `agrees-no`: the cited lines 203 (store), 225 (accessor) and 368 (return of `phase_step * multiple`) never show the F-number reaching the phase step. That use is at `ymfm_opl.cpp:354-365`.
 
-Output: `reader.tsv` and `times.tsv` are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd1/mame-snd1-03/reader`. The folder also holds `stderr.log` and `stream.jsonl`, which I didn't write.
+Output: `reader.tsv` and `times.tsv` are in `$KB_STATE/lanes/mame-snd1/mame-snd1-03/reader`. The folder also holds `stderr.log` and `stream.jsonl`, which I didn't write.

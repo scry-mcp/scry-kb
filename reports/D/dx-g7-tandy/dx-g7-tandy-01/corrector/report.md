@@ -20,7 +20,7 @@ CHECK
 
 ALSO CHANGED
 No row the reader did not judge was touched; the only other edits are inside rows the reader refuted (row 3 of `0xC4` now says "SA and DA", the lines' own words, instead of "direct read and write", which its lines truncate).
-Outside the dictionary: the pinned DOSBox-X checkout the gate reads, `/Users/marcos/Code/dosbox-x-presence`, had vanished from disk between the writer's pass and mine, so the check failed with "No such file or directory". I recreated it as a detached worktree at the pin recorded in `knowledge.shared.PINS` (2a43c7335, present in `~/Code/dosbox-x`), nothing else changed there.
+Outside the dictionary: the pinned DOSBox-X checkout the gate reads, `$KB_TREES/dosbox-x-presence`, had vanished from disk between the writer's pass and mine, so the check failed with "No such file or directory". I recreated it as a detached worktree at the pin recorded in `knowledge.shared.PINS` (2a43c7335, present in `~/Code/dosbox-x`), nothing else changed there.
 
 Artefacts: `corrector/corrections.tsv`, and `review-tandy.txt` regenerated in the slice folder.
 

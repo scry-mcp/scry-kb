@@ -1,5 +1,5 @@
 **SLICE**
-mame-snd3-05, dictionary ym2610, mame only. Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd3/mame-snd3-05`.
+mame-snd3-05, dictionary ym2610, mame only. Files are in `$KB_STATE/lanes/mame-snd3/mame-snd3-05`.
 
 **WRITTEN**
 22 of 22, all `ym2610:register:<key>` ids:

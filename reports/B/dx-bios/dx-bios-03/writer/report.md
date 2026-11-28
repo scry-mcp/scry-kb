@@ -1,7 +1,7 @@
 The slice is closed. Here is the report the mandate asks for.
 
 **SLICE**
-dx-bios-03 of lane dx-bios. Dictionaries `int15` and `int16` in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-bios/pkg/knowledge_rows`. Emulator declared: dosbox-x. Files in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-bios/dx-bios-03`: `review-int15.txt`, `review-int16.txt`, `counts.md`, `times.tsv`, `check-int15.txt`, `check-int16.txt`.
+dx-bios-03 of lane dx-bios. Dictionaries `int15` and `int16` in `$KB_STATE/lanes/dx-bios/pkg/knowledge_rows`. Emulator declared: dosbox-x. Files in `$KB_STATE/lanes/dx-bios/dx-bios-03`: `review-int15.txt`, `review-int16.txt`, `counts.md`, `times.tsv`, `check-int15.txt`, `check-int16.txt`.
 
 **WRITTEN** (28 of 28)
 - int15 (15): `0x15/0x53/0x06`, `0x15/0x53/0x07`, `0x15/0x53/0x08`, `0x15/0x53/0x0A`, `0x15/0x53/0x0B`, `0x15/0x53/0x0D`, `0x15/0x53/0x0E`, `0x15/0x53/0x0F`, `0x15/0x53/0x10`, `0x15/0x53/0x13`, `0x15/0xE8`, `0x15/0xE8/0x01`, `0x15/0xE8/0x20`, `0x15/0x50`, `0x15/0x49`. The dictionary grew from 35 to 50 entries.

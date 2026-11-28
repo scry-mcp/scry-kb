@@ -40,4 +40,4 @@ None.
 **CALLEES**
 None added or changed. `callees.json` is byte-identical to its state at the start.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd3/mame-snd3-04/`: `review-ym2610.txt`, `counts.md`, `times.tsv` and `check-ym2610.txt`.
+Files are in `$KB_STATE/lanes/mame-snd3/mame-snd3-04/`: `review-ym2610.txt`, `counts.md`, `times.tsv` and `check-ym2610.txt`.

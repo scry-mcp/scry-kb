@@ -2,7 +2,7 @@
 
 Slice: dx-d3, the 27 listed keys 0040:00BC through 0040:00F0 of the `bda` dictionary (kind
 `memory`, scope `ibm-pc`). Written into
-`/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d3/pkg/knowledge_rows/bda.json`; the 90
+`$KB_STATE/lanes/dx-d3/pkg/knowledge_rows/bda.json`; the 90
 entries of the earlier slices are byte-identical to what they were before this slice.
 
 ## Entries

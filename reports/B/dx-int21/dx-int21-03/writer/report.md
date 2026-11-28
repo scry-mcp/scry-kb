@@ -33,4 +33,4 @@ CALLEES: add-only; no existing decision changed.
 - 7 names added to the header `engine` list: `AllocationInfo32`, `DOS_GetCurrentDir`, `DOS_SetCountry`, `MakeDir`, `Network_MakeDir`, `Network_RemoveDir`, `RemoveDir`.
 - The `MEM_BlockWrite` `writes` line is the one that affects others. The generic `none:copy` stays, and the earlier slices' entries still pass with it. Slices 04 to 07 will now owe a verdict on each `MEM_BlockWrite` call in dos.cpp. I added it because without it the "buffer at DS:DX filled" row of 0x38 could not be proven (a `none:copy` call is not an effect).
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/dx-int21-03`: `review-int21.txt`, `counts.md`, `times.tsv`, `callees-added.json` and `engine-added.json`.
+Files are in `$KB_STATE/lanes/dx-int21/dx-int21-03`: `review-int21.txt`, `counts.md`, `times.tsv`, `callees-added.json` and `engine-added.json`.

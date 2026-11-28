@@ -1,4 +1,4 @@
-SLICE: mame-e2-sound-07, dictionary `k054539` (Konami 054539 PCM registers), emulator source only. The dictionary is at `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-e2-sound/pkg/knowledge_rows/k054539.json`; the slice's files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-e2-sound/mame-e2-sound-07/`.
+SLICE: mame-e2-sound-07, dictionary `k054539` (Konami 054539 PCM registers), emulator source only. The dictionary is at `$KB_STATE/lanes/mame-e2-sound/pkg/knowledge_rows/k054539.json`; the slice's files are in `$KB_STATE/lanes/mame-e2-sound/mame-e2-sound-07/`.
 
 WRITTEN: 17 entries, all listed ids: `k054539:register:0x00..0x02:write` … `0x22F:write`, one per listed key. 43 rows, all notes of MAME (`vs: extra`: 18 `is`, 18 `write`, 2 `when`, 2 `read`, `bit 5`, `bits 2-3`, `bit 7`), 85 quotes, 28 closures. Three listed keys (`0x003`, `0x004`, `0x005`) are spelled with a redundant leading zero; the rows tool's canonical key is `0x03`, `0x04`, `0x05`, so `merged.tsv` records each listed key against the entry that holds it, and `slice_complete` now says `all entries written`.
 

@@ -49,7 +49,7 @@ Things the next slices need to know:
 
 AUDIT: three read-only `opt-postwork-auditor` agents (sonnet) split the one audit by entry range. I verified each finding against the lines and fixed what stood: hedges dropped in WR10 rows, tails of WR9 quotes, case labels added to the SIO CRC rows, the enum values added for the bits-per-character and clock-rate rows. I kept two `extra` notes that the auditor thought overlapped an official row, because they add something the row does not say. I did not run a second audit pass.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup2/mame-sup2-03/`:
+Files are in `$KB_STATE/lanes/mame-sup2/mame-sup2-03/`:
 - `review-z80sio-commands.txt`
 - `review-z80scc-device.txt`
 - `review-z80scc.txt`

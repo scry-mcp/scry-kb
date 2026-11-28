@@ -2,4 +2,4 @@ El proceso 58528 (un `pytest` de `scry-core-knowledge`, huérfano desde hace uno
 
 El mandato de lector me prohíbe preguntar con `AskUserQuestion`, así que la decisión queda aquí: matarlo o aceptarlo es cosa tuya.
 
-El trabajo de la porción `dx-int21-02` está terminado y el informe final es el mensaje anterior. Los veredictos están en `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/dx-int21-02/reader/reader.tsv`.
+El trabajo de la porción `dx-int21-02` está terminado y el informe final es el mensaje anterior. Los veredictos están en `$KB_STATE/lanes/dx-int21/dx-int21-02/reader/reader.tsv`.

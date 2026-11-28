@@ -1,5 +1,5 @@
 SLICE
-dx-g7-sbdsp-cmd-02, dictionary `sblaster-commands`, 28 entries of `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g7-sbdsp-cmd/pkg/knowledge_rows/sblaster-commands.json`, dosbox-x.
+dx-g7-sbdsp-cmd-02, dictionary `sblaster-commands`, 28 entries of `$KB_STATE/lanes/dx-g7-sbdsp-cmd/pkg/knowledge_rows/sblaster-commands.json`, dosbox-x.
 
 FIXED (13)
 Every line the reader did not mark `ok`. Written in `corrector/corrections.tsv`, one line per finding:

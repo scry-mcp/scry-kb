@@ -1,4 +1,4 @@
-**SLICE** — dx-d2-03: the vector entries 0x2C to 0x3F of lane dx-d2, dictionary `vectors`, official source Ralf Brown's Interrupt List (release 61), emulator DOSBox-X, written into `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d2/pkg/knowledge_rows/vectors.json`.
+**SLICE** — dx-d2-03: the vector entries 0x2C to 0x3F of lane dx-d2, dictionary `vectors`, official source Ralf Brown's Interrupt List (release 61), emulator DOSBox-X, written into `$KB_STATE/lanes/dx-d2/pkg/knowledge_rows/vectors.json`.
 
 **WRITTEN** — 20 entries: `ibm-pc:vector:0x2C`, `0x2D`, `0x2E`, `0x2F`, `0x30`, `0x31`, `0x32`, `0x33`, `0x34`, `0x35`, `0x36`, `0x37`, `0x38`, `0x39`, `0x3A`, `0x3B`, `0x3C`, `0x3D`, `0x3E`, `0x3F`. 48 `doc` rows and 25 DOSBox-X rows (18 `place`, 4 `differs`, 3 `absent`); verdicts on the eleven `does` rows are 4 `agrees`, 4 `differs`, 3 `absent`. No entry of the 44 already in the file was changed; only `title` and `covers` were widened to 3F.
 

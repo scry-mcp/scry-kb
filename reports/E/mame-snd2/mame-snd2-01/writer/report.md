@@ -53,4 +53,4 @@ Añadidas 19 decisiones, ninguna cambiada:
   - `read_status`, `write_address` y `write_data` → open
   - `log_unexpected_read_write` → none:log
 
-Ficheros en la carpeta de la slice (`/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd2/mame-snd2-01`): `review-ymopm-device.txt`, `review-ym2151.txt`, `counts.md` y `times.tsv`.
+Ficheros en la carpeta de la slice (`$KB_STATE/lanes/mame-snd2/mame-snd2-01`): `review-ymopm-device.txt`, `review-ym2151.txt`, `counts.md` y `times.tsv`.

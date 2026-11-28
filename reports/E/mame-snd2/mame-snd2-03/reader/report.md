@@ -21,4 +21,4 @@ Lines that are not `ok`:
 
 Observation, not a verdict: the "WRITE DATA table (heading at 0x21)" in every row 2 points to another entry for the table heading. The quoted lines do not show the table. I read it as a cross-reference and marked those rows `ok`.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd2/mame-snd2-03/reader/`: `reader.tsv` and `times.tsv`.
+Files are in `$KB_STATE/lanes/mame-snd2/mame-snd2-03/reader/`: `reader.tsv` and `times.tsv`.

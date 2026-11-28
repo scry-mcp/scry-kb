@@ -1,6 +1,6 @@
 SLICE
 
-dx-d1-03 (lane dx-d1, group dx), dictionary `keys`, 28 listed keys, emulator dosbox-x. Dictionary written to `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d1/pkg/knowledge_rows/keys.json` (new file, no earlier slice had touched it). Slice folder holds `review-keys.txt`, `counts.md`, `times.tsv`.
+dx-d1-03 (lane dx-d1, group dx), dictionary `keys`, 28 listed keys, emulator dosbox-x. Dictionary written to `$KB_STATE/lanes/dx-d1/pkg/knowledge_rows/keys.json` (new file, no earlier slice had touched it). Slice folder holds `review-keys.txt`, `counts.md`, `times.tsv`.
 
 WRITTEN
 

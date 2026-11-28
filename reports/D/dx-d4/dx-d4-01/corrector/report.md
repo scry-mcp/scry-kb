@@ -1,4 +1,4 @@
-SLICE dx-d4-01 (ports), dictionaries: `ports` (shared folder `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/pkg/knowledge_rows`)
+SLICE dx-d4-01 (ports), dictionaries: `ports` (shared folder `$KB_STATE/lanes/dx-d4/pkg/knowledge_rows`)
 
 FIXED 54 — every non-`ok` line of `reader.tsv`; 0 left. Record in `…/dx-d4-01/corrector/corrections.tsv`.
 - 40 `place` notes (P/Q) on the 20 judged entries held only the handler pick at 183-184 / 245-246, never the call; each now cites `src/hardware/iohandler.cpp:239` / `:298` and says "a port that no device answers", so the callout case the reader named is inside the sentence and the call is inside the quote.

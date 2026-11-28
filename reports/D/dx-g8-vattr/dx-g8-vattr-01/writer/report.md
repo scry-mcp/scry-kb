@@ -6,7 +6,7 @@ Escribí las 8 entradas del controlador de atributos VGA (puertos 0x3C0 y 0x3C1,
 SLICE
 dx-g8-vattr-01, lane dx-g8-vattr, dictionary vattr (the VGA attribute controller registers).
 Emulator declared: dosbox-x. Dictionary file:
-/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g8-vattr/pkg/knowledge_rows/vattr.json
+$KB_STATE/lanes/dx-g8-vattr/pkg/knowledge_rows/vattr.json
 
 WRITTEN
 8 entries (all 23 listed keys):
@@ -37,7 +37,7 @@ Video Subsystems, September 1992 (42G2193), from bitsavers.
   errors such as 03CO for 03C0, SO-column for 80-column, Nole for Note; the two whose
   meaning could change are flagged in their rows)
   Row added to the package table:
-  /Users/marcos/.local/state/scry/kb-groups/lanes/dx-g8-vattr/pkg/knowledge_index/datasheets.json
+  $KB_STATE/lanes/dx-g8-vattr/pkg/knowledge_index/datasheets.json
 NEEDS-OCR: none. Missing: none.
 
 OLD ENTRY WRONG

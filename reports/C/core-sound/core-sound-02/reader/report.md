@@ -26,4 +26,4 @@ Every line that is not `ok`:
   - `0x105` mame 101: lines 1367-1368 do not show the A1-high port (true around: `ymfm_opl.cpp:1356-1368`).
   - **Bank 2** (`0x120` row 2; `0x140`, `0x160`, `0x180`, `0x1A0`, `0x1B0`, `0x1C0`, `0x1E0` rows 1 and 2): "for $x to $y" is not in the cited map line. The address lines are the ones next to it, e.g. `YMF262.raw.txt:287-289` for `0x140` (all ranges are in `reader.tsv`).
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/core-sound/core-sound-02/reader`. `reader.tsv` and `times.tsv` are the two the mandate asks for. `w.sh`, `show.sh` and `ids.txt` are helper files I left there.
+Files are in `$KB_STATE/lanes/core-sound/core-sound-02/reader`. `reader.tsv` and `times.tsv` are the two the mandate asks for. `w.sh`, `show.sh` and `ids.txt` are helper files I left there.

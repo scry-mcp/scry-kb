@@ -1,4 +1,4 @@
-SLICE: dx-d4-06, lane dx-d4, dictionary `ports` (30 entries, ports 02C0h-0331h), corrected in place at `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/pkg/knowledge_rows/ports.json`.
+SLICE: dx-d4-06, lane dx-d4, dictionary `ports` (30 entries, ports 02C0h-0331h), corrected in place at `$KB_STATE/lanes/dx-d4/pkg/knowledge_rows/ports.json`.
 
 FIXED: 8 (6 `over`, 2 `vs`). Detail per line in `corrector/corrections.tsv`.
 

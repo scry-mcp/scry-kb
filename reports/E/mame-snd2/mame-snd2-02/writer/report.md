@@ -44,4 +44,4 @@ Fixes after the audit (3 of 14 findings did not stand):
   - The `device_reset` finding, which I fixed by rewording only.
   - The 0x2D/0x2E/0x2F finding that nothing quoted ties lines 795-801 to the address-port function, which I only partly addressed by adding the function header at line 789 to the note.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd2/mame-snd2-02/`: `review-ymopn-device.txt`, `review-ym2203.txt`, `counts.md`, `times.tsv`. The builders are in `work/`.
+Files are in `$KB_STATE/lanes/mame-snd2/mame-snd2-02/`: `review-ymopn-device.txt`, `review-ym2203.txt`, `counts.md`, `times.tsv`. The builders are in `work/`.

@@ -1,4 +1,4 @@
-SLICE: dx-d1-02, dictionary `memory`, kind `memory`, scope `ibm-pc`, emulator dosbox-x. Slice folder: `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d1/dx-d1-02`; corrector folder holds `corrections.tsv`, and `review-memory.txt` was regenerated from the corrected dictionary.
+SLICE: dx-d1-02, dictionary `memory`, kind `memory`, scope `ibm-pc`, emulator dosbox-x. Slice folder: `$KB_STATE/lanes/dx-d1/dx-d1-02`; corrector folder holds `corrections.tsv`, and `review-memory.txt` was regenerated from the corrected dictionary.
 
 FIXED: 1
 - `ibm-pc:memory:0xB0000..0xB7FFF` row 2 (`over`). The reader was right: the sentence named a "Hercules card" while its only quote (`rbil61:MEMORY.LST` 2412-2413) says "HGC GRAPHICS BUFFER (PAGE 0)" and "Size: 32768 BYTEs". The quote was widened, not the sentence weakened: region and quote `rbil61:GLOSSARY.LST` 443-444 added ("HGC" / "(Hercules Graphics Card) A monochrome video adapter capable"), so "Hercules" now rests on the lines; the buffer, page 0 and 32768 bytes stay on 2412-2413.

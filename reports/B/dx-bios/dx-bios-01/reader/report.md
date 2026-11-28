@@ -18,7 +18,7 @@ SLICE dx-bios-01 (dictionaries int13, int15). Per-row evidence is in `reader/rea
 | unfollowed-no | 0 |
 | unreadable | 0 |
 
-I did not run the emulator. Where I judged "true around" or "found", I read the source at `/Users/marcos/Code/dosbox-x-presence`.
+I did not run the emulator. Where I judged "true around" or "found", I read the source at `$KB_TREES/dosbox-x-presence`.
 
 **Patterns behind most of the `over` and `agrees-no` lines:**
 - A numeric status (0x01, 0x80, 0x06, 0x10, 0x04) is stated, but the lines show only the enum name. The values are at `include/bios_disk.h:77-92`.

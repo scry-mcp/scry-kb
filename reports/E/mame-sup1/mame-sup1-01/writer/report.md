@@ -51,6 +51,6 @@ CALLEES:
   - `output_pc`, `set_ibf`, `set_obf`, `set_inte`, `set_inte1`, `set_inte2`, `set_intr`, `check_interrupt`, `set_mode`, `set_pc_bit` empezaron como `shared:` y acabaron en `open`.
   - `mode_w` y `command_w` hicieron el camino contrario: de `open` a `shared:`.
 
-Archivos en `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup1/mame-sup1-01/`: `review-<dictionary>.txt` (seis), `counts.md` y `times.tsv`. Los seis diccionarios están en `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup1/pkg/knowledge_rows/`.
+Archivos en `$KB_STATE/lanes/mame-sup1/mame-sup1-01/`: `review-<dictionary>.txt` (seis), `counts.md` y `times.tsv`. Los seis diccionarios están en `$KB_STATE/lanes/mame-sup1/pkg/knowledge_rows/`.
 
 Sin comprobar: el servidor MCP de MAME no lo toqué (no hizo falta), y no compré ningún emulador en vivo; todas las verdades salen de lectura de código y de la herramienta frozen.

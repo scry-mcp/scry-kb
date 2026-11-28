@@ -46,4 +46,4 @@ Verdicts that are weaker than they look: 54 non-`is` doc rows closed `unfollowed
 
 One audit ran (sonnet, read-only) over `rows review` of the 28 entries and returned 21 findings, all fixed. Each fix was a sentence narrowed, a two-halved row split, a verdict changed, or an extra cited line. Re-running `check --partial` after the fixes gave exit 0.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/dx-int21-02`: `review-int21.txt`, `counts.md`, `times.tsv`, `check-int21.txt`. The builder scripts `b.py`, `calle.py`, `e/` and `audit/` are working files.
+Files are in `$KB_STATE/lanes/dx-int21/dx-int21-02`: `review-int21.txt`, `counts.md`, `times.tsv`, `check-int21.txt`. The builder scripts `b.py`, `calle.py`, `e/` and `audit/` are working files.

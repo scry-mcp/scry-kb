@@ -1,5 +1,5 @@
 SLICE
-dx-d1-02, lane dx-d1, dictionary `memory` (kind `memory`, scope `ibm-pc`), emulator dosbox-x. Dictionary written at `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d1/pkg/knowledge_rows/memory.json`; review, counts, merged keys and times in the slice folder.
+dx-d1-02, lane dx-d1, dictionary `memory` (kind `memory`, scope `ibm-pc`), emulator dosbox-x. Dictionary written at `$KB_STATE/lanes/dx-d1/pkg/knowledge_rows/memory.json`; review, counts, merged keys and times in the slice folder.
 
 WRITTEN (8)
 - ibm-pc:memory:0x00..0x3FF — interrupt vector table

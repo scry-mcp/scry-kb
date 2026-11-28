@@ -1,6 +1,6 @@
 # dx-g10-vga_xga-03 — counts
 
-Dictionary: `vga_xga` (register), package `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g10-vga_xga/pkg/knowledge_rows/vga_xga.json`.
+Dictionary: `vga_xga` (register), package `$KB_STATE/lanes/dx-g10-vga_xga/pkg/knowledge_rows/vga_xga.json`.
 Listed keys: 28. Entries written: 14, holding 15 keys; 13 listed keys covered by `merged.tsv`; 0x83D5 lies inside the range 0x83D4..0x83D5.
 
 ## Entries written

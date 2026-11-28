@@ -1,6 +1,6 @@
 # Slice dx-d4-06 — counts
 
-Dictionary touched: `ports` (`/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/pkg/knowledge_rows/ports.json`).
+Dictionary touched: `ports` (`$KB_STATE/lanes/dx-d4/pkg/knowledge_rows/ports.json`).
 Its official source is Ralf Brown's list, file `PORTS.B`, already pinned by the tool; no document was
 looked for or added.
 

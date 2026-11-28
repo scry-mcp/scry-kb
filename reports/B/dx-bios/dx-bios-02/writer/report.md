@@ -46,7 +46,7 @@ None found. I read the old entries only after writing, for comparison. Two old e
 - `APM_BeginSuspendedMode=engine` was added only so the dispatcher's `parent` closure over case 0x07 has no open call. The slice that writes 0x53/0x07 may change it to `open`.
 - Left as it was: `mem_writeb` is `none:accessor`, a decision from the int21 lane. That is why 0x83 and 0x86 cite `mem_writed` stores and not the `mem_writeb` ones.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-bios/dx-bios-02`:
+Files are in `$KB_STATE/lanes/dx-bios/dx-bios-02`:
 - `review-int15.txt`
 - `counts.md`
 - `times.tsv`

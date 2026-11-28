@@ -25,4 +25,4 @@ None. I re-read every negation and every `place` note in the slice for the two s
 QUESTIONS
 None about the check. One environment note: the pinned checkout `~/Code/dosbox-x-presence` that `rows.sh` reads disappeared mid-run and later came back; I ran the check and the review both through `rows.sh` (after it returned) and directly against `~/Code/dosbox-x` at pin `2a43c73`, and both gave exit 0 and the same quote digests.
 
-Files: `corrections.tsv` and the regenerated `review-ports.txt` in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/dx-d4-08/`.
+Files: `corrections.tsv` and the regenerated `review-ports.txt` in `$KB_STATE/lanes/dx-d4/dx-d4-08/`.

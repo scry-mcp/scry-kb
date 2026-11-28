@@ -1,4 +1,4 @@
-**SLICE**: dx-d1-05 — diccionario `keys`, 24 entradas: de `pageup` a `z` y los tres botones del ratón. Escritas en `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d1/pkg/knowledge_rows/keys.json`; medidas y revisión en la carpeta de la slice.
+**SLICE**: dx-d1-05 — diccionario `keys`, 24 entradas: de `pageup` a `z` y los tres botones del ratón. Escritas en `$KB_STATE/lanes/dx-d1/pkg/knowledge_rows/keys.json`; medidas y revisión en la carpeta de la slice.
 
 **WRITTEN**: 24 de 24. `keys:input:pageup, period, q, quote, r, return, right, rightbracket, s, semicolon, slash, space, t, tab, u, up, v, w, x, y, z, mouse-left, mouse-right, mouse-middle`. Las 21 de teclado llevan dos filas `doc` sobre la tabla de códigos de Ralf Brown (líneas 656-699 de `INTERRUP.A`), una nota `place` y un `agrees` sobre su `case` de `KEYBOARD_AddKey1` (con la región 1879-1880 cuando la tecla es extendida). Las tres del ratón son `source: emulator` con `searched`, porque la lista solo trae los códigos 7Dh/7Eh de los teclados Amstrad y ningún botón central.
 

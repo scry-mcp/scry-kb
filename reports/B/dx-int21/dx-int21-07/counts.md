@@ -1,6 +1,6 @@
 # Slice dx-int21-07, writer
 
-Dictionary: `int21` (`/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/pkg/knowledge_rows/int21.json`).
+Dictionary: `int21` (`$KB_STATE/lanes/dx-int21/pkg/knowledge_rows/int21.json`).
 Emulator with code: dosbox-x. Official source: Ralf Brown's list (`rbil61:INTERRUP.H`).
 
 ## Entries

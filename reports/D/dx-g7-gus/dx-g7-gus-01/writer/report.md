@@ -1,6 +1,6 @@
 Trabajo terminado. El informe que exige el mandato va en inglés, en el orden que fija; lo demás es mío y va en español.
 
-**SLICE** — `dx-g7-gus-01`, dictionary `gus` (28 entries), written in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g7-gus/dx-g7-gus-01` and `.../pkg/knowledge_rows/gus.json`.
+**SLICE** — `dx-g7-gus-01`, dictionary `gus` (28 entries), written in `$KB_STATE/lanes/dx-g7-gus/dx-g7-gus-01` and `.../pkg/knowledge_rows/gus.json`.
 
 **WRITTEN** — 28 of 28: `0x0200, 0x0206, 0x0208, 0x0209, 0x020A, 0x020B, 0x020C, 0x020D, 0x020E, 0x020F, 0x0300, 0x0301, 0x0302, 0x0303, 0x0304, 0x0305, 0x0306, 0x0307, 0x0706, 0x010C..0x010F, 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07`. Four of them (`0x020A, 0x020C, 0x020D, 0x020E`, the Sound Blaster ports the GUS emulation adds) are `source: emulator` with `searched` filled: no official document speaks of them.
 

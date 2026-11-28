@@ -51,4 +51,4 @@ Notes for the coordinator:
 - Slice 02 shares `mc146818.json`. I wrote the file from scratch with my 12 entries and a header whose `official` list covers only my lines. Slice 02 must merge into it, not overwrite it.
 - Slice 02 must also merge its own lines into the same `official` ranges, and write `0x0C` (the owner of my closures on lines `573` and `438-452`).
 - `mc146818.json` and `callees.json` live in the shared lane folder, so my edits there are visible to every writer in the lane.
-- Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/core-board2/core-board2-01/`: `review-<dictionary>.txt` (four), `counts.md`, `times.tsv`. My build scripts are in `writer/`.
+- Files are in `$KB_STATE/lanes/core-board2/core-board2-01/`: `review-<dictionary>.txt` (four), `counts.md`, `times.tsv`. My build scripts are in `writer/`.

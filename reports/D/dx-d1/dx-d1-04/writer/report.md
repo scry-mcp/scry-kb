@@ -1,4 +1,4 @@
-SLICE: dx-d1-04, dictionary `keys` (28 listed keys, f10..pagedown), emulator DOSBox-X. Folder `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d1/dx-d1-04`.
+SLICE: dx-d1-04, dictionary `keys` (28 listed keys, f10..pagedown), emulator DOSBox-X. Folder `$KB_STATE/lanes/dx-d1/dx-d1-04`.
 
 WRITTEN: 28 entries, all of the list, each with 3 rows (2 `doc`, 1 `dosbox-x`): `keys:input:f10 keys:input:f11 keys:input:f12 keys:input:f2 keys:input:f3 keys:input:f4 keys:input:f5 keys:input:f6 keys:input:f7 keys:input:f8 keys:input:f9 keys:input:g keys:input:grave keys:input:h keys:input:home keys:input:i keys:input:insert keys:input:j keys:input:k keys:input:l keys:input:left keys:input:leftbracket keys:input:m keys:input:minus keys:input:n keys:input:o keys:input:p keys:input:pagedown`.
 

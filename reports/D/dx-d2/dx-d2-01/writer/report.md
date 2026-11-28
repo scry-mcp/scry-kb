@@ -1,5 +1,5 @@
 SLICE
-dx-d2-01, lane dx-d2, dictionary `vectors`: the IBM PC interrupt vectors 00h to 15h for DOSBox-X. Files: `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d2/pkg/knowledge_rows/vectors.json`, and in the slice folder `review-vectors.txt`, `counts.md`, `times.tsv`.
+dx-d2-01, lane dx-d2, dictionary `vectors`: the IBM PC interrupt vectors 00h to 15h for DOSBox-X. Files: `$KB_STATE/lanes/dx-d2/pkg/knowledge_rows/vectors.json`, and in the slice folder `review-vectors.txt`, `counts.md`, `times.tsv`.
 
 WRITTEN
 22 of 22 listed entries, one per key, no ranged key and no `merged.tsv`: `ibm-pc:vector:0x00` through `ibm-pc:vector:0x15`. 67 rows (46 `doc`, 21 `dosbox-x`), 36 `agrees` closures over 19 doc rows, 2 `structure` closures; DOSBox-X notes: 15 `place`, 4 `extra`, 1 `absent` (INT 05 prints nothing), 1 `differs` (INT 09 raises NMI instead of IRQ1 on the PCjr).

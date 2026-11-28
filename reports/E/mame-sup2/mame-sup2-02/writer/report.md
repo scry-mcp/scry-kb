@@ -53,4 +53,4 @@ CALLEES
 - Added: the log macros, accessors and libc functions as `none:*`. The helpers that write outward are `writes` (`out_txd_cb`, `out_rts_cb`, `out_dtr_cb`, `m_out_wrdy_cb`). The functions that have a region in z80sio are `open`, and the rest are `engine`. The full list is in `counts.md`.
 - Changed: only `get_tx_empty`, from `engine` to `open`, a decision I made earlier in this same slice. No other slice's decision was touched.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup2/mame-sup2-02`: `review-*.txt` (five files), `counts.md`, `times.tsv`.
+Files are in `$KB_STATE/lanes/mame-sup2/mame-sup2-02`: `review-*.txt` (five files), `counts.md`, `times.tsv`.

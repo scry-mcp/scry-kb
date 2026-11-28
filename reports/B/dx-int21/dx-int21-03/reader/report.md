@@ -4,7 +4,7 @@ SLICE dx-int21-03: 28 entries, from 0x21/0x33 to 0x21/0x42, dictionary int21.
 - **Closures read:** 114 (agrees and unfollowed).
 - **Verdicts:** `ok` 395, `over` 42, `agrees-no` 5, `vs` 4, `unfollowed-no` 2. `wrong`, `party` and `unreadable` did not occur.
 - **Coverage check:** I compared my rows and closures against each entry's printed review; none are missing and none are extra.
-- **Files:** `reader.tsv` and `times.tsv` are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int21/dx-int21-03/reader`.
+- **Files:** `reader.tsv` and `times.tsv` are in `$KB_STATE/lanes/dx-int21/dx-int21-03/reader`.
 - **Seed folder:** I did not open it. These entries were judged as they stand in the review file.
 
 The `over` verdicts fall into recurring causes. The fix is a wider quote, so the `(true around: file:lines)` note is on each line below.

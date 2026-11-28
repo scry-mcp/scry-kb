@@ -62,7 +62,7 @@ Audit (`opt-postwork-auditor`, sonnet, read-only)
   - Finding 16 for RHRA. I did not add the set-on-arrival lines; I dropped the "receiver-ready is set while characters can be read" clause from the row instead, which removes what the finding objected to.
 - I ran no second pass; the cap of two passes is respected.
 
-Files in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup1/mame-sup1-03/`:
+Files in `$KB_STATE/lanes/mame-sup1/mame-sup1-03/`:
 - `review-mc68681.txt`
 - `counts.md`
 - `times.tsv`

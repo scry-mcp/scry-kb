@@ -10,7 +10,7 @@ Rows read: 432. Closures read: 108 (agrees and unfollowed).
 | agrees-no | 3 |
 | wrong, party, unfollowed-no, unreadable | 0 |
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-bios/dx-bios-02/reader`: `reader.tsv` (one line per judgement, ranges collapsed for runs of plain doc and absent rows) and `times.tsv`. The 18 `over` verdicts are listed below. The ones where I only checked the quote and not the code around it are marked "not run".
+Files are in `$KB_STATE/lanes/dx-bios/dx-bios-02/reader`: `reader.tsv` (one line per judgement, ranges collapsed for runs of plain doc and absent rows) and `times.tsv`. The 18 `over` verdicts are listed below. The ones where I only checked the quote and not the code around it are marked "not run".
 
 **vs**
 - 0x15/0x4F row 15: an `absent` note, but the same lines (6743) return a fixed CF=1 in its place. It should be `differs`.

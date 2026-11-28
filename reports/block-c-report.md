@@ -38,7 +38,7 @@ off); the same suite read 99.49 with the display on, and no code changed in this
 ## For the owner's QA
 
 - `~/.local/state/scry/kb-groups/rows.sh review
-  /Users/marcos/Code/scry-core-knowledge/src/scry_core/knowledge_rows/chips/saa1099.json` (and
+  $KB_TREES/scry-core-knowledge/src/scry_core/knowledge_rows/chips/saa1099.json` (and
   `sn76496.json`): each row with the text of its OCR'd lines.
 - The captures are in `~/.local/state/scry/documents/`; the OCR'd PDFs beside the originals.
 - The two chips' dictionaries named `source: official`; the damaged words are stated as damaged,

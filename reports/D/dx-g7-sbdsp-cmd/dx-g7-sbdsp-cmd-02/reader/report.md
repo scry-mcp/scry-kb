@@ -1,4 +1,4 @@
-**SLICE** dx-g7-sbdsp-cmd-02 (dictionary sblaster-commands; dosbox-x verified against `/Users/marcos/Code/dosbox-x-presence/src/hardware/sblaster.cpp`).
+**SLICE** dx-g7-sbdsp-cmd-02 (dictionary sblaster-commands; dosbox-x verified against `$KB_TREES/dosbox-x-presence/src/hardware/sblaster.cpp`).
 
 Rows read: 114 (28 entries).
 Closures read: 37 (agrees / unfollowed).

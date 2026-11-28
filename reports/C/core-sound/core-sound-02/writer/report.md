@@ -54,7 +54,7 @@
 - I added `ymfm_set_busy_end` to the `engine` list in the `ymf262.json` header. The callee table already decided it as `engine`.
 - I widened the header's `official` range for `YMF262.raw.txt` from 267-273, 281-283 and 305-306 to 262-314 (plus the existing 467-642). The extra lines are the register-map lines for the new entries.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/core-sound/core-sound-02`:
+Files are in `$KB_STATE/lanes/core-sound/core-sound-02`:
 - `review-ymf262.txt`
 - `check-ymf262.txt`
 - `counts.md`

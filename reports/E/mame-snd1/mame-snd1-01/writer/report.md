@@ -73,6 +73,6 @@ For slice 02, which also writes entries of `msm5205`:
 - My `0x00` entry owns `get_prescaler`.
 - Slice 02's `playmode_w`, `s1_w`, `s2_w`, `reset_w` and `data_w` have to point at those lines and functions with `elsewhere` or `parent` closures.
 
-Other files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd1/mame-snd1-01/`: `review-<dictionary>.txt` for each of the 7 dictionaries, `counts.md` and `times.tsv`. The run took about 25 minutes.
+Other files are in `$KB_STATE/lanes/mame-snd1/mame-snd1-01/`: `review-<dictionary>.txt` for each of the 7 dictionaries, `counts.md` and `times.tsv`. The run took about 25 minutes.
 
 I also made one call to `Workflow` by mistake; it started 0 agents and did nothing.

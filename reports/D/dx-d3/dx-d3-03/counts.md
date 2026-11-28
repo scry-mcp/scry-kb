@@ -1,7 +1,7 @@
 # dx-d3-03 counts
 
 Slice: dx-d3, entries 0040:0088 through 0040:00B9 of the `bda` dictionary (30 listed keys).
-Written into `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d3/pkg/knowledge_rows/bda.json`.
+Written into `$KB_STATE/lanes/dx-d3/pkg/knowledge_rows/bda.json`.
 
 ## Entries
 

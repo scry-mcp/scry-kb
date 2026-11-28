@@ -1,5 +1,5 @@
 SLICE
-dx-d2-02 of lane dx-d2: the dictionary `vectors` (DOSBox-X), keys 0x16 to 0x2B, in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d2/pkg/knowledge_rows/vectors.json`.
+dx-d2-02 of lane dx-d2: the dictionary `vectors` (DOSBox-X), keys 0x16 to 0x2B, in `$KB_STATE/lanes/dx-d2/pkg/knowledge_rows/vectors.json`.
 
 WRITTEN
 22 entries, one per listed key, no ranged key and no `merged.tsv` needed:

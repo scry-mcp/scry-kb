@@ -23,7 +23,7 @@
 - No item looks owed by mistake.
 
 **Where the files are**
-- Dictionary edited: `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-svc2/pkg/knowledge_rows/int33.json`.
+- Dictionary edited: `$KB_STATE/lanes/dx-svc2/pkg/knowledge_rows/int33.json`.
 - In `fixup/`: the edit script, the before and after copies, and `check-final.txt`.
 
 One thing to know about the session: the scope file named in the start line did not exist, so I created it with the dictionary, `review-int33.txt` and `fixup/` as allowed paths. Neither the check nor the review reads it.

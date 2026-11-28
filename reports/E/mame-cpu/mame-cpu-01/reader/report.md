@@ -26,4 +26,4 @@ Everything below is not `ok`. Each is in `reader.tsv` with its evidence.
 
 One reading choice: I judged closures leniently on register or handler identity, for example that `m_da[16]` is the SSP or which instruction a `S_PRIVILEDGE` test belongs to. I flagged identity only where a sentence of an emulator note asserts it. If you want closures held to the same standard, the vector 0 SSP stores and the vector 8 privilege-violation instruction checks are the candidates.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-cpu/mame-cpu-01/reader`: `reader.tsv` and `times.tsv` (start and end).
+Files are in `$KB_STATE/lanes/mame-cpu/mame-cpu-01/reader`: `reader.tsv` and `times.tsv` (start and end).

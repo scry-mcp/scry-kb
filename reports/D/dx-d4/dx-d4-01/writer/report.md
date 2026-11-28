@@ -1,6 +1,6 @@
 ## SLICE
 
-dx-d4-01, lane dx-d4, dictionary `ports` (kind `port`, scope `ibm-pc`, emulator dosbox-x). Official source: Ralf Brown's list, `rbil61:PORTS.A`. Written to `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/pkg/knowledge_rows/ports.json`.
+dx-d4-01, lane dx-d4, dictionary `ports` (kind `port`, scope `ibm-pc`, emulator dosbox-x). Official source: Ralf Brown's list, `rbil61:PORTS.A`. Written to `$KB_STATE/lanes/dx-d4/pkg/knowledge_rows/ports.json`.
 
 ## WRITTEN
 

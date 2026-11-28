@@ -54,7 +54,7 @@ No existing decision was changed. Added for dosbox-x:
 
 The audit found 14 problems and all 14 were real. 13 are fixed and one is the `0x57` row 4 limit above.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-svc2/dx-svc2-03`:
+Files are in `$KB_STATE/lanes/dx-svc2/dx-svc2-03`:
 - `review-int67.txt`
 - `review-int33.txt` (my Cyberman entry only)
 - `check-int67.txt`

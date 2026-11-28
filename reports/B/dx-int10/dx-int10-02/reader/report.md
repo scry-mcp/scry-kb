@@ -21,4 +21,4 @@ Points I noted as `ok` that someone may want to look at:
 - **Truncated line in the review output:** the text prints line 221 of `int10.cpp` cut short. I read the source and it ends at `reg_al == 0x19`, so the 0x1B `differs` row stands.
 - **`searched index` claim of the 0x11 entry:** I checked it in rbil61 (`INTERRUP.A` lines 2755, 2763 and 2838). The three AH=11h sections are BIOS Window Extension, Tandy 2000 and Realtek RTVGA, as the entry says.
 
-Both files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-int10/dx-int10-02/reader`. `times.tsv` holds `1795369688` and `1795369985`. I wrote only those two files there, plus a helper script at `/tmp/rd_add.sh` (outside the folder).
+Both files are in `$KB_STATE/lanes/dx-int10/dx-int10-02/reader`. `times.tsv` holds `1795369688` and `1795369985`. I wrote only those two files there, plus a helper script at `/tmp/rd_add.sh` (outside the folder).

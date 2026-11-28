@@ -1,5 +1,5 @@
 SLICE
-mame-e2-video-02, dictionary `ppu2c0x` (9 listed keys: the eight CPU ports 0x2000-0x2007 and the sprite DMA port 0x4014). Written into `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-e2-video/pkg/knowledge_rows/ppu2c0x.json`; `source: emulator`, `searched` names the five fixed places.
+mame-e2-video-02, dictionary `ppu2c0x` (9 listed keys: the eight CPU ports 0x2000-0x2007 and the sprite DMA port 0x4014). Written into `$KB_STATE/lanes/mame-e2-video/pkg/knowledge_rows/ppu2c0x.json`; `source: emulator`, `searched` names the five fixed places.
 
 WRITTEN
 9 of 9 entries: `ppu2c0x:register:0x2000`, `0x2001`, `0x2002`, `0x2003`, `0x2004`, `0x2005`, `0x2006`, `0x2007`, `0x4014`. 53 rows, all of party `mame` (52 `extra`, one `place`), 107 quotes from `ppu2c0x.cpp`, `ppu2c0x.h` and `nes.cpp`.

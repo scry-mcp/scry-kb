@@ -4,7 +4,7 @@ SLICE mame-sup1-03 (dictionary mc68681, emulator mame)
 - Rows read: 27 note rows (`extra`, `differs`, `absent`).
 - Closures read: 61 `agrees` closures. There were no `unfollowed` closures.
 - Verdicts: 72 `ok`, 10 `agrees-no`, 3 `over`, 3 `vs`, 0 `wrong`, 0 `party`, 0 `unfollowed-no`, 0 `unreadable`.
-- Output: `reader.tsv` and `times.tsv` are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-sup1/mame-sup1-03/reader`. `stderr.log` and `stream.jsonl` in that folder are not mine.
+- Output: `reader.tsv` and `times.tsv` are in `$KB_STATE/lanes/mame-sup1/mame-sup1-03/reader`. `stderr.log` and `stream.jsonl` in that folder are not mine.
 - `/tmp/add_reader.sh` is a helper I left behind outside the slice folder.
 
 Lines that are not `ok` (entry id, row, verdict, evidence):

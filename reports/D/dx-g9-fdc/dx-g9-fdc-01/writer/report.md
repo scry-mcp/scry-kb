@@ -1,7 +1,7 @@
 SLICE
 
 dx-g9-fdc-01, dictionary `fdc` (8 listed entries), written into
-`/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g9-fdc/pkg/knowledge_rows/fdc.json`.
+`$KB_STATE/lanes/dx-g9-fdc/pkg/knowledge_rows/fdc.json`.
 
 WRITTEN
 

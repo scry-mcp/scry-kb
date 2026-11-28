@@ -12,7 +12,7 @@ Verdicts over the 313 judgements:
 | the rest (`party`, `unfollowed-no`, `unreadable`) | 0 |
 
 Two process notes:
-- I read the DOSBox-X source at the pin `2a43c733…` with `git show`, because the working tree of `/Users/marcos/Code/dosbox-x-presence` is at another commit and its line numbers are shifted. The quoted lines match the pin.
+- I read the DOSBox-X source at the pin `2a43c733…` with `git show`, because the working tree of `$KB_TREES/dosbox-x-presence` is at another commit and its line numbers are shifted. The quoted lines match the pin.
 - I opened `check-int33.txt` and saw its per-entry counts before I saw your instruction not to read counts. My verdicts do not use it.
 
 Every line that is not `ok`:

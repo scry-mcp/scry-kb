@@ -1,8 +1,8 @@
 All work is done and verified. Final report:
 
-**SLICE** — `dx-d4-02`, dictionaries: `ports` (folder `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/pkg/knowledge_rows`). 30 entries in `entries.tsv`, 17 read by the reader, 46 non-`ok` lines.
+**SLICE** — `dx-d4-02`, dictionaries: `ports` (folder `$KB_STATE/lanes/dx-d4/pkg/knowledge_rows`). 30 entries in `entries.tsv`, 17 read by the reader, 46 non-`ok` lines.
 
-**FIXED** — 46, every non-`ok` line of `reader.tsv`; 0 left. Record: `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d4/dx-d4-02/corrector/corrections.tsv`.
+**FIXED** — 46, every non-`ok` line of `reader.tsv`; 0 left. Record: `$KB_STATE/lanes/dx-d4/dx-d4-02/corrector/corrections.tsv`.
 - 17 read notes (`R`/`Q`/`U`/`S` of 0x90..0x9F): sentence narrowed to "When no device answers", and the quote now adds `iohandler.cpp` 183-184 and 239 (the handler pick and the call made only when nothing matched).
 - 12 `absent` write notes: sentence narrowed the same way; the quote stays the one whole empty `IO_WriteBlocked` body (62-66), because an `absent` note may cite exactly one whole body.
 - 7 `extra` write notes: sentence narrowed; quote adds 245-246 and 298.

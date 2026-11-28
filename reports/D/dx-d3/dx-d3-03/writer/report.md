@@ -1,6 +1,6 @@
 SLICE
 
-dx-d3-03, lane dx-d3, dictionary `bda` (kind `memory`, scope `ibm-pc`), the 30 listed keys 0040:0088 through 0040:00B9. Written into `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d3/pkg/knowledge_rows/bda.json` (60 entries of earlier slices untouched, verified identical).
+dx-d3-03, lane dx-d3, dictionary `bda` (kind `memory`, scope `ibm-pc`), the 30 listed keys 0040:0088 through 0040:00B9. Written into `$KB_STATE/lanes/dx-d3/pkg/knowledge_rows/bda.json` (60 entries of earlier slices untouched, verified identical).
 
 WRITTEN
 

@@ -45,7 +45,7 @@ No decision added or changed.
 
 I also launched an empty workflow by mistake while waiting for the audit. It ran no agents and cost nothing.
 
-Files are in /Users/marcos/.local/state/scry/kb-groups/lanes/mame-snd2/mame-snd2-03:
+Files are in $KB_STATE/lanes/mame-snd2/mame-snd2-03:
 - review-ym2203.txt
 - counts.md
 - times.tsv

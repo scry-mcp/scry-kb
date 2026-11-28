@@ -44,4 +44,4 @@ Ninguna.
 **CALLEES**
 No añadí ni cambié ninguno. Todas las regiones son secciones `lines`, así que la tabla de callees no se consulta.
 
-Los ficheros están en `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-cpu/mame-cpu-01`: `check-m68000-vectors.txt`, `review-m68000-vectors.txt`, `counts.md` y `times.tsv`.
+Los ficheros están en `$KB_STATE/lanes/mame-cpu/mame-cpu-01`: `check-m68000-vectors.txt`, `review-m68000-vectors.txt`, `counts.md` y `times.tsv`.

@@ -1,6 +1,6 @@
 SLICE
 
-dx-bios-04 of lane dx-bios, dictionaries `int16` and `int1a`, emulator dosbox-x. Dictionary files written in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-bios/pkg/knowledge_rows/`; reviews, counts and times in the slice folder.
+dx-bios-04 of lane dx-bios, dictionaries `int16` and `int1a`, emulator dosbox-x. Dictionary files written in `$KB_STATE/lanes/dx-bios/pkg/knowledge_rows/`; reviews, counts and times in the slice folder.
 
 WRITTEN
 

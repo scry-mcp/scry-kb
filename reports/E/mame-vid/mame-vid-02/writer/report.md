@@ -30,7 +30,7 @@ None about the check's rules. For the lane: if no one supplies a usable capture 
 **CALLEES**
 None added or changed.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-vid/mame-vid-02/`:
+Files are in `$KB_STATE/lanes/mame-vid/mame-vid-02/`:
 - `counts.md`
 - `times.tsv`
 - `review-sega315_5313.txt`

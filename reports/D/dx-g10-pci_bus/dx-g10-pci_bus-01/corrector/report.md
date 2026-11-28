@@ -1,5 +1,5 @@
 SLICE
-dx-g10-pci_bus-01, lane dx-g10-pci_bus, dictionary pci_bus. Edited `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g10-pci_bus/pkg/knowledge_rows/pci_bus.json`; wrote `corrector/corrections.tsv` and regenerated `review-pci_bus.txt` in the slice folder.
+dx-g10-pci_bus-01, lane dx-g10-pci_bus, dictionary pci_bus. Edited `$KB_STATE/lanes/dx-g10-pci_bus/pkg/knowledge_rows/pci_bus.json`; wrote `corrector/corrections.tsv` and regenerated `review-pci_bus.txt` in the slice folder.
 
 FIXED: 6
 - `0xCF8` row 102 (over): added the quote of `write_pci_addr` at `src/hardware/pci_bus.cpp:54-58`; with 84-85 the read returns the value stored at 58.

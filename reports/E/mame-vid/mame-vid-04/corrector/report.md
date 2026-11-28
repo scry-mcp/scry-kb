@@ -34,7 +34,7 @@ ALSO CHANGED: 13 rows no reader refuted, each with its code line in `corrector/c
 
 QUESTIONS: none.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-vid/mame-vid-04/`:
+Files are in `$KB_STATE/lanes/mame-vid/mame-vid-04/`:
 - `corrector/corrections.tsv`
 - `review-sega315_5313-device.txt`
 - `review-sega315_5313.txt`

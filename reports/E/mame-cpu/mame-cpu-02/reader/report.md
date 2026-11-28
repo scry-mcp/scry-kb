@@ -1,4 +1,4 @@
-SLICE mame-cpu-02. Files: `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-cpu/mame-cpu-02/reader/reader.tsv` and `times.tsv`.
+SLICE mame-cpu-02. Files: `$KB_STATE/lanes/mame-cpu/mame-cpu-02/reader/reader.tsv` and `times.tsv`.
 
 **Read:** 22 entries (10 of `m68000-vectors`, 7 of `m6809-vectors`, 5 of `v30-vectors`). That is 171 rows and 55 `agrees` closures. Closures of kind key, layout, log or parent were not judged separately. The one `parent` closure, on the 6809 reset entry, is held by the NMI entry's `agrees` row 9, so it stands.
 

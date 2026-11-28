@@ -40,4 +40,4 @@ CALLEES
 - `write_byte` is `writes`, and `load_vram_addr`, `write_memory`, `cram_write`, `check_pending_flags`, `vcount`, `hcount` and `hcount_latch` are `open`.
 - Audit: the sonnet auditor reported 13 findings. I read the code lines for each, and all stood in full or in part: overclaimed mode and bit sentences, missing preconditions (a status read, the R0/R1 interrupt update), `agrees` that cited too little for the control-write mode rows, and an "SN76489" name that no cited line shows. I fixed them. The cap of two review passes is reached.
 - One finding I did not change: R0 row 1 and the R3 and R4 diagram rows are closed on the store of line 896 only, which is the accepted way to close a row about a stored value. A reader may still judge them thin.
-- Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-vid/mame-vid-01/`: `review-<dictionary>.txt` for the three dictionaries, `counts.md`, `times.tsv`. The scripts that generate the JSON are in `writer/`.
+- Files are in `$KB_STATE/lanes/mame-vid/mame-vid-01/`: `review-<dictionary>.txt` for the three dictionaries, `counts.md`, `times.tsv`. The scripts that generate the JSON are in `writer/`.

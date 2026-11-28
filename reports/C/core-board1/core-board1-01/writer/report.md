@@ -66,4 +66,4 @@ QUESTIONS
 CALLEES
 No decision added or changed in `callees.json`.
 
-Files are in the slice folder: `review-<dictionary>.txt` for each of the five dictionaries, `counts.md`, `times.tsv`. The dictionaries are in `/Users/marcos/.local/state/scry/kb-groups/lanes/core-board1/pkg/knowledge_rows/chips`.
+Files are in the slice folder: `review-<dictionary>.txt` for each of the five dictionaries, `counts.md`, `times.tsv`. The dictionaries are in `$KB_STATE/lanes/core-board1/pkg/knowledge_rows/chips`.

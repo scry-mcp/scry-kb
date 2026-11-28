@@ -1,7 +1,7 @@
 # wss slice dx-g10-wss-02
 
 Dictionary: `wss` (Windows Sound System window / CS4231 codec), package
-`/Users/marcos/.local/state/scry/kb-groups/lanes/dx-g10-wss/pkg/knowledge_rows/wss.json`.
+`$KB_STATE/lanes/dx-g10-wss/pkg/knowledge_rows/wss.json`.
 
 ## Entries
 

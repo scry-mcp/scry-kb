@@ -1,4 +1,4 @@
-SLICE: dx-d3-01, lane dx-d3, dictionary `bda` (kind `memory`), entries 0040:0000..004E, emulator dosbox-x. The dictionary is at `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-d3/pkg/knowledge_rows/bda.json`; `review-bda.txt`, `counts.md` and `times.tsv` are in the slice folder.
+SLICE: dx-d3-01, lane dx-d3, dictionary `bda` (kind `memory`), entries 0040:0000..004E, emulator dosbox-x. The dictionary is at `$KB_STATE/lanes/dx-d3/pkg/knowledge_rows/bda.json`; `review-bda.txt`, `counts.md` and `times.tsv` are in the slice folder.
 
 WRITTEN: 30 entries, `ibm-pc:memory:0040:0000`, `0002`, `0004`, `0006`, `0008`, `000A`, `000C`, `000E`, `0010`, `0012`, `0013`, `0015`, `0016`, `0017`, `0018`, `0019`, `001A`, `001C`, `001E`, `003E`, `003F`, `0040`, `0041`, `0042`, `0043`, `0044`, `0049`, `004A`, `004C`, `004E`.
 

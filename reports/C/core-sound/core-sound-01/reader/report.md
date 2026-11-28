@@ -1,4 +1,4 @@
-SLICE core-sound-01. Los ficheros `reader.tsv` y `times.tsv` están en `/Users/marcos/.local/state/scry/kb-groups/lanes/core-sound/core-sound-01/reader`.
+SLICE core-sound-01. Los ficheros `reader.tsv` y `times.tsv` están en `$KB_STATE/lanes/core-sound/core-sound-01/reader`.
 
 **Rows read:** 150 (121 `doc`, 19 DOSBox-X, 10 MAME), over 22 entries (ymopl-device 2, ym3812 14, ymf262 6).
 **Closures read:** 115 (111 `agrees`, 4 `unfollowed`).

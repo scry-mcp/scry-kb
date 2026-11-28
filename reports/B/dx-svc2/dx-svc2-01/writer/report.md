@@ -29,4 +29,4 @@ CALLEES (all added, none changed):
 - `shared:ibm-pc:call:0x33/0x00/0x21`: `Mouse_Reset`. That entry belongs to a later slice and must hold the body, or `check` without `--partial` goes red.
 - `none:accessor`: `mem_readb`.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/dx-svc2/dx-svc2-01`: `review-int33.txt`, `counts.md`, `times.tsv` and `check-int33.txt`.
+Files are in `$KB_STATE/lanes/dx-svc2/dx-svc2-01`: `review-int33.txt`, `counts.md`, `times.tsv` and `check-int33.txt`.

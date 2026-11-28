@@ -28,4 +28,4 @@ None about the rules of the check. For the lane coordinator: three slices (01, 0
 **CALLEES**
 None added or changed.
 
-Files are in `/Users/marcos/.local/state/scry/kb-groups/lanes/mame-vid/mame-vid-03/`: `counts.md`, `times.tsv`, and one `review-<dictionary>.txt` for each of the four dictionaries (each says no dictionary was written).
+Files are in `$KB_STATE/lanes/mame-vid/mame-vid-03/`: `counts.md`, `times.tsv`, and one `review-<dictionary>.txt` for each of the four dictionaries (each says no dictionary was written).
