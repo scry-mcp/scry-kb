@@ -3,6 +3,8 @@ paths:
   - "README.md"
   - "NOTICE"
   - "INVENTORY.md"
+  - "CHANGELOG.md"
+  - "docs/schema.md"
   - "harness/README.md"
   - "reports/**"
 ---
@@ -19,12 +21,15 @@ paths:
 | front door | `README.md` | a visitor who wants to know what this repository is and where the material comes from | a short statement of what it is, a table of what it holds, how to check the material, and the notices. No history, no measurement, no backlog | English |
 | notices | `NOTICE` | somebody checking the origin and the terms of a part | one section per material: what it is, its copyright notice, the terms its origin sets, and what the archive does with it | English |
 | inventory | `INVENTORY.md` | a reader who wants the numbers | generated from the trees and the manifest; never hand-written, so there is no prose to tune | English |
+| schema reference | `docs/schema.md` | somebody reading the published base from their own code | reference: what each table holds, the shape of a key, the schema version, and what a consumer may rely on | English |
+| changelog | `CHANGELOG.md` | somebody deciding whether to move to a later version of the published base | one section per version, above the last release, holding only what a consumer notices | English |
 | harness reference | `harness/README.md` | somebody running the harness or writing a case | reference: the three knobs, one row per script, and how the smoke cases run | English |
 | the record | `reports/**` | somebody reading how a slice was judged | a dated record, archived as written; never rewritten to match a later state | English |
 
 ## What is public and what is not
 
-- Public: `README.md`, `NOTICE`, `INVENTORY.md`, `harness/README.md` and the script sources.
+- Public: `README.md`, `NOTICE`, `INVENTORY.md`, `CHANGELOG.md`, `docs/schema.md`,
+  `harness/README.md` and the script sources.
 - The record under `reports/**` is published as it was written.
 - `CLAUDE.md` and `.claude/` are the session's tooling. They may name the assistant and its
   files, and they never carry a personal name, a home path, a cost, a machine name or a
