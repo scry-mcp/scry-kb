@@ -94,17 +94,22 @@ python3 harness/rows.sh index <package>/knowledge_rows --out <package>/knowledge
 ```
 
 **Changes.** Reopen the rows at fault, then read each one again against the code at the new pin
-and rewrite its `lines`, `text` and digest, or its note, as the code now says:
+and rewrite its `lines`, `text` and digest, or its note, as the code now says. The digest is the
+one `harness/rows.sh quote <ref> <lines>` prints for the span; `rows.sh check` reports "no longer
+gives its digest" until it is written, and `--stamp` only fills a missing digest, never a stale
+one:
 
 ```sh
-python3 harness/rows.sh reopen <dictionary> <entry>... --lock <rows lock> --part <emulator> \
+python3 harness/rows.sh reopen <dictionary> <entry>... \
+    --lock <tree>/knowledge_index/rows-lock.json --part <emulator> \
     --row <n> --by <who> --why "<what the pin move changed>"
 ```
 
 **Seal.** A reader who did not write the part seals it, after the rows are rewritten:
 
 ```sh
-python3 harness/rows.sh seal <dictionary> <entry>... --lock <rows lock> --part <emulator> \
+python3 harness/rows.sh seal <dictionary> <entry>... \
+    --lock <tree>/knowledge_index/rows-lock.json --part <emulator> \
     --by <reader> --writer <writer>
 ```
 

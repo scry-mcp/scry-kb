@@ -4,6 +4,7 @@ paths:
   - "NOTICE"
   - "INVENTORY.md"
   - "harness/README.md"
+  - "reports/**"
 ---
 
 > **This is the public-face profile of this repository.** It loads when one of the public
@@ -77,8 +78,9 @@ reader goes to for it. Words are counted in prose, outside code blocks and gener
 - The `claude` command, named where it is the program a reader runs, is a program's name and not
   a mention of the assistant; no other use of the name is exempt outside `CLAUDE.md` and
   `.claude/`.
-- A home-directory path, a personal name, a machine name and a cost are findings in any tracked
-  file; `CLAUDE.md` and `.claude/` are exempt from the tooling rule above, not from this one.
+- No public document names a machine, a home directory or a cost; the credits line below is the
+  one personal name it requires. `CLAUDE.md` and `.claude/` are exempt from the tooling rule
+  above, not from this one.
 - The README closes with the credits line, verbatim, its links resolving:
 
   `Developed by Optimiza ([Marcos Hernández](https://www.linkedin.com/in/optimiza/)), in collaboration with [MS-DOS Club](https://msdos.club) and its [podcast](https://www.ivoox.com/podcast-ms-dos-club_sq_f11160693_1.html).`

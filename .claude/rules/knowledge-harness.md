@@ -1,3 +1,11 @@
+---
+paths:
+  - "harness/**"
+  - "fetch.py"
+  - "manifest.tsv"
+  - "sources.tsv"
+---
+
 # The harness of the knowledge base
 
 This repository holds the method that built and judged the rows base of the three SCRY servers.
@@ -5,13 +13,10 @@ This file says how to run it and where its records are.
 
 ## The knobs
 
-| knob | default | what it points at |
-| --- | --- | --- |
-| `KB_STATE` | `~/.local/state/scry/kb-groups` | the lanes, the slices and the reports the harness writes |
-| `KB_SOURCES` | `~/.local/state/scry/sources` | Ralf Brown's list and the MAME release tarball |
-| `KB_TREES` | `~/Code` | where the three knowledge worktrees are |
-
-Nothing in the repository hardcodes a home path; set the three knobs and the scripts follow.
+The harness reads its layout from three environment variables; `harness/README.md` gives them,
+what each holds and their defaults, and `harness/lib.sh` resolves them. The scripts default to
+this fleet's layout, so the smoke run needs the checkouts beside this repository and the material
+under the XDG state directory; a run elsewhere sets the three knobs.
 
 ## The material
 
@@ -31,8 +36,13 @@ it byte for byte.
 
 - `harness/smoke/run.sh` runs one case per harness script against a throwaway state and fake
   trees; it exits non-zero on any failure.
-- `harness/test_restamp.py` is the restamp's own suite; run it from the core tree with
-  `uv run pytest`.
+- `harness/test_restamp.py` is the restamp's own suite; run it from the core checkout, because
+  its fixtures build with the shared package:
+
+  ```sh
+  (cd ../scry-core && PYTHONPATH=src uv run --no-sync python -m pytest \
+      "$OLDPWD/harness/test_restamp.py" -q -p no:reply_shapes -p no:cacheprovider)
+  ```
 
 ## The records
 
