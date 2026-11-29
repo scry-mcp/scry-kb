@@ -2,14 +2,17 @@
 
 **The method that wrote the SCRY knowledge base, and the material every row of it cites.**
 
-The knowledge base ships inside the SCRY MCP servers. This repository keeps how it was written:
-the harness that ran the lanes, the reports of how each slice was judged, and the sources each
-row quotes.
+The knowledge base is published here as `scry-kb-data`: one SQLite file and its manifest, built
+from the three knowledge trees. A patch release corrects the file, a minor adds entries or a
+dictionary, a major changes the schema. Consumers install the package and open the file
+`scry_kb_data.DB` names; `docs/schema.md` says what it holds.
 
 ## What is here
 
 | Path | Holds |
 |---|---|
+| `scry_kb_data/` | the published base, its manifest, and the module that names them |
+| `docs/schema.md` | the tables of the published base, and what a consumer may rely on |
 | `harness/` | the scripts, the writer, reader and corrector mandates, and the smoke cases |
 | `.claude/skills/kb-update/` | the procedure that turns a moved emulator pin into a plan |
 | `reports/` | the record of every slice, one folder per block, with the lane map and the block reports |
@@ -48,10 +51,13 @@ and compares it with the original hash.
 ## Checking the harness
 
 ```sh
+./harness/build.sh
 zsh harness/smoke/run.sh
 ```
 
-The smoke cases run one case per script and print `PASS` or `FAIL` for each; the run exits
+`harness/build.sh` rebuilds the published base from the three knowledge trees and checks it
+against its manifest; the same sources give the same bytes. The smoke cases run one case per
+script and print `PASS` or `FAIL` for each; the run exits
 non-zero if any failed. `harness/README.md` describes the scripts and `harness/inventory.py`.
 
 ## The three knobs

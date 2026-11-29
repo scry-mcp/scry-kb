@@ -8,14 +8,16 @@ live.
 
 The home of the method that produced the SCRY knowledge base: the harness, the mandates
 that ran the lanes, the reports of how each slice was judged, and the material every row cites.
-The base ships inside the SCRY MCP servers; this repository is how it was written and how it is
-kept honest. It is public: it publishes nothing of its own and makes no release.
+It is also where the base is published: `scry-kb-data` is one SQLite file and its manifest, built
+by `scry-core`'s builder and consumed by the servers and the site. A patch release corrects the
+file, a minor adds entries or a dictionary, a major changes the schema.
 
 ## Checking a change
 
 ```sh
 python3 fetch.py --verify
 python3 harness/inventory.py
+./harness/build.sh
 zsh harness/smoke/run.sh
 # the restamp's cases build fixtures with the shared package, so they run from its checkout
 (cd ../scry-core && PYTHONPATH=src uv run --no-sync python -m pytest \
@@ -29,6 +31,10 @@ document or change a stored file, update the manifest in the same commit.
 `harness/inventory.py` compares `INVENTORY.md` with what the three trees and the manifest would
 produce and exits non-zero when they differ; regenerate it with `--write` in the same commit
 that moves a dictionary. The smoke run holds that comparison as a case.
+
+`harness/build.sh` rebuilds the published base and checks it against its manifest; it needs the
+three checkouts clean and `scry-core` at a release tag. A release moves the version in
+`scry_kb_data/__init__.py` and rebuilds.
 
 ## How work is done here
 

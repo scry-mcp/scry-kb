@@ -1,5 +1,5 @@
 #!/bin/zsh
-# smoke/run.sh: one case per harness script, against a throwaway KB_STATE and fake trees.
+# smoke/run.sh: one case per lane and table script, against a throwaway KB_STATE and fake trees.
 # It starts no model and touches no real lane. The four cases that need scry_core read the
 # real trees read-only.
 H=${0:A:h:h}

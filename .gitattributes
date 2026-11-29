@@ -8,6 +8,7 @@
 *.tsv text eol=lf
 *.json text eol=lf
 *.txt text eol=lf
+*.toml text eol=lf
 .gitattributes text eol=lf
 # Ralf Brown's release and the document captures keep their own line endings.
 sources/rbil61/** binary

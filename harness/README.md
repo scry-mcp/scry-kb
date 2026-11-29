@@ -19,6 +19,9 @@ The shell scripts source `lib.sh`; the Python ones import `kb_paths.py`. Both re
 layout, and a change to the layout changes both. The checkouts are `scry-core` (which holds the
 rows tool), `scry-dosbox-x` and `scry-mame`.
 
+`build.sh` needs `uv` and `sqlite3`, and the three checkouts clean with `scry-core` at a release
+tag: the manifest records the commit every tree was read at.
+
 The writer, reader, corrector and fix-up mandates are in `mandates/`; the lane reads them from
 there. `unreadable.txt` stays in `KB_STATE` because it is a record of what was tried. The
 pin-move skill is the `kb-update` skill the session tooling carries; it reads `restamp.py`'s
@@ -28,6 +31,7 @@ report and turns it into a plan for the owner.
 
 | Script | What it does |
 |---|---|
+| `build.sh` | builds the published base from the three trees, checks `integrity_check` and the manifest, and writes `scry_kb_data/` |
 | `lane.sh <lane> [max]` | runs a lane's slices in order: writer, check, reader, corrector, check |
 | `inventory.py [--write]` | writes `INVENTORY.md` from the three trees' dictionaries and `manifest.tsv`; without `--write` it compares and fails when they differ |
 | `rows.sh <subcommand> ...` | the integrated rows tool with the pinned sources |
@@ -51,13 +55,14 @@ handed the covering entry.
 
 ## Checking the harness
 
-`smoke/run.sh` runs one case per script and prints `PASS` or `FAIL` for each, exiting non-zero if
+`smoke/run.sh` runs a case per lane and table script, printing `PASS` or `FAIL` for each and exiting non-zero if
 any failed. It starts no model, and most cases use a throwaway `KB_STATE` and fake trees. The few
 needing `scry_core`, the real dictionaries or the captures read the real checkouts and Ralf
 Brown's list read-only, so the whole run needs this fleet's layout.
 
 `restamp.py` carries its own cases in `test_restamp.py`. The inventory case runs `inventory.py`
-against the real trees and fails when `INVENTORY.md` is out of date.
+against the real trees and fails when `INVENTORY.md` is out of date. `build.sh` is its own check:
+it builds the base and compares the file with its manifest.
 
 ```sh
 zsh harness/smoke/run.sh

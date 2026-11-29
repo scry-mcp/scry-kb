@@ -1,0 +1,1202 @@
+{
+ "bytes": 5689344,
+ "dictionaries": [
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "am9517a-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 13,
+   "kind": "register",
+   "name": "am9517a",
+   "package": "scry_core",
+   "scope": "am9517a",
+   "served": 13
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "ins8250-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "ins8250",
+   "package": "scry_core",
+   "scope": "ins8250",
+   "served": 8
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "mc146818-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 15,
+   "kind": "register",
+   "name": "mc146818",
+   "package": "scry_core",
+   "scope": "mc146818",
+   "served": 15
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "mc6845-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 21,
+   "kind": "register",
+   "name": "mc6845",
+   "package": "scry_core",
+   "scope": "mc6845",
+   "served": 21
+  },
+  {
+   "entries": 12,
+   "kind": "command",
+   "name": "pic8259-commands",
+   "package": "scry_core",
+   "scope": "pic8259",
+   "served": 12
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "pic8259-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 4,
+   "kind": "register",
+   "name": "pic8259",
+   "package": "scry_core",
+   "scope": "pic8259",
+   "served": 4
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "pit8253-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 2,
+   "kind": "register",
+   "name": "pit8253",
+   "package": "scry_core",
+   "scope": "pit8253",
+   "served": 2
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "saa1099-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "saa1099",
+   "package": "scry_core",
+   "scope": "saa1099",
+   "served": 8
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "sn76496-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "sn76496",
+   "package": "scry_core",
+   "scope": "sn76496",
+   "served": 8
+  },
+  {
+   "entries": 14,
+   "kind": "register",
+   "name": "ym3812",
+   "package": "scry_core",
+   "scope": "ym3812",
+   "served": 14
+  },
+  {
+   "entries": 25,
+   "kind": "register",
+   "name": "ymf262",
+   "package": "scry_core",
+   "scope": "ymf262",
+   "served": 25
+  },
+  {
+   "entries": 2,
+   "kind": "device",
+   "name": "ymopl-device",
+   "package": "scry_core",
+   "scope": "chip",
+   "served": 2
+  },
+  {
+   "entries": 9,
+   "kind": "vector",
+   "name": "z80-vectors",
+   "package": "scry_core",
+   "scope": "z80",
+   "served": 9
+  },
+  {
+   "entries": 117,
+   "kind": "memory",
+   "name": "bda",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 117
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "cms",
+   "package": "scry_dosbox_x",
+   "scope": "gameblaster",
+   "served": 9
+  },
+  {
+   "entries": 3,
+   "kind": "register",
+   "name": "disney",
+   "package": "scry_dosbox_x",
+   "scope": "disney",
+   "served": 3
+  },
+  {
+   "entries": 195,
+   "kind": "error",
+   "name": "dos-errors",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 195
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "fdc",
+   "package": "scry_dosbox_x",
+   "scope": "fdc",
+   "served": 8
+  },
+  {
+   "entries": 1,
+   "kind": "register",
+   "name": "gameport",
+   "package": "scry_dosbox_x",
+   "scope": "gameport",
+   "served": 1
+  },
+  {
+   "entries": 45,
+   "kind": "register",
+   "name": "gus",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 45
+  },
+  {
+   "entries": 13,
+   "kind": "register",
+   "name": "ide",
+   "package": "scry_dosbox_x",
+   "scope": "ide",
+   "served": 13
+  },
+  {
+   "entries": 27,
+   "kind": "register",
+   "name": "imfc",
+   "package": "scry_dosbox_x",
+   "scope": "imfc",
+   "served": 27
+  },
+  {
+   "entries": 15,
+   "kind": "register",
+   "name": "innova",
+   "package": "scry_dosbox_x",
+   "scope": "innova",
+   "served": 15
+  },
+  {
+   "entries": 104,
+   "kind": "call",
+   "name": "int10",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 104
+  },
+  {
+   "entries": 21,
+   "kind": "call",
+   "name": "int13",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 21
+  },
+  {
+   "entries": 50,
+   "kind": "call",
+   "name": "int15",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 50
+  },
+  {
+   "entries": 21,
+   "kind": "call",
+   "name": "int16",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 21
+  },
+  {
+   "entries": 22,
+   "kind": "call",
+   "name": "int1a",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 22
+  },
+  {
+   "entries": 194,
+   "kind": "call",
+   "name": "int21",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 194
+  },
+  {
+   "entries": 58,
+   "kind": "call",
+   "name": "int2f",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 58
+  },
+  {
+   "entries": 75,
+   "kind": "call",
+   "name": "int31",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 75
+  },
+  {
+   "entries": 57,
+   "kind": "call",
+   "name": "int33",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 57
+  },
+  {
+   "entries": 44,
+   "kind": "call",
+   "name": "int67",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 44
+  },
+  {
+   "entries": 16,
+   "kind": "irq",
+   "name": "irqs",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 16
+  },
+  {
+   "entries": 36,
+   "kind": "register",
+   "name": "kbc8042",
+   "package": "scry_dosbox_x",
+   "scope": "kbc8042",
+   "served": 36
+  },
+  {
+   "entries": 80,
+   "kind": "input",
+   "name": "keys",
+   "package": "scry_dosbox_x",
+   "scope": "keys",
+   "served": 80
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "lpt",
+   "package": "scry_dosbox_x",
+   "scope": "lpt",
+   "served": 9
+  },
+  {
+   "entries": 8,
+   "kind": "memory",
+   "name": "memory",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 8
+  },
+  {
+   "entries": 19,
+   "kind": "command",
+   "name": "mpu401-commands",
+   "package": "scry_dosbox_x",
+   "scope": "mpu401",
+   "served": 19
+  },
+  {
+   "entries": 7,
+   "kind": "register",
+   "name": "mpu401",
+   "package": "scry_dosbox_x",
+   "scope": "mpu401",
+   "served": 7
+  },
+  {
+   "entries": 41,
+   "kind": "register",
+   "name": "pas",
+   "package": "scry_dosbox_x",
+   "scope": "pas",
+   "served": 41
+  },
+  {
+   "entries": 20,
+   "kind": "register",
+   "name": "pci_bus",
+   "package": "scry_dosbox_x",
+   "scope": "pci",
+   "served": 20
+  },
+  {
+   "entries": 240,
+   "kind": "port",
+   "name": "ports",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 240
+  },
+  {
+   "entries": 6,
+   "kind": "register",
+   "name": "ps1_sound",
+   "package": "scry_dosbox_x",
+   "scope": "ps1",
+   "served": 6
+  },
+  {
+   "entries": 65,
+   "kind": "command",
+   "name": "sblaster-commands",
+   "package": "scry_dosbox_x",
+   "scope": "sblaster",
+   "served": 65
+  },
+  {
+   "entries": 31,
+   "kind": "register",
+   "name": "sblaster",
+   "package": "scry_dosbox_x",
+   "scope": "sblaster",
+   "served": 31
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "speaker",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 1
+  },
+  {
+   "entries": 1,
+   "kind": "register",
+   "name": "tandy-palette",
+   "package": "scry_dosbox_x",
+   "scope": "tandy",
+   "served": 1
+  },
+  {
+   "entries": 7,
+   "kind": "port",
+   "name": "tandy",
+   "package": "scry_dosbox_x",
+   "scope": "tandy",
+   "served": 7
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "vattr",
+   "package": "scry_dosbox_x",
+   "scope": "vattr",
+   "served": 8
+  },
+  {
+   "entries": 27,
+   "kind": "register",
+   "name": "vcrtc",
+   "package": "scry_dosbox_x",
+   "scope": "vcrtc",
+   "served": 27
+  },
+  {
+   "entries": 4,
+   "kind": "register",
+   "name": "vdac",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 4
+  },
+  {
+   "entries": 64,
+   "kind": "vector",
+   "name": "vectors",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 64
+  },
+  {
+   "entries": 3,
+   "kind": "register",
+   "name": "vga_ati",
+   "package": "scry_dosbox_x",
+   "scope": "vga_ati",
+   "served": 3
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "vga_paradise",
+   "package": "scry_dosbox_x",
+   "scope": "vga_paradise",
+   "served": 9
+  },
+  {
+   "entries": 49,
+   "kind": "register",
+   "name": "vga_s3",
+   "package": "scry_dosbox_x",
+   "scope": "vga_s3",
+   "served": 49
+  },
+  {
+   "entries": 22,
+   "kind": "register",
+   "name": "vga_tseng",
+   "package": "scry_dosbox_x",
+   "scope": "vga_tseng",
+   "served": 22
+  },
+  {
+   "entries": 119,
+   "kind": "register",
+   "name": "vga_xga",
+   "package": "scry_dosbox_x",
+   "scope": "vga_xga",
+   "served": 119
+  },
+  {
+   "entries": 12,
+   "kind": "register",
+   "name": "vgfx",
+   "package": "scry_dosbox_x",
+   "scope": "vgfx",
+   "served": 12
+  },
+  {
+   "entries": 5,
+   "kind": "register",
+   "name": "vmisc",
+   "package": "scry_dosbox_x",
+   "scope": "vmisc",
+   "served": 5
+  },
+  {
+   "entries": 49,
+   "kind": "register",
+   "name": "vother",
+   "package": "scry_dosbox_x",
+   "scope": "vother",
+   "served": 49
+  },
+  {
+   "entries": 7,
+   "kind": "register",
+   "name": "vseq",
+   "package": "scry_dosbox_x",
+   "scope": "vseq",
+   "served": 7
+  },
+  {
+   "entries": 29,
+   "kind": "register",
+   "name": "wss",
+   "package": "scry_dosbox_x",
+   "scope": "wss",
+   "served": 29
+  },
+  {
+   "entries": 22,
+   "kind": "call",
+   "name": "xms",
+   "package": "scry_dosbox_x",
+   "scope": "ibm-pc",
+   "served": 22
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "6821pia-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "6850acia-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 4,
+   "kind": "register",
+   "name": "acia6850",
+   "package": "scry_mame",
+   "scope": "acia6850",
+   "served": 4
+  },
+  {
+   "entries": 34,
+   "kind": "register",
+   "name": "aica",
+   "package": "scry_mame",
+   "scope": "aica",
+   "served": 34
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "ay8910-device",
+   "package": "scry_mame",
+   "scope": "ay8910",
+   "served": 1
+  },
+  {
+   "entries": 7,
+   "kind": "register",
+   "name": "ay8910-registers",
+   "package": "scry_mame",
+   "scope": "ay8910",
+   "served": 7
+  },
+  {
+   "entries": 15,
+   "kind": "register",
+   "name": "c140",
+   "package": "scry_mame",
+   "scope": "c140",
+   "served": 15
+  },
+  {
+   "entries": 20,
+   "kind": "register",
+   "name": "c219",
+   "package": "scry_mame",
+   "scope": "c219",
+   "served": 20
+  },
+  {
+   "entries": 10,
+   "kind": "register",
+   "name": "c352",
+   "package": "scry_mame",
+   "scope": "c352",
+   "served": 10
+  },
+  {
+   "entries": 10,
+   "kind": "register",
+   "name": "c6280",
+   "package": "scry_mame",
+   "scope": "c6280",
+   "served": 10
+  },
+  {
+   "entries": 6,
+   "kind": "register",
+   "name": "es5505",
+   "package": "scry_mame",
+   "scope": "es5505",
+   "served": 6
+  },
+  {
+   "entries": 10,
+   "kind": "register",
+   "name": "es5506",
+   "package": "scry_mame",
+   "scope": "es5506",
+   "served": 10
+  },
+  {
+   "entries": 8,
+   "kind": "command",
+   "name": "hd44780",
+   "package": "scry_mame",
+   "scope": "hd44780",
+   "served": 8
+  },
+  {
+   "entries": 8,
+   "kind": "command",
+   "name": "i8251-commands",
+   "package": "scry_mame",
+   "scope": "i8251",
+   "served": 8
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "i8251-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 4,
+   "kind": "register",
+   "name": "i8251",
+   "package": "scry_mame",
+   "scope": "i8251",
+   "served": 4
+  },
+  {
+   "entries": 2,
+   "kind": "command",
+   "name": "i8255-commands",
+   "package": "scry_mame",
+   "scope": "i8255",
+   "served": 2
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "i8255-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "i8255",
+   "package": "scry_mame",
+   "scope": "i8255",
+   "served": 8
+  },
+  {
+   "entries": 14,
+   "kind": "register",
+   "name": "k007232",
+   "package": "scry_mame",
+   "scope": "k007232",
+   "served": 14
+  },
+  {
+   "entries": 17,
+   "kind": "register",
+   "name": "k054539",
+   "package": "scry_mame",
+   "scope": "k054539",
+   "served": 17
+  },
+  {
+   "entries": 34,
+   "kind": "vector",
+   "name": "m68000-vectors",
+   "package": "scry_mame",
+   "scope": "m68000",
+   "served": 34
+  },
+  {
+   "entries": 7,
+   "kind": "vector",
+   "name": "m6809-vectors",
+   "package": "scry_mame",
+   "scope": "m6809",
+   "served": 7
+  },
+  {
+   "entries": 10,
+   "kind": "command",
+   "name": "mc68681-commands",
+   "package": "scry_mame",
+   "scope": "mc68681",
+   "served": 10
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "mc68681-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 31,
+   "kind": "register",
+   "name": "mc68681",
+   "package": "scry_mame",
+   "scope": "mc68681",
+   "served": 31
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "msm5205-device",
+   "package": "scry_mame",
+   "scope": "msm5205",
+   "served": 1
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "msm5205",
+   "package": "scry_mame",
+   "scope": "msm5205",
+   "served": 9
+  },
+  {
+   "entries": 23,
+   "kind": "register",
+   "name": "nes_apu",
+   "package": "scry_mame",
+   "scope": "nes_apu",
+   "served": 23
+  },
+  {
+   "entries": 2,
+   "kind": "command",
+   "name": "okim6295-commands",
+   "package": "scry_mame",
+   "scope": "okim6295",
+   "served": 2
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "okim6295-device",
+   "package": "scry_mame",
+   "scope": "okim6295",
+   "served": 1
+  },
+  {
+   "entries": 2,
+   "kind": "register",
+   "name": "okim6295",
+   "package": "scry_mame",
+   "scope": "okim6295",
+   "served": 2
+  },
+  {
+   "entries": 8,
+   "kind": "register",
+   "name": "pia6821",
+   "package": "scry_mame",
+   "scope": "pia6821",
+   "served": 8
+  },
+  {
+   "entries": 15,
+   "kind": "register",
+   "name": "pokey",
+   "package": "scry_mame",
+   "scope": "pokey",
+   "served": 15
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "ppu2c0x",
+   "package": "scry_mame",
+   "scope": "ppu2c0x",
+   "served": 9
+  },
+  {
+   "entries": 7,
+   "kind": "register",
+   "name": "qsound",
+   "package": "scry_mame",
+   "scope": "qsound",
+   "served": 7
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "rf5c68",
+   "package": "scry_mame",
+   "scope": "rf5c68",
+   "served": 9
+  },
+  {
+   "entries": 22,
+   "kind": "register",
+   "name": "scsp",
+   "package": "scry_mame",
+   "scope": "scsp",
+   "served": 22
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "sega315_5124-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 12,
+   "kind": "register",
+   "name": "sega315_5124-regs",
+   "package": "scry_mame",
+   "scope": "sega315_5124",
+   "served": 12
+  },
+  {
+   "entries": 6,
+   "kind": "register",
+   "name": "sega315_5124",
+   "package": "scry_mame",
+   "scope": "sega315_5124",
+   "served": 6
+  },
+  {
+   "entries": 3,
+   "kind": "command",
+   "name": "sega315_5313-commands",
+   "package": "scry_mame",
+   "scope": "sega315_5313",
+   "served": 3
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "sega315_5313-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 28,
+   "kind": "register",
+   "name": "sega315_5313-regs",
+   "package": "scry_mame",
+   "scope": "sega315_5313",
+   "served": 28
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "sega315_5313",
+   "package": "scry_mame",
+   "scope": "sega315_5313",
+   "served": 9
+  },
+  {
+   "entries": 9,
+   "kind": "register",
+   "name": "tms9928a",
+   "package": "scry_mame",
+   "scope": "tms9928a",
+   "served": 9
+  },
+  {
+   "entries": 16,
+   "kind": "command",
+   "name": "upd1990a-commands",
+   "package": "scry_mame",
+   "scope": "upd1990a",
+   "served": 16
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "upd1990a-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 10,
+   "kind": "register",
+   "name": "upd1990a",
+   "package": "scry_mame",
+   "scope": "upd1990a",
+   "served": 10
+  },
+  {
+   "entries": 5,
+   "kind": "command",
+   "name": "upd7759-commands",
+   "package": "scry_mame",
+   "scope": "upd7759",
+   "served": 5
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "upd7759-device",
+   "package": "scry_mame",
+   "scope": "upd7759",
+   "served": 1
+  },
+  {
+   "entries": 5,
+   "kind": "register",
+   "name": "upd7759",
+   "package": "scry_mame",
+   "scope": "upd7759",
+   "served": 5
+  },
+  {
+   "entries": 5,
+   "kind": "vector",
+   "name": "v30-vectors",
+   "package": "scry_mame",
+   "scope": "v30",
+   "served": 5
+  },
+  {
+   "entries": 49,
+   "kind": "register",
+   "name": "v9938",
+   "package": "scry_mame",
+   "scope": "v9938",
+   "served": 49
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "x1010-device",
+   "package": "scry_mame",
+   "scope": "x1010",
+   "served": 1
+  },
+  {
+   "entries": 11,
+   "kind": "register",
+   "name": "x1010-registers",
+   "package": "scry_mame",
+   "scope": "x1010",
+   "served": 11
+  },
+  {
+   "entries": 21,
+   "kind": "register",
+   "name": "ym2151",
+   "package": "scry_mame",
+   "scope": "ym2151",
+   "served": 21
+  },
+  {
+   "entries": 29,
+   "kind": "register",
+   "name": "ym2203",
+   "package": "scry_mame",
+   "scope": "ym2203",
+   "served": 29
+  },
+  {
+   "entries": 60,
+   "kind": "register",
+   "name": "ym2608",
+   "package": "scry_mame",
+   "scope": "ym2608",
+   "served": 60
+  },
+  {
+   "entries": 57,
+   "kind": "register",
+   "name": "ym2610",
+   "package": "scry_mame",
+   "scope": "ym2610",
+   "served": 57
+  },
+  {
+   "entries": 29,
+   "kind": "register",
+   "name": "ym2612",
+   "package": "scry_mame",
+   "scope": "ym2612",
+   "served": 29
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "ym3526-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 13,
+   "kind": "register",
+   "name": "ym3526",
+   "package": "scry_mame",
+   "scope": "ym3526",
+   "served": 13
+  },
+  {
+   "entries": 17,
+   "kind": "register",
+   "name": "ymf278b",
+   "package": "scry_mame",
+   "scope": "ymf278b",
+   "served": 17
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "ymopm-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 4,
+   "kind": "device",
+   "name": "ymopn-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 4
+  },
+  {
+   "entries": 16,
+   "kind": "command",
+   "name": "z80scc-commands",
+   "package": "scry_mame",
+   "scope": "z80scc",
+   "served": 16
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "z80scc-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 15,
+   "kind": "register",
+   "name": "z80scc-ports",
+   "package": "scry_mame",
+   "scope": "z80scc",
+   "served": 15
+  },
+  {
+   "entries": 22,
+   "kind": "register",
+   "name": "z80scc",
+   "package": "scry_mame",
+   "scope": "z80scc",
+   "served": 22
+  },
+  {
+   "entries": 11,
+   "kind": "command",
+   "name": "z80sio-commands",
+   "package": "scry_mame",
+   "scope": "z80sio",
+   "served": 11
+  },
+  {
+   "entries": 1,
+   "kind": "device",
+   "name": "z80sio-device",
+   "package": "scry_mame",
+   "scope": "chip",
+   "served": 1
+  },
+  {
+   "entries": 4,
+   "kind": "register",
+   "name": "z80sio-ports",
+   "package": "scry_mame",
+   "scope": "z80sio",
+   "served": 4
+  },
+  {
+   "entries": 11,
+   "kind": "register",
+   "name": "z80sio",
+   "package": "scry_mame",
+   "scope": "z80sio",
+   "served": 11
+  }
+ ],
+ "format": "scry-kb-manifest/1",
+ "integrity": "ok",
+ "pins": {
+  "dosbox-x": "2a43c7335efd91f87bf5582245abdd5b3f18d5d4",
+  "mame": "mame0289"
+ },
+ "release": {
+  "core": {
+   "commit": "772822714b98c1e30f7f56356062b7a55155ffa0",
+   "tag": "v0.127.0"
+  },
+  "kb_version": "1.0.0",
+  "servers": {
+   "scry-dosbox-x": "61f3413cae718a878a9d4dd4d729322311d13205",
+   "scry-mame": "1471a2cdca5378ffebdabbd253ceb41b862ec520"
+  }
+ },
+ "schema": 1,
+ "sha256": "2c8a13759e37d99549e23ee1f8973483dd96fb743ac35e1fb2981a0d8c5af9fa",
+ "sources": [
+  "scry_core",
+  "scry_dosbox_x",
+  "scry_mame"
+ ],
+ "totals": {
+  "entries": 3103,
+  "held": 0,
+  "served": 3103
+ }
+}

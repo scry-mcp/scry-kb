@@ -1,0 +1,30 @@
+[project]
+name = "scry-kb-data"
+dynamic = ["version"]
+description = "The SCRY knowledge base, published once as one SQLite file with the manifest that describes it"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.hatch.version]
+path = "scry_kb_data/__init__.py"
+pattern = 'DB_NAME = "scry-kb-(?P<version>[^"]+)\.sqlite"'
+
+[tool.hatch.build.targets.wheel]
+packages = ["scry_kb_data"]
+
+[tool.hatch.build.targets.sdist]
+# The repository holds the captures and the MAME tarball, hundreds of megabytes a consumer of
+# the base never needs; the sdist carries the package and the documents that describe it.
+include = [
+  "scry_kb_data/",
+  "docs/schema.md",
+  "README.md",
+  "CHANGELOG.md",
+  "NOTICE",
+  "pyproject.toml",
+]
+exclude = ["harness/"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
