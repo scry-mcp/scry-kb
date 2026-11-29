@@ -19,7 +19,7 @@ done). Two things are left, and both are yours:
    `uv run python -m scry_core.knowledge.rows --mame "$KB_SOURCES"/sources/mame-mame0289
    --dosbox "$KB_TREES"/dosbox-x-presence --rbil "$KB_SOURCES"/sources/rbil61
    --datasheets "$KB_SOURCES"/documents check --partial <dictionary>`
-   (run from `the scry-core-knowledge worktree`, which holds the tool; that tree is
+   (run from `the scry-core checkout`, which holds the tool; that tree is
    not yours to change). Where your settled decision changes a dictionary's closure, fix
    the closure, not the sentence: if a call now writes, a row that cited it as an effect
    uses the call with `writes`, and one that had closed it `unfollowed` is opened and closed

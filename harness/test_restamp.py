@@ -71,7 +71,7 @@ def run(tmp_path: Path, quotes: list[tuple[str, str]], old: str, new: str,
     for ref, lines in quotes:
         first, last = (int(n) for n in (lines.split("-") + [lines.split("-")[0]])[:2])
         _DIGESTS[(ref, lines)] = stamp(old.splitlines()[first - 1:last])
-    make_dictionary(tmp_path / "trees" / "scry-core-knowledge", quotes, scheme, sub)
+    make_dictionary(tmp_path / "trees" / "scry-core", quotes, scheme, sub)
     return subprocess.run(
         [sys.executable, str(SCRIPT), scheme, "--pin", pin, "--new-ref", "pin1",
          "--tree", str(new_tree), "--report-dir", str(tmp_path / "report")],
@@ -166,7 +166,7 @@ def test_a_citation_missing_at_the_new_ref_keeps_the_rest_of_the_report(tmp_path
     _DIGESTS.clear()
     for ref, lines in quotes:
         _DIGESTS[(ref, lines)] = stamp(OLD.splitlines()[3:6])
-    make_dictionary(tmp_path / "trees" / "scry-core-knowledge", quotes, "mame")
+    make_dictionary(tmp_path / "trees" / "scry-core", quotes, "mame")
     done = subprocess.run(
         [sys.executable, str(SCRIPT), "mame", "--pin", "mame0289", "--new-ref", "pin1",
          "--tree", str(new_tree), "--report-dir", str(tmp_path / "report")],
@@ -196,7 +196,7 @@ def test_dosbox_x_reads_both_refs_from_the_checkout(tmp_path: Path) -> None:
     second = commit("new")
     _DIGESTS.clear()
     _DIGESTS[("dosbox-x:src/x.cpp inner", "4-6")] = stamp(OLD.splitlines()[3:6])
-    make_dictionary(tmp_path / "trees" / "scry-core-knowledge",
+    make_dictionary(tmp_path / "trees" / "scry-core",
                     [("dosbox-x:src/x.cpp inner", "4-6")], "dosbox-x")
     done = subprocess.run(
         [sys.executable, str(SCRIPT), "dosbox-x", "--pin", first, "--new-ref", second,

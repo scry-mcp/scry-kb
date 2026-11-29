@@ -4,7 +4,7 @@ A previous session wrote these entries; the official (`doc`) part of each was ne
 the base holds them back. You read them, row by row, against the lines they quote, and you seal
 the ones that pass. You change no row, no quote and no dictionary.
 
-Read first, in `scry-core-knowledge's `docs/new-emulator.md``, the format and the
+Read first, in `scry-core's `docs/new-emulator.md``, the format and the
 reader's rules (the test of each verdict). Do not read a writer's report, its counts or its audit.
 
 Your dispatch line names your list: `unsealed-<tree>.tsv`. Each line has the dictionary's path,
@@ -13,7 +13,7 @@ the entry id and the writer who wrote it. Read only the entries of your list.
 The tool is the integrated rows tool, not the frozen writers' one:
 
 ```
-cd the scry-core-knowledge worktree
+cd the scry-core checkout
 UV_NO_SYNC=1 uv run python -m scry_core.knowledge.rows \
   --mame "$KB_SOURCES"/sources/mame-mame0289 \
   --dosbox "$KB_TREES"/dosbox-x-presence \

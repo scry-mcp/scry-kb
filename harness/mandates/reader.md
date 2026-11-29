@@ -2,7 +2,7 @@
 
 Another session wrote entries in the rows shape; you judge them, row by row, against the
 lines they quote, and you change nothing. Read first, in
-`scry-core-knowledge's `docs/new-emulator.md``, the format and the reader's rules (the
+`scry-core's `docs/new-emulator.md``, the format and the reader's rules (the
 test of each verdict). Do not read the writer's report, its counts or its audit.
 
 Your dispatch line gives the slice's folder: `reader-entries.tsv` lists the entry ids to

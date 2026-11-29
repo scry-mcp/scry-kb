@@ -6,7 +6,7 @@ live.
 
 ## What this repository is
 
-The private home of the method that produced the SCRY knowledge base: the harness, the mandates
+The home of the method that produced the SCRY knowledge base: the harness, the mandates
 that ran the lanes, the reports of how each slice was judged, and the material every row cites.
 The base ships inside the SCRY MCP servers; this repository is how it was written and how it is
 kept honest. It is public: it publishes nothing of its own and makes no release.
@@ -17,8 +17,8 @@ kept honest. It is public: it publishes nothing of its own and makes no release.
 python3 fetch.py --verify
 python3 harness/inventory.py
 zsh harness/smoke/run.sh
-# the restamp's cases build fixtures with the shared package, so they run from its worktree
-(cd ../scry-core-knowledge && PYTHONPATH=src uv run --no-sync python -m pytest \
+# the restamp's cases build fixtures with the shared package, so they run from its checkout
+(cd ../scry-core && PYTHONPATH=src uv run --no-sync python -m pytest \
     "$OLDPWD/harness/test_restamp.py" -q -p no:reply_shapes -p no:cacheprovider)
 ```
 
@@ -41,28 +41,24 @@ that moves a dictionary. The smoke run holds that comparison as a case.
 ## Rules
 
 Path-scoped rules live in `.claude/rules/` and load when a file they govern is opened:
-`knowledge-harness.md` for the harness. The method's own rules are below.
+`knowledge-harness.md` for the harness and `public-face.md` for the public documents. The
+method's own rules are below.
 
 ## The knowledge-base method
 
-Three environment variables decide every path, and nothing else does:
-
-| Knob | Default | Holds |
-|---|---|---|
-| `KB_STATE` | `~/.local/state/scry/kb-groups` | the lanes, `slices.tsv`, `status.tsv`, `logs/`, `unreadable.txt` |
-| `KB_SOURCES` | `~/.local/state/scry` | the working copy: `sources/mame-mame0289`, `sources/rbil61`, `documents/` |
-| `KB_TREES` | `~/Code` | the three knowledge worktrees and `dosbox-x-presence` |
-
-`harness/lib.sh` and `harness/kb_paths.py` resolve the same layout from them. The captures are
+Three environment variables decide every path, and nothing else does; `harness/README.md` gives
+them, what each holds and their defaults, and `harness/lib.sh` resolves them. The captures are
 immutable: a server's row quotes a capture's lines, so a capture is never regenerated or edited.
 
 - Smoke cases: `zsh harness/smoke/run.sh`; a case that cannot run is `BLOCKED`, never green.
-- Restamp cases: `harness/test_restamp.py`, run from the scry-core worktree as `README.md` shows.
+- Restamp cases: `harness/test_restamp.py`, run from the scry-core checkout as `harness/README.md`
+  shows.
 - Records: `reports/<block>/<lane>/<slice>/` for each slice, `reports/map/` for the lane map,
   `harness/mandates/` for the mandates the lanes read, `.claude/skills/kb-update/` for the
   pin-move skill.
 - Material: `documents/` and `sources/` here are the archive; `fetch.py --verify` checks every
-  hash, and `fetch.py --materialise DIR` rebuilds the MAME tree the rows tool reads.
+  hash, and `fetch.py --materialise "$KB_SOURCES/sources"` extracts `mame-mame0289` under it,
+  which is the tree the rows tool reads.
 - Inventory: `INVENTORY.md` is generated from the three trees and `manifest.tsv`; move it with
   `harness/inventory.py --write` and let `harness/smoke/run.sh` hold the comparison.
 

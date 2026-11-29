@@ -1,7 +1,7 @@
 # Closing the `state` items of entries already written
 
 The tool gained one kind of owed item after these entries were written. Read first, in
-`scry-core-knowledge's `docs/new-emulator.md``, what a `state` item is and how it closes,
+`scry-core's `docs/new-emulator.md``, what a `state` item is and how it closes,
 then `harness/mandates/writer.md` (its rules bind you).
 
 A `state` item says: this entry's code hands out a member (returns it, or puts it in a

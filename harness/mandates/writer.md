@@ -11,7 +11,7 @@ at the end, never a question to the owner.
 
 ## Read first, whole
 
-1. `scry-core-knowledge's `docs/new-emulator.md``: the rows recipe, the format
+1. `scry-core's `docs/new-emulator.md``: the rows recipe, the format
    `scry-knowledge/2`, the closures, the callee table, the seal, and the writer's and reader's
    rules. This is the contract. Do not edit that tree.
 2. The knowledge-entry amendment of scry-core's presence-overlay plan, its last section

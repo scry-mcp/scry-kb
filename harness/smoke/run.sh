@@ -8,10 +8,10 @@ trap 'rm -rf "$T"' EXIT
 S=$T/state; SRC=$T/sources; TR=$T/trees
 mkdir -p $S/lanes $S/slots $S/logs; : > $S/status.tsv; : > $S/slices.tsv
 mkdir -p $SRC/sources/mame-mame0289 $SRC/sources/rbil61 $SRC/documents
-DX=$TR/scry-dosbox-x-knowledge/src/scry_dosbox_x
+DX=$TR/scry-dosbox-x/src/scry_dosbox_x
 mkdir -p $DX/knowledge_rows $DX/knowledge_index
-mkdir -p $TR/scry-core-knowledge/src/scry_core/knowledge_index
-mkdir -p $TR/scry-mame-knowledge/src/scry_mame/knowledge_rows
+mkdir -p $TR/scry-core/src/scry_core/knowledge_index
+mkdir -p $TR/scry-mame/src/scry_mame/knowledge_rows
 mkdir -p $TR/dosbox-x-presence
 F=$DX/knowledge_rows
 print -r -- '{"format":"scry-knowledge/2","scope":"test","kind":"dict","entries":[
@@ -133,7 +133,7 @@ printf '%s\n' 'int outer(void) {' '  return 1;' '}' '/* cite */' 'int inner(int 
   '  return x + 1;' '}' > $RSOLD
 printf '%s\n' 'int outer(void) {' '  int added;' '  return 1;' '}' '/* cite */' \
   'int inner(int x) {' '  return x + 1;' '}' > $RSNEW
-RSD=$TR/scry-core-knowledge/src/scry_core/knowledge_rows; mkdir -p $RSD
+RSD=$TR/scry-core/src/scry_core/knowledge_rows; mkdir -p $RSD
 python3 - "$RSOLD" "$RSD/r.json" <<'PY'
 import hashlib, json, pathlib, sys
 lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
@@ -153,29 +153,32 @@ print -r -- "$(cat $RSREPORT/*.md 2>/dev/null)" \
   && { print "PASS restamp/report"; ok=$((ok+1)); } || { print "FAIL restamp/report"; bad=$((bad+1)); }
 
 # rows.sh: the integrated tool answers over the real pinned sources.
-REAL=$HOME/Code
-out=$(KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry $H/rows.sh check --partial \
-  $REAL/scry-dosbox-x-knowledge/src/scry_dosbox_x/knowledge_rows/int13.json 2>&1)
+# The real-tree cases read the checkouts beside the repository and the state root under
+# XDG_STATE_HOME, which are the defaults lib.sh resolves with the knobs unset.
+REAL=${H:h:h}
+ST=${XDG_STATE_HOME:-$HOME/.local/state}/scry
+out=$(KB_TREES=$REAL KB_SOURCES=$ST $H/rows.sh check --partial \
+  $REAL/scry-dosbox-x/src/scry_dosbox_x/knowledge_rows/int13.json 2>&1)
 check_case rows/check $? 0 "TOTAL" "$out"
 
 # recheck: every finished slice's dictionary is checked.
 S2=$T/state2; mkdir -p $S2/lanes/dx-real/dx-real-01; : > $S2/lanes/dx-real/dx-real-01/DONE
 printf 'dx-real\tdx-real-01\tdx\tint13\t21\tdosbox-x\t%s\n' \
-  $REAL/scry-dosbox-x-knowledge/src/scry_dosbox_x/knowledge_rows > $S2/slices.tsv
-out=$(KB_STATE=$S2 KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry python3 $H/recheck.py 2>&1)
+  $REAL/scry-dosbox-x/src/scry_dosbox_x/knowledge_rows > $S2/slices.tsv
+out=$(KB_STATE=$S2 KB_TREES=$REAL KB_SOURCES=$ST python3 $H/recheck.py 2>&1)
 check_case recheck/check $? 0 "rc 0" "$out"
 
 # inventory: INVENTORY.md matches the dictionaries it was generated from.
 out=$(KB_TREES=$REAL python3 $H/inventory.py 2>&1); check_case inventory/check $? 0 "up to date" "$out"
 
 # base_state.py, unsealed.py, unsealed_parts.py: the real trees, read-only.
-CORE=$REAL/scry-core-knowledge
-out=$(cd $CORE && KB_STATE=$S KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry UV_NO_SYNC=1 uv run python $H/base_state.py 2>&1)
+CORE=$REAL/scry-core
+out=$(cd $CORE && KB_STATE=$S KB_TREES=$REAL KB_SOURCES=$ST UV_NO_SYNC=1 uv run python $H/base_state.py 2>&1)
 check_case base_state/reads $? 0 "core:" "$out"
 S3=$T/state3; mkdir -p $S3/lanes
-out=$(cd $CORE && KB_STATE=$S3 KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry UV_NO_SYNC=1 uv run python $H/unsealed.py 2>&1)
+out=$(cd $CORE && KB_STATE=$S3 KB_TREES=$REAL KB_SOURCES=$ST UV_NO_SYNC=1 uv run python $H/unsealed.py 2>&1)
 check_case unsealed/lists $? 0 "list written" "$out"
-out=$(cd $CORE && KB_STATE=$S3 KB_TREES=$REAL KB_SOURCES=$HOME/.local/state/scry UV_NO_SYNC=1 uv run python $H/unsealed_parts.py dx 2>&1)
+out=$(cd $CORE && KB_STATE=$S3 KB_TREES=$REAL KB_SOURCES=$ST UV_NO_SYNC=1 uv run python $H/unsealed_parts.py dx 2>&1)
 check_case unsealed_parts/lists $? 0 "dx list written" "$out"
 
 print ""

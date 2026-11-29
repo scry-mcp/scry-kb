@@ -2,15 +2,16 @@
 
 **The method that wrote the SCRY knowledge base, and the material every row of it cites.**
 
-The knowledge base ships inside the SCRY MCP servers. This repository keeps how it was written
-and how it is kept honest: the harness that ran the lanes, the reports of how each slice was
-judged, and the sources each row quotes.
+The knowledge base ships inside the SCRY MCP servers. This repository keeps how it was written:
+the harness that ran the lanes, the reports of how each slice was judged, and the sources each
+row quotes.
 
 ## What is here
 
 | Path | Holds |
 |---|---|
-| `harness/` | the scripts, the writer, reader and corrector mandates, the smoke cases and the pin-move skill |
+| `harness/` | the scripts, the writer, reader and corrector mandates, and the smoke cases |
+| `.claude/skills/kb-update/` | the procedure that turns a moved emulator pin into a plan |
 | `reports/` | the record of every slice, one folder per block, with the lane map and the block reports |
 | `documents/` | the captures and the pages they were captured from |
 | `sources/rbil61/` | Ralf Brown's Interrupt List, the pinned release |
@@ -56,16 +57,8 @@ non-zero if any failed. `harness/README.md` describes the scripts and `harness/i
 ## The three knobs
 
 The harness reads its layout from three environment variables, each defaulting to this fleet's
-layout. A run elsewhere sets the three and nothing else changes.
-
-| Knob | Default | Holds |
-|---|---|---|
-| `KB_STATE` | `~/.local/state/scry/kb-groups` | the lanes, the slice tables, the logs and the run's records |
-| `KB_SOURCES` | `~/.local/state/scry` | the working copy of the material |
-| `KB_TREES` | `~/Code` | the three knowledge worktrees and the DOSBox-X checkout |
-
-The shell scripts source `harness/lib.sh`; the Python ones import `harness/kb_paths.py`. Both
-resolve the same layout, so a change to one is a change to the other.
+layout; `harness/README.md` gives them, what each holds and their defaults. A run elsewhere sets
+the three and nothing else changes.
 
 ## Notices
 

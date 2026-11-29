@@ -1,24 +1,23 @@
 # The knowledge-base harness
 
-The scripts that ran the SCRY-MCP knowledge base: one lane of slices through writer, reader
-and corrector, the seal of what a slice wrote, and the tables each slice keeps. They live in
-this repository, beside the material the base was written from, so a later run reads the same
-harness the previous one ran and not a copy left loose in a state directory.
+The scripts that ran the SCRY-MCP knowledge base: one lane of slices through writer, reader and
+corrector, the seal of a slice's work, and the tables each slice keeps. They live here, beside the
+material they were written from, so a later run reads the same harness and not a copy left loose
+in a state directory.
 
 ## What it needs
 
-Three knobs, each with this fleet's layout as its default:
+The harness reads its layout from these environment variables, each defaulting to this fleet's:
 
-| Knob | Default | Holds |
+| knob | default | holds |
 |---|---|---|
-| `KB_STATE` | `~/.local/state/scry/kb-groups` | the lanes, `slices.tsv`, `status.tsv`, `logs/`, `unreadable.txt`, the one-off records |
-| `KB_SOURCES` | `~/.local/state/scry` | the pinned material: `sources/mame-mame0289`, `sources/rbil61`, `documents/` |
-| `KB_TREES` | `~/Code` | the three knowledge worktrees and `dosbox-x-presence` |
+| `KB_STATE` | `scry/kb-groups` under the XDG state directory | the lanes, `slices.tsv`, `status.tsv`, `logs/`, `unreadable.txt`, the one-off records |
+| `KB_SOURCES` | `scry` under the XDG state directory | the pinned material: `sources/mame-mame0289`, `sources/rbil61`, `documents/` |
+| `KB_TREES` | the directory beside this repository | the three knowledge checkouts and `dosbox-x-presence` |
 
 The shell scripts source `lib.sh`; the Python ones import `kb_paths.py`. Both resolve the same
-layout, and a change to the layout changes both. The worktrees are
-`scry-core-knowledge` (which holds the rows tool), `scry-dosbox-x-knowledge` and
-`scry-mame-knowledge`.
+layout, and a change to the layout changes both. The checkouts are `scry-core` (which holds the
+rows tool), `scry-dosbox-x` and `scry-mame`.
 
 The writer, reader, corrector and fix-up mandates are in `mandates/`; the lane reads them from
 there. `unreadable.txt` stays in `KB_STATE` because it is a record of what was tried. The
@@ -52,15 +51,16 @@ handed the covering entry.
 
 ## Checking the harness
 
-`smoke/run.sh` runs one case per script and prints `PASS` or `FAIL` for each; the run exits
-non-zero if any failed. Most cases use a throwaway `KB_STATE` and fake trees; the few that need
-`scry_core` or the real dictionaries read the three real worktrees, Ralf Brown's list and the
-captures read-only, so the whole run needs this fleet's layout. It starts no model.
-`restamp.py` carries its own cases in `test_restamp.py`. The inventory case runs
-`inventory.py` against the real trees and fails when `INVENTORY.md` is out of date.
+`smoke/run.sh` runs one case per script and prints `PASS` or `FAIL` for each, exiting non-zero if
+any failed. It starts no model, and most cases use a throwaway `KB_STATE` and fake trees. The few
+needing `scry_core`, the real dictionaries or the captures read the real checkouts and Ralf
+Brown's list read-only, so the whole run needs this fleet's layout.
+
+`restamp.py` carries its own cases in `test_restamp.py`. The inventory case runs `inventory.py`
+against the real trees and fails when `INVENTORY.md` is out of date.
 
 ```sh
 zsh harness/smoke/run.sh
-(cd ../scry-core-knowledge && PYTHONPATH=src uv run --no-sync python -m pytest \
+(cd ../scry-core && PYTHONPATH=src uv run --no-sync python -m pytest \
     "$OLDPWD/harness/test_restamp.py" -q -p no:reply_shapes -p no:cacheprovider)
 ```
