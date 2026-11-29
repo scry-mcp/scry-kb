@@ -36,7 +36,7 @@ listed and the callee table was not needed.
 ## Documents
 
 Found and added to the lane's document table (`pkg/knowledge_index/datasheets.json`) and to
-`~/.local/state/scry/documents/`:
+`$KB_SOURCES/documents/`:
 
 - Intel 82077SL CHMOS single-chip floppy disk controller, order 290410-001, May 1991.
   bitsavers.org capture `82077SL.pdf`, OCR, text capture with `pdftotext -raw` 26.10.0.

@@ -36,4 +36,4 @@ int1a	ibm-pc:call:0x1A/0xB1/0x0B	11	over	3282 shows the store; always and never 
 int1a	ibm-pc:call:0x1A/0x81	9	over	2862 and 10497 show the stores; the initialisation and BIOS-post contexts are around them, 2858-2865 and 10490-10500
 ```
 
-Checks run: source read at `$KB_TREES/dosbox-x-presence` (src/ints/bios.cpp 3015-3315, src/ints/bios_keyboard.cpp 1310-1600, src/ints/int_dosv.cpp 2655-2702, src/hardware/pci_bus.cpp 350-400 and 544-547, include/bios.h 94-95) and the list at `~/.local/state/scry/sources/rbil61` (INTERRUP.D, INTERRUP.E 1-67). The counting of rows and closures was checked with `awk -F'\t' 'NF!=5'` (no bad field) and per-entry counts against the review's printed rows.
+Checks run: source read at `$KB_TREES/dosbox-x-presence` (src/ints/bios.cpp 3015-3315, src/ints/bios_keyboard.cpp 1310-1600, src/ints/int_dosv.cpp 2655-2702, src/hardware/pci_bus.cpp 350-400 and 544-547, include/bios.h 94-95) and the list at `$KB_SOURCES/sources/rbil61` (INTERRUP.D, INTERRUP.E 1-67). The counting of rows and closures was checked with `awk -F'\t' 'NF!=5'` (no bad field) and per-entry counts against the review's printed rows.

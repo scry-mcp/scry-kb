@@ -60,7 +60,7 @@ GetDMAChannel, MIXER_FindChannel, SetIRQ, SetPlaybackDMA, SetMixerShim, SetAux, 
 
 - Found and added: `CS4231A.raw.txt`, Crystal Semiconductor CS4231A, DS139PP2, September 1994,
   a text layer, captured with `pdftotext -raw` 26.10.0. PDF and capture in
-  `~/.local/state/scry/documents/`; its row added to the package's
+  `$KB_SOURCES/documents/`; its row added to the package's
   `knowledge_index/datasheets.json`. It supplies the bits of R0-R3 and I8-I31 (keys 0x04-0x1B)
   and, in its CDB4231/4248 appendix, the board ID and auto-select register (keys 0x00-0x03).
 - Not found: no maker document gives the bit layout of the WSS auto-select register. Searched

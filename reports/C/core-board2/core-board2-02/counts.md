@@ -16,7 +16,7 @@ dosbox-x:VGA_StartResize (engine), mame:m_out_de_cb, mame:m_out_hsync_cb, mame:m
 - mc6845-device: header created (official ranges 3-9, 458-468, 536-551; engine list adjust, cclks_to_attotime).
 
 ## Documents
-- Found and added to the table: MC6845.raw.txt (Motorola MC6845 CRTC datasheet; the PDF carries an Acrobat OCR text layer, so class maker-datasheet, text ocr). Copy kept in ~/.local/state/scry/documents/MC6845.pdf and MC6845.raw.txt; second URL is the Wayback copy, byte-identical to the file read.
+- Found and added to the table: MC6845.raw.txt (Motorola MC6845 CRTC datasheet; the PDF carries an Acrobat OCR text layer, so class maker-datasheet, text ocr). Copy kept in $KB_SOURCES/documents/MC6845.pdf and MC6845.raw.txt; second URL is the Wayback copy, byte-identical to the file read.
 - Already in the table and used: MC146818A.raw.txt.
 - NEEDS-OCR: none.
 

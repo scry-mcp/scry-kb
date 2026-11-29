@@ -42,7 +42,7 @@ Decisions added (none changed):
 
 Found: IBM Personal System/2 Hardware Interface Technical Reference, Video Subsystems
 (September 1992), first edition, maker-guide, text layer, captured with `pdftotext -raw`
-26.10.0. The capture `PS2-Video-Subsystems.raw.txt` already sat in `~/.local/state/scry/documents/`;
+26.10.0. The capture `PS2-Video-Subsystems.raw.txt` already sat in `$KB_SOURCES/documents/`;
 no download was needed.
 
 Added: its row to `pkg/knowledge_index/datasheets.json` (the package's document table). The

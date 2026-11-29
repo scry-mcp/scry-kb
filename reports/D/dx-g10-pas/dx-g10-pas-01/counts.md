@@ -29,7 +29,7 @@
 - Found and added: `PASTECH-DeveloperToolkitReference.raw.txt`, Media Vision's *Pro
   AudioSpectrum Developer's Toolkit Reference*, July 1992. Class `maker-guide`, text `ocr`
   (the PDF's layer was made by Adobe Paper Capture in 2013), capture `pdftotext -raw`
-  26.10.0. The PDF and the capture are in `~/.local/state/scry/documents/`; the row is in
+  26.10.0. The PDF and the capture are in `$KB_SOURCES/documents/`; the row is in
   `../knowledge_index/datasheets.json` of this lane.
   - URL: https://www.symphoniae.com/soundcard/MediaVision/SDK/PASSDK_201.zip
   - Archive: http://mtrx.org/mirrors/misc/mindcandydvd.com/pub/misc/Hardware/Media%20Vision/PASSDK_201.zip

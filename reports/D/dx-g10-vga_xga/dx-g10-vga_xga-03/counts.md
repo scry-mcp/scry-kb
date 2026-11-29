@@ -48,7 +48,7 @@ Not written: none. Every listed key is written, ranged or covered in `merged.tsv
 
 - Found and added: S3 ViRGE Integrated 3D Accelerator, DB019-B, August 1996 (bitsavers, archive.org
   copy) as `S3-ViRGE.pdf` and the `pdftotext -raw` capture `S3-ViRGE.raw.txt` in
-  `~/.local/state/scry/documents/`, with its row in the package's `knowledge_index/datasheets.json`.
+  `$KB_SOURCES/documents/`, with its row in the package's `knowledge_index/datasheets.json`.
   Its text is an OCR layer; the capture is readable line by line.
 - Used, already held: `S3-Trio64.raw.txt` (DB014-B) and `S3-Trio64VPlus.raw.txt` (DB018-A).
 - Missing: none. No NEEDS-OCR.

@@ -66,7 +66,7 @@ pytest 4,735 passed, 2 skipped; coverage 97.94 against the floor 97.4.
 
 ## For the owner's QA
 
-- Read a sample: `~/.local/state/scry/kb-groups/rows.sh review
+- Read a sample: `$KB_STATE/rows.sh review
   $KB_TREES/scry-dosbox-x-knowledge/src/scry_dosbox_x/knowledge_rows/int21.json` (and
   `int10.json`, `int15.json`), where each row prints with the text of its lines.
 - The merged entry `0x10/0x12/BL=0x30` is one entry for the three old `0x10/0x12/0x00-02` keys,

@@ -13,7 +13,7 @@ CHECK
 `rows check --partial vmisc.json`: exit 0. `rows check vmisc.json` (whole, no partial): exit 0. `rows review` exit 0. One read-only audit (`opt-postwork-auditor`, sonnet) over the review returned 10 findings; each was re-read against the cited lines and all that stood were fixed (EGA-only 03CA handler; the retrace interrupt raised on EGA only; the "removes" hedge; the two omitted render-on-demand conditions; three quotes that did not carry the clause they were cited for; two OCR glyphs; one sentence asserting a registering half it did not quote). The dictionary still exits 0 after the fixes.
 
 DOCUMENTS
-Found: IBM Personal System/2 Hardware Interface Technical Reference, Video Subsystems (Sept 1992, first edition), maker-guide, text layer, `pdftotext -raw` 26.10.0. The capture `PS2-Video-Subsystems.raw.txt` was already in `~/.local/state/scry/documents/`; nothing downloaded, nothing OCR'd. Added: its row to `pkg/knowledge_index/datasheets.json`. No NEEDS-OCR.
+Found: IBM Personal System/2 Hardware Interface Technical Reference, Video Subsystems (Sept 1992, first edition), maker-guide, text layer, `pdftotext -raw` 26.10.0. The capture `PS2-Video-Subsystems.raw.txt` was already in `$KB_SOURCES/documents/`; nothing downloaded, nothing OCR'd. Added: its row to `pkg/knowledge_index/datasheets.json`. No NEEDS-OCR.
 
 OLD ENTRY WRONG
 - `0x3B0`, `0x3B2`, `0x3B6` are named "DAC data (VGA/CGA)": the document gives no DAC there (the DAC is at 03C6-03C9), and on the VGA build DOSBox-X registers nothing at those ports; only offsets 4 and 5 of the block are registered.

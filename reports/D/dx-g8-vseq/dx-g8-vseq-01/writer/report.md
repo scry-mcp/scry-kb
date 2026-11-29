@@ -12,7 +12,7 @@ CHECK
 - `slice_complete.py` over the slice: exit 0, "all entries written".
 
 DOCUMENTS
-Found and added: IBM, *PS/2 Hardware Interface Technical Reference, Video Subsystems* (42G2193, September 1992), text layer, `pdftotext -raw` 26.10.0, 444 pages; URL bitsavers.org, mirror ftp.mirrorservice.org, PDF and capture in `~/.local/state/scry/documents/` as `IBM-PS2-Video-Subsystems-42G2193.{pdf,raw.txt}`, row added to the lane's `knowledge_index/datasheets.json`. The sequencer section (2-44 to 2-52, capture lines 2797-3053) is the dictionary's official region. NEEDS-OCR: none.
+Found and added: IBM, *PS/2 Hardware Interface Technical Reference, Video Subsystems* (42G2193, September 1992), text layer, `pdftotext -raw` 26.10.0, 444 pages; URL bitsavers.org, mirror ftp.mirrorservice.org, PDF and capture in `$KB_SOURCES/documents/` as `IBM-PS2-Video-Subsystems-42G2193.{pdf,raw.txt}`, row added to the lane's `knowledge_index/datasheets.json`. The sequencer section (2-44 to 2-52, capture lines 2797-3053) is the dictionary's official region. NEEDS-OCR: none.
 
 OLD ENTRY WRONG
 No old dictionary existed for `vseq` (the lane's `knowledge_rows` held only `callees.json`), so there is nothing to contradict. One pointer is off by one, not a dictionary defect: the notes in `entries.tsv` place each read-back at 246/249/252/255/258, which are the `case` labels; the `return` lines the dictionary cites are 247/250/253/256/259.

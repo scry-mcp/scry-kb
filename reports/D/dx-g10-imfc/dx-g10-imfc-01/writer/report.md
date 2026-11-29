@@ -22,7 +22,7 @@ CHECK
 - `rows review` exit 0; its output is `review-imfc.txt` in the slice folder.
 
 DOCUMENTS
-- Found and added: IBM PC Music Feature Technical Reference, first edition, March 1987 (archive.org item `ibm-pc-music-feature-technical-reference`). Class `maker-guide`, text `ocr`, capture `IMFC-TechnicalReference.raw.txt` made with `pdftotext -raw` 26.10.0; the PDF and the capture are in `~/.local/state/scry/documents/`, and the row is in the lane's `knowledge_index/datasheets.json`. It documents the card's ports and its voice-parameter model, not the OPP's register numbers.
+- Found and added: IBM PC Music Feature Technical Reference, first edition, March 1987 (archive.org item `ibm-pc-music-feature-technical-reference`). Class `maker-guide`, text `ocr`, capture `IMFC-TechnicalReference.raw.txt` made with `pdftotext -raw` 26.10.0; the PDF and the capture are in `$KB_SOURCES/documents/`, and the row is in the lane's `knowledge_index/datasheets.json`. It documents the card's ports and its voice-parameter model, not the OPP's register numbers.
 - NEEDS-OCR: none. The chip is not in `unreadable.txt`.
 
 OLD ENTRY WRONG

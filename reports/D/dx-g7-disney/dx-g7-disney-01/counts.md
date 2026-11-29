@@ -59,7 +59,7 @@ No existing decision was changed.
 Found and added: Disney, *Programmer's Guide to the Disney Sound Source* (class
 `maker-guide`, 5 pages), archive.org item `dss-programmers-guide`
 (https://archive.org/details/dss-programmers-guide), a scan whose PDF carries an OCR text
-layer. The PDF and its capture are in `~/.local/state/scry/documents/` as
+layer. The PDF and its capture are in `$KB_SOURCES/documents/` as
 `DisneySoundSource-PG.pdf` and `DisneySoundSource-PG.raw.txt`; the row is in
 `pkg/knowledge_index/datasheets.json`.
 

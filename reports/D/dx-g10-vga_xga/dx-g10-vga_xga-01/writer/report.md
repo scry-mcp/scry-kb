@@ -14,7 +14,7 @@ No `merged.tsv` line is needed: every listed key lies inside its covering entry'
 - `rows check --partial .../vga_xga.json` exit code **0** (20 entries, 300 items, 0 open, 0 faults; official lines 199, every one owned by an entry).
 - `slice_complete.py` exit code **0** ("all entries written").
 
-**DOCUMENTS**: found and added, both maker datasheets from S3 Incorporated through bitsavers, captured with `pdftotext -raw` 26.10.0 and kept with their PDFs in `~/.local/state/scry/documents/`, with a row for each added to this lane's `pkg/knowledge_index/datasheets.json`:
+**DOCUMENTS**: found and added, both maker datasheets from S3 Incorporated through bitsavers, captured with `pdftotext -raw` 26.10.0 and kept with their PDFs in `$KB_SOURCES/documents/`, with a row for each added to this lane's `pkg/knowledge_index/datasheets.json`:
 - `S3-Trio64.raw.txt`, DB014-B "Trio32/Trio64 Integrated Graphics Accelerators", March 1995 (drawing registers).
 - `S3-Trio64VPlus.raw.txt`, DB018-A "Trio64V+ Integrated Graphics/Video Accelerator", July 1995 (the five streams processor registers).
 - NEEDS-OCR: none.

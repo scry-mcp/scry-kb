@@ -3,7 +3,7 @@ dx-d1-01, lane dx-d1: the dictionary `irqs` (kind `irq`, scope `ibm-pc`, source 
 
 WRITTEN
 16 of 16 entries: `ibm-pc:irq:0` through `ibm-pc:irq:15`, in
-`~/.local/state/scry/kb-groups/lanes/dx-d1/pkg/knowledge_rows/irqs.json`.
+`$KB_STATE/lanes/dx-d1/pkg/knowledge_rows/irqs.json`.
 31 `doc` rows from Ralf Brown's list (24 `is`, 7 `when`); 19 DOSBox-X notes (14 `place`,
 4 `differs`, 1 `absent`); 22 `agrees` verdict closures and 1 `structure` closure over 214 listed
 items. The slice folder holds `merged.tsv`, `review-irqs.txt`, `counts.md` and `times.tsv`.

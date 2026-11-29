@@ -46,7 +46,7 @@ The audit (`opt-postwork-auditor`, sonnet) returned 25 findings. I corrected the
 I kept the rows of the form "bit X is stored; the text says...". The recipe asks for that wording on stored bits.
 
 DOCUMENTS
-Found and added to `pkg/knowledge_index/datasheets.json`, with PDF and `pdftotext -raw` capture in `~/.local/state/scry/documents/`:
+Found and added to `pkg/knowledge_index/datasheets.json`, with PDF and `pdftotext -raw` capture in `$KB_SOURCES/documents/`:
 - **MC6821:** Motorola DS9435-R3, text layer, from the Apple-1 replica repo on git.applefritter.com. Second URL: xdevs.com copy, with a different PDF producer; I diffed the first 300 words and they differ.
 - **MC6850:** Motorola DS9493R4, 1985, from ampnuts. It is a 600 dpi scan with a text layer, so I marked it `ocr`. Second URL: the archive.org item.
 - **MC68681:** Motorola advance information, September 1985 (also covers the MC2681 and MC2682), from the bitsavers mirror at mirrorservice.org, `ocr`. The bitsavers.org URL is the second URL; it answers 403 to curl, so I did not fetch it.

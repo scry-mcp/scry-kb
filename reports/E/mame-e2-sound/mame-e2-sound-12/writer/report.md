@@ -15,7 +15,7 @@ CHECK
 - `slice_complete.py` → exit 0 (all listed keys written)
 
 DOCUMENTS
-Found and added: Sega Saturn SCSP User's Manual, doc. ST-77-R2-052594 (Sega Enterprises, 1994), 107 captured pages, text layer, `pdftotext -raw` 26.10.0. PDF `e4e02013…`, capture `30296f6e…`; the archive.org copy (item 237-r-1, `77-r2.pdf`) is byte-identical to the primary. Row added to `pkg/knowledge_index/datasheets.json`; PDF and capture in `~/.local/state/scry/documents/`. No NEEDS-OCR. The manual defines no DSP start register, so `0xBF0` is `source: emulator` with `searched` filled (bitsavers Yamaha folder lists 29 PDFs, none for the YMF292; yamaha.com and archive.org full-text found nothing; datasheetarchive answered 404).
+Found and added: Sega Saturn SCSP User's Manual, doc. ST-77-R2-052594 (Sega Enterprises, 1994), 107 captured pages, text layer, `pdftotext -raw` 26.10.0. PDF `e4e02013…`, capture `30296f6e…`; the archive.org copy (item 237-r-1, `77-r2.pdf`) is byte-identical to the primary. Row added to `pkg/knowledge_index/datasheets.json`; PDF and capture in `$KB_SOURCES/documents/`. No NEEDS-OCR. The manual defines no DSP start register, so `0xBF0` is `source: emulator` with `searched` filled (bitsavers Yamaha folder lists 29 PDFs, none for the YMF292; yamaha.com and archive.org full-text found nothing; datasheetarchive answered 404).
 
 OLD ENTRY WRONG
 1. The old common-control keys are offsets inside the block (0x0, 0x2..0x3, …), not machine addresses, and they collide with the slot registers (its `0x0` MVOL against its `0x0..0x1` KEYON). Manual Figure 4.1/4.3 and MAME's `w16` place the block at 0x400..0x42F, so the 18 global entries are keyed there; every listed key is mapped in `merged.tsv`.

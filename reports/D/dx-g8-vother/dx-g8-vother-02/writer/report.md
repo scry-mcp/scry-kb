@@ -15,7 +15,7 @@ CHECK
 - One read-only audit (`opt-postwork-auditor`, sonnet) over `rows review`: 13 findings, all verified against the sources and all fixed. The substantive ones: an `agrees` on the cursor-location pair whose cited high-half store is 8 bits, not the document's 6 (now `differs`); four read notes saying "the byte last written" where the write masks the value (now "the stored byte"); an R3 read note that ignored the non-Tandy `else`; a Tandy note saying "any other index" over an arm that is only the switch's default; a resize note claiming "changes R4" where the test is the written byte against the stored one; and the Hercules 0x17-0x1B note copied from 0x14-0x16 where the condition is InColor only, not InColor-or-HGC+.
 
 DOCUMENTS
-- MC6845: capture already in `~/.local/state/scry/documents/` and row already in scry-core's document table; nothing downloaded, nothing added. The dictionary now names it (variant `6845`) and declares 12 ranges of its capture as the register file's programming model.
+- MC6845: capture already in `$KB_SOURCES/documents/` and row already in scry-core's document table; nothing downloaded, nothing added. The dictionary now names it (variant `6845`) and declares 12 ranges of its capture as the register file's programming model.
 - Tandy 1000 SL Technical Reference: already in the package table; its lines 832-843 (the palette address register and remapping) added to the dictionary's `official` ranges.
 - No NEEDS-OCR.
 

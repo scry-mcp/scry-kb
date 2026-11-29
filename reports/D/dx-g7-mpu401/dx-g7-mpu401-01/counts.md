@@ -44,7 +44,7 @@ command dictionary's or the MIDI engine's, not an entry of this dictionary):
 
 Found: Roland MPU-401 Technical Reference Manual, version 1.5 (CPU 1.5A). The
 capture is `MPU401-TRM.raw.txt` (pdftotext -raw 26.10.0 of the OCR'd PDF), kept in
-`~/.local/state/scry/documents/`; its row was added to
+`$KB_SOURCES/documents/`; its row was added to
 `pkg/knowledge_index/datasheets.json`.
 
 Its programming model is declared at lines 267-289 (the Signal Definition table of

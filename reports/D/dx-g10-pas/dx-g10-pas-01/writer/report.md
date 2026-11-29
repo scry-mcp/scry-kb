@@ -10,7 +10,7 @@ CHECK
 `rows check --partial pas.json` exit 0, and `rows check pas.json` (whole) exit 0: entries 28, items 957, open 0, faults 0; official lines 598, owned by an entry 598, owned by none 0.
 
 DOCUMENTS
-Found and added: `PASTECH-DeveloperToolkitReference.raw.txt`, Media Vision *Pro AudioSpectrum Developer's Toolkit Reference*, July 1992, class maker-guide, text ocr (Adobe Paper Capture layer), pdftotext -raw 26.10.0; PDF and capture in `~/.local/state/scry/documents/`, row in this lane's `knowledge_index/datasheets.json`. Source: PASSDK_201.zip on symphoniae, mirror on mtrx.org (same SHA-256). NEEDS-OCR: none. Undocumented there, so emulator-only: 0x403, 0xC01, 0x2401, 0x4000, 0x4001, 0x7C01, 0xBC00, 0xBC02, 0xEC03, 0xFC00, 0xFC03, and 0x800 (named once in Appendix F, never described).
+Found and added: `PASTECH-DeveloperToolkitReference.raw.txt`, Media Vision *Pro AudioSpectrum Developer's Toolkit Reference*, July 1992, class maker-guide, text ocr (Adobe Paper Capture layer), pdftotext -raw 26.10.0; PDF and capture in `$KB_SOURCES/documents/`, row in this lane's `knowledge_index/datasheets.json`. Source: PASSDK_201.zip on symphoniae, mirror on mtrx.org (same SHA-256). NEEDS-OCR: none. Undocumented there, so emulator-only: 0x403, 0xC01, 0x2401, 0x4000, 0x4001, 0x7C01, 0xBC00, 0xBC02, 0xEC03, 0xFC00, 0xFC03, and 0x800 (named once in Appendix F, never described).
 
 OLD ENTRY WRONG
 - 0x1400-0x1801 were named from the YM3802 (IVR/RGR/ISR/ICR/register 4-5). The lines say those offsets are the MV101's MIDI Prescale/Timer/Data/Control/Status/FIFO Count, and that "Yamaha 3802 programming is not covered". The entries carry the document's names, the old ones as aliases.

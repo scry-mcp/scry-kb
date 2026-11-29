@@ -18,7 +18,7 @@ None.
 **DOCUMENTS**
 - INT 67h: Ralf Brown's list (`INTERRUP.P`).
 - `0x33/0x53/0xC1` is not in Ralf Brown's list. I found the maker's document, the Logitech CyberMan 3D SWIFT supplement 1.0, which describes function 53C1h.
-  - I kept the PDF and an OCR-text capture (`pdftotext -raw`) as `CyberMan3D-SWIFT.*` in `~/.local/state/scry/documents/`.
+  - I kept the PDF and an OCR-text capture (`pdftotext -raw`) as `CyberMan3D-SWIFT.*` in `$KB_SOURCES/documents/`.
   - Its row is in the new `pkg/knowledge_index/datasheets.json`: class maker-guide, text `ocr`, the bitsavers URL and the mirrorservice copy as the archive.
   - int33's header now has `documents` and `official` (capture lines 670-715), so int33 grew a header field. The check on the other 56 entries is unchanged.
   - The capture's glyphs are doubtful in places (`53Clh`, `l` for 1, the byte table). The rows say so.

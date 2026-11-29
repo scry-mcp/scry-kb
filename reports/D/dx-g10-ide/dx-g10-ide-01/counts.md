@@ -72,7 +72,7 @@ No existing decision was changed.
 - Found, downloaded and added to `pkg/knowledge_index/datasheets.json`:
   ATA-ATAPI-1.raw.txt, "AT Attachment Interface for Disk Drives, X3T10/791D revision 4c",
   from the Internet Archive's ATA/ATAPI specification collection. The capture is
-  `pdftotext -raw` 26.10.0 of the PDF; the PDF is `~/.local/state/scry/documents/ATA-ATAPI-1.pdf`
+  `pdftotext -raw` 26.10.0 of the PDF; the PDF is `$KB_SOURCES/documents/ATA-ATAPI-1.pdf`
   and the capture beside it. Class `maker-guide`: the class set has no value for a standard
   of the manufacturers' committee (see QUESTIONS in the report).
 - Tried and dropped, not left behind: ATA/ATAPI-7 Volume 1 revision 4b (the register

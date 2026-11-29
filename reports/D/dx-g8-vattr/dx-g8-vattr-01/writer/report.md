@@ -31,8 +31,8 @@ slice_complete.py: rc=0 ("all entries written").
 DOCUMENTS
 Found and added: IBM Personal System/2 Hardware Interface Technical Reference,
 Video Subsystems, September 1992 (42G2193), from bitsavers.
-  PDF: ~/.local/state/scry/documents/PS2-Video-Subsystems.pdf
-  Capture: ~/.local/state/scry/documents/PS2-Video-Subsystems.raw.txt
+  PDF: $KB_SOURCES/documents/PS2-Video-Subsystems.pdf
+  Capture: $KB_SOURCES/documents/PS2-Video-Subsystems.raw.txt
   (pdftotext -raw 26.10.0; class maker-guide; text ocr: the layer carries OCR glyph
   errors such as 03CO for 03C0, SO-column for 80-column, Nole for Note; the two whose
   meaning could change are flagged in their rows)

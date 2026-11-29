@@ -13,7 +13,7 @@ CHECK
 `rows check --partial …/vga_tseng.json` → exit 0 (`TOTAL entries 22, items 380, open 0, faults 0`). `rows check` without `--partial` also exits 0.
 
 DOCUMENTS
-Found and added: Tseng Labs ET4000 Graphics Controller data book (1990), `maker-datasheet`, text layer, captured with `pdftotext -raw` 26.10.0; PDF and capture in `~/.local/state/scry/documents/`, row added to `pkg/knowledge_index/datasheets.json` (canonical URL bitsavers.trailing-edge.com, archive ftpmirror.your.org). Found and not usable: ET4000/W32 (1994) data book, image-only scan; the dosdays SAB82C176 file is the ET3000 board's RAMDAC, not the chip. Missing: an ET3000 data book; the ET4000 registers the 1990 book omits are `source: emulator` entries with `searched`. NEEDS-OCR: none.
+Found and added: Tseng Labs ET4000 Graphics Controller data book (1990), `maker-datasheet`, text layer, captured with `pdftotext -raw` 26.10.0; PDF and capture in `$KB_SOURCES/documents/`, row added to `pkg/knowledge_index/datasheets.json` (canonical URL bitsavers.trailing-edge.com, archive ftpmirror.your.org). Found and not usable: ET4000/W32 (1994) data book, image-only scan; the dosdays SAB82C176 file is the ET3000 board's RAMDAC, not the chip. Missing: an ET3000 data book; the ET4000 registers the 1990 book omits are `source: emulator` entries with `searched`. NEEDS-OCR: none.
 
 OLD ENTRY WRONG
 - `0x3CD`: the old "64k read/write bank number" is the ET4000 layout only; the ET3000 handler takes bits 0-2/3-5 and bit 6 selects 64K vs 128K segments (lines 852-858).

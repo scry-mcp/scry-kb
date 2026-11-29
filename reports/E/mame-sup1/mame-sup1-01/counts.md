@@ -27,5 +27,5 @@ m_txd_handler, m_rts_handler, m_dtr_handler (writes).
 Decisions I set and then changed while writing, all mine, none pre-existing: output_pc, set_ibf, set_obf, set_inte, set_inte1, set_inte2, set_intr, check_interrupt, set_mode, set_pc_bit (first shared, now open); mode_w, command_w (first open, now shared).
 
 ## Documents
-- Found and added to knowledge_index/datasheets.json (not scry-core's table): 8251A.raw.txt (Intel 8251A, order 205222-002, text layer), 82C55A.raw.txt (Intel 82C55A CHMOS, order 231256-004, text layer). Captures and PDFs in ~/.local/state/scry/documents/.
+- Found and added to knowledge_index/datasheets.json (not scry-core's table): 8251A.raw.txt (Intel 8251A, order 205222-002, text layer), 82C55A.raw.txt (Intel 82C55A CHMOS, order 231256-004, text layer). Captures and PDFs in $KB_SOURCES/documents/.
 - NEEDS-OCR: 8255A https://mark-ogden.uk/files/intel/publications/231308-003%208255_8255A-5%20Programmable%20Peripheral%20Interface-Aug91.pdf (no text layer); 8251 https://mark-ogden.uk/files/intel/publications/205222-003%20intel%208251%20Programmable%20Communications%20Interface-Sep93.pdf (no text layer, not needed).

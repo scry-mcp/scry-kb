@@ -23,7 +23,7 @@ Ninguna.
 
 **DOCUMENTS**
 - Añadido: `MC68000UM.raw.txt`, manual de usuario del M68000 de Motorola, clase maker-guide, capa de texto. Viene de la URL de NXP y hay copia en archive.org con el mismo SHA-256.
-- El PDF y la captura están en `~/.local/state/scry/documents/` y la fila en `pkg/knowledge_index/datasheets.json`.
+- El PDF y la captura están en `$KB_SOURCES/documents/` y la fila en `pkg/knowledge_index/datasheets.json`.
 - NEEDS-OCR: ninguno.
 - El árbol fijado `sources/mame-mame0289` no trae ficheros del m68000. Bajé esos ficheros de la etiqueta `mame0289` a `mame-cpu-01/tree`, que es una copia del árbol fijado más los del m68000. El método quedó probado con `z80.cpp`, byte a byte idéntico al fijado.
 - El coordinador debe añadir esos ficheros al árbol fijado o lanzar la comprobación final con ese envoltorio. `mame-cpu-02` también tiene entradas de `m68000-vectors` y se encontrará con el mismo INVALID.

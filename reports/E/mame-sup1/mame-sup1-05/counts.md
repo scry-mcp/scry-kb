@@ -42,7 +42,7 @@
   http://web.archive.org/web/20250213183816/https://www.maxlinear.com/ds/xr68c681v210.pdf,
   class `maker-datasheet`, text `ocr` (the PDF's own text layer is a private font encoding and
   pdftotext returns noise; ocrmypdf 17.14.2 + tesseract 5.5.4, then `pdftotext -raw`). The PDF,
-  the original and the capture are in `~/.local/state/scry/documents/` as `XR68C681.pdf`,
+  the original and the capture are in `$KB_SOURCES/documents/` as `XR68C681.pdf`,
   `XR68C681.orig.pdf` and `XR68C681.raw.txt`.
 - NEEDS-OCR: none.
 - The OCR of the XR68C681 is quotable for the command table (its prose comes out clean); the bit

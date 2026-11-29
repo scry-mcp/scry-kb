@@ -39,7 +39,7 @@ Found, captured and added to the package's document table
 Interface Technical Reference, Video Subsystems, September 1992
 (S42G-2193-00), bitsavers copy with the mirrorservice archive copy;
 `maker-guide`, text layer `ocr`, captured with `pdftotext -raw` 26.10.0.
-Capture: `~/.local/state/scry/documents/IBM-Video-Subsystems-Sep92.raw.txt`.
+Capture: `$KB_SOURCES/documents/IBM-Video-Subsystems-Sep92.raw.txt`.
 
 NEEDS-OCR: none. The OCR text layer makes the prose quotable; the figure
 that lists the DAC registers garbles two addresses (`03ca`, `03CS`), so the

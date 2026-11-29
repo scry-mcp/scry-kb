@@ -46,7 +46,7 @@ the counter accessors (`readCounterByte` and `writeCounterByte` as `open`, `getV
 - Found and added to the lane's document table: IBM PC Music Feature Technical Reference,
   first edition (March 1987), archive.org item `ibm-pc-music-feature-technical-reference`.
   Class `maker-guide`, text `ocr`, capture `IMFC-TechnicalReference.raw.txt` made with
-  `pdftotext -raw` 26.10.0. The PDF and the capture are in `~/.local/state/scry/documents/`.
+  `pdftotext -raw` 26.10.0. The PDF and the capture are in `$KB_SOURCES/documents/`.
 - The card's sixteen ports are `official` against that document.
 - The OPP's register file is `source: emulator`: no YM2164 datasheet is published. The
   entries that cover it carry the five `searched` places. The YM2151 application manual is the

@@ -10,7 +10,7 @@ Limpieza hecha: eliminé el `probe/` con la copia a medias del diccionario. La c
 
 **CHECK** `es5505`: exit 0 for `rows check --partial` and exit 0 for `rows check` (TOTAL entries 6, items 561, open 0, faults 0; official lines 220, owned by an entry 220, unowned 0). `slice_complete.py`: "all entries written".
 
-**DOCUMENTS** `ES5505.raw.txt` (Ensoniq OTIS specification, class `maker-datasheet`, text `ocr`) was already in the lane's document table and in `~/.local/state/scry/documents/` when the slice started; I added nothing and no capture was made. Its two table URLs are the same Google Drive file, so the table has no archive copy; that is the table's to settle, not mine. No NEEDS-OCR.
+**DOCUMENTS** `ES5505.raw.txt` (Ensoniq OTIS specification, class `maker-datasheet`, text `ocr`) was already in the lane's document table and in `$KB_SOURCES/documents/` when the slice started; I added nothing and no capture was made. Its two table URLs are the same Google Drive file, so the table has no archive copy; that is the table's to settle, not mine. No NEEDS-OCR.
 
 **OLD ENTRY WRONG** (1) The listed keys `low:0x00`, `high:0x0f`, `test:0x08` are not canonical `register` keys (`keys.canonical` wants `0x` hex or a range), and as plain addresses the low, high and test blocks collide on the same key with the same `access`. (2) `high:0x00` is listed as CR, and MAME indeed stores it as the control register, but the document's register map for pages 32-63 does not list register 0; the entry records that as a MAME `extra` note, not as the document's. (3) The old name `test:0x09 PAR` and `test:0x08 SERMODE` hold; `low:0x0c unused` holds only as MAME's reading, the document says nothing about register 0x0C.
 

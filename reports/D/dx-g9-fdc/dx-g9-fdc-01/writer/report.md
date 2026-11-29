@@ -24,7 +24,7 @@ DOCUMENTS
 
 - Found and added: Intel 82077SL CHMOS single-chip floppy disk controller, order 290410-001,
   May 1991 (bitsavers.org `_dataSheets`, mirror copy on ftp.mirrorservice.org). PDF and
-  `pdftotext -raw` 26.10.0 capture in `~/.local/state/scry/documents/`, row added to
+  `pdftotext -raw` 26.10.0 capture in `$KB_SOURCES/documents/`, row added to
   `pkg/knowledge_index/datasheets.json`; class `maker-datasheet`, text `ocr`. It documents the
   registers of 0x00 to 0x07 including the PS/2 and Model 30 modes DOSBox-X implements.
 - Not found, `source: emulator` with `searched` for 0xBE and 0x4BE: no register-level NEC

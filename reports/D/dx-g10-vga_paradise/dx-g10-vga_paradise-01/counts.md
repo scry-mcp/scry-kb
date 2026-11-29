@@ -50,7 +50,7 @@ Found: the Western Digital 1991 data book section 19, "PVGA1A Video Graphics Arr
 (the same file's `bitsavers.org` path answers 404). The archive copy recorded is the Wayback
 snapshot of that URL.
 
-Added: `PVGA1A.pdf` and `PVGA1A.raw.txt` in `~/.local/state/scry/documents/`, and the
+Added: `PVGA1A.pdf` and `PVGA1A.raw.txt` in `$KB_SOURCES/documents/`, and the
 document's row in `../pkg/knowledge_index/datasheets.json` (class `maker-datasheet`, text
 `ocr`: the PDF carries Adobe Paper Capture's OCR layer, captured with `pdftotext -raw`
 26.10.0).

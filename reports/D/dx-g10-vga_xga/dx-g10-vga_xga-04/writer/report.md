@@ -22,7 +22,7 @@ vga_xga: rows check --partial exit code 0 (items 1397, open 0, faults 0).
 
 DOCUMENTS
 The S3 ViRGE capture (S3-ViRGE.raw.txt) was already in the document table and
-in ~/.local/state/scry/documents/; nothing downloaded, nothing added, no NEEDS-OCR.
+in $KB_SOURCES/documents/; nothing downloaded, nothing added, no NEEDS-OCR.
 
 OLD ENTRY WRONG
 No old entry's text contradicts the lines (entries.tsv carries names, not prose).

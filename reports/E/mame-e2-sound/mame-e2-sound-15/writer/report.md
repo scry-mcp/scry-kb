@@ -14,7 +14,7 @@ CHECK
 - `ymf278b.json`, `rows check` without `--partial`: exit 0.
 
 DOCUMENTS
-- Found, not added: a Yamaha YMF278B catalog (catalog LSI-4MF2782, 1993.12) already captured at `~/.local/state/scry/documents/YMF278B.raw.txt`, 20 pages, OCR by OCRmyPDF 17.14.2 + pdftotext -raw 26.10.0. Its register grid is damaged: addresses read `OOH~01H`, `O6H`, `O8H~1FH`, `BOH~C7H`, `FQH`, the bit columns are rejoined (`2 | 1 | 0 register`, `$2 | S1 Sie)`), and the `E0H~F7H` row is missing from the table. Not quotable line for line, hence `source: emulator`.
+- Found, not added: a Yamaha YMF278B catalog (catalog LSI-4MF2782, 1993.12) already captured at `$KB_SOURCES/documents/YMF278B.raw.txt`, 20 pages, OCR by OCRmyPDF 17.14.2 + pdftotext -raw 26.10.0. Its register grid is damaged: addresses read `OOH~01H`, `O6H`, `O8H~1FH`, `BOH~C7H`, `FQH`, the bit columns are rejoined (`2 | 1 | 0 register`, `$2 | S1 Sie)`), and the `E0H~F7H` row is missing from the table. Not quotable line for line, hence `source: emulator`.
 - Its download URL is recorded nowhere in the state. It is not in any document table, and I did not add it (that table is in the scry-core-knowledge tree, outside this slice's folder). It is not in `unreadable.txt` either; the coordinator may want it there.
 - Also found: a 20-page Japanese scan of the same catalog on archive.org (`yamaha-chip-jpn/YMF278B.pdf`), and the 71-page English "OPL4 YMF278B Application Manual" at msxarchive.nl, which has no text layer.
 - NEEDS-OCR: none written, since the mandate already records the chip as OCR-damaged.

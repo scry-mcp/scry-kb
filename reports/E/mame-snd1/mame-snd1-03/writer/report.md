@@ -28,7 +28,7 @@ DOCUMENTS
   - The text layer is archive.org's OCR, so the table says `text: ocr`, `pdftotext -raw` 26.10.0.
   - I ran no OCR myself.
   - The second URL is the item's details page. An independent copy of ten page images exists at funet.fi (no text layer); I did not compare it with the archive.org pages.
-  - PDF and capture are in `~/.local/state/scry/documents/`; the row is in `pkg/knowledge_index/datasheets.json`.
+  - PDF and capture are in `$KB_SOURCES/documents/`; the row is in `pkg/knowledge_index/datasheets.json`.
 - The capture's register table is partly garbled. Rows that rest on it say so: the lost signal levels, the Cyrillic glyphs, the vibrato depths `0 = 74, 1 = 146`, and the stray `T`. The bit positions are only in the page image, so no row states them.
 - Also looked at: the 1987 Yamaha LSI catalog on bitsavers has a YM-3526 page, but it is sales text with no register map, so I did not use it. alldatasheet.com answered 403.
 - NEEDS-OCR: none.

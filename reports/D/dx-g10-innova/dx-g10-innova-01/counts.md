@@ -59,7 +59,7 @@ No decision already in the table was changed.
 
 - Found: the MOS Technology 6581 Sound Interface Device (SID) preliminary datasheet, October
   1982, with a text layer. PDF and `pdftotext -raw` capture kept in
-  `~/.local/state/scry/documents/` as `MOS6581.pdf` and `MOS6581.raw.txt`.
+  `$KB_SOURCES/documents/` as `MOS6581.pdf` and `MOS6581.raw.txt`.
 - Added to the document table of the lane (`pkg/knowledge_index/datasheets.json`).
 - NEEDS-OCR: none.
 

@@ -9,6 +9,6 @@ Verdicts on doc rows: agrees on 39 rows (69 closures), unfollowed on 2 rows (2 c
 Callees added to callees.json, none changed: 19 decisions (listed in the report).
 
 Documents: found 1 (Yamaha YM2151 application manual, archive.org, maker-guide, OCR text layer),
-added to the lane's knowledge_index/datasheets.json; PDF and capture in ~/.local/state/scry/documents/.
+added to the lane's knowledge_index/datasheets.json; PDF and capture in $KB_SOURCES/documents/.
 The bitsavers catalog (YM2151_199112.pdf) was read and not added: the manual holds the same pin text.
 NEEDS-OCR: none.

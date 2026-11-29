@@ -15,7 +15,7 @@ Callees added: none; callees.json is byte-identical to its state at the start.
 
 Documents:
 - ym2608: the YM2608 capture already in the table.
-- ym2610: added YM2610.raw.txt, the Yamaha YM2610 Application Manual v1.12 (1995-01-20) as an HTML transcription with part of the Japanese translated (ajworld.net), class maker-guide, text layer. Files in ~/.local/state/scry/documents: YM2610.html (the page, digest in the table's `pdf` field because the page is not a PDF) and YM2610.raw.txt (made by ocr-recipes/html-text.py). The Wayback copy named as `archive` is byte-identical to the page. Furrtek's 9-page PDF (a fan translation) was not used. Missing: none. NEEDS-OCR: none.
+- ym2610: added YM2610.raw.txt, the Yamaha YM2610 Application Manual v1.12 (1995-01-20) as an HTML transcription with part of the Japanese translated (ajworld.net), class maker-guide, text layer. Files in $KB_SOURCES/documents: YM2610.html (the page, digest in the table's `pdf` field because the page is not a PDF) and YM2610.raw.txt (made by ocr-recipes/html-text.py). The Wayback copy named as `archive` is byte-identical to the page. Furrtek's 9-page PDF (a fan translation) was not used. Missing: none. NEEDS-OCR: none.
 
 Header changes: ym2608 `official` range 1240-1341 widened to 1240-1395 (the manual's ADPCM-B registers $09 to $10). ym2610 header written with `official` 620-662 (the SSG register table up to $0C); the next slice widens it for $0D onwards.
 

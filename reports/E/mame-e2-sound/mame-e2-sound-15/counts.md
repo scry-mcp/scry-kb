@@ -55,7 +55,7 @@ None added or changed. Every region is a `lines` span in a pinned MAME file, so
 ## Documents
 
 - Found: a Yamaha YMF278B catalog (LSI-4MF2782, 1993.12) captured at
-  `~/.local/state/scry/documents/YMF278B.raw.txt` (20 pages, OCR by OCRmyPDF
+  `$KB_SOURCES/documents/YMF278B.raw.txt` (20 pages, OCR by OCRmyPDF
   17.14.2 and pdftotext -raw 26.10.0). Its register grid is damaged by the OCR:
   addresses read `OOH~01H`, `O6H`, `O8H~1FH`, `BOH~C7H` and `FQH`, bit columns are
   rejoined (`2 | 1 | 0 register`, `$2 | S1 Sie)`, `f9 | 8 {7`), and the

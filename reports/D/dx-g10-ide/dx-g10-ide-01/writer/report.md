@@ -21,7 +21,7 @@ CHECK
 
 DOCUMENTS
 
-- Found and added: `ATA-ATAPI-1.raw.txt` in `pkg/knowledge_index/datasheets.json` — "AT Attachment Interface for Disk Drives, X3T10/791D revision 4c", the draft proposed standard later published as ANSI X3.221-1994, from the Internet Archive ATA/ATAPI collection (url resolves 200; the second URL is the holding collection's page, since no separate mirror was found and the Wayback Machine answered 403 for every request today). PDF digest 29f47b7b…, capture digest 4e4cfb61…, `pdftotext -raw` 26.10.0, text `layer`. PDF and capture are in `~/.local/state/scry/documents/`.
+- Found and added: `ATA-ATAPI-1.raw.txt` in `pkg/knowledge_index/datasheets.json` — "AT Attachment Interface for Disk Drives, X3T10/791D revision 4c", the draft proposed standard later published as ANSI X3.221-1994, from the Internet Archive ATA/ATAPI collection (url resolves 200; the second URL is the holding collection's page, since no separate mirror was found and the Wayback Machine answered 403 for every request today). PDF digest 29f47b7b…, capture digest 4e4cfb61…, `pdftotext -raw` 26.10.0, text `layer`. PDF and capture are in `$KB_SOURCES/documents/`.
 - Downloaded and dropped (deleted, no table row): ATA/ATAPI-7 Volume 1 rev 4b and ATA/ATAPI-4 rev 18. ATA-7 V1 has no Drive Address register, so ATA-1 covers all ten AT ports alone.
 - Missing: a document for the PC-98 ports 0x430, 0x432, 0x435. MAME 0.289 has no IDE use of those addresses (grep over `src/`); bitsavers' `nec/` holds peripherals only; the 1986 PC-9800 technical data book scan predates IDE; no free NEC data book or index entry was found. Those three entries are `source: emulator`.
 - NEEDS-OCR: none.

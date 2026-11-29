@@ -35,7 +35,7 @@ No existing decision was changed.
 - Found and used: IBM PS/1 Technical Reference, first edition, P/N 57F1970 (ftp.oldskool.org
   mirror, byte-identical copy at ftp.infania.net), class `maker-guide`, text `ocr`.
 - Added to `pkg/knowledge_index/datasheets.json`; capture
-  `IBM-PS1-Technical-Reference-57F1970.raw.txt` and PDF in `~/.local/state/scry/documents/`,
+  `IBM-PS1-Technical-Reference-57F1970.raw.txt` and PDF in `$KB_SOURCES/documents/`,
   made with `pdftotext -raw` 26.10.0.
 - NEEDS-OCR: none.
 

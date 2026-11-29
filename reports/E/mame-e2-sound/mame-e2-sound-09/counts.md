@@ -41,7 +41,7 @@ No decision already in the table was changed.
 
 - Found and used: `ES5505.raw.txt`, the Ensoniq ES5505 (OTIS) specification, class
   `maker-datasheet`, text `ocr` (pdftotext 26.10.0). It was already in the lane's document
-  table and in `~/.local/state/scry/documents/` when this slice started; nothing was
+  table and in `$KB_SOURCES/documents/` when this slice started; nothing was
   downloaded or captured here.
 - Missing: none.
 - Official ranges declared: 120-143, 144-259, 260-288, 289-339. All 220 non-blank lines are

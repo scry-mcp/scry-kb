@@ -25,7 +25,7 @@ tandy.json, `rows check --partial`: exit 0 (faults 0 on every entry, open 0).
 DOCUMENTS
 Found and added: Tandy 1000 SL Technical Reference Manual (Tandy, maker-guide), from the TVDog
 archive (sltech.zip), a PDF with a 2004 Acrobat Capture text layer. Capture made with
-pdftotext -raw 26.10.0; PDF and capture in ~/.local/state/scry/documents/; its row in
+pdftotext -raw 26.10.0; PDF and capture in $KB_SOURCES/documents/; its row in
 pkg/knowledge_index/datasheets.json. The TI SN76494/SN76496 datasheet was already in the table
 and is cited for the 76496 data format. No archive copy of the SL manual exists (Wayback has no
 snapshot of the file, the zip or its index); the table row's `archive` URL is the archived TVDog

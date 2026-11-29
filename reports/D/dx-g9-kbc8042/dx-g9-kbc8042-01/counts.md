@@ -40,7 +40,7 @@ D1 verdict closes on it as an effect.
   port-64h command set.
 - Added to the package's document table as `PS2-HITR.raw.txt`, captured with `pdftotext -raw`
   26.10.0, text layer, class `maker-guide`; the PDF and the capture are in
-  `~/.local/state/scry/documents/`.
+  `$KB_SOURCES/documents/`.
 - Ports 61h and 62h are not the controller's and the maker's guide does not describe them; those
   two entries quote the list's port file (`rbil61:PORTS.A`), as the list is the official source
   for a PC port.

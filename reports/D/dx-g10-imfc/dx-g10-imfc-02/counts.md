@@ -42,4 +42,4 @@ Found: none new. The dictionary already declares `IMFC-TechnicalReference.raw.tx
 in the lane's `knowledge_index/datasheets.json`, and it is the dictionary's official
 document for the card's ports. No Yamaha YM2164 (OPP) document exists in the places the
 header's `searched` lists; those entries stay notes of the emulator.
-NEEDS-OCR: none. `~/.local/state/scry/kb-groups/unreadable.txt` does not name this chip.
+NEEDS-OCR: none. `$KB_STATE/unreadable.txt` does not name this chip.

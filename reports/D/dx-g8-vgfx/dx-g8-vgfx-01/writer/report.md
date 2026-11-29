@@ -8,7 +8,7 @@ All work closes. Final report:
 
 **CHECK**: `rows check --partial …/vgfx.json` exit 0. 652 items, 0 open, 0 faults; the 268 official lines of the declared range 12422-12689 are all owned by an entry.
 
-**DOCUMENTS**: none existed for the VGA controller. Found and captured IBM's PS/2 Hardware Interface Technical Reference, Common Interfaces (October 1990), document 84F9735: PDF and `PS2-HITR-Common-Interfaces-Oct90.raw.txt` (pdftotext -raw over its Paper Capture text layer) in `~/.local/state/scry/documents/`, and its row added to the lane's `pkg/knowledge_index/datasheets.json` (class maker-guide, text ocr). NEEDS-OCR: none; the OCR's wrong glyphs (`0` as `e`/`a`, `/` as `l`) are named in the affected rows.
+**DOCUMENTS**: none existed for the VGA controller. Found and captured IBM's PS/2 Hardware Interface Technical Reference, Common Interfaces (October 1990), document 84F9735: PDF and `PS2-HITR-Common-Interfaces-Oct90.raw.txt` (pdftotext -raw over its Paper Capture text layer) in `$KB_SOURCES/documents/`, and its row added to the lane's `pkg/knowledge_index/datasheets.json` (class maker-guide, text ocr). NEEDS-OCR: none; the OCR's wrong glyphs (`0` as `e`/`a`, `/` as `l`) are named in the affected rows.
 
 **OLD ENTRY WRONG**: `0x09` "not implemented (S3 extension)" contradicts the lines: DOSBox-X forwards index 9 to the SVGA handler when one is installed (write_p3cf 206-209, read_p3cf 241-242) and only logs and ignores when there is none. The rest of the old names and the candidates.md pointers matched the source.
 

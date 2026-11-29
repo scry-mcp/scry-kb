@@ -16,4 +16,4 @@ Files left:
 
 ALSO CHANGED: nothing.
 
-QUESTIONS: The slice needs a readable text capture of the Genesis Software Manual (https://archive.org/details/sega-genesis-software-manual), kept in `~/.local/state/scry/documents/` with its row added to the document table. Someone has to supply that capture, then a writer can write the 41 entries and the reader and corrector can run again. I did not write the entries myself, because there are no official lines to quote.
+QUESTIONS: The slice needs a readable text capture of the Genesis Software Manual (https://archive.org/details/sega-genesis-software-manual), kept in `$KB_SOURCES/documents/` with its row added to the document table. Someone has to supply that capture, then a writer can write the 41 entries and the reader and corrector can run again. I did not write the entries myself, because there are no official lines to quote.

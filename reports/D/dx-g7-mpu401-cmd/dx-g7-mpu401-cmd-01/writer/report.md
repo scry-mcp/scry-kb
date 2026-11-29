@@ -18,7 +18,7 @@ CHECK
 
 DOCUMENTS
 
-Found: the MPU-401 Technical Reference Manual v1.5, already captured in `~/.local/state/scry/documents/` (`pdftotext -raw`, text layer). Added: its row to this package's `pkg/knowledge_index/datasheets.json`, copied with the same PDF and capture digests from the sibling `dx-g7-mpu401` package (the capture digest is verified by the tool on every quote). NEEDS-OCR: none. Not declared as programming model: §5.1's per-bit descriptions (564-694), left outside the official ranges rather than half-quoted; the OCR of §5.11 and §5.10 interleaves two columns, and the rows say so.
+Found: the MPU-401 Technical Reference Manual v1.5, already captured in `$KB_SOURCES/documents/` (`pdftotext -raw`, text layer). Added: its row to this package's `pkg/knowledge_index/datasheets.json`, copied with the same PDF and capture digests from the sibling `dx-g7-mpu401` package (the capture digest is verified by the tool on every quote). NEEDS-OCR: none. Not declared as programming model: §5.1's per-bit descriptions (564-694), left outside the official ranges rather than half-quoted; the OCR of §5.11 and §5.10 interleaves two columns, and the rows say so.
 
 OLD ENTRY WRONG
 

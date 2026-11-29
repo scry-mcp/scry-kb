@@ -18,7 +18,7 @@ CHECK
 
 DOCUMENTS
 - Added to the table in this lane's `knowledge_index/datasheets.json`:
-  - YM2203 data sheet (Yamaha, 1989-11), `YM2203.raw.txt`, class `maker-datasheet`, text layer is OCR, 14 pages. Source is bitsavers.org and the archive copy is web.archive.org. The PDF and capture are in `~/.local/state/scry/documents/`.
+  - YM2203 data sheet (Yamaha, 1989-11), `YM2203.raw.txt`, class `maker-datasheet`, text layer is OCR, 14 pages. Source is bitsavers.org and the archive copy is web.archive.org. The PDF and capture are in `$KB_SOURCES/documents/`.
   - YM2608 manual (`YM2608.raw.txt`): copied unchanged from the `mame-snd3` lane's table; another lane captured it.
 - Missing: YM2610 and YM2612 have no document I could accept. In `ymopn-device`, `ym2610` and `ym2612` are `source: emulator` with `searched` filled.
 - A Japanese YM3438 data sheet (the CMOS OPN2) exists in archive.org item `yamaha-chip-jpn`. I did not use it: different part number and a garbled Japanese text layer. The coordinator should confirm both `source: emulator` entries.

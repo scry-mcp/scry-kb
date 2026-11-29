@@ -23,8 +23,8 @@ Thirteen decisions, none changed: `crtc` none:macro, `GCC_UNLIKELY` none:macro, 
 ## Documents
 
 - Found and added: IBM Personal System/2 Hardware Interface Technical Reference, Video Subsystems (42G2193), September 1992, class `maker-guide`, text `ocr` (pdftotext's text layer of the bitsavers scan, with the OCR's usual confusions of `B`, `D`, `0` and `8`).
-  - PDF: `~/.local/state/scry/documents/IBM-VideoSubsystems-42G2193.pdf`
-  - Capture: `~/.local/state/scry/documents/IBM-VideoSubsystems-42G2193.raw.txt`
+  - PDF: `$KB_SOURCES/documents/IBM-VideoSubsystems-42G2193.pdf`
+  - Capture: `$KB_SOURCES/documents/IBM-VideoSubsystems-42G2193.raw.txt`
   - Row added to the lane's `pkg/knowledge_index/datasheets.json`, capture name `IBM-VideoSubsystems-42G2193.raw.txt`.
 - NEEDS-OCR: none.
 - The pre-existing table's MC6845 and SY6545 captures were not used: their register maps (0x10-0x13 light pen and start address) are not the VGA CRTC's.

@@ -30,7 +30,7 @@ open, `mame:rgb_t` none:libc, `mame:m_out_int_line_cb` engine. The dictionary he
 holds `set_pen_color` and `m_out_int_line_cb`. No existing decision was changed.
 
 Documents: found one, the maker's data manual, already captured at
-`~/.local/state/scry/documents/TMS9918.raw.txt`; added to the lane's document table
+`$KB_SOURCES/documents/TMS9918.raw.txt`; added to the lane's document table
 `pkg/knowledge_index/datasheets.json`. Its OCR PDF (`TMS9918.ocr.pdf`, OCRmyPDF 17.14.2) and
 capture were re-derived here: `pdftotext -raw` 26.10.0 of that PDF is byte-identical to the
 capture, whose digest the table now holds. No NEEDS-OCR.

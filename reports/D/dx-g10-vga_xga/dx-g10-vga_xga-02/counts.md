@@ -23,7 +23,7 @@
 - changed: none
 
 ## Documents
-- found: S3-Trio64.raw.txt and S3-Trio64VPlus.raw.txt, already in the lane's document table and in ~/.local/state/scry/documents/
+- found: S3-Trio64.raw.txt and S3-Trio64VPlus.raw.txt, already in the lane's document table and in $KB_SOURCES/documents/
 - added: none
 - NEEDS-OCR: none
 

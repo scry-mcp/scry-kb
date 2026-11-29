@@ -26,7 +26,7 @@ Audit (`opt-postwork-auditor`, sonnet), 28 hallazgos, verificados uno a uno:
 - **No cambiados (hallazgos 6, 18, 22, 26, 27, 28):** son filas de propósito de un bit o de una guarda de 3 líneas. La regla del contrato las cierra en el store o en la lectura del bit. El auditor las marcó como borde.
 
 **DOCUMENTS**
-- Encontrado y añadido: manual de aplicación del YM2151 de Yamaha (archive.org, `maker-guide`, capa de texto OCR). Está como `YM2151.raw.txt` en la tabla del lane, con el PDF y la captura en `~/.local/state/scry/documents/`.
+- Encontrado y añadido: manual de aplicación del YM2151 de Yamaha (archive.org, `maker-guide`, capa de texto OCR). Está como `YM2151.raw.txt` en la tabla del lane, con el PDF y la captura en `$KB_SOURCES/documents/`.
 - Leí también el catálogo de bitsavers (`YM2151_199112.pdf`). No lo añadí porque el manual trae el mismo texto de pines.
 - NEEDS-OCR: ninguno.
 - Límite del documento: los mapas de direcciones y los diagramas de bits salen ilegibles en el OCR. Las direcciones de cada registro vienen del código de MAME, y las filas se apoyan solo en la prosa del manual.

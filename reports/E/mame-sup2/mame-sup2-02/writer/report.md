@@ -36,7 +36,7 @@ Audit: one read-only `opt-postwork-auditor` (sonnet) over the `rows review` file
 DOCUMENTS
 - Found and added to `knowledge_index/datasheets.json`: UM0081.raw.txt, the Zilog Z80 CPU Peripherals User Manual (UM008101-0601), class maker-guide, text layer.
   - I downloaded it from the web.archive.org copy of the zilog.com URL, because zilog.com returned 403. The row's `url` names the zilog.com address. I did not check the archive copy against the original.
-  - PDF and capture are in `~/.local/state/scry/documents/`.
+  - PDF and capture are in `$KB_SOURCES/documents/`.
 - NEEDS-OCR: none.
 - The bitsavers SIO spec (Feb 1980) is OCR with scrambled register figures; I did not use it.
 - Slice 03 (mame-sup2-03, the Z80 SCC) can use this table, as it holds the SIO document.

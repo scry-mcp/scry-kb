@@ -13,4 +13,4 @@ Callees added to callees.json: 0. One name added to the `engine` list of the ymf
 Other edits to the dictionary header: `official` of YMF262.raw.txt widened from 267-273, 281-283, 305-306 to 262-314 (the register-map lines of the entries not yet written), plus the existing 467-642.
 Edit to an entry not on my list: 0x01 (slice core-sound-01), region and row 2 narrowed from lines 267-268 to 267, so that line 268 (the second LSI TEST line) belongs to 0x101; its text no longer says "on two lines".
 
-Documents: none added to the table (YMF262.raw.txt was already there). NEEDS-OCR: SN76489 (TI SN76489AN datasheet), see the final report. The scan was kept as ~/.local/state/scry/documents/SN76489AN.orig.pdf, not captured.
+Documents: none added to the table (YMF262.raw.txt was already there). NEEDS-OCR: SN76489 (TI SN76489AN datasheet), see the final report. The scan was kept as $KB_SOURCES/documents/SN76489AN.orig.pdf, not captured.

@@ -11,7 +11,7 @@ Callees added or changed: none (callees.json untouched).
 
 Documents:
 - found and added to the document table: YM2203 data sheet (Yamaha, 1989-11, bitsavers, OCR layer, maker-datasheet), capture YM2203.raw.txt.
-- the YM2608 manual (YM2608.raw.txt) was already captured under ~/.local/state/scry/documents/ by another lane; its row was copied unchanged into this lane's table.
+- the YM2608 manual (YM2608.raw.txt) was already captured under $KB_SOURCES/documents/ by another lane; its row was copied unchanged into this lane's table.
 - missing: YM2610 and YM2612 have no accepted document. ymopn-device entries ym2610 and ym2612 are `source: emulator` with `searched` filled. A Japanese YM3438 data sheet (the CMOS OPN2) exists at archive.org item yamaha-chip-jpn; not used (other part number, garbled Japanese OCR).
 - NEEDS-OCR: none.
 

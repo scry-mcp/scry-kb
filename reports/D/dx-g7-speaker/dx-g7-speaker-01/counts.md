@@ -32,7 +32,7 @@ The 12 `engine` names are also listed in the dictionary header's `engine`.
 
 ## Documents
 
-- Used and already in the table: `8254.raw.txt`, Intel 8254 programmable interval timer (maker-datasheet, text layer), the capture in `~/.local/state/scry/documents/`. No download, no capture made, no row added to the table.
+- Used and already in the table: `8254.raw.txt`, Intel 8254 programmable interval timer (maker-datasheet, text layer), the capture in `$KB_SOURCES/documents/`. No download, no capture made, no row added to the table.
 - The port 61h gate is documented from Ralf Brown's list (`PORTS.A`), the fleet's official source for ports; its bit tables P0392 and P0393 are the entry's official region there.
 - NEEDS-OCR: none.
 

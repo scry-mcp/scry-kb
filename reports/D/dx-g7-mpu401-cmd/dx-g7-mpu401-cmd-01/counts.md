@@ -35,7 +35,7 @@ PIC_RemoveEvents, PIC_ActivateIRQ, PIC_DeActivateIRQ. No existing decision chang
 
 - Found: the Roland MPU-401 Technical Reference Manual, version 1.5 (capture
   `MPU401-TRM.raw.txt`, `pdftotext -raw`, text layer, OCR quality). The capture was
-  already in `~/.local/state/scry/documents/`; its row was already in the document
+  already in `$KB_SOURCES/documents/`; its row was already in the document
   table of the sibling `dx-g7-mpu401` package and was copied into this package's
   `knowledge_index/datasheets.json` with the same digests.
 - Added: that row, to `pkg/knowledge_index/datasheets.json`.

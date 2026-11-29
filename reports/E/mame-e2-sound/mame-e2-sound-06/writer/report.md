@@ -8,7 +8,7 @@ The slice is closed. Final report:
 
 **CHECK** — `rows check --partial rf5c68.json` rc=0; `rows check rf5c68.json` (whole) rc=0, 184 items, 0 open, 0 faults.
 
-**DOCUMENTS** — found and added one: Ricoh RF5C68A datasheet, EK-013-8811. The console5 copy was blocked to `curl`; the Wayback snapshot of the same file was downloaded and kept as `~/.local/state/scry/documents/RF5C68A.pdf`, with its capture `RF5C68A.raw.txt` made by `pdftotext -raw` 26.10.0 (18 pages, OCR text layer from Acrobat Paper Capture). Its row is in the lane's `knowledge_index/datasheets.json` (url console5, archive Wayback, class `maker-datasheet`, text `ocr`, both digests recorded). No NEEDS-OCR.
+**DOCUMENTS** — found and added one: Ricoh RF5C68A datasheet, EK-013-8811. The console5 copy was blocked to `curl`; the Wayback snapshot of the same file was downloaded and kept as `$KB_SOURCES/documents/RF5C68A.pdf`, with its capture `RF5C68A.raw.txt` made by `pdftotext -raw` 26.10.0 (18 pages, OCR text layer from Acrobat Paper Capture). Its row is in the lane's `knowledge_index/datasheets.json` (url console5, archive Wayback, class `maker-datasheet`, text `ocr`, both digests recorded). No NEEDS-OCR.
 
 **OLD ENTRY WRONG** — this slice has no old dictionary (`entries.tsv`'s last column is empty), so there was nothing to contradict. The local model's `candidates.md` line numbers were checked against `rf5c68.cpp` and all nine are right (225, 229, 233, 237, 241, 245, 249, 255, 263); the register at 0x07 covers 255-261, wider than the one line the pointer names.
 

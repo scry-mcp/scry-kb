@@ -31,7 +31,7 @@ Verdicts on the `doc` rows of dosbox-x: 9 `differs`, 6 `absent`, 6 `agrees` clos
 Found and added: *Tandy 1000 SL Technical Reference Manual* (Tandy, maker-guide), from the
 TVDog archive at `ftp.oldskool.org`, a PDF with a 2004 Acrobat Capture text layer. Capture
 `Tandy1000SL-Technical-Reference.raw.txt` (pdftotext -raw 26.10.0) and its PDF are in
-`~/.local/state/scry/documents/`; its row is in `../pkg/knowledge_index/datasheets.json`.
+`$KB_SOURCES/documents/`; its row is in `../pkg/knowledge_index/datasheets.json`.
 
 No archive copy of that PDF exists: the Wayback Machine has no snapshot of the zip, of the
 file or of its index at the time of writing. The row's `archive` URL is the archived TVDog

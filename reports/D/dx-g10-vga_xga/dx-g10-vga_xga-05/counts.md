@@ -64,7 +64,7 @@ Rows I authored: 82.
 
 ## Documents
 
-The three S3 captures were already in the lane's table and in `~/.local/state/scry/documents/`.
+The three S3 captures were already in the lane's table and in `$KB_SOURCES/documents/`.
 None added, none missing, no NEEDS-OCR. The header's `official` ranges gained the ViRGE and
 Trio64V+ line ranges this slice quotes, and `covers` now names the whole reach of the dictionary.
 

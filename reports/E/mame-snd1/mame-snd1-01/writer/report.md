@@ -41,7 +41,7 @@ I left these unchanged:
 No second pass was run.
 
 DOCUMENTS
-- Found and added: `OKI-VoiceSynthesis-1994.raw.txt`, the 1994 OKI voice synthesis data book. It is a bitsavers copy with an OCR text layer (class `maker-datasheet`, text `ocr`, made with `pdftotext -raw` 26.10.0). It covers the MSM6295 and the MSM5205. The row is in `pkg/knowledge_index/datasheets.json`. The files are `OKI-VoiceSynthesis-1994.pdf` and `.raw.txt` in `~/.local/state/scry/documents/`.
+- Found and added: `OKI-VoiceSynthesis-1994.raw.txt`, the 1994 OKI voice synthesis data book. It is a bitsavers copy with an OCR text layer (class `maker-datasheet`, text `ocr`, made with `pdftotext -raw` 26.10.0). It covers the MSM6295 and the MSM5205. The row is in `pkg/knowledge_index/datasheets.json`. The files are `OKI-VoiceSynthesis-1994.pdf` and `.raw.txt` in `$KB_SOURCES/documents/`.
 - The `bitsavers.org` URL answers 403 to curl, so I used the mirrorservice copy for the capture. The `archive` field is the `web.archive.org` copy (snapshot 2024-05-28), which I only saw listed as available and did not download.
 - The OCR is poor in places: columns are interleaved and some bit names are lost. Where a glyph is doubtful, the row says so.
 - NEEDS-OCR: none.

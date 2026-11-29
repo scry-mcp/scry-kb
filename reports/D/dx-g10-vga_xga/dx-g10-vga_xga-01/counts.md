@@ -39,7 +39,7 @@ None added or changed: no region of these entries calls a function the table mus
   - `S3-Trio64VPlus.raw.txt`: DB018-A, "Trio64V+ Integrated Graphics/Video Accelerator", July
     1995, used for the five streams processor registers (0x8180 to 0x8198).
   Both were captured with `pdftotext -raw` 26.10.0; both PDFs and captures are in
-  `~/.local/state/scry/documents/`, and both rows were added to this lane's
+  `$KB_SOURCES/documents/`, and both rows were added to this lane's
   `pkg/knowledge_index/datasheets.json`.
 - NEEDS-OCR: none.
 

@@ -11,7 +11,7 @@ CHECK
 `rows check gus.json --partial` → rc=0. All 45 entries, 0 open, 0 faults; 0x8E rows 4 / items 5, 0x8F rows 8 / items 38. Run without `--partial` it exits 1 on one fault that is not mine and was there before: entry `ibm-pc:register:0x307` closes a `parent` naming `ibm-pc:register:0x43`, which is no entry (the range is keyed `0x43..0x44`). I did not edit another slice's entry.
 
 DOCUMENTS
-The Lowlevel ToolKit 2.22 capture already in `~/.local/state/scry/documents/` and in the document table was the official source; nothing added, nothing missing, no NEEDS-OCR.
+The Lowlevel ToolKit 2.22 capture already in `$KB_SOURCES/documents/` and in the document table was the official source; nothing added, nothing missing, no NEEDS-OCR.
 
 OLD ENTRY WRONG
 The old names say "Active channel count register (read)" and "General channel IRQ status register (read)". The capture's table calls the pair "Active Voices" and "IRQ Status (Voice independent)", and its section is "IRQ Source Register - (F,8F)". The count reading is also off: the document's value is the number of voices less one, and DOSBox-X returns that in bits 4-0 with bits 7-5 forced high.

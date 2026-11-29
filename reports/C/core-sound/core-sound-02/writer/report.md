@@ -12,7 +12,7 @@
 - The `smspower.org` page already on disk is not a maker document, so I did not use it.
 - NEEDS-OCR SN76489 https://ftp.whtech.com/datasheets%20and%20manuals/Datasheets%20-%20TI/SN76489.pdf
 - Second copy, 9 pages: http://www.vgmpf.com/Wiki/images/7/78/SN76489AN_-_Manual.pdf
-- I kept the 6-page PDF as `~/.local/state/scry/documents/SN76489AN.orig.pdf`. It is not captured and not in the document table.
+- I kept the 6-page PDF as `$KB_SOURCES/documents/SN76489AN.orig.pdf`. It is not captured and not in the document table.
 - `sn76496.json` and `sn76496-device.json` do not exist.
 
 **CHECK**

@@ -1,7 +1,7 @@
 # vgfx slice dx-g8-vgfx-01: counts
 
 Dictionary: vgfx.json (kind register, scope vgfx), in
-`~/.local/state/scry/kb-groups/lanes/dx-g8-vgfx/pkg/knowledge_rows/`.
+`$KB_STATE/lanes/dx-g8-vgfx/pkg/knowledge_rows/`.
 
 ## Entries
 
@@ -50,7 +50,7 @@ No decision that was already there was changed.
 Found and added: IBM PS/2 Hardware Interface Technical Reference, Common Interfaces
 (October 1990), IBM document 84F9735. Capture `PS2-HITR-Common-Interfaces-Oct90.raw.txt`
 (pdftotext -raw over the Paper Capture OCR layer), PDF in
-`~/.local/state/scry/documents/`. Added to the lane's
+`$KB_SOURCES/documents/`. Added to the lane's
 `pkg/knowledge_index/datasheets.json` with class maker-guide, text ocr,
 url the bitsavers mirror, archive the archive.org download.
 

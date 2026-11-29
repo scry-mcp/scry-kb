@@ -11,6 +11,6 @@ Other closures: layout 1.
 
 Callees added: none (every region is a `lines` section, so the callee table is not consulted).
 
-Documents: MC68000UM.raw.txt (Motorola M68000 8-/16-/32-bit microprocessors user's manual, class maker-guide, text layer) found, PDF and capture kept in ~/.local/state/scry/documents/, row added to pkg/knowledge_index/datasheets.json. No NEEDS-OCR.
+Documents: MC68000UM.raw.txt (Motorola M68000 8-/16-/32-bit microprocessors user's manual, class maker-guide, text layer) found, PDF and capture kept in $KB_SOURCES/documents/, row added to pkg/knowledge_index/datasheets.json. No NEEDS-OCR.
 
 Source tree: the pinned MAME tree (sources/mame-mame0289) holds no m68000 files. They were fetched from the mame0289 tag into mame-cpu-01/tree (a copy of the pinned tree plus the m68000 files); the fetch method was proved on z80.cpp, byte-identical to the pinned copy. rowsx.sh runs the same frozen tool against that tree.

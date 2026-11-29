@@ -12,7 +12,7 @@ The slice is complete. Final message:
 
 **CHECK** — `rows check --partial` on `vga_xga`: **rc=0**. Total 52 entries, 956 items, open 0, faults 0; official lines 647, all owned. The one read-only audit (opt-postwork-auditor, sonnet) returned six findings; I verified each against its lines and all six stood, so all six were fixed (the 8x8 statement unquoted in the two mono-pattern rows, the bit range unquoted in 0xB6E8, the colour-depth mapping wrong in 0xA4F0, the 32-bpp half-true in the 0xB2E8 note, the missing "bits 15-12 reserved" in 0xA4E4). The check above is the post-fix run.
 
-**DOCUMENTS** — found and added the S3 ViRGE Integrated 3D Accelerator datasheet (DB019-B, Aug 1996, from bitsavers/archive.org): `S3-ViRGE.pdf` and its `pdftotext -raw` capture in `~/.local/state/scry/documents/`, with its row (maker-datasheet, ocr, 26.10.0) in the package's `knowledge_index/datasheets.json`. Used `S3-Trio64.raw.txt` and `S3-Trio64VPlus.raw.txt`, already held. No NEEDS-OCR.
+**DOCUMENTS** — found and added the S3 ViRGE Integrated 3D Accelerator datasheet (DB019-B, Aug 1996, from bitsavers/archive.org): `S3-ViRGE.pdf` and its `pdftotext -raw` capture in `$KB_SOURCES/documents/`, with its row (maker-datasheet, ocr, 26.10.0) in the package's `knowledge_index/datasheets.json`. Used `S3-Trio64.raw.txt` and `S3-Trio64VPlus.raw.txt`, already held. No NEEDS-OCR.
 
 **OLD ENTRY WRONG** — no line contradicted the old dictionary. Two of its names are narrower than the documents: 0x8EE8 is not only DEST_X but the destination X-position/Diagonal Step Constant register, and 0xE2E8 is the Pixel Data Transfer register, not a draw-wait command (the emulator implements it through its draw-wait path, which is now an `extra` note).
 

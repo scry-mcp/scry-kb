@@ -14,7 +14,7 @@
   now also named in the header's `engine`.
 - Documents found: Tseng Labs ET4000 Graphics Controller data book (1990), class
   `maker-datasheet`, text layer, captured with `pdftotext -raw` 26.10.0. The PDF and the
-  capture are in `~/.local/state/scry/documents/`, and the row is in
+  capture are in `$KB_SOURCES/documents/`, and the row is in
   `pkg/knowledge_index/datasheets.json`.
 - Documents found and not used: Tseng Labs ET4000/W32 Graphics Controller data book (1994),
   an image-only scan with no text layer; the SAB82C176 datasheet on dosdays.co.uk is the

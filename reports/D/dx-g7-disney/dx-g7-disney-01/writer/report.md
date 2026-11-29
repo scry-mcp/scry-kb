@@ -11,7 +11,7 @@ CHECK
 `rows check --partial` on `disney.json`: exit 0 (0 open, 0 faults, 103 items). Without `--partial` also exit 0.
 
 DOCUMENTS
-Found and added: Disney, *Programmer's Guide to the Disney Sound Source* (maker-guide, 5 pages), archive.org item `dss-programmers-guide`; PDF and OCR capture in `~/.local/state/scry/documents/DisneySoundSource-PG.pdf` and `.raw.txt`; row added to `pkg/knowledge_index/datasheets.json`. The text layer is archive.org's OCR of a typescript and is poor in the example-routine region (operands and comments come out in separate blocks, `O` for `0`, `2S5` for 255); rows quote only plainly readable lines and two rows say in their own text where a glyph is doubtful. No NEEDS-OCR; no document missing.
+Found and added: Disney, *Programmer's Guide to the Disney Sound Source* (maker-guide, 5 pages), archive.org item `dss-programmers-guide`; PDF and OCR capture in `$KB_SOURCES/documents/DisneySoundSource-PG.pdf` and `.raw.txt`; row added to `pkg/knowledge_index/datasheets.json`. The text layer is archive.org's OCR of a typescript and is poor in the example-routine region (operands and comments come out in separate blocks, `O` for `0`, `2S5` for 255); rows quote only plainly readable lines and two rows say in their own text where a glyph is doubtful. No NEEDS-OCR; no document missing.
 
 OLD ENTRY WRONG
 `entries.tsv` named no old dictionary; the local model's `candidates.md` summaries match the code except one: it says the data-port write "stores sample byte into channel buffer" unconditionally, while the store happens only once `interface_det > 5`, i.e. from the sixth write on, and only while the buffer has room (rows 4 of 0x00).

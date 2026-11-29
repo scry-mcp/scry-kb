@@ -21,7 +21,7 @@ Callees added to pkg/knowledge_rows/callees.json (none changed):
 write_memory writes, set_ea open, set_regop16 open, entire_state_registers open, read_vector open, reset_state open, get_pending_interrupt open, debugger_exception_hook engine, dummy_vma engine, dummy_read_opcode_arg engine, nop engine, eat_remaining engine, read_memory none:accessor, regop16 none:accessor, m_vector_read_func engine, standard_irq_callback engine,
 nec_interrupt open, nec_trap open, i_pushf open, i_popf open, PUSH writes, POP writes, ExpandFlags writes, write_mem_word writes, CompressFlags none:macro, read_mem_word none:accessor, Sreg none:macro, Wreg none:macro, PC none:macro, OF none:macro, CHANGE_PC engine, CLK engine, CLKS engine, CLKM engine, CLKW engine, fetchop none:accessor, logerror none:log.
 
-Documents found (PDF and capture in ~/.local/state/scry/documents/, rows added to pkg/knowledge_index/datasheets.json):
+Documents found (PDF and capture in $KB_SOURCES/documents/, rows added to pkg/knowledge_index/datasheets.json):
 - MC6809PM.raw.txt: Motorola MC6809-MC6809E 8-bit microprocessor programming manual, class maker-guide, OCR text layer.
 - V20V30UM.raw.txt: NEC uPD70108 (V20) and uPD70116 (V30) user's manual, October 1986, class maker-guide, OCR text layer.
 - MC68000UM.raw.txt was already there (slice 01).

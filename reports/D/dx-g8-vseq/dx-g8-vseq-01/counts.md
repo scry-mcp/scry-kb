@@ -45,7 +45,7 @@ dictionary header's `engine`, which is what closes their calls. No existing deci
 
 - Found and added: IBM, *PS/2 Hardware Interface Technical Reference, Video Subsystems*
   (42G2193, September 1992), text layer, `pdftotext -raw`, 444 pages. URL and mirror in the
-  lane's `knowledge_index/datasheets.json`; PDF and capture in `~/.local/state/scry/documents/`
+  lane's `knowledge_index/datasheets.json`; PDF and capture in `$KB_SOURCES/documents/`
   as `IBM-PS2-Video-Subsystems-42G2193.{pdf,raw.txt}`. The sequencer section (2-44 to 2-52) is
   the dictionary's official region.
 - `NEEDS-OCR`: none.

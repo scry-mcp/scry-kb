@@ -10,7 +10,7 @@
 - `0x14` (ESS 688 audio 1 play volume) is written in this pass as an `emulator` entry of
   `dosbox-x`, with its `searched` over the five fixed places. The ESS ES688 data sheet is a
   four-page image scan whose OCR tables are not quotable
-  (`~/.local/state/scry/kb-groups/unreadable.txt`), so no capture is in the document table
+  (`$KB_STATE/unreadable.txt`), so no capture is in the document table
   and no `doc` row exists; the entry notes what DOSBox-X does instead.
 - `slice_complete.py` exits 0: all 28 listed keys are written.
 
@@ -32,7 +32,7 @@
   layer, `pdftotext -raw` 26.10.0, variants SB2/SBPRO/SB16); E-mu/Creative, AWE32/EMU8000
   Programmer's Guide revision 1.00 (`EMU8KPGM.raw.txt`, text layer, same tool, variant
   AWE32). Both rows are in the lane's `knowledge_index/datasheets.json`; the PDFs and
-  captures are in `~/.local/state/scry/documents/`.
+  captures are in `$KB_SOURCES/documents/`.
 - No document was added in this pass. The ESS ES688 data sheet
   (`https://www.alsa-project.org/files/pub/manuals/ess/688.pdf`) is the scan listed in
   `unreadable.txt`; it is named in entry `0x14`'s `searched` and is not in any table.

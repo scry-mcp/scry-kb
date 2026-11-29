@@ -16,7 +16,7 @@ CHECK
 - I also ran `rows check` without `--partial` on the three: exit 0.
 
 DOCUMENTS
-- Added to the table in `lanes/mame-vid/pkg/knowledge_index/datasheets.json`: `SegaMk3-SRM.raw.txt`, Sega's Software Reference Manual for the Sega Mark III (Rev1). Class `maker-guide`, text layer, `pdftotext -raw` 26.10.0. The PDF and the capture are in `~/.local/state/scry/documents/`. URL https://segaretro.org/images/d/d6/SoftwareReferenceManualForSegaMarkIIIEU.pdf, archive copy http://web.archive.org/web/20260405062307/https://segaretro.org/images/d/d6/SoftwareReferenceManualForSegaMarkIIIEU.pdf.
+- Added to the table in `lanes/mame-vid/pkg/knowledge_index/datasheets.json`: `SegaMk3-SRM.raw.txt`, Sega's Software Reference Manual for the Sega Mark III (Rev1). Class `maker-guide`, text layer, `pdftotext -raw` 26.10.0. The PDF and the capture are in `$KB_SOURCES/documents/`. URL https://segaretro.org/images/d/d6/SoftwareReferenceManualForSegaMarkIIIEU.pdf, archive copy http://web.archive.org/web/20260405062307/https://segaretro.org/images/d/d6/SoftwareReferenceManualForSegaMarkIIIEU.pdf.
 - Coordinator to confirm: the document came from Sega Retro's "official documentation" category. I could not prove from the PDF itself that Sega published it, so please confirm it is accepted.
 - NEEDS-OCR sega315_5313 https://archive.org/details/sega-genesis-software-manual (the Genesis Software Manual, PDF `Sega Genesis Software Manual_text.pdf`). It is a scan and the OCR is unusable: lines such as "S$¢C00000" and fragmented register tables. I left the three entries unwritten.
 - The other Sega 5313 document, the "Genesis Technical Overview", is marked confidential and was never published, so I did not use it.

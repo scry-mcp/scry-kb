@@ -39,7 +39,7 @@ met are engine functions the header already names (`VGA_StartResize`, `VGA_ATTR_
 ## Documents
 
 - Motorola's MC6845 datasheet: its capture `MC6845.raw.txt` was already in
-  `~/.local/state/scry/documents/` and its row already in scry-core's document table, so
+  `$KB_SOURCES/documents/` and its row already in scry-core's document table, so
   nothing was downloaded and nothing added to a table. The dictionary now names it
   (`documents`, variant `6845`) and declares twelve ranges of its capture as the register file's
   programming model (lines 561-565, 637-694, 865-870, 872-887, 903-928, in twelve ranges).

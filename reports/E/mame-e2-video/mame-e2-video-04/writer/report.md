@@ -13,7 +13,7 @@ CHECK
 - `rows review` → exit 0; output in `review-v9938.txt`.
 
 DOCUMENTS
-- Found already in `~/.local/state/scry/documents/` as `V9938.xhtml` plus a `V9938.raw.txt` that was a copy of the XHTML with its markup still in it. Regenerated `V9938.raw.txt` as a real text capture with the local `html-text.py` recipe (6087 lines); the XHTML is kept beside it.
+- Found already in `$KB_SOURCES/documents/` as `V9938.xhtml` plus a `V9938.raw.txt` that was a copy of the XHTML with its markup still in it. Regenerated `V9938.raw.txt` as a real text capture with the local `html-text.py` recipe (6087 lines); the XHTML is kept beside it.
 - Added to `pkg/knowledge_index/datasheets.json`: the V9938 MSX-VIDEO Technical Data Book (ASCII Corporation and Nippon Gakki), class `maker-guide`, text `layer`, URL `http://map.grauw.nl/resources/video/v9938/v9938.xhtml`, a Wayback copy, and the `pdf` and `capture` digests. The `pdf` digest is of that XHTML page, because the document is a transcription rather than a PDF (see QUESTIONS 1).
 - No `NEEDS-OCR`; nothing from `unreadable.txt`.
 

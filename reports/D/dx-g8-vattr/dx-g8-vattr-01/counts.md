@@ -52,7 +52,7 @@ Seven decisions, all new (none changed):
   26.10.0. Class `maker-guide`, text `ocr` (the layer carries OCR glyph errors such as `03CO`
   for 03C0, `SO-column` for 80-column, `Nole` for Note; the doubtful ones that change meaning
   are noted in the rows).
-- Added: `PS2-Video-Subsystems.raw.txt` with its PDF in `~/.local/state/scry/documents/`, and
+- Added: `PS2-Video-Subsystems.raw.txt` with its PDF in `$KB_SOURCES/documents/`, and
   its row in this package's `knowledge_index/datasheets.json`.
 - NEEDS-OCR: none.
 - Missing: none.

@@ -24,7 +24,7 @@ Three of the findings I did not fix:
 - The "rounded off" quotient sentences in the V30 divide rows: they are `is` rows with no verdict.
 
 **DOCUMENTS**
-- Found and added to `pkg/knowledge_index/datasheets.json`, with the PDF and capture kept in `~/.local/state/scry/documents/`:
+- Found and added to `pkg/knowledge_index/datasheets.json`, with the PDF and capture kept in `$KB_SOURCES/documents/`:
   - Motorola MC6809-MC6809E Programming Manual (`MC6809PM.raw.txt`).
   - NEC V20/V30 User's Manual, October 1986 (`V20V30UM.raw.txt`).
   - Both have an OCR text layer, class maker-guide.

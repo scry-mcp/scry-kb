@@ -27,7 +27,7 @@ m_write_data, m_write_tp: writes. get_data_out: shared:chip:device:upd1990a.
 Header `engine` of each dictionary lists the engine names its code calls.
 
 ## Documents
-- Found and added: uPD4990A.raw.txt (NEC uPD4990A data sheet IC-1755, hosted by Renesas, text layer, class maker-datasheet; PDF and capture in ~/.local/state/scry/documents/).
+- Found and added: uPD4990A.raw.txt (NEC uPD4990A data sheet IC-1755, hosted by Renesas, text layer, class maker-datasheet; PDF and capture in $KB_SOURCES/documents/).
 - Missing: the uPD1990AC data sheet itself. Only scans listed at datasheetarchive.com and alldatasheet.com, whose files are behind 403 or script pages; not fetched. The 4990A sheet says its 3-bit mode operates as the existing uPD1990AC outside test mode.
 - NEEDS-OCR: none requested (no scan was reached).
 

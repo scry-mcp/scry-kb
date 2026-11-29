@@ -5,7 +5,7 @@ ins8250-device	chip:device:ins8250	4	ok	Lines 23-26 say complete MODEM control a
 ins8250-device	chip:device:ins8250	5	ok	Lines 448-451 say MR clears all registers except RBR, THR and Divisor Latches, and the control logic.
 ins8250-device	chip:device:ins8250	6	ok	Lines 451-453 say the output states are affected by MR, refer to Table I.
 ins8250-device	chip:device:ins8250	7	ok	Line 580 gives IER 0000 0000 on Master Reset.
-ins8250-device	chip:device:ins8250	8	over	"no interrupt pending" is not in line 581 (only "00000 001"). (true around: ~/.local/state/scry/documents/INS8250.raw.txt:1026 "When bit 0 is a logic 1, no interrupt is pending")
+ins8250-device	chip:device:ins8250	8	over	"no interrupt pending" is not in line 581 (only "00000 001"). (true around: $KB_SOURCES/documents/INS8250.raw.txt:1026 "When bit 0 is a logic 1, no interrupt is pending")
 ins8250-device	chip:device:ins8250	9	ok	Line 582 gives LCR 0000 0000 on Master Reset.
 ins8250-device	chip:device:ins8250	10	ok	Line 583 gives MCR OOOO 0000 on Master Reset.
 ins8250-device	chip:device:ins8250	11	ok	Line 584 gives LSR 01100000 on Master Reset.

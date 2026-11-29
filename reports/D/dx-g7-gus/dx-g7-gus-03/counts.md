@@ -16,7 +16,7 @@
 - Dictionary header edited: the official ranges of GUS-Lowlevel-Toolkit-222.raw.txt gained
   1099, 1101 and 1303-1341; `covers` now says the read aliases are 0x80-0x8F.
 - Documents: the Lowlevel ToolKit 2.22 capture already in
-  `~/.local/state/scry/documents/` and in the document table; none added, none NEEDS-OCR.
+  `$KB_SOURCES/documents/` and in the document table; none added, none NEEDS-OCR.
 - Audit: one read-only pass (opt-postwork-auditor, sonnet) over `rows review` of both
   entries returned 3 findings. One stood (0x8E row 2 said more than its quoted line and
   called the returned byte "the count"); the row now reads "A read of 0x8E reports the

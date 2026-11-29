@@ -21,4 +21,4 @@ k054539:register:0x22D:write	3	over	432-436 advance always and store only under 
 k054539:register:0x22E:write	1	over	439-442 set the bank and 483 picks m_ram at 0x80; "the reverb RAM" is 118-129 and 63, not quoted (true around: k054539.cpp:63,118-129)
 ```
 
-Las 303 líneas citadas se compararon una a una contra `~/.local/state/scry/sources/mame-mame0289/src/devices/sound/k054539.cpp`: todas coinciden con su número de línea. Las 13 filas `over` dicen algo que sus líneas no muestran pero que el código alrededor confirma; el arreglo es ampliar la cita en el punto que cada línea indica.
+Las 303 líneas citadas se compararon una a una contra `$KB_SOURCES/sources/mame-mame0289/src/devices/sound/k054539.cpp`: todas coinciden con su número de línea. Las 13 filas `over` dicen algo que sus líneas no muestran pero que el código alrededor confirma; el arreglo es ampliar la cita en el punto que cada línea indica.

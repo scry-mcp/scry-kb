@@ -9,7 +9,7 @@
 
 **CHECK** `rows check vga_xga.json --partial` rc=0 (80 entries, 1766 items, 0 open, 0 faults); `rows check vga_xga.json` without `--partial` rc=0; `Base.load` of the folder succeeds (both 0x8504 entries load, told apart by access).
 
-**DOCUMENTS** Found and used: the three S3 captures already in the lane table (S3-Trio64, S3-Trio64VPlus, S3-ViRGE) and in `~/.local/state/scry/documents/`. None added, none missing, no NEEDS-OCR. The header's `official` ranges gained the quoted ViRGE and Trio64V+ ranges, `engine` gained four names, and `covers` now names the dictionary's whole reach (0000-EFFF).
+**DOCUMENTS** Found and used: the three S3 captures already in the lane table (S3-Trio64, S3-Trio64VPlus, S3-ViRGE) and in `$KB_SOURCES/documents/`. None added, none missing, no NEEDS-OCR. The header's `official` ranges gained the quoted ViRGE and Trio64V+ ranges, `engine` gained four names, and `covers` now names the dictionary's whole reach (0000-EFFF).
 
 **OLD ENTRY WRONG** `vga_xga:register:0x9AE9`, named "draw wait status, bit 0 set while waiting": the code returns `0x4`, that is bit 2 of the byte (bit 10, AE, of 9AE8H), and only while the image transfer port waits; bit 0 is never set, and a write at 9AE9H alone is logged and stored nowhere. The reader gets the read fact as a note on 0x8118. Also, the old multifunction keys `0x00..0x0F` named the select values of the register at 0xBEE8, not addresses; under this dictionary's key scheme they are merged into 0xBEE8 instead of written as entries of their own.
 

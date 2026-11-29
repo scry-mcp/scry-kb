@@ -10,7 +10,7 @@ CHECK: not run, since no dictionary was touched. The audit and `review-<dictiona
 
 DOCUMENTS:
 - Added to the table: none.
-- Found, kept, not captured, in `~/.local/state/scry/documents/`:
+- Found, kept, not captured, in `$KB_SOURCES/documents/`:
   - `SAA1099.orig.pdf`, the Philips data sheet 493200, 16 pages, one 300 dpi image per page.
   - `SN76494.orig.pdf`, the TI SN76494/SN76496 manual, 8 pages, CCITT images.
 - `SN76489AN.orig.pdf` was already kept by slice core-sound-02, and I did not touch it.
