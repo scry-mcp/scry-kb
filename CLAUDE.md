@@ -34,7 +34,10 @@ that moves a dictionary. The smoke run holds that comparison as a case.
 
 `harness/build.sh` rebuilds the published base and checks it against its manifest; it needs the
 three checkouts clean and `scry-core` at a release tag. A release moves the version in
-`scry_kb_data/__init__.py` and rebuilds.
+`scry_kb_data/__init__.py` and rebuilds. The release also attaches the package as a wheel
+(`uv build --wheel`): the servers install it from the release's URL, because a clone of this
+repository needs git-lfs. A file attached to a release is never replaced, since the
+consumers' locks pin its hash; a corrected wheel is a new release.
 
 ## How work is done here
 
