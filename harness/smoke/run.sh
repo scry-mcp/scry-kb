@@ -152,6 +152,75 @@ print -r -- "$(cat $RSREPORT/*.md 2>/dev/null)" \
   | command grep -q 'moved `mame:src/x.cpp inner` lines `4-6` -> `5-7`' \
   && { print "PASS restamp/report"; ok=$((ok+1)); } || { print "FAIL restamp/report"; bad=$((bad+1)); }
 
+# port_devices: a fake server in the shapes the real one answered, and a base whose entries overlap.
+# 0x22C has a device only while `[sblaster]` of the conf it was started with keeps a card.
+FAKE=$T/fake-server
+cat > $FAKE <<'FAKEEND'
+#!/usr/bin/env python3
+import configparser, json, os, sys
+mode, sb, booted = os.environ.get("FAKE_MODE", ""), True, False
+for line in sys.stdin:
+    m = json.loads(line)
+    if "id" not in m:
+        continue
+    body = {"status": "ok"}
+    if m["method"] == "tools/call":
+        tool, a = m["params"]["name"], m["params"]["arguments"]
+        if tool == "start":
+            conf = configparser.ConfigParser()
+            conf.read(a["conf"])
+            sb, booted = conf.get("sblaster", "sbtype", fallback="sb16") != "none", False
+        elif tool == "read_memory":
+            booted = True
+            body["hex"] = "".join("%02x07" % c for c in (b"    " if mode == "noprompt" else b"Z:\\>"))
+        elif tool == "debug" and a["command"] == "EMU MACHINE":
+            body["output"] = "Emulator machine:\nMachine: VGA S3 Trio"
+        elif tool == "debug":
+            port = int(a["command"].split()[1], 16)
+            if mode == "dies":
+                sys.exit("fake: the emulator is gone")
+            bit = int(sb and port == 0x22C or port == 0x60 or (mode == "loud" and port == 0x5000)
+                      or (booted and (port == 0x22B or mode == "late-loud" and port == 0x5000)))
+            body["output"] = "DEBUG: PORTINFO %04X R1=%d R2=0 R4=0 W1=0 W2=0 W4=0" % (port, bit)
+            if mode == "wrong-port" and port == 0x22C:
+                body["output"] = body["output"].replace("022C", "022B")
+            if mode == "garbled" and port == 0x22C:
+                body["output"] = "DEBUG: PORTINFO usage: PORTINFO port (hex)"
+    print(json.dumps({"jsonrpc": "2.0", "id": m["id"], "result": {"structuredContent": body}}),
+          flush=True)
+FAKEEND
+chmod +x $FAKE
+python3 - $T/ports.sqlite $T/empty.sqlite <<'PY'
+import sqlite3, sys
+for path, rows in zip(sys.argv[1:], ([(0x60, 0x60), (0x22C, 0x22C), (0x22B, 0x22C)], [])):
+    con = sqlite3.connect(path)
+    con.execute("CREATE TABLE entry (kind, served, lo, hi)")
+    con.executemany("INSERT INTO entry VALUES ('port', 1, ?, ?)", rows)
+    con.commit()
+PY
+sweep() { # base mode
+  rm -f $T/sweep.tsv
+  FAKE_MODE=$2 python3 $H/port_devices.py --server $FAKE --base $1 --only all --only no-sblaster \
+    --out $T/sweep.tsv --raw $T/sweep.json 2>&1
+}
+out=$(sweep $T/ports.sqlite); check_case port_devices/swept $? 0 "probed=4" "$out"
+out=$(cat $T/sweep.tsv 2>/dev/null)
+check_case port_devices/per-config 0 0 "^0x022C	all	-$" "$out"
+check_case port_devices/at-the-prompt 0 0 "^0x022B	-	all,no-sblaster$" "$out"
+out=$(sweep $T/ports.sqlite late-loud); check_case port_devices/control-at-the-prompt $? 1 "control port" "$out"
+out=$(sweep $T/ports.sqlite noprompt); check_case port_devices/no-prompt $? 3 "DOS prompt" "$out"
+out=$(sweep $T/ports.sqlite wrong-port); check_case port_devices/wrong-port $? 3 "INVALID" "$out"
+out=$(sweep $T/ports.sqlite dies); check_case port_devices/dead-server $? 3 "the emulator is gone" "$out"
+out=$(cd $T && python3 $H/port_devices.py --server ./fake-server --base $T/ports.sqlite --only all \
+  --out $T/rel.tsv --raw $T/rel.json 2>&1); check_case port_devices/relative-server $? 0 "answers in none" "$out"
+out=$(python3 $H/port_devices.py --server $FAKE --base $T/ports.sqlite --only all \
+  --out $T/nowhere/x.tsv --raw $T/rel.json 2>&1); check_case port_devices/unwritable $? 3 "INVALID" "$out"
+out=$(sweep $T/ports.sqlite garbled); check_case port_devices/unread $? 3 "INVALID" "$out"
+[ ! -e $T/sweep.tsv ] \
+  && { print "PASS port_devices/unread-no-table"; ok=$((ok+1)); } || { print "FAIL port_devices/unread-no-table"; bad=$((bad+1)); }
+out=$(sweep $T/empty.sqlite); check_case port_devices/no-ports $? 3 "nothing to probe" "$out"
+out=$(sweep $T/ports.sqlite loud); check_case port_devices/control $? 1 "control port" "$out"
+
 # rows.sh: the integrated tool answers over the real pinned sources.
 # The real-tree cases read the checkouts beside the repository and the state root under
 # XDG_STATE_HOME, which are the defaults lib.sh resolves with the knobs unset.
