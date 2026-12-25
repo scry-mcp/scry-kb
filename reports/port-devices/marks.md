@@ -13,7 +13,7 @@ The marks the session settled instead of the model:
 | entry | mark | why |
 |---|---|---|
 | `ibm-pc:port:0xF0..0xFF` | `none` | the model kept `motherboard`; DOSBox-X registers handlers there on PC-98 alone, and nothing answers |
-| `ibm-pc:port:0x388..0x38F` | left unmarked | the model kept `adlib` for the mc-soundmachine, a card DOSBox-X does not emulate; the comparison cannot see it, so it is open |
+| `ibm-pc:port:0x388..0x38F` | `none` | the model kept `adlib` for the mc-soundmachine, a card DOSBox-X does not emulate, so the entry carries no device; the comparison cannot see this |
 
 ## The comparison
 
