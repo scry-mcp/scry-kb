@@ -6,11 +6,12 @@ live.
 
 ## What this repository is
 
-The home of the method that produced the SCRY knowledge base: the harness, the mandates
-that ran the lanes, the reports of how each slice was judged, and the material every row cites.
-It is also where the base is published: `scry-kb-data` is one SQLite file and its manifest, built
+The home of the method that produced the SCRY knowledge base: the harness, the mandates that
+ran the lanes, the reports of how each slice was judged, and the material every row cites. It
+is also where the base is published: `scry-kb-data` is one SQLite file and its manifest, built
 by `scry-core`'s builder and consumed by the servers and the site. A patch release corrects the
-file, a minor adds entries or a dictionary, a major changes the schema.
+file, a minor adds entries, a dictionary or the values of an empty column, a major changes the
+schema.
 
 ## Checking a change
 

@@ -3,9 +3,9 @@
 **The method that wrote the SCRY knowledge base, and the material every row of it cites.**
 
 The knowledge base is published here as `scry-kb-data`: one SQLite file and its manifest, built
-from the three knowledge trees. A patch release corrects the file, a minor adds entries or a
-dictionary, a major changes the schema. Consumers install the package and open the file
-`scry_kb_data.DB` names; `docs/schema.md` says what it holds.
+from the three knowledge trees. A patch release corrects the file, a minor adds entries, a
+dictionary or the values of an empty column, a major changes the schema. Consumers install the
+package and open the file `scry_kb_data.DB` names; `docs/schema.md` says what it holds.
 
 ## What is here
 

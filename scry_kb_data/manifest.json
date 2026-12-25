@@ -1178,17 +1178,17 @@
  },
  "release": {
   "core": {
-   "commit": "772822714b98c1e30f7f56356062b7a55155ffa0",
-   "tag": "v0.127.0"
+   "commit": "148176e6844e482261c62824835158916e06bde2",
+   "tag": "v0.133.0"
   },
-  "kb_version": "1.0.0",
+  "kb_version": "1.1.0",
   "servers": {
-   "scry-dosbox-x": "61f3413cae718a878a9d4dd4d729322311d13205",
-   "scry-mame": "1471a2cdca5378ffebdabbd253ceb41b862ec520"
+   "scry-dosbox-x": "062ec07353af1ce4ccd6c7ad6740c6d8bd05f420",
+   "scry-mame": "2d2432b0401f4757616cd438b58954781b8b39ec"
   }
  },
  "schema": 1,
- "sha256": "2c8a13759e37d99549e23ee1f8973483dd96fb743ac35e1fb2981a0d8c5af9fa",
+ "sha256": "8b97806d8e07f8996a12922c99d55a4331dc14a8d31560edd0a0f1744a9f4300",
  "sources": [
   "scry_core",
   "scry_dosbox_x",

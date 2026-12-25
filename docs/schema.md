@@ -20,7 +20,7 @@ says what a consumer must expect:
 | Change | Version |
 |---|---|
 | a correction inside an entry, with its key and its `served` state unchanged | patch |
-| new entries, a new dictionary, a respelled key (so a new `id`), or a re-seal that changes `served` | minor |
+| new entries, a new dictionary, a respelled key (so a new `id`), a re-seal that changes `served`, or an empty column filled | minor |
 | any change to the tables or the meaning of a column | major |
 
 The tables below are schema 1. `PRAGMA user_version` answers `1`, and the manifest says the same
@@ -81,7 +81,7 @@ One row per dictionary in the file.
 | `lo`, `hi` | the first and last number the key covers, inclusive; `NULL` when the key is not a number |
 | `a_lo`, `a_hi` | the linear addresses a `memory` entry covers; `NULL` for every other kind |
 | `name` | what the number is called |
-| `device` | reserved for the device an entry belongs to; the builder writes it empty |
+| `device` | the DOSBox-X device behind a `port` entry, or empty (see below) |
 | `h` | the dictionary, as `dictionary.h` |
 | `aliases` | a JSON array of other names it is known by |
 | `source` | `official` or `emulator` |
@@ -89,6 +89,17 @@ One row per dictionary in the file.
 
 `entry` holds every entry the trees contain. A server serves only the rows with `served = 1`;
 the rest are also listed in `held`, so a consumer can tell what was withheld and where.
+
+### `device`: which DOSBox-X device a port entry is
+
+A `port` entry names the DOSBox-X device that emulates what it describes, so a consumer can set
+aside the entries of a device the machine does not have. The value is one of these:
+
+`motherboard`, `video`, `sblaster`, `adlib`, `gus`, `mpu401`, `gameport`, `serial`, `parallel`,
+`disk`, `tandysound`.
+
+It is empty where DOSBox-X emulates no such thing, though another device may still answer on those
+ports, and on every entry of another kind. The entry's `scope` says its machine: `ibm-pc` or `tandy`.
 
 ### `row`: the lines an entry is checked against
 

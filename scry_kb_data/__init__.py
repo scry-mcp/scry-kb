@@ -8,7 +8,7 @@ package is installed and a consumer opens the base without knowing which checkou
 from importlib.resources import files
 
 #: The base's file name. It carries the version, which is what `pyproject.toml` reads.
-DB_NAME = "scry-kb-1.0.0.sqlite"
+DB_NAME = "scry-kb-1.1.0.sqlite"
 __version__ = DB_NAME.removeprefix("scry-kb-").removesuffix(".sqlite")
 
 _PACKAGE = "scry_kb_data"
