@@ -35,6 +35,7 @@ report and turns it into a plan for the owner.
 | `lane.sh <lane> [max]` | runs a lane's slices in order: writer, check, reader, corrector, check |
 | `inventory.py [--write]` | writes `INVENTORY.md` from the three trees' dictionaries and `manifest.tsv`; without `--write` it compares and fails when they differ |
 | `port_devices.py --out <tsv> --raw <json>` | which ports of the served `port` entries DOSBox-X answers under each device setting, through its MCP server, headless (`--server`, `DOSBOX_X_BINARY`) |
+| `port_marks.py [--marks <tsv>] [--rows <dir>] [--source <dir>]` | each `port` entry's `device` against `port_devices.py`'s table: a device answers when installed and stops when not, and each citation exists |
 | `rows.sh <subcommand> ...` | the integrated rows tool with the pinned sources |
 | `restamp.py <emulator> --pin <pin> --new-ref <ref> --tree <checkout> [--report-dir <dir>]` | which cited lines a pin move leaves unchanged, moves or changes, grouped by dictionary and row, with both texts |
 | `slice_complete.py <slice> <folder>` | exit 1 unless every key of `entries.tsv` is written, ranged, or covered by `merged.tsv` |
